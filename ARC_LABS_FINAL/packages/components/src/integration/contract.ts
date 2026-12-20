@@ -846,6 +846,11 @@ export interface ComponentSupport {
   schematic: 'datasheet' | 'generic' | 'unverified' | 'none';
   /** PCB footprint: verified land pattern for exactly this package, another usable one, or none. */
   pcb: 'verified' | 'compatible' | 'unverified' | 'none';
+  /**
+   * "datasheet": the part of an expansion package is simulated by a part-specific model whose values were
+   * taken from the manufacturer's datasheet (not from the package's unverified data). Absent otherwise.
+   */
+  simulationData?: 'datasheet';
 }
 
 /** `extensions['@notreda/components']` of a definition. */

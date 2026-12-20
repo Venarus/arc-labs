@@ -353,6 +353,13 @@ const Q_GND = 2;
  *   V_hedef = min(max(hedef, 0), max(V_s − boşluk, 0)),   I = (V_hedef + V_gnd − V_çıkış)/R_çıkış
  * Çıkış akımı besleme bacağından geçer. `target` devre çözümünden bağımsızdır
  * (çevresel girişten hesaplanır) ve etkileşimli olarak güncellenebilir.
+ *
+ * `polarity: -1` aynı elemanın aynasıdır (negatif düzenleyiciler, 79xx / LM337): bütün düğüm
+ * gerilimleri ve akımları ters işaretle değerlendirilir. Referansın ALTINDA düzenler:
+ *   V_çıkış = V_gnd − min(hedef, max(V_gnd − V_s − boşluk, 0)),
+ * çıkış akımı negatif besleme bacağına akar. Doğrusal bir devrenin bütün gerilim ve akımlarının
+ * işareti değiştirildiğinde Kirchhoff ve eleman denklemleri korunur; elemanın artığı (uç akımları)
+ * işaret değiştirir, Jacobian'ı (∂f/∂v) değişmez.
  */
 export class RailLimitedSource implements AnalogElement {
   readonly id: string;
@@ -374,6 +381,7 @@ export class RailLimitedSource implements AnalogElement {
   private readonly headroom: number;
   private readonly quiescent: number;
   private readonly minSupply: number;
+  private readonly sign: number;
   private readonly targetOf: ((state: ParameterMap) => number) | null;
 
   constructor(
@@ -381,7 +389,7 @@ export class RailLimitedSource implements AnalogElement {
     componentId: string,
     nodes: readonly [number, number, number],
     pins: readonly (string | null)[],
-    options: { target: number; outputResistance: number; headroom: number; quiescentCurrent: number; minSupply: number },
+    options: { target: number; outputResistance: number; headroom: number; quiescentCurrent: number; minSupply: number; polarity?: 1 | -1 },
     targetOf: ((state: ParameterMap) => number) | null = null,
   ) {
     this.id = id;
@@ -395,6 +403,7 @@ export class RailLimitedSource implements AnalogElement {
     this.headroom = options.headroom;
     this.quiescent = options.quiescentCurrent;
     this.minSupply = options.minSupply;
+    this.sign = options.polarity ?? 1;
     this.targetOf = targetOf;
   }
 
@@ -404,10 +413,12 @@ export class RailLimitedSource implements AnalogElement {
 
   private fill(x: Float64Array): { supply: number; limited: boolean } {
     const s = this.stamp;
+    const sign = this.sign;
     s.clear();
-    const out = s.value(x, Q_OUT);
-    const supply = s.value(x, Q_VCC);
-    const ground = s.value(x, Q_GND);
+    // Ayna (polarity −1): gerilimler ters işaretle okunur, akımlar ters işaretle yazılır.
+    const out = sign * s.value(x, Q_OUT);
+    const supply = sign * s.value(x, Q_VCC);
+    const ground = sign * s.value(x, Q_GND);
     const span = supply - ground;
     const powered = span >= this.minSupply;
     const ceiling = Math.max(span - this.headroom, 0);
@@ -421,7 +432,7 @@ export class RailLimitedSource implements AnalogElement {
       [Q_OUT, -1],
       [Q_VCC, 1],
     ] as [number, number][]) {
-      s.addF(row, weight * sourced);
+      s.addF(row, sign * weight * sourced);
       s.addJ(row, Q_OUT, -weight * g);
       s.addJ(row, Q_VCC, weight * g * clipping);
       s.addJ(row, Q_GND, weight * g * (1 - clipping));
@@ -429,8 +440,8 @@ export class RailLimitedSource implements AnalogElement {
     if (this.quiescent > 0) {
       const t = Math.tanh(span);
       const gq = this.quiescent * (1 - t * t);
-      s.addF(Q_VCC, this.quiescent * t);
-      s.addF(Q_GND, -this.quiescent * t);
+      s.addF(Q_VCC, sign * this.quiescent * t);
+      s.addF(Q_GND, -sign * this.quiescent * t);
       s.addJ(Q_VCC, Q_VCC, gq);
       s.addJ(Q_VCC, Q_GND, -gq);
       s.addJ(Q_GND, Q_VCC, -gq);

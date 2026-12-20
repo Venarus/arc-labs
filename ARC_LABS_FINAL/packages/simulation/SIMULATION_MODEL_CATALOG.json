@@ -3,23 +3,23 @@
   "package": "@notreda/simulation",
   "generatedBy": "scripts/generate-catalog.ts",
   "summary": {
-    "total": 220,
+    "total": 223,
     "byCapability": {
       "validated-full": 23,
-      "validated-simplified": 179,
+      "validated-simplified": 183,
       "experimental": 1,
-      "not-implemented": 17
+      "not-implemented": 16
     },
     "byDomain": {
       "connectivity": 6,
-      "analog": 88,
+      "analog": 92,
       "mixed": 3,
       "instrument": 4,
       "digital": 100,
       "microcontroller": 10,
-      "none": 9
+      "none": 8
     },
-    "simulationReady": 202
+    "simulationReady": 206
   },
   "models": [
     {
@@ -16766,6 +16766,265 @@
       }
     },
     {
+      "modelId": "negative-linear-regulator",
+      "aliases": [
+        "l79xx",
+        "l7905",
+        "lm7905",
+        "mc7905",
+        "7905",
+        "l79l05",
+        "79l05"
+      ],
+      "displayName": {
+        "tr": "Negatif doğrusal gerilim düzenleyici (sabit çıkışlı)",
+        "en": "Negative linear voltage regulator (fixed output)"
+      },
+      "category": "analog-ic",
+      "domain": "analog",
+      "capability": "validated-simplified",
+      "capabilityLabel": "Basitleştirilmiş ve doğrulanmış",
+      "fidelity": "behavioral",
+      "analyses": {
+        "dc": true,
+        "ac": true,
+        "transient": true,
+        "digital": false
+      },
+      "pins": [
+        {
+          "id": "gnd",
+          "aliases": [
+            "ground",
+            "common",
+            "com",
+            "1"
+          ],
+          "role": "ground"
+        },
+        {
+          "id": "in",
+          "aliases": [
+            "vin",
+            "input",
+            "vi",
+            "2"
+          ],
+          "role": "power"
+        },
+        {
+          "id": "out",
+          "aliases": [
+            "vout",
+            "output",
+            "vo",
+            "3"
+          ],
+          "role": "power"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "outputVoltage",
+          "type": "number",
+          "unit": "V",
+          "description": "Düzenlenen çıkış gerilimi (toprağa göre, negatif).",
+          "default": -5,
+          "max": 0
+        },
+        {
+          "name": "dropoutVoltage",
+          "type": "number",
+          "unit": "V",
+          "description": "Düzenleme için gereken en küçük |giriş − çıkış| farkı. ST L7905C: 1,4 V tipik (I_O = 1 A).",
+          "default": 1.4,
+          "min": 0
+        },
+        {
+          "name": "outputResistance",
+          "type": "number",
+          "unit": "Ω",
+          "description": "Çıkış direnci (yük düzenlemesi). ST L7905C yük düzenlemesi üst sınırından: 0,067 Ω.",
+          "default": 0.067,
+          "min": 0,
+          "exclusiveMin": true
+        },
+        {
+          "name": "quiescentCurrent",
+          "type": "number",
+          "unit": "A",
+          "description": "Toprak bacağından giren durgun akım. ST L79: 3 mA (T_J = 25 °C).",
+          "default": 0.003,
+          "min": 0
+        },
+        {
+          "name": "maxCurrent",
+          "type": "number",
+          "unit": "A",
+          "description": "Modellenen en büyük akım sınırı (verilmezse denetlenmez).",
+          "min": 0,
+          "exclusiveMin": true
+        },
+        {
+          "name": "maxVoltage",
+          "type": "number",
+          "unit": "V",
+          "description": "Modellenen en büyük gerilim sınırı (verilmezse denetlenmez).",
+          "min": 0,
+          "exclusiveMin": true
+        },
+        {
+          "name": "maxPower",
+          "type": "number",
+          "unit": "W",
+          "description": "Modellenen en büyük güç sınırı (verilmezse denetlenmez).",
+          "min": 0,
+          "exclusiveMin": true,
+          "aliases": [
+            "powerRating"
+          ]
+        }
+      ],
+      "limitations": [
+        "Davranışsal model, pozitif düzenleyici modelinin aynası: V_çıkış = V_toprak − min(|V_ayar|, V_toprak − V_giriş − düşüm), küçük bir çıkış direnciyle. Yük akımı negatif giriş bacağına akar; durgun akım toprak (ya da ayar) bacağından girer.",
+        "Modellenmeyenler: akım sınırı, kısa devre ve ısıl koruma (yalnızca verilen akım sınırı aşıldığında uyarı üretilir), hat düzenlemesi ve frekansa bağımlılığı, gürültü, başlangıç davranışı, kararlılık için gereken giriş/çıkış kondansatörleri.",
+        "Çıkış direnci veri sayfasının yük düzenlemesi ÜST SINIRINDAN türetilmiştir (tipik değer verilmez): gerçek parça genellikle daha iyi düzenler."
+      ],
+      "validation": {
+        "reference": "Düzenleme bölgesi (−|V_ayar| bölücüsü), düşüm bölgesi (V_giriş + düşüm), giriş akımı = yük akımı + durgun akım ve pozitif modelle ayna simetrisi analitik çözümleri",
+        "tests": [
+          "tests/models/negative-regulators.test.ts"
+        ]
+      }
+    },
+    {
+      "modelId": "negative-adjustable-regulator",
+      "aliases": [
+        "lm337",
+        "lm337t",
+        "lm237",
+        "lm337-adj"
+      ],
+      "displayName": {
+        "tr": "Negatif doğrusal gerilim düzenleyici (ayarlı)",
+        "en": "Negative linear voltage regulator (adjustable)"
+      },
+      "category": "analog-ic",
+      "domain": "analog",
+      "capability": "validated-simplified",
+      "capabilityLabel": "Basitleştirilmiş ve doğrulanmış",
+      "fidelity": "behavioral",
+      "analyses": {
+        "dc": true,
+        "ac": true,
+        "transient": true,
+        "digital": false
+      },
+      "pins": [
+        {
+          "id": "adj",
+          "aliases": [
+            "adjust",
+            "adjustment",
+            "1"
+          ]
+        },
+        {
+          "id": "in",
+          "aliases": [
+            "vin",
+            "input",
+            "2"
+          ],
+          "role": "power"
+        },
+        {
+          "id": "out",
+          "aliases": [
+            "vout",
+            "output",
+            "3"
+          ],
+          "role": "power"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "referenceVoltage",
+          "type": "number",
+          "unit": "V",
+          "description": "Ayar bacağı ile çıkış arasındaki referans gerilimi (büyüklük). TI LM337: 1,25 V tipik.",
+          "default": 1.25,
+          "min": 0,
+          "exclusiveMin": true
+        },
+        {
+          "name": "dropoutVoltage",
+          "type": "number",
+          "unit": "V",
+          "description": "Düzenleme için gereken en küçük |giriş − çıkış| farkı. TI LM337 önerilen en küçük değer: 2,5 V.",
+          "default": 2.5,
+          "min": 0
+        },
+        {
+          "name": "outputResistance",
+          "type": "number",
+          "unit": "Ω",
+          "description": "Çıkış direnci. TI LM337 çıkış düzenlemesi üst sınırından: 0,034 Ω.",
+          "default": 0.034,
+          "min": 0,
+          "exclusiveMin": true
+        },
+        {
+          "name": "adjustCurrent",
+          "type": "number",
+          "unit": "A",
+          "description": "Ayar bacağına giren akım. TI LM337: 65 µA tipik.",
+          "default": 0.000065,
+          "min": 0
+        },
+        {
+          "name": "maxCurrent",
+          "type": "number",
+          "unit": "A",
+          "description": "Modellenen en büyük akım sınırı (verilmezse denetlenmez).",
+          "min": 0,
+          "exclusiveMin": true
+        },
+        {
+          "name": "maxVoltage",
+          "type": "number",
+          "unit": "V",
+          "description": "Modellenen en büyük gerilim sınırı (verilmezse denetlenmez).",
+          "min": 0,
+          "exclusiveMin": true
+        },
+        {
+          "name": "maxPower",
+          "type": "number",
+          "unit": "W",
+          "description": "Modellenen en büyük güç sınırı (verilmezse denetlenmez).",
+          "min": 0,
+          "exclusiveMin": true,
+          "aliases": [
+            "powerRating"
+          ]
+        }
+      ],
+      "limitations": [
+        "Davranışsal model, pozitif düzenleyici modelinin aynası: V_çıkış = V_toprak − min(|V_ayar|, V_toprak − V_giriş − düşüm), küçük bir çıkış direnciyle. Yük akımı negatif giriş bacağına akar; durgun akım toprak (ya da ayar) bacağından girer.",
+        "Modellenmeyenler: akım sınırı, kısa devre ve ısıl koruma (yalnızca verilen akım sınırı aşıldığında uyarı üretilir), hat düzenlemesi ve frekansa bağımlılığı, gürültü, başlangıç davranışı, kararlılık için gereken giriş/çıkış kondansatörleri.",
+        "Çıkış direnci veri sayfasının yük düzenlemesi ÜST SINIRINDAN türetilmiştir (tipik değer verilmez): gerçek parça genellikle daha iyi düzenler.",
+        "Çıkış gerilimi dış bölücüyle belirlenir: V_çıkış = −V_ref·(1 + R2/R1) − I_ayar·R2 (TI LM337 bağıntısı). Düzenleme için gereken en küçük yük akımı (tipik 2,5 mA) modellenmez."
+      ],
+      "validation": {
+        "reference": "Bölücüyle ayarlanan çıkış −V_ref·(1 + R2/R1) − I_ayar·R2 ve düşüm bölgesi analitik çözümleri",
+        "tests": [
+          "tests/models/negative-regulators.test.ts"
+        ]
+      }
+    },
+    {
       "modelId": "fuse",
       "aliases": [
         "fuse-glass",
@@ -19169,6 +19428,582 @@
         "tests": [
           "tests/models/families.test.ts"
         ]
+      }
+    },
+    {
+      "modelId": "l293d",
+      "aliases": [
+        "l293dne",
+        "l293dn",
+        "l293d-dip16"
+      ],
+      "displayName": {
+        "tr": "L293D dörtlü yarım H köprü sürücüsü",
+        "en": "L293D quadruple half-H driver"
+      },
+      "category": "analog-ic",
+      "domain": "analog",
+      "capability": "validated-simplified",
+      "capabilityLabel": "Basitleştirilmiş ve doğrulanmış",
+      "fidelity": "behavioral",
+      "analyses": {
+        "dc": true,
+        "ac": true,
+        "transient": true,
+        "digital": false
+      },
+      "pins": [
+        {
+          "id": "en12",
+          "aliases": [
+            "1",
+            "1,2en",
+            "en1,2",
+            "enable1"
+          ],
+          "optional": true
+        },
+        {
+          "id": "in1",
+          "aliases": [
+            "2",
+            "1a"
+          ],
+          "optional": true
+        },
+        {
+          "id": "out1",
+          "aliases": [
+            "3",
+            "1y"
+          ],
+          "optional": true
+        },
+        {
+          "id": "gnd1",
+          "aliases": [
+            "4",
+            "gnd_4",
+            "gnd"
+          ],
+          "role": "ground",
+          "optional": true
+        },
+        {
+          "id": "gnd2",
+          "aliases": [
+            "5",
+            "gnd_5"
+          ],
+          "role": "ground",
+          "optional": true
+        },
+        {
+          "id": "out2",
+          "aliases": [
+            "6",
+            "2y"
+          ],
+          "optional": true
+        },
+        {
+          "id": "in2",
+          "aliases": [
+            "7",
+            "2a"
+          ],
+          "optional": true
+        },
+        {
+          "id": "vcc2",
+          "aliases": [
+            "8",
+            "vs",
+            "vcc_2"
+          ],
+          "role": "power"
+        },
+        {
+          "id": "en34",
+          "aliases": [
+            "9",
+            "3,4en",
+            "en3,4",
+            "enable2"
+          ],
+          "optional": true
+        },
+        {
+          "id": "in3",
+          "aliases": [
+            "10",
+            "3a"
+          ],
+          "optional": true
+        },
+        {
+          "id": "out3",
+          "aliases": [
+            "11",
+            "3y"
+          ],
+          "optional": true
+        },
+        {
+          "id": "gnd3",
+          "aliases": [
+            "12",
+            "gnd_12"
+          ],
+          "role": "ground",
+          "optional": true
+        },
+        {
+          "id": "gnd4",
+          "aliases": [
+            "13",
+            "gnd_13"
+          ],
+          "role": "ground",
+          "optional": true
+        },
+        {
+          "id": "out4",
+          "aliases": [
+            "14",
+            "4y"
+          ],
+          "optional": true
+        },
+        {
+          "id": "in4",
+          "aliases": [
+            "15",
+            "4a"
+          ],
+          "optional": true
+        },
+        {
+          "id": "vcc1",
+          "aliases": [
+            "16",
+            "vss",
+            "vcc_1"
+          ],
+          "role": "power"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "inputThreshold",
+          "type": "number",
+          "unit": "V",
+          "description": "A ve EN girişlerinin modeldeki eşiği. Veri sayfası V_IL ≤ 1,5 V ve V_IH ≥ 2,3 V garanti eder; model bu aralığın ortasını kullanır.",
+          "default": 1.9,
+          "min": 1.5,
+          "max": 2.3
+        },
+        {
+          "name": "minLogicSupply",
+          "type": "number",
+          "unit": "V",
+          "description": "Çıkışların çalıştığı en küçük VCC1 (önerilen çalışma koşulu: 4,5 V).",
+          "default": 4.5,
+          "min": 0
+        },
+        {
+          "name": "sourceSaturationVoltage",
+          "type": "number",
+          "unit": "V",
+          "description": "VCC2 − V_OH, I_OH = −0,6 A (tipik 1,4 V; en çok 1,8 V).",
+          "default": 1.4,
+          "min": 0
+        },
+        {
+          "name": "sinkSaturationVoltage",
+          "type": "number",
+          "unit": "V",
+          "description": "V_OL, I_OL = 0,6 A (tipik 1,2 V; en çok 1,8 V).",
+          "default": 1.2,
+          "min": 0
+        },
+        {
+          "name": "saturationTestCurrent",
+          "type": "number",
+          "unit": "A",
+          "description": "Doyma gerilimlerinin ölçüldüğü akım (veri sayfası: 0,6 A).",
+          "default": 0.6,
+          "min": 0,
+          "exclusiveMin": true
+        },
+        {
+          "name": "outputResistance",
+          "type": "number",
+          "unit": "Ω",
+          "description": "Doyma geriliminin akımla değişimi için seri direnç. Veri sayfası tek bir test noktası verir; eğim belirtilmez (modelleme seçimi, bkz. sınırlamalar).",
+          "default": 0.05,
+          "min": 0,
+          "exclusiveMin": true
+        },
+        {
+          "name": "clampVoltage",
+          "type": "number",
+          "unit": "V",
+          "description": "Çıkış kenetleme diyodunun 0,6 A’deki ileri gerilimi (V_OKH − VCC2 ve |V_OKL|, tipik 1,3 V).",
+          "default": 1.3,
+          "min": 0,
+          "exclusiveMin": true
+        },
+        {
+          "name": "transitionTime",
+          "type": "number",
+          "unit": "s",
+          "description": "Çıkış geçiş süresi (t_TLH = t_THL, tipik 300 ns, L293DNE).",
+          "default": 3e-7,
+          "min": 0
+        },
+        {
+          "name": "logicSupplyCurrentHigh",
+          "type": "number",
+          "unit": "A",
+          "description": "I_CC1, bütün çıkışlar yüksek (tipik 13 mA).",
+          "default": 0.013,
+          "min": 0
+        },
+        {
+          "name": "logicSupplyCurrentLow",
+          "type": "number",
+          "unit": "A",
+          "description": "I_CC1, bütün çıkışlar alçak (tipik 35 mA).",
+          "default": 0.035,
+          "min": 0
+        },
+        {
+          "name": "logicSupplyCurrentOff",
+          "type": "number",
+          "unit": "A",
+          "description": "I_CC1, bütün çıkışlar kapalı (tipik 8 mA).",
+          "default": 0.008,
+          "min": 0
+        },
+        {
+          "name": "outputSupplyCurrentHigh",
+          "type": "number",
+          "unit": "A",
+          "description": "I_CC2, bütün çıkışlar yüksek (tipik 14 mA).",
+          "default": 0.014,
+          "min": 0
+        },
+        {
+          "name": "outputSupplyCurrentLow",
+          "type": "number",
+          "unit": "A",
+          "description": "I_CC2, bütün çıkışlar alçak (tipik 2 mA).",
+          "default": 0.002,
+          "min": 0
+        },
+        {
+          "name": "outputSupplyCurrentOff",
+          "type": "number",
+          "unit": "A",
+          "description": "I_CC2, bütün çıkışlar kapalı (tipik 2 mA).",
+          "default": 0.002,
+          "min": 0
+        }
+      ],
+      "limitations": [
+        "İşlev tablosu (TI SLRS008D §8.4): EN = H iken Y = A; EN = L iken çıkış kapalıdır (yüksek empedans). Eşik, garanti edilen V_IL ≤ 1,5 V / V_IH ≥ 2,3 V aralığının ortasında (1,9 V) tek bir değerdir; gerçek eşik bu aralıkta herhangi bir yerdedir ve histerezis yoktur.",
+        "Çıkış katı tek yönlüdür: kaynak katı akım çekemez, batan katı akım veremez. Doyma gerilimi test akımında (0,6 A) veri sayfasının tipik değerine (1,4 V / 1,2 V) eşittir; veri sayfası tek nokta verdiği için akımla değişimi 0,05 Ω’luk seri dirençle temsil edilir (modelleme seçimi). Dirsek 5 mV ile yumuşatılmıştır: çok hafif yükte çıkış birkaç on mV yükselir.",
+        "Kenetleme diyotları (Y → VCC2, GND → Y) ideal (n = 1) diyot olarak, veri sayfasının tek noktasına (0,6 A’de 1,3 V) uydurulmuştur; düşük akımda gerçek diyottan daha yüksek ileri gerilim verir.",
+        "Besleme akımları veri sayfasının \"bütün çıkışlar yüksek / alçak / kapalı\" tipik değerlerinin kanal başına dörtte biridir; karışık durumlarda toplanır. Giriş akımları (µA mertebesi) modellenmez.",
+        "Modellenmeyenler: yayılım gecikmesi (t_PLH = 800 ns, t_PHL = 400 ns; yalnızca 300 ns geçiş süresi), ısıl koruma ve ısınma, tepe akımı süresi, VCC1 < 4,5 V altındaki davranış (çıkışlar kapalı sayılır ve uyarı verilir). Bağlı olmayan A / EN girişi alçak sayılır ve uyarı verilir.",
+        "Dört toprak bacağı (4, 5, 12, 13) kılıfın içinde aynı düğümdür: bağlı olanlar model içinde birleştirilir. Kartta hepsinin toprağa bağlanması gerekir (ısı yayma)."
+      ],
+      "validation": {
+        "reference": "İşlev tablosu, test akımında V_OH / V_OL, kenetleme diyodu (endüktif yük), durgun besleme akımları ve tam köprüyle DC motor yön değiştirme analitik/bağımsız çözümleri",
+        "tests": [
+          "tests/models/drivers.test.ts"
+        ]
+      },
+      "ratings": {
+        "maxCurrent": 0.6,
+        "maxVoltage": 36,
+        "source": "TI SLRS008D §6.1: sürekli çıkış akımı ±600 mA (L293D), VCC1 ve VCC2 en çok 36 V, giriş gerilimi en çok 7 V"
+      }
+    },
+    {
+      "modelId": "l298",
+      "aliases": [
+        "l298n",
+        "l298hn",
+        "l298p"
+      ],
+      "displayName": {
+        "tr": "L298 çift tam köprü sürücüsü",
+        "en": "L298 dual full-bridge driver"
+      },
+      "category": "analog-ic",
+      "domain": "analog",
+      "capability": "validated-simplified",
+      "capabilityLabel": "Basitleştirilmiş ve doğrulanmış",
+      "fidelity": "behavioral",
+      "analyses": {
+        "dc": true,
+        "ac": true,
+        "transient": true,
+        "digital": false
+      },
+      "pins": [
+        {
+          "id": "sensea",
+          "aliases": [
+            "1",
+            "sense_a",
+            "sense a",
+            "current sensing a"
+          ]
+        },
+        {
+          "id": "out1",
+          "aliases": [
+            "2",
+            "output 1"
+          ],
+          "optional": true
+        },
+        {
+          "id": "out2",
+          "aliases": [
+            "3",
+            "output 2"
+          ],
+          "optional": true
+        },
+        {
+          "id": "vs",
+          "aliases": [
+            "4",
+            "supply voltage vs"
+          ],
+          "role": "power"
+        },
+        {
+          "id": "in1",
+          "aliases": [
+            "5",
+            "input 1"
+          ],
+          "optional": true
+        },
+        {
+          "id": "ena",
+          "aliases": [
+            "6",
+            "en_a",
+            "enable a"
+          ],
+          "optional": true
+        },
+        {
+          "id": "in2",
+          "aliases": [
+            "7",
+            "input 2"
+          ],
+          "optional": true
+        },
+        {
+          "id": "gnd",
+          "aliases": [
+            "8",
+            "ground"
+          ],
+          "role": "ground"
+        },
+        {
+          "id": "vss",
+          "aliases": [
+            "9",
+            "logic supply voltage vss"
+          ],
+          "role": "power"
+        },
+        {
+          "id": "in3",
+          "aliases": [
+            "10",
+            "input 3"
+          ],
+          "optional": true
+        },
+        {
+          "id": "enb",
+          "aliases": [
+            "11",
+            "en_b",
+            "enable b"
+          ],
+          "optional": true
+        },
+        {
+          "id": "in4",
+          "aliases": [
+            "12",
+            "input 4"
+          ],
+          "optional": true
+        },
+        {
+          "id": "out3",
+          "aliases": [
+            "13",
+            "output 3"
+          ],
+          "optional": true
+        },
+        {
+          "id": "out4",
+          "aliases": [
+            "14",
+            "output 4"
+          ],
+          "optional": true
+        },
+        {
+          "id": "senseb",
+          "aliases": [
+            "15",
+            "sense_b",
+            "sense b",
+            "current sensing b"
+          ]
+        }
+      ],
+      "parameters": [
+        {
+          "name": "inputThreshold",
+          "type": "number",
+          "unit": "V",
+          "description": "IN ve EN girişlerinin modeldeki eşiği. Veri sayfası V_iL ≤ 1,5 V ve V_iH ≥ 2,3 V verir; model aralığın ortasını kullanır.",
+          "default": 1.9,
+          "min": 1.5,
+          "max": 2.3
+        },
+        {
+          "name": "minLogicSupply",
+          "type": "number",
+          "unit": "V",
+          "description": "Çıkışların çalıştığı en küçük VSS (veri sayfası: 4,5 V).",
+          "default": 4.5,
+          "min": 0
+        },
+        {
+          "name": "sourceSaturationVoltage1A",
+          "type": "number",
+          "unit": "V",
+          "description": "V_CEsat(H), I_L = 1 A (tipik 1,35 V).",
+          "default": 1.35,
+          "min": 0
+        },
+        {
+          "name": "sourceSaturationVoltage2A",
+          "type": "number",
+          "unit": "V",
+          "description": "V_CEsat(H), I_L = 2 A (tipik 2,0 V).",
+          "default": 2,
+          "min": 0
+        },
+        {
+          "name": "sinkSaturationVoltage1A",
+          "type": "number",
+          "unit": "V",
+          "description": "V_CEsat(L), I_L = 1 A (tipik 1,2 V).",
+          "default": 1.2,
+          "min": 0
+        },
+        {
+          "name": "sinkSaturationVoltage2A",
+          "type": "number",
+          "unit": "V",
+          "description": "V_CEsat(L), I_L = 2 A (tipik 1,7 V).",
+          "default": 1.7,
+          "min": 0
+        },
+        {
+          "name": "transitionTime",
+          "type": "number",
+          "unit": "s",
+          "description": "Çıkış geçiş süresi: en yavaş tipik akım yükselme/düşme süresi (kaynak akımı yükselme süresi T4 = 0,7 µs).",
+          "default": 7e-7,
+          "min": 0
+        },
+        {
+          "name": "logicSupplyCurrentHigh",
+          "type": "number",
+          "unit": "A",
+          "description": "I_SS, V_en = H, V_i = H (tipik 7 mA).",
+          "default": 0.007,
+          "min": 0
+        },
+        {
+          "name": "logicSupplyCurrentLow",
+          "type": "number",
+          "unit": "A",
+          "description": "I_SS, V_en = H, V_i = L (tipik 24 mA).",
+          "default": 0.024,
+          "min": 0
+        },
+        {
+          "name": "logicSupplyCurrentOff",
+          "type": "number",
+          "unit": "A",
+          "description": "I_SS, V_en = L (veri sayfası yalnızca en çok 6 mA verir).",
+          "default": 0.006,
+          "min": 0
+        },
+        {
+          "name": "outputSupplyCurrentHigh",
+          "type": "number",
+          "unit": "A",
+          "description": "I_S, V_en = H, V_i = H (tipik 50 mA).",
+          "default": 0.05,
+          "min": 0
+        },
+        {
+          "name": "outputSupplyCurrentLow",
+          "type": "number",
+          "unit": "A",
+          "description": "I_S, V_en = H, V_i = L (tipik 13 mA).",
+          "default": 0.013,
+          "min": 0
+        },
+        {
+          "name": "outputSupplyCurrentOff",
+          "type": "number",
+          "unit": "A",
+          "description": "I_S, V_en = L (veri sayfası yalnızca en çok 4 mA verir).",
+          "default": 0.004,
+          "min": 0
+        }
+      ],
+      "limitations": [
+        "İşlev (ST DS0218 §5.1.1): EN = H iken her çıkış kendi IN girişini izler; EN = L iken köprü kapalıdır. Eşik, V_iL ≤ 1,5 V / V_iH ≥ 2,3 V aralığının ortasında (1,9 V) tek bir değerdir; histerezis yoktur.",
+        "Doyma gerilimleri veri sayfasının 1 A ve 2 A’deki tipik değerlerinden geçen doğrulardır: V_CEsat(H) = 0,70 V + 0,65 Ω·I, V_CEsat(L) = 0,70 V + 0,50 Ω·I. 1 A’in altı bu doğrunun uzatılmasıdır (veri sayfasının eğrisiyle karşılaştırılmadı).",
+        "Alt transistörlerin emiterleri SENSE A / SENSE B bacaklarına bağlıdır: yük akımı bu bacaklardan akar. SENSE bacağı toprağa ya da bir algılama direncine bağlanmalıdır.",
+        "L298’de kenetleme diyodu YOKTUR: endüktif yük için dışarıdan hızlı diyotlar gerekir (veri sayfası §5.3). Model diyot eklemez.",
+        "Kapalı durumdaki durgun akımlar için veri sayfası yalnızca en büyük değer verir (I_S ≤ 4 mA, I_SS ≤ 6 mA); model bu sınırları kullanır.",
+        "Modellenmeyenler: anahtarlama gecikmeleri (yalnızca 0,7 µs geçiş süresi), ısıl koruma ve ısınma, tepe akımı süresi, VSS < 4,5 V altındaki davranış (çıkışlar kapalı sayılır). Bağlı olmayan IN / EN girişi alçak sayılır ve uyarı verilir."
+      ],
+      "validation": {
+        "reference": "İşlev tablosu, 1 A ve 2 A’de V_CEsat(H)/V_CEsat(L), algılama direncinde yük akımı, durgun besleme akımları ve tam köprüyle DC motor yön değiştirme analitik/bağımsız çözümleri",
+        "tests": [
+          "tests/models/drivers.test.ts"
+        ]
+      },
+      "ratings": {
+        "maxCurrent": 2,
+        "maxVoltage": 46,
+        "source": "ST DS0218 Rev 5: DC çıkış akımı kanal başına 2 A (Tablo 1); V_S çalışma koşulu en çok 46 V (Tablo 4); V_SS en çok 7 V; algılama gerilimi −1 … 2,3 V"
       }
     },
     {
@@ -41433,33 +42268,6 @@
       "parameters": [],
       "limitations": [
         "Uygulanmadı: Tek hat zamanlama protokolü modeli uygulanmadı. Bileşen simülasyonda açık devre sayılır ve tanılama ile bildirilir."
-      ]
-    },
-    {
-      "modelId": "l298n",
-      "aliases": [
-        "l293d",
-        "motor-driver"
-      ],
-      "displayName": {
-        "tr": "Motor sürücü (L298N/L293D)",
-        "en": "Motor driver (L298N/L293D)"
-      },
-      "category": "analog-ic",
-      "domain": "none",
-      "capability": "not-implemented",
-      "capabilityLabel": "Uygulanmadı",
-      "fidelity": "none",
-      "analyses": {
-        "dc": false,
-        "ac": false,
-        "transient": false,
-        "digital": false
-      },
-      "pins": [],
-      "parameters": [],
-      "limitations": [
-        "Uygulanmadı: H köprüsü modeli doğrulanmadı. Bileşen simülasyonda açık devre sayılır ve tanılama ile bildirilir."
       ]
     },
     {

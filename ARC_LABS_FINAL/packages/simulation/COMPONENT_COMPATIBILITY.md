@@ -16,11 +16,11 @@ kayıtlardır; elle yazılmış iddia içermez.
 
 ## Özet
 
-- Kayıtlı model: **220**
+- Kayıtlı model: **223**
 - Tam uygulanmış ve doğrulanmış: **23**
-- Basitleştirilmiş ve doğrulanmış: **179**
+- Basitleştirilmiş ve doğrulanmış: **183**
 - Deneysel: **1**
-- Uygulanmadı (yalnızca kayıt arayüzü): **17**
+- Uygulanmadı (yalnızca kayıt arayüzü): **16**
 
 PC 3 bileşen kütüphanesindeki 100 bileşen türünün TAMAMI simülasyona hazır DEĞİLDİR. Bir bileşen tanımı, `simulation.modelId`
 alanıyla (veya tanım kimliği / takma adıyla) aşağıdaki modellerden birine eşlenirse simüle edilir; aksi halde açıkça bildirilir.
@@ -143,6 +143,8 @@ Simülasyon, fiziksel bir devrenin güvenliğini garanti etmez.
 | `ne556` | maxSupplyVoltage = 16, minSupplyVoltage = 4.5 | Texas Instruments NE555 veri sayfası: önerilen çalışma beslemesi 4,5–16 V |
 | `uln2003a` | maxVoltage = 50 | Texas Instruments ULN2003A veri sayfası: en yüksek toplayıcı–yayıcı gerilimi 50 V, kanal başına en yüksek toplayıcı akımı 500 mA |
 | `uln2803a` | maxVoltage = 50 | Texas Instruments ULN2003A veri sayfası: en yüksek toplayıcı–yayıcı gerilimi 50 V, kanal başına en yüksek toplayıcı akımı 500 mA |
+| `l293d` | maxCurrent = 0.6, maxVoltage = 36 | TI SLRS008D §6.1: sürekli çıkış akımı ±600 mA (L293D), VCC1 ve VCC2 en çok 36 V, giriş gerilimi en çok 7 V |
+| `l298` | maxCurrent = 2, maxVoltage = 46 | ST DS0218 Rev 5: DC çıkış akımı kanal başına 2 A (Tablo 1); V_S çalışma koşulu en çok 46 V (Tablo 4); V_SS en çok 7 V; algılama gerilimi −1 … 2,3 V |
 
 ## Tüm modeller
 
@@ -231,6 +233,8 @@ Simülasyon, fiziksel bir devrenin güvenliğini garanti etmez.
 | `bench-function-generator` | Fonksiyon üreteci (tezgâh tipi) | instrument | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | — | `tests/models/bench-instruments.test.ts` |
 | `linear-regulator` | Doğrusal gerilim düzenleyici (sabit çıkışlı) | analog | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | — | `tests/models/families.test.ts` |
 | `adjustable-regulator` | Doğrusal gerilim düzenleyici (ayarlı) | analog | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | — | `tests/models/families.test.ts` |
+| `negative-linear-regulator` | Negatif doğrusal gerilim düzenleyici (sabit çıkışlı) | analog | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | — | `tests/models/negative-regulators.test.ts` |
+| `negative-adjustable-regulator` | Negatif doğrusal gerilim düzenleyici (ayarlı) | analog | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | — | `tests/models/negative-regulators.test.ts` |
 | `fuse` | Sigorta (eriyen telli) | analog | Basitleştirilmiş ve doğrulanmış | basitleştirilmiş eğitim modeli | ✓ | ✓ | ✓ | — | `tests/models/families.test.ts` |
 | `fuse-resettable` | Kendini onaran sigorta (PPTC) | analog | Basitleştirilmiş ve doğrulanmış | basitleştirilmiş eğitim modeli | ✓ | ✓ | ✓ | — | `tests/models/families.test.ts` |
 | `darlington-npn` | Darlington transistör (NPN) | analog | Basitleştirilmiş ve doğrulanmış | fiziksel parametreli | ✓ | ✓ | ✓ | — | `tests/models/families.test.ts` |
@@ -249,6 +253,8 @@ Simülasyon, fiziksel bir devrenin güvenliğini garanti etmez.
 | `diode-dual` | Çift diyot (aynı kılıfta iki diyot) | analog | Basitleştirilmiş ve doğrulanmış | fiziksel parametreli | ✓ | ✓ | ✓ | — | `tests/models/families.test.ts` |
 | `resistor-network-sip` | Direnç ağı (ortak uçlu, en çok 13 dirençli) | analog | Tam uygulanmış ve doğrulanmış | ideal | ✓ | ✓ | ✓ | — | `tests/models/families.test.ts` |
 | `resistor-network-isolated` | Direnç dizisi (yalıtılmış, en çok 8 dirençli) | analog | Tam uygulanmış ve doğrulanmış | ideal | ✓ | ✓ | ✓ | — | `tests/models/families.test.ts` |
+| `l293d` | L293D dörtlü yarım H köprü sürücüsü | analog | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | — | `tests/models/drivers.test.ts` |
+| `l298` | L298 çift tam köprü sürücüsü | analog | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | — | `tests/models/drivers.test.ts` |
 | `74hc00` | 74HC00 dörtlü NAND | digital | Basitleştirilmiş ve doğrulanmış | davranışsal | — | — | — | ✓ | `tests/digital/gates.test.ts`, `tests/mixed/mixed.test.ts` |
 | `74hc04` | 74HC04 altılı evirici | digital | Basitleştirilmiş ve doğrulanmış | davranışsal | — | — | — | ✓ | `tests/digital/gates.test.ts`, `tests/mixed/mixed.test.ts` |
 | `74hc08` | 74HC08 dörtlü AND | digital | Basitleştirilmiş ve doğrulanmış | davranışsal | — | — | — | ✓ | `tests/digital/gates.test.ts`, `tests/mixed/mixed.test.ts` |
@@ -365,7 +371,6 @@ Simülasyon, fiziksel bir devrenin güvenliğini garanti etmez.
 | `microphone` | Mikrofon | none | Uygulanmadı | — | — | — | — | — | — |
 | `transformer` | Transformatör | none | Uygulanmadı | — | — | — | — | — | — |
 | `neopixel` | Adreslenebilir LED (WS2812) | none | Uygulanmadı | — | — | — | — | — | — |
-| `l298n` | Motor sürücü (L298N/L293D) | none | Uygulanmadı | — | — | — | — | — | — |
 | `rtc-ds3231` | Gerçek zaman saati | none | Uygulanmadı | — | — | — | — | — | — |
 | `eeprom-24c02` | I²C EEPROM | none | Uygulanmadı | — | — | — | — | — | — |
 
@@ -1157,6 +1162,27 @@ Doğrulama: Bölücüyle ayarlanan çıkış gerilimi V_ref·(1 + R2/R1) + I_aya
 - Modellenmeyenler: akım sınırı ve ısıl koruma (yalnızca verilen akım sınırı aşıldığında uyarı üretilir), hat ve yük düzenlemesinin frekansa bağımlılığı, gürültü, başlangıç davranışı, kararlılık için gereken kondansatörler.
 - Çıkış gerilimi dış bölücüyle belirlenir: V_çıkış = V_ref·(1 + R2/R1) + I_ayar·R2. En küçük yük akımı koşulu modellenmez.
 
+### `negative-linear-regulator` — Negatif doğrusal gerilim düzenleyici (sabit çıkışlı)
+
+Takma adlar: `l79xx`, `l7905`, `lm7905`, `mc7905`, `7905`, `l79l05`, `79l05`
+
+Doğrulama: Düzenleme bölgesi (−|V_ayar| bölücüsü), düşüm bölgesi (V_giriş + düşüm), giriş akımı = yük akımı + durgun akım ve pozitif modelle ayna simetrisi analitik çözümleri
+
+- Davranışsal model, pozitif düzenleyici modelinin aynası: V_çıkış = V_toprak − min(|V_ayar|, V_toprak − V_giriş − düşüm), küçük bir çıkış direnciyle. Yük akımı negatif giriş bacağına akar; durgun akım toprak (ya da ayar) bacağından girer.
+- Modellenmeyenler: akım sınırı, kısa devre ve ısıl koruma (yalnızca verilen akım sınırı aşıldığında uyarı üretilir), hat düzenlemesi ve frekansa bağımlılığı, gürültü, başlangıç davranışı, kararlılık için gereken giriş/çıkış kondansatörleri.
+- Çıkış direnci veri sayfasının yük düzenlemesi ÜST SINIRINDAN türetilmiştir (tipik değer verilmez): gerçek parça genellikle daha iyi düzenler.
+
+### `negative-adjustable-regulator` — Negatif doğrusal gerilim düzenleyici (ayarlı)
+
+Takma adlar: `lm337`, `lm337t`, `lm237`, `lm337-adj`
+
+Doğrulama: Bölücüyle ayarlanan çıkış −V_ref·(1 + R2/R1) − I_ayar·R2 ve düşüm bölgesi analitik çözümleri
+
+- Davranışsal model, pozitif düzenleyici modelinin aynası: V_çıkış = V_toprak − min(|V_ayar|, V_toprak − V_giriş − düşüm), küçük bir çıkış direnciyle. Yük akımı negatif giriş bacağına akar; durgun akım toprak (ya da ayar) bacağından girer.
+- Modellenmeyenler: akım sınırı, kısa devre ve ısıl koruma (yalnızca verilen akım sınırı aşıldığında uyarı üretilir), hat düzenlemesi ve frekansa bağımlılığı, gürültü, başlangıç davranışı, kararlılık için gereken giriş/çıkış kondansatörleri.
+- Çıkış direnci veri sayfasının yük düzenlemesi ÜST SINIRINDAN türetilmiştir (tipik değer verilmez): gerçek parça genellikle daha iyi düzenler.
+- Çıkış gerilimi dış bölücüyle belirlenir: V_çıkış = −V_ref·(1 + R2/R1) − I_ayar·R2 (TI LM337 bağıntısı). Düzenleme için gereken en küçük yük akımı (tipik 2,5 mA) modellenmez.
+
 ### `fuse` — Sigorta (eriyen telli)
 
 Takma adlar: `fuse-glass`, `fuse-fast`, `cartridge-fuse`
@@ -1312,6 +1338,32 @@ Takma adlar: `resistor-array`, `resistor-array-isolated`
 Doğrulama: Her direncin bağımsız gerilim bölücü çözümü
 
 - Özdeş ideal dirençler; tolerans, sıcaklık katsayısı ve dirençler arası eşleşme modellenmez.
+
+### `l293d` — L293D dörtlü yarım H köprü sürücüsü
+
+Takma adlar: `l293dne`, `l293dn`, `l293d-dip16`
+
+Doğrulama: İşlev tablosu, test akımında V_OH / V_OL, kenetleme diyodu (endüktif yük), durgun besleme akımları ve tam köprüyle DC motor yön değiştirme analitik/bağımsız çözümleri
+
+- İşlev tablosu (TI SLRS008D §8.4): EN = H iken Y = A; EN = L iken çıkış kapalıdır (yüksek empedans). Eşik, garanti edilen V_IL ≤ 1,5 V / V_IH ≥ 2,3 V aralığının ortasında (1,9 V) tek bir değerdir; gerçek eşik bu aralıkta herhangi bir yerdedir ve histerezis yoktur.
+- Çıkış katı tek yönlüdür: kaynak katı akım çekemez, batan katı akım veremez. Doyma gerilimi test akımında (0,6 A) veri sayfasının tipik değerine (1,4 V / 1,2 V) eşittir; veri sayfası tek nokta verdiği için akımla değişimi 0,05 Ω’luk seri dirençle temsil edilir (modelleme seçimi). Dirsek 5 mV ile yumuşatılmıştır: çok hafif yükte çıkış birkaç on mV yükselir.
+- Kenetleme diyotları (Y → VCC2, GND → Y) ideal (n = 1) diyot olarak, veri sayfasının tek noktasına (0,6 A’de 1,3 V) uydurulmuştur; düşük akımda gerçek diyottan daha yüksek ileri gerilim verir.
+- Besleme akımları veri sayfasının "bütün çıkışlar yüksek / alçak / kapalı" tipik değerlerinin kanal başına dörtte biridir; karışık durumlarda toplanır. Giriş akımları (µA mertebesi) modellenmez.
+- Modellenmeyenler: yayılım gecikmesi (t_PLH = 800 ns, t_PHL = 400 ns; yalnızca 300 ns geçiş süresi), ısıl koruma ve ısınma, tepe akımı süresi, VCC1 < 4,5 V altındaki davranış (çıkışlar kapalı sayılır ve uyarı verilir). Bağlı olmayan A / EN girişi alçak sayılır ve uyarı verilir.
+- Dört toprak bacağı (4, 5, 12, 13) kılıfın içinde aynı düğümdür: bağlı olanlar model içinde birleştirilir. Kartta hepsinin toprağa bağlanması gerekir (ısı yayma).
+
+### `l298` — L298 çift tam köprü sürücüsü
+
+Takma adlar: `l298n`, `l298hn`, `l298p`
+
+Doğrulama: İşlev tablosu, 1 A ve 2 A’de V_CEsat(H)/V_CEsat(L), algılama direncinde yük akımı, durgun besleme akımları ve tam köprüyle DC motor yön değiştirme analitik/bağımsız çözümleri
+
+- İşlev (ST DS0218 §5.1.1): EN = H iken her çıkış kendi IN girişini izler; EN = L iken köprü kapalıdır. Eşik, V_iL ≤ 1,5 V / V_iH ≥ 2,3 V aralığının ortasında (1,9 V) tek bir değerdir; histerezis yoktur.
+- Doyma gerilimleri veri sayfasının 1 A ve 2 A’deki tipik değerlerinden geçen doğrulardır: V_CEsat(H) = 0,70 V + 0,65 Ω·I, V_CEsat(L) = 0,70 V + 0,50 Ω·I. 1 A’in altı bu doğrunun uzatılmasıdır (veri sayfasının eğrisiyle karşılaştırılmadı).
+- Alt transistörlerin emiterleri SENSE A / SENSE B bacaklarına bağlıdır: yük akımı bu bacaklardan akar. SENSE bacağı toprağa ya da bir algılama direncine bağlanmalıdır.
+- L298’de kenetleme diyodu YOKTUR: endüktif yük için dışarıdan hızlı diyotlar gerekir (veri sayfası §5.3). Model diyot eklemez.
+- Kapalı durumdaki durgun akımlar için veri sayfası yalnızca en büyük değer verir (I_S ≤ 4 mA, I_SS ≤ 6 mA); model bu sınırları kullanır.
+- Modellenmeyenler: anahtarlama gecikmeleri (yalnızca 0,7 µs geçiş süresi), ısıl koruma ve ısınma, tepe akımı süresi, VSS < 4,5 V altındaki davranış (çıkışlar kapalı sayılır). Bağlı olmayan IN / EN girişi alçak sayılır ve uyarı verilir.
 
 ### `74hc00` — 74HC00 dörtlü NAND
 

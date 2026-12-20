@@ -61,12 +61,12 @@ for (const expansion of await loadExpansionPackages(componentsRoot, { models: (m
   const document = await library.registerPackage(EXPANSION_FILES.catalog, expansion.loader);
   packages.push({ packageId: document.packageId, name: document.package, version: document.catalogVersion, components: document.components.length, folder: expansion.folder });
   for (const entry of document.components) {
-    entries.push({ entry, packageId: document.packageId, binding: expansion.bindings.get(entry.id), packageFootprints: expansion.footprints, family: expansion.families.get(entry.id) ?? null });
+    entries.push({ entry, packageId: document.packageId, binding: expansion.bindings.get(entry.id), packageFootprints: expansion.footprints, family: expansion.families.get(entry.id) ?? null, partData: expansion.partData?.get(entry.id) ?? null });
   }
 }
 
 const components = [];
-for (const { entry, packageId, binding, packageFootprints, family } of entries) {
+for (const { entry, packageId, binding, packageFootprints, family, partData } of entries) {
   const definition = await library.getDefinition(entry.id);
 
   const model3d = {
@@ -88,8 +88,9 @@ for (const { entry, packageId, binding, packageFootprints, family } of entries) 
       domain: model.domain,
       simulatedParameters: Object.keys(binding.simulation.parameters ?? {}).sort(),
       environmentInputs: Object.keys(binding.simulation.environment ?? {}).sort(),
-      // A family binding: the model is that of the family, the values are those of an unverified package.
-      ...(family ? { origin: 'family', family, partData: 'unverified' } : {}),
+      // A family binding: the model is that of the family, the values are those of an unverified package -
+      // unless a part-specific rule took the model's values from the manufacturer's datasheet.
+      ...(family ? { origin: 'family', family, partData: partData === 'datasheet' ? 'datasheet' : 'unverified' } : {}),
       ...(binding.simulation.note ? { note: binding.simulation.note } : {}),
     };
   }
@@ -155,7 +156,7 @@ for (const { entry, packageId, binding, packageFootprints, family } of entries) 
     category: contractCategory(definition),
     libraryCategory: definition.category,
     role: binding?.role ?? 'part',
-    support: { model3d: model3d.status, simulation: simulation.status, schematic: schematic.status, pcb: pcb.status },
+    support: { model3d: model3d.status, simulation: simulation.status, schematic: schematic.status, pcb: pcb.status, ...(simulation.partData === 'datasheet' ? { simulationData: 'datasheet' } : {}) },
     model3d,
     simulation,
     schematic,
@@ -238,7 +239,7 @@ const text = `${JSON.stringify(
         connectivity: 'pure conductor: internal connections only, no behaviour',
         none: 'not simulated: treated as an open circuit, with a warning',
         origin: '"family": the binding was derived from the family of the part (expansion packages); the capability is that of the family model',
-        partData: '"unverified": the values the model receives (gain, on-resistance, output voltage ...) come from a package whose technical data has not been compared with the makers\' documents',
+        partData: '"unverified": the values the model receives (gain, on-resistance, output voltage ...) come from a package whose technical data has not been compared with the makers\' documents; "datasheet": a part-specific rule took the model\'s values from the manufacturer\'s datasheet (the binding note names the document and says whether the pin table was compared)',
       },
       schematic: { datasheet: 'pin numbers compared with the manufacturer document', generic: 'generic symbol without manufacturer-specific pins', unverified: 'pin mapping not re-checked', none: 'no symbol' },
       interaction: {

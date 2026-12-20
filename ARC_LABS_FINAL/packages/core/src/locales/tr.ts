@@ -167,6 +167,7 @@ export const tr = {
       simulationSimplified: 'doğrulanmış, basitleştirilmiş model',
       simulationExperimental: 'deneysel model; sonuçlar doğrulanmadı',
       simulationDataUnverified: 'ailesinin doğrulanmış modeliyle benzetilir; parçanın kendi değerleri üretici belgesiyle doğrulanmadı',
+      simulationDatasheetModel: 'parçaya özgü doğrulanmış modelle benzetilir; modelin değerleri üretici veri sayfasından alındı (belge ayrıntı kartındaki notta)',
       simulationConnectivity: 'yalnızca iletken: bağlantı kurar, kendi davranışı yok',
       simulationNone: 'model yok; simülasyonda hesaba katılmaz ve uyarı verilir',
       schematicDatasheet: 'üretici belgesiyle karşılaştırılmış sembol',

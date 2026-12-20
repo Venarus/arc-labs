@@ -121,6 +121,126 @@ export const adjustableRegulatorModel: ComponentSimulationModel = {
 };
 
 /* ------------------------------------------------------------------ */
+/* Negatif doğrusal düzenleyiciler (79xx, LM337)                       */
+/* ------------------------------------------------------------------ */
+
+const NEGATIVE_REGULATOR_LIMITATIONS = [
+  'Davranışsal model, pozitif düzenleyici modelinin aynası: V_çıkış = V_toprak − min(|V_ayar|, V_toprak − V_giriş − düşüm), ' +
+    'küçük bir çıkış direnciyle. Yük akımı negatif giriş bacağına akar; durgun akım toprak (ya da ayar) bacağından girer.',
+  'Modellenmeyenler: akım sınırı, kısa devre ve ısıl koruma (yalnızca verilen akım sınırı aşıldığında uyarı üretilir), ' +
+    'hat düzenlemesi ve frekansa bağımlılığı, gürültü, başlangıç davranışı, kararlılık için gereken giriş/çıkış kondansatörleri.',
+  'Çıkış direnci veri sayfasının yük düzenlemesi ÜST SINIRINDAN türetilmiştir (tipik değer verilmez): gerçek parça genellikle ' +
+    'daha iyi düzenler.',
+];
+
+/**
+ * Sabit çıkışlı negatif doğrusal düzenleyici (L79xx, L79Lxx): toprak, giriş, çıkış.
+ *
+ * Varsayılanlar STMicroelectronics L79 veri sayfasının (DS0428 Rev 24) L7905C tablosundandır:
+ * düşüm gerilimi 1,4 V (tipik, I_O = 1 A), durgun akım 3 mA (T_J = 25 °C), yük düzenlemesi en çok
+ * 100 mV (I_O = 5 mA … 1,5 A) → çıkış direnci ≤ 0,1 V / 1,495 A ≈ 0,067 Ω. Aynı belgede −8 … −15 V
+ * türlerinin düşüm gerilimi 1,1 V'tur. 100 mA'lik L79L serisi (DocID2511 Rev 19) için aile bağlaması
+ * kendi değerlerini verir.
+ */
+export const negativeLinearRegulatorModel: ComponentSimulationModel = {
+  modelId: 'negative-linear-regulator',
+  aliases: ['l79xx', 'l7905', 'lm7905', 'mc7905', '7905', 'l79l05', '79l05'],
+  displayName: { tr: 'Negatif doğrusal gerilim düzenleyici (sabit çıkışlı)', en: 'Negative linear voltage regulator (fixed output)' },
+  category: 'analog-ic',
+  domain: 'analog',
+  capability: 'validated-simplified',
+  fidelity: 'behavioral',
+  pins: [pin('gnd', ['ground', 'common', 'com', '1'], 'ground'), pin('in', ['vin', 'input', 'vi', '2'], 'power'), pin('out', ['vout', 'output', 'vo', '3'], 'power')],
+  parameters: [
+    numberParam('outputVoltage', 'V', 'Düzenlenen çıkış gerilimi (toprağa göre, negatif).', { default: -5, max: 0 }),
+    numberParam('dropoutVoltage', 'V', 'Düzenleme için gereken en küçük |giriş − çıkış| farkı. ST L7905C: 1,4 V tipik (I_O = 1 A).', { default: 1.4, min: 0 }),
+    numberParam('outputResistance', 'Ω', 'Çıkış direnci (yük düzenlemesi). ST L7905C yük düzenlemesi üst sınırından: 0,067 Ω.', { default: 0.067, min: 0, exclusiveMin: true }),
+    numberParam('quiescentCurrent', 'A', 'Toprak bacağından giren durgun akım. ST L79: 3 mA (T_J = 25 °C).', { default: 0.003, min: 0 }),
+    ...RATING_PARAMETERS,
+  ],
+  limitations: NEGATIVE_REGULATOR_LIMITATIONS,
+  validation: validated(
+    'Düzenleme bölgesi (−|V_ayar| bölücüsü), düşüm bölgesi (V_giriş + düşüm), giriş akımı = yük akımı + durgun akım ve pozitif modelle ayna simetrisi analitik çözümleri',
+    'tests/models/negative-regulators.test.ts',
+  ),
+  buildAnalog(ctx: AnalogBuildContext): void {
+    const p = ctx.params;
+    ctx.add(
+      new RailLimitedSource(ctx.elementId(), ctx.componentId, [ctx.node('out'), ctx.node('in'), ctx.node('gnd')], ['out', 'in', 'gnd'], {
+        target: Math.abs(p.num('outputVoltage')),
+        outputResistance: p.num('outputResistance'),
+        headroom: p.num('dropoutVoltage'),
+        quiescentCurrent: p.num('quiescentCurrent'),
+        minSupply: 0,
+        polarity: -1,
+      }),
+    );
+  },
+  describeState(ctx) {
+    const input = (ctx.pinVoltages.in ?? 0) - (ctx.pinVoltages.gnd ?? 0);
+    const output = (ctx.pinVoltages.out ?? 0) - (ctx.pinVoltages.gnd ?? 0);
+    const regulating = ctx.quantities.limited !== 1;
+    // Yük akımı topraktan yükün içinden çıkış bacağına (parçanın içine) akar.
+    return {
+      quantities: { inputVoltage: input, outputVoltage: output, outputCurrent: ctx.pinCurrents.out ?? 0, dissipation: ctx.power },
+      state: { mode: regulating ? 'regulating' : 'dropout' },
+    };
+  },
+};
+
+/**
+ * Ayarlı negatif doğrusal düzenleyici (LM337): çıkış, ayar bacağının referans gerilimi kadar ALTINDA.
+ *
+ * Varsayılanlar Texas Instruments LM337 veri sayfasındandır (SLVS047L): V(OUTPUT − ADJUSTMENT) = −1,25 V
+ * (tipik), ADJUSTMENT akımı 65 µA (tipik), önerilen en küçük |V_I − V_O| = 2,5 V (önerilen çalışma
+ * koşulları; modelin düşüm gerilimi olarak kullanılır), çıkış düzenlemesi en çok 50 mV (|V_O| ≤ 5 V,
+ * I_O = 10 mA … 1,5 A, 25 °C) → çıkış direnci ≤ 0,034 Ω.
+ */
+export const negativeAdjustableRegulatorModel: ComponentSimulationModel = {
+  modelId: 'negative-adjustable-regulator',
+  aliases: ['lm337', 'lm337t', 'lm237', 'lm337-adj'],
+  displayName: { tr: 'Negatif doğrusal gerilim düzenleyici (ayarlı)', en: 'Negative linear voltage regulator (adjustable)' },
+  category: 'analog-ic',
+  domain: 'analog',
+  capability: 'validated-simplified',
+  fidelity: 'behavioral',
+  pins: [pin('adj', ['adjust', 'adjustment', '1']), pin('in', ['vin', 'input', '2'], 'power'), pin('out', ['vout', 'output', '3'], 'power')],
+  parameters: [
+    numberParam('referenceVoltage', 'V', 'Ayar bacağı ile çıkış arasındaki referans gerilimi (büyüklük). TI LM337: 1,25 V tipik.', { default: 1.25, min: 0, exclusiveMin: true }),
+    numberParam('dropoutVoltage', 'V', 'Düzenleme için gereken en küçük |giriş − çıkış| farkı. TI LM337 önerilen en küçük değer: 2,5 V.', { default: 2.5, min: 0 }),
+    numberParam('outputResistance', 'Ω', 'Çıkış direnci. TI LM337 çıkış düzenlemesi üst sınırından: 0,034 Ω.', { default: 0.034, min: 0, exclusiveMin: true }),
+    numberParam('adjustCurrent', 'A', 'Ayar bacağına giren akım. TI LM337: 65 µA tipik.', { default: 65e-6, min: 0 }),
+    ...RATING_PARAMETERS,
+  ],
+  limitations: [
+    ...NEGATIVE_REGULATOR_LIMITATIONS,
+    'Çıkış gerilimi dış bölücüyle belirlenir: V_çıkış = −V_ref·(1 + R2/R1) − I_ayar·R2 (TI LM337 bağıntısı). Düzenleme için ' +
+      'gereken en küçük yük akımı (tipik 2,5 mA) modellenmez.',
+  ],
+  validation: validated('Bölücüyle ayarlanan çıkış −V_ref·(1 + R2/R1) − I_ayar·R2 ve düşüm bölgesi analitik çözümleri', 'tests/models/negative-regulators.test.ts'),
+  buildAnalog(ctx: AnalogBuildContext): void {
+    const p = ctx.params;
+    ctx.add(
+      new RailLimitedSource(ctx.elementId(), ctx.componentId, [ctx.node('out'), ctx.node('in'), ctx.node('adj')], ['out', 'in', 'adj'], {
+        target: p.num('referenceVoltage'),
+        outputResistance: p.num('outputResistance'),
+        headroom: p.num('dropoutVoltage'),
+        quiescentCurrent: p.num('adjustCurrent'),
+        minSupply: 0,
+        polarity: -1,
+      }),
+    );
+  },
+  describeState(ctx) {
+    const regulating = ctx.quantities.limited !== 1;
+    return {
+      quantities: { outputCurrent: ctx.pinCurrents.out ?? 0, referenceVoltage: (ctx.pinVoltages.out ?? 0) - (ctx.pinVoltages.adj ?? 0), dissipation: ctx.power },
+      state: { mode: regulating ? 'regulating' : 'dropout' },
+    };
+  },
+};
+
+/* ------------------------------------------------------------------ */
 /* Sigortalar                                                           */
 /* ------------------------------------------------------------------ */
 
@@ -946,6 +1066,8 @@ export const resistorArrayModel: ComponentSimulationModel = {
 export const FAMILY_MODELS: ComponentSimulationModel[] = [
   linearRegulatorModel,
   adjustableRegulatorModel,
+  negativeLinearRegulatorModel,
+  negativeAdjustableRegulatorModel,
   fuseBlowModel,
   resettableFuseModel,
   darlingtonNpnModel,

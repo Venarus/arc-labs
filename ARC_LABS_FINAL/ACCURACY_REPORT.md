@@ -9,31 +9,31 @@
 - Beklenen değer motordan **bağımsız** bir yoldan hesaplanır: kapalı biçimli formül (Ohm/Kirchhoff, RC üstel eğrisi, birinci derece süzgeç), Shockley denkleminin ikiye bölme yöntemiyle çözümü, parçanın doğruluk tablosu ya da programın işlemci çevrimi sayımı.
 - Her satır testin gerçekten ölçtüğü değerdir; tolerans, testin o büyüklük için **zorunlu kıldığı** sınırdır (aşılırsa test başarısız olur). “Mutlak” işaretli satırlarda hata ve tolerans birim cinsindendir, diğerlerinde görelidir.
 - Pil modeli iç dirençlidir (9 V pil: 1,7 Ω); beklenen değerler bunu içerir. Sıcaklık: 25 °C (model parametrelerinin anma sıcaklığı).
-- Bu rapor **entegre ürünün** doğruluğunu gösterir. Simülasyon motorunun kendi doğrulaması (ngspice karşılaştırmaları dahil 786 test) `packages/simulation` altındadır.
+- Bu rapor **entegre ürünün** doğruluğunu gösterir. Simülasyon motorunun kendi doğrulaması (ngspice karşılaştırmaları dahil 810 test) `packages/simulation` altındadır.
 - **Genişleme paketi aileleri:** paketin simülasyon modeli bağlanan her parçası (aile modeli), ailesinin referans devresine kendi tanımı, bacak eşlemesi ve parametreleriyle konur ve aynı yoldan çözülür. Tabloda her aile ve büyüklük için **hatası en büyük parça** yazılır; “Parça” ve “Karşılaştırma” sütunları o satırın kaç parçayı ve kaç ölçümü temsil ettiğini gösterir. Bu doğrulama modelin ve bağlamanın (bacak, parametre) doğruluğunu gösterir; parçaya verilen **değerlerin** (kazanç, iletim direnci, çıkış gerilimi …) üretici belgeleriyle karşılaştırıldığını göstermez (paket verisi doğrulanmamıştır).
 
 ## 2. Özet
 
 | Grup | Karşılaştırma | Tolerans içinde | En büyük göreli hata | En büyük mutlak hata | Kayıt zamanı |
 | --- | ---: | ---: | ---: | ---: | --- |
-| Tezgah devreleri: ölçü aletleri, etkileşimli parçalar ve temel devreler | 34 | 34 | 0,0059 | 0,095 ° | 12.12.2026 11:46 |
-| Önceki sürümle kaydedilmiş projeler: tanımlar yenilendikten sonra devre | 1 | 1 | 6,1·10^-4 | — | 12.12.2026 11:46 |
-| Doğrusal devreler: gerilim bölücü, seri/paralel dirençler, RC şarj | 22 | 22 | 1,6·10^-6 | 1,1·10^-18 A; 4,5·10^-11 V | 12.12.2026 11:46 |
-| Doğrusal olmayan DC devreler: diyot, LED, transistörlü anahtar | 23 | 23 | 0,0052 | 1,4·10^-6 A | 12.12.2026 11:46 |
-| Sayısal lojik ve mikrodenetleyici emülasyonu | 14 | 14 | 3,1·10^-6 | 0,32 V | 12.12.2026 11:46 |
-| Sanal ölçü aletleri: multimetre, fonksiyon üreteci, ayarlı DC kaynak | 17 | 17 | 3,8·10^-5 | 4,5·10^-15 dB; 1,8·10^-15 ° | 12.12.2026 11:46 |
-| DC taraması ve lojik analizör | 25 | 25 | 1,1·10^-16 | 1,6·10^-13 V; 0 count | 12.12.2026 11:46 |
-| Genişleme paketi – simülasyon: pasif parçaların aile devreleri (bütün parçalar) | 19 | 19 | 4,8·10^-6 | 0 V | 12.12.2026 11:46 |
-| Genişleme paketi – simülasyon: yarı iletkenlerin aile devreleri (bütün parçalar) | 36 | 36 | 0,0014 | 2,5·10^-11 A | 12.12.2026 11:46 |
-| Genişleme paketi – simülasyon: analog tümdevrelerin ve elektromekanik parçaların aile devreleri (bütün parçalar) | 49 | 49 | 0,002 | 8,5·10^-22 V; 0,095 ° | 12.12.2026 11:46 |
-| Genişleme paketi – simülasyon: lojik tümdevrelerin aile devreleri (bütün parçalar) | 79 | 79 | — | 0 çıkış | 12.12.2026 11:46 |
-| PCB üzerinde 3D modeller: model pinleri ile ayak izi pedlerinin çakışması (çekirdek kütüphane) | 67 | 67 | — | 0,29 mm; 1 count | 12.12.2026 11:46 |
-| Genişleme paketi – PCB üzerinde 3D modeller: model pinleri ile pedlerin çakışması | 2 | 2 | — | 0,27 mm; 0 count | 12.12.2026 11:46 |
-| Genişleme paketi – 3D çalışma alanı: modellerin motorun varlık denetiminden geçmesi, breadboard’a oturma | 2 | 2 | — | 0 count | 12.12.2026 11:46 |
+| Tezgah devreleri: ölçü aletleri, etkileşimli parçalar ve temel devreler | 34 | 34 | 0,0059 | 0,095 ° | 20.12.2026 14:15 |
+| Önceki sürümle kaydedilmiş projeler: tanımlar yenilendikten sonra devre | 1 | 1 | 6,1·10^-4 | — | 20.12.2026 14:15 |
+| Doğrusal devreler: gerilim bölücü, seri/paralel dirençler, RC şarj | 22 | 22 | 1,6·10^-6 | 1,1·10^-18 A; 4,5·10^-11 V | 20.12.2026 14:15 |
+| Doğrusal olmayan DC devreler: diyot, LED, transistörlü anahtar | 23 | 23 | 0,0052 | 1,4·10^-6 A | 20.12.2026 14:15 |
+| Sayısal lojik ve mikrodenetleyici emülasyonu | 14 | 14 | 3,1·10^-6 | 0,32 V | 20.12.2026 14:15 |
+| Sanal ölçü aletleri: multimetre, fonksiyon üreteci, ayarlı DC kaynak | 17 | 17 | 3,8·10^-5 | 4,5·10^-15 dB; 1,8·10^-15 ° | 20.12.2026 14:15 |
+| DC taraması ve lojik analizör | 25 | 25 | 1,1·10^-16 | 1,6·10^-13 V; 0 count | 20.12.2026 14:15 |
+| Genişleme paketi – simülasyon: pasif parçaların aile devreleri (bütün parçalar) | 19 | 19 | 4,8·10^-6 | 0 V | 20.12.2026 14:15 |
+| Genişleme paketi – simülasyon: yarı iletkenlerin aile devreleri (bütün parçalar) | 36 | 36 | 0,0014 | 2,5·10^-11 A | 20.12.2026 14:15 |
+| Genişleme paketi – simülasyon: analog tümdevrelerin ve elektromekanik parçaların aile devreleri (bütün parçalar) | 76 | 76 | 0,002 | 1,0·10^-10 V; 0,095 ° | 20.12.2026 14:15 |
+| Genişleme paketi – simülasyon: lojik tümdevrelerin aile devreleri (bütün parçalar) | 79 | 79 | — | 0 çıkış | 20.12.2026 14:15 |
+| PCB üzerinde 3D modeller: model pinleri ile ayak izi pedlerinin çakışması (çekirdek kütüphane) | 67 | 67 | — | 0,29 mm; 1 count | 20.12.2026 14:15 |
+| Genişleme paketi – PCB üzerinde 3D modeller: model pinleri ile pedlerin çakışması | 2 | 2 | — | 0,27 mm; 0 count | 20.12.2026 14:15 |
+| Genişleme paketi – 3D çalışma alanı: modellerin motorun varlık denetiminden geçmesi, breadboard’a oturma | 2 | 2 | — | 0 count | 20.12.2026 14:15 |
 
-Toplam 390 karşılaştırmanın 390 tanesi toleransın içindedir.
+Toplam 417 karşılaştırmanın 417 tanesi toleransın içindedir.
 
-Genişleme paketi ailelerinde tablo satırları ailelerin en kötü parçalarıdır: bu 183 satır, **1.088 parçanın** kendi aile devresinde yapılan **2.122 ölçümünü** temsil eder (bir parça birden çok büyüklükte ölçülür).
+Genişleme paketi ailelerinde tablo satırları ailelerin en kötü parçalarıdır: bu 210 satır, **1.093 parçanın** kendi aile devresinde yapılan **2.151 ölçümünü** temsil eder (bir parça birden çok büyüklükte ölçülür).
 
 ## 3. Tezgah devreleri: ölçü aletleri, etkileşimli parçalar ve temel devreler
 
@@ -277,7 +277,7 @@ Bu grupta 391 parça kendi aile devresinde çözülmüştür. Her satır, o aile
 
 ## 12. Genişleme paketi – simülasyon: analog tümdevrelerin ve elektromekanik parçaların aile devreleri (bütün parçalar)
 
-Bu grupta 257 parça kendi aile devresinde çözülmüştür. Her satır, o aile devresinde o büyüklük için **hatası en büyük** parçadır.
+Bu grupta 262 parça kendi aile devresinde çözülmüştür. Her satır, o aile devresinde o büyüklük için **hatası en büyük** parçadır.
 
 | Aile devresi | Parça | Ölçüm | Büyüklük (en kötü parça) | Bağımsız beklenti | Simülasyon | Hata | Tolerans | Beklentinin kaynağı |
 | --- | ---: | ---: | --- | ---: | ---: | ---: | ---: | --- |
@@ -304,6 +304,33 @@ Bu grupta 257 parça kendi aile devresinde çözülmüştür. Her satır, o aile
 | Doğrusal düzenleyici: düzenleme ve düşüm bölgesi, 1 kΩ yük | 35 | 35 | Çıkış gerilimi (düzenleme) (en büyük hata: ntc.ana.ref02.dip-8) | 4,99975 V | 4,99975 V | 1,8·10^-16 | 1,0·10^-4 | min(V_ayar, V_giriş − V_düşüm)·R_yük/(R_yük + R_çıkış) |
 | Doğrusal düzenleyici: düzenleme ve düşüm bölgesi, 1 kΩ yük | 35 | 35 | Çıkış gerilimi (düşüm bölgesi) (en büyük hata: ntc.pwr.lf33.to-220) | 3,04994 V | 3,04994 V | 2,9·10^-16 | 1,0·10^-4 | min(V_ayar, V_giriş − V_düşüm)·R_yük/(R_yük + R_çıkış) |
 | Ayarlı düzenleyici: 240 Ω / 720 Ω bölücü | 10 | 10 | Çıkış gerilimi (en büyük hata: ntc.pwr.lm1084.to-220) | 5,03558 V | 5,03558 V | 1,0·10^-9 | 1,0·10^-4 | V_ref·(1 + R2/R1) + I_ayar·R2 |
+| Negatif doğrusal düzenleyici: düzenleme ve düşüm bölgesi, 1 kΩ yük (GND kaynağın + ucunda) | 2 | 2 | Çıkış gerilimi (düzenleme) (en büyük hata: ntc.pwr.l79lxx.to-92) | -4,99695 V | -4,99695 V | 1,8·10^-16 | 1,0·10^-4 | −min(\|V_ayar\|, \|V_giriş\| − V_düşüm)·R_yük/(R_yük + R_çıkış) |
+| Negatif doğrusal düzenleyici: düzenleme ve düşüm bölgesi, 1 kΩ yük (GND kaynağın + ucunda) | 2 | 2 | Çıkış gerilimi (düşüm bölgesi) (en büyük hata: ntc.pwr.l79xx.to-220) | -4,29971 V | -4,29971 V | 2,1·10^-16 | 1,0·10^-4 | −min(\|V_ayar\|, \|V_giriş\| − V_düşüm)·R_yük/(R_yük + R_çıkış) |
+| Negatif ayarlı düzenleyici: 120 Ω / 360 Ω bölücü (toprak kaynağın + ucunda) | 1 | 1 | Çıkış gerilimi (en büyük hata: ntc.pwr.lm337.to-220) | -5,02198 V | -5,02198 V | 6,7·10^-10 | 1,0·10^-4 | −V_ref·(1 + R2/R1) − I_ayar·R2 |
+| L293D: dört yarım köprü, 10 Ω yükler, 5 V (VCC1 = VCC2) | 1 | 1 | out1 yüksek (kaynak) (en büyük hata: ntc.pwr.l293d.dip-16) | 3,61194 V | 3,61208 V | 3,8·10^-5 | 0,001 | (V_S − V0_H)·R/(R + R_H) |
+| L293D: dört yarım köprü, 10 Ω yükler, 5 V (VCC1 = VCC2) | 1 | 1 | out2 alçak (batan) (en büyük hata: ntc.pwr.l293d.dip-16) | 1,18905 V | 1,18894 V | 9,4·10^-5 | 0,001 | V_S − (V_S − V0_L)·R/(R + R_L) |
+| L293D: dört yarım köprü, 10 Ω yükler, 5 V (VCC1 = VCC2) | 1 | 1 | out3 yüksek (kaynak) (en büyük hata: ntc.pwr.l293d.dip-16) | 3,61194 V | 3,61208 V | 3,8·10^-5 | 0,001 | (V_S − V0_H)·R/(R + R_H) |
+| L293D: dört yarım köprü, 10 Ω yükler, 5 V (VCC1 = VCC2) | 1 | 1 | out4 alçak (batan) (en büyük hata: ntc.pwr.l293d.dip-16) | 1,18905 V | 1,18894 V | 9,4·10^-5 | 0,001 | V_S − (V_S − V0_L)·R/(R + R_L) |
+| L293D: dört yarım köprü, 10 Ω yükler, 5 V (VCC1 = VCC2) | 1 | 1 | out1 alçak (batan) (en büyük hata: ntc.pwr.l293d.dip-16) | 1,18905 V | 1,18894 V | 9,4·10^-5 | 0,001 | V_S − (V_S − V0_L)·R/(R + R_L) |
+| L293D: dört yarım köprü, 10 Ω yükler, 5 V (VCC1 = VCC2) | 1 | 1 | out2 yüksek (kaynak) (en büyük hata: ntc.pwr.l293d.dip-16) | 3,61194 V | 3,61208 V | 3,8·10^-5 | 0,001 | (V_S − V0_H)·R/(R + R_H) |
+| L293D: dört yarım köprü, 10 Ω yükler, 5 V (VCC1 = VCC2) | 1 | 1 | out3 alçak (batan) (en büyük hata: ntc.pwr.l293d.dip-16) | 1,18905 V | 1,18894 V | 9,4·10^-5 | 0,001 | V_S − (V_S − V0_L)·R/(R + R_L) |
+| L293D: dört yarım köprü, 10 Ω yükler, 5 V (VCC1 = VCC2) | 1 | 1 | out4 yüksek (kaynak) (en büyük hata: ntc.pwr.l293d.dip-16) | 3,61194 V | 3,61208 V | 3,8·10^-5 | 0,001 | (V_S − V0_H)·R/(R + R_H) |
+| L293D: dört yarım köprü, 10 Ω yükler, 5 V (VCC1 = VCC2) | 1 | 1 | out1 kapalı (EN = L) (en büyük hata: ntc.pwr.l293d.dip-16) | 0 V | 5,00000·10^-11 V | 5,0·10^-11 V (mutlak) | 1,0·10^-4 V | Yük akımı yok: çıkış yükün öbür ucunda |
+| L293D: dört yarım köprü, 10 Ω yükler, 5 V (VCC1 = VCC2) | 1 | 1 | out2 kapalı (EN = L) (en büyük hata: ntc.pwr.l293d.dip-16) | 5 V | 5 V | 1,0·10^-10 V (mutlak) | 1,0·10^-4 V | Yük akımı yok: çıkış yükün öbür ucunda |
+| L293D: dört yarım köprü, 10 Ω yükler, 5 V (VCC1 = VCC2) | 1 | 1 | out3 kapalı (EN = L) (en büyük hata: ntc.pwr.l293d.dip-16) | 0 V | 5,00000·10^-11 V | 5,0·10^-11 V (mutlak) | 1,0·10^-4 V | Yük akımı yok: çıkış yükün öbür ucunda |
+| L293D: dört yarım köprü, 10 Ω yükler, 5 V (VCC1 = VCC2) | 1 | 1 | out4 kapalı (EN = L) (en büyük hata: ntc.pwr.l293d.dip-16) | 5 V | 5 V | 1,0·10^-10 V (mutlak) | 1,0·10^-4 V | Yük akımı yok: çıkış yükün öbür ucunda |
+| L298: dört yarım köprü (iki tam köprü), 10 Ω yükler, 5 V (VSS = VS), SENSE bacakları toprakta | 1 | 1 | out1 yüksek (kaynak) (en büyük hata: ntc.pwr.l298n.multiwatt-15) | 4,03756 V | 4,03756 V | 6,1·10^-13 | 0,001 | (V_S − V0_H)·R/(R + R_H) |
+| L298: dört yarım köprü (iki tam köprü), 10 Ω yükler, 5 V (VSS = VS), SENSE bacakları toprakta | 1 | 1 | out2 alçak (batan) (en büyük hata: ntc.pwr.l298n.multiwatt-15) | 0,904762 V | 0,904762 V | 4,8·10^-13 | 0,001 | V_S − (V_S − V0_L)·R/(R + R_L) |
+| L298: dört yarım köprü (iki tam köprü), 10 Ω yükler, 5 V (VSS = VS), SENSE bacakları toprakta | 1 | 1 | out3 yüksek (kaynak) (en büyük hata: ntc.pwr.l298n.multiwatt-15) | 4,03756 V | 4,03756 V | 6,1·10^-13 | 0,001 | (V_S − V0_H)·R/(R + R_H) |
+| L298: dört yarım köprü (iki tam köprü), 10 Ω yükler, 5 V (VSS = VS), SENSE bacakları toprakta | 1 | 1 | out4 alçak (batan) (en büyük hata: ntc.pwr.l298n.multiwatt-15) | 0,904762 V | 0,904762 V | 4,8·10^-13 | 0,001 | V_S − (V_S − V0_L)·R/(R + R_L) |
+| L298: dört yarım köprü (iki tam köprü), 10 Ω yükler, 5 V (VSS = VS), SENSE bacakları toprakta | 1 | 1 | out1 alçak (batan) (en büyük hata: ntc.pwr.l298n.multiwatt-15) | 0,904762 V | 0,904762 V | 4,8·10^-13 | 0,001 | V_S − (V_S − V0_L)·R/(R + R_L) |
+| L298: dört yarım köprü (iki tam köprü), 10 Ω yükler, 5 V (VSS = VS), SENSE bacakları toprakta | 1 | 1 | out2 yüksek (kaynak) (en büyük hata: ntc.pwr.l298n.multiwatt-15) | 4,03756 V | 4,03756 V | 6,1·10^-13 | 0,001 | (V_S − V0_H)·R/(R + R_H) |
+| L298: dört yarım köprü (iki tam köprü), 10 Ω yükler, 5 V (VSS = VS), SENSE bacakları toprakta | 1 | 1 | out3 alçak (batan) (en büyük hata: ntc.pwr.l298n.multiwatt-15) | 0,904762 V | 0,904762 V | 4,8·10^-13 | 0,001 | V_S − (V_S − V0_L)·R/(R + R_L) |
+| L298: dört yarım köprü (iki tam köprü), 10 Ω yükler, 5 V (VSS = VS), SENSE bacakları toprakta | 1 | 1 | out4 yüksek (kaynak) (en büyük hata: ntc.pwr.l298n.multiwatt-15) | 4,03756 V | 4,03756 V | 6,1·10^-13 | 0,001 | (V_S − V0_H)·R/(R + R_H) |
+| L298: dört yarım köprü (iki tam köprü), 10 Ω yükler, 5 V (VSS = VS), SENSE bacakları toprakta | 1 | 1 | out1 kapalı (EN = L) (en büyük hata: ntc.pwr.l298n.multiwatt-15) | 0 V | 0 V | 0 V (mutlak) | 1,0·10^-4 V | Yük akımı yok: çıkış yükün öbür ucunda |
+| L298: dört yarım köprü (iki tam köprü), 10 Ω yükler, 5 V (VSS = VS), SENSE bacakları toprakta | 1 | 1 | out2 kapalı (EN = L) (en büyük hata: ntc.pwr.l298n.multiwatt-15) | 5 V | 5 V | 5,0·10^-11 V (mutlak) | 1,0·10^-4 V | Yük akımı yok: çıkış yükün öbür ucunda |
+| L298: dört yarım köprü (iki tam köprü), 10 Ω yükler, 5 V (VSS = VS), SENSE bacakları toprakta | 1 | 1 | out3 kapalı (EN = L) (en büyük hata: ntc.pwr.l298n.multiwatt-15) | 0 V | 0 V | 0 V (mutlak) | 1,0·10^-4 V | Yük akımı yok: çıkış yükün öbür ucunda |
+| L298: dört yarım köprü (iki tam köprü), 10 Ω yükler, 5 V (VSS = VS), SENSE bacakları toprakta | 1 | 1 | out4 kapalı (EN = L) (en büyük hata: ntc.pwr.l298n.multiwatt-15) | 5 V | 5 V | 5,0·10^-11 V (mutlak) | 1,0·10^-4 V | Yük akımı yok: çıkış yükün öbür ucunda |
 | Darlington dizisi (7 kanal): 5 V lojik girişle 1 kΩ yük | 1 | 7 | Kesimdeki kanalın çıkışı (en büyük hata: ntc.pwr.uln2003a.soic-16) | 5 V | 5 V | 2,0·10^-9 | 1,0·10^-5 | yük direncinden akım akmaz: V+ |
 | Darlington dizisi (8 kanal): 5 V lojik girişle 1 kΩ yük | 2 | 16 | Kesimdeki kanalın çıkışı (en büyük hata: ntc.pwr.uln2803a.dip-18) | 5 V | 5 V | 2,0·10^-9 | 1,0·10^-5 | yük direncinden akım akmaz: V+ |
 | Analog anahtar (dörtlü): 10 kΩ yük, anahtarlar sırayla açık/kapalı | 5 | 20 | Yük gerilimi (anahtar kapalı) (en büyük hata: ntc.dig.74hc4066.dip-14) | 4,96524 V | 4,96524 V | 1,8·10^-16 | 1,0·10^-4 | V·R_yük/(R_yük + R_anahtar) |

@@ -14,7 +14,7 @@
       "connectivity": "pure conductor: internal connections only, no behaviour",
       "none": "not simulated: treated as an open circuit, with a warning",
       "origin": "\"family\": the binding was derived from the family of the part (expansion packages); the capability is that of the family model",
-      "partData": "\"unverified\": the values the model receives (gain, on-resistance, output voltage ...) come from a package whose technical data has not been compared with the makers' documents"
+      "partData": "\"unverified\": the values the model receives (gain, on-resistance, output voltage ...) come from a package whose technical data has not been compared with the makers' documents; \"datasheet\": a part-specific rule took the model's values from the manufacturer's datasheet (the binding note names the document and says whether the pin table was compared)"
     },
     "schematic": {
       "datasheet": "pin numbers compared with the manufacturer document",
@@ -64,9 +64,9 @@
         "components": 1690,
         "folder": "notreda-component-0.1.0",
         "model3dValidated": 1690,
-        "simulationSupported": 1088,
+        "simulationSupported": 1093,
         "simulationConnectivityOnly": 112,
-        "simulationFamilyModels": 1088,
+        "simulationFamilyModels": 1093,
         "schematicSymbols": 536,
         "schematicBlockSymbols": 1142,
         "pcbFootprints": 1678,
@@ -78,10 +78,10 @@
       }
     ],
     "model3dValidated": 1793,
-    "simulationSupported": 1168,
-    "simulationValidated": 1167,
+    "simulationSupported": 1173,
+    "simulationValidated": 1172,
     "simulationConnectivityOnly": 120,
-    "simulationFamilyModels": 1088,
+    "simulationFamilyModels": 1093,
     "simulationByFamily": {
       "adjustable-regulator": 10,
       "analog-switch": 17,
@@ -118,6 +118,9 @@
       "logic-registers": 2,
       "logic-shift-registers": 25,
       "mosfet": 88,
+      "motor-driver": 2,
+      "negative-adjustable-regulator": 1,
+      "negative-linear-regulator": 2,
       "opamp": 119,
       "optocoupler": 5,
       "oscillator": 6,
@@ -154,9 +157,9 @@
     "bySimulation": {
       "connectivity": 120,
       "experimental": 1,
-      "none": 505,
+      "none": 500,
       "validated-full": 147,
-      "validated-simplified": 1020
+      "validated-simplified": 1025
     },
     "bySchematic": {
       "datasheet": 21,
@@ -179,8 +182,8 @@
     "screensDrawn": 5,
     "screensNotDrawn": 1,
     "librariesOfTheModules": {
-      "simulationModels": 220,
-      "simulationModelsReady": 203,
+      "simulationModels": 223,
+      "simulationModelsReady": 207,
       "schematicSymbols": 120,
       "pcbFootprints": 47,
       "pcbFootprintsVerified": 42
@@ -81509,9 +81512,10 @@
       "role": "part",
       "support": {
         "model3d": "validated",
-        "simulation": "none",
+        "simulation": "validated-simplified",
         "schematic": "none",
-        "pcb": "verified"
+        "pcb": "verified",
+        "simulationData": "datasheet"
       },
       "model3d": {
         "status": "validated",
@@ -81520,7 +81524,18 @@
         "triangles": 627
       },
       "simulation": {
-        "status": "none"
+        "status": "validated-simplified",
+        "modelId": "l293d",
+        "domain": "analog",
+        "simulatedParameters": [],
+        "environmentInputs": [],
+        "origin": "family",
+        "family": "motor-driver",
+        "partData": "datasheet",
+        "note": {
+          "tr": "Parçaya özgü model: modelin değerleri üretici veri sayfasındandır (Texas Instruments L293x, SLRS008D). Bacak işlevleri bu belgenin bacak tablosuyla karşılaştırılmıştır. Genişleme paketinin diğer verileri (ölçüler) doğrulanmamıştır. Dört yarım H köprü, iç kenetleme diyotlarıyla; EN = H iken Y = A, EN = L iken çıkış kapalı. Dört toprak bacağı kılıfın içinde birleşiktir.",
+          "en": "Part-specific model: the model's values come from the manufacturer's datasheet (Texas Instruments L293x, SLRS008D). Pin functions were compared with the pin table of that document. The other data of the expansion package (dimensions) is not verified."
+        }
       },
       "schematic": {
         "status": "none"
@@ -81550,9 +81565,10 @@
       "role": "part",
       "support": {
         "model3d": "validated",
-        "simulation": "none",
+        "simulation": "validated-simplified",
         "schematic": "none",
-        "pcb": "unverified"
+        "pcb": "unverified",
+        "simulationData": "datasheet"
       },
       "model3d": {
         "status": "validated",
@@ -81561,7 +81577,18 @@
         "triangles": 430
       },
       "simulation": {
-        "status": "none"
+        "status": "validated-simplified",
+        "modelId": "l298",
+        "domain": "analog",
+        "simulatedParameters": [],
+        "environmentInputs": [],
+        "origin": "family",
+        "family": "motor-driver",
+        "partData": "datasheet",
+        "note": {
+          "tr": "Parçaya özgü model: modelin değerleri üretici veri sayfasındandır (STMicroelectronics L298, DS0218 Rev 5). Bacak işlevleri bu belgenin bacak tablosuyla karşılaştırılmıştır. Genişleme paketinin diğer verileri (ölçüler) doğrulanmamıştır. İki tam köprü; yük akımı SENSE A / SENSE B bacaklarından akar. Kenetleme diyodu yoktur: endüktif yükte dış diyotlar gerekir.",
+          "en": "Part-specific model: the model's values come from the manufacturer's datasheet (STMicroelectronics L298, DS0218 Rev 5). Pin functions were compared with the pin table of that document. The other data of the expansion package (dimensions) is not verified."
+        }
       },
       "schematic": {
         "status": "none"
@@ -81961,9 +81988,10 @@
       "role": "part",
       "support": {
         "model3d": "validated",
-        "simulation": "none",
+        "simulation": "validated-simplified",
         "schematic": "none",
-        "pcb": "unverified"
+        "pcb": "unverified",
+        "simulationData": "datasheet"
       },
       "model3d": {
         "status": "validated",
@@ -81972,7 +82000,20 @@
         "triangles": 159
       },
       "simulation": {
-        "status": "none"
+        "status": "validated-simplified",
+        "modelId": "negative-linear-regulator",
+        "domain": "analog",
+        "simulatedParameters": [
+          "vout"
+        ],
+        "environmentInputs": [],
+        "origin": "family",
+        "family": "negative-linear-regulator",
+        "partData": "datasheet",
+        "note": {
+          "tr": "Parçaya özgü model: modelin değerleri üretici veri sayfasındandır (STMicroelectronics L79L, DocID2511 Rev 19). Bacak numaraları bu belgeyle karşılaştırılamamıştır (bacak çizimi yalnızca resim olarak verilir); model bacakları işlev adlarıyla eşlenir. Genişleme paketinin diğer verileri (ölçüler) doğrulanmamıştır. Parça seriyi temsil eder: çıkış gerilimi seçilen tipe göre ayarlanır (−5, −8, −12, −15 V). Düşüm 1,7 V, durgun akım 6 mA (−12/−15 V türlerinde 6,5 mA), çıkış direnci −5 V türünün yük düzenlemesi sınırından.",
+          "en": "Part-specific model: the model's values come from the manufacturer's datasheet (STMicroelectronics L79L, DocID2511 Rev 19). Pin numbers could not be compared with that document (its pin drawing is an image only); model pins are matched by function name. The other data of the expansion package (dimensions) is not verified."
+        }
       },
       "schematic": {
         "status": "none"
@@ -82003,9 +82044,10 @@
       "role": "part",
       "support": {
         "model3d": "validated",
-        "simulation": "none",
+        "simulation": "validated-simplified",
         "schematic": "none",
-        "pcb": "verified"
+        "pcb": "verified",
+        "simulationData": "datasheet"
       },
       "model3d": {
         "status": "validated",
@@ -82014,7 +82056,20 @@
         "triangles": 208
       },
       "simulation": {
-        "status": "none"
+        "status": "validated-simplified",
+        "modelId": "negative-linear-regulator",
+        "domain": "analog",
+        "simulatedParameters": [
+          "vout"
+        ],
+        "environmentInputs": [],
+        "origin": "family",
+        "family": "negative-linear-regulator",
+        "partData": "datasheet",
+        "note": {
+          "tr": "Parçaya özgü model: modelin değerleri üretici veri sayfasındandır (STMicroelectronics L79, DS0428 Rev 24). Bacak numaraları bu belgeyle karşılaştırılamamıştır (bacak çizimi yalnızca resim olarak verilir); model bacakları işlev adlarıyla eşlenir. Genişleme paketinin diğer verileri (ölçüler) doğrulanmamıştır. Parça seriyi temsil eder: çıkış gerilimi seçilen tipe göre ayarlanır. Düşüm 1,4 V (−5 V türü; −8 … −15 V türlerinde 1,1 V), durgun akım 3 mA, çıkış direnci yük düzenlemesi sınırından.",
+          "en": "Part-specific model: the model's values come from the manufacturer's datasheet (STMicroelectronics L79, DS0428 Rev 24). Pin numbers could not be compared with that document (its pin drawing is an image only); model pins are matched by function name. The other data of the expansion package (dimensions) is not verified."
+        }
       },
       "schematic": {
         "status": "none"
@@ -83220,9 +83275,10 @@
       "role": "part",
       "support": {
         "model3d": "validated",
-        "simulation": "none",
+        "simulation": "validated-simplified",
         "schematic": "none",
-        "pcb": "verified"
+        "pcb": "verified",
+        "simulationData": "datasheet"
       },
       "model3d": {
         "status": "validated",
@@ -83231,7 +83287,18 @@
         "triangles": 201
       },
       "simulation": {
-        "status": "none"
+        "status": "validated-simplified",
+        "modelId": "negative-adjustable-regulator",
+        "domain": "analog",
+        "simulatedParameters": [],
+        "environmentInputs": [],
+        "origin": "family",
+        "family": "negative-adjustable-regulator",
+        "partData": "datasheet",
+        "note": {
+          "tr": "Parçaya özgü model: modelin değerleri üretici veri sayfasındandır (Texas Instruments LM337, SLVS047L). Bacak işlevleri bu belgenin bacak tablosuyla karşılaştırılmıştır. Genişleme paketinin diğer verileri (ölçüler) doğrulanmamıştır. Çıkış gerilimi dış bölücüyle ayarlanır: V_çıkış = −1,25 V·(1 + R2/R1) − I_ayar·R2.",
+          "en": "Part-specific model: the model's values come from the manufacturer's datasheet (Texas Instruments LM337, SLVS047L). Pin functions were compared with the pin table of that document. The other data of the expansion package (dimensions) is not verified."
+        }
       },
       "schematic": {
         "status": "none"

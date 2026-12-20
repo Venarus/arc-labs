@@ -164,6 +164,7 @@ export const en: MessageShape<Messages> = {
       simulationSimplified: 'validated, simplified model',
       simulationExperimental: 'experimental model; results not validated',
       simulationDataUnverified: 'simulated with the validated model of its family; the values of the part itself are not verified against the manufacturer document',
+      simulationDatasheetModel: 'simulated with a validated part-specific model; the model values were taken from the manufacturer datasheet (the document is named in the note of the detail card)',
       simulationConnectivity: 'conductor only: connects, has no behaviour of its own',
       simulationNone: 'no model; left out of the simulation with a warning',
       schematicDatasheet: 'symbol compared with the manufacturer document',

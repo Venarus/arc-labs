@@ -38,6 +38,13 @@ export interface FamilyDerivation {
   /** Family the part was recognised as: "bjt", "logic-gate", "linear-regulator" ... */
   family: string;
   simulation: SimulationBinding;
+  /**
+   * Where the values the model receives come from. "package": the package's own (unverified) data,
+   * the usual case of a family binding. "datasheet": a part-specific rule whose model values were
+   * taken from the manufacturer's datasheet (see the binding's note for the document and for what was
+   * and was not compared).
+   */
+  partData: 'package' | 'datasheet';
   /** Parameters the family adds to the part: the state of a control, the selectable value of a series part. */
   addedParameters: ElectricalParameter[];
   /** Characteristic values of the part the user may edit because the part stands for a series. */
@@ -59,6 +66,24 @@ const UNVERIFIED: LocalizedNote = {
 
 function note(detail?: string): LocalizedNote {
   return detail ? { tr: `${UNVERIFIED.tr} ${detail}`, en: UNVERIFIED.en as string } : UNVERIFIED;
+}
+
+/**
+ * Note of a part-specific rule whose model values come from the manufacturer's datasheet. States the
+ * document, whether the pin mapping was compared with it, and that the rest of the package's data
+ * (dimensions, other values) is still unverified.
+ */
+function datasheetNote(source: string, pinoutVerified: boolean, detail?: string): LocalizedNote {
+  const pins = pinoutVerified
+    ? 'Bacak işlevleri bu belgenin bacak tablosuyla karşılaştırılmıştır.'
+    : 'Bacak numaraları bu belgeyle karşılaştırılamamıştır (bacak çizimi yalnızca resim olarak verilir); model bacakları işlev adlarıyla eşlenir.';
+  const pinsEn = pinoutVerified
+    ? 'Pin functions were compared with the pin table of that document.'
+    : 'Pin numbers could not be compared with that document (its pin drawing is an image only); model pins are matched by function name.';
+  return {
+    tr: `Parçaya özgü model: modelin değerleri üretici veri sayfasındandır (${source}). ${pins} Genişleme paketinin diğer verileri (ölçüler) doğrulanmamıştır.${detail ? ` ${detail}` : ''}`,
+    en: `Part-specific model: the model's values come from the manufacturer's datasheet (${source}). ${pinsEn} The other data of the expansion package (dimensions) is not verified.`,
+  };
 }
 
 /* ------------------------------------------------------------------ the part as the rules see it */
@@ -132,6 +157,11 @@ interface Draft {
   promote?: string[];
   /** The part gives light: the LED material of its model shines (see `lightEmitters`). */
   light?: boolean;
+  /**
+   * A part-specific rule: the model's values come from this manufacturer document, not from the
+   * package. `pinoutVerified` says whether the pin table of the document was compared.
+   */
+  datasheet?: { source: string; pinoutVerified: boolean };
 }
 
 type RuleResult = Draft | 'connectivity' | null;
@@ -722,9 +752,18 @@ const regulators: Rule = (part): RuleResult => {
     const adjustable = adjust !== undefined && (voltage === undefined || part.has('vout_min') || /ADJ/.test(part.number));
     if (adjustable && adjust !== undefined) {
       // The smallest output voltage is the reference between output and adjust pin. A negative
-      // regulator (LM337) regulates below ground: the family model does not describe it.
+      // regulator regulates below ground: only the LM337, whose datasheet was read, has a model.
       const reference = part.value('vout_min') ?? 1.25;
-      if (reference <= 0 || (part.value('vout_max') ?? 1) <= 0 || /negative/.test(part.title)) return null;
+      if (reference <= 0 || (part.value('vout_max') ?? 1) <= 0 || /negative/.test(part.title)) {
+        if (!/^LM337/.test(part.number)) return null;
+        return {
+          family: 'negative-adjustable-regulator',
+          modelId: 'negative-adjustable-regulator',
+          pinMap: { adj: adjust, out: outputPin, in: input },
+          detail: 'Çıkış gerilimi dış bölücüyle ayarlanır: V_çıkış = −1,25 V·(1 + R2/R1) − I_ayar·R2.',
+          datasheet: { source: 'Texas Instruments LM337, SLVS047L', pinoutVerified: true },
+        };
+      }
       return {
         family: 'adjustable-regulator',
         modelId: 'adjustable-regulator',
@@ -736,7 +775,29 @@ const regulators: Rule = (part): RuleResult => {
     }
     const ground = part.anyPin('GND', 'VSS', 'GND/ADJ', 'ADJ/GND');
     if (ground === undefined) return null;
-    if (voltage !== undefined && voltage <= 0) return null; // negative regulators have no model
+    if (voltage !== undefined && voltage <= 0) {
+      // Negative fixed regulators: the ST L79 (1.5 A) and L79L (100 mA) series, whose datasheets were
+      // read. The part stands for its series: the output voltage stays selectable. Others have no model.
+      if (voltage === 0 || !part.has('vout')) return null;
+      const small = /^L79L/.test(part.number);
+      if (!small && !/^L79/.test(part.number)) return null;
+      return {
+        family: 'negative-linear-regulator',
+        modelId: 'negative-linear-regulator',
+        pinMap: { gnd: ground, in: input, out: outputPin },
+        parameters: { vout: 'outputVoltage' },
+        promote: ['vout'],
+        // L79L05: V_d 1,7 V (tipik), I_d ≤ 6 mA, yük düzenlemesi ≤ 60 mV (1 … 100 mA) → ≤ 0,61 Ω.
+        // L7905: V_d 1,4 V (tipik, 1 A), I_d 3 mA, yük düzenlemesi ≤ 100 mV (5 mA … 1,5 A) → ≤ 0,067 Ω.
+        fixed: small ? { dropoutVoltage: 1.7, quiescentCurrent: 6e-3, outputResistance: 0.61 } : { dropoutVoltage: 1.4, quiescentCurrent: 3e-3, outputResistance: 0.067 },
+        detail: small
+          ? 'Parça seriyi temsil eder: çıkış gerilimi seçilen tipe göre ayarlanır (−5, −8, −12, −15 V). Düşüm 1,7 V, durgun akım 6 mA (−12/−15 V türlerinde 6,5 mA), çıkış direnci −5 V türünün yük düzenlemesi sınırından.'
+          : 'Parça seriyi temsil eder: çıkış gerilimi seçilen tipe göre ayarlanır. Düşüm 1,4 V (−5 V türü; −8 … −15 V türlerinde 1,1 V), durgun akım 3 mA, çıkış direnci yük düzenlemesi sınırından.',
+        datasheet: small
+          ? { source: 'STMicroelectronics L79L, DocID2511 Rev 19', pinoutVerified: false }
+          : { source: 'STMicroelectronics L79, DS0428 Rev 24', pinoutVerified: false },
+      };
+    }
     // A series part without a stated voltage (LM2940, MIC29150 ...): the user chooses the type; 5 V is the start value.
     const assumed = voltage === undefined;
     const output = voltage ?? 5;
@@ -822,6 +883,47 @@ const regulators: Rule = (part): RuleResult => {
     return { family: 'darlington-array', modelId: channels === 7 ? 'uln2003a' : 'uln2803a', pinMap, ...(limits ? { ratings: limits } : {}) };
   }
 
+  return null;
+};
+
+/* ------------------------------------------------------------------ motor driver ICs */
+
+/**
+ * Motor driver ICs with a part-specific model whose values come from the manufacturer's datasheet:
+ * the L293D (TI SLRS008D) and the L298 (ST DS0218). Recognised by part number AND by the complete set
+ * of pin names; any other part of the group (DRV8833, SN754410, L9110S ...) keeps no model until its
+ * own datasheet has been read.
+ */
+const motorDrivers: Rule = (part): RuleResult => {
+  if (part.group !== 'motor-driver-ics') return null;
+  if (/^L293D(NE|N)?$/.test(part.number)) {
+    const pinMap = byName(part, {
+      en12: '1,2EN', in1: '1A', out1: '1Y', gnd1: 'GND_4', gnd2: 'GND_5', out2: '2Y', in2: '2A', vcc2: 'VCC2',
+      en34: '3,4EN', in3: '3A', out3: '3Y', gnd3: 'GND_12', gnd4: 'GND_13', out4: '4Y', in4: '4A', vcc1: 'VCC1',
+    });
+    if (!pinMap) return null;
+    return {
+      family: 'motor-driver',
+      modelId: 'l293d',
+      pinMap,
+      detail: 'Dört yarım H köprü, iç kenetleme diyotlarıyla; EN = H iken Y = A, EN = L iken çıkış kapalı. Dört toprak bacağı kılıfın içinde birleşiktir.',
+      datasheet: { source: 'Texas Instruments L293x, SLRS008D', pinoutVerified: true },
+    };
+  }
+  if (/^L298(N|HN|P)?$/.test(part.number)) {
+    const pinMap = byName(part, {
+      sensea: 'SENSE_A', out1: 'OUT1', out2: 'OUT2', vs: 'VS', in1: 'IN1', ena: 'EN_A', in2: 'IN2', gnd: 'GND',
+      vss: 'VSS', in3: 'IN3', enb: 'EN_B', in4: 'IN4', out3: 'OUT3', out4: 'OUT4', senseb: 'SENSE_B',
+    });
+    if (!pinMap) return null;
+    return {
+      family: 'motor-driver',
+      modelId: 'l298',
+      pinMap,
+      detail: 'İki tam köprü; yük akımı SENSE A / SENSE B bacaklarından akar. Kenetleme diyodu yoktur: endüktif yükte dış diyotlar gerekir.',
+      datasheet: { source: 'STMicroelectronics L298, DS0218 Rev 5', pinoutVerified: true },
+    };
+  }
   return null;
 };
 
@@ -1169,11 +1271,11 @@ function validate(part: Part, draft: Draft, model: FamilyModelInfo): void {
  */
 export function deriveExpansionSimulation(definition: ComponentDefinition, models: FamilyModelLookup): FamilyDerivation | null {
   const part = new Part(definition);
-  const rules: Rule[] = [passives, diodes, transistors, amplifiers, regulators, logic(models), electromechanical];
+  const rules: Rule[] = [passives, diodes, transistors, amplifiers, regulators, motorDrivers, logic(models), electromechanical];
   for (const rule of rules) {
     const draft = rule(part);
     if (draft === null) continue;
-    if (draft === 'connectivity') return { family: 'connector', simulation: { kind: 'connectivity' }, addedParameters: [], promotedParameters: [], lightEmitters: [] };
+    if (draft === 'connectivity') return { family: 'connector', simulation: { kind: 'connectivity' }, partData: 'package', addedParameters: [], promotedParameters: [], lightEmitters: [] };
     const model = models(draft.modelId);
     if (!model) throw new FamilyRuleError(`${definition.id}: the simulation model "${draft.modelId}" does not exist`);
     validate(part, draft, model);
@@ -1187,9 +1289,9 @@ export function deriveExpansionSimulation(definition: ComponentDefinition, model
       ...(draft.fixed && Object.keys(draft.fixed).length > 0 ? { fixed: draft.fixed } : {}),
       ...(draft.environment ? { environment: draft.environment } : {}),
       ...(draft.ratings ? { ratings: draft.ratings } : {}),
-      note: note(draft.detail),
+      note: draft.datasheet ? datasheetNote(draft.datasheet.source, draft.datasheet.pinoutVerified, draft.detail) : note(draft.detail),
     };
-    return { family: draft.family, simulation, addedParameters: draft.add ?? [], promotedParameters: draft.promote ?? [], lightEmitters: draft.light ? lightEmitters(part) : [] };
+    return { family: draft.family, simulation, partData: draft.datasheet ? 'datasheet' : 'package', addedParameters: draft.add ?? [], promotedParameters: draft.promote ?? [], lightEmitters: draft.light ? lightEmitters(part) : [] };
   }
   return null;
 }

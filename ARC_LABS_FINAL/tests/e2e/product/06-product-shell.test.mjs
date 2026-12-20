@@ -143,12 +143,13 @@ test('lists the 1793 real components with search, categories and capability indi
   await page.click(byId('library-details-photoresistor-gl5528'));
   await page.fill(byId('library-search'), '');
 
-  // Filter by use: 1288 components take part in a simulation. Core library: 79 validated models,
+  // Filter by use: 1293 components take part in a simulation. Core library: 79 validated models,
   // 1 experimental, 8 conductors. Expansion package: 1088 parts simulated by the model of their
-  // family, 112 conductors (connectors, headers, terminal blocks). 1745 have a footprint: 67 of the
+  // family, 5 by part-specific models with datasheet values (L293D, L298N, L79xx, L79Lxx, LM337),
+  // 112 conductors (connectors, headers, terminal blocks). 1745 have a footprint: 67 of the
   // core library, 1678 of the package.
   await page.click(byId('library-filter-simulation'));
-  assert.equal(await text(page, 'library-result-count'), '1288 bileşen');
+  assert.equal(await text(page, 'library-result-count'), '1293 bileşen');
   await page.click(byId('library-filter-pcb'));
   assert.equal(await text(page, 'library-result-count'), '1745 bileşen');
   // A long result is shown a page at a time: no category renders more than its first page of rows.

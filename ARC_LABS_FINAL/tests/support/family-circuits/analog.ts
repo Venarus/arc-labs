@@ -223,6 +223,151 @@ const adjustableRegulator: FamilyRecipe = {
   },
 };
 
+/* ------------------------------------------------------------------ negative regulators */
+
+/**
+ * The bench supply is positive only: the regulator's ground goes to its positive terminal and its
+ * input to the negative one, so that the input is negative with respect to the regulator's ground.
+ */
+const negativeRegulator: FamilyRecipe = {
+  circuit: 'Negatif doğrusal düzenleyici: düzenleme ve düşüm bölgesi, 1 kΩ yük (GND kaynağın + ucunda)',
+  async run(part, recorder) {
+    const load = 1e3;
+    const probe = await Bench.create(part, { supply: 5 });
+    const output = Math.abs(probe.number('outputVoltage'));
+    const dropout = probe.number('dropoutVoltage');
+    const resistance = probe.number('outputResistance');
+    const cases = [
+      { label: 'Çıkış gerilimi (düzenleme)', input: Math.min(30, output + dropout + 3), level: (input: number): number => Math.min(output, input - dropout) },
+      { label: 'Çıkış gerilimi (düşüm bölgesi)', input: output + dropout / 2, level: (input: number): number => input - dropout },
+    ];
+    for (const entry of cases) {
+      const bench = await Bench.create(part, { supply: entry.input });
+      bench.wire(bench.pin('gnd'), bench.high);
+      bench.wire(bench.pin('in'), bench.low);
+      bench.resistor(bench.pin('out'), bench.pin('gnd'), load);
+      const run = await bench.dc();
+      const input = run.voltageBetween(bench.pin('gnd'), bench.pin('in'));
+      recorder.check({ circuit: this.circuit, quantity: entry.label, unit: 'V', reference: '−min(|V_ayar|, |V_giriş| − V_düşüm)·R_yük/(R_yük + R_çıkış)', part: part.id, expected: (-entry.level(input) * load) / (load + resistance), actual: run.voltageBetween(bench.pin('out'), bench.pin('gnd')), tolerance: 1e-4 });
+    }
+  },
+};
+
+const negativeAdjustableRegulator: FamilyRecipe = {
+  circuit: 'Negatif ayarlı düzenleyici: 120 Ω / 360 Ω bölücü (toprak kaynağın + ucunda)',
+  async run(part, recorder) {
+    const upper = 120;
+    const lower = 360;
+    const bench = await Bench.create(part, { supply: 12 });
+    bench.wire(bench.pin('in'), bench.low);
+    bench.resistor(bench.pin('out'), bench.pin('adj'), upper);
+    bench.resistor(bench.pin('adj'), bench.high, lower);
+    const run = await bench.dc();
+    const reference = (bench.number('referenceVoltage') * upper) / (upper + bench.number('outputResistance'));
+    const expected = -(reference * (1 + lower / upper) + bench.number('adjustCurrent') * lower);
+    expect(12 + expected, `${part.id}: headroom`).toBeGreaterThan(bench.number('dropoutVoltage'));
+    recorder.check({ circuit: this.circuit, quantity: 'Çıkış gerilimi', unit: 'V', reference: '−V_ref·(1 + R2/R1) − I_ayar·R2', part: part.id, expected, actual: run.voltageBetween(bench.pin('out'), bench.high), tolerance: 1e-4 });
+  },
+};
+
+/* ------------------------------------------------------------------ motor drivers */
+
+/**
+ * Half-bridge driver ICs: every channel is driven high into a 10 Ω load to ground and low into a
+ * 10 Ω load to the supply, then the other way round; with the enables low every output is off.
+ * One 5 V bench supply feeds the logic and the output stage (both datasheets allow it).
+ * The expectations use the output-stage law of the model with the values of the binding:
+ * source V_OUT = (V_S − V0_H)·R/(R + R_H), sink V_OUT = V_S − (V_S − V0_L)·R/(R + R_L).
+ */
+function motorDriver(options: {
+  title: string;
+  logic: string;
+  supply: string;
+  grounds: readonly string[];
+  senses?: readonly string[];
+  enables: readonly string[];
+  channels: readonly { input: string; output: string }[];
+  stage(bench: Bench): { sourceDrop: number; sourceResistance: number; sinkDrop: number; sinkResistance: number };
+}): FamilyRecipe {
+  return {
+    circuit: options.title,
+    async run(part, recorder) {
+      const load = 10;
+      for (const [phase, enabled] of [[0, true], [1, true], [0, false]] as const) {
+        const bench = await Bench.create(part, { supply: 5 });
+        bench.wire(bench.pin(options.logic), bench.high);
+        bench.wire(bench.pin(options.supply), bench.high);
+        // One ground pin is enough where the package joins them; every sense pin returns to ground.
+        bench.wire(bench.pin(options.grounds[0] as string), bench.low);
+        for (const sense of options.senses ?? []) bench.wire(bench.pin(sense), bench.low);
+        for (const enable of options.enables) bench.wire(bench.pin(enable), enabled ? bench.high : bench.low);
+        const highs: boolean[] = [];
+        options.channels.forEach((channel, index) => {
+          const high = (index + phase) % 2 === 0;
+          bench.wire(bench.pin(channel.input), high ? bench.high : bench.low);
+          bench.resistor(bench.pin(channel.output), high ? bench.low : bench.high, load);
+          highs.push(high);
+        });
+        const run = await bench.dc();
+        const stage = options.stage(bench);
+        const supply = run.voltageBetween(bench.high, bench.low);
+        options.channels.forEach((channel, index) => {
+          const high = highs[index] as boolean;
+          const actual = run.voltageBetween(bench.pin(channel.output), bench.low);
+          if (!enabled) {
+            // Off: no current in the load, the output sits at the far end of its resistor.
+            recorder.check({ circuit: this.circuit, quantity: `${channel.output} kapalı (EN = L)`, unit: 'V', reference: 'Yük akımı yok: çıkış yükün öbür ucunda', part: part.id, expected: high ? 0 : supply, actual, tolerance: 1e-4, absolute: true });
+            return;
+          }
+          const expected = high
+            ? ((supply - stage.sourceDrop) * load) / (load + stage.sourceResistance)
+            : supply - ((supply - stage.sinkDrop) * load) / (load + stage.sinkResistance);
+          recorder.check({ circuit: this.circuit, quantity: `${channel.output} ${high ? 'yüksek (kaynak)' : 'alçak (batan)'}`, unit: 'V', reference: high ? '(V_S − V0_H)·R/(R + R_H)' : 'V_S − (V_S − V0_L)·R/(R + R_L)', part: part.id, expected, actual, tolerance: 1e-3 });
+        });
+      }
+    },
+  };
+}
+
+const l293d = motorDriver({
+  title: 'L293D: dört yarım köprü, 10 Ω yükler, 5 V (VCC1 = VCC2)',
+  logic: 'vcc1',
+  supply: 'vcc2',
+  grounds: ['gnd1', 'gnd2', 'gnd3', 'gnd4'],
+  enables: ['en12', 'en34'],
+  channels: [
+    { input: 'in1', output: 'out1' },
+    { input: 'in2', output: 'out2' },
+    { input: 'in3', output: 'out3' },
+    { input: 'in4', output: 'out4' },
+  ],
+  stage(bench) {
+    const resistance = bench.number('outputResistance');
+    const test = bench.number('saturationTestCurrent');
+    return { sourceDrop: bench.number('sourceSaturationVoltage') - resistance * test, sourceResistance: resistance, sinkDrop: bench.number('sinkSaturationVoltage') - resistance * test, sinkResistance: resistance };
+  },
+});
+
+const l298 = motorDriver({
+  title: 'L298: dört yarım köprü (iki tam köprü), 10 Ω yükler, 5 V (VSS = VS), SENSE bacakları toprakta',
+  logic: 'vss',
+  supply: 'vs',
+  grounds: ['gnd'],
+  senses: ['sensea', 'senseb'],
+  enables: ['ena', 'enb'],
+  channels: [
+    { input: 'in1', output: 'out1' },
+    { input: 'in2', output: 'out2' },
+    { input: 'in3', output: 'out3' },
+    { input: 'in4', output: 'out4' },
+  ],
+  stage(bench) {
+    const source = bench.number('sourceSaturationVoltage2A') - bench.number('sourceSaturationVoltage1A');
+    const sink = bench.number('sinkSaturationVoltage2A') - bench.number('sinkSaturationVoltage1A');
+    return { sourceDrop: bench.number('sourceSaturationVoltage1A') - source, sourceResistance: source, sinkDrop: bench.number('sinkSaturationVoltage1A') - sink, sinkResistance: sink };
+  },
+});
+
 /* ------------------------------------------------------------------ Darlington arrays */
 
 function darlingtonArray(channels: number): FamilyRecipe {
@@ -542,6 +687,10 @@ export const ANALOG_RECIPES: Readonly<Record<string, FamilyRecipe>> = {
   'instrumentation-amplifier': instrumentation,
   'linear-regulator': linearRegulator,
   'adjustable-regulator': adjustableRegulator,
+  'negative-linear-regulator': negativeRegulator,
+  'negative-adjustable-regulator': negativeAdjustableRegulator,
+  l293d,
+  l298,
   uln2003a: darlingtonArray(7),
   uln2803a: darlingtonArray(8),
   'analog-switch-quad': analogSwitch,

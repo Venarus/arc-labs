@@ -144,6 +144,8 @@ Kurallar ve paketin yapısı: [packages/components/EXPANSION_PACKAGES.md](packag
 | [SECURITY_REPORT.md](SECURITY_REPORT.md) · [LICENSE_NOTICES.md](LICENSE_NOTICES.md) | Güvenlik, gizlilik, lisanslar |
 | [KNOWN_LIMITATIONS.md](KNOWN_LIMITATIONS.md) · [RELEASE_NOTES.md](RELEASE_NOTES.md) | Sınırlamalar, sürüm notları |
 | [SISTEM_IYILESTIRME_RAPORU.md](SISTEM_IYILESTIRME_RAPORU.md) | 0.12.0: sistem geneli iyileştirmenin sonuç raporu (denetim, düzeltmeler, ölçümler, kalan sınırlar) |
+| [DEVELOPMENT_AUDIT.md](DEVELOPMENT_AUDIT.md) · [DEVELOPMENT_CHANGELOG.md](DEVELOPMENT_CHANGELOG.md) | 0.12.0 sonrası mühendislik geliştirme programı: denetim, plan ve yayımlanmamış değişiklikler |
+| [inventory/](inventory/README.md) | 1.793 bileşenin geliştirme envanteri (`npm run inventory`): kanıta dayalı durum, eksikler, kaynak belgeler, parça incelemeleri |
 | [education/README.md](education/README.md) · [education/SOURCES.md](education/SOURCES.md) | Devre Kütüphanesi: yapı, yeni devre ekleme, doğrulama; kaynaklar ve özgünlük |
 | [docs/KULLANIM_KILAVUZU.md](docs/KULLANIM_KILAVUZU.md) · [docs/GELISTIRICI_KILAVUZU.md](docs/GELISTIRICI_KILAVUZU.md) | Kullanıcı ve geliştirici kılavuzları |
 

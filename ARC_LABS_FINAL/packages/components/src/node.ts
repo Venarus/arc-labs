@@ -53,6 +53,12 @@ export interface NodeExpansionPackage {
   /** Component ID -> family its simulation binding was derived from ("bjt", "logic-gate" ...). */
   families: Map<string, string>;
   /**
+   * Component ID -> where the values of its derived binding come from: "datasheet" for a
+   * part-specific rule whose model values were read from the manufacturer's datasheet, "package"
+   * for a family binding fed with the package's unverified data (expansions/families.ts).
+   */
+  partData: Map<string, 'package' | 'datasheet'>;
+  /**
    * What had to be corrected in the definitions of the package while they were read
    * (expansions/corrections.ts). Filled as definitions are read through `loader`.
    */
@@ -104,10 +110,11 @@ async function applyFamilies(
   loader: ResourceLoader,
   bindings: Map<string, ComponentBinding>,
   models: FamilyModelLookup,
-): Promise<{ loader: ResourceLoader; families: Map<string, string> }> {
+): Promise<{ loader: ResourceLoader; families: Map<string, string>; partData: Map<string, 'package' | 'datasheet'> }> {
   const catalog = (await loader.readJson(EXPANSION_FILES.catalog)) as { components?: { id: string; assets?: { metadata?: string } }[] };
   const entries = (catalog.components ?? []).filter((entry) => typeof entry.assets?.metadata === 'string');
   const families = new Map<string, string>();
+  const partData = new Map<string, 'package' | 'datasheet'>();
   const patched = new Map<string, ComponentDefinition>();
   for (let start = 0; start < entries.length; start += FAMILY_BATCH) {
     await Promise.all(
@@ -121,6 +128,7 @@ async function applyFamilies(
         if (!derivation) return;
         bindings.set(entry.id, { ...binding, simulation: derivation.simulation });
         families.set(entry.id, derivation.family);
+        partData.set(entry.id, derivation.partData);
         const extended = withFamilyParameters(definition, derivation);
         if (extended !== definition) patched.set(path, extended);
       }),
@@ -128,6 +136,7 @@ async function applyFamilies(
   }
   return {
     families,
+    partData,
     loader: {
       ...loader,
       async readJson(relativePath: string): Promise<unknown> {
@@ -162,7 +171,9 @@ export async function loadExpansionPackages(packageRoot: string, options: Expans
     const corrections: DefinitionCorrection[] = [];
     const loader = correctingLoader(files, metadataPaths, corrections);
     const bindingMap = readExpansionBindings(bindings);
-    const derived = options.models ? await applyFamilies(loader, bindingMap, options.models) : { loader, families: new Map<string, string>() };
+    const derived = options.models
+      ? await applyFamilies(loader, bindingMap, options.models)
+      : { loader, families: new Map<string, string>(), partData: new Map<string, 'package' | 'datasheet'>() };
     packages.push({
       folder: entry.name,
       directory,
@@ -171,6 +182,7 @@ export async function loadExpansionPackages(packageRoot: string, options: Expans
       bindings: bindingMap,
       footprints: readExpansionFootprints(footprints),
       families: derived.families,
+      partData: derived.partData,
       corrections,
     });
   }

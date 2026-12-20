@@ -10,8 +10,8 @@ contact sizes), `COMPONENT_INVENTORY.csv`; cited documents: `DATASHEET_REFERENCE
 | Status | core | expansion:notreda-component-0.1.0 | Total |
 | --- | ---: | ---: | ---: |
 | NOT_STARTED | 0 | 0 | 0 |
-| IN_PROGRESS | 0 | 0 | 0 |
-| MODEL_CREATED | 15 | 489 | 504 |
+| IN_PROGRESS | 0 | 5 | 5 |
+| MODEL_CREATED | 15 | 484 | 499 |
 | ELECTRICAL_MODEL_CREATED | 21 | 0 | 21 |
 | INTEGRATION_TESTED | 34 | 1201 | 1235 |
 | DATASHEET_VERIFIED | 12 | 0 | 12 |
@@ -26,10 +26,10 @@ contact sizes), `COMPONENT_INVENTORY.csv`; cited documents: `DATASHEET_REFERENCE
 | Blender source (.blend) | absent | 1690 |
 | Simulation | connectivity | 120 |
 | Simulation | experimental | 1 |
-| Simulation | none | 504 |
+| Simulation | none | 499 |
 | Simulation | not-applicable | 1 |
 | Simulation | validated-full | 147 |
-| Simulation | validated-simplified | 1020 |
+| Simulation | validated-simplified | 1025 |
 | Simulation | family model with unverified part data | 1088 |
 | Schematic symbol | datasheet | 21 |
 | Schematic symbol | generated-block | 1156 |
@@ -59,19 +59,27 @@ contact sizes), `COMPONENT_INVENTORY.csv`; cited documents: `DATASHEET_REFERENCE
 | Gap | Components |
 | --- | ---: |
 | electrical data not verified | 1234 |
-| pin mapping not compared with a manufacturer document | 1207 |
-| no simulation model | 504 |
+| pin mapping not compared with a manufacturer document | 1209 |
+| no simulation model | 499 |
 | no PCB footprint | 21 |
+| schematic symbol generated-block | 6 |
 | schematic symbol unverified | 5 |
 | schematic symbol generic | 3 |
-| schematic symbol generated-block | 3 |
+| dimensions nominal-generic | 3 |
 | simulation model not validated with verified part data | 1 |
+| footprint unverified | 1 |
 
-## Components reviewed in the development programme (0)
+## Components reviewed in the development programme (5)
 
-None yet.
+| Component | Date | Scope | Status | Remaining gaps |
+| --- | --- | --- | --- | --- |
+| ntc.pwr.l293d.dip-16 | 2026-12-20 | pinout, electrical-model, simulation-binding | IN_PROGRESS | dimensions nominal-generic; schematic symbol generated-block (not datasheet-verified) |
+| ntc.pwr.l298n.multiwatt-15 | 2026-12-20 | pinout, electrical-model, simulation-binding | IN_PROGRESS | dimensions nominal-generic; schematic symbol generated-block (not datasheet-verified); footprint unverified |
+| ntc.pwr.l79lxx.to-92 | 2026-12-20 | electrical-model, simulation-binding | IN_PROGRESS | pin mapping not compared with a manufacturer document (requires-validation) |
+| ntc.pwr.l79xx.to-220 | 2026-12-20 | electrical-model, simulation-binding | IN_PROGRESS | pin mapping not compared with a manufacturer document (requires-validation) |
+| ntc.pwr.lm337.to-220 | 2026-12-20 | pinout, electrical-model, simulation-binding | IN_PROGRESS | dimensions nominal-generic; schematic symbol generated-block (not datasheet-verified) |
 
-## Components without a simulation model (504)
+## Components without a simulation model (499)
 
 | Group | Components |
 | --- | ---: |
@@ -103,13 +111,11 @@ None yet.
 | sensor | 5 |
 | dual-transistors | 5 |
 | multimeters | 5 |
-| motor-driver-ics | 5 |
 | hall-effect-sensors | 5 |
 | interface-modules | 5 |
 | current-sense-ics | 4 |
 | digital-potentiometers | 4 |
 | single-board-computers | 4 |
-| linear-regulators | 4 |
 | battery-charger-ics | 4 |
 | light-sensors | 4 |
 | stepper-motors | 3 |
@@ -119,6 +125,7 @@ None yet.
 | panel-meters | 3 |
 | oscilloscopes | 3 |
 | microprocessors | 3 |
+| motor-driver-ics | 3 |
 | humidity-sensors | 3 |
 | real-time-clock-modules | 3 |
 | optical-sensors | 3 |
@@ -171,6 +178,7 @@ None yet.
 | common-mode-chokes | 1 |
 | photoresistors | 1 |
 | ac-dc-power-modules | 1 |
+| linear-regulators | 1 |
 | off-line-switchers | 1 |
 | signal-generator-modules | 1 |
 | magnetometers | 1 |

@@ -48,8 +48,12 @@ export function describeCapabilities(support: ComponentSupport | undefined, role
 
   let simulation: CapabilityInfo;
   // A part of a package with unverified data is simulated by the model of its family with the values
-  // the package gives: the model is validated, the values of this part are not.
-  if (pinsUnverified && (support.simulation === 'validated-full' || support.simulation === 'validated-simplified')) {
+  // the package gives: the model is validated, the values of this part are not - unless a part-specific
+  // model took its values from the manufacturer's datasheet (the detail card names the document).
+  const simulationValidated = support.simulation === 'validated-full' || support.simulation === 'validated-simplified';
+  if (pinsUnverified && simulationValidated && support.simulationData === 'datasheet') {
+    simulation = { id: 'simulation', level: 'full', note: 'simulationDatasheetModel' };
+  } else if (pinsUnverified && simulationValidated) {
     simulation = { id: 'simulation', level: 'partial', note: 'simulationDataUnverified' };
   } else if (support.simulation === 'validated-full') simulation = { id: 'simulation', level: 'full', note: 'simulationFull' };
   else if (support.simulation === 'validated-simplified') simulation = { id: 'simulation', level: 'full', note: 'simulationSimplified' };

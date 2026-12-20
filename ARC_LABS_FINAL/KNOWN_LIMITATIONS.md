@@ -69,10 +69,20 @@ maddelerin çoğu **genişleme paketinin bileşenleri** içindir. Sayıların ka
     matrisi (`partData: unverified`) bunu söyler. Doğrulanan, modelin ve bağlamanın (bacak eşlemesi,
     parametreler) tutarlılığıdır: 1.088 parçanın her biri ailesinin referans devresinde çözülür
     (2.122 ölçüm, `ACCURACY_REPORT.md`).
-  - **490 parça simüle edilmez** (açık devre sayılır ve tanılamada adıyla bildirilir):
+  - **Geliştirme (0.12.0 sonrası, yayımlanmamış): beş parça veri sayfasına dayalı parçaya özgü
+    modelle simüle edilir** (`DEVELOPMENT_CHANGELOG.md`): L293D (TI SLRS008D), L298N (ST DS0218),
+    L79xx (ST DS0428), L79Lxx (ST DocID2511) ve LM337 (TI SLVS047L). Modelin değerleri bu belgelerden
+    alınmıştır (paketin verisinden değil); L293D, L298N ve LM337’nin bacak işlevleri belgenin bacak
+    tablosuyla karşılaştırılmıştır, L79xx / L79Lxx’in bacak numaraları karşılaştırılamamıştır (belgedeki
+    bacak çizimi resimdir; model bacakları işlev adlarıyla eşlenir). Ölçüleri ve sembolleri doğrulanmamıştır.
+    Sınırları modellerin `limitations` alanındadır (`packages/simulation/SIMULATION_MODEL_CATALOG.json`):
+    ör. L293D’nin doyma gerilimi veri sayfasının tek test noktasından (0,6 A) türetilir, yayılım gecikmeleri
+    ve ısıl koruma modellenmez; L298’de kenetleme diyodu yoktur (dış diyot gerekir); L298N **modülü**
+    (5 V düzenleyicili kart) ve SN754410, DRV8833, L9110S, TB6612FNG gibi diğer sürücüler modelsizdir.
+  - **485 parça simüle edilmez** (0.12.0’da 490; açık devre sayılır ve tanılamada adıyla bildirilir):
     mikrodenetleyici kartları ve modülleri (92), sensör modülleri (91), bellek / arayüz / veri
     dönüştürücü entegreleri (85), özel analog entegreler (61), anahtarlamalı regülatörler, motor ve
-    geçit sürücüleri, negatif regülatörler (58), çoklu kılıflar (çift MOSFET / BJT), özel
+    geçit sürücüleri (53; L293D, L298N ve üç negatif regülatör artık modellidir), çoklu kılıflar (çift MOSFET / BJT), özel
     optokuplörler, adreslenebilir LED’ler (43), seri arayüzlü ekranlar, çok haneli göstergeler, röle
     modülleri, adım motorları, tuş takımları (40), yalnızca görsel laboratuvar aleti modelleri (18),
     bir LDR serisi ve bir ortak mod bobini. Bunlardan birini içeren devrenin sonucu **eksiktir**;

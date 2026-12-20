@@ -1,12 +1,12 @@
 {
-  "recordedAt": "2026-12-12T08:47:24.258Z",
+  "recordedAt": "2026-12-20T11:16:07.210Z",
   "runner": "vitest",
-  "node": "v24.16.0",
+  "node": "v26.13.0",
   "total": {
     "suites": 7,
-    "files": 146,
-    "tests": 2250,
-    "passed": 2250,
+    "files": 148,
+    "tests": 2281,
+    "passed": 2281,
     "failed": 0,
     "skipped": 0
   },
@@ -20,7 +20,7 @@
       "passed": 123,
       "failed": 0,
       "skipped": 0,
-      "seconds": 4.8,
+      "seconds": 6.1,
       "byFile": [
         {
           "file": "tests/unit/commands.session.test.ts",
@@ -90,7 +90,7 @@
       "passed": 500,
       "failed": 0,
       "skipped": 0,
-      "seconds": 7.7,
+      "seconds": 10.7,
       "byFile": [
         {
           "file": "tests/assets/assetPipeline.test.ts",
@@ -366,11 +366,11 @@
       "folder": "packages/components",
       "origin": "PC 3",
       "files": 9,
-      "tests": 74,
-      "passed": 74,
+      "tests": 77,
+      "passed": 77,
       "failed": 0,
       "skipped": 0,
-      "seconds": 6.5,
+      "seconds": 8.3,
       "byFile": [
         {
           "file": "tests/assets.test.ts",
@@ -409,8 +409,8 @@
         },
         {
           "file": "tests/families.test.ts",
-          "tests": 19,
-          "passed": 19,
+          "tests": 22,
+          "passed": 22,
           "failed": 0,
           "skipped": 0
         },
@@ -442,12 +442,12 @@
       "id": "@notreda/simulation",
       "folder": "packages/simulation",
       "origin": "PC 4",
-      "files": 25,
-      "tests": 786,
-      "passed": 786,
+      "files": 27,
+      "tests": 810,
+      "passed": 810,
       "failed": 0,
       "skipped": 0,
-      "seconds": 10.6,
+      "seconds": 14.3,
       "byFile": [
         {
           "file": "tests/ac/ac.test.ts",
@@ -562,6 +562,13 @@
           "skipped": 0
         },
         {
+          "file": "tests/models/drivers.test.ts",
+          "tests": 18,
+          "passed": 18,
+          "failed": 0,
+          "skipped": 0
+        },
+        {
           "file": "tests/models/extended.test.ts",
           "tests": 43,
           "passed": 43,
@@ -579,6 +586,13 @@
           "file": "tests/models/ics.test.ts",
           "tests": 19,
           "passed": 19,
+          "failed": 0,
+          "skipped": 0
+        },
+        {
+          "file": "tests/models/negative-regulators.test.ts",
+          "tests": 6,
+          "passed": 6,
           "failed": 0,
           "skipped": 0
         },
@@ -636,7 +650,7 @@
       "passed": 324,
       "failed": 0,
       "skipped": 0,
-      "seconds": 7.8,
+      "seconds": 9.4,
       "byFile": [
         {
           "file": "tests/autoPlace.test.ts",
@@ -790,7 +804,7 @@
       "passed": 45,
       "failed": 0,
       "skipped": 0,
-      "seconds": 1.6,
+      "seconds": 2.4,
       "byFile": [
         {
           "file": "tests/unit/appPaths.test.ts",
@@ -828,11 +842,11 @@
       "folder": ".",
       "origin": "integration",
       "files": 42,
-      "tests": 398,
-      "passed": 398,
+      "tests": 402,
+      "passed": 402,
       "failed": 0,
       "skipped": 0,
-      "seconds": 85.5,
+      "seconds": 73.7,
       "byFile": [
         {
           "file": "tests/accuracy/digital-mcu.test.ts",
@@ -844,52 +858,52 @@
             {
               "name": "74HC00 NAND gate drives HIGH for A=0, B=0",
               "status": "passed",
-              "ms": 560
+              "ms": 335
             },
             {
               "name": "74HC00 NAND gate drives HIGH for A=0, B=1",
               "status": "passed",
-              "ms": 20
+              "ms": 16
             },
             {
               "name": "74HC00 NAND gate drives HIGH for A=1, B=0",
               "status": "passed",
-              "ms": 9
+              "ms": 17
             },
             {
               "name": "74HC00 NAND gate drives LOW for A=1, B=1",
               "status": "passed",
-              "ms": 7
+              "ms": 6
             },
             {
               "name": "Arduino Uno R3 running the example programs toggles D13 every 8005 CPU cycles (blink-fast)",
               "status": "passed",
-              "ms": 180
+              "ms": 212
             },
             {
               "name": "Arduino Uno R3 running the example programs generates 62.5 kHz PWM with 25 % duty on D6 (pwm-d6)",
               "status": "passed",
-              "ms": 73
+              "ms": 109
             },
             {
               "name": "Arduino Uno R3 running the example programs compares A0 with 2.5 V: potentiometer at 40 % (adc-threshold)",
               "status": "passed",
-              "ms": 199
+              "ms": 289
             },
             {
               "name": "Arduino Uno R3 running the example programs compares A0 with 2.5 V: potentiometer at 60 % (adc-threshold)",
               "status": "passed",
-              "ms": 35
+              "ms": 97
             },
             {
               "name": "Arduino Uno R3 running the example programs reads D4 with the internal pull-up: button released (button-led)",
               "status": "passed",
-              "ms": 28
+              "ms": 81
             },
             {
               "name": "Arduino Uno R3 running the example programs reads D4 with the internal pull-up: button pressed (button-led)",
               "status": "passed",
-              "ms": 16
+              "ms": 26
             }
           ]
         },
@@ -903,42 +917,42 @@
             {
               "name": "multimeter reads a DC voltage and loads the circuit with its 10 MΩ input",
               "status": "passed",
-              "ms": 401
+              "ms": 311
             },
             {
               "name": "multimeter reads a DC current through its 0.1 Ω shunt",
               "status": "passed",
-              "ms": 14
+              "ms": 8
             },
             {
               "name": "multimeter reads the resistance of a part that is not powered",
               "status": "passed",
-              "ms": 18
+              "ms": 19
             },
             {
               "name": "multimeter marks a resistance reading on a powered circuit as unreliable",
               "status": "passed",
-              "ms": 8
+              "ms": 7
             },
             {
               "name": "function generator and oscilloscope signal shows the first-order response of an RC low-pass, including the generator impedance (AC sweep)",
               "status": "passed",
-              "ms": 19
+              "ms": 37
             },
             {
               "name": "function generator and oscilloscope signal shows the attenuated sine on the output in the time domain (transient)",
               "status": "passed",
-              "ms": 109
+              "ms": 126
             },
             {
               "name": "adjustable DC supply delivers the set voltage and the current the load takes",
               "status": "passed",
-              "ms": 5
+              "ms": 6
             },
             {
               "name": "adjustable DC supply limits the current when the load would take more",
               "status": "passed",
-              "ms": 4
+              "ms": 5
             }
           ]
         },
@@ -952,7 +966,7 @@
             {
               "name": "placement of the library models on their footprints puts the pins of every aligned model onto the pads of its footprint",
               "status": "passed",
-              "ms": 399
+              "ms": 224
             }
           ]
         },
@@ -966,27 +980,27 @@
             {
               "name": "voltage divider divides the battery voltage in the ratio of the resistors",
               "status": "passed",
-              "ms": 582
+              "ms": 136
             },
             {
               "name": "voltage divider follows the load when a third resistor is connected to the tap",
               "status": "passed",
-              "ms": 13
+              "ms": 10
             },
             {
               "name": "series and parallel resistors adds resistances in series",
               "status": "passed",
-              "ms": 15
+              "ms": 3
             },
             {
               "name": "series and parallel resistors shares the current between parallel branches",
               "status": "passed",
-              "ms": 12
+              "ms": 4
             },
             {
               "name": "RC charging follows V·(1 − e^(−t/RC)) from the discharged state",
               "status": "passed",
-              "ms": 50
+              "ms": 32
             }
           ]
         },
@@ -1000,52 +1014,52 @@
             {
               "name": "silicon diode (1N4148) conducts the Shockley current through 470 Ω",
               "status": "passed",
-              "ms": 585
+              "ms": 336
             },
             {
               "name": "silicon diode (1N4148) conducts the Shockley current through 1000 Ω",
               "status": "passed",
-              "ms": 15
+              "ms": 8
             },
             {
               "name": "silicon diode (1N4148) conducts the Shockley current through 10000 Ω",
               "status": "passed",
-              "ms": 5
+              "ms": 8
             },
             {
               "name": "silicon diode (1N4148) blocks in reverse direction",
               "status": "passed",
-              "ms": 5
+              "ms": 11
             },
             {
               "name": "red LED (5 mm) glows with the computed current behind 220 Ω",
               "status": "passed",
-              "ms": 6
+              "ms": 9
             },
             {
               "name": "red LED (5 mm) glows with the computed current behind 330 Ω",
               "status": "passed",
-              "ms": 24
+              "ms": 12
             },
             {
               "name": "red LED (5 mm) glows with the computed current behind 1000 Ω",
               "status": "passed",
-              "ms": 12
+              "ms": 10
             },
             {
               "name": "red LED (5 mm) glows with the computed current behind 4700 Ω",
               "status": "passed",
-              "ms": 5
+              "ms": 8
             },
             {
               "name": "transistor switch (2N3904) is off while the base is not driven",
               "status": "passed",
-              "ms": 14
+              "ms": 16
             },
             {
               "name": "transistor switch (2N3904) saturates when the base is driven through 10 kΩ",
               "status": "passed",
-              "ms": 9
+              "ms": 19
             }
           ]
         },
@@ -1059,12 +1073,12 @@
             {
               "name": "DC sweep sweeps the laboratory supply and gives the divider voltage for every step",
               "status": "passed",
-              "ms": 761
+              "ms": 461
             },
             {
               "name": "logic analyzer records the square wave an Arduino program puts on D13",
               "status": "passed",
-              "ms": 259
+              "ms": 247
             }
           ]
         },
@@ -1078,87 +1092,87 @@
             {
               "name": "battery and multimeter shows the battery voltage when the probes are across the terminals",
               "status": "passed",
-              "ms": 694
+              "ms": 505
             },
             {
               "name": "battery and multimeter shows a negative reading with the probes reversed and nothing at all when switched off",
               "status": "passed",
-              "ms": 19
+              "ms": 16
             },
             {
               "name": "battery and multimeter shows dashes instead of a number while no simulation result exists",
               "status": "passed",
-              "ms": 6
+              "ms": 9
             },
             {
               "name": "battery and multimeter measures the current of a series circuit through the current jack",
               "status": "passed",
-              "ms": 7
+              "ms": 17
             },
             {
               "name": "battery and multimeter measures a resistor, beeps on a closed contact and shows OL on an open one",
               "status": "passed",
-              "ms": 27
+              "ms": 17
             },
             {
               "name": "battery and multimeter says in Turkish what is wrong when the instrument is connected or set wrongly",
               "status": "passed",
-              "ms": 20
+              "ms": 18
             },
             {
               "name": "battery and multimeter formats readings like an autoranging meter",
               "status": "passed",
-              "ms": 1
+              "ms": 2
             },
             {
               "name": "light: battery, resistor, LED, push button and seven-segment display drives an LED with the analytically expected current across two breadboards",
               "status": "passed",
-              "ms": 8
+              "ms": 12
             },
             {
               "name": "light: battery, resistor, LED, push button and seven-segment display lights the LED only while the push button is pressed",
               "status": "passed",
-              "ms": 15
+              "ms": 16
             },
             {
               "name": "light: battery, resistor, LED, push button and seven-segment display shows a 7 on the seven-segment display with the computed segment currents",
               "status": "passed",
-              "ms": 10
+              "ms": 7
             },
             {
               "name": "potentiometer divides the battery voltage in proportion to the position of its shaft",
               "status": "passed",
-              "ms": 14
+              "ms": 36
             },
             {
               "name": "motors runs the 130 motor at the operating points of its data sheet",
               "status": "passed",
-              "ms": 18
+              "ms": 22
             },
             {
               "name": "motors runs a DC motor from two cells at the speed the motor equations give",
               "status": "passed",
-              "ms": 11
+              "ms": 8
             },
             {
               "name": "motors turns the horn of a servo to the angle of the pulse width",
               "status": "passed",
-              "ms": 174
+              "ms": 155
             },
             {
               "name": "RC charging charges a capacitor through a resistor along the exponential curve",
               "status": "passed",
-              "ms": 42
+              "ms": 21
             },
             {
               "name": "oscilloscope and function generator shows the generated sine wave with its amplitude and frequency",
               "status": "passed",
-              "ms": 54
+              "ms": 37
             },
             {
               "name": "oscilloscope and function generator follows the knobs: volts per division scales the trace, a square wave looks square",
               "status": "passed",
-              "ms": 31
+              "ms": 27
             },
             {
               "name": "oscilloscope and function generator shows an empty graticule and says so when no channel is connected or nothing is simulated",
@@ -1168,22 +1182,22 @@
             {
               "name": "laboratory power supply shows the output voltage and current, and the red CC mark when it limits the current",
               "status": "passed",
-              "ms": 9
+              "ms": 21
             },
             {
               "name": "character LCD shows the characters the simulated controller holds, its own characters and the cursor; stays dark without supply",
               "status": "passed",
-              "ms": 3
+              "ms": 2
             },
             {
               "name": "basic analog and digital circuits amplifies by 1 + R2/R1 with an operational amplifier",
               "status": "passed",
-              "ms": 8
+              "ms": 17
             },
             {
               "name": "basic analog and digital circuits computes the truth table of an AND gate",
               "status": "passed",
-              "ms": 27
+              "ms": 22
             }
           ]
         },
@@ -1197,7 +1211,7 @@
             {
               "name": "a connection of the schematic made on the bench joins two leads that sit in a breadboard through free holes of their strips",
               "status": "passed",
-              "ms": 600
+              "ms": 208
             },
             {
               "name": "a connection of the schematic made on the bench attaches the wire to the pin itself where the pin is free, and makes nothing where there is no room",
@@ -1207,7 +1221,7 @@
             {
               "name": "unresolved connections of the schematic lists a logical connection until its two ends are joined physically, and simulates it either way",
               "status": "passed",
-              "ms": 97
+              "ms": 292
             }
           ]
         },
@@ -1221,27 +1235,27 @@
             {
               "name": "the stored circuit library is a valid index: every circuit has its texts, its materials, its checked results and its project file",
               "status": "passed",
-              "ms": 72
+              "ms": 46
             },
             {
               "name": "the stored circuit library is copied unchanged into the resources of the application",
               "status": "passed",
-              "ms": 1359
+              "ms": 94
             },
             {
               "name": "the stored circuit library is exactly what the recipes give: every circuit is rebuilt, simulated and compared with its hand calculation",
               "status": "passed",
-              "ms": 51942
+              "ms": 45549
             },
             {
               "name": "every circuit of the library in the application opens like a project file, draws a clean schematic and reaches a routed board without a finding",
               "status": "passed",
-              "ms": 15192
+              "ms": 12320
             },
             {
               "name": "every circuit of the library in the application routes every board completely after it was cut to the size of its parts",
               "status": "passed",
-              "ms": 14594
+              "ms": 11923
             }
           ]
         },
@@ -1255,22 +1269,22 @@
             {
               "name": "component library in the schematic and PCB editors gives every real part a valid symbol and keeps prototyping aids out of the schematic",
               "status": "passed",
-              "ms": 25
+              "ms": 10
             },
             {
               "name": "component library in the schematic and PCB editors uses the pin identifiers of the library on every symbol",
               "status": "passed",
-              "ms": 12
+              "ms": 14
             },
             {
               "name": "component library in the schematic and PCB editors registers all parts with an instance of the editors that starts with an empty library",
               "status": "passed",
-              "ms": 26
+              "ms": 28
             },
             {
               "name": "component library in the schematic and PCB editors writes and reads component values the way they are printed in a schematic",
               "status": "passed",
-              "ms": 2
+              "ms": 1
             },
             {
               "name": "component library in the schematic and PCB editors prints the quantity a schematic names as the value of a part, not any parameter with a matching unit",
@@ -1289,17 +1303,17 @@
             {
               "name": "expansion parts in the 3D workspace turns every definition into one the engine accepts",
               "status": "passed",
-              "ms": 128
+              "ms": 202
             },
             {
               "name": "expansion parts in the 3D workspace loads every model through the asset pipeline without a warning",
               "status": "passed",
-              "ms": 11450
+              "ms": 13811
             },
             {
               "name": "expansion parts in the 3D workspace puts every breadboard-compatible part into the breadboard, each pin in a strip of its own",
               "status": "passed",
-              "ms": 736
+              "ms": 976
             }
           ]
         },
@@ -1313,12 +1327,12 @@
             {
               "name": "expansion parts in the schematic and PCB editors gives every real part a valid symbol under its own identifier",
               "status": "passed",
-              "ms": 53
+              "ms": 49
             },
             {
               "name": "expansion parts in the schematic and PCB editors draws every electrical pin with the pin number of the part",
               "status": "passed",
-              "ms": 37
+              "ms": 17
             },
             {
               "name": "expansion parts in the schematic and PCB editors keeps the meaning of a drawn symbol: the pin named in the symbol is the pin of that function",
@@ -1328,32 +1342,32 @@
             {
               "name": "expansion parts in the schematic and PCB editors brings 389 land patterns the PCB editor accepts",
               "status": "passed",
-              "ms": 9
+              "ms": 11
             },
             {
               "name": "expansion parts in the schematic and PCB editors writes the reference designator above the legend of every land pattern",
               "status": "passed",
-              "ms": 6
+              "ms": 7
             },
             {
               "name": "expansion parts in the schematic and PCB editors has exactly one pad group for every pin of every part",
               "status": "passed",
-              "ms": 20
+              "ms": 31
             },
             {
               "name": "expansion parts in the schematic and PCB editors generates land patterns that pass the default design rules of the editor, with two stated exceptions",
               "status": "passed",
-              "ms": 212
+              "ms": 189
             },
             {
               "name": "expansion parts in the schematic and PCB editors registers a part that is used together with its land pattern",
               "status": "passed",
-              "ms": 71
+              "ms": 198
             },
             {
               "name": "expansion parts in the schematic and PCB editors offers the whole catalogue without the land patterns nobody placed",
               "status": "passed",
-              "ms": 145
+              "ms": 146
             },
             {
               "name": "expansion parts in the schematic and PCB editors reports a land pattern that is missing or broken and offers the part without it",
@@ -1363,17 +1377,17 @@
             {
               "name": "expansion parts in the schematic and PCB editors puts the 3D model onto the footprint wherever the part is mounted on the board",
               "status": "passed",
-              "ms": 116
+              "ms": 81
             },
             {
               "name": "every part of the package in the editors of a project is drawn on the schematic and transferred to the board with its footprint",
               "status": "passed",
-              "ms": 1489
+              "ms": 1516
             },
             {
               "name": "a circuit of expansion parts from the schematic to manufacturing files draws the circuit with the nets of the project",
               "status": "passed",
-              "ms": 2
+              "ms": 1
             },
             {
               "name": "a circuit of expansion parts from the schematic to manufacturing files passes the electrical rule check",
@@ -1383,22 +1397,22 @@
             {
               "name": "a circuit of expansion parts from the schematic to manufacturing files transfers every part to the board with the footprint its package declares",
               "status": "passed",
-              "ms": 13
+              "ms": 15
             },
             {
               "name": "a circuit of expansion parts from the schematic to manufacturing files routes every connection and passes the design rule check",
               "status": "passed",
-              "ms": 96
+              "ms": 88
             },
             {
               "name": "a circuit of expansion parts from the schematic to manufacturing files exports files independent parsers accept and does not call the board ready for production",
               "status": "passed",
-              "ms": 70
+              "ms": 73
             },
             {
               "name": "a circuit of expansion parts from the schematic to manufacturing files keeps the board through save and reopen",
               "status": "passed",
-              "ms": 139
+              "ms": 105
             }
           ]
         },
@@ -1412,37 +1426,37 @@
             {
               "name": "expansion packages of the component library adds the components of the package to the hundred of the core library",
               "status": "passed",
-              "ms": 6
+              "ms": 5
             },
             {
               "name": "expansion packages of the component library delivers only definitions the shared contract accepts",
               "status": "passed",
-              "ms": 559
+              "ms": 550
             },
             {
               "name": "expansion packages of the component library names models and pictures that are files of the asset folder",
               "status": "passed",
-              "ms": 386
+              "ms": 1019
             },
             {
               "name": "expansion packages of the component library files every component under a category of the panel and a group of its package",
               "status": "passed",
-              "ms": 70
+              "ms": 53
             },
             {
               "name": "expansion packages of the component library says honestly what each component can be used for",
               "status": "passed",
-              "ms": 46
+              "ms": 31
             },
             {
               "name": "expansion packages of the component library binds a symbol role and a footprint to every part and none to the twelve aids",
               "status": "passed",
-              "ms": 56
+              "ms": 58
             },
             {
               "name": "loader of the expansion packages reads the index the build wrote",
               "status": "passed",
-              "ms": 4
+              "ms": 1
             },
             {
               "name": "loader of the expansion packages refuses an index that names files outside the folder of its package",
@@ -1452,146 +1466,166 @@
             {
               "name": "loader of the expansion packages delivers what it can read and reports the rest",
               "status": "passed",
-              "ms": 181
+              "ms": 179
             }
           ]
         },
         {
           "file": "tests/integration/expansion-simulation-analog.test.ts",
-          "tests": 26,
-          "passed": 26,
+          "tests": 30,
+          "passed": 30,
           "failed": 0,
           "skipped": 0,
           "names": [
             {
               "name": "Genişleme paketi – analog tümdevrelerin ve elektromekanik parçaların aile devreleri opamp: İşlemsel yükselteç (tek): tek beslemede evirmeyen yükselteç",
               "status": "passed",
-              "ms": 375
+              "ms": 376
             },
             {
               "name": "Genişleme paketi – analog tümdevrelerin ve elektromekanik parçaların aile devreleri lm358: İşlemsel yükselteç (çift): tek beslemede evirmeyen yükselteç",
               "status": "passed",
-              "ms": 299
+              "ms": 313
             },
             {
               "name": "Genişleme paketi – analog tümdevrelerin ve elektromekanik parçaların aile devreleri lm324: İşlemsel yükselteç (dörtlü): tek beslemede evirmeyen yükselteç",
               "status": "passed",
-              "ms": 287
+              "ms": 374
             },
             {
               "name": "Genişleme paketi – analog tümdevrelerin ve elektromekanik parçaların aile devreleri comparator: Karşılaştırıcı (tek): açık toplayıcı çıkış, 10 kΩ çekme direnci",
               "status": "passed",
-              "ms": 10
+              "ms": 8
             },
             {
               "name": "Genişleme paketi – analog tümdevrelerin ve elektromekanik parçaların aile devreleri lm393: Karşılaştırıcı (çift): açık toplayıcı çıkış, 10 kΩ çekme direnci",
               "status": "passed",
-              "ms": 47
+              "ms": 46
             },
             {
               "name": "Genişleme paketi – analog tümdevrelerin ve elektromekanik parçaların aile devreleri lm339: Karşılaştırıcı (dörtlü): açık toplayıcı çıkış, 10 kΩ çekme direnci",
               "status": "passed",
-              "ms": 38
+              "ms": 85
             },
             {
               "name": "Genişleme paketi – analog tümdevrelerin ve elektromekanik parçaların aile devreleri ne555: 555 zamanlayıcı: kararsız (astable) çalışma",
               "status": "passed",
-              "ms": 1481
+              "ms": 1339
             },
             {
               "name": "Genişleme paketi – analog tümdevrelerin ve elektromekanik parçaların aile devreleri ne556: 556 çift zamanlayıcı: iki kararsız devre",
               "status": "passed",
-              "ms": 1189
+              "ms": 1100
             },
             {
               "name": "Genişleme paketi – analog tümdevrelerin ve elektromekanik parçaların aile devreleri instrumentation-amplifier: Enstrümantasyon yükselteci: 0,3 V fark gerilimi, kazanç R_G ile yaklaşık 10",
               "status": "passed",
-              "ms": 51
+              "ms": 94
             },
             {
               "name": "Genişleme paketi – analog tümdevrelerin ve elektromekanik parçaların aile devreleri linear-regulator: Doğrusal düzenleyici: düzenleme ve düşüm bölgesi, 1 kΩ yük",
               "status": "passed",
-              "ms": 244
+              "ms": 256
             },
             {
               "name": "Genişleme paketi – analog tümdevrelerin ve elektromekanik parçaların aile devreleri adjustable-regulator: Ayarlı düzenleyici: 240 Ω / 720 Ω bölücü",
               "status": "passed",
-              "ms": 39
+              "ms": 36
             },
             {
-              "name": "Genişleme paketi – analog tümdevrelerin ve elektromekanik parçaların aile devreleri uln2003a: Darlington dizisi (7 kanal): 5 V lojik girişle 1 kΩ yük",
+              "name": "Genişleme paketi – analog tümdevrelerin ve elektromekanik parçaların aile devreleri negative-linear-regulator: Negatif doğrusal düzenleyici: düzenleme ve düşüm bölgesi, 1 kΩ yük (GND kaynağın + ucunda)",
               "status": "passed",
-              "ms": 32
+              "ms": 15
             },
             {
-              "name": "Genişleme paketi – analog tümdevrelerin ve elektromekanik parçaların aile devreleri uln2803a: Darlington dizisi (8 kanal): 5 V lojik girişle 1 kΩ yük",
+              "name": "Genişleme paketi – analog tümdevrelerin ve elektromekanik parçaların aile devreleri negative-adjustable-regulator: Negatif ayarlı düzenleyici: 120 Ω / 360 Ω bölücü (toprak kaynağın + ucunda)",
               "status": "passed",
-              "ms": 34
+              "ms": 3
             },
             {
-              "name": "Genişleme paketi – analog tümdevrelerin ve elektromekanik parçaların aile devreleri analog-switch-quad: Analog anahtar (dörtlü): 10 kΩ yük, anahtarlar sırayla açık/kapalı",
+              "name": "Genişleme paketi – analog tümdevrelerin ve elektromekanik parçaların aile devreleri l293d: L293D: dört yarım köprü, 10 Ω yükler, 5 V (VCC1 = VCC2)",
               "status": "passed",
-              "ms": 54
+              "ms": 33
             },
             {
-              "name": "Genişleme paketi – analog tümdevrelerin ve elektromekanik parçaların aile devreleri analog-mux-8: Analog çoklayıcı (8 kanal): seçilen kanal 10 kΩ yüke bağlanır",
-              "status": "passed",
-              "ms": 72
-            },
-            {
-              "name": "Genişleme paketi – analog tümdevrelerin ve elektromekanik parçaların aile devreleri analog-mux-dual-4: Analog çoklayıcı (çift 4 kanal): seçilen kanal 10 kΩ yüke bağlanır",
-              "status": "passed",
-              "ms": 53
-            },
-            {
-              "name": "Genişleme paketi – analog tümdevrelerin ve elektromekanik parçaların aile devreleri analog-mux-triple-2: Analog çoklayıcı (üçlü 2 kanal): seçilen kanal 10 kΩ yüke bağlanır",
-              "status": "passed",
-              "ms": 64
-            },
-            {
-              "name": "Genişleme paketi – analog tümdevrelerin ve elektromekanik parçaların aile devreleri dc-motor: DC motor / fan: 6 V, 1 Ω seri dirençle kararlı durum",
-              "status": "passed",
-              "ms": 78
-            },
-            {
-              "name": "Genişleme paketi – analog tümdevrelerin ve elektromekanik parçaların aile devreleri servo-motor: Servo motor: 400 Hz kare dalga (1,25 ms darbe)",
-              "status": "passed",
-              "ms": 633
-            },
-            {
-              "name": "Genişleme paketi – analog tümdevrelerin ve elektromekanik parçaların aile devreleri clock-source: Osilatör modülü: 5 V beslemede çıkış frekansı",
-              "status": "passed",
-              "ms": 429
-            },
-            {
-              "name": "Genişleme paketi – analog tümdevrelerin ve elektromekanik parçaların aile devreleri push-button-4pin: Buton (4 bacaklı): 1 kΩ seri dirençle, bırakılmış ve basılı",
+              "name": "Genişleme paketi – analog tümdevrelerin ve elektromekanik parçaların aile devreleri l298: L298: dört yarım köprü (iki tam köprü), 10 Ω yükler, 5 V (VSS = VS), SENSE bacakları toprakta",
               "status": "passed",
               "ms": 18
             },
             {
-              "name": "Genişleme paketi – analog tümdevrelerin ve elektromekanik parçaların aile devreleri switch-spdt: Anahtar (SPDT): iki konumda farklı yük",
+              "name": "Genişleme paketi – analog tümdevrelerin ve elektromekanik parçaların aile devreleri uln2003a: Darlington dizisi (7 kanal): 5 V lojik girişle 1 kΩ yük",
               "status": "passed",
-              "ms": 9
+              "ms": 17
             },
             {
-              "name": "Genişleme paketi – analog tümdevrelerin ve elektromekanik parçaların aile devreleri switch-dpdt: Anahtar (DPDT): iki konumda farklı yük",
+              "name": "Genişleme paketi – analog tümdevrelerin ve elektromekanik parçaların aile devreleri uln2803a: Darlington dizisi (8 kanal): 5 V lojik girişle 1 kΩ yük",
               "status": "passed",
               "ms": 29
             },
             {
+              "name": "Genişleme paketi – analog tümdevrelerin ve elektromekanik parçaların aile devreleri analog-switch-quad: Analog anahtar (dörtlü): 10 kΩ yük, anahtarlar sırayla açık/kapalı",
+              "status": "passed",
+              "ms": 62
+            },
+            {
+              "name": "Genişleme paketi – analog tümdevrelerin ve elektromekanik parçaların aile devreleri analog-mux-8: Analog çoklayıcı (8 kanal): seçilen kanal 10 kΩ yüke bağlanır",
+              "status": "passed",
+              "ms": 54
+            },
+            {
+              "name": "Genişleme paketi – analog tümdevrelerin ve elektromekanik parçaların aile devreleri analog-mux-dual-4: Analog çoklayıcı (çift 4 kanal): seçilen kanal 10 kΩ yüke bağlanır",
+              "status": "passed",
+              "ms": 61
+            },
+            {
+              "name": "Genişleme paketi – analog tümdevrelerin ve elektromekanik parçaların aile devreleri analog-mux-triple-2: Analog çoklayıcı (üçlü 2 kanal): seçilen kanal 10 kΩ yüke bağlanır",
+              "status": "passed",
+              "ms": 60
+            },
+            {
+              "name": "Genişleme paketi – analog tümdevrelerin ve elektromekanik parçaların aile devreleri dc-motor: DC motor / fan: 6 V, 1 Ω seri dirençle kararlı durum",
+              "status": "passed",
+              "ms": 64
+            },
+            {
+              "name": "Genişleme paketi – analog tümdevrelerin ve elektromekanik parçaların aile devreleri servo-motor: Servo motor: 400 Hz kare dalga (1,25 ms darbe)",
+              "status": "passed",
+              "ms": 557
+            },
+            {
+              "name": "Genişleme paketi – analog tümdevrelerin ve elektromekanik parçaların aile devreleri clock-source: Osilatör modülü: 5 V beslemede çıkış frekansı",
+              "status": "passed",
+              "ms": 422
+            },
+            {
+              "name": "Genişleme paketi – analog tümdevrelerin ve elektromekanik parçaların aile devreleri push-button-4pin: Buton (4 bacaklı): 1 kΩ seri dirençle, bırakılmış ve basılı",
+              "status": "passed",
+              "ms": 48
+            },
+            {
+              "name": "Genişleme paketi – analog tümdevrelerin ve elektromekanik parçaların aile devreleri switch-spdt: Anahtar (SPDT): iki konumda farklı yük",
+              "status": "passed",
+              "ms": 10
+            },
+            {
+              "name": "Genişleme paketi – analog tümdevrelerin ve elektromekanik parçaların aile devreleri switch-dpdt: Anahtar (DPDT): iki konumda farklı yük",
+              "status": "passed",
+              "ms": 19
+            },
+            {
               "name": "Genişleme paketi – analog tümdevrelerin ve elektromekanik parçaların aile devreleri switch-dpst: Anahtar (DPST): iki kutup birlikte açılır ve kapanır",
               "status": "passed",
-              "ms": 9
+              "ms": 7
             },
             {
               "name": "Genişleme paketi – analog tümdevrelerin ve elektromekanik parçaların aile devreleri dip-switch-12: DIP anahtar: her anahtar ikili ağırlıklı bir direnci kısa devre eder",
               "status": "passed",
-              "ms": 76
+              "ms": 60
             },
             {
               "name": "Genişleme paketi – analog tümdevrelerin ve elektromekanik parçaların aile devreleri seven-segment: Yedi parçalı gösterge: her parça anma akımı için hesaplanan dirençle",
               "status": "passed",
-              "ms": 11
+              "ms": 8
             }
           ]
         },
@@ -1605,337 +1639,337 @@
             {
               "name": "Genişleme paketi – lojik tümdevrelerin aile devreleri logic-gate-array: Kapı tümdevresi: her kapı doğruluk tablosunun bütün satırlarıyla",
               "status": "passed",
-              "ms": 3747
+              "ms": 3631
             },
             {
               "name": "Genişleme paketi – lojik tümdevrelerin aile devreleri 74hc74: Çift D flip-flop (74x74)",
               "status": "passed",
-              "ms": 201
+              "ms": 130
             },
             {
               "name": "Genişleme paketi – lojik tümdevrelerin aile devreleri 74x107: Çift JK flip-flop (74x107)",
               "status": "passed",
-              "ms": 76
+              "ms": 87
             },
             {
               "name": "Genişleme paketi – lojik tümdevrelerin aile devreleri 74x109: Çift J-K̅ flip-flop (74x109)",
               "status": "passed",
-              "ms": 105
+              "ms": 122
             },
             {
               "name": "Genişleme paketi – lojik tümdevrelerin aile devreleri 74x112: Çift JK flip-flop (74x112)",
               "status": "passed",
-              "ms": 147
+              "ms": 116
             },
             {
               "name": "Genişleme paketi – lojik tümdevrelerin aile devreleri cd4013: Çift D flip-flop (CD4013)",
               "status": "passed",
-              "ms": 73
+              "ms": 56
             },
             {
               "name": "Genişleme paketi – lojik tümdevrelerin aile devreleri cd4027: Çift JK flip-flop (CD4027)",
               "status": "passed",
-              "ms": 44
+              "ms": 46
             },
             {
               "name": "Genişleme paketi – lojik tümdevrelerin aile devreleri 74x174: Altılı D flip-flop (74x174)",
               "status": "passed",
-              "ms": 199
+              "ms": 174
             },
             {
               "name": "Genişleme paketi – lojik tümdevrelerin aile devreleri 74x175: Dörtlü D flip-flop (74x175)",
               "status": "passed",
-              "ms": 154
+              "ms": 117
             },
             {
               "name": "Genişleme paketi – lojik tümdevrelerin aile devreleri 74x273: Sekizli D flip-flop (74x273)",
               "status": "passed",
-              "ms": 177
+              "ms": 124
             },
             {
               "name": "Genişleme paketi – lojik tümdevrelerin aile devreleri 74x374: Sekizli D flip-flop, üç durumlu (74x374)",
               "status": "passed",
-              "ms": 494
+              "ms": 400
             },
             {
               "name": "Genişleme paketi – lojik tümdevrelerin aile devreleri 74x377: Sekizli D flip-flop, izinli (74x377)",
               "status": "passed",
-              "ms": 118
+              "ms": 107
             },
             {
               "name": "Genişleme paketi – lojik tümdevrelerin aile devreleri 74x373: Sekizli saydam tutucu (74x373)",
               "status": "passed",
-              "ms": 142
+              "ms": 175
             },
             {
               "name": "Genişleme paketi – lojik tümdevrelerin aile devreleri 74x259: Adreslenebilir tutucu (74x259)",
               "status": "passed",
-              "ms": 33
+              "ms": 32
             },
             {
               "name": "Genişleme paketi – lojik tümdevrelerin aile devreleri cd4043: Dörtlü R/S tutucu (CD4043)",
               "status": "passed",
-              "ms": 24
+              "ms": 21
             },
             {
               "name": "Genişleme paketi – lojik tümdevrelerin aile devreleri 74x173: Dörtlü D yazmaç, üç durumlu (74x173)",
               "status": "passed",
-              "ms": 100
+              "ms": 90
             },
             {
               "name": "Genişleme paketi – lojik tümdevrelerin aile devreleri 74x161: 4 bit ikili sayıcı, asenkron silmeli (74x161)",
               "status": "passed",
-              "ms": 221
+              "ms": 200
             },
             {
               "name": "Genişleme paketi – lojik tümdevrelerin aile devreleri 74x163: 4 bit ikili sayıcı, senkron silmeli (74x163)",
               "status": "passed",
-              "ms": 187
+              "ms": 222
             },
             {
               "name": "Genişleme paketi – lojik tümdevrelerin aile devreleri 74x191: 4 bit yukarı/aşağı sayıcı (74x191)",
               "status": "passed",
-              "ms": 156
+              "ms": 133
             },
             {
               "name": "Genişleme paketi – lojik tümdevrelerin aile devreleri 74x193: 4 bit yukarı/aşağı sayıcı, çift saatli (74x193)",
               "status": "passed",
-              "ms": 134
+              "ms": 158
             },
             {
               "name": "Genişleme paketi – lojik tümdevrelerin aile devreleri 74x390: Çift onluk sayıcı (74x390)",
               "status": "passed",
-              "ms": 215
+              "ms": 182
             },
             {
               "name": "Genişleme paketi – lojik tümdevrelerin aile devreleri 74x393: Çift 4 bit ikili sayıcı (74x393)",
               "status": "passed",
-              "ms": 174
+              "ms": 163
             },
             {
               "name": "Genişleme paketi – lojik tümdevrelerin aile devreleri 74x90: Onluk sayıcı (74x90)",
               "status": "passed",
-              "ms": 37
+              "ms": 27
             },
             {
               "name": "Genişleme paketi – lojik tümdevrelerin aile devreleri 74x93: 4 bit ikili sayıcı (74x93)",
               "status": "passed",
-              "ms": 51
+              "ms": 42
             },
             {
               "name": "Genişleme paketi – lojik tümdevrelerin aile devreleri cd4022: Sekizli Johnson sayıcı (CD4022)",
               "status": "passed",
-              "ms": 70
+              "ms": 91
             },
             {
               "name": "Genişleme paketi – lojik tümdevrelerin aile devreleri cd4017: Onluk Johnson sayıcı (CD4017)",
               "status": "passed",
-              "ms": 431
+              "ms": 248
             },
             {
               "name": "Genişleme paketi – lojik tümdevrelerin aile devreleri cd4020: 14 katlı ikili sayıcı (CD4020)",
               "status": "passed",
-              "ms": 1406
+              "ms": 748
             },
             {
               "name": "Genişleme paketi – lojik tümdevrelerin aile devreleri cd4040: 12 katlı ikili sayıcı (CD4040)",
               "status": "passed",
-              "ms": 512
+              "ms": 403
             },
             {
               "name": "Genişleme paketi – lojik tümdevrelerin aile devreleri cd4024: 7 katlı ikili sayıcı (CD4024)",
               "status": "passed",
-              "ms": 79
+              "ms": 63
             },
             {
               "name": "Genişleme paketi – lojik tümdevrelerin aile devreleri cd4060: 14 katlı sayıcı ve osilatör (CD4060)",
               "status": "passed",
-              "ms": 904
+              "ms": 1253
             },
             {
               "name": "Genişleme paketi – lojik tümdevrelerin aile devreleri cd4026: Onluk sayıcı, yedi parça çıkışlı (CD4026)",
               "status": "passed",
-              "ms": 67
+              "ms": 106
             },
             {
               "name": "Genişleme paketi – lojik tümdevrelerin aile devreleri cd4033: Onluk sayıcı, yedi parça çıkışlı (CD4033)",
               "status": "passed",
-              "ms": 38
+              "ms": 75
             },
             {
               "name": "Genişleme paketi – lojik tümdevrelerin aile devreleri cd4029: Ön ayarlı yukarı/aşağı sayıcı (CD4029)",
               "status": "passed",
-              "ms": 36
+              "ms": 49
             },
             {
               "name": "Genişleme paketi – lojik tümdevrelerin aile devreleri cd4510: BCD yukarı/aşağı sayıcı (CD4510)",
               "status": "passed",
-              "ms": 26
+              "ms": 41
             },
             {
               "name": "Genişleme paketi – lojik tümdevrelerin aile devreleri cd4516: İkili yukarı/aşağı sayıcı (CD4516)",
               "status": "passed",
-              "ms": 24
+              "ms": 48
             },
             {
               "name": "Genişleme paketi – lojik tümdevrelerin aile devreleri cd4518: Çift BCD sayıcı (CD4518)",
               "status": "passed",
-              "ms": 61
+              "ms": 102
             },
             {
               "name": "Genişleme paketi – lojik tümdevrelerin aile devreleri cd4520: Çift ikili sayıcı (CD4520)",
               "status": "passed",
-              "ms": 79
+              "ms": 100
             },
             {
               "name": "Genişleme paketi – lojik tümdevrelerin aile devreleri 74x164: 8 bit kaydırmalı yazmaç, paralel çıkışlı (74x164)",
               "status": "passed",
-              "ms": 96
+              "ms": 153
             },
             {
               "name": "Genişleme paketi – lojik tümdevrelerin aile devreleri 74x165: 8 bit kaydırmalı yazmaç, paralel girişli (74x165)",
               "status": "passed",
-              "ms": 146
+              "ms": 193
             },
             {
               "name": "Genişleme paketi – lojik tümdevrelerin aile devreleri 74x166: 8 bit kaydırmalı yazmaç, senkron yüklemeli (74x166)",
               "status": "passed",
-              "ms": 113
+              "ms": 159
             },
             {
               "name": "Genişleme paketi – lojik tümdevrelerin aile devreleri 74x194: 4 bit çift yönlü kaydırmalı yazmaç (74x194)",
               "status": "passed",
-              "ms": 145
+              "ms": 179
             },
             {
               "name": "Genişleme paketi – lojik tümdevrelerin aile devreleri 74x195: 4 bit kaydırmalı yazmaç (74x195)",
               "status": "passed",
-              "ms": 52
+              "ms": 87
             },
             {
               "name": "Genişleme paketi – lojik tümdevrelerin aile devreleri cd4094: 8 bit kaydırmalı yazmaç ve tutucu (CD4094)",
               "status": "passed",
-              "ms": 202
+              "ms": 354
             },
             {
               "name": "Genişleme paketi – lojik tümdevrelerin aile devreleri 74x594: 8 bit kaydırmalı yazmaç ve çıkış yazmacı (74x594)",
               "status": "passed",
-              "ms": 86
+              "ms": 94
             },
             {
               "name": "Genişleme paketi – lojik tümdevrelerin aile devreleri 74hc595: 8 bit kaydırmalı yazmaç ve çıkış yazmacı (74x595)",
               "status": "passed",
-              "ms": 155
+              "ms": 241
             },
             {
               "name": "Genişleme paketi – lojik tümdevrelerin aile devreleri 74x597: 8 bit giriş yazmaçlı kaydırmalı yazmaç (74x597)",
               "status": "passed",
-              "ms": 32
+              "ms": 40
             },
             {
               "name": "Genişleme paketi – lojik tümdevrelerin aile devreleri cd4015: Çift 4 bit kaydırmalı yazmaç (CD4015)",
               "status": "passed",
-              "ms": 29
+              "ms": 36
             },
             {
               "name": "Genişleme paketi – lojik tümdevrelerin aile devreleri cd4021: 8 bit kaydırmalı yazmaç, paralel girişli (CD4021)",
               "status": "passed",
-              "ms": 61
+              "ms": 77
             },
             {
               "name": "Genişleme paketi – lojik tümdevrelerin aile devreleri 74x138: 3→8 kod çözücü (74x138)",
               "status": "passed",
-              "ms": 43
+              "ms": 73
             },
             {
               "name": "Genişleme paketi – lojik tümdevrelerin aile devreleri 74x139: Çift 2→4 kod çözücü (74x139)",
               "status": "passed",
-              "ms": 48
+              "ms": 60
             },
             {
               "name": "Genişleme paketi – lojik tümdevrelerin aile devreleri 74x154: 4→16 kod çözücü (74x154)",
               "status": "passed",
-              "ms": 39
+              "ms": 55
             },
             {
               "name": "Genişleme paketi – lojik tümdevrelerin aile devreleri cd4028: BCD→onluk kod çözücü (CD4028)",
               "status": "passed",
-              "ms": 12
+              "ms": 20
             },
             {
               "name": "Genişleme paketi – lojik tümdevrelerin aile devreleri cd4514: 4→16 tutuculu kod çözücü (CD4514)",
               "status": "passed",
-              "ms": 23
+              "ms": 28
             },
             {
               "name": "Genişleme paketi – lojik tümdevrelerin aile devreleri cd4511: BCD→yedi parça tutucu/sürücü (CD4511)",
               "status": "passed",
-              "ms": 59
+              "ms": 127
             },
             {
               "name": "Genişleme paketi – lojik tümdevrelerin aile devreleri 74x47: BCD→yedi parça sürücü, açık toplayıcı (74x47)",
               "status": "passed",
-              "ms": 7
+              "ms": 15
             },
             {
               "name": "Genişleme paketi – lojik tümdevrelerin aile devreleri 74x151: 8→1 çoklayıcı (74x151)",
               "status": "passed",
-              "ms": 13
+              "ms": 31
             },
             {
               "name": "Genişleme paketi – lojik tümdevrelerin aile devreleri 74x251: 8→1 çoklayıcı, üç durumlu (74x251)",
               "status": "passed",
-              "ms": 6
+              "ms": 21
             },
             {
               "name": "Genişleme paketi – lojik tümdevrelerin aile devreleri 74x153: Çift 4→1 çoklayıcı (74x153)",
               "status": "passed",
-              "ms": 19
+              "ms": 34
             },
             {
               "name": "Genişleme paketi – lojik tümdevrelerin aile devreleri 74x253: Çift 4→1 çoklayıcı, üç durumlu (74x253)",
               "status": "passed",
-              "ms": 13
+              "ms": 20
             },
             {
               "name": "Genişleme paketi – lojik tümdevrelerin aile devreleri 74x157: Dörtlü 2→1 çoklayıcı (74x157)",
               "status": "passed",
-              "ms": 23
+              "ms": 31
             },
             {
               "name": "Genişleme paketi – lojik tümdevrelerin aile devreleri 74x158: Dörtlü 2→1 çoklayıcı, evirici (74x158)",
               "status": "passed",
-              "ms": 15
+              "ms": 21
             },
             {
               "name": "Genişleme paketi – lojik tümdevrelerin aile devreleri 74x257: Dörtlü 2→1 çoklayıcı, üç durumlu (74x257)",
               "status": "passed",
-              "ms": 13
+              "ms": 21
             },
             {
               "name": "Genişleme paketi – lojik tümdevrelerin aile devreleri 74x147: 10→4 öncelikli kodlayıcı (74x147)",
               "status": "passed",
-              "ms": 24
+              "ms": 34
             },
             {
               "name": "Genişleme paketi – lojik tümdevrelerin aile devreleri 74x148: 8→3 öncelikli kodlayıcı (74x148)",
               "status": "passed",
-              "ms": 18
+              "ms": 38
             },
             {
               "name": "Genişleme paketi – lojik tümdevrelerin aile devreleri 74x283: 4 bit tam toplayıcı (74x283)",
               "status": "passed",
-              "ms": 23
+              "ms": 28
             },
             {
               "name": "Genişleme paketi – lojik tümdevrelerin aile devreleri 74x85: 4 bit büyüklük karşılaştırıcı (74x85)",
               "status": "passed",
-              "ms": 31
+              "ms": 43
             },
             {
               "name": "Genişleme paketi – lojik tümdevrelerin aile devreleri 74x688: 8 bit eşitlik karşılaştırıcı (74x688)",
               "status": "passed",
-              "ms": 21
+              "ms": 29
             },
             {
               "name": "Genişleme paketi – lojik tümdevrelerin aile devreleri 74x125: Dörtlü üç durumlu tampon, alçak izinli (74x125)",
@@ -1945,57 +1979,57 @@
             {
               "name": "Genişleme paketi – lojik tümdevrelerin aile devreleri 74x126: Dörtlü üç durumlu tampon, yüksek izinli (74x126)",
               "status": "passed",
-              "ms": 12
+              "ms": 18
             },
             {
               "name": "Genişleme paketi – lojik tümdevrelerin aile devreleri 74x240: Sekizli evirici tampon (74x240)",
               "status": "passed",
-              "ms": 27
+              "ms": 42
             },
             {
               "name": "Genişleme paketi – lojik tümdevrelerin aile devreleri 74x241: Sekizli tampon, karşıt izinli (74x241)",
               "status": "passed",
-              "ms": 13
+              "ms": 34
             },
             {
               "name": "Genişleme paketi – lojik tümdevrelerin aile devreleri 74x244: Sekizli tampon (74x244)",
               "status": "passed",
-              "ms": 38
+              "ms": 52
             },
             {
               "name": "Genişleme paketi – lojik tümdevrelerin aile devreleri 74x365: Altılı tampon (74x365)",
               "status": "passed",
-              "ms": 20
+              "ms": 24
             },
             {
               "name": "Genişleme paketi – lojik tümdevrelerin aile devreleri 74x367: Altılı tampon, 4 + 2 (74x367)",
               "status": "passed",
-              "ms": 17
+              "ms": 23
             },
             {
               "name": "Genişleme paketi – lojik tümdevrelerin aile devreleri 74x540: Sekizli evirici tampon (74x540)",
               "status": "passed",
-              "ms": 29
+              "ms": 30
             },
             {
               "name": "Genişleme paketi – lojik tümdevrelerin aile devreleri 74x541: Sekizli tampon (74x541)",
               "status": "passed",
-              "ms": 38
+              "ms": 40
             },
             {
               "name": "Genişleme paketi – lojik tümdevrelerin aile devreleri 74x245: Sekizli çift yönlü alıcı-verici (74x245)",
               "status": "passed",
-              "ms": 81
+              "ms": 79
             },
             {
               "name": "Genişleme paketi – lojik tümdevrelerin aile devreleri cd4049: Altılı evirici tampon (CD4049)",
               "status": "passed",
-              "ms": 11
+              "ms": 9
             },
             {
               "name": "Genişleme paketi – lojik tümdevrelerin aile devreleri cd4050: Altılı tampon (CD4050)",
               "status": "passed",
-              "ms": 8
+              "ms": 15
             }
           ]
         },
@@ -2009,42 +2043,42 @@
             {
               "name": "Genişleme paketi – pasif parçaların aile devreleri resistor: Direnç: 1 kΩ ile gerilim bölücü",
               "status": "passed",
-              "ms": 204
+              "ms": 195
             },
             {
               "name": "Genişleme paketi – pasif parçaların aile devreleri capacitor: Kondansatör: seri dirençle şarj (boş başlangıç)",
               "status": "passed",
-              "ms": 458
+              "ms": 408
             },
             {
               "name": "Genişleme paketi – pasif parçaların aile devreleri inductor: Bobin: seri dirençle akımın yükselişi (akımsız başlangıç)",
               "status": "passed",
-              "ms": 296
+              "ms": 241
             },
             {
               "name": "Genişleme paketi – pasif parçaların aile devreleri potentiometer: Potansiyometre: 100 kΩ yüklü bölücü",
               "status": "passed",
-              "ms": 76
+              "ms": 65
             },
             {
               "name": "Genişleme paketi – pasif parçaların aile devreleri thermistor: NTC termistör: 1 kΩ ile bölücü, 25 °C ve 60 °C",
               "status": "passed",
-              "ms": 28
+              "ms": 33
             },
             {
               "name": "Genişleme paketi – pasif parçaların aile devreleri fuse: Sigorta: anma akımının yarısında iletim, sürekli aşırı akımda açma",
               "status": "passed",
-              "ms": 99
+              "ms": 83
             },
             {
               "name": "Genişleme paketi – pasif parçaların aile devreleri fuse-resettable: Sigorta: anma akımının yarısında iletim, sürekli aşırı akımda açma",
               "status": "passed",
-              "ms": 29
+              "ms": 39
             },
             {
               "name": "Genişleme paketi – pasif parçaların aile devreleri resistor-network-sip: Ortak uçlu direnç ağı: bütün dirençler paralel, 1 kΩ ile bölücü",
               "status": "passed",
-              "ms": 20
+              "ms": 28
             },
             {
               "name": "Genişleme paketi – pasif parçaların aile devreleri resistor-network-isolated: Ayrık dirençli ağ: bütün dirençler seri, 1 kΩ ile bölücü",
@@ -2054,12 +2088,12 @@
             {
               "name": "Genişleme paketi – pasif parçaların aile devreleri crystal: Kristal / rezonatör: 1 kΩ arkasında AC taraması",
               "status": "passed",
-              "ms": 95
+              "ms": 52
             },
             {
               "name": "Genişleme paketi – pasif parçaların aile devreleri battery: Pil: 1 kΩ yük",
               "status": "passed",
-              "ms": 37
+              "ms": 52
             },
             {
               "name": "Genişleme paketi – pasif parçaların aile devreleri speaker: Hoparlör: 100 Ω ile bölücü (ses bobininin DC direnci)",
@@ -2069,7 +2103,7 @@
             {
               "name": "Genişleme paketi – pasif parçaların aile devreleri buzzer-passive: Piezo eleman: 1 MΩ arkasında DC (yalnızca kaçak direnç iletir)",
               "status": "passed",
-              "ms": 5
+              "ms": 4
             }
           ]
         },
@@ -2083,102 +2117,102 @@
             {
               "name": "Genişleme paketi – yarı iletkenlerin aile devreleri diode-rectifier: Diyot: 5 V ve 1 kΩ ile ileri ve ters kutuplama",
               "status": "passed",
-              "ms": 298
+              "ms": 366
             },
             {
               "name": "Genişleme paketi – yarı iletkenlerin aile devreleri diode-small-signal: Diyot: 5 V ve 1 kΩ ile ileri ve ters kutuplama",
               "status": "passed",
-              "ms": 94
+              "ms": 105
             },
             {
               "name": "Genişleme paketi – yarı iletkenlerin aile devreleri diode-schottky: Diyot: 5 V ve 1 kΩ ile ileri ve ters kutuplama",
               "status": "passed",
-              "ms": 113
+              "ms": 170
             },
             {
               "name": "Genişleme paketi – yarı iletkenlerin aile devreleri diode-zener: Zener / TVS diyot: test akımında ters kırılma, ileri yönde diyot",
               "status": "passed",
-              "ms": 230
+              "ms": 303
             },
             {
               "name": "Genişleme paketi – yarı iletkenlerin aile devreleri led: LED: anma akımı için hesaplanan seri dirençle",
               "status": "passed",
-              "ms": 83
+              "ms": 162
             },
             {
               "name": "Genişleme paketi – yarı iletkenlerin aile devreleri rgb-led: RGB LED: her renk kendi seri direnciyle",
               "status": "passed",
-              "ms": 5
+              "ms": 6
             },
             {
               "name": "Genişleme paketi – yarı iletkenlerin aile devreleri diode-dual: Çift diyot: her diyot ayrı ayrı anma akımında",
               "status": "passed",
-              "ms": 70
+              "ms": 88
             },
             {
               "name": "Genişleme paketi – yarı iletkenlerin aile devreleri bridge-rectifier: Köprü doğrultucu: 12 V girişin iki yönünde 1 kΩ yük",
               "status": "passed",
-              "ms": 53
+              "ms": 74
             },
             {
               "name": "Genişleme paketi – yarı iletkenlerin aile devreleri clamp-bidirectional: Çift yönlü kırpıcı (TVS / varistör): iki yönde test akımında",
               "status": "passed",
-              "ms": 62
+              "ms": 156
             },
             {
               "name": "Genişleme paketi – yarı iletkenlerin aile devreleri bjt-npn: NPN transistör: ortak emetör, taban direnciyle",
               "status": "passed",
-              "ms": 603
+              "ms": 633
             },
             {
               "name": "Genişleme paketi – yarı iletkenlerin aile devreleri bjt-pnp: PNP transistör: ortak emetör, taban direnciyle",
               "status": "passed",
-              "ms": 445
+              "ms": 496
             },
             {
               "name": "Genişleme paketi – yarı iletkenlerin aile devreleri darlington-npn: Darlington transistör (NPN): ortak emetör, taban direnciyle",
               "status": "passed",
-              "ms": 64
+              "ms": 46
             },
             {
               "name": "Genişleme paketi – yarı iletkenlerin aile devreleri darlington-pnp: Darlington transistör (PNP): ortak emetör, taban direnciyle",
               "status": "passed",
-              "ms": 51
+              "ms": 71
             },
             {
               "name": "Genişleme paketi – yarı iletkenlerin aile devreleri mosfet-n: MOSFET (N kanal): 10 V kapı sürüşünde iletim direnci, V_GS = 0 iken kesim",
               "status": "passed",
-              "ms": 553
+              "ms": 526
             },
             {
               "name": "Genişleme paketi – yarı iletkenlerin aile devreleri mosfet-p: MOSFET (P kanal): 10 V kapı sürüşünde iletim direnci, V_GS = 0 iken kesim",
               "status": "passed",
-              "ms": 206
+              "ms": 137
             },
             {
               "name": "Genişleme paketi – yarı iletkenlerin aile devreleri jfet-n: JFET (N kanal): V_GS = 0 iken doyma akımı",
               "status": "passed",
-              "ms": 37
+              "ms": 50
             },
             {
               "name": "Genişleme paketi – yarı iletkenlerin aile devreleri igbt: IGBT: anma kapı geriliminde iletim, V_GE = 0 iken kesim",
               "status": "passed",
-              "ms": 65
+              "ms": 55
             },
             {
               "name": "Genişleme paketi – yarı iletkenlerin aile devreleri scr: Tristör (SCR): kapı akımıyla iletim, kapısız kesim",
               "status": "passed",
-              "ms": 88
+              "ms": 68
             },
             {
               "name": "Genişleme paketi – yarı iletkenlerin aile devreleri triac: Triyak: kapı akımıyla iki yönde iletim, kapısız kesim",
               "status": "passed",
-              "ms": 178
+              "ms": 194
             },
             {
               "name": "Genişleme paketi – yarı iletkenlerin aile devreleri optocoupler: Optokuplör: LED akımından toplayıcı akımına",
               "status": "passed",
-              "ms": 23
+              "ms": 22
             }
           ]
         },
@@ -2190,9 +2224,9 @@
           "skipped": 0,
           "names": [
             {
-              "name": "simulation of the expansion packages binds 1088 parts to family models, treats 112 as conductors and leaves 490 without a model",
+              "name": "simulation of the expansion packages binds 1093 parts to models (1088 family, 5 datasheet-specific), treats 112 as conductors and leaves 485 without a model",
               "status": "passed",
-              "ms": 10
+              "ms": 11
             },
             {
               "name": "simulation of the expansion packages has a reference circuit for every family model that is bound",
@@ -2202,37 +2236,37 @@
             {
               "name": "simulation of the expansion packages maps every pin of a model to a pin the part has, or declares it unconnected",
               "status": "passed",
-              "ms": 15
+              "ms": 31
             },
             {
               "name": "simulation of the expansion packages gives every model only parameters it has, with values inside their ranges",
               "status": "passed",
-              "ms": 46
+              "ms": 11
             },
             {
-              "name": "simulation of the expansion packages says in the library that a family part is simulated with unverified data, and why",
+              "name": "simulation of the expansion packages says in the library that a family part is simulated with unverified data, and why - and names the datasheet of a part-specific model",
               "status": "passed",
-              "ms": 46
+              "ms": 54
             },
             {
               "name": "simulation of the expansion packages lets the current pass through every conductor: joined pins are one node, separate pins stay separate",
               "status": "passed",
-              "ms": 581
+              "ms": 542
             },
             {
               "name": "simulation of the expansion packages reports every part without a model and leaves it open, instead of simulating it as something else",
               "status": "passed",
-              "ms": 1746
+              "ms": 1838
             },
             {
               "name": "simulation of the expansion packages reports the brightness of every LED of the packages: what the body of its 3D model shines with",
               "status": "passed",
-              "ms": 144
+              "ms": 111
             },
             {
               "name": "simulation of the expansion packages does not short the elements of resistor arrays and chokes the package lists as joined pins",
               "status": "passed",
-              "ms": 21
+              "ms": 8
             }
           ]
         },
@@ -2251,22 +2285,22 @@
             {
               "name": "controls and screens of the library models keeps every control and every screen as a node of its model that the pointer can reach",
               "status": "passed",
-              "ms": 219
+              "ms": 218
             },
             {
               "name": "controls and screens of the library models moves every control with its parameter, between the two ends of the part",
               "status": "passed",
-              "ms": 126
+              "ms": 148
             },
             {
               "name": "controls and screens of the library models turns the selector of the multimeter in steps of 30 degrees and the knobs of the supply over their travel",
               "status": "passed",
-              "ms": 19
+              "ms": 20
             },
             {
               "name": "controls and screens of the library models shows a picture of the application on every screen",
               "status": "passed",
-              "ms": 47
+              "ms": 62
             },
             {
               "name": "controls and screens of the library models parts of the expansion package finds a control for every potentiometer, switch and push button",
@@ -2276,22 +2310,22 @@
             {
               "name": "controls and screens of the library models parts of the expansion package keeps every control as a node of its model that the pointer can reach",
               "status": "passed",
-              "ms": 111
+              "ms": 49
             },
             {
               "name": "controls and screens of the library models parts of the expansion package moves every control with its parameter, by the travel of the real part",
               "status": "passed",
-              "ms": 76
+              "ms": 84
             },
             {
               "name": "controls and screens of the library models lights of the expansion package declares the body of every simulated LED as the material that shines, in the colour of its light",
               "status": "passed",
-              "ms": 1
+              "ms": 19
             },
             {
               "name": "controls and screens of the library models lights of the expansion package lights the body with the brightness and the colour the simulation reports, and puts it out again",
               "status": "passed",
-              "ms": 93
+              "ms": 62
             }
           ]
         },
@@ -2305,27 +2339,27 @@
             {
               "name": "live simulation runs with the default settings: the limits of batch runs do not end it",
               "status": "passed",
-              "ms": 7
+              "ms": 12
             },
             {
               "name": "live simulation follows a button that is pressed and released while the simulation runs",
               "status": "passed",
-              "ms": 554
+              "ms": 763
             },
             {
               "name": "live simulation runs the Arduino example program: the LED on D13 changes every half second of circuit time",
               "status": "passed",
-              "ms": 1669
+              "ms": 1628
             },
             {
               "name": "live simulation measures how fast this computer can run the Arduino example (recorded for the performance report)",
               "status": "passed",
-              "ms": 2096
+              "ms": 2032
             },
             {
               "name": "live simulation the reset button of the board holds the program while it is pressed and starts it from the beginning when it is let go",
               "status": "passed",
-              "ms": 2768
+              "ms": 2918
             }
           ]
         },
@@ -2339,27 +2373,27 @@
             {
               "name": "projects of version 0.10.0 are valid project files that carry the definitions of their version",
               "status": "passed",
-              "ms": 119
+              "ms": 138
             },
             {
               "name": "projects of version 0.10.0 are opened with the definitions of the library where those differ, and with nothing else changed",
               "status": "passed",
-              "ms": 106
+              "ms": 99
             },
             {
               "name": "projects of version 0.10.0 are not needed for the examples of the product: those are built with the library of today",
               "status": "passed",
-              "ms": 31
+              "ms": 28
             },
             {
               "name": "projects of version 0.10.0 get the controls and the colours of the 3D models of today",
               "status": "passed",
-              "ms": 13
+              "ms": 25
             },
             {
               "name": "projects of version 0.10.0 compute the same circuit before and after: \"Buton ile LED\" with the button pressed",
               "status": "passed",
-              "ms": 54
+              "ms": 60
             }
           ]
         },
@@ -2373,42 +2407,42 @@
             {
               "name": "a circuit built on the bench reaches production files with the automatic steps transistor switch with a push button",
               "status": "passed",
-              "ms": 392
+              "ms": 398
             },
             {
               "name": "a circuit built on the bench reaches production files with the automatic steps NE555 astable oscillator",
               "status": "passed",
-              "ms": 104
+              "ms": 129
             },
             {
               "name": "a circuit built on the bench reaches production files with the automatic steps two-transistor flasher",
               "status": "passed",
-              "ms": 226
+              "ms": 166
             },
             {
               "name": "a circuit built on the bench reaches production files with the automatic steps eight LEDs with their resistors",
               "status": "passed",
-              "ms": 126
+              "ms": 168
             },
             {
               "name": "a circuit built on the bench reaches production files with the automatic steps inverting amplifier on a split supply",
               "status": "passed",
-              "ms": 135
+              "ms": 130
             },
             {
               "name": "a circuit built on the bench reaches production files with the automatic steps Arduino Uno traffic light with potentiometer, buzzer and push button",
               "status": "passed",
-              "ms": 162
+              "ms": 182
             },
             {
               "name": "a circuit built on the bench reaches production files with the automatic steps sets the board to the size its parts need, before the routing or after it",
               "status": "passed",
-              "ms": 988
+              "ms": 1134
             },
             {
               "name": "a circuit built on the bench reaches production files with the automatic steps gives the same board for the same circuit, whatever identifiers its parts and nets got",
               "status": "passed",
-              "ms": 2145
+              "ms": 2166
             }
           ]
         },
@@ -2427,17 +2461,17 @@
             {
               "name": "PCB design of the reference circuit places footprints for the parts only, with the identity of the components",
               "status": "passed",
-              "ms": 21
+              "ms": 24
             },
             {
               "name": "PCB design of the reference circuit routes the nets of the project and passes the design rule check",
               "status": "passed",
-              "ms": 37
+              "ms": 54
             },
             {
               "name": "PCB design of the reference circuit exports manufacturing files that independent parsers accept",
               "status": "passed",
-              "ms": 78
+              "ms": 60
             },
             {
               "name": "PCB design of the reference circuit lists the manufacturable parts in the bill of materials and the placement file",
@@ -2447,7 +2481,7 @@
             {
               "name": "PCB design of the reference circuit keeps the board through save and reopen, and flags copper when the circuit changes afterwards",
               "status": "passed",
-              "ms": 82
+              "ms": 62
             }
           ]
         },
@@ -2461,27 +2495,27 @@
             {
               "name": "reference circuit: battery, breadboard, resistor, LED, push button turns breadboard strips and contacts into the expected nets",
               "status": "passed",
-              "ms": 7
+              "ms": 4
             },
             {
               "name": "reference circuit: battery, breadboard, resistor, LED, push button keeps the LED dark while the button is open",
               "status": "passed",
-              "ms": 42
+              "ms": 29
             },
             {
               "name": "reference circuit: battery, breadboard, resistor, LED, push button lights the LED with the analytically expected current when the button is pressed",
               "status": "passed",
-              "ms": 18
+              "ms": 13
             },
             {
               "name": "reference circuit: battery, breadboard, resistor, LED, push button dims the LED when the resistor is larger (the brightness follows the computed current)",
               "status": "passed",
-              "ms": 10
+              "ms": 5
             },
             {
               "name": "reference circuit: battery, breadboard, resistor, LED, push button undoes and redoes a connection together with its net",
               "status": "passed",
-              "ms": 27
+              "ms": 13
             }
           ]
         },
@@ -2495,7 +2529,7 @@
             {
               "name": "several breadboards carries one circuit across two boards joined by jumper wires",
               "status": "passed",
-              "ms": 527
+              "ms": 522
             },
             {
               "name": "several breadboards keeps the two halves of a board apart until a wire bridges the notch",
@@ -2505,67 +2539,67 @@
             {
               "name": "invalid connections rejects wires to pins that do not exist and leaves the project untouched",
               "status": "passed",
-              "ms": 3
+              "ms": 2
             },
             {
               "name": "invalid connections reports a short circuit across the battery instead of an absurd result",
               "status": "passed",
-              "ms": 8
+              "ms": 9
             },
             {
               "name": "invalid connections names components that are not connected to anything",
               "status": "passed",
-              "ms": 17
+              "ms": 27
             },
             {
               "name": "invalid connections warns about a pin left floating in the middle of a circuit",
               "status": "passed",
-              "ms": 7
+              "ms": 12
             },
             {
               "name": "components the simulation cannot compute leaves a component without a model out and says so",
               "status": "passed",
-              "ms": 13
+              "ms": 18
             },
             {
               "name": "components the simulation cannot compute reports a component whose definition is missing from the library",
               "status": "passed",
-              "ms": 32
+              "ms": 53
             },
             {
               "name": "PCB footprints that cannot be used asks for a decision when the assigned footprint does not exist",
               "status": "passed",
-              "ms": 51
+              "ms": 77
             },
             {
               "name": "PCB footprints that cannot be used never proposes footprints for breadboards and never for parts without a package",
               "status": "passed",
-              "ms": 24
+              "ms": 17
             },
             {
               "name": "damaged project files refuses a truncated file with an error code instead of opening half a project",
               "status": "passed",
-              "ms": 6
+              "ms": 5
             },
             {
               "name": "damaged project files refuses a file whose wires point to components that are not in it",
               "status": "passed",
-              "ms": 30
+              "ms": 32
             },
             {
               "name": "damaged project files opens a project whose stored schematic drawing is damaged and rebuilds the drawing from the circuit",
               "status": "passed",
-              "ms": 44
+              "ms": 47
             },
             {
               "name": "damaged project files restores a complete project from its file: circuit, drawing, board and simulation settings",
               "status": "passed",
-              "ms": 110
+              "ms": 85
             },
             {
               "name": "undo and redo across the workspaces undoes edits of the bench, the schematic and the board in the order they were made",
               "status": "passed",
-              "ms": 34
+              "ms": 36
             }
           ]
         },
@@ -2579,47 +2613,47 @@
             {
               "name": "automatic drawing of a schematic draws a transistor switch the way a textbook does: source at the left, no crossing, a junction at the branch",
               "status": "passed",
-              "ms": 363
+              "ms": 475
             },
             {
               "name": "automatic drawing of a schematic keeps parallel branches in their order and level with what they feed",
               "status": "passed",
-              "ms": 41
+              "ms": 69
             },
             {
               "name": "automatic drawing of a schematic draws the same circuit the same way every time, whatever identifiers its nets got",
               "status": "passed",
-              "ms": 345
+              "ms": 387
             },
             {
               "name": "automatic drawing of a schematic puts what hangs on the left pins of a board to its left and what it drives to its right",
               "status": "passed",
-              "ms": 11
+              "ms": 15
             },
             {
               "name": "automatic drawing of a schematic draws an integrated circuit with its surroundings: every rule of a clean drawing holds",
               "status": "passed",
-              "ms": 33
+              "ms": 15
             },
             {
               "name": "automatic drawing of a schematic adds to a stored drawing without moving it, and takes a junction away with its last branch",
               "status": "passed",
-              "ms": 49
+              "ms": 65
             },
             {
               "name": "automatic drawing of a schematic stays fast and correct for a circuit of 79 symbols",
               "status": "passed",
-              "ms": 1075
+              "ms": 1297
             },
             {
               "name": "automatic drawing of a schematic stays fast and correct for a circuit of 151 symbols",
               "status": "passed",
-              "ms": 684
+              "ms": 721
             },
             {
               "name": "automatic drawing of a schematic stays fast and correct for a circuit of 401 symbols",
               "status": "passed",
-              "ms": 3679
+              "ms": 2725
             }
           ]
         },
@@ -2633,37 +2667,37 @@
             {
               "name": "schematic of a circuit built in the 3D workspace carries the components with their identity; breadboards stay prototyping infrastructure",
               "status": "passed",
-              "ms": 5
+              "ms": 3
             },
             {
               "name": "schematic of a circuit built in the 3D workspace carries the nets with their identity, in terms of the pins the symbols draw",
               "status": "passed",
-              "ms": 1
+              "ms": 0
             },
             {
               "name": "schematic of a circuit built in the 3D workspace draws a symbol for every part and connects exactly the nets of the project",
               "status": "passed",
-              "ms": 4
+              "ms": 2
             },
             {
               "name": "schematic of a circuit built in the 3D workspace is deterministic: the same project always yields the same drawing",
               "status": "passed",
-              "ms": 23
+              "ms": 14
             },
             {
               "name": "schematic of a circuit built in the 3D workspace passes the electrical rule check of the editor apart from what the circuit really lacks",
               "status": "passed",
-              "ms": 8
+              "ms": 5
             },
             {
               "name": "schematic of a circuit built in the 3D workspace follows a change made in the 3D workspace: a removed connection leaves the drawing, a new one enters it",
               "status": "passed",
-              "ms": 11
+              "ms": 13
             },
             {
               "name": "schematic of a circuit built in the 3D workspace removes the symbol of a component that is deleted in the 3D workspace",
               "status": "passed",
-              "ms": 2
+              "ms": 1
             }
           ]
         },
@@ -2682,12 +2716,12 @@
             {
               "name": "net labels, notes and sheets of the schematic refuses a label that would give a net the name of another net",
               "status": "passed",
-              "ms": 5
+              "ms": 4
             },
             {
               "name": "net labels, notes and sheets of the schematic connects a pin to a net by a label of the same name, as a logical connection",
               "status": "passed",
-              "ms": 61
+              "ms": 90
             },
             {
               "name": "net labels, notes and sheets of the schematic takes the connection back when the label is deleted",
@@ -2697,12 +2731,12 @@
             {
               "name": "net labels, notes and sheets of the schematic keeps a text note in the drawing without touching the circuit",
               "status": "passed",
-              "ms": 3
+              "ms": 2
             },
             {
               "name": "net labels, notes and sheets of the schematic adds a second sheet; a part placed there is a component of the same project and a global label reaches it",
               "status": "passed",
-              "ms": 60
+              "ms": 43
             }
           ]
         },
@@ -2716,22 +2750,22 @@
             {
               "name": "schematic symbols of thyristors, JFETs, switches and bench instruments draws every part with its own symbol instead of a generated block",
               "status": "passed",
-              "ms": 6
+              "ms": 4
             },
             {
               "name": "schematic symbols of thyristors, JFETs, switches and bench instruments connects in the drawing exactly the nets of the bench, pin for pin",
               "status": "passed",
-              "ms": 7
+              "ms": 4
             },
             {
               "name": "schematic symbols of thyristors, JFETs, switches and bench instruments keeps the bench instruments off the board and sends the parts with a package to it",
               "status": "passed",
-              "ms": 5
+              "ms": 3
             },
             {
               "name": "schematic symbols of thyristors, JFETs, switches and bench instruments simulates the same circuit the schematic shows",
               "status": "passed",
-              "ms": 341
+              "ms": 349
             }
           ]
         },
@@ -2750,32 +2784,32 @@
             {
               "name": "editing the circuit in the schematic adds a component placed in the schematic to the project and marks it as not yet placed in 3D",
               "status": "passed",
-              "ms": 11
+              "ms": 19
             },
             {
               "name": "editing the circuit in the schematic turns a wire drawn in the schematic into a logical connection the 3D workspace lists as unresolved",
               "status": "passed",
-              "ms": 69
+              "ms": 67
             },
             {
               "name": "editing the circuit in the schematic removes a logical connection when its wire is deleted in the schematic",
               "status": "passed",
-              "ms": 12
+              "ms": 7
             },
             {
               "name": "editing the circuit in the schematic refuses to undo a physical connection from the schematic",
               "status": "passed",
-              "ms": 4
+              "ms": 3
             },
             {
               "name": "editing the circuit in the schematic takes a ground symbol as the reference node of the project",
               "status": "passed",
-              "ms": 15
+              "ms": 18
             },
             {
               "name": "editing the circuit in the schematic writes a value edited in the schematic into the parameter of the component",
               "status": "passed",
-              "ms": 7
+              "ms": 6
             },
             {
               "name": "editing the circuit in the schematic removes a component from the project when its symbol is deleted, including its connections",
@@ -2785,7 +2819,7 @@
             {
               "name": "editing the circuit in the schematic keeps everything through save and reopen",
               "status": "passed",
-              "ms": 41
+              "ms": 30
             }
           ]
         },
@@ -2804,7 +2838,7 @@
             {
               "name": "round surfaces of library models changes nothing but the direction of normals",
               "status": "passed",
-              "ms": 21
+              "ms": 20
             },
             {
               "name": "round surfaces of library models keeps the creases that belong to a part",
@@ -2823,7 +2857,7 @@
             {
               "name": "simulation bindings of the component library binds 80 components to models that exist in the engine",
               "status": "passed",
-              "ms": 5
+              "ms": 4
             },
             {
               "name": "simulation bindings of the component library maps model pins to pins the library part really has, and leaves no model pin out",
@@ -2833,17 +2867,17 @@
             {
               "name": "simulation bindings of the component library writes the binding into the definition the application uses",
               "status": "passed",
-              "ms": 5
+              "ms": 4
             },
             {
               "name": "simulation bindings of the component library carries every bound parameter to the model: editable ones by name, data sheet values as fixed values",
               "status": "passed",
-              "ms": 2
+              "ms": 1
             },
             {
               "name": "simulation bindings of the component library hands every bound component to the engine in a form the engine accepts",
               "status": "passed",
-              "ms": 147
+              "ms": 191
             }
           ]
         },
@@ -2857,42 +2891,42 @@
             {
               "name": "simulation service: repeated and overlapping runs runs the same circuit fifty times in a row with the same result",
               "status": "passed",
-              "ms": 3839
+              "ms": 3914
             },
             {
               "name": "simulation service: repeated and overlapping runs starts and stops a live simulation thirty times without restarting the engine",
               "status": "passed",
-              "ms": 5992
+              "ms": 6435
             },
             {
               "name": "simulation service: repeated and overlapping runs a new run replaces a run that is still starting, and only the new one reports",
               "status": "passed",
-              "ms": 264
+              "ms": 266
             },
             {
               "name": "simulation service: repeated and overlapping runs takes over an edit that arrives while the engine is still loading the circuit",
               "status": "passed",
-              "ms": 409
+              "ms": 411
             },
             {
               "name": "simulation service: repeated and overlapping runs ends with the circuit of the last edit when edits follow each other faster than the engine restarts",
               "status": "passed",
-              "ms": 486
+              "ms": 539
             },
             {
               "name": "simulation service: repeated and overlapping runs follows forty random edits of a running circuit and shows the state of the last one",
               "status": "passed",
-              "ms": 827
+              "ms": 917
             },
             {
               "name": "simulation service: repeated and overlapping runs replaces an engine that does not answer a stop request and runs again afterwards",
               "status": "passed",
-              "ms": 593
+              "ms": 594
             },
             {
               "name": "simulation service: repeated and overlapping runs reports an engine that never accepts the circuit, in Turkish, and recovers",
               "status": "passed",
-              "ms": 423
+              "ms": 418
             }
           ]
         },
@@ -2906,12 +2940,12 @@
             {
               "name": "SPICE netlist of the project names elements and nodes by the references and nets of the project, in plain ASCII",
               "status": "passed",
-              "ms": 402
+              "ms": 334
             },
             {
               "name": "SPICE netlist of the project describes the same circuit: read back by the SPICE importer it has the solution of the project",
               "status": "passed",
-              "ms": 31
+              "ms": 38
             },
             {
               "name": "SPICE netlist of the project writes the analysis chosen in the project and says what SPICE cannot express",
@@ -2921,7 +2955,7 @@
             {
               "name": "SPICE netlist of the project is accepted by ngspice, which computes the voltages of the project from it",
               "status": "passed",
-              "ms": 2015
+              "ms": 2210
             }
           ]
         },
@@ -2935,27 +2969,27 @@
             {
               "name": "AC sweep takes a battery of the circuit as its input and reports the frequency response without a single error",
               "status": "passed",
-              "ms": 347
+              "ms": 205
             },
             {
               "name": "AC sweep is not sent to the engine without an input: the note says what to connect",
               "status": "passed",
-              "ms": 13
+              "ms": 7
             },
             {
               "name": "AC sweep accepts batteries and the function generator as the input, not the current-limited laboratory supply",
               "status": "passed",
-              "ms": 9
+              "ms": 6
             },
             {
               "name": "DC sweep chosen in the project is what runs although the host can only ask for an operating point",
               "status": "passed",
-              "ms": 3
+              "ms": 2
             },
             {
               "name": "DC sweep of a virtual source is refused with a note while the source is not connected, and runs once it is",
               "status": "passed",
-              "ms": 2
+              "ms": 1
             }
           ]
         },
@@ -2969,27 +3003,27 @@
             {
               "name": "jumper wire colours offers black, red, blue, green, yellow, orange, white, purple and gray - the colours of the 3D engine",
               "status": "passed",
-              "ms": 18
+              "ms": 3
             },
             {
               "name": "jumper wire colours recolours a wire without touching its connection, as one undoable step",
               "status": "passed",
-              "ms": 264
+              "ms": 318
             },
             {
               "name": "jumper wire colours keeps the colours in the project file and gives the same simulation result whatever the colours are",
               "status": "passed",
-              "ms": 79
+              "ms": 69
             },
             {
               "name": "jumper wire colours draws new wires in the chosen colour and recolours the selected one in the 3D engine",
               "status": "passed",
-              "ms": 46
+              "ms": 44
             },
             {
               "name": "jumper wire colours paints a jumper wire part and an LED with the colour of their parameter",
               "status": "passed",
-              "ms": 129
+              "ms": 127
             }
           ]
         },
@@ -3003,17 +3037,17 @@
             {
               "name": "wires keep out of each other keeps the leads of a multimeter apart, and out of each other's plugs",
               "status": "passed",
-              "ms": 1333
+              "ms": 1508
             },
             {
               "name": "wires keep out of each other separates wires that would run through each other, and only those",
               "status": "passed",
-              "ms": 164
+              "ms": 179
             },
             {
               "name": "wires keep out of each other moves a later wire aside while an earlier one is being dragged across it",
               "status": "passed",
-              "ms": 72
+              "ms": 99
             }
           ]
         },
@@ -3027,17 +3061,17 @@
             {
               "name": "wires on the terminals of library parts reads from the models which connector a terminal takes",
               "status": "passed",
-              "ms": 221
+              "ms": 251
             },
             {
               "name": "wires on the terminals of library parts keeps the wires of the example circuit out of the 9 V battery, wherever the battery stands",
               "status": "passed",
-              "ms": 181
+              "ms": 187
             },
             {
               "name": "wires on the terminals of library parts keeps wires out of a power supply, a cell on its side and a multimeter",
               "status": "passed",
-              "ms": 93
+              "ms": 132
             }
           ]
         },
@@ -3051,7 +3085,7 @@
             {
               "name": "capability indicators of the component library describes every component of the library with the four indicators",
               "status": "passed",
-              "ms": 7
+              "ms": 8
             },
             {
               "name": "capability indicators of the component library counts what the library offers for each workspace",
@@ -3080,27 +3114,27 @@
             {
               "name": "search of the component library folds case, Turkish letters and accents",
               "status": "passed",
-              "ms": 3
+              "ms": 9
             },
             {
               "name": "search of the component library finds the same parts with and without Turkish letters",
               "status": "passed",
-              "ms": 35
+              "ms": 66
             },
             {
               "name": "search of the component library lists the everyday part of a kind first",
               "status": "passed",
-              "ms": 19
+              "ms": 11
             },
             {
               "name": "search of the component library matches every term of a query and nothing else",
               "status": "passed",
-              "ms": 10
+              "ms": 11
             },
             {
               "name": "search of the component library finds a part by its identifier and by its part number",
               "status": "passed",
-              "ms": 7
+              "ms": 4
             }
           ]
         },
@@ -3114,7 +3148,7 @@
             {
               "name": "simulation settings stored in the project returns complete defaults for a project without settings",
               "status": "passed",
-              "ms": 286
+              "ms": 161
             },
             {
               "name": "simulation settings stored in the project keeps valid values and replaces everything else by defaults",
@@ -3124,7 +3158,7 @@
             {
               "name": "simulation settings stored in the project never returns anything but settings, whatever the file contains",
               "status": "passed",
-              "ms": 2
+              "ms": 1
             },
             {
               "name": "simulation settings stored in the project accepts firmware as Intel HEX text only, and only up to the size limit",
@@ -3134,32 +3168,32 @@
             {
               "name": "simulation settings stored in the project builds the analysis of a run from the stored parameters",
               "status": "passed",
-              "ms": 1
+              "ms": 0
             },
             {
               "name": "simulation settings stored in the project is read from the extension of the project",
               "status": "passed",
-              "ms": 2
+              "ms": 1
             },
             {
               "name": "signatures of the circuit change with connectivity and with parameters, and with nothing else",
               "status": "passed",
-              "ms": 5
+              "ms": 4
             },
             {
               "name": "plan of a run adds the virtual sources that are switched on and connected with both leads",
               "status": "passed",
-              "ms": 11
+              "ms": 6
             },
             {
               "name": "plan of a run records the oscilloscope channels that are connected",
               "status": "passed",
-              "ms": 3
+              "ms": 2
             },
             {
               "name": "plan of a run applies a pressed button to a running simulation and restarts it for anything structural",
               "status": "passed",
-              "ms": 4
+              "ms": 2
             }
           ]
         },
@@ -3173,17 +3207,17 @@
             {
               "name": "unresolved connections lists a logical connection until it is made physically",
               "status": "passed",
-              "ms": 337
+              "ms": 104
             },
             {
               "name": "unresolved connections does not count a connection through another strip as made",
               "status": "passed",
-              "ms": 3
+              "ms": 1
             },
             {
               "name": "components that wait for their place clears the mark in the same undo step when the component is moved",
               "status": "passed",
-              "ms": 4
+              "ms": 2
             },
             {
               "name": "components that wait for their place removes the extension entry when the mark was all it held",

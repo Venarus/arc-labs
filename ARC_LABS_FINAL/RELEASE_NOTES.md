@@ -1,5 +1,19 @@
 # RELEASE_NOTES — Sürüm Notları
 
+## Yayımlanmamış — geliştirme (0.12.0 sonrası, 20 Aralık 2026)
+
+Bu bölümdeki değişiklikler kaynakta vardır; **paketlenmemiş ve dağıtılmamıştır**, sürüm numarası 0.12.0’dır.
+Ayrıntı, değişen dosyalar ve test sonuçları: [DEVELOPMENT_CHANGELOG.md](DEVELOPMENT_CHANGELOG.md); denetim: [DEVELOPMENT_AUDIT.md](DEVELOPMENT_AUDIT.md).
+
+- **Motor sürücüleri simüle edilir:** L293D (dörtlü yarım H köprü, iç kenetleme diyotlarıyla; TI SLRS008D değerleri) ve
+  L298 / L298N (çift tam köprü, SENSE bacaklarıyla; ST DS0218 değerleri). Genişleme paketinin L293D ve L298N parçaları
+  bu modellere bacak bacak bağlandı (bacak tabloları veri sayfasıyla karşılaştırıldı). Eski `l298n` yer tutucusu kaldırıldı.
+- **Negatif düzenleyiciler simüle edilir:** sabit çıkışlı L79xx / L79Lxx (ST DS0428, DocID2511) ve ayarlı LM337 (TI SLVS047L).
+- Simüle edilen bileşen 1.168 → **1.173**; simüle edilmeyen 505 → **500**. SİM süzgeci 1.288 → 1.293 bileşen.
+- Kütüphane panelinde veri sayfasına dayalı modelin göstergesi “doğrulanmamış paket verisi” yerine kendi notunu taşır.
+- **Bileşen geliştirme envanteri** (`npm run inventory`): 1.793 bileşenin her biri için kanıta dayalı durum, eksikler,
+  kaynak belgeler ve parça incelemeleri (`inventory/`).
+
 ## 0.12.0 — Devre Kütüphanesi, genişleme paketinin simülasyonu, elle çalışan parçalar (12 Aralık 2026)
 
 Bu sürüm uygulamayı yeniden yazmaz; 0.11.1’in üzerine yerinde geliştirmedir. Proje biçimi aynıdır,

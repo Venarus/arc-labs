@@ -38,13 +38,14 @@ describe('simulation of the expansion packages', () => {
   const conductors = () => expansion.filter((definition) => readSimulationExtension(definition)?.kind === 'connectivity');
   const unbound = () => expansion.filter((definition) => readSimulationExtension(definition) === null);
 
-  it('binds 1088 parts to family models, treats 112 as conductors and leaves 490 without a model', () => {
+  it('binds 1093 parts to models (1088 family, 5 datasheet-specific), treats 112 as conductors and leaves 485 without a model', () => {
     expect(expansion).toHaveLength(1690);
-    expect(bound()).toHaveLength(1088);
+    expect(bound()).toHaveLength(1093);
     expect(conductors()).toHaveLength(112);
-    expect(unbound()).toHaveLength(490);
+    expect(unbound()).toHaveLength(485);
     const models = new Set(bound().map((entry) => entry.binding.modelId));
-    expect(models.size).toBe(138);
+    // 138 family models and the L293D, L298 and two negative regulator models.
+    expect(models.size).toBe(142);
     for (const modelId of models) expect(registry.get(modelId), `model "${modelId}"`).toBeDefined();
   });
 
@@ -123,13 +124,24 @@ describe('simulation of the expansion packages', () => {
     expect(problems.slice(0, 20)).toEqual([]);
   });
 
-  it('says in the library that a family part is simulated with unverified data, and why', () => {
+  it('says in the library that a family part is simulated with unverified data, and why - and names the datasheet of a part-specific model', () => {
+    let fromDatasheet = 0;
     for (const { definition, binding } of bound()) {
       const extension = readLibraryExtension(definition);
-      const capabilities = describeCapabilities(library.support.get(definition.id), extension?.role ?? 'part', { pinDataUnverified: true });
-      expect(capabilities.find((entry) => entry.id === 'simulation'), definition.id).toEqual({ id: 'simulation', level: 'partial', note: 'simulationDataUnverified' });
-      expect(binding.note?.tr, definition.id).toMatch(/^Aile modeli: /);
+      const support = library.support.get(definition.id);
+      const capabilities = describeCapabilities(support, extension?.role ?? 'part', { pinDataUnverified: true });
+      const simulation = capabilities.find((entry) => entry.id === 'simulation');
+      if (support?.simulationData === 'datasheet') {
+        fromDatasheet += 1;
+        expect(simulation, definition.id).toEqual({ id: 'simulation', level: 'full', note: 'simulationDatasheetModel' });
+        expect(binding.note?.tr, definition.id).toMatch(/^Parçaya özgü model: modelin değerleri üretici veri sayfasındandır \(.+\)/);
+      } else {
+        expect(simulation, definition.id).toEqual({ id: 'simulation', level: 'partial', note: 'simulationDataUnverified' });
+        expect(binding.note?.tr, definition.id).toMatch(/^Aile modeli: /);
+      }
     }
+    // L293D, L298N, L79xx, L79Lxx, LM337.
+    expect(fromDatasheet).toBe(5);
   });
 
   /** A divider of two 1 kΩ resistors on a 5 V supply at 25 °C: the circuit the next tests put a part into. */

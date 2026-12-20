@@ -66,8 +66,8 @@
   "components": 1793,
   "byStatus": {
    "NOT_STARTED": 0,
-   "IN_PROGRESS": 0,
-   "MODEL_CREATED": 504,
+   "IN_PROGRESS": 5,
+   "MODEL_CREATED": 499,
    "ELECTRICAL_MODEL_CREATED": 21,
    "INTEGRATION_TESTED": 1235,
    "DATASHEET_VERIFIED": 12,
@@ -590819,11 +590819,11 @@
     "path": null
    },
    "electrical": {
-    "status": "none",
-    "modelId": null,
-    "origin": null,
-    "family": null,
-    "partData": null
+    "status": "validated-simplified",
+    "modelId": "l293d",
+    "origin": "family",
+    "family": "motor-driver",
+    "partData": "datasheet"
    },
    "schematic": {
     "status": "generated-block",
@@ -590856,6 +590856,22 @@
       ],
       "verification": "engineering-knowledge",
       "origin": "definition"
+     },
+     {
+      "title": "L293x Quadruple Half-H Drivers",
+      "publisher": "Texas Instruments",
+      "url": "https://www.ti.com/lit/ds/symlink/l293.pdf",
+      "usedFor": [
+       "pin-functions",
+       "absolute-maximum-ratings",
+       "recommended-operating-conditions",
+       "electrical-characteristics",
+       "switching-characteristics",
+       "function-table"
+      ],
+      "verification": "datasheet-read",
+      "revision": "SLRS008D (January 2016)",
+      "origin": "review"
      }
     ]
    },
@@ -590866,14 +590882,32 @@
     "int/expansion-eda",
     "int/expansion-simulation"
    ],
-   "review": null,
-   "status": "MODEL_CREATED",
-   "reachedLevel": "MODEL_CREATED",
+   "review": {
+    "date": "2026-12-20",
+    "scope": [
+     "pinout",
+     "electrical-model",
+     "simulation-binding"
+    ],
+    "verified": {
+     "pinMapping": true,
+     "electricalData": true,
+     "dimensions": false
+    },
+    "targetStatus": "COMPLETE",
+    "notes": "Pins 1-16 of the package (1,2EN 1A 1Y GND GND 2Y 2A VCC2 3,4EN 3A 3Y GND GND 4Y 4A VCC1) compared one by one with the Pin Functions table (SLRS008D §5): identical. The package names the part STMicroelectronics L293D; the TI document was used for the values (the pinout is the industry-standard one). Model values from §6.5/§6.6 (V_OH, V_OL, V_OKH, V_OKL at 0.6 A, I_CC1/I_CC2 per state, t_TLH/t_THL) and §6.1/§6.3 ratings; packages/simulation/tests/models/drivers.test.ts compares the simulation with these figures. NOT compared: 3D model dimensions (nominal JEDEC MS-001 from the package); the schematic still uses a generated block symbol although @notreda/pcb-schematic has a datasheet-verified 'l293d' symbol (binding it is a follow-up)."
+   },
+   "status": "IN_PROGRESS",
+   "reachedLevel": "DATASHEET_VERIFIED",
    "statusReasons": [
-    "validated GLB model"
+    "validated GLB model",
+    "simulation validated-simplified (family)",
+    "symbol/footprint available where applicable; covered by automated suites",
+    "pin mapping and electrical data compared with manufacturer documents"
    ],
    "gaps": [
-    "no simulation model (open circuit in simulation)"
+    "dimensions nominal-generic",
+    "schematic symbol generated-block (not datasheet-verified)"
    ]
   },
   {
@@ -591309,11 +591343,11 @@
     "path": null
    },
    "electrical": {
-    "status": "none",
-    "modelId": null,
-    "origin": null,
-    "family": null,
-    "partData": null
+    "status": "validated-simplified",
+    "modelId": "l298",
+    "origin": "family",
+    "family": "motor-driver",
+    "partData": "datasheet"
    },
    "schematic": {
     "status": "generated-block",
@@ -591346,6 +591380,20 @@
       ],
       "verification": "engineering-knowledge",
       "origin": "definition"
+     },
+     {
+      "title": "L298 Dual full-bridge driver",
+      "publisher": "STMicroelectronics",
+      "url": "https://www.st.com/resource/en/datasheet/l298.pdf",
+      "usedFor": [
+       "pin-functions",
+       "absolute-maximum-ratings",
+       "electrical-characteristics",
+       "package-mechanical-data"
+      ],
+      "verification": "datasheet-read",
+      "revision": "DS0218 Rev 5 (October 2023)",
+      "origin": "review"
      }
     ]
    },
@@ -591356,14 +591404,33 @@
     "int/expansion-eda",
     "int/expansion-simulation"
    ],
-   "review": null,
-   "status": "MODEL_CREATED",
-   "reachedLevel": "MODEL_CREATED",
+   "review": {
+    "date": "2026-12-20",
+    "scope": [
+     "pinout",
+     "electrical-model",
+     "simulation-binding"
+    ],
+    "verified": {
+     "pinMapping": true,
+     "electricalData": true,
+     "dimensions": false
+    },
+    "targetStatus": "COMPLETE",
+    "notes": "Pins 1-15 (SENSE_A OUT1 OUT2 VS IN1 EN_A IN2 GND VSS IN3 EN_B IN4 OUT3 OUT4 SENSE_B) compared with Table 3 (Multiwatt15 column): identical. Model values from Table 4 (V_CEsat(H)/(L) at 1 A and 2 A, I_S/I_SS per state, input thresholds) and Table 1 (2 A DC per channel); drivers.test.ts compares the simulation with them. NOT compared: 3D model against the Multiwatt15 mechanical data (Table 6 is available for a later review). The L298N MODULE (ntc.sen.l298n-module) is a different component and has no model."
+   },
+   "status": "IN_PROGRESS",
+   "reachedLevel": "DATASHEET_VERIFIED",
    "statusReasons": [
-    "validated GLB model"
+    "validated GLB model",
+    "simulation validated-simplified (family)",
+    "symbol/footprint available where applicable; covered by automated suites",
+    "pin mapping and electrical data compared with manufacturer documents"
    ],
    "gaps": [
-    "no simulation model (open circuit in simulation)"
+    "dimensions nominal-generic",
+    "schematic symbol generated-block (not datasheet-verified)",
+    "footprint unverified"
    ]
   },
   {
@@ -592881,11 +592948,11 @@
     "path": null
    },
    "electrical": {
-    "status": "none",
-    "modelId": null,
-    "origin": null,
-    "family": null,
-    "partData": null
+    "status": "validated-simplified",
+    "modelId": "negative-linear-regulator",
+    "origin": "family",
+    "family": "negative-linear-regulator",
+    "partData": "datasheet"
    },
    "schematic": {
     "status": "generated-block",
@@ -592918,6 +592985,18 @@
       ],
       "verification": "engineering-knowledge",
       "origin": "definition"
+     },
+     {
+      "title": "L79L Negative voltage regulators",
+      "publisher": "STMicroelectronics",
+      "url": "https://www.st.com/resource/en/datasheet/l79l.pdf",
+      "usedFor": [
+       "electrical-characteristics",
+       "absolute-maximum-ratings"
+      ],
+      "verification": "datasheet-read",
+      "revision": "DocID2511 Rev 19 (December 2017)",
+      "origin": "review"
      }
     ]
    },
@@ -592928,14 +593007,29 @@
     "int/expansion-eda",
     "int/expansion-simulation"
    ],
-   "review": null,
-   "status": "MODEL_CREATED",
-   "reachedLevel": "MODEL_CREATED",
+   "review": {
+    "date": "2026-12-20",
+    "scope": [
+     "electrical-model",
+     "simulation-binding"
+    ],
+    "verified": {
+     "pinMapping": false,
+     "electricalData": true,
+     "dimensions": false
+    },
+    "targetStatus": "DATASHEET_VERIFIED",
+    "notes": "Model values from Table 3 (L79L05): dropout 1.7 V, quiescent current <= 6 mA (6.5 mA for -12/-15 V), load regulation <= 60 mV over 1-100 mA -> 0.61 ohm bound. Pin numbers (1 GND, 2 INPUT, 3 OUTPUT per the package; bottom view) not verified: the figure is an image."
+   },
+   "status": "IN_PROGRESS",
+   "reachedLevel": "INTEGRATION_TESTED",
    "statusReasons": [
-    "validated GLB model"
+    "validated GLB model",
+    "simulation validated-simplified (family)",
+    "symbol/footprint available where applicable; covered by automated suites"
    ],
    "gaps": [
-    "no simulation model (open circuit in simulation)"
+    "pin mapping not compared with a manufacturer document (requires-validation)"
    ]
   },
   {
@@ -593059,11 +593153,11 @@
     "path": null
    },
    "electrical": {
-    "status": "none",
-    "modelId": null,
-    "origin": null,
-    "family": null,
-    "partData": null
+    "status": "validated-simplified",
+    "modelId": "negative-linear-regulator",
+    "origin": "family",
+    "family": "negative-linear-regulator",
+    "partData": "datasheet"
    },
    "schematic": {
     "status": "generated-block",
@@ -593096,6 +593190,17 @@
       ],
       "verification": "engineering-knowledge",
       "origin": "definition"
+     },
+     {
+      "title": "L79 Negative voltage regulators",
+      "publisher": "STMicroelectronics",
+      "url": "https://www.st.com/resource/en/datasheet/l79.pdf",
+      "usedFor": [
+       "electrical-characteristics"
+      ],
+      "verification": "datasheet-read",
+      "revision": "DS0428 Rev 24 (January 2019)",
+      "origin": "review"
      }
     ]
    },
@@ -593106,14 +593211,29 @@
     "int/expansion-eda",
     "int/expansion-simulation"
    ],
-   "review": null,
-   "status": "MODEL_CREATED",
-   "reachedLevel": "MODEL_CREATED",
+   "review": {
+    "date": "2026-12-20",
+    "scope": [
+     "electrical-model",
+     "simulation-binding"
+    ],
+    "verified": {
+     "pinMapping": false,
+     "electricalData": true,
+     "dimensions": false
+    },
+    "targetStatus": "DATASHEET_VERIFIED",
+    "notes": "Model values from the L7905C/L7912C tables: dropout 1.4 V (-5 V type, 1 A) / 1.1 V (-8 to -15 V), quiescent current 3 mA, load regulation <= 100 mV over 5 mA-1.5 A -> 0.067 ohm bound. The pin connection figure of the document is an image that could not be read in this review: the pin NUMBERS of the package (1 GND, 2 INPUT, 3 OUTPUT) are therefore not verified; the simulation maps model pins by function name and is unaffected."
+   },
+   "status": "IN_PROGRESS",
+   "reachedLevel": "INTEGRATION_TESTED",
    "statusReasons": [
-    "validated GLB model"
+    "validated GLB model",
+    "simulation validated-simplified (family)",
+    "symbol/footprint available where applicable; covered by automated suites"
    ],
    "gaps": [
-    "no simulation model (open circuit in simulation)"
+    "pin mapping not compared with a manufacturer document (requires-validation)"
    ]
   },
   {
@@ -598062,11 +598182,11 @@
     "path": null
    },
    "electrical": {
-    "status": "none",
-    "modelId": null,
-    "origin": null,
-    "family": null,
-    "partData": null
+    "status": "validated-simplified",
+    "modelId": "negative-adjustable-regulator",
+    "origin": "family",
+    "family": "negative-adjustable-regulator",
+    "partData": "datasheet"
    },
    "schematic": {
     "status": "generated-block",
@@ -598099,6 +598219,19 @@
       ],
       "verification": "engineering-knowledge",
       "origin": "definition"
+     },
+     {
+      "title": "LMx37 3-Terminal Adjustable Regulators",
+      "publisher": "Texas Instruments",
+      "url": "https://www.ti.com/lit/ds/symlink/lm337.pdf",
+      "usedFor": [
+       "pin-functions",
+       "electrical-characteristics",
+       "recommended-operating-conditions"
+      ],
+      "verification": "datasheet-read",
+      "revision": "SLVS047L (January 2015)",
+      "origin": "review"
      }
     ]
    },
@@ -598109,14 +598242,32 @@
     "int/expansion-eda",
     "int/expansion-simulation"
    ],
-   "review": null,
-   "status": "MODEL_CREATED",
-   "reachedLevel": "MODEL_CREATED",
+   "review": {
+    "date": "2026-12-20",
+    "scope": [
+     "pinout",
+     "electrical-model",
+     "simulation-binding"
+    ],
+    "verified": {
+     "pinMapping": true,
+     "electricalData": true,
+     "dimensions": false
+    },
+    "targetStatus": "COMPLETE",
+    "notes": "Pin Functions table: ADJUSTMENT 1, INPUT 2, OUTPUT 3 - identical to the package (ADJ, INPUT, OUTPUT). Model values: V_REF -1.25 V typ, I_ADJ 65 uA typ, recommended minimum |V_I - V_O| 2.5 V (used as dropout), output regulation <= 50 mV (|V_O| <= 5 V) -> output resistance bound 0.034 ohm. Minimum load current (2.5 mA typ) not modelled. NOT compared: TO-220 dimensions."
+   },
+   "status": "IN_PROGRESS",
+   "reachedLevel": "DATASHEET_VERIFIED",
    "statusReasons": [
-    "validated GLB model"
+    "validated GLB model",
+    "simulation validated-simplified (family)",
+    "symbol/footprint available where applicable; covered by automated suites",
+    "pin mapping and electrical data compared with manufacturer documents"
    ],
    "gaps": [
-    "no simulation model (open circuit in simulation)"
+    "dimensions nominal-generic",
+    "schematic symbol generated-block (not datasheet-verified)"
    ]
   },
   {

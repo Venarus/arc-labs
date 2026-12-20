@@ -51,7 +51,7 @@ const modelBindingOf = (id: string) => {
 };
 
 describe('aile modelleri: türetme', () => {
-  it('1.690 parçanın 1.088’ini bir aile modeline bağlar, 112’sini iletken sayar, 490’ını modelsiz bırakır', () => {
+  it('1.690 parçanın 1.093’ünü bir modele bağlar (1.088 aile + 5 veri sayfasına dayalı), 112’sini iletken sayar, 485’ini modelsiz bırakır', () => {
     let model = 0;
     let connectivity = 0;
     let none = 0;
@@ -61,13 +61,15 @@ describe('aile modelleri: türetme', () => {
       else if (binding?.kind === 'connectivity') connectivity += 1;
       else none += 1;
     }
-    expect({ model, connectivity, none }).toEqual({ model: 1088, connectivity: 112, none: 490 });
+    expect({ model, connectivity, none }).toEqual({ model: 1093, connectivity: 112, none: 485 });
     // Aile katmanı 104 iletkeni kendi tanır; sekizini paket zaten iletken olarak bağlamıştır.
     const families: Record<string, number> = {};
     for (const family of expansion.families.values()) families[family] = (families[family] ?? 0) + 1;
     expect(families.connector).toBe(104);
-    expect(Object.values(families).reduce((sum, count) => sum + count, 0)).toBe(1192);
+    expect(Object.values(families).reduce((sum, count) => sum + count, 0)).toBe(1197);
     expect(families).toMatchObject({ bjt: 125, mosfet: 88, opamp: 119, 'logic-gate': 72, capacitor: 55, 'linear-regulator': 31, 'adjustable-regulator': 10 });
+    // Veri sayfasına dayalı parçaya özgü kurallar (L293D, L298N, L79xx, L79Lxx, LM337).
+    expect(families).toMatchObject({ 'motor-driver': 2, 'negative-linear-regulator': 2, 'negative-adjustable-regulator': 1 });
   });
 
   it('modeller olmadan paket olduğu gibi yüklenir: hiçbir parça aile modeli almaz', async () => {
@@ -96,7 +98,11 @@ describe('aile modelleri: türetme', () => {
       }
       for (const pin of modelPins) if (!(pin in binding.pinMap) && !unconnected.has(pin)) problems.push(`${id}: "${pin}" ne eşlenmiş ne de bağlanmadığı bildirilmiş`);
       // Güç bacağı olan her model bacağı parçada da bir bacağa gider: beslemesi olmayan tümdevre çalışmaz.
-      if (!binding.note?.tr.startsWith('Aile modeli:')) problems.push(`${id}: aile modeli notu eksik`);
+      // Her türetilmiş bağlama verisinin kaynağını söyler: paket verisiyle aile modeli ya da veri sayfasına dayalı
+      // parçaya özgü model (belgenin adıyla).
+      const fromDatasheet = expansion.partData.get(id) === 'datasheet';
+      if (!fromDatasheet && !binding.note?.tr.startsWith('Aile modeli:')) problems.push(`${id}: aile modeli notu eksik`);
+      if (fromDatasheet && !/^Parçaya özgü model: modelin değerleri üretici veri sayfasındandır \(.+\)/.test(binding.note?.tr ?? '')) problems.push(`${id}: veri sayfası notu eksik`);
     }
     expect(problems.slice(0, 20)).toEqual([]);
   });
@@ -139,8 +145,23 @@ describe('aile modelleri: türetme', () => {
     expect(problems.slice(0, 20)).toEqual([]);
   });
 
-  it('model için değeri olmayan parçaya model uydurmaz: mikrodenetleyiciler, bellekler, negatif düzenleyiciler modelsizdir', () => {
-    for (const id of ['ntc.pwr.lm337.to-220', 'ntc.pas.l-cmc-uu10_5']) expect(bindingOf(id), id).toBeUndefined();
+  it('model için değeri olmayan parçaya model uydurmaz: mikrodenetleyiciler ve bellekler modelsizdir; negatif düzenleyiciler yalnızca veri sayfası okunmuş serilerde kendi modellerine bağlanır', () => {
+    expect(bindingOf('ntc.pas.l-cmc-uu10_5')).toBeUndefined();
+    // Negatif düzenleyiciler pozitif modele değil, veri sayfaları okunmuş negatif modellere bağlanır.
+    const negative: Record<string, string> = {
+      'ntc.pwr.lm337.to-220': 'negative-adjustable-regulator',
+      'ntc.pwr.l79xx.to-220': 'negative-linear-regulator',
+      'ntc.pwr.l79lxx.to-92': 'negative-linear-regulator',
+    };
+    for (const [id, modelId] of Object.entries(negative)) {
+      const binding = bindingOf(id);
+      expect(binding?.kind === 'model' ? binding.modelId : binding?.kind, id).toBe(modelId);
+    }
+    // Negatif modele yalnızca adı negatif olan parça bağlanır.
+    for (const [id, definition] of definitions) {
+      const binding = bindingOf(id);
+      if (binding?.kind === 'model' && binding.modelId.startsWith('negative-')) expect(/negati/i.test(definition.names.en ?? ''), id).toBe(true);
+    }
     const unbound = [...definitions.entries()].filter(([id]) => bindingOf(id) === undefined);
     const groups = new Set(unbound.map(([, definition]) => definition.classification?.group?.id));
     for (const group of ['microcontrollers', 'adc-ics', 'eeprom-memories', 'switching-regulators']) {
@@ -341,5 +362,43 @@ describe('paket verisi düzeltmeleri: bir elemanın iki ucu iletken değildir', 
     expect(result.definition.internalConnections).toEqual([[array.pins[0]?.id, array.pins[1]?.id]]);
     expect(result.corrections).toHaveLength(1);
     expect(result.corrections[0]?.removed).toEqual([[array.pins[2]?.name, array.pins[5]?.name]]);
+  });
+});
+
+describe('veri sayfasına dayalı parçaya özgü kurallar', () => {
+  it('L293D: 16 bacağın tamamı L293D modeline eşlenir (TI SLRS008D bacak tablosu)', () => {
+    const binding = bindingOf('ntc.pwr.l293d.dip-16');
+    expect(binding?.kind).toBe('model');
+    if (binding?.kind !== 'model') return;
+    expect(binding.modelId).toBe('l293d');
+    expect(binding.unconnectedModelPins).toBeUndefined();
+    const names = new Map((definitions.get('ntc.pwr.l293d.dip-16') as ComponentDefinition).pins.map((pin) => [pin.id, `${pin.number}:${pin.name}`] as const));
+    const mapped = Object.fromEntries(Object.entries(binding.pinMap).map(([modelPin, pinId]) => [modelPin, names.get(pinId)]));
+    expect(mapped).toEqual({
+      en12: '1:1,2EN', in1: '2:1A', out1: '3:1Y', gnd1: '4:GND_4', gnd2: '5:GND_5', out2: '6:2Y', in2: '7:2A', vcc2: '8:VCC2',
+      en34: '9:3,4EN', in3: '10:3A', out3: '11:3Y', gnd3: '12:GND_12', gnd4: '13:GND_13', out4: '14:4Y', in4: '15:4A', vcc1: '16:VCC1',
+    });
+    expect(binding.note?.tr).toContain('SLRS008D');
+    expect(expansion.partData.get('ntc.pwr.l293d.dip-16')).toBe('datasheet');
+  });
+
+  it('L298N: 15 bacağın tamamı L298 modeline eşlenir (ST DS0218 Tablo 3)', () => {
+    const binding = bindingOf('ntc.pwr.l298n.multiwatt-15');
+    expect(binding?.kind === 'model' ? binding.modelId : undefined).toBe('l298');
+    if (binding?.kind !== 'model') return;
+    const names = new Map((definitions.get('ntc.pwr.l298n.multiwatt-15') as ComponentDefinition).pins.map((pin) => [pin.id, `${pin.number}:${pin.name}`] as const));
+    const mapped = Object.fromEntries(Object.entries(binding.pinMap).map(([modelPin, pinId]) => [modelPin, names.get(pinId)]));
+    expect(mapped).toEqual({
+      sensea: '1:SENSE_A', out1: '2:OUT1', out2: '3:OUT2', vs: '4:VS', in1: '5:IN1', ena: '6:EN_A', in2: '7:IN2', gnd: '8:GND',
+      vss: '9:VSS', in3: '10:IN3', enb: '11:EN_B', in4: '12:IN4', out3: '13:OUT3', out4: '14:OUT4', senseb: '15:SENSE_B',
+    });
+    expect(expansion.partData.get('ntc.pwr.l298n.multiwatt-15')).toBe('datasheet');
+  });
+
+  it('veri sayfası okunmamış sürücüler modelsiz kalır; aile bağlamaları paket verisi olarak işaretlenir', () => {
+    for (const id of ['ntc.pwr.sn754410.dip-16', 'ntc.pwr.drv8833.tssop-16', 'ntc.pwr.l9110s.soic-8', 'ntc.sen.l298n-module']) expect(bindingOf(id), id).toBeUndefined();
+    const sources = new Set(expansion.partData.values());
+    expect([...sources].sort()).toEqual(['datasheet', 'package']);
+    expect([...expansion.partData.values()].filter((value) => value === 'datasheet')).toHaveLength(5);
   });
 });

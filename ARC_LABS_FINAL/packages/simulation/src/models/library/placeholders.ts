@@ -38,7 +38,9 @@ const PLACEHOLDERS: Placeholder[] = [
   { modelId: 'microphone', aliases: ['electret-microphone'], tr: 'Mikrofon', en: 'Microphone', category: 'sensor', reason: 'Akustik giriş modeli uygulanmadı.' },
   { modelId: 'transformer', tr: 'Transformatör', en: 'Transformer', category: 'passive', reason: 'Bağlaşık bobin modeli uygulanmadı.' },
   { modelId: 'neopixel', aliases: ['ws2812', 'ws2812b'], tr: 'Adreslenebilir LED (WS2812)', en: 'Addressable LED (WS2812)', category: 'output', reason: 'Tek hat zamanlama protokolü modeli uygulanmadı.' },
-  { modelId: 'l298n', aliases: ['l293d', 'motor-driver'], tr: 'Motor sürücü (L298N/L293D)', en: 'Motor driver (L298N/L293D)', category: 'analog-ic', reason: 'H köprüsü modeli doğrulanmadı.' },
+  // 'l298n' / 'l293d' yer tutucusu kaldırıldı: gerçek modeller src/models/library/drivers.ts içindedir
+  // ('l293d' ve takma adları 'l298n', 'l298hn', 'l298p' olan 'l298'). Genel 'motor-driver' takma adı
+  // belirli bir parçayı göstermediği için artık kullanılmaz.
   { modelId: 'rtc-ds3231', aliases: ['ds1307'], tr: 'Gerçek zaman saati', en: 'Real-time clock', category: 'digital-ic', reason: 'I²C protokol modeli uygulanmadı.' },
   { modelId: 'eeprom-24c02', aliases: ['at24c02'], tr: 'I²C EEPROM', en: 'I²C EEPROM', category: 'digital-ic', reason: 'I²C protokol modeli uygulanmadı.' },
 ];

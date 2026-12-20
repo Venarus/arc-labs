@@ -123,9 +123,11 @@ describe('expansion packages of the component library', () => {
       // The models match their metadata; the note says that the dimensions were not compared with the makers' documents.
       model3d: { model3dDataUnverified: 1690 },
       // 1088 parts are simulated by the model of their family with the values the package gives - never
-      // shown as validated, because nobody has reviewed those values; 112 connectors and holders only
-      // connect; 490 parts have no model and say so (tests/integration/expansion-simulation.test.ts).
-      simulation: { simulationDataUnverified: 1088, simulationConnectivity: 112, simulationNone: 490 },
+      // shown as validated, because nobody has reviewed those values; 5 by a part-specific model whose
+      // values come from the manufacturer's datasheet (L293D, L298N, L79xx, L79Lxx, LM337); 112
+      // connectors and holders only connect; 485 parts have no model and say so
+      // (tests/integration/expansion-simulation.test.ts).
+      simulation: { simulationDataUnverified: 1088, simulationDatasheetModel: 5, simulationConnectivity: 112, simulationNone: 485 },
       // A drawn generic symbol or a generated block - never "verified", because the pin functions are not.
       schematic: { schematicPinsUnverified: 536, schematicBlockPinsUnverified: 1142, schematicPrototyping: 12 },
       // 739 verified land patterns of the package, 106 rows of wire pads for parts that stay off the
@@ -157,7 +159,7 @@ describe('expansion packages of the component library', () => {
       withFootprint += 1;
     }
     expect(withFootprint).toBe(1678);
-    expect(simulated).toEqual({ model: 1088, connectivity: 101, none: 489 });
+    expect(simulated).toEqual({ model: 1093, connectivity: 101, none: 484 });
     // Heat sinks and a soldering station have no pins; perforated boards, a jumper cap and wire
     // splices only connect what is plugged into them.
     expect(aids.sort()).toEqual([
