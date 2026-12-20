@@ -98,3 +98,15 @@ probe of S01 (inside `engine3d`, reading values the simulation already reports).
   is a packaging decision for the owner, not an implementation detail.
 - **An assistant that "understands" circuits (S09)** needs a local language model the user
   chooses; the application must not download one or send data out.
+
+## 6. Status after increment 2
+
+| Item | Status | Where |
+| --- | --- | --- |
+| F4 simulation result surfaces | Done: ring buffer + transmitted-byte counter and port configuration in the ATmega328P; per-run serial log in the simulation service (not limited to 240 characters); ADC sample-and-hold timing corrected on the way | `packages/simulation/src/microcontrollers`, `apps/desktop/src/integration/simulation/serialLog.ts`, `service.ts` |
+| S06 serial monitor | Done: Serial Port tab, three serial example programs | `workbench/serial.tsx`, `examples/firmware/serial-*.asm` |
+| S05 waveform export | Done: CSV of the oscilloscope capture and of the plotted series | `waveformExport.ts`, `instruments.tsx`, `panels.tsx` |
+| F2 project comparison | Done: `compareProjects`, `sameCircuit`, `ProjectSession.getSavedDocument` | `packages/core/src/core/project/compare.ts` |
+| S10 compare | Done: File menu entries, comparison dialog, text report, read-only file IPC | `renderer/dialogs/CompareDialog.tsx`, `renderer/app/compareReport.ts`, `main/ipc.ts` |
+| F1 command catalogue, S08 palette | Next (increment 3) | — |
+| F3 SVG/PDF drawing export, S03 | Next (increment 3) | — |

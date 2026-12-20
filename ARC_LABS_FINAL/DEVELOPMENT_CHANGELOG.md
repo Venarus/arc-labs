@@ -4,6 +4,53 @@ Unreleased development after Arc Labs 0.12.0. Nothing here has been packaged, in
 the version number stays 0.12.0 until a release is approved. Audit and plan: [DEVELOPMENT_AUDIT.md](DEVELOPMENT_AUDIT.md).
 Component status: [inventory/INVENTORY_SUMMARY.md](inventory/INVENTORY_SUMMARY.md).
 
+## Increment 2 — dependency map, serial port, CSV export, project comparison (20 December 2026)
+
+Local Git: `increment-1` → `8cd08b2` (serial port, ADC timing, CSV export) → `a70a9d0` (project comparison) → this
+increment. Plan and order of work: [docs/development/SYSTEM_DEPENDENCY_MAP.md](docs/development/SYSTEM_DEPENDENCY_MAP.md)
+(ten systems S01–S10, foundations F1–F9; this increment delivers F4 → S06 + S05 and F2 → S10).
+
+### Simulation engine (`packages/simulation`)
+- **USART0 for a serial monitor** (`microcontrollers/atmega328p.ts`, `boards.ts`): the transmitted bytes are kept in a
+  ring buffer (`ByteHistory`, last 4,096 bytes; before: the first 4,096, then nothing) and every byte is counted
+  (`serialBytes` is now the total, equal to the old value below 4,096). `serialConfig()` reads UBRR0, U2X0, UCSR0B and
+  UCSR0C (datasheet formulas, 12-bit UBRR); the board reports `serialBaud`, `serialFormat` ("8N1"), `serialMode`,
+  `serialReceiver`, `serialPending`, and bounds the receive queue at 4,096 bytes (`serialInputDropped`).
+- **ADC sample-and-hold timing** (`atmega328p.ts`, `sampleAtHold`): avr8js sampled the input at the instant ADSC was
+  written; the ATmega328P samples 13.5 ADC clocks after the start of the first conversion and 1.5 after the start of
+  later ones. Found because the first reading of `serial-adc` was 0: a conversion started in the first instructions
+  after reset read the not yet settled start of the run. Model catalogue regenerated (board limitation text).
+
+### Application (`apps/desktop`)
+- **Serial log per run** (`integration/simulation/serialLog.ts`, `service.ts`): the service takes over only the bytes
+  that are new since the previous report (lost bytes are counted, never invented), decodes UTF-8 across reports,
+  marks restarts of a live run, keeps at most 64 KB / 4,096 entries per board; `sendSerial` / `clearSerial`.
+- **Serial Port tab** (`workbench/serial.tsx`): output in text or hexadecimal, timestamps, auto-scroll, line ending,
+  history, save log; firmware rate and frame format with a bit-rate check against the ATmega328P datasheet limits for
+  8-bit frames (±2.0 % recommended, +4.58 % / −4.54 % maximum). Monitor rate and line ending are stored in the project
+  (`instruments.serialMonitor`).
+- **CSV export** (`integration/simulation/waveformExport.ts`): oscilloscope capture and plotted series, RFC 4180,
+  shortest round-trip numbers, ASCII headers.
+- **Project comparison** (`packages/core/src/core/project/compare.ts`, `renderer/dialogs/CompareDialog.tsx`,
+  `renderer/app/compareReport.ts`): File › Compare with Saved Version / Compare with Project File…; the file is read
+  through a new read-only IPC call (`project.readForCompare`, project files only) and never opened.
+- **Examples**: `serial-hello`, `serial-echo`, `serial-adc` (original AVR assembly; 11 → 14 programs). The 226 library
+  circuits were regenerated: each gains the default `serialMonitor` setting; all 993 checked values still verify.
+
+### Tests
+- New: `packages/simulation/tests/mcu/serial.test.ts` (8), `adc-timing.test.ts` (2), `packages/core/tests/unit/compare.test.ts`
+  (8), `tests/unit/serial-log.test.ts` (16), `tests/unit/waveform-export.test.ts` (6),
+  `tests/integration/serial-monitor.test.ts` (2), `tests/integration/project-compare.test.ts` (4),
+  `tests/accuracy/serial-mcu.test.ts` (2), e2e `22-serial-and-export` (2), `23-project-compare` (2).
+- Refactor: the loopback transport of the service tests moved to `tests/support/serviceHarness.ts` (shared, unchanged).
+- Results on this computer: typecheck clean; unit + integration 2,329 / 2,329 (was 2,281); end-to-end 130 / 130 (was 126; 508.7 s); TEST_REPORT.md 2,459 passed in 179 files;
+  ACCURACY_REPORT.md 419 / 419 (two new comparisons: the firmware bit rate and the first ADC code of `serial-adc`);
+  circuits:check, inventory:check, firmware:check, assets:check, expansions:check up to date.
+
+### Not done in this increment
+- F1 command catalogue + S08 command palette, F3 SVG/PDF drawing export + S03: planned for increment 3.
+- ESP32 / STM32 emulation, C/Arduino compilation, 3D sources of the expansion models: blocked (map §5).
+
 ## Increment 1 — audit, inventory, motor drivers, negative regulators (20 December 2026)
 
 Local Git: `baseline-0.12.0` (code as received) → `f09fc16` (baseline test run) → `b0c9e41` (inventory) → this increment.

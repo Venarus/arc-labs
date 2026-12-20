@@ -9,29 +9,30 @@
 - Beklenen değer motordan **bağımsız** bir yoldan hesaplanır: kapalı biçimli formül (Ohm/Kirchhoff, RC üstel eğrisi, birinci derece süzgeç), Shockley denkleminin ikiye bölme yöntemiyle çözümü, parçanın doğruluk tablosu ya da programın işlemci çevrimi sayımı.
 - Her satır testin gerçekten ölçtüğü değerdir; tolerans, testin o büyüklük için **zorunlu kıldığı** sınırdır (aşılırsa test başarısız olur). “Mutlak” işaretli satırlarda hata ve tolerans birim cinsindendir, diğerlerinde görelidir.
 - Pil modeli iç dirençlidir (9 V pil: 1,7 Ω); beklenen değerler bunu içerir. Sıcaklık: 25 °C (model parametrelerinin anma sıcaklığı).
-- Bu rapor **entegre ürünün** doğruluğunu gösterir. Simülasyon motorunun kendi doğrulaması (ngspice karşılaştırmaları dahil 810 test) `packages/simulation` altındadır.
+- Bu rapor **entegre ürünün** doğruluğunu gösterir. Simülasyon motorunun kendi doğrulaması (ngspice karşılaştırmaları dahil 820 test) `packages/simulation` altındadır.
 - **Genişleme paketi aileleri:** paketin simülasyon modeli bağlanan her parçası (aile modeli), ailesinin referans devresine kendi tanımı, bacak eşlemesi ve parametreleriyle konur ve aynı yoldan çözülür. Tabloda her aile ve büyüklük için **hatası en büyük parça** yazılır; “Parça” ve “Karşılaştırma” sütunları o satırın kaç parçayı ve kaç ölçümü temsil ettiğini gösterir. Bu doğrulama modelin ve bağlamanın (bacak, parametre) doğruluğunu gösterir; parçaya verilen **değerlerin** (kazanç, iletim direnci, çıkış gerilimi …) üretici belgeleriyle karşılaştırıldığını göstermez (paket verisi doğrulanmamıştır).
 
 ## 2. Özet
 
 | Grup | Karşılaştırma | Tolerans içinde | En büyük göreli hata | En büyük mutlak hata | Kayıt zamanı |
 | --- | ---: | ---: | ---: | ---: | --- |
-| Tezgah devreleri: ölçü aletleri, etkileşimli parçalar ve temel devreler | 34 | 34 | 0,0059 | 0,095 ° | 20.12.2026 14:15 |
-| Önceki sürümle kaydedilmiş projeler: tanımlar yenilendikten sonra devre | 1 | 1 | 6,1·10^-4 | — | 20.12.2026 14:15 |
-| Doğrusal devreler: gerilim bölücü, seri/paralel dirençler, RC şarj | 22 | 22 | 1,6·10^-6 | 1,1·10^-18 A; 4,5·10^-11 V | 20.12.2026 14:15 |
-| Doğrusal olmayan DC devreler: diyot, LED, transistörlü anahtar | 23 | 23 | 0,0052 | 1,4·10^-6 A | 20.12.2026 14:15 |
-| Sayısal lojik ve mikrodenetleyici emülasyonu | 14 | 14 | 3,1·10^-6 | 0,32 V | 20.12.2026 14:15 |
-| Sanal ölçü aletleri: multimetre, fonksiyon üreteci, ayarlı DC kaynak | 17 | 17 | 3,8·10^-5 | 4,5·10^-15 dB; 1,8·10^-15 ° | 20.12.2026 14:15 |
-| DC taraması ve lojik analizör | 25 | 25 | 1,1·10^-16 | 1,6·10^-13 V; 0 count | 20.12.2026 14:15 |
-| Genişleme paketi – simülasyon: pasif parçaların aile devreleri (bütün parçalar) | 19 | 19 | 4,8·10^-6 | 0 V | 20.12.2026 14:15 |
-| Genişleme paketi – simülasyon: yarı iletkenlerin aile devreleri (bütün parçalar) | 36 | 36 | 0,0014 | 2,5·10^-11 A | 20.12.2026 14:15 |
-| Genişleme paketi – simülasyon: analog tümdevrelerin ve elektromekanik parçaların aile devreleri (bütün parçalar) | 76 | 76 | 0,002 | 1,0·10^-10 V; 0,095 ° | 20.12.2026 14:15 |
-| Genişleme paketi – simülasyon: lojik tümdevrelerin aile devreleri (bütün parçalar) | 79 | 79 | — | 0 çıkış | 20.12.2026 14:15 |
-| PCB üzerinde 3D modeller: model pinleri ile ayak izi pedlerinin çakışması (çekirdek kütüphane) | 67 | 67 | — | 0,29 mm; 1 count | 20.12.2026 14:15 |
-| Genişleme paketi – PCB üzerinde 3D modeller: model pinleri ile pedlerin çakışması | 2 | 2 | — | 0,27 mm; 0 count | 20.12.2026 14:15 |
-| Genişleme paketi – 3D çalışma alanı: modellerin motorun varlık denetiminden geçmesi, breadboard’a oturma | 2 | 2 | — | 0 count | 20.12.2026 14:15 |
+| Tezgah devreleri: ölçü aletleri, etkileşimli parçalar ve temel devreler | 34 | 34 | 0,0059 | 0,095 ° | 20.12.2026 15:24 |
+| Önceki sürümle kaydedilmiş projeler: tanımlar yenilendikten sonra devre | 1 | 1 | 6,1·10^-4 | — | 20.12.2026 15:24 |
+| Serial example programs on the emulated Arduino Uno R3 | 2 | 2 | 0 | 0 LSB | 20.12.2026 15:24 |
+| Doğrusal devreler: gerilim bölücü, seri/paralel dirençler, RC şarj | 22 | 22 | 1,6·10^-6 | 1,1·10^-18 A; 4,5·10^-11 V | 20.12.2026 15:25 |
+| Doğrusal olmayan DC devreler: diyot, LED, transistörlü anahtar | 23 | 23 | 0,0052 | 1,4·10^-6 A | 20.12.2026 15:24 |
+| Sayısal lojik ve mikrodenetleyici emülasyonu | 14 | 14 | 3,1·10^-6 | 0,32 V | 20.12.2026 15:24 |
+| Sanal ölçü aletleri: multimetre, fonksiyon üreteci, ayarlı DC kaynak | 17 | 17 | 3,8·10^-5 | 4,5·10^-15 dB; 1,8·10^-15 ° | 20.12.2026 15:25 |
+| DC taraması ve lojik analizör | 25 | 25 | 1,1·10^-16 | 1,6·10^-13 V; 0 count | 20.12.2026 15:24 |
+| Genişleme paketi – simülasyon: pasif parçaların aile devreleri (bütün parçalar) | 19 | 19 | 4,8·10^-6 | 0 V | 20.12.2026 15:24 |
+| Genişleme paketi – simülasyon: yarı iletkenlerin aile devreleri (bütün parçalar) | 36 | 36 | 0,0014 | 2,5·10^-11 A | 20.12.2026 15:24 |
+| Genişleme paketi – simülasyon: analog tümdevrelerin ve elektromekanik parçaların aile devreleri (bütün parçalar) | 76 | 76 | 0,002 | 1,0·10^-10 V; 0,095 ° | 20.12.2026 15:24 |
+| Genişleme paketi – simülasyon: lojik tümdevrelerin aile devreleri (bütün parçalar) | 79 | 79 | — | 0 çıkış | 20.12.2026 15:24 |
+| PCB üzerinde 3D modeller: model pinleri ile ayak izi pedlerinin çakışması (çekirdek kütüphane) | 67 | 67 | — | 0,29 mm; 1 count | 20.12.2026 15:25 |
+| Genişleme paketi – PCB üzerinde 3D modeller: model pinleri ile pedlerin çakışması | 2 | 2 | — | 0,27 mm; 0 count | 20.12.2026 15:24 |
+| Genişleme paketi – 3D çalışma alanı: modellerin motorun varlık denetiminden geçmesi, breadboard’a oturma | 2 | 2 | — | 0 count | 20.12.2026 15:25 |
 
-Toplam 417 karşılaştırmanın 417 tanesi toleransın içindedir.
+Toplam 419 karşılaştırmanın 419 tanesi toleransın içindedir.
 
 Genişleme paketi ailelerinde tablo satırları ailelerin en kötü parçalarıdır: bu 210 satır, **1.093 parçanın** kendi aile devresinde yapılan **2.151 ölçümünü** temsil eder (bir parça birden çok büyüklükte ölçülür).
 
@@ -80,7 +81,14 @@ Genişleme paketi ailelerinde tablo satırları ailelerin en kötü parçalarıd
 | --- | --- | ---: | ---: | ---: | ---: | --- |
 | Sürüm 0.10.0 dosyası "Buton ile LED", tanımlar yenilendikten sonra | LED akımı (buton basılı) | 0,0210634 A | 0,0210505 A | 6,1·10^-4 | 0,001 | diyot denklemi + seri direnç (9 V; 1,7 Ω + 0,1 Ω + 330 Ω), ikiye bölme ile çözüm |
 
-## 5. Doğrusal devreler: gerilim bölücü, seri/paralel dirençler, RC şarj
+## 5. Serial example programs on the emulated Arduino Uno R3
+
+| Devre | Büyüklük | Bağımsız beklenti | Simülasyon | Hata | Tolerans | Beklentinin kaynağı |
+| --- | --- | ---: | ---: | ---: | ---: | --- |
+| Arduino Uno R3, program serial-hello | bit rate the firmware configured | 9.615,38 bit/s | 9.615,38 bit/s | 0 | 1,0·10^-9 | 16 MHz / (16 · (UBRR0 + 1)), UBRR0 = 103 |
+| Arduino Uno R3, program serial-adc, 10 kΩ / 4.7 kΩ divider from 5V | ADC code written to the serial port | 327 LSB | 327 LSB | 0 LSB (mutlak) | 0 LSB | floor(1024 · 4.7 / 14.7) = 327 (datasheet: ADC = V_in · 1024 / V_ref) |
+
+## 6. Doğrusal devreler: gerilim bölücü, seri/paralel dirençler, RC şarj
 
 | Devre | Büyüklük | Bağımsız beklenti | Simülasyon | Hata | Tolerans | Beklentinin kaynağı |
 | --- | --- | ---: | ---: | ---: | ---: | --- |
@@ -107,7 +115,7 @@ Genişleme paketi ailelerinde tablo satırları ailelerin en kötü parçalarıd
 | RC charging, 10 kΩ and 100 µF on 9 V (τ = 1.00017 s) | capacitor voltage at t = 5·τ | 8,93936 V | 8,93936 V | 7,1·10^-8 | 0,002 | V·(1−e^(−t/τ)) |
 | RC charging, 10 kΩ and 100 µF on 9 V (τ = 1.00017 s) | capacitor voltage at t = 0 | 0 V | 4,50000·10^-11 V | 4,5·10^-11 V (mutlak) | 0,001 V | discharged |
 
-## 6. Doğrusal olmayan DC devreler: diyot, LED, transistörlü anahtar
+## 7. Doğrusal olmayan DC devreler: diyot, LED, transistörlü anahtar
 
 | Devre | Büyüklük | Bağımsız beklenti | Simülasyon | Hata | Tolerans | Beklentinin kaynağı |
 | --- | --- | ---: | ---: | ---: | ---: | --- |
@@ -135,7 +143,7 @@ Genişleme paketi ailelerinde tablo satırları ailelerin en kötü parçalarıd
 | 2N3904 switch, RB = 10 kΩ, RC = 1 kΩ on 9 V | KCL residual at the transistor | 0 A | -3,46945·10^-17 A | 3,5·10^-17 A (mutlak) | 1,0·10^-9 A | Ib+Ic+Ie = 0 |
 | 2N3904 switch, RB = 10 kΩ, RC = 1 kΩ on 9 V | collector current from the load line | 0,00892785 A | 0,00892785 A | 0 | 1,0·10^-6 | (Vsupply − Vce)/RC with the simulated voltages |
 
-## 7. Sayısal lojik ve mikrodenetleyici emülasyonu
+## 8. Sayısal lojik ve mikrodenetleyici emülasyonu
 
 | Devre | Büyüklük | Bağımsız beklenti | Simülasyon | Hata | Tolerans | Beklentinin kaynağı |
 | --- | --- | ---: | ---: | ---: | ---: | --- |
@@ -154,7 +162,7 @@ Genişleme paketi ailelerinde tablo satırları ailelerin en kötü parçalarıd
 | Arduino Uno R3, program button-led | D13 with the button pressed | 0 V | 6,23438·10^-11 V | 6,2·10^-11 V (mutlak) | 0,2 V | D4 pulled to GND → D13 LOW |
 | Arduino Uno R3, program button-led | level on D4 with the button pressed | 0 V | 1,42856·10^-5 V | 1,4·10^-5 V (mutlak) | 0,2 V | ≈ 0 V |
 
-## 8. Sanal ölçü aletleri: multimetre, fonksiyon üreteci, ayarlı DC kaynak
+## 9. Sanal ölçü aletleri: multimetre, fonksiyon üreteci, ayarlı DC kaynak
 
 | Devre | Büyüklük | Bağımsız beklenti | Simülasyon | Hata | Tolerans | Beklentinin kaynağı |
 | --- | --- | ---: | ---: | ---: | ---: | --- |
@@ -176,7 +184,7 @@ Genişleme paketi ailelerinde tablo satırları ailelerin en kötü parçalarıd
 | Virtual DC supply 5 V, limit 100 mA, on 10 Ω | load current | 0,1 A | 0,1 A | 0 | 0,01 | current limit |
 | Virtual DC supply 5 V, limit 100 mA, on 10 Ω | voltage across the load | 1 V | 1 V | 0 | 0,01 | Ilimit·R |
 
-## 9. DC taraması ve lojik analizör
+## 10. DC taraması ve lojik analizör
 
 | Devre | Büyüklük | Bağımsız beklenti | Simülasyon | Hata | Tolerans | Beklentinin kaynağı |
 | --- | --- | ---: | ---: | ---: | ---: | --- |
@@ -206,7 +214,7 @@ Genişleme paketi ailelerinde tablo satırları ailelerin en kötü parçalarıd
 | Arduino Uno R3, program blink-fast, logic analyzer on D13 | falling edges in 10 ms | 10 count | 10 count | 0 count (mutlak) | 1 count | 10 ms · 999.4 Hz |
 | Arduino Uno R3, program blink-fast, logic analyzer on D13 | rising edges in 10 ms | 10 count | 10 count | 0 count (mutlak) | 1 count | 10 ms · 999.4 Hz |
 
-## 10. Genişleme paketi – simülasyon: pasif parçaların aile devreleri (bütün parçalar)
+## 11. Genişleme paketi – simülasyon: pasif parçaların aile devreleri (bütün parçalar)
 
 Bu grupta 176 parça kendi aile devresinde çözülmüştür. Her satır, o aile devresinde o büyüklük için **hatası en büyük** parçadır.
 
@@ -232,7 +240,7 @@ Bu grupta 176 parça kendi aile devresinde çözülmüştür. Her satır, o aile
 | Hoparlör: 100 Ω ile bölücü (ses bobininin DC direnci) | 3 | 3 | Hoparlör gerilimi (en büyük hata: ntc.dmr.speaker-28mm-8r-1w) | 0,37037 V | 0,37037 V | 0 | 1,0·10^-6 | V·R_bobin/(R_bobin + 100 Ω) |
 | Piezo eleman: 1 MΩ arkasında DC (yalnızca kaçak direnç iletir) | 1 | 1 | Eleman gerilimi (en büyük hata: ntc.dmr.piezo-disc-27mm) | 4,54545 V | 4,54545 V | 1,8·10^-13 | 1,0·10^-6 | V·R_kaçak/(R_kaçak + 1 MΩ) |
 
-## 11. Genişleme paketi – simülasyon: yarı iletkenlerin aile devreleri (bütün parçalar)
+## 12. Genişleme paketi – simülasyon: yarı iletkenlerin aile devreleri (bütün parçalar)
 
 Bu grupta 391 parça kendi aile devresinde çözülmüştür. Her satır, o aile devresinde o büyüklük için **hatası en büyük** parçadır.
 
@@ -275,7 +283,7 @@ Bu grupta 391 parça kendi aile devresinde çözülmüştür. Her satır, o aile
 | Optokuplör: LED akımından toplayıcı akımına | 5 | 5 | Toplayıcı akımı (en büyük hata: ntc.dsc.4n25.dip-6) | 0,00102622 A | 0,00102492 A | 0,0013 | 0,005 | doğrusal bölgede I_C = CTR·I_F |
 | Optokuplör: LED akımından toplayıcı akımına | 5 | 5 | Giriş LED gerilimi (en büyük hata: ntc.dsc.4n33.dip-6) | 1,10036 V | 1,10036 V | 1,1·10^-11 | 0,001 | n·Vt·ln(I/Is + 1) + I·rs |
 
-## 12. Genişleme paketi – simülasyon: analog tümdevrelerin ve elektromekanik parçaların aile devreleri (bütün parçalar)
+## 13. Genişleme paketi – simülasyon: analog tümdevrelerin ve elektromekanik parçaların aile devreleri (bütün parçalar)
 
 Bu grupta 262 parça kendi aile devresinde çözülmüştür. Her satır, o aile devresinde o büyüklük için **hatası en büyük** parçadır.
 
@@ -358,7 +366,7 @@ Bu grupta 262 parça kendi aile devresinde çözülmüştür. Her satır, o aile
 | DIP anahtar: her anahtar ikili ağırlıklı bir direnci kısa devre eder | 4 | 4 | Zincir gerilimi (çift numaralı anahtarlar kapalı) (en büyük hata: ntc.dmr.dip-switch-10) | 4,85755 V | 4,85755 V | 1,7·10^-11 | 1,0·10^-6 | V·ΣR/(ΣR + 1 kΩ); kapalı anahtar direncini kısa devre eder |
 | Yedi parçalı gösterge: her parça anma akımı için hesaplanan dirençle | 1 | 8 | Parça ileri gerilimi (en büyük hata: ntc.dmr.5161bs) | 1,8 V | 1,8 V | 2,2·10^-12 | 0,001 | anma noktası: I_F akımında V_F (ikinci ortak uçtan ölçülür) |
 
-## 13. Genişleme paketi – simülasyon: lojik tümdevrelerin aile devreleri (bütün parçalar)
+## 14. Genişleme paketi – simülasyon: lojik tümdevrelerin aile devreleri (bütün parçalar)
 
 Bu grupta 264 parça kendi aile devresinde çözülmüştür. Her satır, o aile devresinde o büyüklük için **hatası en büyük** parçadır.
 
@@ -444,7 +452,7 @@ Bu grupta 264 parça kendi aile devresinde çözülmüştür. Her satır, o aile
 | Altılı evirici tampon (CD4049) | 1 | 1 | İşlev tablosuyla eşleşen çıkış (en büyük hata: ntc.dig.cd4049ub.dip-16) | 12 çıkış | 12 çıkış | 0 çıkış (mutlak) | 0 çıkış | veri sayfası işlev tablosu (bacak adlarıyla) |
 | Altılı tampon (CD4050) | 1 | 1 | İşlev tablosuyla eşleşen çıkış (en büyük hata: ntc.dig.cd4050b.dip-16) | 12 çıkış | 12 çıkış | 0 çıkış (mutlak) | 0 çıkış | veri sayfası işlev tablosu (bacak adlarıyla) |
 
-## 14. PCB üzerinde 3D modeller: model pinleri ile ayak izi pedlerinin çakışması (çekirdek kütüphane)
+## 15. PCB üzerinde 3D modeller: model pinleri ile ayak izi pedlerinin çakışması (çekirdek kütüphane)
 
 Kütüphanedeki her bileşenin GLB modeli, bağlı olduğu ayak izinin üzerine uygulamanın yerleştirme hesabıyla konur; ölçülen, model pinleri ile pedler arasındaki RMS uzaklıktır (mm). 66 bileşen ölçülmüştür.
 
@@ -523,7 +531,7 @@ Hizalanamayan: `board-arduino-uno-r3` (ayak izi `arduino_uno_shield`).
 
 Pinleri pedlerle hizalanamayan modeller 3D PCB görünümünde model yerine sade bir gövdeyle gösterilir (bkz. `KNOWN_LIMITATIONS.md`).
 
-## 15. Genişleme paketi – PCB üzerinde 3D modeller: model pinleri ile pedlerin çakışması
+## 16. Genişleme paketi – PCB üzerinde 3D modeller: model pinleri ile pedlerin çakışması
 
 Genişleme paketinin karta lehimlenen her parçasının GLB modeli, bağlı olduğu ayak izinin üzerine uygulamanın yerleştirme hesabıyla konur (kablo pedleri hesaba katılmaz). Karta dışarıdan kabloyla bağlanan parçalar (motor, pil, ölçü aleti) kartta yalnızca ped sırası olarak gösterilir.
 
@@ -532,7 +540,7 @@ Genişleme paketinin karta lehimlenen her parçasının GLB modeli, bağlı oldu
 | Expansion package notreda.component-0.1.0 | largest RMS distance between model pins and pads of a model shown on the board | 0 mm | 0,275 mm | 0,4 mm | pins on pads: 0 mm |
 | Expansion package notreda.component-0.1.0 | board-mounted parts whose model sits on the footprint | 1.555 count | 1.555 count | 12 count | board-mounted parts: 1555 |
 
-## 16. Genişleme paketi – 3D çalışma alanı: modellerin motorun varlık denetiminden geçmesi, breadboard’a oturma
+## 17. Genişleme paketi – 3D çalışma alanı: modellerin motorun varlık denetiminden geçmesi, breadboard’a oturma
 
 Genişleme paketinin her bileşeni gerçek 3D motorla (ekransız) denetlenir: tanımı motorun kabul ettiği biçime dönüşmeli, GLB modeli motorun varlık hattından (üst veri, birim, ölçü, pin çapaları) uyarısız geçmeli; kütüphanenin “breadboard’a uygun” dediği her parça, yerleştirme aracının yaptığı gibi çekirdek kütüphanenin breadboard’una oturtulur ve hiçbir iki bacağının aynı şeride düşmediği doğrulanır.
 
@@ -541,7 +549,7 @@ Genişleme paketinin her bileşeni gerçek 3D motorla (ekransız) denetlenir: ta
 | Expansion package notreda.component-0.1.0 | models the engine loads without a warning | 1.690 count | 1.690 count | 0 count | components: 1690 |
 | Breadboard breadboard-full-830 | breadboard-compatible expansion parts seated with every pin in a strip of its own | 767 count | 767 count | 0 count | breadboard-compatible parts: 767 |
 
-## 17. Uçtan uca doğrulanan değerler
+## 18. Uçtan uca doğrulanan değerler
 
 Aşağıdaki karşılaştırmalar çalışan uygulamada (arayüz, iş parçacığı, sonuç tabloları dahil) yapılır; sınırlar testlerin zorunlu kıldığı toleranslardır. Son iki satır uygulamanın dışa aktardığı SPICE dosyasının bağımsız çözümüdür.
 
@@ -564,7 +572,7 @@ Aşağıdaki karşılaştırmalar çalışan uygulamada (arayüz, iş parçacı�
 | Referans devre, dışa aktarılan SPICE netlist (`tests/integration/spice-export.test.ts`) | Düğüm gerilimleri, 27 °C | ngspice 45 (WebAssembly) aynı dosyayı çözer | göreli 1·10^-6 |
 | aynı | Düğüm gerilimleri | netlist motorun SPICE içe aktarıcısıyla geri okunup çözülür | mutlak 1·10^-9 V |
 
-## 18. Sınırlar
+## 19. Sınırlar
 
 - Doğruluk yalnızca yukarıdaki devre sınıfları için ölçülmüştür. “Basitleştirilmiş” işaretli modeller (bkz. `COMPONENT_SUPPORT_MATRIX.json`) parçanın veri sayfasındaki bütün etkileri içermez.
 - Transistör karşılaştırmaları el hesabı kestirimlerine göredir (tolerans %0,5–%10); diyot ve LED karşılaştırmaları aynı model denklemine göre yapıldığından motorun sayısal çözümünü doğrular, parçanın gerçek dünyadaki toleransını değil.

@@ -122,7 +122,7 @@ Kurallar ve paketin yapısı: [packages/components/EXPANSION_PACKAGES.md](packag
 | `packages/pcb-schematic` | `@notreda/pcb-schematic` — şematik ve PCB |
 | `assets/` | Çalışma zamanı varlıkları: `models`, `thumbnails`, `metadata`, `symbols`, `footprints`, `breadboards`, `catalog`, `firmware`, `expansions` (paketlerden `npm run assets:sync` ile toplanır; 3.911 dosya, 83,7 MB) |
 | `education/` | Devre Kütüphanesi: tarifler (`src/catalog`), kurucu ve doğrulayıcı (`src`), üretilmiş kütüphane (`library`: 226 devre), kaynak ve özgünlük kaydı (`SOURCES.md`) |
-| `examples/` | Dört örnek proje ve 11 örnek aygıt yazılımı (AVR çevirici kaynağı + HEX) |
+| `examples/` | Dört örnek proje ve 14 örnek aygıt yazılımı (AVR çevirici kaynağı + HEX) |
 | `tests/` | `unit`, `integration`, `accuracy`, `e2e` |
 | `benchmarks/` | Ölçüm sonuçları |
 | `scripts/` | Derleme, test, ölçüm, paketleme ve rapor betikleri |

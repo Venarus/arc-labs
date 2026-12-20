@@ -156,7 +156,7 @@ Kaynak: `education/library/index.json`, `education/README.md`, `education/SOURCE
   motor ve ölçü aleti gibi karta lehimlenmeyen parçalar bağlantı elemanıyla temsil edilir (§5).
   Ölçü aletleri (multimetre, osiloskop, fonksiyon üreteci) karta aktarılmaz. Kartlar üretim için
   gözden geçirilmiş tasarımlar değildir.
-- **Arduino devreleri hazır makine koduyla çalışır** (11 örnek program, AVR çevirici kaynağıyla).
+- **Arduino devreleri hazır makine koduyla çalışır** (14 örnek program, AVR çevirici kaynağıyla).
   Uygulamada derleyici yoktur; öğrencinin kendi Arduino taslağı (.ino) derlenip yüklenemez, yalnızca
   dışarıda derlenmiş bir HEX dosyası yüklenebilir.
 - Kütüphane hiçbir kurumun öğretim programının resmî karşılığı değildir ve herhangi bir kurum
@@ -165,6 +165,19 @@ Kaynak: `education/library/index.json`, `education/README.md`, `education/SOURCE
   ekleyemez, devreler arasında “sonraki / önceki” gezinme ve ilerleme kaydı yoktur.
 
 ## 3. Simülasyon
+
+- **Seri port bayt düzeyindedir** (geliştirme, 0.12.0 sonrası): Seri Port sekmesi kartın gönderdiği baytları gösterir;
+  D1 (TX) bacağında bit düzeyinde dalga biçimi yoktur, monitör hızı ile yazılımın hızı uyuşmasa da baytlar doğru
+  aktarılır — uyumsuzluk yalnızca bir uyarıyla bildirilir (gerçek kartta karakterler bozulurdu). Kart en son 4096 baytı
+  tutar: iki durum raporu arasında bundan fazla bayt gönderilirse aradakiler “kaçırılan” olarak sayılır, uydurulmaz.
+  Kayıt, kart başına ve çalışma başına 64 KB ile sınırlıdır (eski çıktı kısaltılır). Zaman damgası, baytları taşıyan
+  raporun benzetim zamanıdır (rapor aralığı çözünürlüğünde). Karta yalnızca canlı (etkileşimli) simülasyonda veri
+  gönderilebilir. avr8js’in gönderme tamponu tek katlıdır: sürekli yazan bir program gerçek aygıttan bayt başına
+  birkaç çevrim yavaş gönderir.
+- **Proje karşılaştırması kaydedilmiş belgeleri karşılaştırır** (geliştirme): şematik ve kart için yalnızca öğe sayıları
+  ve “başka değişiklik var” bilgisi verilir (tek tek iz ve sembol konumları listelenmez). Farklı iki proje referans adı
+  ve parça türüyle eşleştirilir; adı değiştirilmiş bir parça bu durumda “çıkarıldı + eklendi” görünür. Breadboard’a
+  takılan bacakların temas noktaları da ağ üyesi olduğundan ağ farklarında listelenir.
 
 - **Çekirdek kütüphanenin 15 bileşeninin simülasyon modeli yoktur** (genişleme paketinin
   bileşenleri için §2). Devrede açık devre sayılırlar ve tanılamada adlarıyla bildirilirler: ortak

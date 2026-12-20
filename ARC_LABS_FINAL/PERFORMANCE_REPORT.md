@@ -364,7 +364,7 @@ Uygulamada yönlendirme, bakır dolgusu ve DRC modülün iş parçacığında ç
 ## 10. Canlı simülasyon hızı
 
 Canlı (etkileşimli) kipte simülasyon gerçek zamanı izler (hız çarpanı 1). Hızlı çözülen devreler gerçek zamanın önüne geçmez; motorun yetişemediği devreler gerçek zamanın gerisinde kalır ve arayüz geçen devre zamanını gösterir.
-Hız sınırı kaldırıldığında ulaşılan en yüksek hız `tests/integration/live-simulation.test.ts` içinde her çalıştırmada ölçülür ve kaydedilir. Son ölçüm (20.12.2026 14:15; 12th Gen Intel(R) Core(TM) i5-12400F (12 mantıksal çekirdek)): Arduino Uno (ATmega328P, 16 MHz, blink-1hz) + 220 Ω + LED devresinde 2,09 s devre zamanı 2,02 s’de çözüldü, yani gerçek zamanın **1,04 katı**. Ölçüm, öteki entegrasyon testleri koşut süreçlerde çalışırken alınır: sakin bir bilgisayar için alt sınırdır. Daha yavaş bilgisayarlarda mikrodenetleyicili devreler gerçek zamandan yavaş çalışır.
+Hız sınırı kaldırıldığında ulaşılan en yüksek hız `tests/integration/live-simulation.test.ts` içinde her çalıştırmada ölçülür ve kaydedilir. Son ölçüm (20.12.2026 15:24; 12th Gen Intel(R) Core(TM) i5-12400F (12 mantıksal çekirdek)): Arduino Uno (ATmega328P, 16 MHz, blink-1hz) + 220 Ω + LED devresinde 2,09 s devre zamanı 1,87 s’de çözüldü, yani gerçek zamanın **1,12 katı**. Ölçüm, öteki entegrasyon testleri koşut süreçlerde çalışırken alınır: sakin bir bilgisayar için alt sınırdır. Daha yavaş bilgisayarlarda mikrodenetleyicili devreler gerçek zamandan yavaş çalışır.
 
 ## 11. Uygulanan performans önlemleri
 

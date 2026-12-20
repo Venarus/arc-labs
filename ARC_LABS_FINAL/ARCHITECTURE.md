@@ -48,7 +48,7 @@ kimlikleri geçerlidir ve tek bir geri al/yinele geçmişi vardır.
 | `packages/pcb-schematic` | `@notreda/pcb-schematic` 0.3.0 | PC 5 | Şematik ve PCB düzenleyicileri, ERC/DRC, yönlendirme, 3D PCB, üretim dışa aktarımı |
 | `apps/desktop` | `@notreda/desktop` 0.12.0 | PC 1 kabuğu + entegrasyon | Electron uygulaması: kabuk, adaptörler, entegrasyon katmanı |
 | `assets/` | — | `npm run assets:sync` | Çalışma zamanı varlıklarının tek kopyası (paketlerden toplanır; elle düzenlenmez) |
-| `examples/` | — | `scripts/build-examples.mjs` | Uygulamanın kendisiyle oluşturulmuş dört örnek proje ve 11 örnek aygıt yazılımı |
+| `examples/` | — | `scripts/build-examples.mjs` | Uygulamanın kendisiyle oluşturulmuş dört örnek proje ve 14 örnek aygıt yazılımı |
 | `education/` | — | `npm run circuits` | Devre Kütüphanesi: tarifler (`src/catalog`), tariften proje kuran ve el hesabıyla doğrulayan üretici (`src`), üretilmiş kütüphane (`library`: 226 devre). Uygulamaya `resources/circuits` olarak paketlenir (§5.5) |
 | `tests/` | — | entegrasyon | Modüller arası birim/entegrasyon/doğruluk testleri ve uçtan uca testler |
 | `benchmarks/` | — | entegrasyon | Uygulama ölçümlerinin sonuçları |

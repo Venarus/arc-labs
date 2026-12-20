@@ -32,6 +32,7 @@ Test kısaltmaları: `e2e/NN` = `tests/e2e/product/NN-*.test.mjs`, `kabuk/NN` = 
 | İçe / dışa aktarma: proje kopyası (JSON), bağlantı listesi (JSON), malzeme listesi (CSV) | ✅ | kabuk/02 |
 | Komut satırından / dosya ilişkilendirmesiyle açma, tek örnek | ✅ | kabuk/02; paketlenmiş uygulamada `verify:package` |
 | Örnek projeler (4) | ✅ | e2e/09: her örneğin hesaplanan değerleri kuramla karşılaştırılır |
+| Proje karşılaştırma (Dosya › Kaydedilen Sürümle Karşılaştır / Proje Dosyasıyla Karşılaştır): eklenen, çıkarılan ve değişen bileşenler (değer, parça, yer), ağ değişiklikleri (pin kümeleriyle; ad değişikliği elektriksel fark sayılmaz), fiziksel bağlantılar, ayarlar, modül verileri, şematik/kart sayıları; metin raporu. Karşılaştırılan dosya açılmaz | ✅ | e2e/23; int/project-compare; paket/core `compare` |
 
 ## 1a. Devre Kütüphanesi
 
@@ -149,7 +150,9 @@ Bileşen başına ayrıntı: `COMPONENT_SUPPORT_MATRIX.json` → `interaction` (
 | Karışık işaretli (analog + sayısal + mikrodenetleyici) | ✅ | e2e/08, e2e/09 |
 | Mikrodenetleyici emülasyonu: Arduino Uno R3, Arduino Nano (ATmega328P) | ✅ | e2e/08, e2e/09; doğr/digital-mcu (zamanlama, PWM, ADC, giriş) |
 | Diğer geliştirme kartları (Mega, Leonardo, Micro, ESP32, ESP8266, STM32 Nucleo, Pi Pico) | ✖ | Yalnızca 3D model, sembol ve bağlantı; işlemci emülasyonu yok |
-| Aygıt yazılımı yükleme: Intel HEX dosyası ya da hazır örnek programlar (11) | ✅ | Örnek program seçimi e2e/08; dosyadan yükleme ve geçersiz dosyanın reddi e2e/12; 11 programın her biri bir kütüphane devresinde çalışır (int/circuit-library) |
+| Aygıt yazılımı yükleme: Intel HEX dosyası ya da hazır örnek programlar (14) | ✅ | Örnek program seçimi e2e/08, e2e/22; dosyadan yükleme ve geçersiz dosyanın reddi e2e/12; 11 programın her biri bir kütüphane devresinde çalışır (int/circuit-library); üç seri port programı doğr/serial-mcu ve int/serial-monitor ile sınanır |
+| Seri port (USART0) sekmesi: kartın yazdıkları her analizde (son 4096 bayt kart tamponunda, çalışma başına 64 KB kayıt), canlı simülasyonda gönderme (UTF-8, satır sonu seçimi, geçmiş), metin / onaltılık görünüm, zaman damgası, yazılımın kurduğu bit hızı ve çerçeve biçimi, monitör hızıyla uyum denetimi (ATmega328P veri sayfası sınırları), kayıt dosyası | ✅ | e2e/22; int/serial-monitor; birim/serial-log; paket/simulation `serial` |
+| ADC girişinin veri sayfasındaki örnekle-tut anında örneklenmesi (ilk dönüşüm 13,5, sonrakiler 1,5 ADC saati) | ☑ | paket/simulation `adc-timing`; doğr/serial-mcu (ilk okuma 327 / 1023) |
 | Arduino ADC ölçümünün besleme gerilimine oranlı olması; hızlı PWM görev oranı D = (OCR + 1) / 256 | ☑ | paket/simulation `mcu` |
 | C / Arduino derleyicisi | ✖ | Aygıt yazılımı derlenmiş HEX olarak verilir |
 | SPICE netlist dışa aktarma (Dosya › Dışa Aktar › SPICE netlist): devrenin motorda çözülen hâli, `.model` kartları ve seçili analiz yönergesiyle | ✅ | e2e/07 (dosya diskten okunur); int/spice-export: netlist motorun SPICE içe aktarıcısıyla geri okunur (çözüm projeninkiyle 10⁻⁹ içinde aynı) ve **ngspice 45** ile çözülür (düğüm gerilimleri projeninkiyle göreli 10⁻⁶ içinde aynı); üreteç ayrıca paket/simulation içinde ngspice ile karşılaştırılmıştır (27 karşılaştırma). SPICE karşılığı olmayan davranışsal modeller (işlemsel yükselteç makrosu, 555, mikrodenetleyici…) dosyaya yazılmaz ve adlarıyla bildirilir |
@@ -173,6 +176,7 @@ Bileşen başına ayrıntı: `COMPONENT_SUPPORT_MATRIX.json` → `interaction` (
 | Fonksiyon üreteci (sinüs, kare, üçgen, darbe, DC; 50 Ω çıkış) | ✅ | e2e/11; doğr/instruments |
 | Ayarlı DC güç kaynağı (akım sınırı, CV/CC) | ✅ | e2e/11; doğr/instruments (akım sınırı) |
 | Lojik analizör (16 kanala kadar; kenar sayısı, frekans, yüksekte kalma) | ✅ | e2e/08; doğr/sweeps |
+| Osiloskop ekranındaki örnekleri ve Grafik sekmesinde gösterilen serileri CSV olarak kaydetme (RFC 4180, SI temel birimleri, sayılar tam) | ✅ | e2e/22 (dosya diskten okunup periyot programla karşılaştırılır); birim/waveform-export |
 | Probların bağlanması: bileşen + pin seçimi ya da 3D seçimden | ✅ | Listeden seçim e2e/07–11; “seçimden al” e2e/12 |
 | Simülasyon tezgâhının yerleşimi: sığmayan sekmeler için oklar, 3D görünümle tezgâh arasında sürüklenen ayırıcı, dar tezgâhta alt alta sonuç tabloları, başarısız çalışmanın nedeni tezgâhta | ✅ | e2e/17 |
 

@@ -13,6 +13,18 @@ Ayrıntı, değişen dosyalar ve test sonuçları: [DEVELOPMENT_CHANGELOG.md](DE
 - Kütüphane panelinde veri sayfasına dayalı modelin göstergesi “doğrulanmamış paket verisi” yerine kendi notunu taşır.
 - **Bileşen geliştirme envanteri** (`npm run inventory`): 1.793 bileşenin her biri için kanıta dayalı durum, eksikler,
   kaynak belgeler ve parça incelemeleri (`inventory/`).
+- **Seri Port sekmesi** (simülasyon tezgâhı): Arduino Uno / Nano’nun seri portunda gönderilenler her analizde görünür;
+  canlı simülasyonda karta metin gönderilir (UTF-8, satır sonu seçimi, ↑/↓ geçmişi). Metin ve onaltılık görünüm,
+  zaman damgası, kaydı dosyaya kaydetme. Yazılımın kurduğu bit hızı ve çerçeve biçimi (ör. 9615 bit/s, 8N1) kart
+  yazmaçlarından okunur ve monitör hızıyla ATmega328P veri sayfasının sınırlarına göre karşılaştırılır.
+- **Üç yeni örnek program:** `serial-hello` (selamlama ve sayaç), `serial-echo` (yankı, büyük harfe çevirir),
+  `serial-adc` (A0 okumasını seri porta yazar). Örnek program sayısı 11 → **14**.
+- **ADC daha gerçekçi:** giriş, veri sayfasındaki örnekle-tut anında örneklenir; açılıştan hemen sonra başlatılan ilk
+  dönüşüm artık 0 okumaz.
+- **CSV olarak kaydet:** osiloskop ekranındaki örnekler ve Grafik sekmesinde gösterilen seriler.
+- **Proje karşılaştırma** (Dosya menüsü): açık projeyi kaydedilen sürümüyle ya da bir proje dosyasıyla karşılaştırır —
+  değişen bileşenler ve değerler, ağ değişiklikleri, bağlantılar, ayarlar; “elektriksel devre aynı mı” yargısı ve metin
+  raporu. Karşılaştırılan dosya açılmaz, açık proje değişmez.
 
 ## 0.12.0 — Devre Kütüphanesi, genişleme paketinin simülasyonu, elle çalışan parçalar (12 Aralık 2026)
 
