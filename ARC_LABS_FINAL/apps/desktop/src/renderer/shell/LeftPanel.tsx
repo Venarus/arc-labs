@@ -9,9 +9,11 @@ import { CAPABILITY_IDS, describeCapabilities, type CapabilityId, type Capabilit
 import { libraryCatalogStore } from '../../integration/components/libraryCatalog';
 import { buildSearchEntry, scoreEntry, searchTerms } from '../../integration/components/librarySearch';
 import { dispatchSafely } from '../app/actions';
+import { contextMenuEntries } from '../app/commands';
 import { useSession, useStore, useT, type Translation } from '../app/hooks';
 import { beginLibraryDrag, endLibraryDrag, registry, requestPlacement, resolveDefinition, session, setSelection, toggleFavorite, togglePanel } from '../app/services';
 import { libraryStore, settingsStore, uiStore } from '../app/stores';
+import { isContextMenuKey, openContextMenu } from '../ui/ContextMenu';
 import { EmptyState, IconButton } from '../ui/controls';
 import { CategoryIcon, ICON, ICON_SMALL } from '../ui/icons';
 import { WireColorPalette, wireColorId } from '../ui/WireColorPalette';
@@ -614,7 +616,7 @@ function OutlineGroup({ title, count, emptyText, children }: { title: string; co
 }
 
 function ProjectOutline({ document }: { document: Project }) {
-  const { t, language } = useT();
+  const { t, tx, language } = useT();
   const selection = useStore(uiStore, (state) => state.selection);
   // Re-resolve definition names when the library content changes.
   useStore(libraryStore, (state) => state.definitions);
@@ -634,6 +636,16 @@ function ProjectOutline({ document }: { document: Project }) {
                 className={`nl-outline__row${isSelected('component', component.id) ? ' is-selected' : ''}`}
                 data-testid={`outline-component-${component.reference}`}
                 onClick={() => setSelection({ kind: 'component', id: component.id })}
+                onContextMenu={(event) => {
+                  event.preventDefault();
+                  openContextMenu(event.clientX, event.clientY, tx('commands.contextMenu.label', { name: component.reference }), contextMenuEntries({ kind: 'component', id: component.id }));
+                }}
+                onKeyDown={(event) => {
+                  if (!isContextMenuKey(event)) return;
+                  event.preventDefault();
+                  const box = event.currentTarget.getBoundingClientRect();
+                  openContextMenu(box.left + 24, box.bottom, tx('commands.contextMenu.label', { name: component.reference }), contextMenuEntries({ kind: 'component', id: component.id }));
+                }}
               >
                 {definition ? <CategoryIcon category={definition.category} size={15} /> : <CategoryIcon category="basic" size={15} />}
                 <strong>{component.reference}</strong>
@@ -651,6 +663,16 @@ function ProjectOutline({ document }: { document: Project }) {
               className={`nl-outline__row${isSelected('net', net.id) ? ' is-selected' : ''}`}
               data-testid={`outline-net-${net.name}`}
               onClick={() => setSelection({ kind: 'net', id: net.id })}
+              onContextMenu={(event) => {
+                event.preventDefault();
+                openContextMenu(event.clientX, event.clientY, tx('commands.contextMenu.label', { name: net.name }), contextMenuEntries({ kind: 'net', id: net.id }));
+              }}
+              onKeyDown={(event) => {
+                if (!isContextMenuKey(event)) return;
+                event.preventDefault();
+                const box = event.currentTarget.getBoundingClientRect();
+                openContextMenu(box.left + 24, box.bottom, tx('commands.contextMenu.label', { name: net.name }), contextMenuEntries({ kind: 'net', id: net.id }));
+              }}
             >
               <span className="nl-netdot" data-class={net.class} />
               <strong>{net.name}</strong>
@@ -667,6 +689,16 @@ function ProjectOutline({ document }: { document: Project }) {
               className={`nl-outline__row${isSelected('wire', wire.id) ? ' is-selected' : ''}`}
               data-testid={`outline-wire-${wire.id}`}
               onClick={() => setSelection({ kind: 'wire', id: wire.id })}
+              onContextMenu={(event) => {
+                event.preventDefault();
+                openContextMenu(event.clientX, event.clientY, tx('commands.contextMenu.label', { name: `${pinLabel(wire.from)} → ${pinLabel(wire.to)}` }), contextMenuEntries({ kind: 'wire', id: wire.id }));
+              }}
+              onKeyDown={(event) => {
+                if (!isContextMenuKey(event)) return;
+                event.preventDefault();
+                const box = event.currentTarget.getBoundingClientRect();
+                openContextMenu(box.left + 24, box.bottom, tx('commands.contextMenu.label', { name: `${pinLabel(wire.from)} → ${pinLabel(wire.to)}` }), contextMenuEntries({ kind: 'wire', id: wire.id }));
+              }}
             >
               <span className="nl-wireswatch" style={{ background: wire.color ?? 'var(--nl-fg-3)' }} />
               <span className="nl-outline__mono">

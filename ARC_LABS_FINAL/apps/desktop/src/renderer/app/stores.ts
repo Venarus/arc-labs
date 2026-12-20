@@ -27,6 +27,8 @@ export type DialogState =
   | { kind: 'licenses' }
   | { kind: 'modules' }
   | { kind: 'circuits' }
+  | { kind: 'command-palette' }
+  | { kind: 'save-layout' }
   | { kind: 'recovery'; entries: RecoveryEntry[] }
   /** Differences between an earlier version (`before`) and the open project. */
   | { kind: 'compare'; comparison: ProjectComparison; before: Project; beforeLabel: string; afterLabel: string }

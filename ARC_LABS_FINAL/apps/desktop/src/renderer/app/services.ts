@@ -151,6 +151,11 @@ export function setPlacementHandler(handler: ((definitionId: Id) => boolean) | n
   placementHandler = handler;
 }
 
+/** True while a 3D view that can place library components is mounted. */
+export function canRequestPlacement(): boolean {
+  return placementHandler !== null;
+}
+
 /** Asks the 3D engine to place a library component interactively. Returns false when no engine can do it. */
 export function requestPlacement(definitionId: Id): boolean {
   return placementHandler ? placementHandler(definitionId) : false;

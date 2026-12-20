@@ -4,6 +4,7 @@ import { afterFirstRender } from '../app/bootstrap';
 import { useStore } from '../app/hooks';
 import { uiStore } from '../app/stores';
 import { DialogHost } from '../dialogs/DialogHost';
+import { ContextMenuHost } from '../ui/ContextMenu';
 import { TooltipLayer } from '../ui/Tooltip';
 import { TitleBar } from './TitleBar';
 import { WelcomeScreen } from './WelcomeScreen';
@@ -33,6 +34,7 @@ export function App() {
       <TitleBar />
       {screen === 'welcome' ? <WelcomeScreen /> : <Workspace />}
       <DialogHost />
+      <ContextMenuHost />
       <TooltipLayer />
     </div>
   );

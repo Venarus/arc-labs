@@ -42,7 +42,30 @@ export interface AppSettings {
   };
   /** Favorite component definition ids. */
   favorites: string[];
+  /** Commands of the command palette, most recently used first. */
+  recentCommands: string[];
+  /** Arrangements of the workspace the user saved (workspace presets). */
+  layouts: SavedLayout[];
 }
+
+/** Workspaces a saved layout can show (the workspace tabs of the application). */
+export const LAYOUT_WORKSPACES = ['design3d', 'schematic', 'simulation', 'pcb', 'pcb3d'] as const;
+export type LayoutWorkspace = (typeof LAYOUT_WORKSPACES)[number];
+
+/** A workspace preset of the user: which workspace is shown and how its panels are arranged. */
+export interface SavedLayout {
+  name: string;
+  workspace: LayoutWorkspace;
+  leftPanelOpen: boolean;
+  rightPanelOpen: boolean;
+  bottomPanelOpen: boolean;
+  leftPanelWidth: number;
+  rightPanelWidth: number;
+  bottomPanelHeight: number;
+}
+
+/** Identifier of a command of the command palette (same rule as the catalogue of the interface). */
+export const COMMAND_ID_PATTERN = /^[a-z][a-z0-9-]*(\.[a-z0-9-]+)*(:[A-Za-z0-9_.:-]{1,120})?$/;
 
 export const SETTINGS_LIMITS = {
   autosaveIntervalSeconds: { min: 10, max: 3600 },
@@ -51,6 +74,9 @@ export const SETTINGS_LIMITS = {
   rightPanelWidth: { min: 240, max: 520 },
   bottomPanelHeight: { min: 120, max: 520 },
   favorites: 2000,
+  recentCommands: 12,
+  layouts: 8,
+  layoutName: 40,
 } as const;
 
 export const DEFAULT_SETTINGS: AppSettings = {
@@ -70,6 +96,8 @@ export const DEFAULT_SETTINGS: AppSettings = {
   viewport: { gridVisible: true, powerPreference: 'default', quality: 'medium' },
   performance: { hardwareAcceleration: true },
   favorites: [],
+  recentCommands: [],
+  layouts: [],
 };
 
 type Loose = Record<string, unknown>;
@@ -98,6 +126,30 @@ export function sanitizeSettings(input: unknown): AppSettings {
         SETTINGS_LIMITS.favorites,
       )
     : [];
+  const recentCommands = Array.isArray(source.recentCommands)
+    ? [...new Set(source.recentCommands.filter((entry): entry is string => typeof entry === 'string' && entry.length <= 160 && COMMAND_ID_PATTERN.test(entry)))].slice(
+        0,
+        SETTINGS_LIMITS.recentCommands,
+      )
+    : [];
+  const layouts: SavedLayout[] = [];
+  for (const entry of Array.isArray(source.layouts) ? source.layouts : []) {
+    const layout = asRecord(entry);
+    const name = typeof layout.name === 'string' ? layout.name.replace(/[\u0000-\u001f]/g, '').trim().slice(0, SETTINGS_LIMITS.layoutName) : '';
+    const workspace = LAYOUT_WORKSPACES.find((candidate) => candidate === layout.workspace);
+    if (!name || !workspace || layouts.some((existing) => existing.name === name)) continue;
+    layouts.push({
+      name,
+      workspace,
+      leftPanelOpen: asBoolean(layout.leftPanelOpen, defaults.ui.leftPanelOpen),
+      rightPanelOpen: asBoolean(layout.rightPanelOpen, defaults.ui.rightPanelOpen),
+      bottomPanelOpen: asBoolean(layout.bottomPanelOpen, false),
+      leftPanelWidth: asNumber(layout.leftPanelWidth, defaults.ui.leftPanelWidth, SETTINGS_LIMITS.leftPanelWidth),
+      rightPanelWidth: asNumber(layout.rightPanelWidth, defaults.ui.rightPanelWidth, SETTINGS_LIMITS.rightPanelWidth),
+      bottomPanelHeight: asNumber(layout.bottomPanelHeight, defaults.ui.bottomPanelHeight, SETTINGS_LIMITS.bottomPanelHeight),
+    });
+    if (layouts.length >= SETTINGS_LIMITS.layouts) break;
+  }
   const powerPreference = POWER_PREFERENCES.find((entry) => entry === viewport.powerPreference) ?? defaults.viewport.powerPreference;
   const quality = GRAPHICS_QUALITIES.find((entry) => entry === viewport.quality) ?? defaults.viewport.quality;
   return {
@@ -127,6 +179,8 @@ export function sanitizeSettings(input: unknown): AppSettings {
       hardwareAcceleration: asBoolean(performance.hardwareAcceleration, defaults.performance.hardwareAcceleration),
     },
     favorites,
+    recentCommands,
+    layouts,
   };
 }
 

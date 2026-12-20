@@ -1,9 +1,10 @@
 import { useMemo } from 'react';
 import { actions } from '../app/actions';
 import { useSession, useStore, useT } from '../app/hooks';
+import { applyLayout, BUILT_IN_LAYOUTS, builtInLayout } from '../app/commands';
 import { projectController } from '../app/projectController';
 import { exchange, setWorkspace } from '../app/services';
-import { catalogStore, panelOpen, uiStore, WORKSPACES } from '../app/stores';
+import { catalogStore, panelOpen, settingsStore, uiStore, WORKSPACES } from '../app/stores';
 import { BrandMark } from '../ui/icons';
 import { MenuBar, type MenuDefinition, type MenuEntry } from '../ui/Menu';
 
@@ -23,6 +24,7 @@ function AppMenuBar() {
   const workspace = useStore(uiStore, (state) => state.workspace);
   const gridVisible = useStore(uiStore, (state) => state.gridVisible);
   const selectionKind = useStore(uiStore, (state) => state.selection?.kind ?? null);
+  const layouts = useStore(settingsStore, (state) => state.settings.layouts);
 
   const menus = useMemo<MenuDefinition[]>(() => {
     const item = (id: string, label: string, onSelect: () => void, extra: Partial<Extract<MenuEntry, { kind: 'item' }>> = {}): MenuEntry => ({
@@ -109,6 +111,12 @@ function AppMenuBar() {
           item('grid', t('menu.showGrid'), actions.toggleGrid, { checked: gridVisible }),
           separator,
           item('fullscreen', t('menu.fullscreenWorkspace'), actions.toggleFullscreen, { shortcut: 'F11' }),
+          separator,
+          item('command-palette', t('menu.commandPalette'), actions.commandPalette, { shortcut: 'Ctrl+K' }),
+          { kind: 'heading', label: tx('commands.category.workspace') },
+          ...BUILT_IN_LAYOUTS.map((preset) => item(`layout-${preset}`, tx(`commands.presets.${preset}`), () => applyLayout(builtInLayout(preset, workspace)), { disabled: !hasDocument })),
+          ...layouts.map((layout, index) => item(`layout-saved-${index}`, layout.name, () => applyLayout(layout), { disabled: !hasDocument })),
+          item('save-layout', t('menu.saveLayout'), actions.saveLayout, { disabled: !hasDocument }),
         ],
       },
       {
@@ -133,7 +141,7 @@ function AppMenuBar() {
         ],
       },
     ];
-  }, [t, tx, language, hasDocument, canUndo, canRedo, undoLabel, redoLabel, recents, leftOpen, rightOpen, bottomOpen, workspace, gridVisible, selectionKind]);
+  }, [t, tx, language, hasDocument, canUndo, canRedo, undoLabel, redoLabel, recents, leftOpen, rightOpen, bottomOpen, workspace, gridVisible, selectionKind, layouts]);
 
   return <MenuBar menus={menus} />;
 }

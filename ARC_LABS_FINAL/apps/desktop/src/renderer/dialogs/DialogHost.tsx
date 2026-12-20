@@ -2,7 +2,9 @@ import { lazy, Suspense, useState, type FormEvent } from 'react';
 import { dispatchSafely } from '../app/actions';
 import { useSession, useStore, useT } from '../app/hooks';
 import { projectController } from '../app/projectController';
+import { saveCurrentLayout } from '../app/commands';
 import { closeDialog, session } from '../app/services';
+import { settingsStore } from '../app/stores';
 import { uiStore, type DialogState } from '../app/stores';
 import type { RecoveryEntry } from '@notreda/core/src/shared/ipc';
 import type { ErrorInfo } from '@notreda/core/src/shared/result';
@@ -16,6 +18,7 @@ const ModuleManagerDialog = lazy(() => import('./ModuleManagerDialog'));
 const AboutDialog = lazy(() => import('./AboutDialog'));
 const CircuitLibraryDialog = lazy(() => import('./CircuitLibraryDialog'));
 const CompareDialog = lazy(() => import('./CompareDialog'));
+const CommandPalette = lazy(() => import('./CommandPalette'));
 
 function ProjectNameDialog({ mode }: { mode: 'new' | 'rename' }) {
   const { t } = useT();
@@ -75,6 +78,51 @@ function ProjectNameDialog({ mode }: { mode: 'new' | 'rename' }) {
             </span>
           </label>
         )}
+      </form>
+    </Dialog>
+  );
+}
+
+/** Saves the arrangement of the workspace under a name (a workspace preset of the user). */
+function SaveLayoutDialog() {
+  const { t } = useT();
+  const layouts = useStore(settingsStore, (state) => state.settings.layouts);
+  const [name, setName] = useState(t('commands.layoutDialog.defaultName'));
+  const trimmed = name.trim();
+  const valid = trimmed.length > 0 && trimmed.length <= 40;
+  const replaces = layouts.some((layout) => layout.name === trimmed);
+  const submit = (event: FormEvent): void => {
+    event.preventDefault();
+    if (!valid) return;
+    closeDialog();
+    saveCurrentLayout(trimmed);
+  };
+  return (
+    <Dialog
+      title={t('commands.layoutDialog.title')}
+      onClose={closeDialog}
+      width={420}
+      testId="dialog-save-layout"
+      footer={
+        <>
+          <Button variant="ghost" onClick={closeDialog}>
+            {t('common.cancel')}
+          </Button>
+          <Button variant="primary" type="submit" form="nl-layout-form" disabled={!valid} data-testid="dialog-submit">
+            {t('common.save')}
+          </Button>
+        </>
+      }
+    >
+      <form id="nl-layout-form" className="nl-form" onSubmit={submit}>
+        <label className="nl-form__row">
+          <span>{t('commands.layoutDialog.name')}</span>
+          <span className="nl-input">
+            <input value={name} maxLength={40} data-autofocus data-testid="dialog-layout-name" spellCheck={false} onChange={(event) => setName(event.target.value)} onFocus={(event) => event.currentTarget.select()} />
+          </span>
+        </label>
+        {replaces && <p className="nl-dialog__text">{t('commands.layoutDialog.replace')}</p>}
+        {!replaces && layouts.length >= 8 && <p className="nl-dialog__text">{t('commands.layoutDialog.full', { count: 8 })}</p>}
       </form>
     </Dialog>
   );
@@ -249,6 +297,14 @@ export function DialogHost() {
           <CircuitLibraryDialog />
         </Suspense>
       );
+    case 'command-palette':
+      return (
+        <Suspense fallback={null}>
+          <CommandPalette />
+        </Suspense>
+      );
+    case 'save-layout':
+      return <SaveLayoutDialog />;
     case 'compare':
       return (
         <Suspense fallback={null}>

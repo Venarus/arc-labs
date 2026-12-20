@@ -34,6 +34,8 @@ export const actions = {
   newProject: () => void projectController.requestNewProject(),
   openProject: () => void projectController.openProject(),
   circuitLibrary: () => openDialog({ kind: 'circuits' }),
+  commandPalette: () => openDialog({ kind: 'command-palette' }),
+  saveLayout: () => openDialog({ kind: 'save-layout' }),
   save: () => void projectController.save(false),
   saveAs: () => void projectController.save(true),
   importProject: () => void projectController.importProject(),
@@ -119,6 +121,8 @@ export function handleShortcut(event: KeyboardEvent): boolean {
   const inWorkspace = screen === 'workspace';
 
   if (dialog) return false;
+  // The command palette opens from everywhere, also from a text field (Ctrl+Shift+P as in other editors).
+  if (control && !event.altKey && ((!event.shiftKey && key === 'k') || (event.shiftKey && key === 'p'))) return run(actions.commandPalette);
   if (event.key === 'F1') return run(actions.help);
   if (control && key === ',') return run(actions.settings);
   if (control && !event.shiftKey && key === 'n') return run(actions.newProject);
