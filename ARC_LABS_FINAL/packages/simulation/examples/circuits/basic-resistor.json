@@ -1,0 +1,167 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "basic-resistor",
+  "title": "Temel direnç devresi",
+  "description": "9 V pil ve 1 kΩ direnç. Ohm yasası: I = V/R, P = V²/R.",
+  "category": "dc",
+  "project": {
+    "schemaVersion": "1.0.0",
+    "id": "ex-basic-resistor",
+    "name": "Temel direnç devresi",
+    "revision": 1,
+    "components": [
+      {
+        "id": "BT1",
+        "definitionId": "battery",
+        "reference": "BT1",
+        "parameters": {
+          "voltage": 9
+        }
+      },
+      {
+        "id": "R1",
+        "definitionId": "resistor",
+        "reference": "R1",
+        "parameters": {
+          "resistance": 1000
+        }
+      },
+      {
+        "id": "GND",
+        "definitionId": "ground",
+        "reference": "GND",
+        "parameters": {}
+      }
+    ],
+    "nets": [
+      {
+        "id": "vcc",
+        "pins": [
+          {
+            "componentId": "BT1",
+            "pinId": "pos"
+          },
+          {
+            "componentId": "R1",
+            "pinId": "a"
+          }
+        ]
+      },
+      {
+        "id": "gnd",
+        "pins": [
+          {
+            "componentId": "GND",
+            "pinId": "gnd"
+          },
+          {
+            "componentId": "BT1",
+            "pinId": "neg"
+          },
+          {
+            "componentId": "R1",
+            "pinId": "b"
+          }
+        ],
+        "role": "ground"
+      }
+    ],
+    "wires": [],
+    "schematic": null,
+    "pcb": null,
+    "settings": {}
+  },
+  "request": {
+    "schemaVersion": "1.0.0",
+    "analysis": {
+      "type": "dc"
+    }
+  },
+  "expected": [
+    {
+      "name": "Direnç akımı",
+      "unit": "A",
+      "value": 0.009,
+      "source": "I = V/R",
+      "tolerance": 1e-9,
+      "toleranceKind": "relative"
+    },
+    {
+      "name": "Direnç gerilimi",
+      "unit": "V",
+      "value": 9,
+      "source": "Kirchhoff gerilim yasası",
+      "tolerance": 1e-9,
+      "toleranceKind": "relative"
+    },
+    {
+      "name": "Dirençte harcanan güç",
+      "unit": "W",
+      "value": 0.081,
+      "source": "P = V²/R",
+      "tolerance": 1e-9,
+      "toleranceKind": "relative"
+    },
+    {
+      "name": "Kaynağın verdiği toplam güç",
+      "unit": "W",
+      "value": 0.081,
+      "source": "güç dengesi",
+      "tolerance": 1e-9,
+      "toleranceKind": "relative"
+    }
+  ],
+  "actual": {
+    "status": "completed",
+    "analysis": "dc",
+    "simulationTime": 0,
+    "checks": [
+      {
+        "name": "Direnç akımı",
+        "value": 0.009000000000000001,
+        "absoluteError": 1.734723475976807e-18,
+        "relativeError": 1.927470528863119e-16,
+        "passed": true
+      },
+      {
+        "name": "Direnç gerilimi",
+        "value": 9,
+        "absoluteError": 0,
+        "relativeError": 0,
+        "passed": true
+      },
+      {
+        "name": "Dirençte harcanan güç",
+        "value": 0.08100000000000002,
+        "absoluteError": 1.3877787807814457e-17,
+        "relativeError": 1.7133071367672168e-16,
+        "passed": true
+      },
+      {
+        "name": "Kaynağın verdiği toplam güç",
+        "value": 0.08100000000000002,
+        "absoluteError": 1.3877787807814457e-17,
+        "relativeError": 1.7133071367672168e-16,
+        "passed": true
+      }
+    ],
+    "convergence": {
+      "converged": true,
+      "method": "linear",
+      "solver": "dense",
+      "unknowns": 2,
+      "iterations": 2,
+      "acceptedSteps": null,
+      "rejectedSteps": null
+    },
+    "diagnostics": []
+  },
+  "validation": {
+    "status": "doğrulandı",
+    "passedChecks": 4,
+    "totalChecks": 4
+  },
+  "limitations": [
+    "İdeal pil (iç direnç 0) ve ideal direnç; sıcaklık katsayısı ve tolerans modellenmez."
+  ]
+}

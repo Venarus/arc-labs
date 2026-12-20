@@ -1,0 +1,218 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:notreda:contract:1.0.0:schematic-document",
+  "title": "NOTREDA SchematicDocument",
+  "$ref": "#/$defs/SchematicDocument",
+  "$defs": {
+    "Id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_][A-Za-z0-9_.-]{0,127}$",
+      "description": "Stable identifier."
+    },
+    "Vec2": {
+      "type": "object",
+      "properties": {
+        "x": {
+          "type": "number",
+          "minimum": -1000000,
+          "maximum": 1000000
+        },
+        "y": {
+          "type": "number",
+          "minimum": -1000000,
+          "maximum": 1000000
+        }
+      },
+      "required": [
+        "x",
+        "y"
+      ],
+      "additionalProperties": false
+    },
+    "Extensions": {
+      "type": "object",
+      "description": "Module-owned JSON data keyed by owner namespace.",
+      "propertyNames": {
+        "type": "string",
+        "pattern": "^[@A-Za-z0-9_][A-Za-z0-9_./@-]{0,127}$"
+      }
+    },
+    "SchematicSymbol": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/Id"
+        },
+        "componentId": {
+          "$ref": "#/$defs/Id"
+        },
+        "symbolId": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 120
+        },
+        "position": {
+          "$ref": "#/$defs/Vec2"
+        },
+        "rotation": {
+          "type": "number",
+          "minimum": -1000000,
+          "maximum": 1000000
+        },
+        "mirrored": {
+          "type": "boolean"
+        },
+        "extensions": {
+          "$ref": "#/$defs/Extensions"
+        }
+      },
+      "required": [
+        "id",
+        "componentId",
+        "position",
+        "rotation"
+      ],
+      "additionalProperties": false
+    },
+    "SchematicWire": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/Id"
+        },
+        "netId": {
+          "$ref": "#/$defs/Id"
+        },
+        "points": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Vec2"
+          },
+          "minItems": 2,
+          "maxItems": 4096
+        }
+      },
+      "required": [
+        "id",
+        "netId",
+        "points"
+      ],
+      "additionalProperties": false
+    },
+    "SchematicLabel": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/Id"
+        },
+        "netId": {
+          "$ref": "#/$defs/Id"
+        },
+        "position": {
+          "$ref": "#/$defs/Vec2"
+        },
+        "rotation": {
+          "type": "number",
+          "minimum": -1000000,
+          "maximum": 1000000
+        }
+      },
+      "required": [
+        "id",
+        "netId",
+        "position"
+      ],
+      "additionalProperties": false
+    },
+    "SchematicSheet": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/Id"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "size": {
+          "type": "object",
+          "properties": {
+            "width": {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "maximum": 1000000
+            },
+            "height": {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "maximum": 1000000
+            }
+          },
+          "required": [
+            "width",
+            "height"
+          ],
+          "additionalProperties": false
+        },
+        "symbols": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SchematicSymbol"
+          },
+          "minItems": 0,
+          "maxItems": 100000
+        },
+        "wires": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SchematicWire"
+          },
+          "minItems": 0,
+          "maxItems": 400000
+        },
+        "labels": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SchematicLabel"
+          },
+          "minItems": 0,
+          "maxItems": 100000
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "size",
+        "symbols",
+        "wires",
+        "labels"
+      ],
+      "additionalProperties": false
+    },
+    "SchematicDocument": {
+      "type": "object",
+      "properties": {
+        "schemaVersion": {
+          "const": "1.0.0"
+        },
+        "sheets": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SchematicSheet"
+          },
+          "minItems": 0,
+          "maxItems": 256
+        },
+        "extensions": {
+          "$ref": "#/$defs/Extensions"
+        }
+      },
+      "required": [
+        "schemaVersion",
+        "sheets"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

@@ -1,0 +1,637 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "ntc.ana.ina226.msop-10",
+ "typeNumber": 1036,
+ "category": "analog-ic",
+ "classification": {
+  "contractCategory": "integrated-circuits",
+  "group": {
+   "id": "current-sense-ics",
+   "names": {
+    "tr": "Akım Algılama Entegreleri",
+    "en": "Current-Sense ICs"
+   }
+  }
+ },
+ "names": {
+  "tr": "INA226 I²C çıkışlı çift yönlü akım / güç ölçer",
+  "en": "INA226 bidirectional current / power monitor with I2C interface"
+ },
+ "description": {
+  "tr": "INA226 I²C çıkışlı çift yönlü akım / güç ölçer. Kılıf/yapı: 10 bacaklı MSOP kılıf, 0,5 mm bacak aralığı. Başlıca değerler: Besleme gerilimi (en az) 2,7 V; Besleme gerilimi (en çok) 5,5 V; Giriş gerilimi (en çok) 36 V (ortak mod (bara) gerilimi); Bit sayısı 16 bit.",
+  "en": "INA226 bidirectional current / power monitor with I2C interface. Package: MSOP-10. Key values: Supply voltage (min) 2,7 V; Supply voltage (max) 5,5 V; Input voltage (max) 36 V; Bits 16 bit."
+ },
+ "keywords": [
+  "ina226",
+  "ina226aidgs",
+  "msop-10",
+  "texas instruments",
+  "current sense",
+  "akım algılama entegreleri"
+ ],
+ "referenceDesignatorPrefix": "U",
+ "variant": {
+  "package": "MSOP-10",
+  "manufacturer": "Texas Instruments",
+  "partNumber": "INA226AIDGS"
+ },
+ "mounting": {
+  "type": "smd",
+  "breadboardCompatible": false,
+  "pinPitchMm": null,
+  "rowSpacingMm": null,
+  "placement": {
+   "hosts": [
+    "pcb"
+   ],
+   "snap": "none",
+   "rotationStepDeg": 90,
+   "straddlesCentreChannel": false,
+   "insertion": "downward-plugs",
+   "notesTr": null
+  }
+ },
+ "physical": {
+  "units": "mm",
+  "frame": "right-handed, +Y up, seating plane Y = 0",
+  "boundingBox": {
+   "min": [
+    -2.45,
+    0.0,
+    -1.5
+   ],
+   "max": [
+    2.45,
+    0.98,
+    1.5
+   ]
+  },
+  "size": {
+   "x": 4.9,
+   "y": 0.98,
+   "z": 3.0
+  },
+  "nominalBody": {
+   "length": 3.0,
+   "width": 3.0,
+   "height": 1.1
+  },
+  "dimensionSource": "nominal değerler; kaynak: JEDEC MO-187 (MSOP / VSSOP-10)",
+  "dimensionVerification": "nominal-generic"
+ },
+ "pins": [
+  {
+   "id": "p1",
+   "number": "1",
+   "name": "A1",
+   "displayName": {
+    "tr": "A1",
+    "en": "A1"
+   },
+   "electricalType": "input",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_000_1",
+     "position": [
+      -2.175,
+      0.0,
+      -1.0
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "smd-pad",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [
+       0.594,
+       0.23
+      ],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p2",
+   "number": "2",
+   "name": "A0",
+   "displayName": {
+    "tr": "A0",
+    "en": "A0"
+   },
+   "electricalType": "input",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_001_2",
+     "position": [
+      -2.175,
+      0.0,
+      -0.5
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "smd-pad",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [
+       0.594,
+       0.23
+      ],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p3",
+   "number": "3",
+   "name": "ALERT",
+   "displayName": {
+    "tr": "ALERT",
+    "en": "ALERT"
+   },
+   "electricalType": "open-drain",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_002_3",
+     "position": [
+      -2.175,
+      0.0,
+      0.0
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "smd-pad",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [
+       0.594,
+       0.23
+      ],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p4",
+   "number": "4",
+   "name": "SDA",
+   "displayName": {
+    "tr": "SDA",
+    "en": "SDA"
+   },
+   "electricalType": "bidirectional",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_003_4",
+     "position": [
+      -2.175,
+      0.0,
+      0.5
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "smd-pad",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [
+       0.594,
+       0.23
+      ],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p5",
+   "number": "5",
+   "name": "SCL",
+   "displayName": {
+    "tr": "SCL",
+    "en": "SCL"
+   },
+   "electricalType": "input",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_004_5",
+     "position": [
+      -2.175,
+      0.0,
+      1.0
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "smd-pad",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [
+       0.594,
+       0.23
+      ],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p6",
+   "number": "6",
+   "name": "VS",
+   "displayName": {
+    "tr": "VS",
+    "en": "VS"
+   },
+   "electricalType": "power-in",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_009_6",
+     "position": [
+      2.175,
+      0.0,
+      1.0
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "smd-pad",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [
+       0.594,
+       0.23
+      ],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p7",
+   "number": "7",
+   "name": "GND",
+   "displayName": {
+    "tr": "GND",
+    "en": "GND"
+   },
+   "electricalType": "ground",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_008_7",
+     "position": [
+      2.175,
+      0.0,
+      0.5
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "smd-pad",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [
+       0.594,
+       0.23
+      ],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p8",
+   "number": "8",
+   "name": "VBUS",
+   "displayName": {
+    "tr": "VBUS",
+    "en": "VBUS"
+   },
+   "electricalType": "analog-in",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_007_8",
+     "position": [
+      2.175,
+      0.0,
+      0.0
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "smd-pad",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [
+       0.594,
+       0.23
+      ],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p9",
+   "number": "9",
+   "name": "IN-",
+   "displayName": {
+    "tr": "IN-",
+    "en": "IN-"
+   },
+   "electricalType": "analog-in",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_006_9",
+     "position": [
+      2.175,
+      0.0,
+      -0.5
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "smd-pad",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [
+       0.594,
+       0.23
+      ],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p10",
+   "number": "10",
+   "name": "IN+",
+   "displayName": {
+    "tr": "IN+",
+    "en": "IN+"
+   },
+   "electricalType": "analog-in",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_005_10",
+     "position": [
+      2.175,
+      0.0,
+      -1.0
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "smd-pad",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [
+       0.594,
+       0.23
+      ],
+      "lengthMm": null
+     }
+    }
+   ]
+  }
+ ],
+ "internalConnections": [],
+ "electrical": {
+  "parameters": [
+   {
+    "id": "vcc_min",
+    "name": {
+     "tr": "Besleme gerilimi (en az)",
+     "en": "Supply voltage (min)"
+    },
+    "unit": "V",
+    "unitSymbol": "V",
+    "valueType": "number",
+    "default": 2.7,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "rating",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": null
+   },
+   {
+    "id": "vcc_max",
+    "name": {
+     "tr": "Besleme gerilimi (en çok)",
+     "en": "Supply voltage (max)"
+    },
+    "unit": "V",
+    "unitSymbol": "V",
+    "valueType": "number",
+    "default": 5.5,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "rating",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": null
+   },
+   {
+    "id": "vin_max",
+    "name": {
+     "tr": "Giriş gerilimi (en çok)",
+     "en": "Input voltage (max)"
+    },
+    "unit": "V",
+    "unitSymbol": "V",
+    "valueType": "number",
+    "default": 36.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": "ortak mod (bara) gerilimi"
+   },
+   {
+    "id": "bits",
+    "name": {
+     "tr": "Bit sayısı",
+     "en": "Bits"
+    },
+    "unit": "bit",
+    "unitSymbol": "bit",
+    "valueType": "number",
+    "default": 16.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": null
+   }
+  ],
+  "simulation": {
+   "modelRef": null,
+   "deviceHint": null,
+   "status": "not-available"
+  }
+ },
+ "schematic": {
+  "symbolRef": null,
+  "status": "generated-block"
+ },
+ "pcb": {
+  "footprintRef": "ntc.fp.msop-10.2c329746",
+  "kicadEquivalent": null,
+  "packageName": "MSOP-10",
+  "footprintVerified": false,
+  "status": "available"
+ },
+ "assets": {
+  "model": "models/ntc.ana.ina226.msop-10.glb",
+  "thumbnail": "thumbnails/ntc.ana.ina226.msop-10.webp",
+  "metadata": "metadata/ntc.ana.ina226.msop-10.json",
+  "blendSource": ""
+ },
+ "materials": [
+  "epoxy_black",
+  "pin_tin",
+  "epoxy_mark",
+  "marking"
+ ],
+ "dynamicMaterials": [],
+ "interactiveParts": [],
+ "attachPoints": [],
+ "extensions": {
+  "source": {
+   "package": "notreda-labs-yeni-bilesenler-0.1.0-20261203",
+   "libraryVersion": "0.1.0",
+   "category": "analog_ic",
+   "subcategory": "current_sense",
+   "family": "INA226",
+   "geometryId": "ga58064dc11ae00fe",
+   "template": "gullwing",
+   "technicalVerification": "pending_review"
+  },
+  "marking": [
+   "INA226"
+  ]
+ },
+ "modelStats": {
+  "triangles": 384,
+  "vertices": 614,
+  "meshes": 1,
+  "nodes": 11,
+  "instancedNodes": 0,
+  "materials": 4,
+  "textures": 0,
+  "glbBytes": 22712,
+  "generationSeconds": 0,
+  "exportSeconds": 0,
+  "thumbnailSeconds": 0,
+  "usesGpuInstancing": false,
+  "glbDrawCalls": 4
+ },
+ "capabilities": {
+  "visualModel": "available",
+  "physicalMetadata": "validated",
+  "electricalPins": "requires-validation",
+  "simulationModel": "not-applicable",
+  "schematicSymbol": "not-available",
+  "pcbFootprint": "available"
+ },
+ "validation": {
+  "status": "validated",
+  "pinMappingSource": "requires-validation",
+  "checks": {
+   "sourceGeometryValidation": {
+    "ok": true,
+    "detail": "automatic geometry validation of the source package"
+   },
+   "anchorPositions": {
+    "ok": true,
+    "detail": "every pin anchor of the GLB within 0.02 mm of the metadata position"
+   },
+   "glbContainer": {
+    "ok": true
+   },
+   "noTextures": {
+    "ok": true
+   }
+  },
+  "validatedAt": "2026-12-02T23:42:56Z",
+  "validatorVersion": "import_expansion 1.0.0"
+ },
+ "notes": {
+  "tr": [
+   "Teknik veriler (pin adları, anma değerleri, ölçüler) atıf yapılan belgelere dayanılarak derlenmiştir; üretici belgesiyle karşılaştırılarak doğrulanmamıştır."
+  ]
+ },
+ "references": [
+  {
+   "title": "INA226 data sheet",
+   "publisher": "Texas Instruments",
+   "url": "https://www.ti.com/lit/ds/symlink/ina226.pdf",
+   "document": null,
+   "usedFor": [
+    "pinout",
+    "ratings",
+    "package"
+   ],
+   "verification": "engineering-knowledge",
+   "accessed": "2026-12-02",
+   "redistributed": false
+  }
+ ],
+ "provenance": {
+  "geometry": "Bu proje için üretilmiş özgün parametrik model (şablon: gullwing)",
+  "data": "Belirtilen üretici belgeleri ve standartlardan yapay zekâ destekli derleme",
+  "authoring": "ai_assisted",
+  "generator": "notreda_gen",
+  "sourcePackage": "notreda-labs-yeni-bilesenler-0.1.0-20261203",
+  "license": {
+   "model_3d": "Özgün geometri; üçüncü taraf CAD verisi kullanılmamıştır. Hak sahibi: proje sahibi.",
+   "metadata": "Olgusal teknik veriler; atıf yapılan belgeler yayıncılarına aittir.",
+   "generator": "GPL-3.0-or-later (Blender bpy betikleri)",
+   "trademarks": "Üretici adları ve parça numaraları yalnızca tanımlama amacıyla kullanılır."
+  },
+  "thirdPartyAssets": []
+ }
+}

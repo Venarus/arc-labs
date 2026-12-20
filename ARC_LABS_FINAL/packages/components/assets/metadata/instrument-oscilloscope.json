@@ -1,0 +1,667 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "instrument-oscilloscope",
+ "typeNumber": 102,
+ "category": "instrument",
+ "names": {
+  "tr": "Dijital Osiloskop (2 Kanal)",
+  "en": "Digital Oscilloscope (2 Channels)"
+ },
+ "description": {
+  "tr": "İki kanallı masaüstü dijital osiloskop. Kanal girişleri toprağa göre 1 MΩ'dur; iki kanalın toprağı ortaktır. Zaman tabanı, kanal ölçekleri, tetik seviyesi ve çalıştır/durdur düğmeleri ön paneldedir; ekran, simülasyonda ölçülen işaretleri çizer."
+ },
+ "keywords": [
+  "osiloskop",
+  "oscilloscope",
+  "skop",
+  "dalga biçimi",
+  "ölçü aleti",
+  "dso"
+ ],
+ "referenceDesignatorPrefix": "OSC",
+ "variant": {
+  "manufacturer": "generic",
+  "partNumber": "Arc Labs DSO-2 (genel 2 kanallı masaüstü osiloskop)",
+  "package": "Masaüstü 310 × 157 × 125 mm"
+ },
+ "mounting": {
+  "type": "free",
+  "breadboardCompatible": false,
+  "pinPitchMm": null,
+  "rowSpacingMm": null,
+  "placement": {
+   "hosts": [
+    "workbench"
+   ],
+   "snap": "free",
+   "rotationStepDeg": 90,
+   "straddlesCentreChannel": false,
+   "notesTr": "Girişler 4 mm sokettir; prob toprağı (GND) devrenin referans noktasına bağlanır."
+  }
+ },
+ "physical": {
+  "units": "mm",
+  "frame": "right-handed, +Y up, seating plane Y = 0",
+  "boundingBox": {
+   "min": [
+    -155.0,
+    0.0,
+    -62.5
+   ],
+   "max": [
+    155.0,
+    163.0,
+    78.02
+   ]
+  },
+  "size": {
+   "x": 310.0,
+   "y": 163.0,
+   "z": 140.52
+  },
+  "nominalBody": {
+   "width": 310.0,
+   "height": 157.0,
+   "depth": 125.0
+  },
+  "dimensionSource": "generic-nominal",
+  "dimensionVerification": "nominal-generic"
+ },
+ "pins": [
+  {
+   "id": "ch1",
+   "number": "K1",
+   "name": "CH1",
+   "electricalType": "analog-in",
+   "displayName": {
+    "tr": "Kanal 1 girişi",
+    "en": "Channel 1 input"
+   },
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "CP__ch1__main",
+     "position": [
+      44.0,
+      31.0,
+      67.2
+     ],
+     "direction": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "connector": "binding-post-4mm",
+     "contact": {
+      "shape": "round",
+      "sizeMm": [
+       4.0
+      ],
+      "lengthMm": 12.0
+     }
+    }
+   ]
+  },
+  {
+   "id": "ch2",
+   "number": "K2",
+   "name": "CH2",
+   "electricalType": "analog-in",
+   "displayName": {
+    "tr": "Kanal 2 girişi",
+    "en": "Channel 2 input"
+   },
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "CP__ch2__main",
+     "position": [
+      92.0,
+      31.0,
+      67.2
+     ],
+     "direction": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "connector": "binding-post-4mm",
+     "contact": {
+      "shape": "round",
+      "sizeMm": [
+       4.0
+      ],
+      "lengthMm": 12.0
+     }
+    }
+   ]
+  },
+  {
+   "id": "gnd",
+   "number": "GND",
+   "name": "GND",
+   "electricalType": "ground",
+   "displayName": {
+    "tr": "Ortak toprak (prob şasesi)",
+    "en": "Common ground (probe shield)"
+   },
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "CP__gnd__main",
+     "position": [
+      134.0,
+      31.0,
+      67.2
+     ],
+     "direction": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "connector": "binding-post-4mm",
+     "contact": {
+      "shape": "round",
+      "sizeMm": [
+       4.0
+      ],
+      "lengthMm": 12.0
+     }
+    }
+   ]
+  }
+ ],
+ "internalConnections": [],
+ "electrical": {
+  "parameters": [
+   {
+    "id": "timeDiv",
+    "name": {
+     "tr": "Zaman tabanı (s/bölme)",
+     "en": "Time base (s/div)"
+    },
+    "unit": null,
+    "unitSymbol": "",
+    "valueType": "enum",
+    "default": "0.001",
+    "min": null,
+    "max": null,
+    "options": [
+     "0.00001",
+     "0.00002",
+     "0.00005",
+     "0.0001",
+     "0.0002",
+     "0.0005",
+     "0.001",
+     "0.002",
+     "0.005",
+     "0.01",
+     "0.02",
+     "0.05",
+     "0.1",
+     "0.2",
+     "0.5"
+    ],
+    "kind": "configurable",
+    "source": "generic-default",
+    "editable": true,
+    "noteTr": null
+   },
+   {
+    "id": "voltsDiv1",
+    "name": {
+     "tr": "Kanal 1 ölçeği (V/bölme)",
+     "en": "Channel 1 scale (V/div)"
+    },
+    "unit": null,
+    "unitSymbol": "",
+    "valueType": "enum",
+    "default": "1",
+    "min": null,
+    "max": null,
+    "options": [
+     "0.01",
+     "0.02",
+     "0.05",
+     "0.1",
+     "0.2",
+     "0.5",
+     "1",
+     "2",
+     "5",
+     "10"
+    ],
+    "kind": "configurable",
+    "source": "generic-default",
+    "editable": true,
+    "noteTr": null
+   },
+   {
+    "id": "voltsDiv2",
+    "name": {
+     "tr": "Kanal 2 ölçeği (V/bölme)",
+     "en": "Channel 2 scale (V/div)"
+    },
+    "unit": null,
+    "unitSymbol": "",
+    "valueType": "enum",
+    "default": "1",
+    "min": null,
+    "max": null,
+    "options": [
+     "0.01",
+     "0.02",
+     "0.05",
+     "0.1",
+     "0.2",
+     "0.5",
+     "1",
+     "2",
+     "5",
+     "10"
+    ],
+    "kind": "configurable",
+    "source": "generic-default",
+    "editable": true,
+    "noteTr": null
+   },
+   {
+    "id": "triggerLevel",
+    "name": {
+     "tr": "Tetik seviyesi",
+     "en": "Trigger level"
+    },
+    "unit": "V",
+    "unitSymbol": "V",
+    "valueType": "number",
+    "default": 0.0,
+    "min": -5.0,
+    "max": 5.0,
+    "options": null,
+    "kind": "configurable",
+    "source": "generic-default",
+    "editable": true,
+    "noteTr": "Kanal 1 bu seviyeyi yükselerek kestiğinde süpürme başlar."
+   },
+   {
+    "id": "running",
+    "name": {
+     "tr": "Yakalama açık",
+     "en": "Acquisition running"
+    },
+    "unit": null,
+    "unitSymbol": "",
+    "valueType": "boolean",
+    "default": true,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "configurable",
+    "source": "generic-default",
+    "editable": true,
+    "noteTr": null
+   },
+   {
+    "id": "inputResistance",
+    "name": {
+     "tr": "Kanal giriş direnci",
+     "en": "Channel input resistance"
+    },
+    "unit": "ohm",
+    "unitSymbol": "Ω",
+    "valueType": "number",
+    "default": 1000000.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "generic-default",
+    "editable": false,
+    "noteTr": null
+   },
+   {
+    "id": "maxVoltage",
+    "name": {
+     "tr": "Azami giriş gerilimi",
+     "en": "Maximum input voltage"
+    },
+    "unit": "V",
+    "unitSymbol": "V",
+    "valueType": "number",
+    "default": 300.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "rating",
+    "source": "generic-default",
+    "editable": false,
+    "noteTr": null
+   }
+  ],
+  "simulation": {
+   "modelRef": "notreda.sim.instrument-oscilloscope",
+   "deviceHint": null,
+   "status": "reference-only"
+  }
+ },
+ "schematic": {
+  "symbolRef": "notreda.sym.oscilloscope",
+  "status": "reference-only"
+ },
+ "pcb": {
+  "footprintRef": null,
+  "kicadEquivalent": null,
+  "packageName": "Masaüstü 310 × 157 × 125 mm",
+  "footprintVerified": false,
+  "status": "not-applicable"
+ },
+ "assets": {
+  "model": "assets/models/instrument-oscilloscope.glb",
+  "thumbnail": "assets/thumbnails/instrument-oscilloscope.png",
+  "metadata": "assets/metadata/instrument-oscilloscope.json",
+  "blendSource": "blender/source/instrument-oscilloscope.blend"
+ },
+ "materials": [
+  "NL_bezel_black",
+  "NL_dyn_screen",
+  "NL_ink_black",
+  "NL_ink_white",
+  "NL_metal_brass",
+  "NL_plastic_black",
+  "NL_plastic_blue",
+  "NL_plastic_dark_grey",
+  "NL_plastic_green",
+  "NL_plastic_grey",
+  "NL_plastic_yellow",
+  "NL_rubber_black"
+ ],
+ "dynamicMaterials": [
+  {
+   "material": "NL_dyn_screen",
+   "role": "display-surface",
+   "parameter": null
+  }
+ ],
+ "interactiveParts": [
+  {
+   "node": "PART__knob_time",
+   "kind": "rotary",
+   "axis": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "pivot": [
+    52.0,
+    119.0,
+    65.0
+   ],
+   "limits": [
+    150.0,
+    -150.0
+   ],
+   "parameter": "timeDiv",
+   "noteTr": "Zaman tabanı düğmesi: 1-2-5 adımlarıyla saniye/bölme."
+  },
+  {
+   "node": "PART__knob_trigger",
+   "kind": "rotary",
+   "axis": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "pivot": [
+    118.0,
+    119.0,
+    65.0
+   ],
+   "limits": [
+    150.0,
+    -150.0
+   ],
+   "parameter": "triggerLevel",
+   "noteTr": "Tetik seviyesi düğmesi: -150°..+150° aralığında gerilimi doğrusal tarar."
+  },
+  {
+   "node": "PART__knob_ch1",
+   "kind": "rotary",
+   "axis": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "pivot": [
+    52.0,
+    73.0,
+    65.0
+   ],
+   "limits": [
+    150.0,
+    -150.0
+   ],
+   "parameter": "voltsDiv1",
+   "noteTr": "Kanal 1 düşey ölçek düğmesi: 1-2-5 adımlarıyla volt/bölme."
+  },
+  {
+   "node": "PART__knob_ch2",
+   "kind": "rotary",
+   "axis": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "pivot": [
+    118.0,
+    73.0,
+    65.0
+   ],
+   "limits": [
+    150.0,
+    -150.0
+   ],
+   "parameter": "voltsDiv2",
+   "noteTr": "Kanal 2 düşey ölçek düğmesi: 1-2-5 adımlarıyla volt/bölme."
+  },
+  {
+   "node": "PART__button_run",
+   "kind": "push",
+   "axis": [
+    0.0,
+    -0.0,
+    -1.0
+   ],
+   "pivot": [
+    86.0,
+    120.0,
+    65.0
+   ],
+   "limits": [
+    0.0,
+    1.0
+   ],
+   "parameter": "running",
+   "noteTr": "Çalıştır / durdur düğmesi: durdurulunca ekrandaki iz dondurulur."
+  }
+ ],
+ "attachPoints": [],
+ "extensions": {
+  "display": {
+   "node": "PART__screen",
+   "type": "oscilloscope",
+   "activeAreaMm": [
+    156.0,
+    100.0
+   ],
+   "uv": "0..1 across the window, +U right, +V up",
+   "divisions": [
+    10,
+    8
+   ],
+   "fields": [
+    "trace1",
+    "trace2",
+    "timeDiv",
+    "voltsDiv1",
+    "voltsDiv2",
+    "triggerLevel",
+    "running",
+    "vpp1",
+    "freq1",
+    "vpp2",
+    "freq2"
+   ]
+  },
+  "instrument": {
+   "kind": "oscilloscope",
+   "channels": 2,
+   "controls": {
+    "timeDiv": "PART__knob_time",
+    "voltsDiv1": "PART__knob_ch1",
+    "voltsDiv2": "PART__knob_ch2",
+    "triggerLevel": "PART__knob_trigger",
+    "running": "PART__button_run"
+   }
+  }
+ },
+ "modelStats": {
+  "triangles": 2372,
+  "vertices": 2408,
+  "meshes": 7,
+  "nodes": 11,
+  "instancedNodes": 0,
+  "materials": 12,
+  "textures": 0,
+  "glbBytes": 90424,
+  "generationSeconds": 0.0271,
+  "exportSeconds": 0.0371,
+  "thumbnailSeconds": 1.4954,
+  "usesGpuInstancing": false,
+  "glbVertices": 2716,
+  "glbDrawCalls": 19,
+  "worstAnchorDistanceMm": 1.9
+ },
+ "capabilities": {
+  "visualModel": "available",
+  "physicalMetadata": "validated",
+  "electricalPins": "validated",
+  "simulationModel": "reference-only",
+  "schematicSymbol": "reference-only",
+  "pcbFootprint": "not-applicable"
+ },
+ "validation": {
+  "status": "validated",
+  "pinMappingSource": "by-construction",
+  "checks": {
+   "requiredFields": {
+    "ok": true
+   },
+   "schemaVersion": {
+    "ok": true
+   },
+   "assetPathsPortable": {
+    "ok": true
+   },
+   "assetFilesExist": {
+    "ok": true
+   },
+   "thumbnail": {
+    "ok": true
+   },
+   "thumbnailMetadataFree": {
+    "ok": true
+   },
+   "blendSource": {
+    "ok": true
+   },
+   "pinDefinitions": {
+    "ok": true
+   },
+   "internalConnections": {
+    "ok": true
+   },
+   "electricalParameters": {
+    "ok": true
+   },
+   "materialsKnown": {
+    "ok": true
+   },
+   "glbContainer": {
+    "ok": true
+   },
+   "rootNode": {
+    "ok": true,
+    "detail": "scene roots: ['NL_ROOT__instrument-oscilloscope']"
+   },
+   "noTextures": {
+    "ok": true
+   },
+   "materialsMatch": {
+    "ok": true
+   },
+   "triangleCount": {
+    "ok": true
+   },
+   "unitScaleMetres": {
+    "ok": true,
+    "detail": "largest dimension 310.000 mm"
+   },
+   "boundingBox": {
+    "ok": true
+   },
+   "anchorPositions": {
+    "ok": true
+   },
+   "interactiveAndAttachNodes": {
+    "ok": true
+   },
+   "anchorGeometry": {
+    "ok": true
+   }
+  },
+  "validatedAt": "2026-12-10T06:24:15Z",
+  "validatorVersion": "1.0.0"
+ },
+ "notes": {
+  "tr": [
+   "Belirli bir markanın kopyası değildir. Gerçek osiloskoplarda girişler BNC'dir; burada tezgâh kablolarıyla uyum için 4 mm soket kullanılmıştır.",
+   "Ekran (PART__screen) 0..1 UV'lidir, 10 × 8 bölmelidir. Düğmeler (PART__knob_time, PART__knob_ch1, PART__knob_ch2, PART__knob_trigger) ve çalıştır/durdur düğmesi (PART__button_run) hareketli düğümlerdir."
+  ]
+ },
+ "references": [
+  {
+   "title": "Two-channel bench digital oscilloscope - generic class (dimensions nominal)",
+   "publisher": "generic",
+   "url": null,
+   "document": null,
+   "usedFor": [
+    "dimensions"
+   ],
+   "verification": "engineering-knowledge",
+   "accessed": "2026-12-02",
+   "redistributed": false
+  },
+  {
+   "title": "4 mm laboratory sockets and plugs (banana) - common laboratory practice",
+   "publisher": "generic",
+   "url": null,
+   "document": null,
+   "usedFor": [
+    "connector"
+   ],
+   "verification": "engineering-knowledge",
+   "accessed": "2026-12-02",
+   "redistributed": false
+  }
+ ],
+ "provenance": {
+  "geometry": "original-procedural",
+  "generator": "nlgen 1.0.0",
+  "template": "instruments.oscilloscope",
+  "blenderVersion": "5.3.1",
+  "generatedAt": "2026-12-10T06:23:52Z",
+  "thirdPartyAssets": [],
+  "license": "unassigned - pending NOTREDA Labs licensing decision"
+ }
+}

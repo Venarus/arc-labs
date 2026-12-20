@@ -1,0 +1,352 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "ntc.pas.mov-10d",
+ "typeNumber": 2423,
+ "category": "passive",
+ "classification": {
+  "contractCategory": "basic",
+  "group": {
+   "id": "varistors",
+   "names": {
+    "tr": "Varistörler",
+    "en": "Varistors"
+   }
+  }
+ },
+ "names": {
+  "tr": "Metal oksit varistör (MOV), ø10 mm disk",
+  "en": "Metal-oxide varistor (MOV), 10 mm disc"
+ },
+ "description": {
+  "tr": "Metal oksit varistör (MOV), ø10 mm disk. Kılıf/yapı: radyal bacaklı disk gövde, ø12.5 × 4.8 mm, bacak aralığı 7.5 mm. Başlıca değerler: Varistör gerilimi 470 V (10D471K); Tepe akımı 2500 A (8/20 µs).",
+  "en": "Metal-oxide varistor (MOV), 10 mm disc. Package: Radyal disk ø12,5. Key values: Varistor voltage 470 V; Peak current 2500 A."
+ },
+ "keywords": [
+  "mov-10d",
+  "radyal disk ø12,5",
+  "varistor",
+  "varistörler",
+  "10d180k",
+  "10d270k",
+  "10d390k",
+  "10d471k",
+  "10d561k",
+  "10d681k"
+ ],
+ "referenceDesignatorPrefix": "RV",
+ "variant": {
+  "package": "Radyal disk ø12,5"
+ },
+ "mounting": {
+  "type": "tht",
+  "breadboardCompatible": true,
+  "pinPitchMm": 7.5,
+  "rowSpacingMm": null,
+  "placement": {
+   "hosts": [
+    "breadboard",
+    "pcb"
+   ],
+   "snap": "breadboard-grid",
+   "rotationStepDeg": 90,
+   "straddlesCentreChannel": false,
+   "insertion": "downward-plugs",
+   "notesTr": null
+  }
+ },
+ "physical": {
+  "units": "mm",
+  "frame": "right-handed, +Y up, seating plane Y = 0",
+  "boundingBox": {
+   "min": [
+    -6.25,
+    -3.0,
+    -2.4
+   ],
+   "max": [
+    6.25,
+    14.5,
+    2.42
+   ]
+  },
+  "size": {
+   "x": 12.5,
+   "y": 17.5,
+   "z": 4.82
+  },
+  "nominalBody": {
+   "diameter": 12.5,
+   "thickness": 4.8
+  },
+  "dimensionSource": "nominal değerler; kaynak: üretici kılıf çizimi",
+  "dimensionVerification": "nominal-generic"
+ },
+ "pins": [
+  {
+   "id": "p1",
+   "number": "1",
+   "name": "1",
+   "displayName": {
+    "tr": "1",
+    "en": "1"
+   },
+   "electricalType": "passive",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_000_1",
+     "position": [
+      -3.75,
+      0.0,
+      0.0
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "tht-lead",
+     "contact": {
+      "shape": "round",
+      "sizeMm": [
+       0.6,
+       0.6
+      ],
+      "lengthMm": 3.0
+     },
+     "anchorOffsetMm": [
+      0.0,
+      3.0,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2",
+   "number": "2",
+   "name": "2",
+   "displayName": {
+    "tr": "2",
+    "en": "2"
+   },
+   "electricalType": "passive",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_001_2",
+     "position": [
+      3.75,
+      0.0,
+      0.0
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "tht-lead",
+     "contact": {
+      "shape": "round",
+      "sizeMm": [
+       0.6,
+       0.6
+      ],
+      "lengthMm": 3.0
+     },
+     "anchorOffsetMm": [
+      0.0,
+      3.0,
+      0.0
+     ]
+    }
+   ]
+  }
+ ],
+ "internalConnections": [],
+ "electrical": {
+  "parameters": [
+   {
+    "id": "v_varistor",
+    "name": {
+     "tr": "Varistör gerilimi",
+     "en": "Varistor voltage"
+    },
+    "unit": "V",
+    "unitSymbol": "V",
+    "valueType": "number",
+    "default": 470.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": "10D471K"
+   },
+   {
+    "id": "i_peak",
+    "name": {
+     "tr": "Tepe akımı",
+     "en": "Peak current"
+    },
+    "unit": "A",
+    "unitSymbol": "A",
+    "valueType": "number",
+    "default": 2500.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": "8/20 µs"
+   }
+  ],
+  "simulation": {
+   "modelRef": null,
+   "deviceHint": "varistor",
+   "status": "not-available"
+  }
+ },
+ "schematic": {
+  "symbolRef": null,
+  "status": "generated-block"
+ },
+ "pcb": {
+  "footprintRef": "ntc.fp.radyal-disk-d12.5.f2138a64",
+  "kicadEquivalent": null,
+  "packageName": "Radyal disk ø12,5",
+  "footprintVerified": false,
+  "status": "available"
+ },
+ "assets": {
+  "model": "models/ntc.pas.mov-10d.glb",
+  "thumbnail": "thumbnails/ntc.pas.mov-10d.webp",
+  "metadata": "metadata/ntc.pas.mov-10d.json",
+  "blendSource": ""
+ },
+ "materials": [
+  "ceramic_blue",
+  "pin_tin",
+  "marking"
+ ],
+ "dynamicMaterials": [],
+ "interactiveParts": [],
+ "attachPoints": [],
+ "extensions": {
+  "source": {
+   "package": "notreda-labs-yeni-bilesenler-0.1.0-20261203",
+   "libraryVersion": "0.1.0",
+   "category": "passive",
+   "subcategory": "varistor",
+   "family": "MOV-10D",
+   "geometryId": "g4b0c5a565286cda2",
+   "template": "radial_disc",
+   "technicalVerification": "pending_review"
+  },
+  "variants": [
+   {
+    "part_number": "10D180K"
+   },
+   {
+    "part_number": "10D270K"
+   },
+   {
+    "part_number": "10D390K"
+   },
+   {
+    "part_number": "10D471K"
+   },
+   {
+    "part_number": "10D561K"
+   },
+   {
+    "part_number": "10D681K"
+   }
+  ],
+  "marking": [
+   "10D180K"
+  ]
+ },
+ "modelStats": {
+  "triangles": 381,
+  "vertices": 279,
+  "meshes": 1,
+  "nodes": 3,
+  "instancedNodes": 0,
+  "materials": 3,
+  "textures": 0,
+  "glbBytes": 12264,
+  "generationSeconds": 0,
+  "exportSeconds": 0,
+  "thumbnailSeconds": 0,
+  "usesGpuInstancing": false,
+  "glbDrawCalls": 3
+ },
+ "capabilities": {
+  "visualModel": "available",
+  "physicalMetadata": "validated",
+  "electricalPins": "requires-validation",
+  "simulationModel": "not-applicable",
+  "schematicSymbol": "not-available",
+  "pcbFootprint": "available"
+ },
+ "validation": {
+  "status": "validated",
+  "pinMappingSource": "requires-validation",
+  "checks": {
+   "sourceGeometryValidation": {
+    "ok": true,
+    "detail": "automatic geometry validation of the source package"
+   },
+   "anchorPositions": {
+    "ok": true,
+    "detail": "every pin anchor of the GLB within 0.02 mm of the metadata position"
+   },
+   "glbContainer": {
+    "ok": true
+   },
+   "noTextures": {
+    "ok": true
+   }
+  },
+  "validatedAt": "2026-12-02T23:40:15Z",
+  "validatorVersion": "import_expansion 1.0.0"
+ },
+ "notes": {
+  "tr": [
+   "Teknik veriler (pin adları, anma değerleri, ölçüler) atıf yapılan belgelere dayanılarak derlenmiştir; üretici belgesiyle karşılaştırılarak doğrulanmamıştır."
+  ]
+ },
+ "references": [
+  {
+   "title": "MOV seri veri sayfaları",
+   "publisher": "çok kaynaklı (ör. TDK EPCOS, Littelfuse, Bourns)",
+   "url": null,
+   "document": null,
+   "usedFor": [
+    "pinout",
+    "ratings",
+    "package"
+   ],
+   "verification": "engineering-knowledge",
+   "accessed": "",
+   "redistributed": false
+  }
+ ],
+ "provenance": {
+  "geometry": "Bu proje için üretilmiş özgün parametrik model (şablon: radial_disc)",
+  "data": "Belirtilen üretici belgeleri ve standartlardan yapay zekâ destekli derleme",
+  "authoring": "ai_assisted",
+  "generator": "notreda_gen",
+  "sourcePackage": "notreda-labs-yeni-bilesenler-0.1.0-20261203",
+  "license": {
+   "model_3d": "Özgün geometri; üçüncü taraf CAD verisi kullanılmamıştır. Hak sahibi: proje sahibi.",
+   "metadata": "Olgusal teknik veriler; atıf yapılan belgeler yayıncılarına aittir.",
+   "generator": "GPL-3.0-or-later (Blender bpy betikleri)",
+   "trademarks": "Üretici adları ve parça numaraları yalnızca tanımlama amacıyla kullanılır."
+  },
+  "thirdPartyAssets": []
+ }
+}

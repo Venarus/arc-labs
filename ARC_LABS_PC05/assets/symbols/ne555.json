@@ -1,0 +1,135 @@
+{
+  "id": "ne555",
+  "componentDefinitionId": "ne555",
+  "name": {
+    "tr": "NE555 Zamanlayıcı",
+    "en": "NE555 Timer"
+  },
+  "category": "timer",
+  "referencePrefix": "U",
+  "units": [
+    {
+      "name": "",
+      "graphics": [
+        {
+          "type": "rect",
+          "x": -7.5,
+          "y": -7.5,
+          "width": 15,
+          "height": 17.5,
+          "fill": "body"
+        },
+        {
+          "type": "text",
+          "x": 0,
+          "y": 1.25,
+          "text": "555",
+          "size": 1.8,
+          "anchor": "middle"
+        }
+      ],
+      "pins": [
+        {
+          "id": "TRIG",
+          "name": "TRIG",
+          "number": "2",
+          "x": -12.5,
+          "y": -2.5,
+          "side": "left",
+          "length": 5,
+          "electricalType": "input"
+        },
+        {
+          "id": "THR",
+          "name": "THR",
+          "number": "6",
+          "x": -12.5,
+          "y": 0,
+          "side": "left",
+          "length": 5,
+          "electricalType": "input"
+        },
+        {
+          "id": "RESET",
+          "name": "RESET",
+          "number": "4",
+          "x": -12.5,
+          "y": 2.5,
+          "side": "left",
+          "length": 5,
+          "electricalType": "input",
+          "decoration": "invert"
+        },
+        {
+          "id": "CTRL",
+          "name": "CTRL",
+          "number": "5",
+          "x": -12.5,
+          "y": 5,
+          "side": "left",
+          "length": 5,
+          "electricalType": "input",
+          "required": false
+        },
+        {
+          "id": "OUT",
+          "name": "OUT",
+          "number": "3",
+          "x": 12.5,
+          "y": -2.5,
+          "side": "right",
+          "length": 5,
+          "electricalType": "output"
+        },
+        {
+          "id": "DIS",
+          "name": "DIS",
+          "number": "7",
+          "x": 12.5,
+          "y": 0,
+          "side": "right",
+          "length": 5,
+          "electricalType": "open_collector"
+        },
+        {
+          "id": "VCC",
+          "name": "VCC",
+          "number": "8",
+          "x": 0,
+          "y": -12.5,
+          "side": "up",
+          "length": 5,
+          "electricalType": "power_in"
+        },
+        {
+          "id": "GND",
+          "name": "GND",
+          "number": "1",
+          "x": 0,
+          "y": 15,
+          "side": "down",
+          "length": 5,
+          "electricalType": "power_in"
+        }
+      ]
+    }
+  ],
+  "parameters": [],
+  "defaultValue": "NE555",
+  "keywords": [
+    "555",
+    "zamanlayıcı",
+    "timer",
+    "osilatör"
+  ],
+  "verification": {
+    "status": "datasheet",
+    "sources": [
+      {
+        "title": "Texas Instruments NE555 datasheet (SLFS022)",
+        "url": "https://www.ti.com/lit/ds/symlink/ne555.pdf"
+      }
+    ],
+    "note": "8-pin D / P package."
+  }
+}

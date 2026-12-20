@@ -1,0 +1,482 @@
+{
+  "module": "@notreda/pcb-schematic 0.3.0",
+  "kind": "engine benchmarks (Node.js, one thread, no worker)",
+  "measuredAt": "2026-12-12T06:53:58.680Z",
+  "environment": {
+    "cpu": "Intel(R) Core(TM) 7 240H",
+    "logicalCores": 16,
+    "totalMemoryGb": 23.6,
+    "freeMemoryGbAtStart": 5.3,
+    "os": "win32 10.0.26300 x64",
+    "node": "v24.16.0",
+    "gcExposed": true
+  },
+  "design": "grid of 5-component LED driver stages, alternating SMD and through-hole, two copper layers; see benchmarks/generate.ts",
+  "method": {
+    "warmUp": "one discarded run of the 25-component design before the measurements",
+    "samples": "schematic engines, flatten, ratsnest, DRC, serialisation: 5 samples; autorouter, zone fill, export: 3 samples",
+    "reported": "median of the samples in the \"...Ms\" fields; [min, max] of the samples in rangesMs",
+    "cold": "every sample receives a document object with a fresh identity, so per-document caches do not help (state after an edit)",
+    "cached": "ercCachedMs and ratsnestCachedMs repeat the call on an unchanged document"
+  },
+  "notes": [
+    "Timings are wall-clock milliseconds on a machine that was in normal desktop use during the run (see freeMemoryGbAtStart).",
+    "editLatencyAtFullSizeMs is the mean duration of the last 10 % of the schematic edit operations (operation + net derivation).",
+    "The autorouter is not guaranteed to complete a board; autorouteRouted / autorouteConnections is the measured completion.",
+    "heapUsedMb is measured after a forced garbage collection when gcExposed is true."
+  ],
+  "results": [
+    {
+      "requestedComponents": 25,
+      "components": 25,
+      "nets": 17,
+      "schematicWires": 40,
+      "boardMm": "63.50 x 40.64",
+      "generationMs": 27.68,
+      "schematicEditOperations": 65,
+      "schematicEditsTotalMs": 26.25,
+      "editLatencyAtFullSizeMs": 0.77,
+      "connectivityMs": 0.16,
+      "netDerivationMs": 0.27,
+      "netlistMs": 0.1,
+      "ercMs": 0.65,
+      "ercCachedMs": 0.76,
+      "ercErrors": 0,
+      "ercWarnings": 0,
+      "flattenMs": 0.1,
+      "pads": 55,
+      "ratsnestMs": 0.22,
+      "ratsnestCachedMs": 0,
+      "unroutedBefore": 38,
+      "cancelLatencyMs": null,
+      "cancelNote": "finished (complete) before the cancel request",
+      "autorouteMs": 14.22,
+      "autorouteStatus": "complete",
+      "autorouteConnections": 38,
+      "autorouteRouted": 38,
+      "autorouteFailed": 0,
+      "autorouteVias": 1,
+      "autorouteGridCells": 40824,
+      "autorouteExpansions": 19577,
+      "autorouteTrackLengthMm": 298.3,
+      "trackSegments": 110,
+      "zoneFillMs": 19.41,
+      "zoneIslands": 1,
+      "zoneHoles": 18,
+      "zoneRemovedIslands": 0,
+      "drcMs": 2.53,
+      "drcCheckedObjects": 167,
+      "drcErrors": 0,
+      "drcWarnings": 0,
+      "unroutedAfter": 0,
+      "exportMs": 9.93,
+      "exportFiles": 13,
+      "exportBytes": 88144,
+      "exportZipBytes": 25220,
+      "exportFilesPassedStructuralCheck": true,
+      "projectJsonBytes": 243761,
+      "serializeMs": 0.58,
+      "parseAndValidateMs": 0.85,
+      "heapUsedMb": 18.4,
+      "heapGrowthMb": 1.8,
+      "rssMb": 139.2,
+      "rangesMs": {
+        "connectivityMs": [
+          0.12,
+          0.18
+        ],
+        "netDerivationMs": [
+          0.24,
+          0.35
+        ],
+        "netlistMs": [
+          0.06,
+          0.21
+        ],
+        "ercMs": [
+          0.53,
+          0.68
+        ],
+        "ercCachedMs": [
+          0.43,
+          1
+        ],
+        "flattenMs": [
+          0.1,
+          0.23
+        ],
+        "ratsnestMs": [
+          0.21,
+          1.32
+        ],
+        "ratsnestCachedMs": [
+          0,
+          0.1
+        ],
+        "autorouteMs": [
+          12.22,
+          18.02
+        ],
+        "zoneFillMs": [
+          15.72,
+          22.52
+        ],
+        "drcMs": [
+          2.13,
+          3.47
+        ],
+        "exportMs": [
+          9.43,
+          10.27
+        ],
+        "serializeMs": [
+          0.57,
+          0.61
+        ],
+        "parseAndValidateMs": [
+          0.68,
+          1.03
+        ]
+      }
+    },
+    {
+      "requestedComponents": 100,
+      "components": 100,
+      "nets": 62,
+      "schematicWires": 160,
+      "boardMm": "99.06 x 71.12",
+      "generationMs": 292.02,
+      "schematicEditOperations": 260,
+      "schematicEditsTotalMs": 289.57,
+      "editLatencyAtFullSizeMs": 1.63,
+      "connectivityMs": 0.33,
+      "netDerivationMs": 0.79,
+      "netlistMs": 0.35,
+      "ercMs": 3.43,
+      "ercCachedMs": 1.84,
+      "ercErrors": 0,
+      "ercWarnings": 0,
+      "flattenMs": 0.4,
+      "pads": 220,
+      "ratsnestMs": 0.83,
+      "ratsnestCachedMs": 0,
+      "unroutedBefore": 158,
+      "cancelLatencyMs": 2.13,
+      "cancelNote": "returned a partial result with status \"cancelled\"",
+      "autorouteMs": 51.19,
+      "autorouteStatus": "complete",
+      "autorouteConnections": 158,
+      "autorouteRouted": 158,
+      "autorouteFailed": 0,
+      "autorouteVias": 10,
+      "autorouteGridCells": 110544,
+      "autorouteExpansions": 97372,
+      "autorouteTrackLengthMm": 1317.7,
+      "trackSegments": 464,
+      "zoneFillMs": 64.06,
+      "zoneIslands": 1,
+      "zoneHoles": 94,
+      "zoneRemovedIslands": 0,
+      "drcMs": 12.08,
+      "drcCheckedObjects": 695,
+      "drcErrors": 0,
+      "drcWarnings": 0,
+      "unroutedAfter": 0,
+      "exportMs": 35.88,
+      "exportFiles": 13,
+      "exportBytes": 381248,
+      "exportZipBytes": 82762,
+      "exportFilesPassedStructuralCheck": true,
+      "projectJsonBytes": 1157787,
+      "serializeMs": 2.66,
+      "parseAndValidateMs": 2.39,
+      "heapUsedMb": 23.3,
+      "heapGrowthMb": 6.7,
+      "rssMb": 254.5,
+      "rangesMs": {
+        "connectivityMs": [
+          0.32,
+          0.4
+        ],
+        "netDerivationMs": [
+          0.77,
+          0.86
+        ],
+        "netlistMs": [
+          0.31,
+          0.65
+        ],
+        "ercMs": [
+          3.33,
+          3.86
+        ],
+        "ercCachedMs": [
+          1.71,
+          2.74
+        ],
+        "flattenMs": [
+          0.34,
+          1.45
+        ],
+        "ratsnestMs": [
+          0.67,
+          1.19
+        ],
+        "ratsnestCachedMs": [
+          0,
+          0.35
+        ],
+        "autorouteMs": [
+          48.87,
+          51.61
+        ],
+        "zoneFillMs": [
+          59.99,
+          73.33
+        ],
+        "drcMs": [
+          10.96,
+          12.44
+        ],
+        "exportMs": [
+          35.73,
+          36.75
+        ],
+        "serializeMs": [
+          2.45,
+          3.07
+        ],
+        "parseAndValidateMs": [
+          2.11,
+          4.59
+        ]
+      }
+    },
+    {
+      "requestedComponents": 250,
+      "components": 250,
+      "nets": 152,
+      "schematicWires": 400,
+      "boardMm": "152.40 x 116.84",
+      "generationMs": 1510.89,
+      "schematicEditOperations": 650,
+      "schematicEditsTotalMs": 1504.23,
+      "editLatencyAtFullSizeMs": 4.66,
+      "connectivityMs": 0.82,
+      "netDerivationMs": 1.97,
+      "netlistMs": 1,
+      "ercMs": 13.85,
+      "ercCachedMs": 14.72,
+      "ercErrors": 0,
+      "ercWarnings": 0,
+      "flattenMs": 2.49,
+      "pads": 550,
+      "ratsnestMs": 3.14,
+      "ratsnestCachedMs": 0,
+      "unroutedBefore": 398,
+      "cancelLatencyMs": null,
+      "cancelNote": "finished (complete) before the cancel request",
+      "autorouteMs": 158.73,
+      "autorouteStatus": "complete",
+      "autorouteConnections": 398,
+      "autorouteRouted": 398,
+      "autorouteFailed": 0,
+      "autorouteVias": 27,
+      "autorouteGridCells": 278124,
+      "autorouteExpansions": 266587,
+      "autorouteTrackLengthMm": 3388.06,
+      "trackSegments": 1173,
+      "zoneFillMs": 143.22,
+      "zoneIslands": 1,
+      "zoneHoles": 250,
+      "zoneRemovedIslands": 0,
+      "drcMs": 46.87,
+      "drcCheckedObjects": 1751,
+      "drcErrors": 0,
+      "drcWarnings": 0,
+      "unroutedAfter": 0,
+      "exportMs": 115.96,
+      "exportFiles": 13,
+      "exportBytes": 978508,
+      "exportZipBytes": 188636,
+      "exportFilesPassedStructuralCheck": true,
+      "projectJsonBytes": 2867558,
+      "serializeMs": 5.84,
+      "parseAndValidateMs": 6.33,
+      "heapUsedMb": 30.4,
+      "heapGrowthMb": 13.2,
+      "rssMb": 322.3,
+      "rangesMs": {
+        "connectivityMs": [
+          0.74,
+          3.52
+        ],
+        "netDerivationMs": [
+          1.81,
+          2.23
+        ],
+        "netlistMs": [
+          0.92,
+          1.03
+        ],
+        "ercMs": [
+          11.96,
+          14.79
+        ],
+        "ercCachedMs": [
+          9.87,
+          17.38
+        ],
+        "flattenMs": [
+          2.13,
+          2.96
+        ],
+        "ratsnestMs": [
+          2.23,
+          5.59
+        ],
+        "ratsnestCachedMs": [
+          0,
+          0.88
+        ],
+        "autorouteMs": [
+          158.65,
+          169.19
+        ],
+        "zoneFillMs": [
+          125.68,
+          153.47
+        ],
+        "drcMs": [
+          42.87,
+          49.29
+        ],
+        "exportMs": [
+          99.96,
+          120.43
+        ],
+        "serializeMs": [
+          5.5,
+          6.42
+        ],
+        "parseAndValidateMs": [
+          5.43,
+          9.17
+        ]
+      }
+    },
+    {
+      "requestedComponents": 500,
+      "components": 500,
+      "nets": 302,
+      "schematicWires": 800,
+      "boardMm": "187.96 x 162.56",
+      "generationMs": 7534.16,
+      "schematicEditOperations": 1300,
+      "schematicEditsTotalMs": 7515.52,
+      "editLatencyAtFullSizeMs": 11.69,
+      "connectivityMs": 1.6,
+      "netDerivationMs": 4.14,
+      "netlistMs": 1.68,
+      "ercMs": 37.41,
+      "ercCachedMs": 25.12,
+      "ercErrors": 0,
+      "ercWarnings": 0,
+      "flattenMs": 3.13,
+      "pads": 1100,
+      "ratsnestMs": 2.64,
+      "ratsnestCachedMs": 0,
+      "unroutedBefore": 798,
+      "cancelLatencyMs": null,
+      "cancelNote": "finished (complete) before the cancel request",
+      "autorouteMs": 464.68,
+      "autorouteStatus": "complete",
+      "autorouteConnections": 798,
+      "autorouteRouted": 798,
+      "autorouteFailed": 0,
+      "autorouteVias": 54,
+      "autorouteGridCells": 476364,
+      "autorouteExpansions": 553380,
+      "autorouteTrackLengthMm": 6826.47,
+      "trackSegments": 2391,
+      "zoneFillMs": 305.55,
+      "zoneIslands": 1,
+      "zoneHoles": 500,
+      "zoneRemovedIslands": 0,
+      "drcMs": 155.55,
+      "drcCheckedObjects": 3546,
+      "drcErrors": 0,
+      "drcWarnings": 0,
+      "unroutedAfter": 0,
+      "exportMs": 301.53,
+      "exportFiles": 13,
+      "exportBytes": 2034718,
+      "exportZipBytes": 369420,
+      "exportFilesPassedStructuralCheck": true,
+      "projectJsonBytes": 5801739,
+      "serializeMs": 19.33,
+      "parseAndValidateMs": 16.79,
+      "heapUsedMb": 42.9,
+      "heapGrowthMb": 26.5,
+      "rssMb": 518.3,
+      "rangesMs": {
+        "connectivityMs": [
+          1.58,
+          2.2
+        ],
+        "netDerivationMs": [
+          3.84,
+          5.57
+        ],
+        "netlistMs": [
+          1.56,
+          1.76
+        ],
+        "ercMs": [
+          28.95,
+          44.26
+        ],
+        "ercCachedMs": [
+          23.58,
+          31.08
+        ],
+        "flattenMs": [
+          2.6,
+          4.35
+        ],
+        "ratsnestMs": [
+          2.45,
+          7.22
+        ],
+        "ratsnestCachedMs": [
+          0,
+          1.31
+        ],
+        "autorouteMs": [
+          416.71,
+          489.98
+        ],
+        "zoneFillMs": [
+          280.3,
+          334.51
+        ],
+        "drcMs": [
+          146.43,
+          169.02
+        ],
+        "exportMs": [
+          271.35,
+          335.42
+        ],
+        "serializeMs": [
+          15.32,
+          22.5
+        ],
+        "parseAndValidateMs": [
+          10.02,
+          20.76
+        ]
+      }
+    }
+  ]
+}

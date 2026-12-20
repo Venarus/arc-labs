@@ -1,0 +1,316 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "ntc.con.binding-post-4mm",
+ "typeNumber": 1230,
+ "category": "connector",
+ "classification": {
+  "contractCategory": "wires",
+  "group": {
+   "id": "binding-posts",
+   "names": {
+    "tr": "Bağlantı Terminalleri",
+    "en": "Binding Posts"
+   }
+  }
+ },
+ "names": {
+  "tr": "4 mm banana girişli panel tipi bağlantı terminali (binding post)",
+  "en": "Panel binding post with 4 mm banana socket"
+ },
+ "description": {
+  "tr": "4 mm banana girişli panel tipi bağlantı terminali (binding post). Kılıf/yapı: Panel tipi bağlantı terminali. Başlıca değerler: Anma akımı 15 A (tipik); Anma gerilimi 60 V (DC, dokunma güvenliği olmayan tip).",
+  "en": "Panel binding post with 4 mm banana socket. Package: Binding post, M4 stud. Key values: Rated current 15 A; Rated voltage 60 V."
+ },
+ "keywords": [
+  "4 mm binding post (red)",
+  "binding post 4mm",
+  "binding post, m4 stud",
+  "çeşitli üreticiler",
+  "binding post",
+  "bağlantı terminalleri",
+  "black",
+  "green",
+  "yellow"
+ ],
+ "referenceDesignatorPrefix": "J",
+ "variant": {
+  "package": "Binding post, M4 stud",
+  "manufacturer": "Çeşitli üreticiler",
+  "partNumber": "4 mm binding post (red)"
+ },
+ "mounting": {
+  "type": "panel",
+  "breadboardCompatible": false,
+  "pinPitchMm": null,
+  "rowSpacingMm": null,
+  "placement": {
+   "hosts": [
+    "bench"
+   ],
+   "snap": "none",
+   "rotationStepDeg": 90,
+   "straddlesCentreChannel": false,
+   "insertion": "downward-plugs",
+   "notesTr": null
+  }
+ },
+ "physical": {
+  "units": "mm",
+  "frame": "right-handed, +Y up, seating plane Y = 0",
+  "boundingBox": {
+   "min": [
+    -6.25,
+    -14.0,
+    -6.25
+   ],
+   "max": [
+    6.25,
+    14.02,
+    6.25
+   ]
+  },
+  "size": {
+   "x": 12.5,
+   "y": 28.02,
+   "z": 12.5
+  },
+  "nominalBody": {
+   "diameter": 12.5,
+   "height": 14.0
+  },
+  "dimensionSource": "nominal değerler; kaynak: üretici belgesi",
+  "dimensionVerification": "nominal-generic"
+ },
+ "pins": [
+  {
+   "id": "p1",
+   "number": "1",
+   "name": "1",
+   "displayName": {
+    "tr": "1",
+    "en": "1"
+   },
+   "electricalType": "passive",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_000_1",
+     "position": [
+      0.0,
+      -14.0,
+      0.0
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "solder-lug",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [],
+      "lengthMm": null
+     }
+    },
+    {
+     "id": "mate",
+     "node": "MATE_001_1",
+     "position": [
+      0.0,
+      14.01,
+      0.0
+     ],
+     "direction": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "connector": "binding-post-4mm",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [],
+      "lengthMm": null
+     }
+    }
+   ]
+  }
+ ],
+ "internalConnections": [],
+ "electrical": {
+  "parameters": [
+   {
+    "id": "i_rated",
+    "name": {
+     "tr": "Anma akımı",
+     "en": "Rated current"
+    },
+    "unit": "A",
+    "unitSymbol": "A",
+    "valueType": "number",
+    "default": 15.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": "tipik"
+   },
+   {
+    "id": "v_rated",
+    "name": {
+     "tr": "Anma gerilimi",
+     "en": "Rated voltage"
+    },
+    "unit": "V",
+    "unitSymbol": "V",
+    "valueType": "number",
+    "default": 60.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": "DC, dokunma güvenliği olmayan tip"
+   }
+  ],
+  "simulation": {
+   "modelRef": null,
+   "deviceHint": null,
+   "status": "not-available"
+  }
+ },
+ "schematic": {
+  "symbolRef": null,
+  "status": "generated-block"
+ },
+ "pcb": {
+  "footprintRef": "ntc.fp.wire-pads-1x01.61352188",
+  "kicadEquivalent": null,
+  "packageName": "Binding post, M4 stud",
+  "footprintVerified": false,
+  "status": "available"
+ },
+ "assets": {
+  "model": "models/ntc.con.binding-post-4mm.glb",
+  "thumbnail": "thumbnails/ntc.con.binding-post-4mm.webp",
+  "metadata": "metadata/ntc.con.binding-post-4mm.json",
+  "blendSource": ""
+ },
+ "materials": [
+  "plastic_red",
+  "metal_brass",
+  "hole_dark",
+  "metal_steel"
+ ],
+ "dynamicMaterials": [],
+ "interactiveParts": [],
+ "attachPoints": [],
+ "extensions": {
+  "source": {
+   "package": "notreda-labs-yeni-bilesenler-0.1.0-20261203",
+   "libraryVersion": "0.1.0",
+   "category": "connector",
+   "subcategory": "binding_post",
+   "family": "Binding post 4mm",
+   "geometryId": "g72699411c5a0cdb3",
+   "template": "binding_post",
+   "technicalVerification": "pending_review"
+  },
+  "variants": [
+   {
+    "part_number": "black",
+    "color": "black"
+   },
+   {
+    "part_number": "green",
+    "color": "green"
+   },
+   {
+    "part_number": "yellow",
+    "color": "yellow"
+   }
+  ]
+ },
+ "modelStats": {
+  "triangles": 334,
+  "vertices": 357,
+  "meshes": 1,
+  "nodes": 3,
+  "instancedNodes": 0,
+  "materials": 4,
+  "textures": 0,
+  "glbBytes": 14632,
+  "generationSeconds": 0,
+  "exportSeconds": 0,
+  "thumbnailSeconds": 0,
+  "usesGpuInstancing": false,
+  "glbDrawCalls": 4
+ },
+ "capabilities": {
+  "visualModel": "available",
+  "physicalMetadata": "validated",
+  "electricalPins": "requires-validation",
+  "simulationModel": "not-applicable",
+  "schematicSymbol": "not-available",
+  "pcbFootprint": "available"
+ },
+ "validation": {
+  "status": "validated",
+  "pinMappingSource": "requires-validation",
+  "checks": {
+   "sourceGeometryValidation": {
+    "ok": true,
+    "detail": "automatic geometry validation of the source package"
+   },
+   "anchorPositions": {
+    "ok": true,
+    "detail": "every pin anchor of the GLB within 0.02 mm of the metadata position"
+   },
+   "glbContainer": {
+    "ok": true
+   },
+   "noTextures": {
+    "ok": true
+   }
+  },
+  "validatedAt": "2026-12-02T23:41:19Z",
+  "validatorVersion": "import_expansion 1.0.0"
+ },
+ "notes": {
+  "tr": [
+   "Teknik veriler (pin adları, anma değerleri, ölçüler) atıf yapılan belgelere dayanılarak derlenmiştir; üretici belgesiyle karşılaştırılarak doğrulanmamıştır."
+  ]
+ },
+ "references": [
+  {
+   "title": "4 mm binding post data sheet",
+   "publisher": "Çeşitli üreticiler",
+   "url": null,
+   "document": null,
+   "usedFor": [
+    "pinout",
+    "ratings",
+    "package"
+   ],
+   "verification": "engineering-knowledge",
+   "accessed": "",
+   "redistributed": false
+  }
+ ],
+ "provenance": {
+  "geometry": "Bu proje için üretilmiş özgün parametrik model (şablon: binding_post)",
+  "data": "Belirtilen üretici belgeleri ve standartlardan yapay zekâ destekli derleme",
+  "authoring": "ai_assisted",
+  "generator": "notreda_gen",
+  "sourcePackage": "notreda-labs-yeni-bilesenler-0.1.0-20261203",
+  "license": {
+   "model_3d": "Özgün geometri; üçüncü taraf CAD verisi kullanılmamıştır. Hak sahibi: proje sahibi.",
+   "metadata": "Olgusal teknik veriler; atıf yapılan belgeler yayıncılarına aittir.",
+   "generator": "GPL-3.0-or-later (Blender bpy betikleri)",
+   "trademarks": "Üretici adları ve parça numaraları yalnızca tanımlama amacıyla kullanılır."
+  },
+  "thirdPartyAssets": []
+ }
+}

@@ -1,0 +1,408 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "ntc.lab.fluke-117",
+ "typeNumber": 2207,
+ "category": "lab-instrument",
+ "classification": {
+  "contractCategory": "instruments",
+  "group": {
+   "id": "multimeters",
+   "names": {
+    "tr": "Multimetreler",
+    "en": "Multimeters"
+   }
+  }
+ },
+ "names": {
+  "tr": "Fluke 117 gerçek RMS dijital multimetre",
+  "en": "Fluke 117 true-RMS digital multimeter"
+ },
+ "description": {
+  "tr": "Fluke 117 gerçek RMS dijital multimetre. Kılıf/yapı: El tipi ölçü aleti, 84 × 167 × 46 mm. Başlıca değerler: Sayım 6000; DC gerilim ölçüm aralığı (en çok) 600 V; AC gerilim ölçüm aralığı (en çok) 600 V; DC akım ölçüm aralığı (en çok) 10 A; Direnç ölçüm aralığı (en çok) 40 MΩ. Ölçüm uçları 4 mm banana girişleridir; ön panel yerleşimi temsilidir. Sigorta ve CAT değerleri için üretici kılavuzuna bakınız.",
+  "en": "Fluke 117 true-RMS digital multimeter. Package: Hand-held instrument 84x167x46 mm. Key values: Counts 6000; DC voltage range (max) 600 V; AC voltage range (max) 600 V; DC current range (max) 10 A; Resistance range (max) 40 MΩ."
+ },
+ "keywords": [
+  "fluke-117",
+  "fluke 117",
+  "hand-held instrument 84x167x46 mm",
+  "fluke corporation",
+  "multimeter",
+  "multimetreler"
+ ],
+ "referenceDesignatorPrefix": "MM",
+ "variant": {
+  "package": "Hand-held instrument 84x167x46 mm",
+  "manufacturer": "Fluke Corporation",
+  "partNumber": "FLUKE-117"
+ },
+ "mounting": {
+  "type": "free",
+  "breadboardCompatible": false,
+  "pinPitchMm": null,
+  "rowSpacingMm": null,
+  "placement": {
+   "hosts": [
+    "bench"
+   ],
+   "snap": "none",
+   "rotationStepDeg": 90,
+   "straddlesCentreChannel": false,
+   "insertion": "downward-plugs",
+   "notesTr": null
+  }
+ },
+ "physical": {
+  "units": "mm",
+  "frame": "right-handed, +Y up, seating plane Y = 0",
+  "boundingBox": {
+   "min": [
+    -45.0,
+    0.0,
+    -86.5
+   ],
+   "max": [
+    45.0,
+    54.02,
+    86.5
+   ]
+  },
+  "size": {
+   "x": 90.0,
+   "y": 54.02,
+   "z": 173.0
+  },
+  "nominalBody": {
+   "length": 167.0,
+   "width": 84.0,
+   "height": 46.0
+  },
+  "dimensionSource": "nominal değerler; kaynak: üretici belgesi",
+  "dimensionVerification": "nominal-generic"
+ },
+ "pins": [
+  {
+   "id": "p1",
+   "number": "1",
+   "name": "A",
+   "displayName": {
+    "tr": "A",
+    "en": "A"
+   },
+   "electricalType": "passive",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_000_1",
+     "position": [
+      -28.0,
+      47.21,
+      65.965
+     ],
+     "direction": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "connector": "binding-post-4mm",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p2",
+   "number": "2",
+   "name": "COM",
+   "displayName": {
+    "tr": "COM",
+    "en": "COM"
+   },
+   "electricalType": "passive",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_001_2",
+     "position": [
+      0.0,
+      47.21,
+      65.965
+     ],
+     "direction": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "connector": "binding-post-4mm",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p3",
+   "number": "3",
+   "name": "VΩ",
+   "displayName": {
+    "tr": "VΩ",
+    "en": "VΩ"
+   },
+   "electricalType": "passive",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_002_3",
+     "position": [
+      28.0,
+      47.21,
+      65.965
+     ],
+     "direction": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "connector": "binding-post-4mm",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [],
+      "lengthMm": null
+     }
+    }
+   ]
+  }
+ ],
+ "internalConnections": [],
+ "electrical": {
+  "parameters": [
+   {
+    "id": "counts",
+    "name": {
+     "tr": "Sayım",
+     "en": "Counts"
+    },
+    "unit": null,
+    "unitSymbol": "",
+    "valueType": "number",
+    "default": 6000.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": null
+   },
+   {
+    "id": "dc_v_max",
+    "name": {
+     "tr": "DC gerilim ölçüm aralığı (en çok)",
+     "en": "DC voltage range (max)"
+    },
+    "unit": "V",
+    "unitSymbol": "V",
+    "valueType": "number",
+    "default": 600.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": null
+   },
+   {
+    "id": "ac_v_max",
+    "name": {
+     "tr": "AC gerilim ölçüm aralığı (en çok)",
+     "en": "AC voltage range (max)"
+    },
+    "unit": "V",
+    "unitSymbol": "V",
+    "valueType": "number",
+    "default": 600.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": null
+   },
+   {
+    "id": "dc_i_max",
+    "name": {
+     "tr": "DC akım ölçüm aralığı (en çok)",
+     "en": "DC current range (max)"
+    },
+    "unit": "A",
+    "unitSymbol": "A",
+    "valueType": "number",
+    "default": 10.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": null
+   },
+   {
+    "id": "r_max",
+    "name": {
+     "tr": "Direnç ölçüm aralığı (en çok)",
+     "en": "Resistance range (max)"
+    },
+    "unit": "ohm",
+    "unitSymbol": "Ω",
+    "valueType": "number",
+    "default": 40000000.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": null
+   }
+  ],
+  "simulation": {
+   "modelRef": null,
+   "deviceHint": null,
+   "status": "not-available"
+  }
+ },
+ "schematic": {
+  "symbolRef": null,
+  "status": "generated-block"
+ },
+ "pcb": {
+  "footprintRef": "pinheader_1x03",
+  "kicadEquivalent": null,
+  "packageName": "Hand-held instrument 84x167x46 mm",
+  "footprintVerified": false,
+  "status": "available"
+ },
+ "assets": {
+  "model": "models/ntc.lab.fluke-117.glb",
+  "thumbnail": "thumbnails/ntc.lab.fluke-117.webp",
+  "metadata": "metadata/ntc.lab.fluke-117.json",
+  "blendSource": ""
+ },
+ "materials": [
+  "instrument_yellow",
+  "instrument_dark",
+  "plastic_black",
+  "lcd_grey",
+  "plastic_dark",
+  "marking",
+  "plastic_grey",
+  "plastic_red",
+  "metal_brass",
+  "hole_dark",
+  "marking_dark"
+ ],
+ "dynamicMaterials": [],
+ "interactiveParts": [],
+ "attachPoints": [],
+ "extensions": {
+  "source": {
+   "package": "notreda-labs-yeni-bilesenler-0.1.0-20261203",
+   "libraryVersion": "0.1.0",
+   "category": "lab_instrument",
+   "subcategory": "multimeter",
+   "family": "Fluke 117",
+   "geometryId": "gb55ccb9c4ba1837d",
+   "template": "instrument",
+   "technicalVerification": "pending_review"
+  },
+  "marking": [
+   "FLUKE 117"
+  ]
+ },
+ "modelStats": {
+  "triangles": 732,
+  "vertices": 925,
+  "meshes": 1,
+  "nodes": 4,
+  "instancedNodes": 0,
+  "materials": 11,
+  "textures": 0,
+  "glbBytes": 35940,
+  "generationSeconds": 0,
+  "exportSeconds": 0,
+  "thumbnailSeconds": 0,
+  "usesGpuInstancing": false,
+  "glbDrawCalls": 11
+ },
+ "capabilities": {
+  "visualModel": "available",
+  "physicalMetadata": "validated",
+  "electricalPins": "requires-validation",
+  "simulationModel": "not-applicable",
+  "schematicSymbol": "not-available",
+  "pcbFootprint": "available"
+ },
+ "validation": {
+  "status": "validated",
+  "pinMappingSource": "requires-validation",
+  "checks": {
+   "sourceGeometryValidation": {
+    "ok": true,
+    "detail": "automatic geometry validation of the source package"
+   },
+   "anchorPositions": {
+    "ok": true,
+    "detail": "every pin anchor of the GLB within 0.02 mm of the metadata position"
+   },
+   "glbContainer": {
+    "ok": true
+   },
+   "noTextures": {
+    "ok": true
+   }
+  },
+  "validatedAt": "2026-12-02T23:43:59Z",
+  "validatorVersion": "import_expansion 1.0.0"
+ },
+ "notes": {
+  "tr": [
+   "Teknik veriler (pin adları, anma değerleri, ölçüler) atıf yapılan belgelere dayanılarak derlenmiştir; üretici belgesiyle karşılaştırılarak doğrulanmamıştır."
+  ]
+ },
+ "references": [
+  {
+   "title": "Fluke 114, 115 and 117 True-rms Multimeters Users Manual",
+   "publisher": "Fluke Corporation",
+   "url": null,
+   "document": null,
+   "usedFor": [
+    "pinout",
+    "ratings",
+    "package"
+   ],
+   "verification": "engineering-knowledge",
+   "accessed": "",
+   "redistributed": false
+  }
+ ],
+ "provenance": {
+  "geometry": "Bu proje için üretilmiş özgün parametrik model (şablon: instrument)",
+  "data": "Belirtilen üretici belgeleri ve standartlardan yapay zekâ destekli derleme",
+  "authoring": "ai_assisted",
+  "generator": "notreda_gen",
+  "sourcePackage": "notreda-labs-yeni-bilesenler-0.1.0-20261203",
+  "license": {
+   "model_3d": "Özgün geometri; üçüncü taraf CAD verisi kullanılmamıştır. Hak sahibi: proje sahibi.",
+   "metadata": "Olgusal teknik veriler; atıf yapılan belgeler yayıncılarına aittir.",
+   "generator": "GPL-3.0-or-later (Blender bpy betikleri)",
+   "trademarks": "Üretici adları ve parça numaraları yalnızca tanımlama amacıyla kullanılır."
+  },
+  "thirdPartyAssets": []
+ }
+}

@@ -1,0 +1,1229 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "opamp_project1",
+  "name": "İşlemsel Yükselteç (Evirmeyen)",
+  "components": [
+    {
+      "id": "opamp_cmp1",
+      "definitionId": "lm358",
+      "reference": "U1",
+      "value": "LM358",
+      "footprintId": "dip8"
+    },
+    {
+      "id": "opamp_cmp2",
+      "definitionId": "conn_01x02",
+      "reference": "J1",
+      "value": "GİRİŞ",
+      "footprintId": "pinheader_1x02"
+    },
+    {
+      "id": "opamp_cmp3",
+      "definitionId": "conn_01x02",
+      "reference": "J2",
+      "value": "ÇIKIŞ",
+      "footprintId": "pinheader_1x02"
+    },
+    {
+      "id": "opamp_cmp4",
+      "definitionId": "screw_terminal_2",
+      "reference": "J3",
+      "value": "9V GİRİŞ",
+      "footprintId": "screw_terminal_1x02_p5.08"
+    },
+    {
+      "id": "opamp_cmp5",
+      "definitionId": "resistor",
+      "reference": "R1",
+      "value": "10k",
+      "footprintId": "r_axial_p10.16"
+    },
+    {
+      "id": "opamp_cmp6",
+      "definitionId": "resistor",
+      "reference": "R2",
+      "value": "1k",
+      "footprintId": "r_axial_p10.16"
+    },
+    {
+      "id": "opamp_cmp7",
+      "definitionId": "capacitor",
+      "reference": "C1",
+      "value": "100n",
+      "footprintId": "c_disc_p5.08"
+    }
+  ],
+  "nets": [
+    {
+      "id": "opamp_net1",
+      "name": "IN",
+      "pins": [
+        {
+          "componentId": "opamp_cmp1",
+          "pinId": "INA_P"
+        },
+        {
+          "componentId": "opamp_cmp2",
+          "pinId": "1"
+        }
+      ],
+      "kind": "signal",
+      "nameSource": "label"
+    },
+    {
+      "id": "opamp_net2",
+      "name": "OUT",
+      "pins": [
+        {
+          "componentId": "opamp_cmp1",
+          "pinId": "OUTA"
+        },
+        {
+          "componentId": "opamp_cmp3",
+          "pinId": "1"
+        },
+        {
+          "componentId": "opamp_cmp5",
+          "pinId": "2"
+        }
+      ],
+      "kind": "signal",
+      "nameSource": "label"
+    },
+    {
+      "id": "opamp_net3",
+      "name": "N$3",
+      "pins": [
+        {
+          "componentId": "opamp_cmp1",
+          "pinId": "INA_N"
+        },
+        {
+          "componentId": "opamp_cmp5",
+          "pinId": "1"
+        },
+        {
+          "componentId": "opamp_cmp6",
+          "pinId": "1"
+        }
+      ],
+      "kind": "signal",
+      "nameSource": "auto"
+    },
+    {
+      "id": "opamp_net4",
+      "name": "GND",
+      "pins": [
+        {
+          "componentId": "opamp_cmp1",
+          "pinId": "INB_P"
+        },
+        {
+          "componentId": "opamp_cmp1",
+          "pinId": "VEE"
+        },
+        {
+          "componentId": "opamp_cmp2",
+          "pinId": "2"
+        },
+        {
+          "componentId": "opamp_cmp3",
+          "pinId": "2"
+        },
+        {
+          "componentId": "opamp_cmp4",
+          "pinId": "2"
+        },
+        {
+          "componentId": "opamp_cmp6",
+          "pinId": "2"
+        },
+        {
+          "componentId": "opamp_cmp7",
+          "pinId": "2"
+        }
+      ],
+      "kind": "ground",
+      "nameSource": "power"
+    },
+    {
+      "id": "opamp_net5",
+      "name": "N$4",
+      "pins": [
+        {
+          "componentId": "opamp_cmp1",
+          "pinId": "INB_N"
+        },
+        {
+          "componentId": "opamp_cmp1",
+          "pinId": "OUTB"
+        }
+      ],
+      "kind": "signal",
+      "nameSource": "auto"
+    },
+    {
+      "id": "opamp_net6",
+      "name": "+9V",
+      "pins": [
+        {
+          "componentId": "opamp_cmp1",
+          "pinId": "VCC"
+        },
+        {
+          "componentId": "opamp_cmp4",
+          "pinId": "1"
+        },
+        {
+          "componentId": "opamp_cmp7",
+          "pinId": "1"
+        }
+      ],
+      "kind": "power",
+      "nameSource": "power"
+    }
+  ],
+  "wires": [],
+  "schematic": {
+    "schemaVersion": "1.0.0",
+    "id": "opamp_sch1",
+    "sheets": [
+      {
+        "id": "opamp_sheet1",
+        "name": "Sayfa 1",
+        "width": 297,
+        "height": 210,
+        "symbols": [
+          {
+            "id": "opamp_sym1",
+            "componentId": "opamp_cmp1",
+            "symbolId": "lm358",
+            "unit": 0,
+            "x": 110,
+            "y": 65,
+            "rotation": 0,
+            "mirror": false
+          },
+          {
+            "id": "opamp_sym2",
+            "componentId": "opamp_cmp1",
+            "symbolId": "lm358",
+            "unit": 1,
+            "x": 110,
+            "y": 135,
+            "rotation": 0,
+            "mirror": false
+          },
+          {
+            "id": "opamp_sym3",
+            "componentId": "opamp_cmp1",
+            "symbolId": "lm358",
+            "unit": 2,
+            "x": 165,
+            "y": 110,
+            "rotation": 0,
+            "mirror": false
+          },
+          {
+            "id": "opamp_sym4",
+            "componentId": "opamp_cmp2",
+            "symbolId": "conn_01x02",
+            "unit": 0,
+            "x": 40,
+            "y": 62.5,
+            "rotation": 0,
+            "mirror": false
+          },
+          {
+            "id": "opamp_sym5",
+            "componentId": "opamp_cmp3",
+            "symbolId": "conn_01x02",
+            "unit": 0,
+            "x": 160,
+            "y": 65,
+            "rotation": 0,
+            "mirror": true
+          },
+          {
+            "id": "opamp_sym6",
+            "componentId": "opamp_cmp4",
+            "symbolId": "screw_terminal_2",
+            "unit": 0,
+            "x": 40,
+            "y": 110,
+            "rotation": 0,
+            "mirror": false
+          },
+          {
+            "id": "opamp_sym7",
+            "componentId": "opamp_cmp5",
+            "symbolId": "resistor",
+            "unit": 0,
+            "x": 112.5,
+            "y": 85,
+            "rotation": 0,
+            "mirror": false
+          },
+          {
+            "id": "opamp_sym8",
+            "componentId": "opamp_cmp6",
+            "symbolId": "resistor",
+            "unit": 0,
+            "x": 92.5,
+            "y": 97.5,
+            "rotation": 270,
+            "mirror": false
+          },
+          {
+            "id": "opamp_sym9",
+            "componentId": "opamp_cmp7",
+            "symbolId": "capacitor",
+            "unit": 0,
+            "x": 185,
+            "y": 110,
+            "rotation": 270,
+            "mirror": false
+          }
+        ],
+        "wires": [
+          {
+            "id": "opamp_wire1",
+            "start": {
+              "kind": "pin",
+              "componentId": "opamp_cmp2",
+              "pinId": "1"
+            },
+            "points": [],
+            "end": {
+              "kind": "junction",
+              "junctionId": "opamp_junction5"
+            }
+          },
+          {
+            "id": "opamp_wire2",
+            "start": {
+              "kind": "pin",
+              "componentId": "opamp_cmp1",
+              "pinId": "OUTA"
+            },
+            "points": [],
+            "end": {
+              "kind": "junction",
+              "junctionId": "opamp_junction1"
+            }
+          },
+          {
+            "id": "opamp_wire3",
+            "start": {
+              "kind": "junction",
+              "junctionId": "opamp_junction1"
+            },
+            "points": [],
+            "end": {
+              "kind": "junction",
+              "junctionId": "opamp_junction6"
+            }
+          },
+          {
+            "id": "opamp_wire4",
+            "start": {
+              "kind": "pin",
+              "componentId": "opamp_cmp5",
+              "pinId": "2"
+            },
+            "points": [
+              {
+                "x": 130,
+                "y": 85
+              }
+            ],
+            "end": {
+              "kind": "junction",
+              "junctionId": "opamp_junction1"
+            }
+          },
+          {
+            "id": "opamp_wire5",
+            "start": {
+              "kind": "pin",
+              "componentId": "opamp_cmp5",
+              "pinId": "1"
+            },
+            "points": [],
+            "end": {
+              "kind": "junction",
+              "junctionId": "opamp_junction2"
+            }
+          },
+          {
+            "id": "opamp_wire6",
+            "start": {
+              "kind": "junction",
+              "junctionId": "opamp_junction2"
+            },
+            "points": [
+              {
+                "x": 92.5,
+                "y": 67.5
+              }
+            ],
+            "end": {
+              "kind": "pin",
+              "componentId": "opamp_cmp1",
+              "pinId": "INA_N"
+            }
+          },
+          {
+            "id": "opamp_wire7",
+            "start": {
+              "kind": "pin",
+              "componentId": "opamp_cmp6",
+              "pinId": "1"
+            },
+            "points": [],
+            "end": {
+              "kind": "junction",
+              "junctionId": "opamp_junction2"
+            }
+          },
+          {
+            "id": "opamp_wire8",
+            "start": {
+              "kind": "pin",
+              "componentId": "opamp_cmp6",
+              "pinId": "2"
+            },
+            "points": [],
+            "end": {
+              "kind": "port",
+              "portId": "opamp_port1"
+            }
+          },
+          {
+            "id": "opamp_wire9",
+            "start": {
+              "kind": "pin",
+              "componentId": "opamp_cmp1",
+              "pinId": "OUTB"
+            },
+            "points": [
+              {
+                "x": 127.5,
+                "y": 135
+              },
+              {
+                "x": 127.5,
+                "y": 145
+              },
+              {
+                "x": 95,
+                "y": 145
+              },
+              {
+                "x": 95,
+                "y": 137.5
+              }
+            ],
+            "end": {
+              "kind": "pin",
+              "componentId": "opamp_cmp1",
+              "pinId": "INB_N"
+            }
+          },
+          {
+            "id": "opamp_wire10",
+            "start": {
+              "kind": "pin",
+              "componentId": "opamp_cmp1",
+              "pinId": "INB_P"
+            },
+            "points": [
+              {
+                "x": 90,
+                "y": 132.5
+              }
+            ],
+            "end": {
+              "kind": "port",
+              "portId": "opamp_port2"
+            }
+          },
+          {
+            "id": "opamp_wire11",
+            "start": {
+              "kind": "pin",
+              "componentId": "opamp_cmp1",
+              "pinId": "VCC"
+            },
+            "points": [],
+            "end": {
+              "kind": "junction",
+              "junctionId": "opamp_junction3"
+            }
+          },
+          {
+            "id": "opamp_wire12",
+            "start": {
+              "kind": "pin",
+              "componentId": "opamp_cmp1",
+              "pinId": "VEE"
+            },
+            "points": [],
+            "end": {
+              "kind": "junction",
+              "junctionId": "opamp_junction4"
+            }
+          },
+          {
+            "id": "opamp_wire13",
+            "start": {
+              "kind": "junction",
+              "junctionId": "opamp_junction3"
+            },
+            "points": [],
+            "end": {
+              "kind": "port",
+              "portId": "opamp_port3"
+            }
+          },
+          {
+            "id": "opamp_wire14",
+            "start": {
+              "kind": "pin",
+              "componentId": "opamp_cmp7",
+              "pinId": "1"
+            },
+            "points": [
+              {
+                "x": 185,
+                "y": 97.5
+              }
+            ],
+            "end": {
+              "kind": "junction",
+              "junctionId": "opamp_junction3"
+            }
+          },
+          {
+            "id": "opamp_wire15",
+            "start": {
+              "kind": "junction",
+              "junctionId": "opamp_junction4"
+            },
+            "points": [],
+            "end": {
+              "kind": "port",
+              "portId": "opamp_port4"
+            }
+          },
+          {
+            "id": "opamp_wire16",
+            "start": {
+              "kind": "pin",
+              "componentId": "opamp_cmp7",
+              "pinId": "2"
+            },
+            "points": [
+              {
+                "x": 185,
+                "y": 122.5
+              }
+            ],
+            "end": {
+              "kind": "junction",
+              "junctionId": "opamp_junction4"
+            }
+          },
+          {
+            "id": "opamp_wire17",
+            "start": {
+              "kind": "pin",
+              "componentId": "opamp_cmp4",
+              "pinId": "1"
+            },
+            "points": [
+              {
+                "x": 60,
+                "y": 110
+              }
+            ],
+            "end": {
+              "kind": "port",
+              "portId": "opamp_port5"
+            }
+          },
+          {
+            "id": "opamp_wire18",
+            "start": {
+              "kind": "pin",
+              "componentId": "opamp_cmp4",
+              "pinId": "2"
+            },
+            "points": [
+              {
+                "x": 57.5,
+                "y": 112.5
+              }
+            ],
+            "end": {
+              "kind": "port",
+              "portId": "opamp_port6"
+            }
+          },
+          {
+            "id": "opamp_wire19",
+            "start": {
+              "kind": "pin",
+              "componentId": "opamp_cmp2",
+              "pinId": "2"
+            },
+            "points": [
+              {
+                "x": 57.5,
+                "y": 65
+              }
+            ],
+            "end": {
+              "kind": "port",
+              "portId": "opamp_port7"
+            }
+          },
+          {
+            "id": "opamp_wire20",
+            "start": {
+              "kind": "pin",
+              "componentId": "opamp_cmp3",
+              "pinId": "2"
+            },
+            "points": [
+              {
+                "x": 142.5,
+                "y": 67.5
+              }
+            ],
+            "end": {
+              "kind": "port",
+              "portId": "opamp_port8"
+            }
+          },
+          {
+            "id": "opamp_wire21",
+            "start": {
+              "kind": "junction",
+              "junctionId": "opamp_junction5"
+            },
+            "points": [],
+            "end": {
+              "kind": "pin",
+              "componentId": "opamp_cmp1",
+              "pinId": "INA_P"
+            }
+          },
+          {
+            "id": "opamp_wire22",
+            "start": {
+              "kind": "junction",
+              "junctionId": "opamp_junction5"
+            },
+            "points": [],
+            "end": {
+              "kind": "label",
+              "labelId": "opamp_label1"
+            }
+          },
+          {
+            "id": "opamp_wire23",
+            "start": {
+              "kind": "junction",
+              "junctionId": "opamp_junction6"
+            },
+            "points": [],
+            "end": {
+              "kind": "pin",
+              "componentId": "opamp_cmp3",
+              "pinId": "1"
+            }
+          },
+          {
+            "id": "opamp_wire24",
+            "start": {
+              "kind": "junction",
+              "junctionId": "opamp_junction6"
+            },
+            "points": [],
+            "end": {
+              "kind": "label",
+              "labelId": "opamp_label2"
+            }
+          }
+        ],
+        "junctions": [
+          {
+            "id": "opamp_junction1",
+            "x": 130,
+            "y": 65
+          },
+          {
+            "id": "opamp_junction2",
+            "x": 92.5,
+            "y": 85
+          },
+          {
+            "id": "opamp_junction3",
+            "x": 165,
+            "y": 97.5
+          },
+          {
+            "id": "opamp_junction4",
+            "x": 165,
+            "y": 122.5
+          },
+          {
+            "id": "opamp_junction5",
+            "x": 75,
+            "y": 62.5
+          },
+          {
+            "id": "opamp_junction6",
+            "x": 140,
+            "y": 65
+          }
+        ],
+        "labels": [
+          {
+            "id": "opamp_label1",
+            "name": "IN",
+            "scope": "local",
+            "x": 75,
+            "y": 57.5,
+            "rotation": 0
+          },
+          {
+            "id": "opamp_label2",
+            "name": "OUT",
+            "scope": "local",
+            "x": 140,
+            "y": 60,
+            "rotation": 0
+          }
+        ],
+        "powerPorts": [
+          {
+            "id": "opamp_port1",
+            "netName": "GND",
+            "style": "ground",
+            "x": 92.5,
+            "y": 110,
+            "rotation": 0
+          },
+          {
+            "id": "opamp_port2",
+            "netName": "GND",
+            "style": "ground",
+            "x": 90,
+            "y": 137.5,
+            "rotation": 0
+          },
+          {
+            "id": "opamp_port3",
+            "netName": "+9V",
+            "style": "supply",
+            "x": 165,
+            "y": 95,
+            "rotation": 0
+          },
+          {
+            "id": "opamp_port4",
+            "netName": "GND",
+            "style": "ground",
+            "x": 165,
+            "y": 125,
+            "rotation": 0
+          },
+          {
+            "id": "opamp_port5",
+            "netName": "+9V",
+            "style": "supply",
+            "x": 60,
+            "y": 102.5,
+            "rotation": 0
+          },
+          {
+            "id": "opamp_port6",
+            "netName": "GND",
+            "style": "ground",
+            "x": 57.5,
+            "y": 120,
+            "rotation": 0
+          },
+          {
+            "id": "opamp_port7",
+            "netName": "GND",
+            "style": "ground",
+            "x": 57.5,
+            "y": 72.5,
+            "rotation": 0
+          },
+          {
+            "id": "opamp_port8",
+            "netName": "GND",
+            "style": "ground",
+            "x": 142.5,
+            "y": 75,
+            "rotation": 0
+          }
+        ],
+        "texts": [
+          {
+            "id": "opamp_text1",
+            "text": "Kazanç = 1 + R1 / R2 = 11",
+            "x": 95,
+            "y": 45,
+            "size": 2.5,
+            "rotation": 0
+          }
+        ],
+        "noConnects": []
+      }
+    ],
+    "settings": {
+      "gridSize": 2.5,
+      "snapToGrid": true,
+      "showGrid": true
+    }
+  },
+  "pcb": {
+    "schemaVersion": "1.0.0",
+    "id": "opamp_pcb1",
+    "board": {
+      "outline": [
+        {
+          "x": 0,
+          "y": 0
+        },
+        {
+          "x": 46,
+          "y": 0
+        },
+        {
+          "x": 46,
+          "y": 30
+        },
+        {
+          "x": 0,
+          "y": 30
+        }
+      ],
+      "cutouts": [],
+      "thickness": 1.6
+    },
+    "stackup": {
+      "copperLayers": [
+        "top_copper",
+        "bottom_copper"
+      ],
+      "copperThickness": 0.035
+    },
+    "rules": {
+      "minTrackWidth": 0.2,
+      "minClearance": 0.2,
+      "minViaDiameter": 0.6,
+      "minViaDrill": 0.3,
+      "minAnnularRing": 0.13,
+      "minHoleDiameter": 0.3,
+      "minCopperToEdge": 0.3,
+      "minHoleToHole": 0.5,
+      "defaultTrackWidth": 0.4,
+      "defaultViaDiameter": 0.8,
+      "defaultViaDrill": 0.4
+    },
+    "footprints": [
+      {
+        "id": "opamp_fp1",
+        "componentId": "opamp_cmp2",
+        "footprintId": "pinheader_1x02",
+        "x": 5.08,
+        "y": 8.89,
+        "rotation": 270,
+        "side": "top"
+      },
+      {
+        "id": "opamp_fp2",
+        "componentId": "opamp_cmp4",
+        "footprintId": "screw_terminal_1x02_p5.08",
+        "x": 7.62,
+        "y": 21.59,
+        "rotation": 270,
+        "side": "top"
+      },
+      {
+        "id": "opamp_fp3",
+        "componentId": "opamp_cmp1",
+        "footprintId": "dip8",
+        "x": 24.13,
+        "y": 13.97,
+        "rotation": 0,
+        "side": "top"
+      },
+      {
+        "id": "opamp_fp4",
+        "componentId": "opamp_cmp5",
+        "footprintId": "r_axial_p10.16",
+        "x": 24.13,
+        "y": 24.13,
+        "rotation": 0,
+        "side": "top"
+      },
+      {
+        "id": "opamp_fp5",
+        "componentId": "opamp_cmp6",
+        "footprintId": "r_axial_p10.16",
+        "x": 24.13,
+        "y": 5.08,
+        "rotation": 0,
+        "side": "top"
+      },
+      {
+        "id": "opamp_fp6",
+        "componentId": "opamp_cmp7",
+        "footprintId": "c_disc_p5.08",
+        "x": 35.56,
+        "y": 21.59,
+        "rotation": 0,
+        "side": "top"
+      },
+      {
+        "id": "opamp_fp7",
+        "componentId": "opamp_cmp3",
+        "footprintId": "pinheader_1x02",
+        "x": 40.64,
+        "y": 8.89,
+        "rotation": 90,
+        "side": "top"
+      }
+    ],
+    "tracks": [
+      {
+        "id": "opamp_trk1",
+        "netId": "opamp_net5",
+        "layer": "top_copper",
+        "width": 0.4,
+        "x1": 27.94,
+        "y1": 13.462,
+        "x2": 27.94,
+        "y2": 14.478
+      },
+      {
+        "id": "opamp_trk2",
+        "netId": "opamp_net4",
+        "layer": "top_copper",
+        "width": 0.4,
+        "x1": 21.082,
+        "y1": 17.78,
+        "x2": 27.178,
+        "y2": 17.78
+      },
+      {
+        "id": "opamp_trk3",
+        "netId": "opamp_net3",
+        "layer": "bottom_copper",
+        "width": 0.4,
+        "x1": 19.812,
+        "y1": 12.192,
+        "x2": 19.05,
+        "y2": 11.43
+      },
+      {
+        "id": "opamp_trk4",
+        "netId": "opamp_net3",
+        "layer": "bottom_copper",
+        "width": 0.4,
+        "x1": 19.05,
+        "y1": 11.43,
+        "x2": 19.05,
+        "y2": 5.842
+      },
+      {
+        "id": "opamp_trk5",
+        "netId": "opamp_net4",
+        "layer": "top_copper",
+        "width": 0.4,
+        "x1": 28.702,
+        "y1": 17.78,
+        "x2": 33.528,
+        "y2": 17.78
+      },
+      {
+        "id": "opamp_trk6",
+        "netId": "opamp_net4",
+        "layer": "top_copper",
+        "width": 0.4,
+        "x1": 33.528,
+        "y1": 17.78,
+        "x2": 37.338,
+        "y2": 21.59
+      },
+      {
+        "id": "opamp_trk7",
+        "netId": "opamp_net3",
+        "layer": "bottom_copper",
+        "width": 0.4,
+        "x1": 20.32,
+        "y1": 13.462,
+        "x2": 19.05,
+        "y2": 14.732
+      },
+      {
+        "id": "opamp_trk8",
+        "netId": "opamp_net3",
+        "layer": "bottom_copper",
+        "width": 0.4,
+        "x1": 19.05,
+        "y1": 14.732,
+        "x2": 19.05,
+        "y2": 23.368
+      },
+      {
+        "id": "opamp_trk9",
+        "netId": "opamp_net4",
+        "layer": "bottom_copper",
+        "width": 0.4,
+        "x1": 29.972,
+        "y1": 5.08,
+        "x2": 37.592,
+        "y2": 5.08
+      },
+      {
+        "id": "opamp_trk10",
+        "netId": "opamp_net4",
+        "layer": "bottom_copper",
+        "width": 0.4,
+        "x1": 37.592,
+        "y1": 5.08,
+        "x2": 39.878,
+        "y2": 7.366
+      },
+      {
+        "id": "opamp_trk11",
+        "netId": "opamp_net6",
+        "layer": "bottom_copper",
+        "width": 0.4,
+        "x1": 27.94,
+        "y1": 10.922,
+        "x2": 33.02,
+        "y2": 16.002
+      },
+      {
+        "id": "opamp_trk12",
+        "netId": "opamp_net6",
+        "layer": "bottom_copper",
+        "width": 0.4,
+        "x1": 33.02,
+        "y1": 16.002,
+        "x2": 33.02,
+        "y2": 20.828
+      },
+      {
+        "id": "opamp_trk13",
+        "netId": "opamp_net4",
+        "layer": "top_copper",
+        "width": 0.4,
+        "x1": 27.94,
+        "y1": 17.018,
+        "x2": 29.21,
+        "y2": 15.748
+      },
+      {
+        "id": "opamp_trk14",
+        "netId": "opamp_net4",
+        "layer": "top_copper",
+        "width": 0.4,
+        "x1": 29.21,
+        "y1": 15.748,
+        "x2": 29.21,
+        "y2": 5.842
+      },
+      {
+        "id": "opamp_trk15",
+        "netId": "opamp_net4",
+        "layer": "top_copper",
+        "width": 0.4,
+        "x1": 5.334,
+        "y1": 10.922,
+        "x2": 5.334,
+        "y2": 20.828
+      },
+      {
+        "id": "opamp_trk16",
+        "netId": "opamp_net4",
+        "layer": "top_copper",
+        "width": 0.4,
+        "x1": 5.334,
+        "y1": 20.828,
+        "x2": 7.366,
+        "y2": 22.86
+      },
+      {
+        "id": "opamp_trk17",
+        "netId": "opamp_net4",
+        "layer": "top_copper",
+        "width": 0.4,
+        "x1": 8.89,
+        "y1": 23.876,
+        "x2": 14.986,
+        "y2": 17.78
+      },
+      {
+        "id": "opamp_trk18",
+        "netId": "opamp_net4",
+        "layer": "top_copper",
+        "width": 0.4,
+        "x1": 14.986,
+        "y1": 17.78,
+        "x2": 19.558,
+        "y2": 17.78
+      },
+      {
+        "id": "opamp_trk19",
+        "netId": "opamp_net2",
+        "layer": "bottom_copper",
+        "width": 0.4,
+        "x1": 21.082,
+        "y1": 10.922,
+        "x2": 26.67,
+        "y2": 16.51
+      },
+      {
+        "id": "opamp_trk20",
+        "netId": "opamp_net2",
+        "layer": "bottom_copper",
+        "width": 0.4,
+        "x1": 26.67,
+        "y1": 16.51,
+        "x2": 26.67,
+        "y2": 20.828
+      },
+      {
+        "id": "opamp_trk21",
+        "netId": "opamp_net2",
+        "layer": "bottom_copper",
+        "width": 0.4,
+        "x1": 26.67,
+        "y1": 20.828,
+        "x2": 29.21,
+        "y2": 23.368
+      },
+      {
+        "id": "opamp_trk22",
+        "netId": "opamp_net1",
+        "layer": "top_copper",
+        "width": 0.4,
+        "x1": 5.842,
+        "y1": 8.382,
+        "x2": 12.7,
+        "y2": 15.24
+      },
+      {
+        "id": "opamp_trk23",
+        "netId": "opamp_net1",
+        "layer": "top_copper",
+        "width": 0.4,
+        "x1": 12.7,
+        "y1": 15.24,
+        "x2": 19.558,
+        "y2": 15.24
+      },
+      {
+        "id": "opamp_trk24",
+        "netId": "opamp_net2",
+        "layer": "bottom_copper",
+        "width": 0.4,
+        "x1": 29.972,
+        "y1": 24.13,
+        "x2": 31.242,
+        "y2": 22.86
+      },
+      {
+        "id": "opamp_trk25",
+        "netId": "opamp_net2",
+        "layer": "bottom_copper",
+        "width": 0.4,
+        "x1": 31.242,
+        "y1": 22.86,
+        "x2": 33.528,
+        "y2": 22.86
+      },
+      {
+        "id": "opamp_trk26",
+        "netId": "opamp_net2",
+        "layer": "bottom_copper",
+        "width": 0.4,
+        "x1": 33.528,
+        "y1": 22.86,
+        "x2": 39.878,
+        "y2": 16.51
+      },
+      {
+        "id": "opamp_trk27",
+        "netId": "opamp_net2",
+        "layer": "bottom_copper",
+        "width": 0.4,
+        "x1": 39.878,
+        "y1": 16.51,
+        "x2": 39.878,
+        "y2": 10.922
+      },
+      {
+        "id": "opamp_trk28",
+        "netId": "opamp_net6",
+        "layer": "top_copper",
+        "width": 0.4,
+        "x1": 8.89,
+        "y1": 17.78,
+        "x2": 13.97,
+        "y2": 17.78
+      },
+      {
+        "id": "opamp_trk29",
+        "netId": "opamp_net6",
+        "layer": "top_copper",
+        "width": 0.4,
+        "x1": 13.97,
+        "y1": 17.78,
+        "x2": 15.24,
+        "y2": 16.51
+      },
+      {
+        "id": "opamp_trk30",
+        "netId": "opamp_net6",
+        "layer": "top_copper",
+        "width": 0.4,
+        "x1": 15.24,
+        "y1": 16.51,
+        "x2": 20.828,
+        "y2": 16.51
+      },
+      {
+        "id": "opamp_trk31",
+        "netId": "opamp_net6",
+        "layer": "top_copper",
+        "width": 0.4,
+        "x1": 20.828,
+        "y1": 16.51,
+        "x2": 27.178,
+        "y2": 10.16
+      }
+    ],
+    "vias": [],
+    "zones": [],
+    "holes": [],
+    "texts": [],
+    "graphics": []
+  },
+  "settings": {
+    "language": "tr",
+    "units": "mm"
+  },
+  "revision": 0
+}
+

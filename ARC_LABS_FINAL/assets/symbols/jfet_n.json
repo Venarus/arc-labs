@@ -1,0 +1,125 @@
+{
+  "id": "jfet_n",
+  "componentDefinitionId": "jfet_n",
+  "name": {
+    "tr": "N-Kanal JFET",
+    "en": "N-Channel JFET"
+  },
+  "category": "transistor",
+  "referencePrefix": "Q",
+  "units": [
+    {
+      "name": "",
+      "graphics": [
+        {
+          "type": "circle",
+          "cx": 0.6,
+          "cy": 0,
+          "r": 5.4,
+          "fill": "body"
+        },
+        {
+          "type": "line",
+          "x1": -1.25,
+          "y1": -3.4,
+          "x2": -1.25,
+          "y2": 3.4
+        },
+        {
+          "type": "polyline",
+          "points": [
+            -1.25,
+            -2.5,
+            2.5,
+            -2.5,
+            2.5,
+            -5
+          ],
+          "closed": false,
+          "fill": "none"
+        },
+        {
+          "type": "polyline",
+          "points": [
+            -1.25,
+            2.5,
+            2.5,
+            2.5,
+            2.5,
+            5
+          ],
+          "closed": false,
+          "fill": "none"
+        },
+        {
+          "type": "line",
+          "x1": -2.5,
+          "y1": 2.5,
+          "x2": -1.25,
+          "y2": 2.5
+        },
+        {
+          "type": "polyline",
+          "points": [
+            -1.25,
+            2.5,
+            -2.65,
+            3.13,
+            -2.65,
+            1.87
+          ],
+          "closed": true,
+          "fill": "solid"
+        }
+      ],
+      "pins": [
+        {
+          "id": "G",
+          "name": "G",
+          "number": "3",
+          "x": -7.5,
+          "y": 2.5,
+          "side": "left",
+          "length": 5,
+          "electricalType": "input",
+          "hideName": true
+        },
+        {
+          "id": "D",
+          "name": "D",
+          "number": "1",
+          "x": 2.5,
+          "y": -7.5,
+          "side": "up",
+          "length": 2.5,
+          "electricalType": "passive",
+          "hideName": true
+        },
+        {
+          "id": "S",
+          "name": "S",
+          "number": "2",
+          "x": 2.5,
+          "y": 7.5,
+          "side": "down",
+          "length": 2.5,
+          "electricalType": "passive",
+          "hideName": true
+        }
+      ]
+    }
+  ],
+  "parameters": [],
+  "defaultValue": "JFET N",
+  "keywords": [
+    "jfet",
+    "transistör",
+    "n kanal",
+    "alan etkili"
+  ],
+  "verification": {
+    "status": "generic",
+    "sources": [],
+    "note": "Generic symbol: pad numbering 1 = drain, 2 = source, 3 = gate (the lead order of the 2N5457 in TO-92); check the part before PCB layout."
+  }
+}

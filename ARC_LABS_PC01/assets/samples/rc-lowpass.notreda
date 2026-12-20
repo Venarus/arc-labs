@@ -1,0 +1,466 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "prj_sample_rc_lowpass",
+  "name": "RC Alçak Geçiren Filtre",
+  "metadata": {
+    "createdAt": "2026-12-02T09:00:00.000Z",
+    "modifiedAt": "2026-12-02T09:00:00.000Z",
+    "description": "5 V kaynak, 10 kΩ direnç ve 100 nF kondansatörden oluşan birinci dereceden filtre. Yalnızca proje verisi içeren örnek.",
+    "generator": {
+      "name": "NOTREDA Labs",
+      "version": "0.1.0"
+    }
+  },
+  "settings": {
+    "units": {
+      "length": "mm",
+      "angle": "deg"
+    },
+    "grid": {
+      "size": 2.54,
+      "visible": true,
+      "snap": true
+    },
+    "simulation": {
+      "analysis": "dc-operating-point",
+      "temperature": 300.15
+    }
+  },
+  "definitions": [
+    {
+      "schemaVersion": "1.0.0",
+      "id": "sample.dc-voltage-source",
+      "version": "1.0.0",
+      "name": {
+        "tr": "DC Gerilim Kaynağı",
+        "en": "DC Voltage Source"
+      },
+      "description": {
+        "tr": "İdeal doğru akım gerilim kaynağı (örnek veri tanımı).",
+        "en": "Ideal DC voltage source (sample data definition)."
+      },
+      "category": "power-sources",
+      "referencePrefix": "V",
+      "pins": [
+        {
+          "id": "pos",
+          "name": "+",
+          "number": "1",
+          "electricalType": "power-out",
+          "position": {
+            "x": -6.35,
+            "y": 0,
+            "z": 0
+          }
+        },
+        {
+          "id": "neg",
+          "name": "−",
+          "number": "2",
+          "electricalType": "passive",
+          "position": {
+            "x": 6.35,
+            "y": 0,
+            "z": 0
+          }
+        }
+      ],
+      "parameters": [
+        {
+          "id": "voltage",
+          "name": {
+            "tr": "Gerilim",
+            "en": "Voltage"
+          },
+          "kind": "number",
+          "unit": "V",
+          "default": 9,
+          "min": -1000,
+          "max": 1000
+        }
+      ],
+      "dimensions": {
+        "width": 26.5,
+        "height": 48.5,
+        "depth": 17.5
+      },
+      "assets": {}
+    },
+    {
+      "schemaVersion": "1.0.0",
+      "id": "sample.resistor",
+      "version": "1.0.0",
+      "name": {
+        "tr": "Direnç",
+        "en": "Resistor"
+      },
+      "description": {
+        "tr": "Eksenel bacaklı direnç (örnek veri tanımı).",
+        "en": "Axial resistor (sample data definition)."
+      },
+      "category": "resistors",
+      "referencePrefix": "R",
+      "pins": [
+        {
+          "id": "p1",
+          "name": "1",
+          "number": "1",
+          "electricalType": "passive",
+          "position": {
+            "x": -5.08,
+            "y": 0,
+            "z": 0
+          }
+        },
+        {
+          "id": "p2",
+          "name": "2",
+          "number": "2",
+          "electricalType": "passive",
+          "position": {
+            "x": 5.08,
+            "y": 0,
+            "z": 0
+          }
+        }
+      ],
+      "parameters": [
+        {
+          "id": "resistance",
+          "name": {
+            "tr": "Direnç",
+            "en": "Resistance"
+          },
+          "kind": "number",
+          "unit": "Ω",
+          "default": 1000,
+          "min": 0.001,
+          "max": 1000000000.0
+        },
+        {
+          "id": "powerRating",
+          "name": {
+            "tr": "Güç sınırı",
+            "en": "Power rating"
+          },
+          "kind": "number",
+          "unit": "W",
+          "default": 0.25,
+          "min": 0.01,
+          "max": 100
+        }
+      ],
+      "dimensions": {
+        "width": 10.16,
+        "height": 2.3,
+        "depth": 2.3
+      },
+      "assets": {}
+    },
+    {
+      "schemaVersion": "1.0.0",
+      "id": "sample.capacitor",
+      "version": "1.0.0",
+      "name": {
+        "tr": "Kondansatör",
+        "en": "Capacitor"
+      },
+      "description": {
+        "tr": "Seramik kondansatör (örnek veri tanımı).",
+        "en": "Ceramic capacitor (sample data definition)."
+      },
+      "category": "capacitors",
+      "referencePrefix": "C",
+      "pins": [
+        {
+          "id": "p1",
+          "name": "1",
+          "number": "1",
+          "electricalType": "passive",
+          "position": {
+            "x": -2.54,
+            "y": 0,
+            "z": 0
+          }
+        },
+        {
+          "id": "p2",
+          "name": "2",
+          "number": "2",
+          "electricalType": "passive",
+          "position": {
+            "x": 2.54,
+            "y": 0,
+            "z": 0
+          }
+        }
+      ],
+      "parameters": [
+        {
+          "id": "capacitance",
+          "name": {
+            "tr": "Kapasite",
+            "en": "Capacitance"
+          },
+          "kind": "number",
+          "unit": "F",
+          "default": 1e-07,
+          "min": 1e-13,
+          "max": 10
+        },
+        {
+          "id": "ratedVoltage",
+          "name": {
+            "tr": "Anma gerilimi",
+            "en": "Rated voltage"
+          },
+          "kind": "number",
+          "unit": "V",
+          "default": 50,
+          "min": 1,
+          "max": 10000
+        }
+      ],
+      "dimensions": {
+        "width": 5.08,
+        "height": 6,
+        "depth": 2.5
+      },
+      "assets": {}
+    }
+  ],
+  "components": [
+    {
+      "id": "cmp_v1",
+      "definitionId": "sample.dc-voltage-source",
+      "definitionVersion": "1.0.0",
+      "reference": "V1",
+      "transform": {
+        "position": {
+          "x": -30.48,
+          "y": 0,
+          "z": 0.0
+        },
+        "rotation": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        }
+      },
+      "parameters": {
+        "voltage": 5
+      }
+    },
+    {
+      "id": "cmp_r1",
+      "definitionId": "sample.resistor",
+      "definitionVersion": "1.0.0",
+      "reference": "R1",
+      "transform": {
+        "position": {
+          "x": 0,
+          "y": 0,
+          "z": 0.0
+        },
+        "rotation": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        }
+      },
+      "parameters": {
+        "resistance": 10000,
+        "powerRating": 0.25
+      }
+    },
+    {
+      "id": "cmp_c1",
+      "definitionId": "sample.capacitor",
+      "definitionVersion": "1.0.0",
+      "reference": "C1",
+      "transform": {
+        "position": {
+          "x": 25.4,
+          "y": 0,
+          "z": 10.16
+        },
+        "rotation": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        }
+      },
+      "parameters": {
+        "capacitance": 1e-07,
+        "ratedVoltage": 50
+      }
+    }
+  ],
+  "nets": [
+    {
+      "id": "net_in",
+      "name": "GIRIS",
+      "class": "signal",
+      "pins": [
+        {
+          "componentId": "cmp_v1",
+          "pinId": "pos"
+        },
+        {
+          "componentId": "cmp_r1",
+          "pinId": "p1"
+        }
+      ]
+    },
+    {
+      "id": "net_out",
+      "name": "CIKIS",
+      "class": "signal",
+      "pins": [
+        {
+          "componentId": "cmp_r1",
+          "pinId": "p2"
+        },
+        {
+          "componentId": "cmp_c1",
+          "pinId": "p1"
+        }
+      ]
+    },
+    {
+      "id": "net_gnd",
+      "name": "GND",
+      "class": "ground",
+      "pins": [
+        {
+          "componentId": "cmp_c1",
+          "pinId": "p2"
+        },
+        {
+          "componentId": "cmp_v1",
+          "pinId": "neg"
+        }
+      ]
+    }
+  ],
+  "wires": [
+    {
+      "id": "wire_1",
+      "netId": "net_in",
+      "kind": "jumper",
+      "from": {
+        "componentId": "cmp_v1",
+        "pinId": "pos"
+      },
+      "to": {
+        "componentId": "cmp_r1",
+        "pinId": "p1"
+      },
+      "color": "#B03A2E"
+    },
+    {
+      "id": "wire_2",
+      "netId": "net_out",
+      "kind": "jumper",
+      "from": {
+        "componentId": "cmp_r1",
+        "pinId": "p2"
+      },
+      "to": {
+        "componentId": "cmp_c1",
+        "pinId": "p1"
+      },
+      "color": "#B7950B"
+    },
+    {
+      "id": "wire_3",
+      "netId": "net_gnd",
+      "kind": "jumper",
+      "from": {
+        "componentId": "cmp_c1",
+        "pinId": "p2"
+      },
+      "to": {
+        "componentId": "cmp_v1",
+        "pinId": "neg"
+      },
+      "color": "#2E4053"
+    }
+  ],
+  "schematic": {
+    "schemaVersion": "1.0.0",
+    "sheets": [
+      {
+        "id": "sheet_1",
+        "name": "Sayfa 1",
+        "size": {
+          "width": 297,
+          "height": 210
+        },
+        "symbols": [],
+        "wires": [],
+        "labels": []
+      }
+    ]
+  },
+  "pcb": {
+    "schemaVersion": "1.0.0",
+    "board": {
+      "outline": [],
+      "thickness": 1.6,
+      "copperLayers": 2
+    },
+    "layers": [
+      {
+        "id": "copper-top",
+        "name": "Üst Bakır",
+        "type": "copper",
+        "side": "top"
+      },
+      {
+        "id": "copper-bottom",
+        "name": "Alt Bakır",
+        "type": "copper",
+        "side": "bottom"
+      },
+      {
+        "id": "silkscreen-top",
+        "name": "Üst Serigrafi",
+        "type": "silkscreen",
+        "side": "top"
+      },
+      {
+        "id": "silkscreen-bottom",
+        "name": "Alt Serigrafi",
+        "type": "silkscreen",
+        "side": "bottom"
+      },
+      {
+        "id": "soldermask-top",
+        "name": "Üst Lehim Maskesi",
+        "type": "soldermask",
+        "side": "top"
+      },
+      {
+        "id": "soldermask-bottom",
+        "name": "Alt Lehim Maskesi",
+        "type": "soldermask",
+        "side": "bottom"
+      },
+      {
+        "id": "edge-cuts",
+        "name": "Kart Kenarı",
+        "type": "edge-cuts"
+      }
+    ],
+    "footprints": [],
+    "traces": [],
+    "vias": [],
+    "designRules": {
+      "minTraceWidth": 0.2,
+      "minClearance": 0.2,
+      "minViaDiameter": 0.6,
+      "minViaDrill": 0.3
+    }
+  }
+}

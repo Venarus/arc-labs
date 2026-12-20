@@ -1,0 +1,350 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "ntc.pwr.bat-cr123a",
+ "typeNumber": 2496,
+ "category": "power",
+ "classification": {
+  "contractCategory": "power-sources",
+  "group": {
+   "id": "batteries",
+   "names": {
+    "tr": "Piller",
+    "en": "Batteries"
+   }
+  }
+ },
+ "names": {
+  "tr": "CR123A (CR17345) lityum pil",
+  "en": "CR123A (CR17345) lithium cell"
+ },
+ "description": {
+  "tr": "CR123A (CR17345) lityum pil. Kılıf/yapı: silindirik hücre, ø17.0 × 34.5 mm; düğme uç artı kutuptur. Başlıca değerler: Anma gerilimi 3 V; Kapasite 1500 mAh (tipik; üreticiye ve yüke göre değişir).",
+  "en": "CR123A (CR17345) lithium cell. Package: CR123A. Key values: Nominal voltage 3 V; Capacity 1500 mAh."
+ },
+ "keywords": [
+  "bat-cr123a",
+  "cr123a",
+  "battery",
+  "piller"
+ ],
+ "referenceDesignatorPrefix": "BT",
+ "variant": {
+  "package": "CR123A"
+ },
+ "mounting": {
+  "type": "free",
+  "breadboardCompatible": false,
+  "pinPitchMm": null,
+  "rowSpacingMm": null,
+  "placement": {
+   "hosts": [
+    "bench"
+   ],
+   "snap": "none",
+   "rotationStepDeg": 90,
+   "straddlesCentreChannel": false,
+   "insertion": "downward-plugs",
+   "notesTr": null
+  }
+ },
+ "physical": {
+  "units": "mm",
+  "frame": "right-handed, +Y up, seating plane Y = 0",
+  "boundingBox": {
+   "min": [
+    -8.5,
+    -0.02,
+    -8.5
+   ],
+   "max": [
+    8.5,
+    34.5,
+    8.52
+   ]
+  },
+  "size": {
+   "x": 17.0,
+   "y": 34.52,
+   "z": 17.02
+  },
+  "nominalBody": {
+   "diameter": 17.0,
+   "length": 34.5
+  },
+  "dimensionSource": "nominal değerler; kaynak: IEC 60086 / IEC 61960 gösterimi: CR17345",
+  "dimensionVerification": "nominal-generic"
+ },
+ "pins": [
+  {
+   "id": "ppos",
+   "number": "+",
+   "name": "POS",
+   "displayName": {
+    "tr": "POS",
+    "en": "POS"
+   },
+   "electricalType": "power-out",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_000__",
+     "position": [
+      0.0,
+      34.5,
+      0.0
+     ],
+     "direction": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "connector": "battery-terminal",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [],
+      "lengthMm": null
+     }
+    }
+   ],
+   "noteTr": "Artı kutup",
+   "polarity": "positive"
+  },
+  {
+   "id": "pneg",
+   "number": "-",
+   "name": "NEG",
+   "displayName": {
+    "tr": "NEG",
+    "en": "NEG"
+   },
+   "electricalType": "ground",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_001__",
+     "position": [
+      0.0,
+      -0.02,
+      0.0
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "battery-terminal",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [],
+      "lengthMm": null
+     }
+    }
+   ],
+   "noteTr": "Eksi kutup",
+   "polarity": "negative"
+  }
+ ],
+ "internalConnections": [],
+ "electrical": {
+  "parameters": [
+   {
+    "id": "voltage",
+    "name": {
+     "tr": "Anma gerilimi",
+     "en": "Nominal voltage"
+    },
+    "unit": "V",
+    "unitSymbol": "V",
+    "valueType": "number",
+    "default": 3.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "configurable",
+    "source": "reference-cited",
+    "editable": true,
+    "noteTr": "Tasarımda seçilen değer: şematikte ve malzeme listesinde yazılır."
+   },
+   {
+    "id": "v_nom",
+    "name": {
+     "tr": "Anma gerilimi",
+     "en": "Nominal voltage"
+    },
+    "unit": "V",
+    "unitSymbol": "V",
+    "valueType": "number",
+    "default": 3.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": null
+   },
+   {
+    "id": "capacity",
+    "name": {
+     "tr": "Kapasite",
+     "en": "Capacity"
+    },
+    "unit": "C",
+    "unitSymbol": "C",
+    "valueType": "number",
+    "default": 5400.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": "tipik değer; tipik; üreticiye ve yüke göre değişir"
+   }
+  ],
+  "simulation": {
+   "modelRef": null,
+   "deviceHint": "battery",
+   "status": "not-available"
+  }
+ },
+ "schematic": {
+  "symbolRef": "battery",
+  "status": "available"
+ },
+ "pcb": {
+  "footprintRef": "ntc.fp.wire-pads-1x02.e215efca",
+  "kicadEquivalent": null,
+  "packageName": "CR123A",
+  "footprintVerified": false,
+  "status": "available"
+ },
+ "assets": {
+  "model": "models/ntc.pwr.bat-cr123a.glb",
+  "thumbnail": "thumbnails/ntc.pwr.bat-cr123a.webp",
+  "metadata": "metadata/ntc.pwr.bat-cr123a.json",
+  "blendSource": ""
+ },
+ "materials": [
+  "battery_blue",
+  "nickel",
+  "marking"
+ ],
+ "dynamicMaterials": [],
+ "interactiveParts": [],
+ "attachPoints": [],
+ "extensions": {
+  "source": {
+   "package": "notreda-labs-yeni-bilesenler-0.1.0-20261203",
+   "libraryVersion": "0.1.0",
+   "category": "power",
+   "subcategory": "battery",
+   "family": "BAT-CR123A",
+   "geometryId": "gbaab98161c00a4fd",
+   "template": "battery",
+   "technicalVerification": "pending_review"
+  },
+  "polarity": {
+   "polarized": true,
+   "positive_pin": "+",
+   "negative_pin": "-"
+  },
+  "chemistry": "lityum-mangan dioksit",
+  "iecDesignation": "CR17345",
+  "marking": [
+   "CR123A"
+  ]
+ },
+ "modelStats": {
+  "triangles": 391,
+  "vertices": 409,
+  "meshes": 1,
+  "nodes": 3,
+  "instancedNodes": 0,
+  "materials": 3,
+  "textures": 0,
+  "glbBytes": 15408,
+  "generationSeconds": 0,
+  "exportSeconds": 0,
+  "thumbnailSeconds": 0,
+  "usesGpuInstancing": false,
+  "glbDrawCalls": 3
+ },
+ "capabilities": {
+  "visualModel": "available",
+  "physicalMetadata": "validated",
+  "electricalPins": "requires-validation",
+  "simulationModel": "not-applicable",
+  "schematicSymbol": "available",
+  "pcbFootprint": "available"
+ },
+ "validation": {
+  "status": "validated",
+  "pinMappingSource": "requires-validation",
+  "checks": {
+   "sourceGeometryValidation": {
+    "ok": true,
+    "detail": "automatic geometry validation of the source package"
+   },
+   "anchorPositions": {
+    "ok": true,
+    "detail": "every pin anchor of the GLB within 0.02 mm of the metadata position"
+   },
+   "glbContainer": {
+    "ok": true
+   },
+   "noTextures": {
+    "ok": true
+   }
+  },
+  "validatedAt": "2026-12-02T23:44:03Z",
+  "validatorVersion": "import_expansion 1.0.0"
+ },
+ "notes": {
+  "tr": [
+   "Teknik veriler (pin adları, anma değerleri, ölçüler) atıf yapılan belgelere dayanılarak derlenmiştir; üretici belgesiyle karşılaştırılarak doğrulanmamıştır."
+  ]
+ },
+ "references": [
+  {
+   "title": "Pil teknik bilgi sayfaları",
+   "publisher": "çok kaynaklı (ör. Energizer, Duracell, Panasonic, Samsung SDI, LG)",
+   "url": null,
+   "document": null,
+   "usedFor": [
+    "pinout",
+    "ratings",
+    "package"
+   ],
+   "verification": "engineering-knowledge",
+   "accessed": "",
+   "redistributed": false
+  },
+  {
+   "title": "Primary batteries",
+   "publisher": "IEC",
+   "url": null,
+   "document": "IEC 60086",
+   "usedFor": [
+    "package"
+   ],
+   "verification": "engineering-knowledge",
+   "accessed": "",
+   "redistributed": false
+  }
+ ],
+ "provenance": {
+  "geometry": "Bu proje için üretilmiş özgün parametrik model (şablon: battery)",
+  "data": "Belirtilen üretici belgeleri ve standartlardan yapay zekâ destekli derleme",
+  "authoring": "ai_assisted",
+  "generator": "notreda_gen",
+  "sourcePackage": "notreda-labs-yeni-bilesenler-0.1.0-20261203",
+  "license": {
+   "model_3d": "Özgün geometri; üçüncü taraf CAD verisi kullanılmamıştır. Hak sahibi: proje sahibi.",
+   "metadata": "Olgusal teknik veriler; atıf yapılan belgeler yayıncılarına aittir.",
+   "generator": "GPL-3.0-or-later (Blender bpy betikleri)",
+   "trademarks": "Üretici adları ve parça numaraları yalnızca tanımlama amacıyla kullanılır."
+  },
+  "thirdPartyAssets": []
+ }
+}

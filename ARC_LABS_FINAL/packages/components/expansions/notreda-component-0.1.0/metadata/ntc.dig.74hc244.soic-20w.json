@@ -1,0 +1,1015 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "ntc.dig.74hc244.soic-20w",
+ "typeNumber": 1420,
+ "category": "digital-ic",
+ "classification": {
+  "contractCategory": "integrated-circuits",
+  "group": {
+   "id": "buffers-and-line-drivers",
+   "names": {
+    "tr": "Tamponlar ve Hat Sürücüler",
+    "en": "Buffers and Line Drivers"
+   }
+  }
+ },
+ "names": {
+  "tr": "74HC244 sekizli tampon / hat sürücü, üç durumlu",
+  "en": "74HC244 Octal buffer / line driver, 3-state"
+ },
+ "description": {
+  "tr": "74HC244 sekizli tampon / hat sürücü, üç durumlu. Kılıf/yapı: 20 bacaklı geniş gövdeli SOIC kılıf, 1,27 mm bacak aralığı, 7,5 mm gövde genişliği. Başlıca değerler: Besleme gerilimi (en az) 2 V; Besleme gerilimi (en çok) 6 V; Çıkış akımı (en çok) 4 mA (VCC = 4,5 V, standart çıkış); Çalışma sıcaklığı (en az) -40 °C; Çalışma sıcaklığı (en çok) 125 °C. Yüksek hızlı CMOS (HC) ailesi, CMOS giriş düzeyleri; çok kaynaklı endüstri standardı tip.",
+  "en": "74HC244 Octal buffer / line driver, 3-state. Package: SOIC-20W. Key values: Supply voltage (min) 2 V; Supply voltage (max) 6 V; Output current (max) 4 mA; Operating temperature (min) -40 °C; Operating temperature (max) 125 °C."
+ },
+ "keywords": [
+  "74hc244",
+  "sn74hc244",
+  "soic-20w",
+  "buffer",
+  "tamponlar ve hat sürücüler"
+ ],
+ "referenceDesignatorPrefix": "U",
+ "variant": {
+  "package": "SOIC-20W",
+  "partNumber": "74HC244"
+ },
+ "mounting": {
+  "type": "smd",
+  "breadboardCompatible": false,
+  "pinPitchMm": null,
+  "rowSpacingMm": null,
+  "placement": {
+   "hosts": [
+    "pcb"
+   ],
+   "snap": "none",
+   "rotationStepDeg": 90,
+   "straddlesCentreChannel": false,
+   "insertion": "downward-plugs",
+   "notesTr": null
+  }
+ },
+ "physical": {
+  "units": "mm",
+  "frame": "right-handed, +Y up, seating plane Y = 0",
+  "boundingBox": {
+   "min": [
+    -5.15,
+    0.0,
+    -6.4
+   ],
+   "max": [
+    5.15,
+    2.57,
+    6.4
+   ]
+  },
+  "size": {
+   "x": 10.3,
+   "y": 2.57,
+   "z": 12.8
+  },
+  "nominalBody": {
+   "length": 12.8,
+   "width": 7.5,
+   "height": 2.65
+  },
+  "dimensionSource": "nominal değerler; kaynak: JEDEC MS-013 (SOIC geniş, 7.5 mm gövde)",
+  "dimensionVerification": "nominal-generic"
+ },
+ "pins": [
+  {
+   "id": "p1",
+   "number": "1",
+   "name": "~1OE",
+   "displayName": {
+    "tr": "~1OE",
+    "en": "~1OE"
+   },
+   "electricalType": "input",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_000_1",
+     "position": [
+      -4.75,
+      0.0,
+      -5.715
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "smd-pad",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [
+       0.892,
+       0.41
+      ],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p2",
+   "number": "2",
+   "name": "1A1",
+   "displayName": {
+    "tr": "1A1",
+    "en": "1A1"
+   },
+   "electricalType": "input",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_001_2",
+     "position": [
+      -4.75,
+      0.0,
+      -4.445
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "smd-pad",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [
+       0.892,
+       0.41
+      ],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p3",
+   "number": "3",
+   "name": "2Y4",
+   "displayName": {
+    "tr": "2Y4",
+    "en": "2Y4"
+   },
+   "electricalType": "tri-state",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_002_3",
+     "position": [
+      -4.75,
+      0.0,
+      -3.175
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "smd-pad",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [
+       0.892,
+       0.41
+      ],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p4",
+   "number": "4",
+   "name": "1A2",
+   "displayName": {
+    "tr": "1A2",
+    "en": "1A2"
+   },
+   "electricalType": "input",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_003_4",
+     "position": [
+      -4.75,
+      0.0,
+      -1.905
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "smd-pad",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [
+       0.892,
+       0.41
+      ],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p5",
+   "number": "5",
+   "name": "2Y3",
+   "displayName": {
+    "tr": "2Y3",
+    "en": "2Y3"
+   },
+   "electricalType": "tri-state",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_004_5",
+     "position": [
+      -4.75,
+      0.0,
+      -0.635
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "smd-pad",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [
+       0.892,
+       0.41
+      ],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p6",
+   "number": "6",
+   "name": "1A3",
+   "displayName": {
+    "tr": "1A3",
+    "en": "1A3"
+   },
+   "electricalType": "input",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_005_6",
+     "position": [
+      -4.75,
+      0.0,
+      0.635
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "smd-pad",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [
+       0.892,
+       0.41
+      ],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p7",
+   "number": "7",
+   "name": "2Y2",
+   "displayName": {
+    "tr": "2Y2",
+    "en": "2Y2"
+   },
+   "electricalType": "tri-state",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_006_7",
+     "position": [
+      -4.75,
+      0.0,
+      1.905
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "smd-pad",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [
+       0.892,
+       0.41
+      ],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p8",
+   "number": "8",
+   "name": "1A4",
+   "displayName": {
+    "tr": "1A4",
+    "en": "1A4"
+   },
+   "electricalType": "input",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_007_8",
+     "position": [
+      -4.75,
+      0.0,
+      3.175
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "smd-pad",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [
+       0.892,
+       0.41
+      ],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p9",
+   "number": "9",
+   "name": "2Y1",
+   "displayName": {
+    "tr": "2Y1",
+    "en": "2Y1"
+   },
+   "electricalType": "tri-state",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_008_9",
+     "position": [
+      -4.75,
+      0.0,
+      4.445
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "smd-pad",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [
+       0.892,
+       0.41
+      ],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p10",
+   "number": "10",
+   "name": "GND",
+   "displayName": {
+    "tr": "GND",
+    "en": "GND"
+   },
+   "electricalType": "ground",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_009_10",
+     "position": [
+      -4.75,
+      0.0,
+      5.715
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "smd-pad",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [
+       0.892,
+       0.41
+      ],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p11",
+   "number": "11",
+   "name": "2A1",
+   "displayName": {
+    "tr": "2A1",
+    "en": "2A1"
+   },
+   "electricalType": "input",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_019_11",
+     "position": [
+      4.75,
+      0.0,
+      5.715
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "smd-pad",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [
+       0.892,
+       0.41
+      ],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p12",
+   "number": "12",
+   "name": "1Y4",
+   "displayName": {
+    "tr": "1Y4",
+    "en": "1Y4"
+   },
+   "electricalType": "tri-state",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_018_12",
+     "position": [
+      4.75,
+      0.0,
+      4.445
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "smd-pad",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [
+       0.892,
+       0.41
+      ],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p13",
+   "number": "13",
+   "name": "2A2",
+   "displayName": {
+    "tr": "2A2",
+    "en": "2A2"
+   },
+   "electricalType": "input",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_017_13",
+     "position": [
+      4.75,
+      0.0,
+      3.175
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "smd-pad",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [
+       0.892,
+       0.41
+      ],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p14",
+   "number": "14",
+   "name": "1Y3",
+   "displayName": {
+    "tr": "1Y3",
+    "en": "1Y3"
+   },
+   "electricalType": "tri-state",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_016_14",
+     "position": [
+      4.75,
+      0.0,
+      1.905
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "smd-pad",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [
+       0.892,
+       0.41
+      ],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p15",
+   "number": "15",
+   "name": "2A3",
+   "displayName": {
+    "tr": "2A3",
+    "en": "2A3"
+   },
+   "electricalType": "input",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_015_15",
+     "position": [
+      4.75,
+      0.0,
+      0.635
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "smd-pad",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [
+       0.892,
+       0.41
+      ],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p16",
+   "number": "16",
+   "name": "1Y2",
+   "displayName": {
+    "tr": "1Y2",
+    "en": "1Y2"
+   },
+   "electricalType": "tri-state",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_014_16",
+     "position": [
+      4.75,
+      0.0,
+      -0.635
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "smd-pad",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [
+       0.892,
+       0.41
+      ],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p17",
+   "number": "17",
+   "name": "2A4",
+   "displayName": {
+    "tr": "2A4",
+    "en": "2A4"
+   },
+   "electricalType": "input",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_013_17",
+     "position": [
+      4.75,
+      0.0,
+      -1.905
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "smd-pad",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [
+       0.892,
+       0.41
+      ],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p18",
+   "number": "18",
+   "name": "1Y1",
+   "displayName": {
+    "tr": "1Y1",
+    "en": "1Y1"
+   },
+   "electricalType": "tri-state",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_012_18",
+     "position": [
+      4.75,
+      0.0,
+      -3.175
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "smd-pad",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [
+       0.892,
+       0.41
+      ],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p19",
+   "number": "19",
+   "name": "~2OE",
+   "displayName": {
+    "tr": "~2OE",
+    "en": "~2OE"
+   },
+   "electricalType": "input",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_011_19",
+     "position": [
+      4.75,
+      0.0,
+      -4.445
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "smd-pad",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [
+       0.892,
+       0.41
+      ],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p20",
+   "number": "20",
+   "name": "VCC",
+   "displayName": {
+    "tr": "VCC",
+    "en": "VCC"
+   },
+   "electricalType": "power-in",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_010_20",
+     "position": [
+      4.75,
+      0.0,
+      -5.715
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "smd-pad",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [
+       0.892,
+       0.41
+      ],
+      "lengthMm": null
+     }
+    }
+   ]
+  }
+ ],
+ "internalConnections": [],
+ "electrical": {
+  "parameters": [
+   {
+    "id": "vcc_min",
+    "name": {
+     "tr": "Besleme gerilimi (en az)",
+     "en": "Supply voltage (min)"
+    },
+    "unit": "V",
+    "unitSymbol": "V",
+    "valueType": "number",
+    "default": 2.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "rating",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": null
+   },
+   {
+    "id": "vcc_max",
+    "name": {
+     "tr": "Besleme gerilimi (en çok)",
+     "en": "Supply voltage (max)"
+    },
+    "unit": "V",
+    "unitSymbol": "V",
+    "valueType": "number",
+    "default": 6.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "rating",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": null
+   },
+   {
+    "id": "io_max",
+    "name": {
+     "tr": "Çıkış akımı (en çok)",
+     "en": "Output current (max)"
+    },
+    "unit": "A",
+    "unitSymbol": "A",
+    "valueType": "number",
+    "default": 0.004,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": "VCC = 4,5 V, standart çıkış"
+   },
+   {
+    "id": "t_op_min",
+    "name": {
+     "tr": "Çalışma sıcaklığı (en az)",
+     "en": "Operating temperature (min)"
+    },
+    "unit": "degC",
+    "unitSymbol": "°C",
+    "valueType": "number",
+    "default": -40.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": null
+   },
+   {
+    "id": "t_op_max",
+    "name": {
+     "tr": "Çalışma sıcaklığı (en çok)",
+     "en": "Operating temperature (max)"
+    },
+    "unit": "degC",
+    "unitSymbol": "°C",
+    "valueType": "number",
+    "default": 125.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": null
+   }
+  ],
+  "simulation": {
+   "modelRef": null,
+   "deviceHint": null,
+   "status": "not-available"
+  }
+ },
+ "schematic": {
+  "symbolRef": null,
+  "status": "generated-block"
+ },
+ "pcb": {
+  "footprintRef": "ntc.fp.soic-20w.c8c1beb6",
+  "kicadEquivalent": null,
+  "packageName": "SOIC-20W",
+  "footprintVerified": false,
+  "status": "available"
+ },
+ "assets": {
+  "model": "models/ntc.dig.74hc244.soic-20w.glb",
+  "thumbnail": "thumbnails/ntc.dig.74hc244.soic-20w.webp",
+  "metadata": "metadata/ntc.dig.74hc244.soic-20w.json",
+  "blendSource": ""
+ },
+ "materials": [
+  "epoxy_black",
+  "pin_tin",
+  "epoxy_mark",
+  "marking"
+ ],
+ "dynamicMaterials": [],
+ "interactiveParts": [],
+ "attachPoints": [],
+ "extensions": {
+  "source": {
+   "package": "notreda-labs-yeni-bilesenler-0.1.0-20261203",
+   "libraryVersion": "0.1.0",
+   "category": "digital_ic",
+   "subcategory": "buffer",
+   "family": "74HC244",
+   "geometryId": "g875a478538f072d0",
+   "template": "gullwing",
+   "technicalVerification": "pending_review"
+  },
+  "marking": [
+   "74HC244"
+  ]
+ },
+ "modelStats": {
+  "triangles": 680,
+  "vertices": 1110,
+  "meshes": 1,
+  "nodes": 21,
+  "instancedNodes": 0,
+  "materials": 4,
+  "textures": 0,
+  "glbBytes": 38416,
+  "generationSeconds": 0,
+  "exportSeconds": 0,
+  "thumbnailSeconds": 0,
+  "usesGpuInstancing": false,
+  "glbDrawCalls": 4
+ },
+ "capabilities": {
+  "visualModel": "available",
+  "physicalMetadata": "validated",
+  "electricalPins": "requires-validation",
+  "simulationModel": "not-applicable",
+  "schematicSymbol": "not-available",
+  "pcbFootprint": "available"
+ },
+ "validation": {
+  "status": "validated",
+  "pinMappingSource": "requires-validation",
+  "checks": {
+   "sourceGeometryValidation": {
+    "ok": true,
+    "detail": "automatic geometry validation of the source package"
+   },
+   "anchorPositions": {
+    "ok": true,
+    "detail": "every pin anchor of the GLB within 0.02 mm of the metadata position"
+   },
+   "glbContainer": {
+    "ok": true
+   },
+   "noTextures": {
+    "ok": true
+   }
+  },
+  "validatedAt": "2026-12-02T23:41:44Z",
+  "validatorVersion": "import_expansion 1.0.0"
+ },
+ "notes": {
+  "tr": [
+   "Teknik veriler (pin adları, anma değerleri, ölçüler) atıf yapılan belgelere dayanılarak derlenmiştir; üretici belgesiyle karşılaştırılarak doğrulanmamıştır."
+  ]
+ },
+ "references": [
+  {
+   "title": "74HC244; 74HCT244 data sheet",
+   "publisher": "Nexperia",
+   "url": "https://assets.nexperia.com/documents/data-sheet/74HC_HCT244.pdf",
+   "document": "74HC_HCT244",
+   "usedFor": [
+    "pinout",
+    "ratings",
+    "package"
+   ],
+   "verification": "engineering-knowledge",
+   "accessed": "",
+   "redistributed": false
+  },
+  {
+   "title": "Standard for description of 54/74HCXXXX and 54/74HCTXXXX high-speed CMOS devices",
+   "publisher": "JEDEC",
+   "url": null,
+   "document": "JESD7A",
+   "usedFor": [
+    "package"
+   ],
+   "verification": "engineering-knowledge",
+   "accessed": "",
+   "redistributed": false
+  }
+ ],
+ "provenance": {
+  "geometry": "Bu proje için üretilmiş özgün parametrik model (şablon: gullwing)",
+  "data": "Belirtilen üretici belgeleri ve standartlardan yapay zekâ destekli derleme",
+  "authoring": "ai_assisted",
+  "generator": "notreda_gen",
+  "sourcePackage": "notreda-labs-yeni-bilesenler-0.1.0-20261203",
+  "license": {
+   "model_3d": "Özgün geometri; üçüncü taraf CAD verisi kullanılmamıştır. Hak sahibi: proje sahibi.",
+   "metadata": "Olgusal teknik veriler; atıf yapılan belgeler yayıncılarına aittir.",
+   "generator": "GPL-3.0-or-later (Blender bpy betikleri)",
+   "trademarks": "Üretici adları ve parça numaraları yalnızca tanımlama amacıyla kullanılır."
+  },
+  "thirdPartyAssets": []
+ }
+}

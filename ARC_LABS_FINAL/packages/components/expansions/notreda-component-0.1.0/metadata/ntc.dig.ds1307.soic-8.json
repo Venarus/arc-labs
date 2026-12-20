@@ -1,0 +1,567 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "ntc.dig.ds1307.soic-8",
+ "typeNumber": 1639,
+ "category": "digital-ic",
+ "classification": {
+  "contractCategory": "integrated-circuits",
+  "group": {
+   "id": "real-time-clock-ics",
+   "names": {
+    "tr": "Gerçek Zaman Saati Entegreleri",
+    "en": "Real-Time Clock ICs"
+   }
+  }
+ },
+ "names": {
+  "tr": "DS1307 I2C gerçek zaman saati (RTC), SOIC-8",
+  "en": "DS1307 I2C real-time clock (RTC), SOIC-8"
+ },
+ "description": {
+  "tr": "DS1307 I2C gerçek zaman saati (RTC), SOIC-8. Kılıf/yapı: 8 bacaklı yüzey montaj SOIC kılıf, 1,27 mm bacak aralığı, 3,9 mm gövde genişliği. Başlıca değerler: Besleme gerilimi (en az) 4,5 V; Besleme gerilimi (en çok) 5,5 V; Frekans 32,768 kHz (harici kristal); I2C saat frekansı (en çok) 100 kHz.",
+  "en": "DS1307 I2C real-time clock (RTC), SOIC-8. Package: SOIC-8. Key values: Supply voltage (min) 4,5 V; Supply voltage (max) 5,5 V; Frequency 32,768 kHz; I2C clock frequency (max) 100 kHz."
+ },
+ "keywords": [
+  "ds1307",
+  "ds1307z+",
+  "soic-8",
+  "analog devices (maxim integrated)",
+  "rtc",
+  "gerçek zaman saati entegreleri"
+ ],
+ "referenceDesignatorPrefix": "U",
+ "variant": {
+  "package": "SOIC-8",
+  "manufacturer": "Analog Devices (Maxim Integrated)",
+  "partNumber": "DS1307Z+"
+ },
+ "mounting": {
+  "type": "smd",
+  "breadboardCompatible": false,
+  "pinPitchMm": null,
+  "rowSpacingMm": null,
+  "placement": {
+   "hosts": [
+    "pcb"
+   ],
+   "snap": "none",
+   "rotationStepDeg": 90,
+   "straddlesCentreChannel": false,
+   "insertion": "downward-plugs",
+   "notesTr": null
+  }
+ },
+ "physical": {
+  "units": "mm",
+  "frame": "right-handed, +Y up, seating plane Y = 0",
+  "boundingBox": {
+   "min": [
+    -3.0,
+    0.0,
+    -2.45
+   ],
+   "max": [
+    3.0,
+    1.67,
+    2.45
+   ]
+  },
+  "size": {
+   "x": 6.0,
+   "y": 1.67,
+   "z": 4.9
+  },
+  "nominalBody": {
+   "length": 4.9,
+   "width": 3.9,
+   "height": 1.75
+  },
+  "dimensionSource": "nominal değerler; kaynak: JEDEC MS-012 (SOIC, 3.9 mm gövde)",
+  "dimensionVerification": "nominal-generic"
+ },
+ "pins": [
+  {
+   "id": "p1",
+   "number": "1",
+   "name": "X1",
+   "displayName": {
+    "tr": "X1",
+    "en": "X1"
+   },
+   "electricalType": "input",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_000_1",
+     "position": [
+      -2.685,
+      0.0,
+      -1.905
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "smd-pad",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [
+       0.702,
+       0.41
+      ],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p2",
+   "number": "2",
+   "name": "X2",
+   "displayName": {
+    "tr": "X2",
+    "en": "X2"
+   },
+   "electricalType": "output",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_001_2",
+     "position": [
+      -2.685,
+      0.0,
+      -0.635
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "smd-pad",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [
+       0.702,
+       0.41
+      ],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p3",
+   "number": "3",
+   "name": "VBAT",
+   "displayName": {
+    "tr": "VBAT",
+    "en": "VBAT"
+   },
+   "electricalType": "power-in",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_002_3",
+     "position": [
+      -2.685,
+      0.0,
+      0.635
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "smd-pad",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [
+       0.702,
+       0.41
+      ],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p4",
+   "number": "4",
+   "name": "GND",
+   "displayName": {
+    "tr": "GND",
+    "en": "GND"
+   },
+   "electricalType": "ground",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_003_4",
+     "position": [
+      -2.685,
+      0.0,
+      1.905
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "smd-pad",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [
+       0.702,
+       0.41
+      ],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p5",
+   "number": "5",
+   "name": "SDA",
+   "displayName": {
+    "tr": "SDA",
+    "en": "SDA"
+   },
+   "electricalType": "bidirectional",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_007_5",
+     "position": [
+      2.685,
+      0.0,
+      1.905
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "smd-pad",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [
+       0.702,
+       0.41
+      ],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p6",
+   "number": "6",
+   "name": "SCL",
+   "displayName": {
+    "tr": "SCL",
+    "en": "SCL"
+   },
+   "electricalType": "input",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_006_6",
+     "position": [
+      2.685,
+      0.0,
+      0.635
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "smd-pad",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [
+       0.702,
+       0.41
+      ],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p7",
+   "number": "7",
+   "name": "SQW/OUT",
+   "displayName": {
+    "tr": "SQW/OUT",
+    "en": "SQW/OUT"
+   },
+   "electricalType": "open-drain",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_005_7",
+     "position": [
+      2.685,
+      0.0,
+      -0.635
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "smd-pad",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [
+       0.702,
+       0.41
+      ],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p8",
+   "number": "8",
+   "name": "VCC",
+   "displayName": {
+    "tr": "VCC",
+    "en": "VCC"
+   },
+   "electricalType": "power-in",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_004_8",
+     "position": [
+      2.685,
+      0.0,
+      -1.905
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "smd-pad",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [
+       0.702,
+       0.41
+      ],
+      "lengthMm": null
+     }
+    }
+   ]
+  }
+ ],
+ "internalConnections": [],
+ "electrical": {
+  "parameters": [
+   {
+    "id": "vcc_min",
+    "name": {
+     "tr": "Besleme gerilimi (en az)",
+     "en": "Supply voltage (min)"
+    },
+    "unit": "V",
+    "unitSymbol": "V",
+    "valueType": "number",
+    "default": 4.5,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "rating",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": null
+   },
+   {
+    "id": "vcc_max",
+    "name": {
+     "tr": "Besleme gerilimi (en çok)",
+     "en": "Supply voltage (max)"
+    },
+    "unit": "V",
+    "unitSymbol": "V",
+    "valueType": "number",
+    "default": 5.5,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "rating",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": null
+   },
+   {
+    "id": "frequency",
+    "name": {
+     "tr": "Frekans",
+     "en": "Frequency"
+    },
+    "unit": "Hz",
+    "unitSymbol": "Hz",
+    "valueType": "number",
+    "default": 32768.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": "harici kristal"
+   },
+   {
+    "id": "i2c_clock",
+    "name": {
+     "tr": "I2C saat frekansı (en çok)",
+     "en": "I2C clock frequency (max)"
+    },
+    "unit": "Hz",
+    "unitSymbol": "Hz",
+    "valueType": "number",
+    "default": 100000.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": null
+   }
+  ],
+  "simulation": {
+   "modelRef": null,
+   "deviceHint": null,
+   "status": "not-available"
+  }
+ },
+ "schematic": {
+  "symbolRef": null,
+  "status": "generated-block"
+ },
+ "pcb": {
+  "footprintRef": "soic8",
+  "kicadEquivalent": null,
+  "packageName": "SOIC-8",
+  "footprintVerified": true,
+  "status": "available"
+ },
+ "assets": {
+  "model": "models/ntc.dig.ds1307.soic-8.glb",
+  "thumbnail": "thumbnails/ntc.dig.ds1307.soic-8.webp",
+  "metadata": "metadata/ntc.dig.ds1307.soic-8.json",
+  "blendSource": ""
+ },
+ "materials": [
+  "epoxy_black",
+  "pin_tin",
+  "epoxy_mark",
+  "marking"
+ ],
+ "dynamicMaterials": [],
+ "interactiveParts": [],
+ "attachPoints": [],
+ "extensions": {
+  "source": {
+   "package": "notreda-labs-yeni-bilesenler-0.1.0-20261203",
+   "libraryVersion": "0.1.0",
+   "category": "digital_ic",
+   "subcategory": "rtc",
+   "family": "DS1307",
+   "geometryId": "gb0df27dea96e1690",
+   "template": "gullwing",
+   "technicalVerification": "pending_review"
+  },
+  "marking": [
+   "DS1307Z+"
+  ]
+ },
+ "modelStats": {
+  "triangles": 349,
+  "vertices": 543,
+  "meshes": 1,
+  "nodes": 9,
+  "instancedNodes": 0,
+  "materials": 4,
+  "textures": 0,
+  "glbBytes": 20416,
+  "generationSeconds": 0,
+  "exportSeconds": 0,
+  "thumbnailSeconds": 0,
+  "usesGpuInstancing": false,
+  "glbDrawCalls": 4
+ },
+ "capabilities": {
+  "visualModel": "available",
+  "physicalMetadata": "validated",
+  "electricalPins": "requires-validation",
+  "simulationModel": "not-applicable",
+  "schematicSymbol": "not-available",
+  "pcbFootprint": "available"
+ },
+ "validation": {
+  "status": "validated",
+  "pinMappingSource": "requires-validation",
+  "checks": {
+   "sourceGeometryValidation": {
+    "ok": true,
+    "detail": "automatic geometry validation of the source package"
+   },
+   "anchorPositions": {
+    "ok": true,
+    "detail": "every pin anchor of the GLB within 0.02 mm of the metadata position"
+   },
+   "glbContainer": {
+    "ok": true
+   },
+   "noTextures": {
+    "ok": true
+   }
+  },
+  "validatedAt": "2026-12-02T23:43:47Z",
+  "validatorVersion": "import_expansion 1.0.0"
+ },
+ "notes": {
+  "tr": [
+   "Teknik veriler (pin adları, anma değerleri, ölçüler) atıf yapılan belgelere dayanılarak derlenmiştir; üretici belgesiyle karşılaştırılarak doğrulanmamıştır."
+  ]
+ },
+ "references": [
+  {
+   "title": "DS1307 data sheet",
+   "publisher": "Analog Devices (Maxim Integrated)",
+   "url": null,
+   "document": null,
+   "usedFor": [
+    "pinout",
+    "ratings",
+    "package"
+   ],
+   "verification": "engineering-knowledge",
+   "accessed": "",
+   "redistributed": false
+  }
+ ],
+ "provenance": {
+  "geometry": "Bu proje için üretilmiş özgün parametrik model (şablon: gullwing)",
+  "data": "Belirtilen üretici belgeleri ve standartlardan yapay zekâ destekli derleme",
+  "authoring": "ai_assisted",
+  "generator": "notreda_gen",
+  "sourcePackage": "notreda-labs-yeni-bilesenler-0.1.0-20261203",
+  "license": {
+   "model_3d": "Özgün geometri; üçüncü taraf CAD verisi kullanılmamıştır. Hak sahibi: proje sahibi.",
+   "metadata": "Olgusal teknik veriler; atıf yapılan belgeler yayıncılarına aittir.",
+   "generator": "GPL-3.0-or-later (Blender bpy betikleri)",
+   "trademarks": "Üretici adları ve parça numaraları yalnızca tanımlama amacıyla kullanılır."
+  },
+  "thirdPartyAssets": []
+ }
+}

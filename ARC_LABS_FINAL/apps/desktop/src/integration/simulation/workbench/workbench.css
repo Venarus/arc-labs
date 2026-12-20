@@ -1,0 +1,774 @@
+/*
+ * Simulation workspace: analysis settings, results and virtual instruments.
+ * Uses the design tokens of the application (styles/tokens.css).
+ */
+.nl-sim-workbench {
+  display: grid;
+  grid-template-columns: 286px minmax(0, 1fr);
+  height: 100%;
+  min-height: 0;
+  background: var(--nl-bg-1);
+  color: var(--nl-fg-1);
+  font-size: var(--nl-text);
+}
+
+.nl-sim-sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-height: 0;
+  padding: 10px 12px 12px;
+  overflow-y: auto;
+  border-right: 1px solid var(--nl-line-2);
+}
+
+/* The column scrolls when it is too short; its rows are never squeezed to make room (a field
+   with its control on a second line would be pressed onto its own label). */
+.nl-sim-sidebar > * {
+  flex-shrink: 0;
+}
+
+.nl-sim-sidebar h3 {
+  margin: 0 0 2px;
+  font-size: var(--nl-text-small);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--nl-fg-2);
+}
+
+.nl-sim-field {
+  display: grid;
+  grid-template-columns: 112px minmax(0, 1fr);
+  align-items: center;
+  gap: 8px;
+  min-height: 26px;
+}
+
+.nl-sim-field__label {
+  overflow: hidden;
+  color: var(--nl-fg-2);
+  font-size: var(--nl-text-small);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.nl-sim-field__control {
+  min-width: 0;
+}
+
+.nl-sim-field__control > .nl-input,
+.nl-sim-field__control > .nl-select {
+  width: 100%;
+}
+
+.nl-sim-pin {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto auto;
+  gap: 4px;
+  align-items: center;
+}
+
+.nl-sim-pin .nl-select {
+  min-width: 0;
+}
+
+/* In the narrow analysis column a pin picker gets a line of its own under its label:
+   beside the label its two lists would be too narrow to read. */
+/* In the narrow sidebar a label stands above its control: side by side the control would be
+   too narrow for "Geçici durum (zaman)" or for the name of a pin. */
+.nl-sim-sidebar .nl-sim-field {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 3px;
+}
+
+.nl-sim-note {
+  margin: 0;
+  color: var(--nl-fg-2);
+  font-size: var(--nl-text-small);
+  line-height: 1.45;
+}
+
+.nl-sim-warn {
+  color: var(--nl-warn);
+}
+
+.nl-sim-dim {
+  color: var(--nl-fg-2);
+}
+
+.nl-sim-run {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  gap: 6px;
+  margin-top: 6px;
+}
+
+.nl-sim-status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 22px;
+}
+
+.nl-sim-status__time {
+  font-family: var(--nl-font-mono);
+  font-size: var(--nl-text-small);
+  color: var(--nl-fg-1);
+}
+
+.nl-sim-progress {
+  position: relative;
+  height: 3px;
+  overflow: hidden;
+  border-radius: 2px;
+  background: var(--nl-bg-3);
+}
+
+.nl-sim-progress > i {
+  display: block;
+  height: 100%;
+  background: var(--nl-accent);
+  transition: width 120ms linear;
+}
+
+.nl-sim-progress.is-indeterminate > i {
+  width: 30%;
+  animation: nl-sim-slide 1.4s ease-in-out infinite;
+}
+
+@keyframes nl-sim-slide {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(340%);
+  }
+}
+
+.nl-sim-display {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin-top: auto;
+  padding-top: 8px;
+  border-top: 1px solid var(--nl-line-1);
+}
+
+.nl-sim-main {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  /* The layout of the instruments follows the width of the workbench itself, not of the window:
+     with the side panels of the application open the workbench is much narrower than the window. */
+  container: nl-sim-main / inline-size;
+}
+
+/* The strip of tabs with an arrow on each side where tabs are hidden. */
+.nl-sim-tabstrip {
+  display: flex;
+  flex: none;
+  align-items: stretch;
+  min-width: 0;
+  border-bottom: 1px solid var(--nl-line-2);
+}
+
+.nl-sim-tabstrip__more {
+  display: grid;
+  flex: none;
+  width: 26px;
+  padding: 0;
+  place-items: center;
+  border: 0;
+  background: var(--nl-bg-2);
+  color: var(--nl-fg-1);
+  cursor: pointer;
+}
+
+.nl-sim-tabstrip__more:hover:not(:disabled) {
+  background: var(--nl-bg-3, var(--nl-bg-2));
+  color: var(--nl-accent);
+}
+
+/* Nothing is hidden on this side: the arrow keeps its place, so the tabs do not jump, but it is dim. */
+.nl-sim-tabstrip__more:disabled {
+  color: var(--nl-fg-3);
+  opacity: 0.45;
+  cursor: default;
+}
+
+.nl-sim-tabstrip__more:focus-visible {
+  outline: 1px solid var(--nl-accent);
+  outline-offset: -1px;
+}
+
+.nl-sim-tabs {
+  display: flex;
+  flex: 1 1 auto;
+  gap: 2px;
+  min-width: 0;
+  padding: 0 8px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.nl-sim-tabs::-webkit-scrollbar {
+  display: none;
+}
+
+.nl-sim-tabs > button {
+  flex: none;
+  height: 32px;
+  padding: 0 10px;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: none;
+  color: var(--nl-fg-2);
+  font: inherit;
+  cursor: pointer;
+}
+
+.nl-sim-tabs > button:hover {
+  color: var(--nl-fg-0);
+}
+
+.nl-sim-tabs > button.is-active {
+  border-bottom-color: var(--nl-accent);
+  color: var(--nl-fg-0);
+}
+
+.nl-sim-banner {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  border-bottom: 1px solid var(--nl-line-2);
+  background: rgba(209, 165, 72, 0.08);
+  color: var(--nl-warn);
+  font-size: var(--nl-text-small);
+}
+
+.nl-sim-banner > svg {
+  flex: none;
+}
+
+.nl-sim-banner[data-tone='error'] {
+  align-items: flex-start;
+  background: rgba(217, 105, 95, 0.1);
+  color: var(--nl-err);
+  line-height: 1.45;
+}
+
+.nl-sim-banner[data-tone='error'] > span {
+  min-width: 0;
+  color: var(--nl-fg-0);
+  overflow-wrap: anywhere;
+}
+
+.nl-sim-banner[data-tone='error'] strong {
+  color: var(--nl-err);
+  font-weight: 600;
+}
+
+.nl-sim-panel {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+}
+
+.nl-sim-panel h4 {
+  margin: 10px 0 6px;
+  color: var(--nl-fg-2);
+  font-size: var(--nl-text-small);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+/* Results ------------------------------------------------------------------------------ */
+.nl-sim-results {
+  padding: 4px 12px 12px;
+}
+
+.nl-sim-results__tables {
+  display: grid;
+  grid-template-columns: minmax(180px, 240px) minmax(0, 1fr);
+  gap: 16px;
+  align-items: start;
+}
+
+.nl-sim-results__tables > section {
+  min-width: 0;
+}
+
+.nl-sim-table td,
+.nl-sim-table th {
+  white-space: nowrap;
+}
+
+/* The state of a part ("Yanıyor · Parlaklık %63") may take two lines; it never pushes the table out of the panel. */
+.nl-sim-table td:last-child {
+  white-space: normal;
+}
+
+/* The name takes what the other columns leave and is cut with an ellipsis (its full text is the
+   tooltip): `max-width: 0` is what lets a table cell become narrower than its text. */
+.nl-sim-name {
+  width: 36%;
+  max-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.nl-sim-table {
+  width: 100%;
+}
+
+.nl-sim-table tbody tr {
+  cursor: default;
+}
+
+.nl-sim-num {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.nl-sim-diagnostics {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nl-sim-diagnostics li {
+  display: grid;
+  grid-template-columns: 16px minmax(0, 1fr) auto;
+  gap: 8px;
+  align-items: start;
+  padding: 4px 6px;
+  border-radius: var(--nl-radius);
+  line-height: 1.4;
+}
+
+.nl-sim-diagnostics li:hover {
+  background: var(--nl-bg-2);
+}
+
+.nl-sim-diagnostics li[data-severity='error'] svg {
+  color: var(--nl-err);
+}
+
+.nl-sim-diagnostics li[data-severity='warning'] svg {
+  color: var(--nl-warn);
+}
+
+.nl-sim-diagnostics li[data-severity='info'] svg {
+  color: var(--nl-info);
+}
+
+.nl-sim-diagnostics code {
+  color: var(--nl-fg-3);
+  font-family: var(--nl-font-mono);
+  font-size: var(--nl-text-caption);
+}
+
+/* Plot --------------------------------------------------------------------------------- */
+.nl-sim-plotpanel {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 220px;
+  padding: 8px 12px 10px;
+  gap: 6px;
+}
+
+.nl-sim-signals {
+  display: flex;
+  flex: none;
+  flex-wrap: wrap;
+  gap: 4px;
+  max-height: 54px;
+  overflow-y: auto;
+}
+
+.nl-sim-signal {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 22px;
+  padding: 0 8px;
+  border: 1px solid var(--nl-line-2);
+  border-radius: 11px;
+  background: none;
+  color: var(--nl-fg-2);
+  font: inherit;
+  font-family: var(--nl-font-mono);
+  font-size: var(--nl-text-caption);
+  cursor: pointer;
+}
+
+.nl-sim-signal > i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  opacity: 0.35;
+}
+
+.nl-sim-signal.is-active {
+  border-color: var(--nl-line-3);
+  background: var(--nl-bg-2);
+  color: var(--nl-fg-0);
+}
+
+.nl-sim-signal.is-active > i {
+  opacity: 1;
+}
+
+.nl-sim-plots {
+  display: grid;
+  flex: 1;
+  grid-template-rows: minmax(0, 1fr);
+  gap: 6px;
+  min-height: 0;
+}
+
+.nl-sim-plots--two {
+  grid-template-rows: minmax(0, 1.2fr) minmax(0, 1fr);
+}
+
+.nl-sim-plots__cell {
+  position: relative;
+  min-height: 0;
+}
+
+.nl-sim-plots__title {
+  position: absolute;
+  top: 12px;
+  right: 22px;
+  z-index: 1;
+  color: var(--nl-fg-2);
+  font-size: var(--nl-text-caption);
+  pointer-events: none;
+}
+
+.nl-sim-plot {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 90px;
+  overflow: hidden;
+}
+
+.nl-sim-plot > canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+}
+
+.nl-sim-plot__cursor {
+  position: absolute;
+  top: 10px;
+  bottom: 24px;
+  width: 1px;
+  background: var(--nl-fg-3);
+  pointer-events: none;
+}
+
+.nl-sim-plot__readout {
+  position: absolute;
+  top: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 5px 8px;
+  border: 1px solid var(--nl-line-3);
+  border-radius: var(--nl-radius);
+  background: rgba(17, 17, 19, 0.94);
+  color: var(--nl-fg-1);
+  font-family: var(--nl-font-mono);
+  font-size: var(--nl-text-caption);
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.nl-sim-plot__readout strong {
+  color: var(--nl-fg-0);
+  font-weight: 500;
+}
+
+.nl-sim-plot__readout i {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  margin-right: 6px;
+  border-radius: 50%;
+}
+
+/* Controls ----------------------------------------------------------------------------- */
+.nl-sim-controls {
+  padding: 10px 12px;
+}
+
+.nl-sim-controls__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.nl-sim-control {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 8px 10px;
+  border: 1px solid var(--nl-line-2);
+  border-radius: var(--nl-radius-large);
+  background: var(--nl-bg-0);
+}
+
+.nl-sim-control__title {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  color: var(--nl-fg-1);
+}
+
+.nl-sim-control__title em {
+  color: var(--nl-fg-0);
+  font-family: var(--nl-font-mono);
+  font-style: normal;
+}
+
+.nl-sim-control input[type='range'] {
+  width: 100%;
+  accent-color: var(--nl-accent);
+}
+
+/* Instruments -------------------------------------------------------------------------- */
+.nl-sim-instrument {
+  display: grid;
+  grid-template-columns: minmax(300px, 380px) minmax(0, 1fr);
+  gap: 14px;
+  height: 100%;
+  min-height: 0;
+  padding: 10px 12px;
+}
+
+.nl-sim-instrument__settings {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-height: 0;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+.nl-sim-instrument__display {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+  min-height: 0;
+  overflow-y: auto;
+}
+
+.nl-sim-actions {
+  display: flex;
+  gap: 6px;
+  margin: 2px 0;
+}
+
+.nl-sim-lcd {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  max-width: 420px;
+  padding: 12px 16px;
+  border: 1px solid var(--nl-line-3);
+  border-radius: var(--nl-radius-large);
+  background: #0e1110;
+}
+
+.nl-sim-lcd__mode,
+.nl-sim-lcd__probes {
+  color: var(--nl-fg-2);
+  font-size: var(--nl-text-small);
+}
+
+.nl-sim-lcd__value {
+  color: #d8f0df;
+  font-family: var(--nl-font-mono);
+  font-size: 30px;
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: 0.01em;
+}
+
+.nl-sim-lcd__value--second {
+  font-size: 22px;
+}
+
+.nl-sim-facts {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  margin: 0;
+  padding: 0;
+  color: var(--nl-fg-1);
+  font-size: var(--nl-text-small);
+  list-style: none;
+}
+
+.nl-sim-screen {
+  flex: 1;
+  min-height: 170px;
+  border: 1px solid var(--nl-line-3);
+  border-radius: var(--nl-radius-large);
+  background: #0a0c0c;
+}
+
+.nl-sim-channel {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 6px 8px;
+  border: 1px solid var(--nl-line-1);
+  border-radius: var(--nl-radius);
+}
+
+.nl-sim-channel__tag {
+  font-family: var(--nl-font-mono);
+  font-size: var(--nl-text-small);
+  font-weight: 600;
+}
+
+.nl-sim-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nl-sim-chips li {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding-left: 8px;
+  border: 1px solid var(--nl-line-2);
+  border-radius: 12px;
+  font-family: var(--nl-font-mono);
+  font-size: var(--nl-text-small);
+}
+
+.nl-sim-chips li > i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+.nl-sim-logic {
+  width: 100%;
+  border: 1px solid var(--nl-line-3);
+  border-radius: var(--nl-radius-large);
+  background: #0a0c0c;
+}
+
+.nl-sim-logic > canvas {
+  display: block;
+}
+
+/* Microcontroller ---------------------------------------------------------------------- */
+.nl-sim-mcu {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 10px 12px;
+}
+
+.nl-sim-board {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 10px 12px;
+  border: 1px solid var(--nl-line-2);
+  border-radius: var(--nl-radius-large);
+  background: var(--nl-bg-0);
+}
+
+.nl-sim-board__title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.nl-sim-board__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.nl-sim-board__firmware {
+  min-width: 200px;
+  font-family: var(--nl-font-mono);
+  font-size: var(--nl-text-small);
+}
+
+.nl-sim-file {
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.nl-sim-file input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+@media (max-width: 1100px) {
+  .nl-sim-workbench {
+    grid-template-columns: 240px minmax(0, 1fr);
+  }
+}
+
+/* A narrow workbench: the screen of the instrument comes first, in full width, and its settings
+   follow below; the panel scrolls as a whole. Side by side the screen would be a thumbnail. */
+@container nl-sim-main (max-width: 780px) {
+  .nl-sim-instrument {
+    grid-template-columns: minmax(0, 1fr);
+    grid-auto-rows: max-content;
+    height: auto;
+  }
+
+  .nl-sim-instrument__display {
+    order: -1;
+    overflow-y: visible;
+  }
+
+  .nl-sim-instrument__settings {
+    overflow-y: visible;
+    padding-right: 0;
+  }
+
+  .nl-sim-screen {
+    flex: none;
+    height: 210px;
+  }
+
+}
+
+/* The two result tables side by side need a wide workbench; below that the nets come first, then the parts. */
+@container nl-sim-main (max-width: 980px) {
+  .nl-sim-results__tables {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 4px;
+  }
+}

@@ -1,0 +1,247 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "opamp-inverting",
+  "title": "İşlemsel yükselteç (eviren yükselteç)",
+  "description": "LM741, ±12 V besleme, Rgiriş = 1 kΩ, Rgeri = 10 kΩ: kazanç −10. Giriş 0,5 V → çıkış −5 V.",
+  "category": "dc",
+  "project": {
+    "schemaVersion": "1.0.0",
+    "id": "ex-opamp-inverting",
+    "name": "Eviren yükselteç",
+    "revision": 1,
+    "components": [
+      {
+        "id": "VP",
+        "definitionId": "dc-voltage-source",
+        "reference": "VP",
+        "parameters": {
+          "voltage": 12
+        }
+      },
+      {
+        "id": "VN",
+        "definitionId": "dc-voltage-source",
+        "reference": "VN",
+        "parameters": {
+          "voltage": 12
+        }
+      },
+      {
+        "id": "VIN",
+        "definitionId": "dc-voltage-source",
+        "reference": "VIN",
+        "parameters": {
+          "voltage": 0.5
+        }
+      },
+      {
+        "id": "RIN",
+        "definitionId": "resistor",
+        "reference": "RIN",
+        "parameters": {
+          "resistance": 1000
+        }
+      },
+      {
+        "id": "RF",
+        "definitionId": "resistor",
+        "reference": "RF",
+        "parameters": {
+          "resistance": 10000
+        }
+      },
+      {
+        "id": "U1",
+        "definitionId": "lm741",
+        "reference": "U1",
+        "parameters": {}
+      },
+      {
+        "id": "GND",
+        "definitionId": "ground",
+        "reference": "GND",
+        "parameters": {}
+      }
+    ],
+    "nets": [
+      {
+        "id": "vp",
+        "pins": [
+          {
+            "componentId": "VP",
+            "pinId": "pos"
+          },
+          {
+            "componentId": "U1",
+            "pinId": "v+"
+          }
+        ]
+      },
+      {
+        "id": "vn",
+        "pins": [
+          {
+            "componentId": "VN",
+            "pinId": "neg"
+          },
+          {
+            "componentId": "U1",
+            "pinId": "v-"
+          }
+        ]
+      },
+      {
+        "id": "in",
+        "pins": [
+          {
+            "componentId": "VIN",
+            "pinId": "pos"
+          },
+          {
+            "componentId": "RIN",
+            "pinId": "a"
+          }
+        ]
+      },
+      {
+        "id": "inv",
+        "pins": [
+          {
+            "componentId": "RIN",
+            "pinId": "b"
+          },
+          {
+            "componentId": "RF",
+            "pinId": "a"
+          },
+          {
+            "componentId": "U1",
+            "pinId": "in1-"
+          }
+        ]
+      },
+      {
+        "id": "out",
+        "pins": [
+          {
+            "componentId": "RF",
+            "pinId": "b"
+          },
+          {
+            "componentId": "U1",
+            "pinId": "out1"
+          }
+        ]
+      },
+      {
+        "id": "gnd",
+        "pins": [
+          {
+            "componentId": "GND",
+            "pinId": "gnd"
+          },
+          {
+            "componentId": "VP",
+            "pinId": "neg"
+          },
+          {
+            "componentId": "VN",
+            "pinId": "pos"
+          },
+          {
+            "componentId": "VIN",
+            "pinId": "neg"
+          },
+          {
+            "componentId": "U1",
+            "pinId": "in1+"
+          }
+        ],
+        "role": "ground"
+      }
+    ],
+    "wires": [],
+    "schematic": null,
+    "pcb": null,
+    "settings": {}
+  },
+  "request": {
+    "schemaVersion": "1.0.0",
+    "analysis": {
+      "type": "dc"
+    }
+  },
+  "expected": [
+    {
+      "name": "Çıkış gerilimi",
+      "unit": "V",
+      "value": -5,
+      "source": "Vçıkış = −(Rgeri/Rgiriş)·Vgiriş (ideal işlemsel yükselteç)",
+      "tolerance": 0.0005,
+      "toleranceKind": "relative"
+    },
+    {
+      "name": "Eviren giriş (sanal toprak)",
+      "unit": "V",
+      "value": 0,
+      "source": "V(−) ≈ V(+) = 0",
+      "tolerance": 0.001,
+      "toleranceKind": "absolute"
+    },
+    {
+      "name": "Giriş direncinden geçen akım",
+      "unit": "A",
+      "value": 0.0005,
+      "source": "Vgiriş/Rgiriş",
+      "tolerance": 0.0005,
+      "toleranceKind": "relative"
+    }
+  ],
+  "actual": {
+    "status": "completed",
+    "analysis": "dc",
+    "simulationTime": 0,
+    "checks": [
+      {
+        "name": "Çıkış gerilimi",
+        "value": -4.999722952557227,
+        "absoluteError": 0.00027704744277290416,
+        "relativeError": 0.000055409488554580835,
+        "passed": true
+      },
+      {
+        "name": "Eviren giriş (sanal toprak)",
+        "value": 0.00002518613116113636,
+        "absoluteError": 0.00002518613116113636,
+        "relativeError": 0.00002518613116113636,
+        "passed": true
+      },
+      {
+        "name": "Giriş direncinden geçen akım",
+        "value": 0.0004999748138688389,
+        "absoluteError": 2.5186131161116648e-8,
+        "relativeError": 0.000050372262322233297,
+        "passed": true
+      }
+    ],
+    "convergence": {
+      "converged": true,
+      "method": "newton",
+      "solver": "dense",
+      "unknowns": 12,
+      "iterations": 8,
+      "acceptedSteps": null,
+      "rejectedSteps": null
+    },
+    "diagnostics": []
+  },
+  "validation": {
+    "status": "doğrulandı",
+    "passedChecks": 3,
+    "totalChecks": 3
+  },
+  "limitations": [
+    "İşlemsel yükselteç davranışsal makro modeldir (sonlu kazanç, tek kutup, çıkış sınırlama); ideal formülden sapma ≈ (1 + Rgeri/Rgiriş)/A mertebesindedir.",
+    "Giriş kaydırma gerilimi varsayılan olarak 0 alınır; LM741 üretici modeli değildir."
+  ]
+}

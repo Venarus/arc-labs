@@ -1,0 +1,190 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "rl-circuit",
+  "title": "RL devresi (basamak yanıtı)",
+  "description": "5 V basamak, R = 100 Ω, L = 10 mH (τ = L/R = 100 µs). Bobin akımı başlangıçta sıfır.",
+  "category": "transient",
+  "project": {
+    "schemaVersion": "1.0.0",
+    "id": "ex-rl-circuit",
+    "name": "RL devresi",
+    "revision": 1,
+    "components": [
+      {
+        "id": "V1",
+        "definitionId": "dc-voltage-source",
+        "reference": "V1",
+        "parameters": {
+          "voltage": 5
+        }
+      },
+      {
+        "id": "R1",
+        "definitionId": "resistor",
+        "reference": "R1",
+        "parameters": {
+          "resistance": 100
+        }
+      },
+      {
+        "id": "L1",
+        "definitionId": "inductor",
+        "reference": "L1",
+        "parameters": {
+          "inductance": 0.01,
+          "initialCurrent": 0
+        }
+      },
+      {
+        "id": "GND",
+        "definitionId": "ground",
+        "reference": "GND",
+        "parameters": {}
+      }
+    ],
+    "nets": [
+      {
+        "id": "in",
+        "pins": [
+          {
+            "componentId": "V1",
+            "pinId": "pos"
+          },
+          {
+            "componentId": "R1",
+            "pinId": "a"
+          }
+        ]
+      },
+      {
+        "id": "out",
+        "pins": [
+          {
+            "componentId": "R1",
+            "pinId": "b"
+          },
+          {
+            "componentId": "L1",
+            "pinId": "a"
+          }
+        ]
+      },
+      {
+        "id": "gnd",
+        "pins": [
+          {
+            "componentId": "GND",
+            "pinId": "gnd"
+          },
+          {
+            "componentId": "V1",
+            "pinId": "neg"
+          },
+          {
+            "componentId": "L1",
+            "pinId": "b"
+          }
+        ],
+        "role": "ground"
+      }
+    ],
+    "wires": [],
+    "schematic": null,
+    "pcb": null,
+    "settings": {}
+  },
+  "request": {
+    "schemaVersion": "1.0.0",
+    "analysis": {
+      "type": "transient",
+      "stopTime": 0.0006,
+      "maxStep": 5e-7,
+      "startMode": "initial-conditions"
+    },
+    "probes": [
+      {
+        "kind": "component-current",
+        "componentId": "L1",
+        "pinId": "a",
+        "id": "il"
+      },
+      {
+        "kind": "node-voltage",
+        "nodeId": "out",
+        "id": "vl"
+      }
+    ]
+  },
+  "expected": [
+    {
+      "name": "t = τ anında bobin akımı",
+      "unit": "A",
+      "value": 0.03160602794142788,
+      "source": "(V/R)·(1 − e⁻¹)",
+      "tolerance": 0.0001,
+      "toleranceKind": "relative"
+    },
+    {
+      "name": "t = 5τ anında bobin akımı",
+      "unit": "A",
+      "value": 0.049663102650045726,
+      "source": "(V/R)·(1 − e⁻⁵)",
+      "tolerance": 0.0001,
+      "toleranceKind": "relative"
+    },
+    {
+      "name": "t = τ anında bobin gerilimi",
+      "unit": "V",
+      "value": 1.8393972058572117,
+      "source": "V·e⁻¹",
+      "tolerance": 0.0001,
+      "toleranceKind": "relative"
+    }
+  ],
+  "actual": {
+    "status": "completed",
+    "analysis": "transient",
+    "simulationTime": 0.0006,
+    "checks": [
+      {
+        "name": "t = τ anında bobin akımı",
+        "value": 0.03160606114008926,
+        "absoluteError": 3.3198661375521965e-8,
+        "relativeError": 0.000001050390179906363,
+        "passed": true
+      },
+      {
+        "name": "t = 5τ anında bobin akımı",
+        "value": 0.049663106065573254,
+        "absoluteError": 3.4155275274727614e-9,
+        "relativeError": 6.877394575084238e-8,
+        "passed": true
+      },
+      {
+        "name": "t = τ anında bobin gerilimi",
+        "value": 1.839393885991215,
+        "absoluteError": 0.000003319865996775917,
+        "relativeError": 0.00000180486628239101,
+        "passed": true
+      }
+    ],
+    "convergence": {
+      "converged": true,
+      "method": "linear",
+      "solver": "dense",
+      "unknowns": 4,
+      "iterations": 2418,
+      "acceptedSteps": 1208,
+      "rejectedSteps": 0
+    },
+    "diagnostics": []
+  },
+  "validation": {
+    "status": "doğrulandı",
+    "passedChecks": 3,
+    "totalChecks": 3
+  },
+  "limitations": [
+    "İdeal bobin (seri direnç 0, doyma yok)."
+  ]
+}

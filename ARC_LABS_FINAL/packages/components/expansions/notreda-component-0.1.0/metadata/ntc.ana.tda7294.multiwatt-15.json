@@ -1,0 +1,869 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "ntc.ana.tda7294.multiwatt-15",
+ "typeNumber": 1175,
+ "category": "analog-ic",
+ "classification": {
+  "contractCategory": "integrated-circuits",
+  "group": {
+   "id": "audio-amplifiers",
+   "names": {
+    "tr": "Ses Yükselteçleri",
+    "en": "Audio Amplifiers"
+   }
+  }
+ },
+ "names": {
+  "tr": "TDA7294 100 V – 100 W DMOS ses güç yükselteci",
+  "en": "TDA7294 100 V - 100 W DMOS audio amplifier with mute and standby"
+ },
+ "description": {
+  "tr": "TDA7294 100 V – 100 W DMOS ses güç yükselteci. Kılıf/yapı: 15 bacaklı Multiwatt15 güç kılıfı, iki sıra kademeli bacak. Başlıca değerler: Besleme gerilimi (en az) 20 V (toplam ±10 … ±40 V); Besleme gerilimi (en çok) 80 V (toplam ±10 … ±40 V); Çıkış gücü 70 W (±35 V, 8 Ω).",
+  "en": "TDA7294 100 V - 100 W DMOS audio amplifier with mute and standby. Package: MULTIWATT-15. Key values: Supply voltage (min) 20 V; Supply voltage (max) 80 V; Output power 70 W."
+ },
+ "keywords": [
+  "tda7294",
+  "tda7294v",
+  "multiwatt-15",
+  "stmicroelectronics",
+  "audio amp",
+  "ses yükselteçleri"
+ ],
+ "referenceDesignatorPrefix": "U",
+ "variant": {
+  "package": "MULTIWATT-15",
+  "manufacturer": "STMicroelectronics",
+  "partNumber": "TDA7294V"
+ },
+ "mounting": {
+  "type": "tht",
+  "breadboardCompatible": false,
+  "pinPitchMm": 2.54,
+  "rowSpacingMm": 5.08,
+  "placement": {
+   "hosts": [
+    "pcb"
+   ],
+   "snap": "none",
+   "rotationStepDeg": 90,
+   "straddlesCentreChannel": false,
+   "insertion": "downward-plugs",
+   "notesTr": null
+  }
+ },
+ "physical": {
+  "units": "mm",
+  "frame": "right-handed, +Y up, seating plane Y = 0",
+  "boundingBox": {
+   "min": [
+    -9.8,
+    -3.0,
+    -2.67
+   ],
+   "max": [
+    9.8,
+    22.1,
+    5.33
+   ]
+  },
+  "size": {
+   "x": 19.6,
+   "y": 25.1,
+   "z": 8.0
+  },
+  "nominalBody": {
+   "length": 19.6,
+   "width": 5.0,
+   "height": 17.5
+  },
+  "dimensionSource": "nominal değerler; kaynak: ST Multiwatt15 (dikey, kademeli bacak)",
+  "dimensionVerification": "nominal-generic"
+ },
+ "pins": [
+  {
+   "id": "p1",
+   "number": "1",
+   "name": "STBY_GND",
+   "displayName": {
+    "tr": "STBY_GND",
+    "en": "STBY_GND"
+   },
+   "electricalType": "ground",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_000_1",
+     "position": [
+      -8.89,
+      0.0,
+      0.0
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "tht-lead",
+     "contact": {
+      "shape": "flat",
+      "sizeMm": [
+       0.6,
+       0.5
+      ],
+      "lengthMm": 3.0
+     },
+     "anchorOffsetMm": [
+      0.0,
+      3.0,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2",
+   "number": "2",
+   "name": "IN-",
+   "displayName": {
+    "tr": "IN-",
+    "en": "IN-"
+   },
+   "electricalType": "analog-in",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_001_2",
+     "position": [
+      -7.62,
+      0.0,
+      5.08
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "tht-lead",
+     "contact": {
+      "shape": "flat",
+      "sizeMm": [
+       0.6,
+       0.5
+      ],
+      "lengthMm": 3.0
+     },
+     "anchorOffsetMm": [
+      0.0,
+      3.0,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p3",
+   "number": "3",
+   "name": "IN+",
+   "displayName": {
+    "tr": "IN+",
+    "en": "IN+"
+   },
+   "electricalType": "analog-in",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_002_3",
+     "position": [
+      -6.35,
+      0.0,
+      0.0
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "tht-lead",
+     "contact": {
+      "shape": "flat",
+      "sizeMm": [
+       0.6,
+       0.5
+      ],
+      "lengthMm": 3.0
+     },
+     "anchorOffsetMm": [
+      0.0,
+      3.0,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p4",
+   "number": "4",
+   "name": "SVR",
+   "displayName": {
+    "tr": "SVR",
+    "en": "SVR"
+   },
+   "electricalType": "passive",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_003_4",
+     "position": [
+      -5.08,
+      0.0,
+      5.08
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "tht-lead",
+     "contact": {
+      "shape": "flat",
+      "sizeMm": [
+       0.6,
+       0.5
+      ],
+      "lengthMm": 3.0
+     },
+     "anchorOffsetMm": [
+      0.0,
+      3.0,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p5",
+   "number": "5",
+   "name": "NC_5",
+   "displayName": {
+    "tr": "NC_5",
+    "en": "NC_5"
+   },
+   "electricalType": "no-connect",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_004_5",
+     "position": [
+      -3.81,
+      0.0,
+      0.0
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "tht-lead",
+     "contact": {
+      "shape": "flat",
+      "sizeMm": [
+       0.6,
+       0.5
+      ],
+      "lengthMm": 3.0
+     },
+     "anchorOffsetMm": [
+      0.0,
+      3.0,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p6",
+   "number": "6",
+   "name": "BOOTSTRAP",
+   "displayName": {
+    "tr": "BOOTSTRAP",
+    "en": "BOOTSTRAP"
+   },
+   "electricalType": "passive",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_005_6",
+     "position": [
+      -2.54,
+      0.0,
+      5.08
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "tht-lead",
+     "contact": {
+      "shape": "flat",
+      "sizeMm": [
+       0.6,
+       0.5
+      ],
+      "lengthMm": 3.0
+     },
+     "anchorOffsetMm": [
+      0.0,
+      3.0,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p7",
+   "number": "7",
+   "name": "+VS",
+   "displayName": {
+    "tr": "+VS",
+    "en": "+VS"
+   },
+   "electricalType": "power-in",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_006_7",
+     "position": [
+      -1.27,
+      0.0,
+      0.0
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "tht-lead",
+     "contact": {
+      "shape": "flat",
+      "sizeMm": [
+       0.6,
+       0.5
+      ],
+      "lengthMm": 3.0
+     },
+     "anchorOffsetMm": [
+      0.0,
+      3.0,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p8",
+   "number": "8",
+   "name": "-VS",
+   "displayName": {
+    "tr": "-VS",
+    "en": "-VS"
+   },
+   "electricalType": "power-in",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_007_8",
+     "position": [
+      0.0,
+      0.0,
+      5.08
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "tht-lead",
+     "contact": {
+      "shape": "flat",
+      "sizeMm": [
+       0.6,
+       0.5
+      ],
+      "lengthMm": 3.0
+     },
+     "anchorOffsetMm": [
+      0.0,
+      3.0,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p9",
+   "number": "9",
+   "name": "STBY",
+   "displayName": {
+    "tr": "STBY",
+    "en": "STBY"
+   },
+   "electricalType": "input",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_008_9",
+     "position": [
+      1.27,
+      0.0,
+      0.0
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "tht-lead",
+     "contact": {
+      "shape": "flat",
+      "sizeMm": [
+       0.6,
+       0.5
+      ],
+      "lengthMm": 3.0
+     },
+     "anchorOffsetMm": [
+      0.0,
+      3.0,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p10",
+   "number": "10",
+   "name": "MUTE",
+   "displayName": {
+    "tr": "MUTE",
+    "en": "MUTE"
+   },
+   "electricalType": "input",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_009_10",
+     "position": [
+      2.54,
+      0.0,
+      5.08
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "tht-lead",
+     "contact": {
+      "shape": "flat",
+      "sizeMm": [
+       0.6,
+       0.5
+      ],
+      "lengthMm": 3.0
+     },
+     "anchorOffsetMm": [
+      0.0,
+      3.0,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p11",
+   "number": "11",
+   "name": "NC_11",
+   "displayName": {
+    "tr": "NC_11",
+    "en": "NC_11"
+   },
+   "electricalType": "no-connect",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_010_11",
+     "position": [
+      3.81,
+      0.0,
+      0.0
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "tht-lead",
+     "contact": {
+      "shape": "flat",
+      "sizeMm": [
+       0.6,
+       0.5
+      ],
+      "lengthMm": 3.0
+     },
+     "anchorOffsetMm": [
+      0.0,
+      3.0,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p12",
+   "number": "12",
+   "name": "NC_12",
+   "displayName": {
+    "tr": "NC_12",
+    "en": "NC_12"
+   },
+   "electricalType": "no-connect",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_011_12",
+     "position": [
+      5.08,
+      0.0,
+      5.08
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "tht-lead",
+     "contact": {
+      "shape": "flat",
+      "sizeMm": [
+       0.6,
+       0.5
+      ],
+      "lengthMm": 3.0
+     },
+     "anchorOffsetMm": [
+      0.0,
+      3.0,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p13",
+   "number": "13",
+   "name": "+PWVS",
+   "displayName": {
+    "tr": "+PWVS",
+    "en": "+PWVS"
+   },
+   "electricalType": "power-in",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_012_13",
+     "position": [
+      6.35,
+      0.0,
+      0.0
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "tht-lead",
+     "contact": {
+      "shape": "flat",
+      "sizeMm": [
+       0.6,
+       0.5
+      ],
+      "lengthMm": 3.0
+     },
+     "anchorOffsetMm": [
+      0.0,
+      3.0,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p14",
+   "number": "14",
+   "name": "OUT",
+   "displayName": {
+    "tr": "OUT",
+    "en": "OUT"
+   },
+   "electricalType": "analog-out",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_013_14",
+     "position": [
+      7.62,
+      0.0,
+      5.08
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "tht-lead",
+     "contact": {
+      "shape": "flat",
+      "sizeMm": [
+       0.6,
+       0.5
+      ],
+      "lengthMm": 3.0
+     },
+     "anchorOffsetMm": [
+      0.0,
+      3.0,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p15",
+   "number": "15",
+   "name": "-PWVS",
+   "displayName": {
+    "tr": "-PWVS",
+    "en": "-PWVS"
+   },
+   "electricalType": "power-in",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_014_15",
+     "position": [
+      8.89,
+      0.0,
+      0.0
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "tht-lead",
+     "contact": {
+      "shape": "flat",
+      "sizeMm": [
+       0.6,
+       0.5
+      ],
+      "lengthMm": 3.0
+     },
+     "anchorOffsetMm": [
+      0.0,
+      3.0,
+      0.0
+     ]
+    }
+   ]
+  }
+ ],
+ "internalConnections": [],
+ "electrical": {
+  "parameters": [
+   {
+    "id": "vcc_min",
+    "name": {
+     "tr": "Besleme gerilimi (en az)",
+     "en": "Supply voltage (min)"
+    },
+    "unit": "V",
+    "unitSymbol": "V",
+    "valueType": "number",
+    "default": 20.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "rating",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": "toplam ±10 … ±40 V"
+   },
+   {
+    "id": "vcc_max",
+    "name": {
+     "tr": "Besleme gerilimi (en çok)",
+     "en": "Supply voltage (max)"
+    },
+    "unit": "V",
+    "unitSymbol": "V",
+    "valueType": "number",
+    "default": 80.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "rating",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": "toplam ±10 … ±40 V"
+   },
+   {
+    "id": "power_out",
+    "name": {
+     "tr": "Çıkış gücü",
+     "en": "Output power"
+    },
+    "unit": "W",
+    "unitSymbol": "W",
+    "valueType": "number",
+    "default": 70.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": "tipik değer; ±35 V, 8 Ω"
+   }
+  ],
+  "simulation": {
+   "modelRef": null,
+   "deviceHint": null,
+   "status": "not-available"
+  }
+ },
+ "schematic": {
+  "symbolRef": null,
+  "status": "generated-block"
+ },
+ "pcb": {
+  "footprintRef": "ntc.fp.multiwatt-15.e5a2cce5",
+  "kicadEquivalent": null,
+  "packageName": "MULTIWATT-15",
+  "footprintVerified": false,
+  "status": "available"
+ },
+ "assets": {
+  "model": "models/ntc.ana.tda7294.multiwatt-15.glb",
+  "thumbnail": "thumbnails/ntc.ana.tda7294.multiwatt-15.webp",
+  "metadata": "metadata/ntc.ana.tda7294.multiwatt-15.json",
+  "blendSource": ""
+ },
+ "materials": [
+  "pin_tin",
+  "epoxy_black",
+  "hole_dark",
+  "marking"
+ ],
+ "dynamicMaterials": [],
+ "interactiveParts": [],
+ "attachPoints": [],
+ "extensions": {
+  "source": {
+   "package": "notreda-labs-yeni-bilesenler-0.1.0-20261203",
+   "libraryVersion": "0.1.0",
+   "category": "analog_ic",
+   "subcategory": "audio_amp",
+   "family": "TDA7294",
+   "geometryId": "g8947f0a25b7e99c2",
+   "template": "to220",
+   "technicalVerification": "pending_review"
+  },
+  "marking": [
+   "TDA7294"
+  ]
+ },
+ "modelStats": {
+  "triangles": 434,
+  "vertices": 704,
+  "meshes": 1,
+  "nodes": 17,
+  "instancedNodes": 0,
+  "materials": 4,
+  "textures": 0,
+  "glbBytes": 26540,
+  "generationSeconds": 0,
+  "exportSeconds": 0,
+  "thumbnailSeconds": 0,
+  "usesGpuInstancing": false,
+  "glbDrawCalls": 4
+ },
+ "capabilities": {
+  "visualModel": "available",
+  "physicalMetadata": "validated",
+  "electricalPins": "requires-validation",
+  "simulationModel": "not-applicable",
+  "schematicSymbol": "not-available",
+  "pcbFootprint": "available"
+ },
+ "validation": {
+  "status": "validated",
+  "pinMappingSource": "requires-validation",
+  "checks": {
+   "sourceGeometryValidation": {
+    "ok": true,
+    "detail": "automatic geometry validation of the source package"
+   },
+   "anchorPositions": {
+    "ok": true,
+    "detail": "every pin anchor of the GLB within 0.02 mm of the metadata position"
+   },
+   "glbContainer": {
+    "ok": true
+   },
+   "noTextures": {
+    "ok": true
+   }
+  },
+  "validatedAt": "2026-12-02T23:41:47Z",
+  "validatorVersion": "import_expansion 1.0.0"
+ },
+ "notes": {
+  "tr": [
+   "Teknik veriler (pin adları, anma değerleri, ölçüler) atıf yapılan belgelere dayanılarak derlenmiştir; üretici belgesiyle karşılaştırılarak doğrulanmamıştır."
+  ]
+ },
+ "references": [
+  {
+   "title": "TDA7294 datasheet",
+   "publisher": "STMicroelectronics",
+   "url": "https://www.st.com/resource/en/datasheet/tda7294.pdf",
+   "document": null,
+   "usedFor": [
+    "pinout",
+    "ratings",
+    "package"
+   ],
+   "verification": "engineering-knowledge",
+   "accessed": "2026-12-02",
+   "redistributed": false
+  }
+ ],
+ "provenance": {
+  "geometry": "Bu proje için üretilmiş özgün parametrik model (şablon: to220)",
+  "data": "Belirtilen üretici belgeleri ve standartlardan yapay zekâ destekli derleme",
+  "authoring": "ai_assisted",
+  "generator": "notreda_gen",
+  "sourcePackage": "notreda-labs-yeni-bilesenler-0.1.0-20261203",
+  "license": {
+   "model_3d": "Özgün geometri; üçüncü taraf CAD verisi kullanılmamıştır. Hak sahibi: proje sahibi.",
+   "metadata": "Olgusal teknik veriler; atıf yapılan belgeler yayıncılarına aittir.",
+   "generator": "GPL-3.0-or-later (Blender bpy betikleri)",
+   "trademarks": "Üretici adları ve parça numaraları yalnızca tanımlama amacıyla kullanılır."
+  },
+  "thirdPartyAssets": []
+ }
+}

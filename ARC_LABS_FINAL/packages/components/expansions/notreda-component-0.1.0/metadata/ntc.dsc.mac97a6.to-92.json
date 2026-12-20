@@ -1,0 +1,387 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "ntc.dsc.mac97a6.to-92",
+ "typeNumber": 2063,
+ "category": "discrete",
+ "classification": {
+  "contractCategory": "transistors",
+  "group": {
+   "id": "triacs",
+   "names": {
+    "tr": "Triyaklar",
+    "en": "TRIACs"
+   }
+  }
+ },
+ "names": {
+  "tr": "MAC97A6 hassas geçitli triyak (0,6 A, 400 V)",
+  "en": "MAC97A6 sensitive-gate triac (0.6 A, 400 V)"
+ },
+ "description": {
+  "tr": "MAC97A6 hassas geçitli triyak (0,6 A, 400 V). Kılıf/yapı: 3 bacaklı TO-92 plastik kılıf, 1,27 mm bacak aralığı. Başlıca değerler: RMS iletim akımı IT(RMS) 0,6 A; Tekrarlı tepe kapama gerilimi VDRM 400 V; Geçit tetikleme akımı IGT 5 mA.",
+  "en": "MAC97A6 sensitive-gate triac (0.6 A, 400 V). Package: TO-92. Key values: RMS on-state current 0,6 A; Repetitive peak off-state voltage 400 V; Gate trigger current 5 mA."
+ },
+ "keywords": [
+  "mac97a6",
+  "to-92",
+  "onsemi",
+  "triac",
+  "triyaklar"
+ ],
+ "referenceDesignatorPrefix": "Q",
+ "variant": {
+  "package": "TO-92",
+  "manufacturer": "onsemi",
+  "partNumber": "MAC97A6"
+ },
+ "mounting": {
+  "type": "tht",
+  "breadboardCompatible": false,
+  "pinPitchMm": 1.27,
+  "rowSpacingMm": null,
+  "placement": {
+   "hosts": [
+    "pcb"
+   ],
+   "snap": "none",
+   "rotationStepDeg": 90,
+   "straddlesCentreChannel": false,
+   "insertion": "downward-plugs",
+   "notesTr": null
+  }
+ },
+ "physical": {
+  "units": "mm",
+  "frame": "right-handed, +Y up, seating plane Y = 0",
+  "boundingBox": {
+   "min": [
+    -2.3,
+    -3.0,
+    -2.2
+   ],
+   "max": [
+    2.3,
+    7.6,
+    1.42
+   ]
+  },
+  "size": {
+   "x": 4.6,
+   "y": 10.6,
+   "z": 3.62
+  },
+  "nominalBody": {
+   "length": 4.6,
+   "width": 3.6,
+   "height": 4.6
+  },
+  "dimensionSource": "nominal değerler; kaynak: JEDEC TO-226AA (TO-92)",
+  "dimensionVerification": "nominal-generic"
+ },
+ "pins": [
+  {
+   "id": "p1",
+   "number": "1",
+   "name": "MT1",
+   "displayName": {
+    "tr": "MT1",
+    "en": "MT1"
+   },
+   "electricalType": "passive",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_000_1",
+     "position": [
+      -1.27,
+      0.0,
+      0.0
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "tht-lead",
+     "contact": {
+      "shape": "flat",
+      "sizeMm": [
+       0.45,
+       0.4
+      ],
+      "lengthMm": 3.0
+     },
+     "anchorOffsetMm": [
+      0.0,
+      3.0,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2",
+   "number": "2",
+   "name": "G",
+   "displayName": {
+    "tr": "G",
+    "en": "G"
+   },
+   "electricalType": "passive",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_001_2",
+     "position": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "tht-lead",
+     "contact": {
+      "shape": "flat",
+      "sizeMm": [
+       0.45,
+       0.4
+      ],
+      "lengthMm": 3.0
+     },
+     "anchorOffsetMm": [
+      0.0,
+      3.0,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p3",
+   "number": "3",
+   "name": "MT2",
+   "displayName": {
+    "tr": "MT2",
+    "en": "MT2"
+   },
+   "electricalType": "passive",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_002_3",
+     "position": [
+      1.27,
+      0.0,
+      0.0
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "tht-lead",
+     "contact": {
+      "shape": "flat",
+      "sizeMm": [
+       0.45,
+       0.4
+      ],
+      "lengthMm": 3.0
+     },
+     "anchorOffsetMm": [
+      0.0,
+      3.0,
+      0.0
+     ]
+    }
+   ]
+  }
+ ],
+ "internalConnections": [],
+ "electrical": {
+  "parameters": [
+   {
+    "id": "it_rms",
+    "name": {
+     "tr": "RMS iletim akımı IT(RMS)",
+     "en": "RMS on-state current"
+    },
+    "unit": "A",
+    "unitSymbol": "A",
+    "valueType": "number",
+    "default": 0.6,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": null
+   },
+   {
+    "id": "vdrm",
+    "name": {
+     "tr": "Tekrarlı tepe kapama gerilimi VDRM",
+     "en": "Repetitive peak off-state voltage"
+    },
+    "unit": "V",
+    "unitSymbol": "V",
+    "valueType": "number",
+    "default": 400.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": null
+   },
+   {
+    "id": "igt",
+    "name": {
+     "tr": "Geçit tetikleme akımı IGT",
+     "en": "Gate trigger current"
+    },
+    "unit": "A",
+    "unitSymbol": "A",
+    "valueType": "number",
+    "default": 0.005,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "rating",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": null
+   }
+  ],
+  "simulation": {
+   "modelRef": null,
+   "deviceHint": "triac",
+   "status": "not-available"
+  }
+ },
+ "schematic": {
+  "symbolRef": null,
+  "status": "generated-block"
+ },
+ "pcb": {
+  "footprintRef": "ntc.fp.to-92.151e0d42",
+  "kicadEquivalent": null,
+  "packageName": "TO-92",
+  "footprintVerified": false,
+  "status": "available"
+ },
+ "assets": {
+  "model": "models/ntc.dsc.mac97a6.to-92.glb",
+  "thumbnail": "thumbnails/ntc.dsc.mac97a6.to-92.webp",
+  "metadata": "metadata/ntc.dsc.mac97a6.to-92.json",
+  "blendSource": ""
+ },
+ "materials": [
+  "epoxy_black",
+  "pin_tin",
+  "marking"
+ ],
+ "dynamicMaterials": [],
+ "interactiveParts": [],
+ "attachPoints": [],
+ "extensions": {
+  "source": {
+   "package": "notreda-labs-yeni-bilesenler-0.1.0-20261203",
+   "libraryVersion": "0.1.0",
+   "category": "discrete",
+   "subcategory": "triac",
+   "family": "MAC97A6",
+   "geometryId": "ga15506063f28278b",
+   "template": "to92",
+   "technicalVerification": "pending_review"
+  },
+  "marking": [
+   "MAC97A6"
+  ]
+ },
+ "modelStats": {
+  "triangles": 191,
+  "vertices": 241,
+  "meshes": 1,
+  "nodes": 4,
+  "instancedNodes": 0,
+  "materials": 3,
+  "textures": 0,
+  "glbBytes": 10412,
+  "generationSeconds": 0,
+  "exportSeconds": 0,
+  "thumbnailSeconds": 0,
+  "usesGpuInstancing": false,
+  "glbDrawCalls": 3
+ },
+ "capabilities": {
+  "visualModel": "available",
+  "physicalMetadata": "validated",
+  "electricalPins": "requires-validation",
+  "simulationModel": "not-applicable",
+  "schematicSymbol": "not-available",
+  "pcbFootprint": "available"
+ },
+ "validation": {
+  "status": "validated",
+  "pinMappingSource": "requires-validation",
+  "checks": {
+   "sourceGeometryValidation": {
+    "ok": true,
+    "detail": "automatic geometry validation of the source package"
+   },
+   "anchorPositions": {
+    "ok": true,
+    "detail": "every pin anchor of the GLB within 0.02 mm of the metadata position"
+   },
+   "glbContainer": {
+    "ok": true
+   },
+   "noTextures": {
+    "ok": true
+   }
+  },
+  "validatedAt": "2026-12-02T23:42:47Z",
+  "validatorVersion": "import_expansion 1.0.0"
+ },
+ "notes": {
+  "tr": [
+   "Teknik veriler (pin adları, anma değerleri, ölçüler) atıf yapılan belgelere dayanılarak derlenmiştir; üretici belgesiyle karşılaştırılarak doğrulanmamıştır."
+  ]
+ },
+ "references": [
+  {
+   "title": "MAC97 series data sheet",
+   "publisher": "onsemi",
+   "url": null,
+   "document": null,
+   "usedFor": [
+    "pinout",
+    "ratings",
+    "package"
+   ],
+   "verification": "engineering-knowledge",
+   "accessed": "",
+   "redistributed": false
+  }
+ ],
+ "provenance": {
+  "geometry": "Bu proje için üretilmiş özgün parametrik model (şablon: to92)",
+  "data": "Belirtilen üretici belgeleri ve standartlardan yapay zekâ destekli derleme",
+  "authoring": "ai_assisted",
+  "generator": "notreda_gen",
+  "sourcePackage": "notreda-labs-yeni-bilesenler-0.1.0-20261203",
+  "license": {
+   "model_3d": "Özgün geometri; üçüncü taraf CAD verisi kullanılmamıştır. Hak sahibi: proje sahibi.",
+   "metadata": "Olgusal teknik veriler; atıf yapılan belgeler yayıncılarına aittir.",
+   "generator": "GPL-3.0-or-later (Blender bpy betikleri)",
+   "trademarks": "Üretici adları ve parça numaraları yalnızca tanımlama amacıyla kullanılır."
+  },
+  "thirdPartyAssets": []
+ }
+}

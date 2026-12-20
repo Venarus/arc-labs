@@ -1,0 +1,75 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:notreda:contract:1.0.0:net",
+  "title": "NOTREDA Net",
+  "$ref": "#/$defs/Net",
+  "$defs": {
+    "Id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_][A-Za-z0-9_.-]{0,127}$",
+      "description": "Stable identifier."
+    },
+    "Extensions": {
+      "type": "object",
+      "description": "Module-owned JSON data keyed by owner namespace.",
+      "propertyNames": {
+        "type": "string",
+        "pattern": "^[@A-Za-z0-9_][A-Za-z0-9_./@-]{0,127}$"
+      }
+    },
+    "PinReference": {
+      "type": "object",
+      "properties": {
+        "componentId": {
+          "$ref": "#/$defs/Id"
+        },
+        "pinId": {
+          "$ref": "#/$defs/Id"
+        }
+      },
+      "required": [
+        "componentId",
+        "pinId"
+      ],
+      "additionalProperties": false
+    },
+    "Net": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/Id"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "class": {
+          "enum": [
+            "signal",
+            "power",
+            "ground"
+          ]
+        },
+        "pins": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/PinReference"
+          },
+          "minItems": 0,
+          "maxItems": 100000
+        },
+        "extensions": {
+          "$ref": "#/$defs/Extensions"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "class",
+        "pins"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

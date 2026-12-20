@@ -1,0 +1,94 @@
+{
+  "id": "cp_radial_d8_p3.5",
+  "name": {
+    "tr": "Elektrolitik Kondansatör Ø8 (3.5 mm)",
+    "en": "Electrolytic Capacitor D8 (3.5 mm)"
+  },
+  "packageName": "CP-Radial-D8-P3.5",
+  "mounting": "through_hole",
+  "compatibleComponents": [
+    "capacitor_polarized"
+  ],
+  "pads": [
+    {
+      "number": "1",
+      "type": "through_hole",
+      "shape": "rect",
+      "x": -1.75,
+      "y": 0,
+      "width": 1.8,
+      "height": 1.8,
+      "drill": {
+        "diameter": 0.9
+      }
+    },
+    {
+      "number": "2",
+      "type": "through_hole",
+      "shape": "circle",
+      "x": 1.75,
+      "y": 0,
+      "width": 1.8,
+      "height": 1.8,
+      "drill": {
+        "diameter": 0.9
+      }
+    }
+  ],
+  "graphics": [
+    {
+      "type": "circle",
+      "layer": "silk",
+      "cx": 0,
+      "cy": 0,
+      "r": 4,
+      "width": 0.15
+    },
+    {
+      "type": "line",
+      "layer": "silk",
+      "x1": -5,
+      "y1": -1.2,
+      "x2": -4.199999999999999,
+      "y2": -1.2,
+      "width": 0.15
+    },
+    {
+      "type": "line",
+      "layer": "silk",
+      "x1": -4.6,
+      "y1": -1.6,
+      "x2": -4.6,
+      "y2": -0.8,
+      "width": 0.15
+    }
+  ],
+  "courtyard": {
+    "minX": -4.25,
+    "minY": -4.25,
+    "maxX": 4.25,
+    "maxY": 4.25
+  },
+  "origin": "centre",
+  "orientation": "Pin 1 at the left (two-pin and in-line parts) or top-left (dual row parts).",
+  "body": {
+    "shape": "cylinder_vertical",
+    "width": 8,
+    "length": 8,
+    "height": 11.5
+  },
+  "verification": {
+    "status": "verified",
+    "sources": [
+      {
+        "title": "Panasonic aluminium electrolytic capacitors, FR series (lead spacing F and lead diameter d per case size)",
+        "url": "https://media.digikey.com/pdf/Data%20Sheets/Panasonic%20Electronic%20Components/EEU-FR_Series.pdf"
+      }
+    ],
+    "note": "RESEARCH: Case diameter 8 mm: lead spacing 3.5 mm, lead 0.6 mm -> 0.9 mm hole. Pad 1 (square) = positive. Can height varies."
+  },
+  "keywords": [
+    "elektrolitik",
+    "kondansatör"
+  ]
+}

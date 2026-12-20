@@ -1,0 +1,917 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "ntc.dig.mcp2515.soic-18w",
+ "typeNumber": 1664,
+ "category": "digital-ic",
+ "classification": {
+  "contractCategory": "integrated-circuits",
+  "group": {
+   "id": "interface-ics",
+   "names": {
+    "tr": "Arayüz Entegreleri",
+    "en": "Interface ICs"
+   }
+  }
+ },
+ "names": {
+  "tr": "MCP2515 SPI arayüzlü CAN denetleyici, SOIC-18W",
+  "en": "MCP2515 CAN controller with SPI interface, SOIC-18W"
+ },
+ "description": {
+  "tr": "MCP2515 SPI arayüzlü CAN denetleyici, SOIC-18W. Kılıf/yapı: 18 bacaklı geniş gövdeli SOIC kılıf, 1,27 mm bacak aralığı, 7,5 mm gövde genişliği. Başlıca değerler: Besleme gerilimi (en az) 2,7 V; Besleme gerilimi (en çok) 5,5 V; Veri hızı 1 Mbps; SPI saat frekansı (en çok) 10 MHz.",
+  "en": "MCP2515 CAN controller with SPI interface, SOIC-18W. Package: SOIC-18W. Key values: Supply voltage (min) 2,7 V; Supply voltage (max) 5,5 V; Data rate 1 Mbps; SPI clock frequency (max) 10 MHz."
+ },
+ "keywords": [
+  "mcp2515",
+  "mcp2515-i/so",
+  "soic-18w",
+  "microchip technology",
+  "interface",
+  "arayüz entegreleri"
+ ],
+ "referenceDesignatorPrefix": "U",
+ "variant": {
+  "package": "SOIC-18W",
+  "manufacturer": "Microchip Technology",
+  "partNumber": "MCP2515-I/SO"
+ },
+ "mounting": {
+  "type": "smd",
+  "breadboardCompatible": false,
+  "pinPitchMm": null,
+  "rowSpacingMm": null,
+  "placement": {
+   "hosts": [
+    "pcb"
+   ],
+   "snap": "none",
+   "rotationStepDeg": 90,
+   "straddlesCentreChannel": false,
+   "insertion": "downward-plugs",
+   "notesTr": null
+  }
+ },
+ "physical": {
+  "units": "mm",
+  "frame": "right-handed, +Y up, seating plane Y = 0",
+  "boundingBox": {
+   "min": [
+    -5.15,
+    0.0,
+    -5.775
+   ],
+   "max": [
+    5.15,
+    2.57,
+    5.775
+   ]
+  },
+  "size": {
+   "x": 10.3,
+   "y": 2.57,
+   "z": 11.55
+  },
+  "nominalBody": {
+   "length": 11.55,
+   "width": 7.5,
+   "height": 2.65
+  },
+  "dimensionSource": "nominal değerler; kaynak: JEDEC MS-013 (SOIC geniş, 7.5 mm gövde)",
+  "dimensionVerification": "nominal-generic"
+ },
+ "pins": [
+  {
+   "id": "p1",
+   "number": "1",
+   "name": "TXCAN",
+   "displayName": {
+    "tr": "TXCAN",
+    "en": "TXCAN"
+   },
+   "electricalType": "output",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_000_1",
+     "position": [
+      -4.75,
+      0.0,
+      -5.08
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "smd-pad",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [
+       0.892,
+       0.41
+      ],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p2",
+   "number": "2",
+   "name": "RXCAN",
+   "displayName": {
+    "tr": "RXCAN",
+    "en": "RXCAN"
+   },
+   "electricalType": "input",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_001_2",
+     "position": [
+      -4.75,
+      0.0,
+      -3.81
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "smd-pad",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [
+       0.892,
+       0.41
+      ],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p3",
+   "number": "3",
+   "name": "CLKOUT/SOF",
+   "displayName": {
+    "tr": "CLKOUT/SOF",
+    "en": "CLKOUT/SOF"
+   },
+   "electricalType": "output",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_002_3",
+     "position": [
+      -4.75,
+      0.0,
+      -2.54
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "smd-pad",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [
+       0.892,
+       0.41
+      ],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p4",
+   "number": "4",
+   "name": "TX0RTS",
+   "displayName": {
+    "tr": "TX0RTS",
+    "en": "TX0RTS"
+   },
+   "electricalType": "input",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_003_4",
+     "position": [
+      -4.75,
+      0.0,
+      -1.27
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "smd-pad",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [
+       0.892,
+       0.41
+      ],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p5",
+   "number": "5",
+   "name": "TX1RTS",
+   "displayName": {
+    "tr": "TX1RTS",
+    "en": "TX1RTS"
+   },
+   "electricalType": "input",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_004_5",
+     "position": [
+      -4.75,
+      0.0,
+      0.0
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "smd-pad",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [
+       0.892,
+       0.41
+      ],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p6",
+   "number": "6",
+   "name": "TX2RTS",
+   "displayName": {
+    "tr": "TX2RTS",
+    "en": "TX2RTS"
+   },
+   "electricalType": "input",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_005_6",
+     "position": [
+      -4.75,
+      0.0,
+      1.27
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "smd-pad",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [
+       0.892,
+       0.41
+      ],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p7",
+   "number": "7",
+   "name": "OSC2",
+   "displayName": {
+    "tr": "OSC2",
+    "en": "OSC2"
+   },
+   "electricalType": "output",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_006_7",
+     "position": [
+      -4.75,
+      0.0,
+      2.54
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "smd-pad",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [
+       0.892,
+       0.41
+      ],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p8",
+   "number": "8",
+   "name": "OSC1",
+   "displayName": {
+    "tr": "OSC1",
+    "en": "OSC1"
+   },
+   "electricalType": "input",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_007_8",
+     "position": [
+      -4.75,
+      0.0,
+      3.81
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "smd-pad",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [
+       0.892,
+       0.41
+      ],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p9",
+   "number": "9",
+   "name": "VSS",
+   "displayName": {
+    "tr": "VSS",
+    "en": "VSS"
+   },
+   "electricalType": "ground",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_008_9",
+     "position": [
+      -4.75,
+      0.0,
+      5.08
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "smd-pad",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [
+       0.892,
+       0.41
+      ],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p10",
+   "number": "10",
+   "name": "RX1BF",
+   "displayName": {
+    "tr": "RX1BF",
+    "en": "RX1BF"
+   },
+   "electricalType": "output",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_017_10",
+     "position": [
+      4.75,
+      0.0,
+      5.08
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "smd-pad",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [
+       0.892,
+       0.41
+      ],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p11",
+   "number": "11",
+   "name": "RX0BF",
+   "displayName": {
+    "tr": "RX0BF",
+    "en": "RX0BF"
+   },
+   "electricalType": "output",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_016_11",
+     "position": [
+      4.75,
+      0.0,
+      3.81
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "smd-pad",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [
+       0.892,
+       0.41
+      ],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p12",
+   "number": "12",
+   "name": "INT",
+   "displayName": {
+    "tr": "INT",
+    "en": "INT"
+   },
+   "electricalType": "output",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_015_12",
+     "position": [
+      4.75,
+      0.0,
+      2.54
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "smd-pad",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [
+       0.892,
+       0.41
+      ],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p13",
+   "number": "13",
+   "name": "SCK",
+   "displayName": {
+    "tr": "SCK",
+    "en": "SCK"
+   },
+   "electricalType": "input",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_014_13",
+     "position": [
+      4.75,
+      0.0,
+      1.27
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "smd-pad",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [
+       0.892,
+       0.41
+      ],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p14",
+   "number": "14",
+   "name": "SI",
+   "displayName": {
+    "tr": "SI",
+    "en": "SI"
+   },
+   "electricalType": "input",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_013_14",
+     "position": [
+      4.75,
+      0.0,
+      0.0
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "smd-pad",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [
+       0.892,
+       0.41
+      ],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p15",
+   "number": "15",
+   "name": "SO",
+   "displayName": {
+    "tr": "SO",
+    "en": "SO"
+   },
+   "electricalType": "output",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_012_15",
+     "position": [
+      4.75,
+      0.0,
+      -1.27
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "smd-pad",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [
+       0.892,
+       0.41
+      ],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p16",
+   "number": "16",
+   "name": "CS",
+   "displayName": {
+    "tr": "CS",
+    "en": "CS"
+   },
+   "electricalType": "input",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_011_16",
+     "position": [
+      4.75,
+      0.0,
+      -2.54
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "smd-pad",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [
+       0.892,
+       0.41
+      ],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p17",
+   "number": "17",
+   "name": "RESET",
+   "displayName": {
+    "tr": "RESET",
+    "en": "RESET"
+   },
+   "electricalType": "input",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_010_17",
+     "position": [
+      4.75,
+      0.0,
+      -3.81
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "smd-pad",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [
+       0.892,
+       0.41
+      ],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p18",
+   "number": "18",
+   "name": "VDD",
+   "displayName": {
+    "tr": "VDD",
+    "en": "VDD"
+   },
+   "electricalType": "power-in",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_009_18",
+     "position": [
+      4.75,
+      0.0,
+      -5.08
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "smd-pad",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [
+       0.892,
+       0.41
+      ],
+      "lengthMm": null
+     }
+    }
+   ]
+  }
+ ],
+ "internalConnections": [],
+ "electrical": {
+  "parameters": [
+   {
+    "id": "vcc_min",
+    "name": {
+     "tr": "Besleme gerilimi (en az)",
+     "en": "Supply voltage (min)"
+    },
+    "unit": "V",
+    "unitSymbol": "V",
+    "valueType": "number",
+    "default": 2.7,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "rating",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": null
+   },
+   {
+    "id": "vcc_max",
+    "name": {
+     "tr": "Besleme gerilimi (en çok)",
+     "en": "Supply voltage (max)"
+    },
+    "unit": "V",
+    "unitSymbol": "V",
+    "valueType": "number",
+    "default": 5.5,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "rating",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": null
+   },
+   {
+    "id": "data_rate",
+    "name": {
+     "tr": "Veri hızı",
+     "en": "Data rate"
+    },
+    "unit": "bit/s",
+    "unitSymbol": "bit/s",
+    "valueType": "number",
+    "default": 1000000.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": null
+   },
+   {
+    "id": "spi_clock",
+    "name": {
+     "tr": "SPI saat frekansı (en çok)",
+     "en": "SPI clock frequency (max)"
+    },
+    "unit": "Hz",
+    "unitSymbol": "Hz",
+    "valueType": "number",
+    "default": 10000000.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": null
+   }
+  ],
+  "simulation": {
+   "modelRef": null,
+   "deviceHint": null,
+   "status": "not-available"
+  }
+ },
+ "schematic": {
+  "symbolRef": null,
+  "status": "generated-block"
+ },
+ "pcb": {
+  "footprintRef": "ntc.fp.soic-18w.39ada2d9",
+  "kicadEquivalent": null,
+  "packageName": "SOIC-18W",
+  "footprintVerified": false,
+  "status": "available"
+ },
+ "assets": {
+  "model": "models/ntc.dig.mcp2515.soic-18w.glb",
+  "thumbnail": "thumbnails/ntc.dig.mcp2515.soic-18w.webp",
+  "metadata": "metadata/ntc.dig.mcp2515.soic-18w.json",
+  "blendSource": ""
+ },
+ "materials": [
+  "epoxy_black",
+  "pin_tin",
+  "epoxy_mark",
+  "marking"
+ ],
+ "dynamicMaterials": [],
+ "interactiveParts": [],
+ "attachPoints": [],
+ "extensions": {
+  "source": {
+   "package": "notreda-labs-yeni-bilesenler-0.1.0-20261203",
+   "libraryVersion": "0.1.0",
+   "category": "digital_ic",
+   "subcategory": "interface",
+   "family": "MCP2515",
+   "geometryId": "g8e6fd685fb68a515",
+   "template": "gullwing",
+   "technicalVerification": "pending_review"
+  },
+  "marking": [
+   "MCP2515-I/SO"
+  ]
+ },
+ "modelStats": {
+  "triangles": 670,
+  "vertices": 1072,
+  "meshes": 1,
+  "nodes": 19,
+  "instancedNodes": 0,
+  "materials": 4,
+  "textures": 0,
+  "glbBytes": 37020,
+  "generationSeconds": 0,
+  "exportSeconds": 0,
+  "thumbnailSeconds": 0,
+  "usesGpuInstancing": false,
+  "glbDrawCalls": 4
+ },
+ "capabilities": {
+  "visualModel": "available",
+  "physicalMetadata": "validated",
+  "electricalPins": "requires-validation",
+  "simulationModel": "not-applicable",
+  "schematicSymbol": "not-available",
+  "pcbFootprint": "available"
+ },
+ "validation": {
+  "status": "validated",
+  "pinMappingSource": "requires-validation",
+  "checks": {
+   "sourceGeometryValidation": {
+    "ok": true,
+    "detail": "automatic geometry validation of the source package"
+   },
+   "anchorPositions": {
+    "ok": true,
+    "detail": "every pin anchor of the GLB within 0.02 mm of the metadata position"
+   },
+   "glbContainer": {
+    "ok": true
+   },
+   "noTextures": {
+    "ok": true
+   }
+  },
+  "validatedAt": "2026-12-02T23:41:55Z",
+  "validatorVersion": "import_expansion 1.0.0"
+ },
+ "notes": {
+  "tr": [
+   "Teknik veriler (pin adları, anma değerleri, ölçüler) atıf yapılan belgelere dayanılarak derlenmiştir; üretici belgesiyle karşılaştırılarak doğrulanmamıştır."
+  ]
+ },
+ "references": [
+  {
+   "title": "MCP2515 product page and data sheet",
+   "publisher": "Microchip Technology",
+   "url": "https://www.microchip.com/en-us/product/MCP2515",
+   "document": null,
+   "usedFor": [
+    "pinout",
+    "ratings",
+    "package"
+   ],
+   "verification": "engineering-knowledge",
+   "accessed": "",
+   "redistributed": false
+  }
+ ],
+ "provenance": {
+  "geometry": "Bu proje için üretilmiş özgün parametrik model (şablon: gullwing)",
+  "data": "Belirtilen üretici belgeleri ve standartlardan yapay zekâ destekli derleme",
+  "authoring": "ai_assisted",
+  "generator": "notreda_gen",
+  "sourcePackage": "notreda-labs-yeni-bilesenler-0.1.0-20261203",
+  "license": {
+   "model_3d": "Özgün geometri; üçüncü taraf CAD verisi kullanılmamıştır. Hak sahibi: proje sahibi.",
+   "metadata": "Olgusal teknik veriler; atıf yapılan belgeler yayıncılarına aittir.",
+   "generator": "GPL-3.0-or-later (Blender bpy betikleri)",
+   "trademarks": "Üretici adları ve parça numaraları yalnızca tanımlama amacıyla kullanılır."
+  },
+  "thirdPartyAssets": []
+ }
+}

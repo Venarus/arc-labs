@@ -1,0 +1,245 @@
+/**
+ * Analog denklem sistemi: matris yapısı kurulumu ve Newton–Raphson çözümü.
+ *
+ * Yakınsama ölçütü üç koşulun birlikte sağlanmasıdır:
+ *  1. Ardışık yinelemeler arası değişim: |Δx| <= reltol·max(|x|) + mutlak tolerans
+ *  2. Hiçbir eleman bu yinelemede gerilim sınırlaması uygulamamış olmalı
+ *  3. Çözümde yeniden değerlendirilen doğrusal olmayan artık küçük olmalı:
+ *     |A(x)·x − b(x)|_i <= reltol·ölçek_i + mutlak tolerans
+ * Böylece raporlanan çözüm, eleman denklemlerinin gerçek (doğrusallaştırılmamış)
+ * KCL/KVL artığıyla doğrulanmış olur. Başarısızlık asla gizlenmez.
+ */
+
+import type { NumericalOptions } from '../shared/types.ts';
+import { thermalVoltage } from '../shared/constants.ts';
+import type { AnalogElement, Circuit, LoadContext, SetupContext } from './circuit.ts';
+import { ComplexLinearSystem, MatrixStructure, RealLinearSystem, chooseBackend } from './matrix.ts';
+
+export type NewtonFailure = 'none' | 'singular' | 'non-finite' | 'iteration-limit';
+
+export interface NewtonOutcome {
+  converged: boolean;
+  iterations: number;
+  failure: NewtonFailure;
+  /** Son doğrulanan artığın en büyük mutlak değeri. */
+  residualNorm: number;
+  /** Son yinelemedeki en büyük göreli değişim. */
+  maxDelta: number;
+  /** Tekillikte: sorunlu bilinmeyen indeksi; yakınsamamada: en çok değişen bilinmeyen. */
+  worstUnknown: number;
+}
+
+export class AnalogSystem {
+  readonly circuit: Circuit;
+  readonly options: NumericalOptions;
+  readonly structure: MatrixStructure;
+  readonly real: RealLinearSystem;
+  readonly n: number;
+  readonly nodeUnknowns: number;
+  readonly backend: 'dense' | 'sparse';
+  /** Geçerli çözüm / yineleme ([n] = 0). Referansı sabittir. */
+  readonly x: Float64Array;
+  readonly ctx: LoadContext;
+  readonly hasNonlinear: boolean;
+  /** gmin adımlama için tüm düğüm köşegenlerine eklenen iletkenlik. */
+  diagonalGmin = 0;
+  totalIterations = 0;
+
+  private readonly xNew: Float64Array;
+  private readonly diagonalHandles: Int32Array;
+  private complexSystem: ComplexLinearSystem | null = null;
+  private readonly elements: AnalogElement[];
+
+  constructor(circuit: Circuit, options: NumericalOptions) {
+    circuit.finalize();
+    this.circuit = circuit;
+    this.options = options;
+    const n = circuit.unknownCount;
+    this.n = n;
+    this.nodeUnknowns = circuit.nodeUnknowns;
+    this.elements = circuit.elements;
+    this.structure = new MatrixStructure(n);
+
+    const branchByElement = new Map<string, number>();
+    const branchByComponent = new Map<string, number>();
+    for (const element of circuit.elements) {
+      if (element.branchIndex >= 0) {
+        branchByElement.set(element.id, element.branchIndex);
+        if (!branchByComponent.has(element.componentId)) {
+          branchByComponent.set(element.componentId, element.branchIndex);
+        }
+      }
+    }
+    const structure = this.structure;
+    const setupContext: SetupContext = {
+      n,
+      eq: (node: number) => circuit.eq(node),
+      entry: (row: number, col: number) => structure.entry(row, col),
+      branchOfElement: (elementId: string) => branchByElement.get(elementId) ?? -1,
+      branchOfComponent: (componentId: string) => branchByComponent.get(componentId) ?? -1,
+    };
+    for (const element of circuit.elements) element.setup(setupContext);
+
+    this.diagonalHandles = new Int32Array(this.nodeUnknowns);
+    for (let i = 0; i < this.nodeUnknowns; i++) this.diagonalHandles[i] = structure.entry(i, i);
+
+    this.backend = chooseBackend(n, options.solver, options.denseThreshold);
+    this.real = new RealLinearSystem(structure, {
+      backend: this.backend,
+      pivotAbsoluteTolerance: options.pivotAbsoluteTolerance,
+      pivotRelativeTolerance: options.pivotRelativeTolerance,
+    });
+    this.x = new Float64Array(n + 1);
+    this.xNew = new Float64Array(n + 1);
+    this.hasNonlinear = circuit.elements.some((element) => element.nonlinear);
+    this.ctx = {
+      A: this.real.A,
+      b: this.real.b,
+      x: this.x,
+      mode: 'dc',
+      time: 0,
+      dt: 0,
+      ag: 0,
+      theta: 0,
+      gmin: options.gmin,
+      sourceScale: 1,
+      vt: thermalVoltage(options.temperatureC),
+      temperatureC: options.temperatureC,
+      iteration: 0,
+      limited: false,
+    };
+  }
+
+  /** AC analizi için aynı yapıyı paylaşan karmaşık sistem (ilk istekte kurulur). */
+  complex(): ComplexLinearSystem {
+    if (this.complexSystem === null) {
+      this.complexSystem = new ComplexLinearSystem(this.structure, {
+        backend: this.backend,
+        pivotAbsoluteTolerance: this.options.pivotAbsoluteTolerance,
+        pivotRelativeTolerance: this.options.pivotRelativeTolerance,
+      });
+    }
+    return this.complexSystem;
+  }
+
+  /** Tüm elemanları geçerli `x` noktasında damgalar. */
+  loadAll(): void {
+    const ctx = this.ctx;
+    const elements = this.elements;
+    this.real.clear();
+    ctx.limited = false;
+    for (let i = 0; i < elements.length; i++) (elements[i] as AnalogElement).load(ctx);
+    if (this.diagonalGmin > 0) {
+      const A = this.real.A;
+      const handles = this.diagonalHandles;
+      const g = this.diagonalGmin;
+      for (let i = 0; i < handles.length; i++) {
+        const handle = handles[i] as number;
+        A[handle] = (A[handle] as number) + g;
+      }
+    }
+  }
+
+  /**
+   * Geçerli bağlam (mod, zaman, tümlev katsayıları) için Newton–Raphson çözümü.
+   * Başlangıç tahmini `x` içindedir; başarıda `x` çözümü içerir ve elemanlar
+   * tam olarak bu noktada değerlendirilmiş durumdadır.
+   */
+  newton(maxIterations: number): NewtonOutcome {
+    const { real, ctx, x, xNew, n, nodeUnknowns, options } = this;
+    const reltol = options.reltol;
+    const vntol = options.vntol;
+    const abstol = options.abstol;
+    let deltaConverged = false;
+    let maxDelta = Number.POSITIVE_INFINITY;
+    let worstUnknown = -1;
+    let residualNorm = Number.POSITIVE_INFINITY;
+
+    for (let iteration = 0; iteration < maxIterations; iteration++) {
+      ctx.iteration = iteration;
+      this.loadAll();
+      this.totalIterations++;
+
+      if (iteration > 0 && !ctx.limited && (deltaConverged || !this.hasNonlinear)) {
+        const residual = real.residual(x, abstol, vntol, nodeUnknowns);
+        residualNorm = residual.maxAbs;
+        if (residual.maxScaled <= reltol) {
+          return {
+            converged: true,
+            iterations: iteration + 1,
+            failure: 'none',
+            residualNorm,
+            maxDelta: Number.isFinite(maxDelta) ? maxDelta : 0,
+            worstUnknown: -1,
+          };
+        }
+        worstUnknown = residual.worstRow;
+      }
+
+      const status = real.solve(xNew);
+      if (!status.ok) {
+        return {
+          converged: false,
+          iterations: iteration + 1,
+          failure: 'singular',
+          residualNorm,
+          maxDelta,
+          worstUnknown: status.singularColumn,
+        };
+      }
+
+      // Sonluluk ve değişim denetimi
+      deltaConverged = true;
+      maxDelta = 0;
+      for (let i = 0; i < n; i++) {
+        const next = xNew[i] as number;
+        if (!Number.isFinite(next)) {
+          return {
+            converged: false,
+            iterations: iteration + 1,
+            failure: 'non-finite',
+            residualNorm,
+            maxDelta: Number.POSITIVE_INFINITY,
+            worstUnknown: i,
+          };
+        }
+        const previous = x[i] as number;
+        const delta = Math.abs(next - previous);
+        const magnitude = Math.max(Math.abs(next), Math.abs(previous));
+        const tolerance = reltol * magnitude + (i < nodeUnknowns ? vntol : abstol);
+        const relative = delta / (magnitude + (i < nodeUnknowns ? vntol : abstol) / reltol);
+        if (relative > maxDelta) {
+          maxDelta = relative;
+          if (delta > tolerance) worstUnknown = i;
+        }
+        if (delta > tolerance) deltaConverged = false;
+      }
+      x.set(xNew);
+      x[n] = 0;
+    }
+    return {
+      converged: false,
+      iterations: maxIterations,
+      failure: 'iteration-limit',
+      residualNorm,
+      maxDelta,
+      worstUnknown,
+    };
+  }
+
+  /** Bilinmeyen indeksi için okunabilir ad (tanılama iletileri için). */
+  describeUnknown(index: number): string {
+    if (index < 0) return '?';
+    if (index < this.nodeUnknowns) return `V(${this.circuit.nodeNames[index + 1] ?? index})`;
+    return `I(${this.circuit.branchLabels[index - this.nodeUnknowns] ?? index})`;
+  }
+
+  /** Bilinmeyen indeksinden etkilenen bileşen kimliği (dal bilinmeyenleri için). */
+  componentOfUnknown(index: number): string | null {
+    if (index < this.nodeUnknowns) return null;
+    const label = this.circuit.branchLabels[index - this.nodeUnknowns];
+    if (label === undefined) return null;
+    const elementId = label.slice(0, label.lastIndexOf('#'));
+    return this.circuit.getElement(elementId)?.componentId ?? null;
+  }
+}

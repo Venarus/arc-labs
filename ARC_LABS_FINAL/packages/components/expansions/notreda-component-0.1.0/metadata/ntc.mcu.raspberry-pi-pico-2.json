@@ -1,0 +1,1744 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "ntc.mcu.raspberry-pi-pico-2",
+ "typeNumber": 2300,
+ "category": "mcu-board",
+ "classification": {
+  "contractCategory": "microcontrollers",
+  "group": {
+   "id": "development-boards",
+   "names": {
+    "tr": "Geliştirme Kartları",
+    "en": "Development Boards"
+   }
+  }
+ },
+ "names": {
+  "tr": "Raspberry Pi Pico 2 geliştirme kartı (RP2350)",
+  "en": "Raspberry Pi Pico 2 development board (RP2350)"
+ },
+ "description": {
+  "tr": "Raspberry Pi Pico 2 geliştirme kartı (RP2350). Kılıf/yapı: Baskılı devre kartı, 21 × 51 mm. Başlıca değerler: Giriş gerilimi (en az) 1,8 V (VSYS); Giriş gerilimi (en çok) 5,5 V (VSYS); Lojik gerilimi 3,3 V; Flash bellek 4 MB; RAM 520 kB. Kart üzerindeki eleman yerleşimi temsilidir; kart ölçüleri ile bağlantı uçlarının konumu ve etiketleri esas alınmıştır. G/Ç uçları 3,3 V düzeyindedir; 5 V uygulanmamalıdır. Uçlar hem delikli hem kenar (castellated) ped olarak kullanılabilir.",
+  "en": "Raspberry Pi Pico 2 development board (RP2350). Package: PCB 21x51 mm. Key values: Input voltage (min) 1,8 V; Input voltage (max) 5,5 V; Logic voltage 3,3 V; Flash memory 4 MB; RAM 520 kB."
+ },
+ "keywords": [
+  "raspberry pi pico 2",
+  "sc1631",
+  "pcb 21x51 mm",
+  "raspberry pi ltd",
+  "development board",
+  "geliştirme kartları"
+ ],
+ "referenceDesignatorPrefix": "A",
+ "variant": {
+  "package": "PCB 21x51 mm",
+  "manufacturer": "Raspberry Pi Ltd",
+  "partNumber": "SC1631"
+ },
+ "mounting": {
+  "type": "module",
+  "breadboardCompatible": false,
+  "pinPitchMm": null,
+  "rowSpacingMm": null,
+  "placement": {
+   "hosts": [
+    "bench"
+   ],
+   "snap": "none",
+   "rotationStepDeg": 90,
+   "straddlesCentreChannel": false,
+   "insertion": "downward-plugs",
+   "notesTr": null
+  }
+ },
+ "physical": {
+  "units": "mm",
+  "frame": "right-handed, +Y up, seating plane Y = 0",
+  "boundingBox": {
+   "min": [
+    -10.5,
+    -0.02,
+    -26.82
+   ],
+   "max": [
+    10.5,
+    3.7,
+    25.5
+   ]
+  },
+  "size": {
+   "x": 21.0,
+   "y": 3.72,
+   "z": 52.32
+  },
+  "nominalBody": {
+   "length": 21.0,
+   "width": 51.0,
+   "height": 1.0
+  },
+  "dimensionSource": "nominal değerler; kaynak: üretici belgesi",
+  "dimensionVerification": "nominal-generic"
+ },
+ "pins": [
+  {
+   "id": "p1",
+   "number": "1",
+   "name": "GP0",
+   "displayName": {
+    "tr": "GP0",
+    "en": "GP0"
+   },
+   "electricalType": "bidirectional",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_000_1",
+     "position": [
+      -8.89,
+      1.01,
+      -24.13
+     ],
+     "direction": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "connector": "solder-pad",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p2",
+   "number": "2",
+   "name": "GP1",
+   "displayName": {
+    "tr": "GP1",
+    "en": "GP1"
+   },
+   "electricalType": "bidirectional",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_001_2",
+     "position": [
+      -8.89,
+      1.01,
+      -21.59
+     ],
+     "direction": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "connector": "solder-pad",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p3",
+   "number": "3",
+   "name": "GND",
+   "displayName": {
+    "tr": "GND",
+    "en": "GND"
+   },
+   "electricalType": "ground",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_002_3",
+     "position": [
+      -8.89,
+      1.01,
+      -19.05
+     ],
+     "direction": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "connector": "solder-pad",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p4",
+   "number": "4",
+   "name": "GP2",
+   "displayName": {
+    "tr": "GP2",
+    "en": "GP2"
+   },
+   "electricalType": "bidirectional",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_003_4",
+     "position": [
+      -8.89,
+      1.01,
+      -16.51
+     ],
+     "direction": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "connector": "solder-pad",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p5",
+   "number": "5",
+   "name": "GP3",
+   "displayName": {
+    "tr": "GP3",
+    "en": "GP3"
+   },
+   "electricalType": "bidirectional",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_004_5",
+     "position": [
+      -8.89,
+      1.01,
+      -13.97
+     ],
+     "direction": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "connector": "solder-pad",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p6",
+   "number": "6",
+   "name": "GP4",
+   "displayName": {
+    "tr": "GP4",
+    "en": "GP4"
+   },
+   "electricalType": "bidirectional",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_005_6",
+     "position": [
+      -8.89,
+      1.01,
+      -11.43
+     ],
+     "direction": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "connector": "solder-pad",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p7",
+   "number": "7",
+   "name": "GP5",
+   "displayName": {
+    "tr": "GP5",
+    "en": "GP5"
+   },
+   "electricalType": "bidirectional",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_006_7",
+     "position": [
+      -8.89,
+      1.01,
+      -8.89
+     ],
+     "direction": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "connector": "solder-pad",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p8",
+   "number": "8",
+   "name": "GND",
+   "displayName": {
+    "tr": "GND",
+    "en": "GND"
+   },
+   "electricalType": "ground",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_007_8",
+     "position": [
+      -8.89,
+      1.01,
+      -6.35
+     ],
+     "direction": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "connector": "solder-pad",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p9",
+   "number": "9",
+   "name": "GP6",
+   "displayName": {
+    "tr": "GP6",
+    "en": "GP6"
+   },
+   "electricalType": "bidirectional",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_008_9",
+     "position": [
+      -8.89,
+      1.01,
+      -3.81
+     ],
+     "direction": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "connector": "solder-pad",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p10",
+   "number": "10",
+   "name": "GP7",
+   "displayName": {
+    "tr": "GP7",
+    "en": "GP7"
+   },
+   "electricalType": "bidirectional",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_009_10",
+     "position": [
+      -8.89,
+      1.01,
+      -1.27
+     ],
+     "direction": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "connector": "solder-pad",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p11",
+   "number": "11",
+   "name": "GP8",
+   "displayName": {
+    "tr": "GP8",
+    "en": "GP8"
+   },
+   "electricalType": "bidirectional",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_010_11",
+     "position": [
+      -8.89,
+      1.01,
+      1.27
+     ],
+     "direction": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "connector": "solder-pad",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p12",
+   "number": "12",
+   "name": "GP9",
+   "displayName": {
+    "tr": "GP9",
+    "en": "GP9"
+   },
+   "electricalType": "bidirectional",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_011_12",
+     "position": [
+      -8.89,
+      1.01,
+      3.81
+     ],
+     "direction": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "connector": "solder-pad",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p13",
+   "number": "13",
+   "name": "GND",
+   "displayName": {
+    "tr": "GND",
+    "en": "GND"
+   },
+   "electricalType": "ground",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_012_13",
+     "position": [
+      -8.89,
+      1.01,
+      6.35
+     ],
+     "direction": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "connector": "solder-pad",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p14",
+   "number": "14",
+   "name": "GP10",
+   "displayName": {
+    "tr": "GP10",
+    "en": "GP10"
+   },
+   "electricalType": "bidirectional",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_013_14",
+     "position": [
+      -8.89,
+      1.01,
+      8.89
+     ],
+     "direction": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "connector": "solder-pad",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p15",
+   "number": "15",
+   "name": "GP11",
+   "displayName": {
+    "tr": "GP11",
+    "en": "GP11"
+   },
+   "electricalType": "bidirectional",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_014_15",
+     "position": [
+      -8.89,
+      1.01,
+      11.43
+     ],
+     "direction": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "connector": "solder-pad",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p16",
+   "number": "16",
+   "name": "GP12",
+   "displayName": {
+    "tr": "GP12",
+    "en": "GP12"
+   },
+   "electricalType": "bidirectional",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_015_16",
+     "position": [
+      -8.89,
+      1.01,
+      13.97
+     ],
+     "direction": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "connector": "solder-pad",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p17",
+   "number": "17",
+   "name": "GP13",
+   "displayName": {
+    "tr": "GP13",
+    "en": "GP13"
+   },
+   "electricalType": "bidirectional",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_016_17",
+     "position": [
+      -8.89,
+      1.01,
+      16.51
+     ],
+     "direction": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "connector": "solder-pad",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p18",
+   "number": "18",
+   "name": "GND",
+   "displayName": {
+    "tr": "GND",
+    "en": "GND"
+   },
+   "electricalType": "ground",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_017_18",
+     "position": [
+      -8.89,
+      1.01,
+      19.05
+     ],
+     "direction": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "connector": "solder-pad",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p19",
+   "number": "19",
+   "name": "GP14",
+   "displayName": {
+    "tr": "GP14",
+    "en": "GP14"
+   },
+   "electricalType": "bidirectional",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_018_19",
+     "position": [
+      -8.89,
+      1.01,
+      21.59
+     ],
+     "direction": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "connector": "solder-pad",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p20",
+   "number": "20",
+   "name": "GP15",
+   "displayName": {
+    "tr": "GP15",
+    "en": "GP15"
+   },
+   "electricalType": "bidirectional",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_019_20",
+     "position": [
+      -8.89,
+      1.01,
+      24.13
+     ],
+     "direction": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "connector": "solder-pad",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p21",
+   "number": "21",
+   "name": "GP16",
+   "displayName": {
+    "tr": "GP16",
+    "en": "GP16"
+   },
+   "electricalType": "bidirectional",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_020_21",
+     "position": [
+      8.89,
+      1.01,
+      24.13
+     ],
+     "direction": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "connector": "solder-pad",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p22",
+   "number": "22",
+   "name": "GP17",
+   "displayName": {
+    "tr": "GP17",
+    "en": "GP17"
+   },
+   "electricalType": "bidirectional",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_021_22",
+     "position": [
+      8.89,
+      1.01,
+      21.59
+     ],
+     "direction": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "connector": "solder-pad",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p23",
+   "number": "23",
+   "name": "GND",
+   "displayName": {
+    "tr": "GND",
+    "en": "GND"
+   },
+   "electricalType": "ground",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_022_23",
+     "position": [
+      8.89,
+      1.01,
+      19.05
+     ],
+     "direction": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "connector": "solder-pad",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p24",
+   "number": "24",
+   "name": "GP18",
+   "displayName": {
+    "tr": "GP18",
+    "en": "GP18"
+   },
+   "electricalType": "bidirectional",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_023_24",
+     "position": [
+      8.89,
+      1.01,
+      16.51
+     ],
+     "direction": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "connector": "solder-pad",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p25",
+   "number": "25",
+   "name": "GP19",
+   "displayName": {
+    "tr": "GP19",
+    "en": "GP19"
+   },
+   "electricalType": "bidirectional",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_024_25",
+     "position": [
+      8.89,
+      1.01,
+      13.97
+     ],
+     "direction": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "connector": "solder-pad",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p26",
+   "number": "26",
+   "name": "GP20",
+   "displayName": {
+    "tr": "GP20",
+    "en": "GP20"
+   },
+   "electricalType": "bidirectional",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_025_26",
+     "position": [
+      8.89,
+      1.01,
+      11.43
+     ],
+     "direction": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "connector": "solder-pad",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p27",
+   "number": "27",
+   "name": "GP21",
+   "displayName": {
+    "tr": "GP21",
+    "en": "GP21"
+   },
+   "electricalType": "bidirectional",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_026_27",
+     "position": [
+      8.89,
+      1.01,
+      8.89
+     ],
+     "direction": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "connector": "solder-pad",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p28",
+   "number": "28",
+   "name": "GND",
+   "displayName": {
+    "tr": "GND",
+    "en": "GND"
+   },
+   "electricalType": "ground",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_027_28",
+     "position": [
+      8.89,
+      1.01,
+      6.35
+     ],
+     "direction": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "connector": "solder-pad",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p29",
+   "number": "29",
+   "name": "GP22",
+   "displayName": {
+    "tr": "GP22",
+    "en": "GP22"
+   },
+   "electricalType": "bidirectional",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_028_29",
+     "position": [
+      8.89,
+      1.01,
+      3.81
+     ],
+     "direction": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "connector": "solder-pad",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p30",
+   "number": "30",
+   "name": "RUN",
+   "displayName": {
+    "tr": "RUN",
+    "en": "RUN"
+   },
+   "electricalType": "input",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_029_30",
+     "position": [
+      8.89,
+      1.01,
+      1.27
+     ],
+     "direction": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "connector": "solder-pad",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p31",
+   "number": "31",
+   "name": "GP26/ADC0",
+   "displayName": {
+    "tr": "GP26/ADC0",
+    "en": "GP26/ADC0"
+   },
+   "electricalType": "bidirectional",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_030_31",
+     "position": [
+      8.89,
+      1.01,
+      -1.27
+     ],
+     "direction": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "connector": "solder-pad",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p32",
+   "number": "32",
+   "name": "GP27/ADC1",
+   "displayName": {
+    "tr": "GP27/ADC1",
+    "en": "GP27/ADC1"
+   },
+   "electricalType": "bidirectional",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_031_32",
+     "position": [
+      8.89,
+      1.01,
+      -3.81
+     ],
+     "direction": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "connector": "solder-pad",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p33",
+   "number": "33",
+   "name": "AGND",
+   "displayName": {
+    "tr": "AGND",
+    "en": "AGND"
+   },
+   "electricalType": "ground",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_032_33",
+     "position": [
+      8.89,
+      1.01,
+      -6.35
+     ],
+     "direction": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "connector": "solder-pad",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p34",
+   "number": "34",
+   "name": "GP28/ADC2",
+   "displayName": {
+    "tr": "GP28/ADC2",
+    "en": "GP28/ADC2"
+   },
+   "electricalType": "bidirectional",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_033_34",
+     "position": [
+      8.89,
+      1.01,
+      -8.89
+     ],
+     "direction": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "connector": "solder-pad",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p35",
+   "number": "35",
+   "name": "ADC_VREF",
+   "displayName": {
+    "tr": "ADC_VREF",
+    "en": "ADC_VREF"
+   },
+   "electricalType": "analog-in",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_034_35",
+     "position": [
+      8.89,
+      1.01,
+      -11.43
+     ],
+     "direction": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "connector": "solder-pad",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p36",
+   "number": "36",
+   "name": "3V3_OUT",
+   "displayName": {
+    "tr": "3V3_OUT",
+    "en": "3V3_OUT"
+   },
+   "electricalType": "power-out",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_035_36",
+     "position": [
+      8.89,
+      1.01,
+      -13.97
+     ],
+     "direction": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "connector": "solder-pad",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p37",
+   "number": "37",
+   "name": "3V3_EN",
+   "displayName": {
+    "tr": "3V3_EN",
+    "en": "3V3_EN"
+   },
+   "electricalType": "input",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_036_37",
+     "position": [
+      8.89,
+      1.01,
+      -16.51
+     ],
+     "direction": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "connector": "solder-pad",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p38",
+   "number": "38",
+   "name": "GND",
+   "displayName": {
+    "tr": "GND",
+    "en": "GND"
+   },
+   "electricalType": "ground",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_037_38",
+     "position": [
+      8.89,
+      1.01,
+      -19.05
+     ],
+     "direction": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "connector": "solder-pad",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p39",
+   "number": "39",
+   "name": "VSYS",
+   "displayName": {
+    "tr": "VSYS",
+    "en": "VSYS"
+   },
+   "electricalType": "power-in",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_038_39",
+     "position": [
+      8.89,
+      1.01,
+      -21.59
+     ],
+     "direction": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "connector": "solder-pad",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p40",
+   "number": "40",
+   "name": "VBUS",
+   "displayName": {
+    "tr": "VBUS",
+    "en": "VBUS"
+   },
+   "electricalType": "power-in",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_039_40",
+     "position": [
+      8.89,
+      1.01,
+      -24.13
+     ],
+     "direction": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "connector": "solder-pad",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "pswclk",
+   "number": "SWCLK",
+   "name": "SWCLK",
+   "displayName": {
+    "tr": "SWCLK",
+    "en": "SWCLK"
+   },
+   "electricalType": "input",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_040_SWCLK",
+     "position": [
+      -2.54,
+      1.01,
+      23.9
+     ],
+     "direction": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "connector": "solder-pad",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "pswgnd",
+   "number": "SWGND",
+   "name": "GND",
+   "displayName": {
+    "tr": "GND",
+    "en": "GND"
+   },
+   "electricalType": "ground",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_041_SWGND",
+     "position": [
+      0.0,
+      1.01,
+      23.9
+     ],
+     "direction": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "connector": "solder-pad",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "pswdio",
+   "number": "SWDIO",
+   "name": "SWDIO",
+   "displayName": {
+    "tr": "SWDIO",
+    "en": "SWDIO"
+   },
+   "electricalType": "bidirectional",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_042_SWDIO",
+     "position": [
+      2.54,
+      1.01,
+      23.9
+     ],
+     "direction": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "connector": "solder-pad",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [],
+      "lengthMm": null
+     }
+    }
+   ]
+  }
+ ],
+ "internalConnections": [],
+ "electrical": {
+  "parameters": [
+   {
+    "id": "vin_min",
+    "name": {
+     "tr": "Giriş gerilimi (en az)",
+     "en": "Input voltage (min)"
+    },
+    "unit": "V",
+    "unitSymbol": "V",
+    "valueType": "number",
+    "default": 1.8,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "rating",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": "VSYS"
+   },
+   {
+    "id": "vin_max",
+    "name": {
+     "tr": "Giriş gerilimi (en çok)",
+     "en": "Input voltage (max)"
+    },
+    "unit": "V",
+    "unitSymbol": "V",
+    "valueType": "number",
+    "default": 5.5,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "rating",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": "VSYS"
+   },
+   {
+    "id": "v_logic",
+    "name": {
+     "tr": "Lojik gerilimi",
+     "en": "Logic voltage"
+    },
+    "unit": "V",
+    "unitSymbol": "V",
+    "valueType": "number",
+    "default": 3.3,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": null
+   },
+   {
+    "id": "flash",
+    "name": {
+     "tr": "Flash bellek",
+     "en": "Flash memory"
+    },
+    "unit": "bit",
+    "unitSymbol": "bit",
+    "valueType": "number",
+    "default": 33554432.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": null
+   },
+   {
+    "id": "ram",
+    "name": {
+     "tr": "RAM",
+     "en": "RAM"
+    },
+    "unit": "bit",
+    "unitSymbol": "bit",
+    "valueType": "number",
+    "default": 4259840.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": null
+   },
+   {
+    "id": "clock",
+    "name": {
+     "tr": "Saat frekansı (en çok)",
+     "en": "Clock frequency (max)"
+    },
+    "unit": "Hz",
+    "unitSymbol": "Hz",
+    "valueType": "number",
+    "default": 150000000.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": null
+   },
+   {
+    "id": "gpio",
+    "name": {
+     "tr": "G/Ç pin sayısı",
+     "en": "I/O pins"
+    },
+    "unit": null,
+    "unitSymbol": "",
+    "valueType": "number",
+    "default": 26.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": null
+   },
+   {
+    "id": "adc_bits",
+    "name": {
+     "tr": "ADC çözünürlüğü",
+     "en": "ADC resolution"
+    },
+    "unit": "bit",
+    "unitSymbol": "bit",
+    "valueType": "number",
+    "default": 12.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": null
+   }
+  ],
+  "simulation": {
+   "modelRef": null,
+   "deviceHint": null,
+   "status": "not-available"
+  }
+ },
+ "schematic": {
+  "symbolRef": null,
+  "status": "generated-block"
+ },
+ "pcb": {
+  "footprintRef": "ntc.fp.pcb-21x51-mm.3f692ca9",
+  "kicadEquivalent": null,
+  "packageName": "PCB 21x51 mm",
+  "footprintVerified": false,
+  "status": "available"
+ },
+ "assets": {
+  "model": "models/ntc.mcu.raspberry-pi-pico-2.glb",
+  "thumbnail": "thumbnails/ntc.mcu.raspberry-pi-pico-2.webp",
+  "metadata": "metadata/ntc.mcu.raspberry-pi-pico-2.json",
+  "blendSource": ""
+ },
+ "materials": [
+  "pcb_green",
+  "hole_dark",
+  "pad_gold",
+  "metal_shell",
+  "plastic_black",
+  "epoxy_black",
+  "pin_tin",
+  "epoxy_mark",
+  "metal_steel",
+  "metal_dark",
+  "led_green",
+  "silk_white"
+ ],
+ "dynamicMaterials": [],
+ "interactiveParts": [],
+ "attachPoints": [],
+ "extensions": {
+  "source": {
+   "package": "notreda-labs-yeni-bilesenler-0.1.0-20261203",
+   "libraryVersion": "0.1.0",
+   "category": "mcu_board",
+   "subcategory": "development_board",
+   "family": "Raspberry Pi Pico 2",
+   "geometryId": "g4f17c9f64e55788d",
+   "template": "board",
+   "technicalVerification": "pending_review"
+  },
+  "marking": [
+   "Raspberry Pi",
+   "Pico 2"
+  ]
+ },
+ "modelStats": {
+  "triangles": 3174,
+  "vertices": 4412,
+  "meshes": 1,
+  "nodes": 44,
+  "instancedNodes": 0,
+  "materials": 12,
+  "textures": 0,
+  "glbBytes": 144056,
+  "generationSeconds": 0,
+  "exportSeconds": 0,
+  "thumbnailSeconds": 0,
+  "usesGpuInstancing": false,
+  "glbDrawCalls": 12
+ },
+ "capabilities": {
+  "visualModel": "available",
+  "physicalMetadata": "validated",
+  "electricalPins": "requires-validation",
+  "simulationModel": "not-applicable",
+  "schematicSymbol": "not-available",
+  "pcbFootprint": "available"
+ },
+ "validation": {
+  "status": "validated",
+  "pinMappingSource": "requires-validation",
+  "checks": {
+   "sourceGeometryValidation": {
+    "ok": true,
+    "detail": "automatic geometry validation of the source package"
+   },
+   "anchorPositions": {
+    "ok": true,
+    "detail": "every pin anchor of the GLB within 0.02 mm of the metadata position"
+   },
+   "glbContainer": {
+    "ok": true
+   },
+   "noTextures": {
+    "ok": true
+   }
+  },
+  "validatedAt": "2026-12-02T23:40:20Z",
+  "validatorVersion": "import_expansion 1.0.0"
+ },
+ "notes": {
+  "tr": [
+   "Teknik veriler (pin adları, anma değerleri, ölçüler) atıf yapılan belgelere dayanılarak derlenmiştir; üretici belgesiyle karşılaştırılarak doğrulanmamıştır."
+  ]
+ },
+ "references": [
+  {
+   "title": "Raspberry Pi Pico 2 Datasheet",
+   "publisher": "Raspberry Pi Ltd",
+   "url": "https://datasheets.raspberrypi.com/pico/pico-2-datasheet.pdf",
+   "document": null,
+   "usedFor": [
+    "pinout",
+    "ratings",
+    "package"
+   ],
+   "verification": "engineering-knowledge",
+   "accessed": "2026-12-02",
+   "redistributed": false
+  }
+ ],
+ "provenance": {
+  "geometry": "Bu proje için üretilmiş özgün parametrik model (şablon: board)",
+  "data": "Belirtilen üretici belgeleri ve standartlardan yapay zekâ destekli derleme",
+  "authoring": "ai_assisted",
+  "generator": "notreda_gen",
+  "sourcePackage": "notreda-labs-yeni-bilesenler-0.1.0-20261203",
+  "license": {
+   "model_3d": "Özgün geometri; üçüncü taraf CAD verisi kullanılmamıştır. Hak sahibi: proje sahibi.",
+   "metadata": "Olgusal teknik veriler; atıf yapılan belgeler yayıncılarına aittir.",
+   "generator": "GPL-3.0-or-later (Blender bpy betikleri)",
+   "trademarks": "Üretici adları ve parça numaraları yalnızca tanımlama amacıyla kullanılır."
+  },
+  "thirdPartyAssets": []
+ }
+}

@@ -1,0 +1,149 @@
+{
+  "id": "lm741",
+  "componentDefinitionId": "lm741",
+  "name": {
+    "tr": "LM741 Op-Amp",
+    "en": "LM741 Op-Amp"
+  },
+  "category": "opamp",
+  "referencePrefix": "U",
+  "units": [
+    {
+      "name": "",
+      "graphics": [
+        {
+          "type": "polyline",
+          "points": [
+            -5,
+            -7.5,
+            -5,
+            7.5,
+            7.5,
+            0
+          ],
+          "closed": true,
+          "fill": "body"
+        },
+        {
+          "type": "line",
+          "x1": -4,
+          "y1": -2.5,
+          "x2": -2.4,
+          "y2": -2.5
+        },
+        {
+          "type": "line",
+          "x1": -3.2,
+          "y1": -3.3,
+          "x2": -3.2,
+          "y2": -1.7
+        },
+        {
+          "type": "line",
+          "x1": -4,
+          "y1": 2.5,
+          "x2": -2.4,
+          "y2": 2.5
+        }
+      ],
+      "pins": [
+        {
+          "id": "IN_P",
+          "name": "+",
+          "number": "3",
+          "x": -10,
+          "y": -2.5,
+          "side": "left",
+          "length": 5,
+          "electricalType": "input",
+          "hideName": true
+        },
+        {
+          "id": "IN_N",
+          "name": "-",
+          "number": "2",
+          "x": -10,
+          "y": 2.5,
+          "side": "left",
+          "length": 5,
+          "electricalType": "input",
+          "hideName": true
+        },
+        {
+          "id": "OUT",
+          "name": "OUT",
+          "number": "6",
+          "x": 12.5,
+          "y": 0,
+          "side": "right",
+          "length": 5,
+          "electricalType": "output",
+          "hideName": true
+        },
+        {
+          "id": "VCC",
+          "name": "V+",
+          "number": "7",
+          "x": -2.5,
+          "y": -10,
+          "side": "up",
+          "length": 4,
+          "electricalType": "power_in",
+          "hideName": true
+        },
+        {
+          "id": "VEE",
+          "name": "V-",
+          "number": "4",
+          "x": -2.5,
+          "y": 10,
+          "side": "down",
+          "length": 4,
+          "electricalType": "power_in",
+          "hideName": true
+        },
+        {
+          "id": "NULL1",
+          "name": "N1",
+          "number": "1",
+          "x": 0,
+          "y": 10,
+          "side": "down",
+          "length": 5.5,
+          "electricalType": "passive",
+          "required": false,
+          "hideName": true
+        },
+        {
+          "id": "NULL2",
+          "name": "N2",
+          "number": "5",
+          "x": 2.5,
+          "y": 10,
+          "side": "down",
+          "length": 7,
+          "electricalType": "passive",
+          "required": false,
+          "hideName": true
+        }
+      ]
+    }
+  ],
+  "parameters": [],
+  "defaultValue": "LM741",
+  "keywords": [
+    "opamp",
+    "741",
+    "işlemsel yükselteç"
+  ],
+  "verification": {
+    "status": "datasheet",
+    "sources": [
+      {
+        "title": "Texas Instruments LM741 datasheet (SNOSC25)",
+        "url": "https://www.ti.com/lit/ds/symlink/lm741.pdf"
+      }
+    ],
+    "note": "8-pin PDIP. Pin 8 (NC) is not drawn."
+  }
+}

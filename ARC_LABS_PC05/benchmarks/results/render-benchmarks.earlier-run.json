@@ -1,0 +1,341 @@
+{
+  "note": "Earlier run of the rendering benchmark (same drawing, routing and checking code as the final build). Kept to show run-to-run variation; see PERFORMANCE_REPORT.md.",
+  "mode": "bench",
+  "measuredAt": "2026-12-02T11:52:45.408Z",
+  "environment": {
+    "electron": "45.6.0",
+    "chrome": "156.0.8078.114",
+    "node": "24.23.0",
+    "os": "win32 10.0.19045 x64",
+    "cpu": "11th Gen Intel(R) Core(TM) i5-11400 @ 2.60GHz",
+    "logicalCores": 12,
+    "totalMemoryGb": 7.8,
+    "gpu": [
+      {
+        "vendorId": 32902,
+        "deviceId": 19595,
+        "active": false
+      },
+      {
+        "vendorId": 5140,
+        "deviceId": 140,
+        "active": false
+      }
+    ],
+    "window": "1440x900 content area, shown outside the visible desktop, occlusion throttling disabled"
+  },
+  "consoleErrors": [],
+  "rows": [
+    {
+      "components": 25,
+      "loadProjectMs": 3.4000000059604645,
+      "schematicFullRedraw": {
+        "medianMs": 0.4000000059604645,
+        "minMs": 0.29999999701976776,
+        "maxMs": 1,
+        "softwareRasterMedianMs": 2.6000000089406967,
+        "softwareRasterMaxMs": 5.799999997019768,
+        "canvasPixels": "932x798"
+      },
+      "schematicZoomInteraction": {
+        "samples": 130,
+        "medianMs": 13.300000000000182,
+        "p95Ms": 13.5,
+        "maxMs": 13.599999999999909
+      },
+      "schematicPanInteraction": {
+        "samples": 288,
+        "medianMs": 13.300000000000182,
+        "p95Ms": 13.400000000000546,
+        "maxMs": 13.600000000000364
+      },
+      "pcbFullRedraw": {
+        "medianMs": 0.3999999910593033,
+        "minMs": 0.19999998807907104,
+        "maxMs": 1.199999988079071,
+        "softwareRasterMedianMs": 4.200000002980232,
+        "softwareRasterMaxMs": 6.9000000059604645,
+        "canvasPixels": "1168x767"
+      },
+      "pcbPanInteraction": {
+        "samples": 139,
+        "medianMs": 13.300000000001091,
+        "p95Ms": 13.5,
+        "maxMs": 13.5
+      },
+      "drcInWorkerMs": 92,
+      "uiFramesDuringWorkerDrc": {
+        "samples": 12,
+        "medianMs": 13.399999999999636,
+        "p95Ms": 13.399999999999636,
+        "maxMs": 13.399999999999636
+      },
+      "viewer3d": {
+        "sceneBuildMs": 31,
+        "triangles": 7807
+      },
+      "viewer3dOrbitInteraction": {
+        "samples": 279,
+        "medianMs": 13.300000000001091,
+        "p95Ms": 13.400000000001455,
+        "maxMs": 13.5
+      },
+      "jsHeapMb": 11,
+      "processMemoryMb": [
+        {
+          "type": "Browser",
+          "workingSetMb": 101
+        },
+        {
+          "type": "GPU",
+          "workingSetMb": 305
+        },
+        {
+          "type": "Utility",
+          "workingSetMb": 43
+        },
+        {
+          "type": "Tab",
+          "workingSetMb": 144
+        }
+      ]
+    },
+    {
+      "components": 100,
+      "loadProjectMs": 4.699999988079071,
+      "schematicFullRedraw": {
+        "medianMs": 1.2999999970197678,
+        "minMs": 0.9000000059604645,
+        "maxMs": 3.2999999970197678,
+        "softwareRasterMedianMs": 4.700000002980232,
+        "softwareRasterMaxMs": 5.9000000059604645,
+        "canvasPixels": "932x798"
+      },
+      "schematicZoomInteraction": {
+        "samples": 134,
+        "medianMs": 13.300000000000182,
+        "p95Ms": 13.400000000000091,
+        "maxMs": 13.5
+      },
+      "schematicPanInteraction": {
+        "samples": 144,
+        "medianMs": 13.300000000000182,
+        "p95Ms": 13.5,
+        "maxMs": 13.599999999999454
+      },
+      "pcbFullRedraw": {
+        "medianMs": 2.1000000089406967,
+        "minMs": 1.7999999970197678,
+        "maxMs": 3.7000000029802322,
+        "softwareRasterMedianMs": 11,
+        "softwareRasterMaxMs": 12,
+        "canvasPixels": "1168x767"
+      },
+      "pcbPanInteraction": {
+        "samples": 134,
+        "medianMs": 13.300000000000182,
+        "p95Ms": 13.400000000000546,
+        "maxMs": 13.5
+      },
+      "drcInWorkerMs": 93,
+      "uiFramesDuringWorkerDrc": {
+        "samples": 12,
+        "medianMs": 13.300000000001091,
+        "p95Ms": 13.399999999999636,
+        "maxMs": 13.399999999999636
+      },
+      "viewer3d": {
+        "sceneBuildMs": 90.3,
+        "triangles": 39134
+      },
+      "viewer3dOrbitInteraction": {
+        "samples": 276,
+        "medianMs": 13.300000000001091,
+        "p95Ms": 13.5,
+        "maxMs": 13.600000000000364
+      },
+      "jsHeapMb": 18,
+      "processMemoryMb": [
+        {
+          "type": "Browser",
+          "workingSetMb": 104
+        },
+        {
+          "type": "GPU",
+          "workingSetMb": 300
+        },
+        {
+          "type": "Utility",
+          "workingSetMb": 43
+        },
+        {
+          "type": "Tab",
+          "workingSetMb": 186
+        }
+      ]
+    },
+    {
+      "components": 250,
+      "loadProjectMs": 6.699999988079071,
+      "schematicFullRedraw": {
+        "medianMs": 4.799999997019768,
+        "minMs": 3.0999999940395355,
+        "maxMs": 21.100000008940697,
+        "softwareRasterMedianMs": 10.900000005960464,
+        "softwareRasterMaxMs": 27.900000005960464,
+        "canvasPixels": "932x798"
+      },
+      "schematicZoomInteraction": {
+        "samples": 123,
+        "medianMs": 13.300000000000182,
+        "p95Ms": 13.400000000000091,
+        "maxMs": 26.700000000000045
+      },
+      "schematicPanInteraction": {
+        "samples": 292,
+        "medianMs": 13.300000000000182,
+        "p95Ms": 13.400000000000546,
+        "maxMs": 13.5
+      },
+      "pcbFullRedraw": {
+        "medianMs": 9.599999994039536,
+        "minMs": 8,
+        "maxMs": 11.900000005960464,
+        "softwareRasterMedianMs": 16.599999994039536,
+        "softwareRasterMaxMs": 18.400000005960464,
+        "canvasPixels": "1168x767"
+      },
+      "pcbPanInteraction": {
+        "samples": 137,
+        "medianMs": 13.300000000000182,
+        "p95Ms": 13.400000000000546,
+        "maxMs": 13.5
+      },
+      "drcInWorkerMs": 235,
+      "uiFramesDuringWorkerDrc": {
+        "samples": 32,
+        "medianMs": 13.300000000001091,
+        "p95Ms": 13.5,
+        "maxMs": 13.5
+      },
+      "viewer3d": {
+        "sceneBuildMs": 190.9,
+        "triangles": 97345
+      },
+      "viewer3dOrbitInteraction": {
+        "samples": 280,
+        "medianMs": 13.300000000001091,
+        "p95Ms": 13.5,
+        "maxMs": 13.5
+      },
+      "jsHeapMb": 56,
+      "processMemoryMb": [
+        {
+          "type": "Browser",
+          "workingSetMb": 102
+        },
+        {
+          "type": "GPU",
+          "workingSetMb": 348
+        },
+        {
+          "type": "Utility",
+          "workingSetMb": 43
+        },
+        {
+          "type": "Tab",
+          "workingSetMb": 302
+        }
+      ]
+    },
+    {
+      "components": 500,
+      "loadProjectMs": 10.400000005960464,
+      "schematicFullRedraw": {
+        "medianMs": 8.399999991059303,
+        "minMs": 5.199999988079071,
+        "maxMs": 27.80000001192093,
+        "softwareRasterMedianMs": 21,
+        "softwareRasterMaxMs": 23.599999994039536,
+        "canvasPixels": "932x798"
+      },
+      "schematicZoomInteraction": {
+        "samples": 101,
+        "medianMs": 13.300000000000182,
+        "p95Ms": 27,
+        "maxMs": 53.40000000000009
+      },
+      "schematicPanInteraction": {
+        "samples": 272,
+        "medianMs": 13.300000000000182,
+        "p95Ms": 13.5,
+        "maxMs": 66.69999999999982
+      },
+      "pcbFullRedraw": {
+        "medianMs": 29.799999997019768,
+        "minMs": 28.799999997019768,
+        "maxMs": 39,
+        "softwareRasterMedianMs": 44,
+        "softwareRasterMaxMs": 48.20000000298023,
+        "canvasPixels": "1168x767"
+      },
+      "pcbPanInteraction": {
+        "samples": 125,
+        "medianMs": 13.300000000001091,
+        "p95Ms": 13.400000000001455,
+        "maxMs": 26.600000000000364
+      },
+      "drcInWorkerMs": 360,
+      "uiFramesDuringWorkerDrc": {
+        "samples": 50,
+        "medianMs": 13.300000000001091,
+        "p95Ms": 13.400000000001455,
+        "maxMs": 26.69999999999891
+      },
+      "viewer3d": {
+        "sceneBuildMs": 447.4,
+        "triangles": 196888
+      },
+      "viewer3dOrbitInteraction": {
+        "samples": 280,
+        "medianMs": 13.300000000001091,
+        "p95Ms": 13.5,
+        "maxMs": 13.700000000000728
+      },
+      "jsHeapMb": 73,
+      "processMemoryMb": [
+        {
+          "type": "Browser",
+          "workingSetMb": 116
+        },
+        {
+          "type": "GPU",
+          "workingSetMb": 392
+        },
+        {
+          "type": "Utility",
+          "workingSetMb": 43
+        },
+        {
+          "type": "Tab",
+          "workingSetMb": 396
+        }
+      ]
+    }
+  ],
+  "canvasVersusSvg": {
+    "components": 500,
+    "canvasPan": {
+      "samples": 210,
+      "medianMs": 13.300000000000182,
+      "p95Ms": 13.400000000000546,
+      "maxMs": 13.5
+    },
+    "svg": {
+      "elements": 6410,
+      "buildAndFirstPaintMs": 62.599999994039536,
+      "panMedianMs": 21.200000002980232,
+      "panP95Ms": 32
+    }
+  }
+}

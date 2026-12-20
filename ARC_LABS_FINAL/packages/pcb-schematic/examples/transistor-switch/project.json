@@ -1,0 +1,728 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "npn_project1",
+  "name": "Transistörlü Anahtarlama Devresi",
+  "components": [
+    {
+      "id": "npn_cmp1",
+      "definitionId": "screw_terminal_2",
+      "reference": "J1",
+      "value": "5V GİRİŞ",
+      "footprintId": "screw_terminal_1x02_p5.08"
+    },
+    {
+      "id": "npn_cmp2",
+      "definitionId": "conn_01x02",
+      "reference": "J2",
+      "value": "KONTROL",
+      "footprintId": "pinheader_1x02"
+    },
+    {
+      "id": "npn_cmp3",
+      "definitionId": "resistor",
+      "reference": "R1",
+      "value": "4.7k",
+      "footprintId": "r_axial_p10.16"
+    },
+    {
+      "id": "npn_cmp4",
+      "definitionId": "bc547",
+      "reference": "Q1",
+      "value": "BC547",
+      "footprintId": "to92_wide_p2.54"
+    },
+    {
+      "id": "npn_cmp5",
+      "definitionId": "led",
+      "reference": "D1",
+      "value": "Kırmızı",
+      "footprintId": "led_5mm"
+    },
+    {
+      "id": "npn_cmp6",
+      "definitionId": "resistor",
+      "reference": "R2",
+      "value": "330",
+      "footprintId": "r_axial_p10.16"
+    }
+  ],
+  "nets": [
+    {
+      "id": "npn_net1",
+      "name": "N$1",
+      "pins": [
+        {
+          "componentId": "npn_cmp5",
+          "pinId": "A"
+        },
+        {
+          "componentId": "npn_cmp6",
+          "pinId": "2"
+        }
+      ],
+      "kind": "signal",
+      "nameSource": "auto"
+    },
+    {
+      "id": "npn_net2",
+      "name": "N$2",
+      "pins": [
+        {
+          "componentId": "npn_cmp4",
+          "pinId": "C"
+        },
+        {
+          "componentId": "npn_cmp5",
+          "pinId": "K"
+        }
+      ],
+      "kind": "signal",
+      "nameSource": "auto"
+    },
+    {
+      "id": "npn_net3",
+      "name": "KONTROL",
+      "pins": [
+        {
+          "componentId": "npn_cmp2",
+          "pinId": "1"
+        },
+        {
+          "componentId": "npn_cmp3",
+          "pinId": "1"
+        }
+      ],
+      "kind": "signal",
+      "nameSource": "label"
+    },
+    {
+      "id": "npn_net4",
+      "name": "N$4",
+      "pins": [
+        {
+          "componentId": "npn_cmp3",
+          "pinId": "2"
+        },
+        {
+          "componentId": "npn_cmp4",
+          "pinId": "B"
+        }
+      ],
+      "kind": "signal",
+      "nameSource": "auto"
+    },
+    {
+      "id": "npn_net5",
+      "name": "+5V",
+      "pins": [
+        {
+          "componentId": "npn_cmp1",
+          "pinId": "1"
+        },
+        {
+          "componentId": "npn_cmp6",
+          "pinId": "1"
+        }
+      ],
+      "kind": "power",
+      "nameSource": "power"
+    },
+    {
+      "id": "npn_net6",
+      "name": "GND",
+      "pins": [
+        {
+          "componentId": "npn_cmp1",
+          "pinId": "2"
+        },
+        {
+          "componentId": "npn_cmp2",
+          "pinId": "2"
+        },
+        {
+          "componentId": "npn_cmp4",
+          "pinId": "E"
+        }
+      ],
+      "kind": "ground",
+      "nameSource": "power"
+    }
+  ],
+  "wires": [],
+  "schematic": {
+    "schemaVersion": "1.0.0",
+    "id": "npn_sch1",
+    "sheets": [
+      {
+        "id": "npn_sheet1",
+        "name": "Sayfa 1",
+        "width": 297,
+        "height": 210,
+        "symbols": [
+          {
+            "id": "npn_sym1",
+            "componentId": "npn_cmp1",
+            "symbolId": "screw_terminal_2",
+            "unit": 0,
+            "x": 40,
+            "y": 45,
+            "rotation": 0,
+            "mirror": false
+          },
+          {
+            "id": "npn_sym2",
+            "componentId": "npn_cmp2",
+            "symbolId": "conn_01x02",
+            "unit": 0,
+            "x": 40,
+            "y": 90,
+            "rotation": 0,
+            "mirror": false
+          },
+          {
+            "id": "npn_sym3",
+            "componentId": "npn_cmp3",
+            "symbolId": "resistor",
+            "unit": 0,
+            "x": 85,
+            "y": 90,
+            "rotation": 0,
+            "mirror": false
+          },
+          {
+            "id": "npn_sym4",
+            "componentId": "npn_cmp4",
+            "symbolId": "bc547",
+            "unit": 0,
+            "x": 120,
+            "y": 90,
+            "rotation": 0,
+            "mirror": false
+          },
+          {
+            "id": "npn_sym5",
+            "componentId": "npn_cmp5",
+            "symbolId": "led",
+            "unit": 0,
+            "x": 122.5,
+            "y": 67.5,
+            "rotation": 270,
+            "mirror": false
+          },
+          {
+            "id": "npn_sym6",
+            "componentId": "npn_cmp6",
+            "symbolId": "resistor",
+            "unit": 0,
+            "x": 122.5,
+            "y": 45,
+            "rotation": 270,
+            "mirror": false
+          }
+        ],
+        "wires": [
+          {
+            "id": "npn_wire1",
+            "start": {
+              "kind": "pin",
+              "componentId": "npn_cmp6",
+              "pinId": "2"
+            },
+            "points": [],
+            "end": {
+              "kind": "pin",
+              "componentId": "npn_cmp5",
+              "pinId": "A"
+            }
+          },
+          {
+            "id": "npn_wire2",
+            "start": {
+              "kind": "pin",
+              "componentId": "npn_cmp5",
+              "pinId": "K"
+            },
+            "points": [],
+            "end": {
+              "kind": "pin",
+              "componentId": "npn_cmp4",
+              "pinId": "C"
+            }
+          },
+          {
+            "id": "npn_wire3",
+            "start": {
+              "kind": "pin",
+              "componentId": "npn_cmp2",
+              "pinId": "1"
+            },
+            "points": [],
+            "end": {
+              "kind": "junction",
+              "junctionId": "npn_junction1"
+            }
+          },
+          {
+            "id": "npn_wire4",
+            "start": {
+              "kind": "pin",
+              "componentId": "npn_cmp3",
+              "pinId": "2"
+            },
+            "points": [],
+            "end": {
+              "kind": "pin",
+              "componentId": "npn_cmp4",
+              "pinId": "B"
+            }
+          },
+          {
+            "id": "npn_wire5",
+            "start": {
+              "kind": "pin",
+              "componentId": "npn_cmp6",
+              "pinId": "1"
+            },
+            "points": [],
+            "end": {
+              "kind": "port",
+              "portId": "npn_port1"
+            }
+          },
+          {
+            "id": "npn_wire6",
+            "start": {
+              "kind": "pin",
+              "componentId": "npn_cmp1",
+              "pinId": "1"
+            },
+            "points": [
+              {
+                "x": 60,
+                "y": 45
+              }
+            ],
+            "end": {
+              "kind": "port",
+              "portId": "npn_port2"
+            }
+          },
+          {
+            "id": "npn_wire7",
+            "start": {
+              "kind": "pin",
+              "componentId": "npn_cmp4",
+              "pinId": "E"
+            },
+            "points": [],
+            "end": {
+              "kind": "port",
+              "portId": "npn_port3"
+            }
+          },
+          {
+            "id": "npn_wire8",
+            "start": {
+              "kind": "pin",
+              "componentId": "npn_cmp1",
+              "pinId": "2"
+            },
+            "points": [
+              {
+                "x": 57.5,
+                "y": 47.5
+              }
+            ],
+            "end": {
+              "kind": "port",
+              "portId": "npn_port4"
+            }
+          },
+          {
+            "id": "npn_wire9",
+            "start": {
+              "kind": "pin",
+              "componentId": "npn_cmp2",
+              "pinId": "2"
+            },
+            "points": [
+              {
+                "x": 57.5,
+                "y": 92.5
+              }
+            ],
+            "end": {
+              "kind": "port",
+              "portId": "npn_port5"
+            }
+          },
+          {
+            "id": "npn_wire10",
+            "start": {
+              "kind": "junction",
+              "junctionId": "npn_junction1"
+            },
+            "points": [],
+            "end": {
+              "kind": "pin",
+              "componentId": "npn_cmp3",
+              "pinId": "1"
+            }
+          },
+          {
+            "id": "npn_wire11",
+            "start": {
+              "kind": "junction",
+              "junctionId": "npn_junction1"
+            },
+            "points": [],
+            "end": {
+              "kind": "label",
+              "labelId": "npn_label1"
+            }
+          }
+        ],
+        "junctions": [
+          {
+            "id": "npn_junction1",
+            "x": 62.5,
+            "y": 90
+          }
+        ],
+        "labels": [
+          {
+            "id": "npn_label1",
+            "name": "KONTROL",
+            "scope": "local",
+            "x": 62.5,
+            "y": 85,
+            "rotation": 0
+          }
+        ],
+        "powerPorts": [
+          {
+            "id": "npn_port1",
+            "netName": "+5V",
+            "style": "supply",
+            "x": 122.5,
+            "y": 32.5,
+            "rotation": 0
+          },
+          {
+            "id": "npn_port2",
+            "netName": "+5V",
+            "style": "supply",
+            "x": 60,
+            "y": 37.5,
+            "rotation": 0
+          },
+          {
+            "id": "npn_port3",
+            "netName": "GND",
+            "style": "ground",
+            "x": 122.5,
+            "y": 102.5,
+            "rotation": 0
+          },
+          {
+            "id": "npn_port4",
+            "netName": "GND",
+            "style": "ground",
+            "x": 57.5,
+            "y": 55,
+            "rotation": 0
+          },
+          {
+            "id": "npn_port5",
+            "netName": "GND",
+            "style": "ground",
+            "x": 57.5,
+            "y": 100,
+            "rotation": 0
+          }
+        ],
+        "texts": [
+          {
+            "id": "npn_text1",
+            "text": "Q1 doyumda: IB ≈ (5 V - 0.7 V) / 4.7 kΩ ≈ 0.9 mA",
+            "x": 135,
+            "y": 92.5,
+            "size": 2.5,
+            "rotation": 0
+          }
+        ],
+        "noConnects": []
+      }
+    ],
+    "settings": {
+      "gridSize": 2.5,
+      "snapToGrid": true,
+      "showGrid": true
+    }
+  },
+  "pcb": {
+    "schemaVersion": "1.0.0",
+    "id": "npn_pcb1",
+    "board": {
+      "outline": [
+        {
+          "x": 0,
+          "y": 0
+        },
+        {
+          "x": 40,
+          "y": 0
+        },
+        {
+          "x": 40,
+          "y": 26
+        },
+        {
+          "x": 0,
+          "y": 26
+        }
+      ],
+      "cutouts": [],
+      "thickness": 1.6
+    },
+    "stackup": {
+      "copperLayers": [
+        "top_copper",
+        "bottom_copper"
+      ],
+      "copperThickness": 0.035
+    },
+    "rules": {
+      "minTrackWidth": 0.2,
+      "minClearance": 0.2,
+      "minViaDiameter": 0.6,
+      "minViaDrill": 0.3,
+      "minAnnularRing": 0.13,
+      "minHoleDiameter": 0.3,
+      "minCopperToEdge": 0.3,
+      "minHoleToHole": 0.5,
+      "defaultTrackWidth": 0.4,
+      "defaultViaDiameter": 0.8,
+      "defaultViaDrill": 0.4
+    },
+    "footprints": [
+      {
+        "id": "npn_fp1",
+        "componentId": "npn_cmp1",
+        "footprintId": "screw_terminal_1x02_p5.08",
+        "x": 7.62,
+        "y": 8.89,
+        "rotation": 270,
+        "side": "top"
+      },
+      {
+        "id": "npn_fp2",
+        "componentId": "npn_cmp2",
+        "footprintId": "pinheader_1x02",
+        "x": 5.08,
+        "y": 20.32,
+        "rotation": 270,
+        "side": "top"
+      },
+      {
+        "id": "npn_fp3",
+        "componentId": "npn_cmp3",
+        "footprintId": "r_axial_p10.16",
+        "x": 17.78,
+        "y": 20.32,
+        "rotation": 0,
+        "side": "top"
+      },
+      {
+        "id": "npn_fp4",
+        "componentId": "npn_cmp4",
+        "footprintId": "to92_wide_p2.54",
+        "x": 30.48,
+        "y": 20.32,
+        "rotation": 0,
+        "side": "top"
+      },
+      {
+        "id": "npn_fp5",
+        "componentId": "npn_cmp6",
+        "footprintId": "r_axial_p10.16",
+        "x": 21.59,
+        "y": 5.08,
+        "rotation": 0,
+        "side": "top"
+      },
+      {
+        "id": "npn_fp6",
+        "componentId": "npn_cmp5",
+        "footprintId": "led_5mm",
+        "x": 33.02,
+        "y": 10.16,
+        "rotation": 0,
+        "side": "top"
+      }
+    ],
+    "tracks": [
+      {
+        "id": "npn_trk1",
+        "netId": "npn_net4",
+        "layer": "top_copper",
+        "width": 0.4,
+        "x1": 23.622,
+        "y1": 20.32,
+        "x2": 25.654,
+        "y2": 20.32
+      },
+      {
+        "id": "npn_trk2",
+        "netId": "npn_net4",
+        "layer": "top_copper",
+        "width": 0.4,
+        "x1": 25.654,
+        "y1": 20.32,
+        "x2": 27.178,
+        "y2": 21.844
+      },
+      {
+        "id": "npn_trk3",
+        "netId": "npn_net4",
+        "layer": "top_copper",
+        "width": 0.4,
+        "x1": 27.178,
+        "y1": 21.844,
+        "x2": 28.956,
+        "y2": 21.844
+      },
+      {
+        "id": "npn_trk4",
+        "netId": "npn_net4",
+        "layer": "top_copper",
+        "width": 0.4,
+        "x1": 28.956,
+        "y1": 21.844,
+        "x2": 29.972,
+        "y2": 20.828
+      },
+      {
+        "id": "npn_trk5",
+        "netId": "npn_net3",
+        "layer": "top_copper",
+        "width": 0.4,
+        "x1": 5.842,
+        "y1": 19.812,
+        "x2": 12.192,
+        "y2": 19.812
+      },
+      {
+        "id": "npn_trk6",
+        "netId": "npn_net5",
+        "layer": "top_copper",
+        "width": 0.4,
+        "x1": 8.89,
+        "y1": 5.08,
+        "x2": 15.748,
+        "y2": 5.08
+      },
+      {
+        "id": "npn_trk7",
+        "netId": "npn_net1",
+        "layer": "top_copper",
+        "width": 0.4,
+        "x1": 27.432,
+        "y1": 5.08,
+        "x2": 31.242,
+        "y2": 8.89
+      },
+      {
+        "id": "npn_trk8",
+        "netId": "npn_net1",
+        "layer": "top_copper",
+        "width": 0.4,
+        "x1": 31.242,
+        "y1": 8.89,
+        "x2": 33.02,
+        "y2": 8.89
+      },
+      {
+        "id": "npn_trk9",
+        "netId": "npn_net1",
+        "layer": "top_copper",
+        "width": 0.4,
+        "x1": 33.02,
+        "y1": 8.89,
+        "x2": 33.782,
+        "y2": 9.652
+      },
+      {
+        "id": "npn_trk10",
+        "netId": "npn_net6",
+        "layer": "bottom_copper",
+        "width": 0.4,
+        "x1": 7.366,
+        "y1": 12.7,
+        "x2": 7.366,
+        "y2": 19.304
+      },
+      {
+        "id": "npn_trk11",
+        "netId": "npn_net6",
+        "layer": "bottom_copper",
+        "width": 0.4,
+        "x1": 7.366,
+        "y1": 19.304,
+        "x2": 5.588,
+        "y2": 21.082
+      },
+      {
+        "id": "npn_trk12",
+        "netId": "npn_net2",
+        "layer": "top_copper",
+        "width": 0.4,
+        "x1": 28.702,
+        "y1": 19.558,
+        "x2": 28.702,
+        "y2": 13.208
+      },
+      {
+        "id": "npn_trk13",
+        "netId": "npn_net2",
+        "layer": "top_copper",
+        "width": 0.4,
+        "x1": 28.702,
+        "y1": 13.208,
+        "x2": 30.988,
+        "y2": 10.922
+      },
+      {
+        "id": "npn_trk14",
+        "netId": "npn_net6",
+        "layer": "bottom_copper",
+        "width": 0.4,
+        "x1": 8.89,
+        "y1": 11.684,
+        "x2": 23.876,
+        "y2": 11.684
+      },
+      {
+        "id": "npn_trk15",
+        "netId": "npn_net6",
+        "layer": "bottom_copper",
+        "width": 0.4,
+        "x1": 23.876,
+        "y1": 11.684,
+        "x2": 32.258,
+        "y2": 20.066
+      }
+    ],
+    "vias": [],
+    "zones": [],
+    "holes": [],
+    "texts": [],
+    "graphics": []
+  },
+  "settings": {
+    "language": "tr",
+    "units": "mm"
+  },
+  "revision": 0
+}
+

@@ -1,0 +1,703 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "switch-dip-4",
+ "typeNumber": 84,
+ "category": "switch-relay",
+ "names": {
+  "tr": "DIP Anahtar (4'lü)",
+  "en": "DIP Switch (4-Position)"
+ },
+ "description": {
+  "tr": "Dört bağımsız aç-kapa anahtarı içeren DIP anahtar. Bacak aralığı 2,54 mm, sıra aralığı 7,62 mm; k numaralı anahtar k ile (9 − k) numaralı bacakları bağlar."
+ },
+ "keywords": [
+  "dip switch",
+  "dip anahtar",
+  "ayar",
+  "konfigürasyon"
+ ],
+ "referenceDesignatorPrefix": "SW",
+ "variant": {
+  "manufacturer": "generic",
+  "partNumber": "DS-04 (4 konumlu DIP anahtar)",
+  "package": "DIP-8, W7.62mm"
+ },
+ "mounting": {
+  "type": "tht",
+  "breadboardCompatible": true,
+  "pinPitchMm": 2.54,
+  "rowSpacingMm": 7.62,
+  "placement": {
+   "hosts": [
+    "breadboard",
+    "pcb"
+   ],
+   "snap": "breadboard-grid",
+   "rotationStepDeg": 90,
+   "straddlesCentreChannel": true,
+   "notesTr": "Orta kanalın üzerine yerleştirilir; her anahtarın iki ucu kanalın iki yanında kalır."
+  }
+ },
+ "physical": {
+  "units": "mm",
+  "frame": "right-handed, +Y up, seating plane Y = 0",
+  "boundingBox": {
+   "min": [
+    -5.9,
+    -3.3,
+    -4.95
+   ],
+   "max": [
+    5.9,
+    6.5,
+    4.95
+   ]
+  },
+  "size": {
+   "x": 11.8,
+   "y": 9.8,
+   "z": 9.9
+  },
+  "nominalBody": {
+   "length": 11.8,
+   "width": 9.9,
+   "height": 5.6
+  },
+  "dimensionSource": "generic-nominal",
+  "dimensionVerification": "nominal-generic"
+ },
+ "pins": [
+  {
+   "id": "p1",
+   "number": "1",
+   "name": "1",
+   "electricalType": "passive",
+   "displayName": {
+    "tr": "Anahtar 1 ucu A",
+    "en": "Switch 1 terminal A"
+   },
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "CP__p1__main",
+     "position": [
+      -3.81,
+      0.0,
+      3.81
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "ic-lead",
+     "contact": {
+      "shape": "flat",
+      "sizeMm": [
+       0.6,
+       0.25
+      ],
+      "lengthMm": 3.3
+     }
+    }
+   ]
+  },
+  {
+   "id": "p2",
+   "number": "2",
+   "name": "2",
+   "electricalType": "passive",
+   "displayName": {
+    "tr": "Anahtar 2 ucu A",
+    "en": "Switch 2 terminal A"
+   },
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "CP__p2__main",
+     "position": [
+      -1.27,
+      0.0,
+      3.81
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "ic-lead",
+     "contact": {
+      "shape": "flat",
+      "sizeMm": [
+       0.6,
+       0.25
+      ],
+      "lengthMm": 3.3
+     }
+    }
+   ]
+  },
+  {
+   "id": "p3",
+   "number": "3",
+   "name": "3",
+   "electricalType": "passive",
+   "displayName": {
+    "tr": "Anahtar 3 ucu A",
+    "en": "Switch 3 terminal A"
+   },
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "CP__p3__main",
+     "position": [
+      1.27,
+      0.0,
+      3.81
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "ic-lead",
+     "contact": {
+      "shape": "flat",
+      "sizeMm": [
+       0.6,
+       0.25
+      ],
+      "lengthMm": 3.3
+     }
+    }
+   ]
+  },
+  {
+   "id": "p4",
+   "number": "4",
+   "name": "4",
+   "electricalType": "passive",
+   "displayName": {
+    "tr": "Anahtar 4 ucu A",
+    "en": "Switch 4 terminal A"
+   },
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "CP__p4__main",
+     "position": [
+      3.81,
+      0.0,
+      3.81
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "ic-lead",
+     "contact": {
+      "shape": "flat",
+      "sizeMm": [
+       0.6,
+       0.25
+      ],
+      "lengthMm": 3.3
+     }
+    }
+   ]
+  },
+  {
+   "id": "p5",
+   "number": "5",
+   "name": "5",
+   "electricalType": "passive",
+   "displayName": {
+    "tr": "Anahtar 4 ucu B",
+    "en": "Switch 4 terminal B"
+   },
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "CP__p5__main",
+     "position": [
+      3.81,
+      0.0,
+      -3.81
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "ic-lead",
+     "contact": {
+      "shape": "flat",
+      "sizeMm": [
+       0.6,
+       0.25
+      ],
+      "lengthMm": 3.3
+     }
+    }
+   ]
+  },
+  {
+   "id": "p6",
+   "number": "6",
+   "name": "6",
+   "electricalType": "passive",
+   "displayName": {
+    "tr": "Anahtar 3 ucu B",
+    "en": "Switch 3 terminal B"
+   },
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "CP__p6__main",
+     "position": [
+      1.27,
+      0.0,
+      -3.81
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "ic-lead",
+     "contact": {
+      "shape": "flat",
+      "sizeMm": [
+       0.6,
+       0.25
+      ],
+      "lengthMm": 3.3
+     }
+    }
+   ]
+  },
+  {
+   "id": "p7",
+   "number": "7",
+   "name": "7",
+   "electricalType": "passive",
+   "displayName": {
+    "tr": "Anahtar 2 ucu B",
+    "en": "Switch 2 terminal B"
+   },
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "CP__p7__main",
+     "position": [
+      -1.27,
+      0.0,
+      -3.81
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "ic-lead",
+     "contact": {
+      "shape": "flat",
+      "sizeMm": [
+       0.6,
+       0.25
+      ],
+      "lengthMm": 3.3
+     }
+    }
+   ]
+  },
+  {
+   "id": "p8",
+   "number": "8",
+   "name": "8",
+   "electricalType": "passive",
+   "displayName": {
+    "tr": "Anahtar 1 ucu B",
+    "en": "Switch 1 terminal B"
+   },
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "CP__p8__main",
+     "position": [
+      -3.81,
+      0.0,
+      -3.81
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "ic-lead",
+     "contact": {
+      "shape": "flat",
+      "sizeMm": [
+       0.6,
+       0.25
+      ],
+      "lengthMm": 3.3
+     }
+    }
+   ]
+  }
+ ],
+ "internalConnections": [],
+ "electrical": {
+  "parameters": [
+   {
+    "id": "switch1",
+    "name": {
+     "tr": "Anahtar 1 kapalı (ON)",
+     "en": "Switch 1 closed (ON)"
+    },
+    "unit": null,
+    "unitSymbol": "",
+    "valueType": "boolean",
+    "default": false,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "configurable",
+    "source": "generic-default",
+    "editable": true,
+    "noteTr": null
+   },
+   {
+    "id": "switch2",
+    "name": {
+     "tr": "Anahtar 2 kapalı (ON)",
+     "en": "Switch 2 closed (ON)"
+    },
+    "unit": null,
+    "unitSymbol": "",
+    "valueType": "boolean",
+    "default": false,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "configurable",
+    "source": "generic-default",
+    "editable": true,
+    "noteTr": null
+   },
+   {
+    "id": "switch3",
+    "name": {
+     "tr": "Anahtar 3 kapalı (ON)",
+     "en": "Switch 3 closed (ON)"
+    },
+    "unit": null,
+    "unitSymbol": "",
+    "valueType": "boolean",
+    "default": false,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "configurable",
+    "source": "generic-default",
+    "editable": true,
+    "noteTr": null
+   },
+   {
+    "id": "switch4",
+    "name": {
+     "tr": "Anahtar 4 kapalı (ON)",
+     "en": "Switch 4 closed (ON)"
+    },
+    "unit": null,
+    "unitSymbol": "",
+    "valueType": "boolean",
+    "default": false,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "configurable",
+    "source": "generic-default",
+    "editable": true,
+    "noteTr": null
+   },
+   {
+    "id": "maxCurrent",
+    "name": {
+     "tr": "Azami anahtarlama akımı",
+     "en": "Maximum switching current"
+    },
+    "unit": "A",
+    "unitSymbol": "A",
+    "valueType": "number",
+    "default": 0.025,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "rating",
+    "source": "generic-default",
+    "editable": false,
+    "noteTr": null
+   },
+   {
+    "id": "maxVoltage",
+    "name": {
+     "tr": "Azami gerilim (DC)",
+     "en": "Maximum voltage (DC)"
+    },
+    "unit": "V",
+    "unitSymbol": "V",
+    "valueType": "number",
+    "default": 24.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "rating",
+    "source": "generic-default",
+    "editable": false,
+    "noteTr": null
+   }
+  ],
+  "simulation": {
+   "modelRef": "notreda.sim.switch-dip-4",
+   "deviceHint": null,
+   "status": "reference-only"
+  }
+ },
+ "schematic": {
+  "symbolRef": "notreda.sym.switch-dip-4",
+  "status": "reference-only"
+ },
+ "pcb": {
+  "footprintRef": "notreda.fp.SW_DIP_SPSTx04_Slide_9.78x12.34mm_W7.62mm_P2.54mm",
+  "kicadEquivalent": "Button_Switch_THT:SW_DIP_SPSTx04_Slide_9.78x12.34mm_W7.62mm_P2.54mm",
+  "packageName": "DIP-8, W7.62mm",
+  "footprintVerified": false,
+  "status": "reference-only"
+ },
+ "assets": {
+  "model": "assets/models/switch-dip-4.glb",
+  "thumbnail": "assets/thumbnails/switch-dip-4.png",
+  "metadata": "assets/metadata/switch-dip-4.json",
+  "blendSource": "blender/source/switch-dip-4.blend"
+ },
+ "materials": [
+  "NL_ink_white",
+  "NL_metal_tin",
+  "NL_plastic_blue",
+  "NL_plastic_white",
+  "NL_rubber_black"
+ ],
+ "dynamicMaterials": [],
+ "interactiveParts": [
+  {
+   "node": "PART__slider1",
+   "kind": "linear",
+   "axis": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "pivot": [
+    -3.81,
+    5.6,
+    1.0
+   ],
+   "limits": [
+    0.0,
+    2.6
+   ],
+   "parameter": "switch1",
+   "noteTr": "Sürgü ON yazısına doğru 2,6 mm itildiğinde kontak kapanır."
+  },
+  {
+   "node": "PART__slider2",
+   "kind": "linear",
+   "axis": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "pivot": [
+    -1.27,
+    5.6,
+    1.0
+   ],
+   "limits": [
+    0.0,
+    2.6
+   ],
+   "parameter": "switch2",
+   "noteTr": "Sürgü ON yazısına doğru 2,6 mm itildiğinde kontak kapanır."
+  },
+  {
+   "node": "PART__slider3",
+   "kind": "linear",
+   "axis": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "pivot": [
+    1.27,
+    5.6,
+    1.0
+   ],
+   "limits": [
+    0.0,
+    2.6
+   ],
+   "parameter": "switch3",
+   "noteTr": "Sürgü ON yazısına doğru 2,6 mm itildiğinde kontak kapanır."
+  },
+  {
+   "node": "PART__slider4",
+   "kind": "linear",
+   "axis": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "pivot": [
+    3.81,
+    5.6,
+    1.0
+   ],
+   "limits": [
+    0.0,
+    2.6
+   ],
+   "parameter": "switch4",
+   "noteTr": "Sürgü ON yazısına doğru 2,6 mm itildiğinde kontak kapanır."
+  }
+ ],
+ "attachPoints": [],
+ "extensions": {},
+ "modelStats": {
+  "triangles": 287,
+  "vertices": 227,
+  "meshes": 5,
+  "nodes": 14,
+  "instancedNodes": 0,
+  "materials": 5,
+  "textures": 0,
+  "glbBytes": 21524,
+  "generationSeconds": 0.1637,
+  "exportSeconds": 0.0601,
+  "thumbnailSeconds": 2.2579,
+  "usesGpuInstancing": false,
+  "glbVertices": 499,
+  "glbDrawCalls": 8,
+  "worstAnchorDistanceMm": 0.125
+ },
+ "capabilities": {
+  "visualModel": "available",
+  "physicalMetadata": "validated",
+  "electricalPins": "validated",
+  "simulationModel": "reference-only",
+  "schematicSymbol": "reference-only",
+  "pcbFootprint": "reference-only"
+ },
+ "validation": {
+  "status": "validated",
+  "pinMappingSource": "by-construction",
+  "checks": {
+   "requiredFields": {
+    "ok": true
+   },
+   "schemaVersion": {
+    "ok": true
+   },
+   "assetPathsPortable": {
+    "ok": true
+   },
+   "assetFilesExist": {
+    "ok": true
+   },
+   "thumbnail": {
+    "ok": true
+   },
+   "thumbnailMetadataFree": {
+    "ok": true
+   },
+   "blendSource": {
+    "ok": true
+   },
+   "pinDefinitions": {
+    "ok": true
+   },
+   "internalConnections": {
+    "ok": true
+   },
+   "electricalParameters": {
+    "ok": true
+   },
+   "materialsKnown": {
+    "ok": true
+   },
+   "glbContainer": {
+    "ok": true
+   },
+   "rootNode": {
+    "ok": true,
+    "detail": "scene roots: ['NL_ROOT__switch-dip-4']"
+   },
+   "noTextures": {
+    "ok": true
+   },
+   "materialsMatch": {
+    "ok": true
+   },
+   "triangleCount": {
+    "ok": true
+   },
+   "unitScaleMetres": {
+    "ok": true,
+    "detail": "largest dimension 11.800 mm"
+   },
+   "boundingBox": {
+    "ok": true
+   },
+   "anchorPositions": {
+    "ok": true
+   },
+   "interactiveAndAttachNodes": {
+    "ok": true
+   },
+   "anchorGeometry": {
+    "ok": true
+   }
+  },
+  "validatedAt": "2026-12-10T06:24:15Z",
+  "validatorVersion": "1.0.0"
+ },
+ "notes": {
+  "tr": []
+ },
+ "references": [
+  {
+   "title": "4-position DIP switch, 2.54 mm pitch - generic outline",
+   "publisher": "generic",
+   "url": null,
+   "document": null,
+   "usedFor": [
+    "dimensions",
+    "pinout"
+   ],
+   "verification": "engineering-knowledge",
+   "accessed": "2026-12-02",
+   "redistributed": false
+  }
+ ],
+ "provenance": {
+  "geometry": "original-procedural",
+  "generator": "nlgen 1.0.0",
+  "template": "electromech.dip_switch",
+  "blenderVersion": "5.3.0",
+  "generatedAt": "2026-12-02T13:15:43Z",
+  "thirdPartyAssets": [],
+  "license": "unassigned - pending NOTREDA Labs licensing decision"
+ }
+}

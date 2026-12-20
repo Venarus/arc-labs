@@ -1,0 +1,439 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "ntc.pwr.mic5219.sot-23-5",
+ "typeNumber": 2568,
+ "category": "power",
+ "classification": {
+  "contractCategory": "integrated-circuits",
+  "group": {
+   "id": "linear-regulators",
+   "names": {
+    "tr": "Doğrusal Regülatörler",
+    "en": "Linear Regulators"
+   }
+  }
+ },
+ "names": {
+  "tr": "MIC5219 düşük düşümlü (LDO) gerilim regülatörü (500 mA), SOT-23-5",
+  "en": "MIC5219 low-dropout voltage regulator (500 mA), SOT-23-5"
+ },
+ "description": {
+  "tr": "MIC5219 düşük düşümlü (LDO) gerilim regülatörü (500 mA), SOT-23-5. Kılıf/yapı: 5 bacaklı SOT-23-5 yüzey montaj kılıf. Başlıca değerler: Çıkış akımı (en çok) 500 mA; Giriş gerilimi (en çok) 12 V; Çıkış gerilimi 3,3 V (3,3 V sürümü).",
+  "en": "MIC5219 low-dropout voltage regulator (500 mA), SOT-23-5. Package: SOT-23-5. Key values: Output current (max) 500 mA; Input voltage (max) 12 V; Output voltage 3,3 V."
+ },
+ "keywords": [
+  "mic5219",
+  "mic5219-3.3",
+  "sot-23-5",
+  "microchip technology",
+  "linear regulator",
+  "doğrusal regülatörler"
+ ],
+ "referenceDesignatorPrefix": "U",
+ "variant": {
+  "package": "SOT-23-5",
+  "manufacturer": "Microchip Technology",
+  "partNumber": "MIC5219-3.3"
+ },
+ "mounting": {
+  "type": "smd",
+  "breadboardCompatible": false,
+  "pinPitchMm": null,
+  "rowSpacingMm": null,
+  "placement": {
+   "hosts": [
+    "pcb"
+   ],
+   "snap": "none",
+   "rotationStepDeg": 90,
+   "straddlesCentreChannel": false,
+   "insertion": "downward-plugs",
+   "notesTr": null
+  }
+ },
+ "physical": {
+  "units": "mm",
+  "frame": "right-handed, +Y up, seating plane Y = 0",
+  "boundingBox": {
+   "min": [
+    -1.4,
+    0.0,
+    -1.45
+   ],
+   "max": [
+    1.4,
+    1.15,
+    1.45
+   ]
+  },
+  "size": {
+   "x": 2.8,
+   "y": 1.15,
+   "z": 2.9
+  },
+  "nominalBody": {
+   "length": 2.9,
+   "width": 1.6,
+   "height": 1.15
+  },
+  "dimensionSource": "nominal değerler; kaynak: JEDEC MO-178AA (SOT-23-5)",
+  "dimensionVerification": "nominal-generic"
+ },
+ "pins": [
+  {
+   "id": "p1",
+   "number": "1",
+   "name": "VIN",
+   "displayName": {
+    "tr": "VIN",
+    "en": "VIN"
+   },
+   "electricalType": "power-in",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_000_1",
+     "position": [
+      -1.22,
+      0.0,
+      -0.95
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "smd-pad",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [
+       0.409,
+       0.4
+      ],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p2",
+   "number": "2",
+   "name": "GND",
+   "displayName": {
+    "tr": "GND",
+    "en": "GND"
+   },
+   "electricalType": "ground",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_001_2",
+     "position": [
+      -1.22,
+      0.0,
+      0.0
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "smd-pad",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [
+       0.409,
+       0.4
+      ],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p3",
+   "number": "3",
+   "name": "EN",
+   "displayName": {
+    "tr": "EN",
+    "en": "EN"
+   },
+   "electricalType": "input",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_002_3",
+     "position": [
+      -1.22,
+      0.0,
+      0.95
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "smd-pad",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [
+       0.409,
+       0.4
+      ],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p4",
+   "number": "4",
+   "name": "BYP",
+   "displayName": {
+    "tr": "BYP",
+    "en": "BYP"
+   },
+   "electricalType": "passive",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_004_4",
+     "position": [
+      1.22,
+      0.0,
+      0.95
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "smd-pad",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [
+       0.409,
+       0.4
+      ],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p5",
+   "number": "5",
+   "name": "VOUT",
+   "displayName": {
+    "tr": "VOUT",
+    "en": "VOUT"
+   },
+   "electricalType": "power-out",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_003_5",
+     "position": [
+      1.22,
+      0.0,
+      -0.95
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "smd-pad",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [
+       0.409,
+       0.4
+      ],
+      "lengthMm": null
+     }
+    }
+   ]
+  }
+ ],
+ "internalConnections": [],
+ "electrical": {
+  "parameters": [
+   {
+    "id": "iout_max",
+    "name": {
+     "tr": "Çıkış akımı (en çok)",
+     "en": "Output current (max)"
+    },
+    "unit": "A",
+    "unitSymbol": "A",
+    "valueType": "number",
+    "default": 0.5,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": null
+   },
+   {
+    "id": "vin_max",
+    "name": {
+     "tr": "Giriş gerilimi (en çok)",
+     "en": "Input voltage (max)"
+    },
+    "unit": "V",
+    "unitSymbol": "V",
+    "valueType": "number",
+    "default": 12.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": null
+   },
+   {
+    "id": "vout",
+    "name": {
+     "tr": "Çıkış gerilimi",
+     "en": "Output voltage"
+    },
+    "unit": "V",
+    "unitSymbol": "V",
+    "valueType": "number",
+    "default": 3.3,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": "3,3 V sürümü"
+   }
+  ],
+  "simulation": {
+   "modelRef": null,
+   "deviceHint": "regulator",
+   "status": "not-available"
+  }
+ },
+ "schematic": {
+  "symbolRef": null,
+  "status": "generated-block"
+ },
+ "pcb": {
+  "footprintRef": "ntc.fp.sot-23-5.f4517bab",
+  "kicadEquivalent": null,
+  "packageName": "SOT-23-5",
+  "footprintVerified": false,
+  "status": "available"
+ },
+ "assets": {
+  "model": "models/ntc.pwr.mic5219.sot-23-5.glb",
+  "thumbnail": "thumbnails/ntc.pwr.mic5219.sot-23-5.webp",
+  "metadata": "metadata/ntc.pwr.mic5219.sot-23-5.json",
+  "blendSource": ""
+ },
+ "materials": [
+  "epoxy_black",
+  "pin_tin"
+ ],
+ "dynamicMaterials": [],
+ "interactiveParts": [],
+ "attachPoints": [],
+ "extensions": {
+  "source": {
+   "package": "notreda-labs-yeni-bilesenler-0.1.0-20261203",
+   "libraryVersion": "0.1.0",
+   "category": "power",
+   "subcategory": "linear_regulator",
+   "family": "MIC5219",
+   "geometryId": "g24963d9953db8403",
+   "template": "gullwing",
+   "technicalVerification": "pending_review"
+  }
+ },
+ "modelStats": {
+  "triangles": 160,
+  "vertices": 280,
+  "meshes": 1,
+  "nodes": 6,
+  "instancedNodes": 0,
+  "materials": 2,
+  "textures": 0,
+  "glbBytes": 10772,
+  "generationSeconds": 0,
+  "exportSeconds": 0,
+  "thumbnailSeconds": 0,
+  "usesGpuInstancing": false,
+  "glbDrawCalls": 2
+ },
+ "capabilities": {
+  "visualModel": "available",
+  "physicalMetadata": "validated",
+  "electricalPins": "requires-validation",
+  "simulationModel": "not-applicable",
+  "schematicSymbol": "not-available",
+  "pcbFootprint": "available"
+ },
+ "validation": {
+  "status": "validated",
+  "pinMappingSource": "requires-validation",
+  "checks": {
+   "sourceGeometryValidation": {
+    "ok": true,
+    "detail": "automatic geometry validation of the source package"
+   },
+   "anchorPositions": {
+    "ok": true,
+    "detail": "every pin anchor of the GLB within 0.02 mm of the metadata position"
+   },
+   "glbContainer": {
+    "ok": true
+   },
+   "noTextures": {
+    "ok": true
+   }
+  },
+  "validatedAt": "2026-12-02T23:38:34Z",
+  "validatorVersion": "import_expansion 1.0.0"
+ },
+ "notes": {
+  "tr": [
+   "Teknik veriler (pin adları, anma değerleri, ölçüler) atıf yapılan belgelere dayanılarak derlenmiştir; üretici belgesiyle karşılaştırılarak doğrulanmamıştır."
+  ]
+ },
+ "references": [
+  {
+   "title": "MIC5219 product page and data sheet",
+   "publisher": "Microchip Technology",
+   "url": "https://www.microchip.com/en-us/product/MIC5219",
+   "document": null,
+   "usedFor": [
+    "pinout",
+    "ratings",
+    "package"
+   ],
+   "verification": "engineering-knowledge",
+   "accessed": "",
+   "redistributed": false
+  }
+ ],
+ "provenance": {
+  "geometry": "Bu proje için üretilmiş özgün parametrik model (şablon: gullwing)",
+  "data": "Belirtilen üretici belgeleri ve standartlardan yapay zekâ destekli derleme",
+  "authoring": "ai_assisted",
+  "generator": "notreda_gen",
+  "sourcePackage": "notreda-labs-yeni-bilesenler-0.1.0-20261203",
+  "license": {
+   "model_3d": "Özgün geometri; üçüncü taraf CAD verisi kullanılmamıştır. Hak sahibi: proje sahibi.",
+   "metadata": "Olgusal teknik veriler; atıf yapılan belgeler yayıncılarına aittir.",
+   "generator": "GPL-3.0-or-later (Blender bpy betikleri)",
+   "trademarks": "Üretici adları ve parça numaraları yalnızca tanımlama amacıyla kullanılır."
+  },
+  "thirdPartyAssets": []
+ }
+}

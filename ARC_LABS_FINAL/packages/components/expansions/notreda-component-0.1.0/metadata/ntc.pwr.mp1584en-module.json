@@ -1,0 +1,455 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "ntc.pwr.mp1584en-module",
+ "typeNumber": 2570,
+ "category": "power",
+ "classification": {
+  "contractCategory": "power-sources",
+  "group": {
+   "id": "dc-dc-converter-modules",
+   "names": {
+    "tr": "DC-DC Dönüştürücü Modülleri",
+    "en": "DC-DC Converter Modules"
+   }
+  }
+ },
+ "names": {
+  "tr": "MP1584EN mini düşürücü (buck) DC-DC dönüştürücü modülü",
+  "en": "MP1584EN mini step-down (buck) DC-DC converter module"
+ },
+ "description": {
+  "tr": "MP1584EN mini düşürücü (buck) DC-DC dönüştürücü modülü. Kılıf/yapı: Baskılı devre kartı, 22 × 17 mm. Başlıca değerler: Giriş gerilimi (en az) 4,5 V; Giriş gerilimi (en çok) 28 V; Çıkış gerilimi (en az) 0,8 V; Çıkış gerilimi (en çok) 20 V; Çıkış akımı (en çok) 3 A. Kart üzerindeki eleman yerleşimi temsilidir; kart ölçüleri ile bağlantı uçlarının konumu ve etiketleri esas alınmıştır. Farklı üreticilerin kartlarında ölçüler ve uç sırası değişebilir; kullanmadan önce kart üzerindeki etiketleri kontrol edin.",
+  "en": "MP1584EN mini step-down (buck) DC-DC converter module. Package: PCB 22x17 mm. Key values: Input voltage (min) 4,5 V; Input voltage (max) 28 V; Output voltage (min) 0,8 V; Output voltage (max) 20 V; Output current (max) 3 A."
+ },
+ "keywords": [
+  "mp1584en dc-dc buck module",
+  "mp1584en module",
+  "pcb 22x17 mm",
+  "çeşitli üreticiler",
+  "dc dc module",
+  "dc-dc dönüştürücü modülleri"
+ ],
+ "referenceDesignatorPrefix": "PS",
+ "variant": {
+  "package": "PCB 22x17 mm",
+  "manufacturer": "Çeşitli üreticiler",
+  "partNumber": "MP1584EN DC-DC buck module"
+ },
+ "mounting": {
+  "type": "module",
+  "breadboardCompatible": false,
+  "pinPitchMm": null,
+  "rowSpacingMm": null,
+  "placement": {
+   "hosts": [
+    "bench"
+   ],
+   "snap": "none",
+   "rotationStepDeg": 90,
+   "straddlesCentreChannel": false,
+   "insertion": "downward-plugs",
+   "notesTr": null
+  }
+ },
+ "physical": {
+  "units": "mm",
+  "frame": "right-handed, +Y up, seating plane Y = 0",
+  "boundingBox": {
+   "min": [
+    -11.0,
+    0.0,
+    -8.5
+   ],
+   "max": [
+    11.0,
+    4.6,
+    8.5
+   ]
+  },
+  "size": {
+   "x": 22.0,
+   "y": 4.6,
+   "z": 17.0
+  },
+  "nominalBody": {
+   "length": 22.0,
+   "width": 17.0,
+   "height": 1.6
+  },
+  "dimensionSource": "nominal değerler; kaynak: üretici belgesi",
+  "dimensionVerification": "nominal-generic"
+ },
+ "pins": [
+  {
+   "id": "p1",
+   "number": "1",
+   "name": "IN+",
+   "displayName": {
+    "tr": "IN+",
+    "en": "IN+"
+   },
+   "electricalType": "power-in",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_000_1",
+     "position": [
+      -8.8,
+      1.64,
+      -6.3
+     ],
+     "direction": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "connector": "solder-pad",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p2",
+   "number": "2",
+   "name": "IN-",
+   "displayName": {
+    "tr": "IN-",
+    "en": "IN-"
+   },
+   "electricalType": "ground",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_001_2",
+     "position": [
+      -8.8,
+      1.64,
+      6.3
+     ],
+     "direction": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "connector": "solder-pad",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p3",
+   "number": "3",
+   "name": "OUT+",
+   "displayName": {
+    "tr": "OUT+",
+    "en": "OUT+"
+   },
+   "electricalType": "power-out",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_002_3",
+     "position": [
+      8.8,
+      1.64,
+      -6.3
+     ],
+     "direction": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "connector": "solder-pad",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p4",
+   "number": "4",
+   "name": "OUT-",
+   "displayName": {
+    "tr": "OUT-",
+    "en": "OUT-"
+   },
+   "electricalType": "ground",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_003_4",
+     "position": [
+      8.8,
+      1.64,
+      6.3
+     ],
+     "direction": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "connector": "solder-pad",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [],
+      "lengthMm": null
+     }
+    }
+   ]
+  }
+ ],
+ "internalConnections": [],
+ "electrical": {
+  "parameters": [
+   {
+    "id": "vin_min",
+    "name": {
+     "tr": "Giriş gerilimi (en az)",
+     "en": "Input voltage (min)"
+    },
+    "unit": "V",
+    "unitSymbol": "V",
+    "valueType": "number",
+    "default": 4.5,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "rating",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": null
+   },
+   {
+    "id": "vin_max",
+    "name": {
+     "tr": "Giriş gerilimi (en çok)",
+     "en": "Input voltage (max)"
+    },
+    "unit": "V",
+    "unitSymbol": "V",
+    "valueType": "number",
+    "default": 28.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "rating",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": null
+   },
+   {
+    "id": "vout_min",
+    "name": {
+     "tr": "Çıkış gerilimi (en az)",
+     "en": "Output voltage (min)"
+    },
+    "unit": "V",
+    "unitSymbol": "V",
+    "valueType": "number",
+    "default": 0.8,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "rating",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": null
+   },
+   {
+    "id": "vout_max",
+    "name": {
+     "tr": "Çıkış gerilimi (en çok)",
+     "en": "Output voltage (max)"
+    },
+    "unit": "V",
+    "unitSymbol": "V",
+    "valueType": "number",
+    "default": 20.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "rating",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": null
+   },
+   {
+    "id": "iout_max",
+    "name": {
+     "tr": "Çıkış akımı (en çok)",
+     "en": "Output current (max)"
+    },
+    "unit": "A",
+    "unitSymbol": "A",
+    "valueType": "number",
+    "default": 3.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": null
+   },
+   {
+    "id": "fsw",
+    "name": {
+     "tr": "Anahtarlama frekansı",
+     "en": "Switching frequency"
+    },
+    "unit": "Hz",
+    "unitSymbol": "Hz",
+    "valueType": "number",
+    "default": 1500000.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": "en çok"
+   }
+  ],
+  "simulation": {
+   "modelRef": null,
+   "deviceHint": null,
+   "status": "not-available"
+  }
+ },
+ "schematic": {
+  "symbolRef": null,
+  "status": "generated-block"
+ },
+ "pcb": {
+  "footprintRef": "ntc.fp.pcb-22x17-mm.66a6d7ce",
+  "kicadEquivalent": null,
+  "packageName": "PCB 22x17 mm",
+  "footprintVerified": false,
+  "status": "available"
+ },
+ "assets": {
+  "model": "models/ntc.pwr.mp1584en-module.glb",
+  "thumbnail": "thumbnails/ntc.pwr.mp1584en-module.webp",
+  "metadata": "metadata/ntc.pwr.mp1584en-module.json",
+  "blendSource": ""
+ },
+ "materials": [
+  "pcb_blue",
+  "pad_gold",
+  "epoxy_black",
+  "pin_tin",
+  "epoxy_mark",
+  "ferrite_grey",
+  "ceramic_tan"
+ ],
+ "dynamicMaterials": [],
+ "interactiveParts": [],
+ "attachPoints": [],
+ "extensions": {
+  "source": {
+   "package": "notreda-labs-yeni-bilesenler-0.1.0-20261203",
+   "libraryVersion": "0.1.0",
+   "category": "power",
+   "subcategory": "dc_dc_module",
+   "family": "MP1584EN module",
+   "geometryId": "g1e9c9c95bbf9680b",
+   "template": "board",
+   "technicalVerification": "pending_review"
+  },
+  "marking": [
+   "MP1584EN module"
+  ]
+ },
+ "modelStats": {
+  "triangles": 360,
+  "vertices": 650,
+  "meshes": 1,
+  "nodes": 5,
+  "instancedNodes": 0,
+  "materials": 7,
+  "textures": 0,
+  "glbBytes": 24544,
+  "generationSeconds": 0,
+  "exportSeconds": 0,
+  "thumbnailSeconds": 0,
+  "usesGpuInstancing": false,
+  "glbDrawCalls": 7
+ },
+ "capabilities": {
+  "visualModel": "available",
+  "physicalMetadata": "validated",
+  "electricalPins": "requires-validation",
+  "simulationModel": "not-applicable",
+  "schematicSymbol": "not-available",
+  "pcbFootprint": "available"
+ },
+ "validation": {
+  "status": "validated",
+  "pinMappingSource": "requires-validation",
+  "checks": {
+   "sourceGeometryValidation": {
+    "ok": true,
+    "detail": "automatic geometry validation of the source package"
+   },
+   "anchorPositions": {
+    "ok": true,
+    "detail": "every pin anchor of the GLB within 0.02 mm of the metadata position"
+   },
+   "glbContainer": {
+    "ok": true
+   },
+   "noTextures": {
+    "ok": true
+   }
+  },
+  "validatedAt": "2026-12-02T23:38:15Z",
+  "validatorVersion": "import_expansion 1.0.0"
+ },
+ "notes": {
+  "tr": [
+   "Şablonda işaretleme alanı yok; işaret yalnızca üst veride tutulur.",
+   "Teknik veriler (pin adları, anma değerleri, ölçüler) atıf yapılan belgelere dayanılarak derlenmiştir; üretici belgesiyle karşılaştırılarak doğrulanmamıştır."
+  ]
+ },
+ "references": [
+  {
+   "title": "MP1584 data sheet",
+   "publisher": "Monolithic Power Systems",
+   "url": null,
+   "document": null,
+   "usedFor": [
+    "pinout",
+    "ratings",
+    "package"
+   ],
+   "verification": "engineering-knowledge",
+   "accessed": "",
+   "redistributed": false
+  }
+ ],
+ "provenance": {
+  "geometry": "Bu proje için üretilmiş özgün parametrik model (şablon: board)",
+  "data": "Belirtilen üretici belgeleri ve standartlardan yapay zekâ destekli derleme",
+  "authoring": "ai_assisted",
+  "generator": "notreda_gen",
+  "sourcePackage": "notreda-labs-yeni-bilesenler-0.1.0-20261203",
+  "license": {
+   "model_3d": "Özgün geometri; üçüncü taraf CAD verisi kullanılmamıştır. Hak sahibi: proje sahibi.",
+   "metadata": "Olgusal teknik veriler; atıf yapılan belgeler yayıncılarına aittir.",
+   "generator": "GPL-3.0-or-later (Blender bpy betikleri)",
+   "trademarks": "Üretici adları ve parça numaraları yalnızca tanımlama amacıyla kullanılır."
+  },
+  "thirdPartyAssets": []
+ }
+}

@@ -1,0 +1,384 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "ntc.pas.c-elko-4x7",
+ "typeNumber": 2339,
+ "category": "passive",
+ "classification": {
+  "contractCategory": "capacitors",
+  "group": {
+   "id": "electrolytic-capacitors",
+   "names": {
+    "tr": "Elektrolitik Kondansatörler",
+    "en": "Electrolytic Capacitors"
+   }
+  }
+ },
+ "names": {
+  "tr": "Alüminyum elektrolitik kondansatör, radyal, ø4,0 × 7,0 mm",
+  "en": "Aluminium electrolytic capacitor, radial, 4.0 x 7.0 mm"
+ },
+ "description": {
+  "tr": "Alüminyum elektrolitik kondansatör, radyal, ø4,0 × 7,0 mm. Kılıf/yapı: radyal alüminyum kutu, bacak aralığı 1.5 mm; şerit eksi ucu gösterir. Başlıca değerler: Tolerans 20 %; Çalışma sıcaklığı (en çok) 105 °C (85 °C tipleri de vardır); Çalışma sıcaklığı (en az) -40 °C. Bu gövde boyutunda tipik değerler: 10 µF / 16 V.",
+  "en": "Aluminium electrolytic capacitor, radial, 4.0 x 7.0 mm. Package: Radyal ø4x7. Key values: Tolerance 20 %; Operating temperature (max) 105 °C; Operating temperature (min) -40 °C."
+ },
+ "keywords": [
+  "c-elko-4x7",
+  "radyal ø4x7",
+  "capacitor electrolytic",
+  "elektrolitik kondansatörler"
+ ],
+ "referenceDesignatorPrefix": "C",
+ "variant": {
+  "package": "Radyal ø4x7"
+ },
+ "mounting": {
+  "type": "tht",
+  "breadboardCompatible": false,
+  "pinPitchMm": 1.5,
+  "rowSpacingMm": null,
+  "placement": {
+   "hosts": [
+    "pcb"
+   ],
+   "snap": "none",
+   "rotationStepDeg": 90,
+   "straddlesCentreChannel": false,
+   "insertion": "downward-plugs",
+   "notesTr": null
+  }
+ },
+ "physical": {
+  "units": "mm",
+  "frame": "right-handed, +Y up, seating plane Y = 0",
+  "boundingBox": {
+   "min": [
+    -2.0,
+    -3.0,
+    -2.0
+   ],
+   "max": [
+    2.0,
+    7.0,
+    2.0
+   ]
+  },
+  "size": {
+   "x": 4.0,
+   "y": 10.0,
+   "z": 4.0
+  },
+  "nominalBody": {
+   "diameter": 4.0,
+   "height": 7.0
+  },
+  "dimensionSource": "nominal değerler; kaynak: IEC 60384-4 / JIS C 5101-4 gövde boyutu",
+  "dimensionVerification": "nominal-generic"
+ },
+ "pins": [
+  {
+   "id": "p1",
+   "number": "1",
+   "name": "+",
+   "displayName": {
+    "tr": "+",
+    "en": "+"
+   },
+   "electricalType": "passive",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_000_1",
+     "position": [
+      -0.75,
+      0.0,
+      0.0
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "tht-lead",
+     "contact": {
+      "shape": "round",
+      "sizeMm": [
+       0.45,
+       0.45
+      ],
+      "lengthMm": 3.0
+     },
+     "anchorOffsetMm": [
+      0.0,
+      3.0,
+      0.0
+     ]
+    }
+   ],
+   "noteTr": "Pozitif uç",
+   "polarity": "positive"
+  },
+  {
+   "id": "p2",
+   "number": "2",
+   "name": "-",
+   "displayName": {
+    "tr": "-",
+    "en": "-"
+   },
+   "electricalType": "passive",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_001_2",
+     "position": [
+      0.75,
+      0.0,
+      0.0
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "tht-lead",
+     "contact": {
+      "shape": "round",
+      "sizeMm": [
+       0.45,
+       0.45
+      ],
+      "lengthMm": 3.0
+     },
+     "anchorOffsetMm": [
+      0.0,
+      3.0,
+      0.0
+     ]
+    }
+   ],
+   "noteTr": "Negatif uç",
+   "polarity": "negative"
+  }
+ ],
+ "internalConnections": [],
+ "electrical": {
+  "parameters": [
+   {
+    "id": "capacitance",
+    "name": {
+     "tr": "Kapasite",
+     "en": "Capacitance"
+    },
+    "unit": "F",
+    "unitSymbol": "F",
+    "valueType": "number",
+    "default": 0.0001,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "configurable",
+    "source": "generic-default",
+    "editable": true,
+    "noteTr": "Tasarımda seçilen değer: şematikte ve malzeme listesinde yazılır."
+   },
+   {
+    "id": "tolerance",
+    "name": {
+     "tr": "Tolerans",
+     "en": "Tolerance"
+    },
+    "unit": "%",
+    "unitSymbol": "%",
+    "valueType": "number",
+    "default": 20.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": null
+   },
+   {
+    "id": "t_op_max",
+    "name": {
+     "tr": "Çalışma sıcaklığı (en çok)",
+     "en": "Operating temperature (max)"
+    },
+    "unit": "degC",
+    "unitSymbol": "°C",
+    "valueType": "number",
+    "default": 105.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": "85 °C tipleri de vardır"
+   },
+   {
+    "id": "t_op_min",
+    "name": {
+     "tr": "Çalışma sıcaklığı (en az)",
+     "en": "Operating temperature (min)"
+    },
+    "unit": "degC",
+    "unitSymbol": "°C",
+    "valueType": "number",
+    "default": -40.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": null
+   }
+  ],
+  "simulation": {
+   "modelRef": null,
+   "deviceHint": "capacitor",
+   "status": "not-available"
+  }
+ },
+ "schematic": {
+  "symbolRef": "capacitor_polarized",
+  "status": "available"
+ },
+ "pcb": {
+  "footprintRef": "ntc.fp.radyal-d4x7.848d6ef0",
+  "kicadEquivalent": null,
+  "packageName": "Radyal ø4x7",
+  "footprintVerified": false,
+  "status": "available"
+ },
+ "assets": {
+  "model": "models/ntc.pas.c-elko-4x7.glb",
+  "thumbnail": "thumbnails/ntc.pas.c-elko-4x7.webp",
+  "metadata": "metadata/ntc.pas.c-elko-4x7.json",
+  "blendSource": ""
+ },
+ "materials": [
+  "sleeve_black",
+  "sleeve_stripe",
+  "metal_alu",
+  "rubber_black",
+  "pin_tin"
+ ],
+ "dynamicMaterials": [],
+ "interactiveParts": [],
+ "attachPoints": [],
+ "extensions": {
+  "source": {
+   "package": "notreda-labs-yeni-bilesenler-0.1.0-20261203",
+   "libraryVersion": "0.1.0",
+   "category": "passive",
+   "subcategory": "capacitor_electrolytic",
+   "family": "C-ELKO-4x7",
+   "geometryId": "gf2905a525c1eabf2",
+   "template": "radial_can",
+   "technicalVerification": "pending_review"
+  },
+  "typicalValues": "10 µF / 16 V",
+  "polarity": {
+   "polarized": true,
+   "positive_pin": "1",
+   "negative_pin": "2",
+   "marking": "Gövdedeki açık renkli şerit eksi (−) ucu gösterir"
+  }
+ },
+ "modelStats": {
+  "triangles": 292,
+  "vertices": 320,
+  "meshes": 1,
+  "nodes": 3,
+  "instancedNodes": 0,
+  "materials": 5,
+  "textures": 0,
+  "glbBytes": 13976,
+  "generationSeconds": 0,
+  "exportSeconds": 0,
+  "thumbnailSeconds": 0,
+  "usesGpuInstancing": false,
+  "glbDrawCalls": 5
+ },
+ "capabilities": {
+  "visualModel": "available",
+  "physicalMetadata": "validated",
+  "electricalPins": "requires-validation",
+  "simulationModel": "not-applicable",
+  "schematicSymbol": "available",
+  "pcbFootprint": "available"
+ },
+ "validation": {
+  "status": "validated",
+  "pinMappingSource": "requires-validation",
+  "checks": {
+   "sourceGeometryValidation": {
+    "ok": true,
+    "detail": "automatic geometry validation of the source package"
+   },
+   "anchorPositions": {
+    "ok": true,
+    "detail": "every pin anchor of the GLB within 0.02 mm of the metadata position"
+   },
+   "glbContainer": {
+    "ok": true
+   },
+   "noTextures": {
+    "ok": true
+   }
+  },
+  "validatedAt": "2026-12-02T23:45:11Z",
+  "validatorVersion": "import_expansion 1.0.0"
+ },
+ "notes": {
+  "tr": [
+   "Gövdedeki açık renkli şerit eksi (−) ucu gösterir",
+   "Teknik veriler (pin adları, anma değerleri, ölçüler) atıf yapılan belgelere dayanılarak derlenmiştir; üretici belgesiyle karşılaştırılarak doğrulanmamıştır."
+  ]
+ },
+ "references": [
+  {
+   "title": "Kondansatör seri veri sayfaları",
+   "publisher": "çok kaynaklı (ör. Murata, Samsung, TDK, Nichicon, Panasonic, WIMA)",
+   "url": null,
+   "document": null,
+   "usedFor": [
+    "pinout",
+    "ratings",
+    "package"
+   ],
+   "verification": "engineering-knowledge",
+   "accessed": "",
+   "redistributed": false
+  },
+  {
+   "title": "Fixed capacitors for use in electronic equipment",
+   "publisher": "IEC",
+   "url": null,
+   "document": "IEC 60384",
+   "usedFor": [
+    "package"
+   ],
+   "verification": "engineering-knowledge",
+   "accessed": "",
+   "redistributed": false
+  }
+ ],
+ "provenance": {
+  "geometry": "Bu proje için üretilmiş özgün parametrik model (şablon: radial_can)",
+  "data": "Belirtilen üretici belgeleri ve standartlardan yapay zekâ destekli derleme",
+  "authoring": "ai_assisted",
+  "generator": "notreda_gen",
+  "sourcePackage": "notreda-labs-yeni-bilesenler-0.1.0-20261203",
+  "license": {
+   "model_3d": "Özgün geometri; üçüncü taraf CAD verisi kullanılmamıştır. Hak sahibi: proje sahibi.",
+   "metadata": "Olgusal teknik veriler; atıf yapılan belgeler yayıncılarına aittir.",
+   "generator": "GPL-3.0-or-later (Blender bpy betikleri)",
+   "trademarks": "Üretici adları ve parça numaraları yalnızca tanımlama amacıyla kullanılır."
+  },
+  "thirdPartyAssets": []
+ }
+}

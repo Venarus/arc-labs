@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "asset-manifest.schema.json",
+  "title": "Component library manifest read by loadComponentLibrary() (local format of PC 2)",
+  "description": "Lists the component definition files of a library folder. Used for the temporary engineering test assets under assets/test. The final library format is owned by @notreda/components (PC 3).",
+  "type": "object",
+  "required": [
+    "formatVersion",
+    "name",
+    "definitions"
+  ],
+  "properties": {
+    "formatVersion": {
+      "type": "string",
+      "pattern": "^1\\.\\d+\\.\\d+$"
+    },
+    "name": {
+      "type": "string"
+    },
+    "temporary": {
+      "description": "True for assets that are not part of the final component library.",
+      "type": "boolean"
+    },
+    "notice": {
+      "type": "string"
+    },
+    "definitions": {
+      "type": "array",
+      "maxItems": 2000,
+      "items": {
+        "description": "Relative, portable path with forward slashes: no scheme, drive letter, backslash, percent-encoding, leading '/' or '..' segment. Reserved Windows names and segments ending in a dot or space are rejected at run time as well (src/assets/pathSafety.ts is authoritative).",
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 512,
+        "pattern": "^(?![/~])(?:\\./)?(?:(?!\\.{1,2}(?:/|$))[^\\\\/:*?\"<>|%\\u0000-\\u001f\\u007f]+)(?:/(?!\\.{1,2}(?:/|$))[^\\\\/:*?\"<>|%\\u0000-\\u001f\\u007f]+)*$"
+      }
+    }
+  },
+  "additionalProperties": true
+}

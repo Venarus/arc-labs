@@ -1,0 +1,368 @@
+{
+  "generator": "scripts/e2e-main.mjs",
+  "finishedAt": "2026-12-02T13:19:12.615Z",
+  "durationMs": 29017,
+  "total": 28,
+  "passed": 28,
+  "failed": 0,
+  "filter": null,
+  "environment": {
+    "electron": "45.6.0",
+    "chromium": "156.0.8078.114",
+    "node": "24.23.0",
+    "os": "Windows_NT 10.0.19045 x64",
+    "cpu": "12th Gen Intel(R) Core(TM) i5-12400",
+    "three": "187",
+    "webgl": {
+      "vendor": "Google Inc. (Intel)",
+      "renderer": "ANGLE (Intel, Intel(R) UHD Graphics 730 (0x00004692) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+      "antialias": true,
+      "maxTextureSize": 16384
+    },
+    "window": {
+      "width": 1600,
+      "height": 940
+    }
+  },
+  "keyboard": {
+    "mode": "native",
+    "native": 32,
+    "synthetic": 0
+  },
+  "consoleProblems": [],
+  "tests": [
+    {
+      "name": "01 Açılış: motor başlatma, WebGL 2 ve Türkçe arayüz",
+      "status": "passed",
+      "durationMs": 3,
+      "detail": {
+        "webgl": {
+          "vendor": "Google Inc. (Intel)",
+          "renderer": "ANGLE (Intel, Intel(R) UHD Graphics 730 (0x00004692) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+          "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+          "antialias": true,
+          "maxTextureSize": 16384
+        }
+      }
+    },
+    {
+      "name": "02 Varlık yükleme ve ilk görüntü",
+      "status": "passed",
+      "durationMs": 119,
+      "detail": {
+        "pixels": {
+          "samples": 576,
+          "distinctColors": 153,
+          "meanLuma": 62.4400215277775,
+          "minLuma": 11.791400000000001,
+          "maxLuma": 245.7072
+        },
+        "gpu": {
+          "geometries": 26,
+          "textures": 4,
+          "programs": 10,
+          "contextLost": false,
+          "canvases": 1
+        }
+      }
+    },
+    {
+      "name": "03 Kamera: sağ tuşla döndürme ve açı sınırları",
+      "status": "passed",
+      "durationMs": 704,
+      "detail": {
+        "azimuthChange": -39.54200000000003
+      }
+    },
+    {
+      "name": "04 Kamera: orta tuş ve Shift + sağ tuşla kaydırma",
+      "status": "passed",
+      "durationMs": 492
+    },
+    {
+      "name": "05 Kamera: tekerlekle yakınlaştırma ve mesafe sınırları",
+      "status": "passed",
+      "durationMs": 226,
+      "detail": {
+        "injectedWheelPositiveDeltaZoomsIn": true
+      }
+    },
+    {
+      "name": "06 Kamera: görünüm düğmeleri, izdüşüm, sıfırlama, sığdırma ve klavye kısayolları",
+      "status": "passed",
+      "durationMs": 4346
+    },
+    {
+      "name": "07 Kamera: hareket hassasiyeti ayarı",
+      "status": "passed",
+      "durationMs": 881,
+      "detail": {
+        "degreesPer100px": 24.713999999999942
+      }
+    },
+    {
+      "name": "08 Seçim: tıklama, Ctrl ile çoklu seçim, alan seçimi, Esc ve Seçilene Odaklan",
+      "status": "passed",
+      "durationMs": 1440
+    },
+    {
+      "name": "09 Yerleştirme: paletten seçip breadboard deliklerine oturtma (perspektif görünüm)",
+      "status": "passed",
+      "durationMs": 233
+    },
+    {
+      "name": "10 Yerleştirme: çakışma reddedilir, Türkçe uyarı gösterilir",
+      "status": "passed",
+      "durationMs": 234,
+      "detail": {
+        "message": "Buraya yerleştirilemez: Arduino uyumlu kart (test), BB1 ile çakışıyor."
+      }
+    },
+    {
+      "name": "11 Yerleştirme: İptal düğmesi, Esc ve sağ tık ile vazgeçme",
+      "status": "passed",
+      "durationMs": 628
+    },
+    {
+      "name": "12 Yerleştirme: paletten sürükle-bırak (DOM sürükleme olayları)",
+      "status": "passed",
+      "durationMs": 119
+    },
+    {
+      "name": "13 Taşıma: oturtulmuş direnç başka deliklere, kablolu kart tezgâh üzerinde",
+      "status": "passed",
+      "durationMs": 1046
+    },
+    {
+      "name": "14 Döndürme: R tuşu, kablolar ve oturtulmuş parçalar birlikte döner",
+      "status": "passed",
+      "durationMs": 930
+    },
+    {
+      "name": "15 Çoğaltma, silme, geri alma ve yineleme",
+      "status": "passed",
+      "durationMs": 1118
+    },
+    {
+      "name": "16 Kablo: bağlama, yönlendirme noktası, iptal yolları ve geçersiz bağlantı",
+      "status": "passed",
+      "durationMs": 1413,
+      "detail": {
+        "wireId": "wire_c2d62c21-bcb7-46a1-b5c4-8e46b783e891"
+      }
+    },
+    {
+      "name": "17 Kablo düzenleme: renk, eğrilik, yönlendirme noktaları, uç ayırma, yeniden bağlama, silme",
+      "status": "passed",
+      "durationMs": 1479
+    },
+    {
+      "name": "18 Breadboard: bölünebilir güç hattı köprüsü ağları değiştirir",
+      "status": "passed",
+      "durationMs": 641
+    },
+    {
+      "name": "19 Birden çok breadboard: yerleştirme, kartlar arası kablo, taşıma ve döndürmede tutarlılık",
+      "status": "passed",
+      "durationMs": 1325
+    },
+    {
+      "name": "20 Kaydetme ve geri yükleme: proje dosyası birebir geri gelir, geçersiz dosya reddedilir",
+      "status": "passed",
+      "durationMs": 1178
+    },
+    {
+      "name": "21 Grafik kalitesi: Düşük / Orta / Yüksek, proje ve yakalama davranışı değişmez",
+      "status": "passed",
+      "durationMs": 1135,
+      "detail": {
+        "low": {
+          "canvas": "892 x 699",
+          "pixelRatio": 0.8,
+          "triangles": 5290,
+          "drawCalls": 24
+        },
+        "high": {
+          "canvas": "1116 x 874",
+          "pixelRatio": 1,
+          "triangles": 27318,
+          "drawCalls": 51
+        },
+        "medium": {
+          "canvas": "1116 x 874",
+          "pixelRatio": 1,
+          "triangles": 23582,
+          "drawCalls": 51
+        }
+      }
+    },
+    {
+      "name": "22 Dil: İngilizceye geçiş ve Türkçeye dönüş",
+      "status": "passed",
+      "durationMs": 147
+    },
+    {
+      "name": "23 Simülasyon: modül yokken \"bağlı değil\"; dış durum uygulanınca LED görseli değişir",
+      "status": "passed",
+      "durationMs": 945,
+      "detail": {
+        "dark": {
+          "red": 220.72222222222223,
+          "green": 55.94444444444444,
+          "blue": 48.52777777777778
+        },
+        "lit": {
+          "red": 253,
+          "green": 147.86111111111111,
+          "blue": 145.61111111111111
+        }
+      }
+    },
+    {
+      "name": "24 GPU kaynakları: sahne değişimlerinde sızıntı yok, kapatınca her şey serbest",
+      "status": "passed",
+      "durationMs": 374,
+      "detail": {
+        "cycles": [
+          {
+            "loaded": {
+              "geometries": 155,
+              "textures": 4,
+              "programs": 13,
+              "contextLost": false,
+              "canvases": 1
+            },
+            "empty": {
+              "geometries": 37,
+              "textures": 4,
+              "programs": 13,
+              "contextLost": false,
+              "canvases": 1
+            }
+          },
+          {
+            "loaded": {
+              "geometries": 155,
+              "textures": 4,
+              "programs": 13,
+              "contextLost": false,
+              "canvases": 1
+            },
+            "empty": {
+              "geometries": 37,
+              "textures": 4,
+              "programs": 13,
+              "contextLost": false,
+              "canvases": 1
+            }
+          },
+          {
+            "loaded": {
+              "geometries": 155,
+              "textures": 4,
+              "programs": 13,
+              "contextLost": false,
+              "canvases": 1
+            },
+            "empty": {
+              "geometries": 37,
+              "textures": 4,
+              "programs": 13,
+              "contextLost": false,
+              "canvases": 1
+            }
+          }
+        ],
+        "report": {
+          "order": "unmount-first",
+          "before": {
+            "geometries": 37,
+            "textures": 4,
+            "programs": 13,
+            "contextLost": false,
+            "canvases": 1
+          },
+          "afterUnmount": {
+            "mounted": false,
+            "canvases": 0,
+            "contextLost": true
+          },
+          "afterDispose": {
+            "disposed": true,
+            "mounted": false,
+            "canvases": 0,
+            "contextLost": true,
+            "geometries": 0,
+            "textures": 0,
+            "cachedAssets": 0,
+            "registeredDefinitions": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "25 WebGL bağlamı kaybolup geri gelince sahne aynı şekilde çizilir",
+      "status": "passed",
+      "durationMs": 1743,
+      "detail": {
+        "comparedPixels": 903960,
+        "differingPixels": 0,
+        "ignoredBrowserWarnings": 0,
+        "gpu": {
+          "geometries": 27,
+          "textures": 4,
+          "programs": 12,
+          "contextLost": false,
+          "canvases": 1
+        }
+      }
+    },
+    {
+      "name": "26 Motor, görünüm takılıyken doğrudan kapatılır (dispose)",
+      "status": "passed",
+      "durationMs": 524,
+      "detail": {
+        "report": {
+          "order": "dispose-first",
+          "before": {
+            "geometries": 148,
+            "textures": 4,
+            "programs": 10,
+            "contextLost": false,
+            "canvases": 1
+          },
+          "afterUnmount": null,
+          "afterDispose": {
+            "disposed": true,
+            "mounted": false,
+            "canvases": 0,
+            "contextLost": true,
+            "geometries": 0,
+            "textures": 0,
+            "cachedAssets": 0,
+            "registeredDefinitions": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "27 Durum çubuğu: çizim sürerken kare hızı, görüntü değişmeyince \"Boşta\"",
+      "status": "passed",
+      "durationMs": 4698,
+      "detail": {
+        "atRest": "Boşta: istek üzerine çizim · 49 çizim · 23.470 üçgen",
+        "whileOrbiting": "75 FPS · 13,3 ms · 28 çizim · 11.388 üçgen",
+        "framesInLastSecondWhileOrbiting": 75,
+        "pointerMovements": 114,
+        "idleAgainAfterMs": 1015,
+        "atRestAgain": "Boşta: istek üzerine çizim · 28 çizim · 11.388 üçgen"
+      }
+    },
+    {
+      "name": "28 Sayfa konsolu: hata, uyarı veya CSP ihlali yok",
+      "status": "passed",
+      "durationMs": 0
+    }
+  ]
+}

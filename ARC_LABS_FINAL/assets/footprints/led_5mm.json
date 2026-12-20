@@ -1,0 +1,85 @@
+{
+  "id": "led_5mm",
+  "name": {
+    "tr": "LED 5 mm",
+    "en": "LED 5 mm"
+  },
+  "packageName": "LED-D5.0-P2.54",
+  "mounting": "through_hole",
+  "compatibleComponents": [
+    "led",
+    "photodiode"
+  ],
+  "pads": [
+    {
+      "number": "1",
+      "type": "through_hole",
+      "shape": "rect",
+      "x": -1.27,
+      "y": 0,
+      "width": 1.6,
+      "height": 1.6,
+      "drill": {
+        "diameter": 0.9
+      }
+    },
+    {
+      "number": "2",
+      "type": "through_hole",
+      "shape": "circle",
+      "x": 1.27,
+      "y": 0,
+      "width": 1.6,
+      "height": 1.6,
+      "drill": {
+        "diameter": 0.9
+      }
+    }
+  ],
+  "graphics": [
+    {
+      "type": "circle",
+      "layer": "silk",
+      "cx": 0,
+      "cy": 0,
+      "r": 2.95,
+      "width": 0.15
+    },
+    {
+      "type": "line",
+      "layer": "silk",
+      "x1": -3.95,
+      "y1": -1.2,
+      "x2": -3.1500000000000004,
+      "y2": -1.2,
+      "width": 0.15
+    }
+  ],
+  "courtyard": {
+    "minX": -3.2,
+    "minY": -3.2,
+    "maxX": 3.2,
+    "maxY": 3.2
+  },
+  "origin": "centre",
+  "orientation": "Pin 1 at the left (two-pin and in-line parts) or top-left (dual row parts).",
+  "body": {
+    "shape": "led",
+    "width": 5.9,
+    "length": 5.9,
+    "height": 8.6
+  },
+  "verification": {
+    "status": "verified",
+    "sources": [
+      {
+        "title": "Kingbright WP7113ID T-1 3/4 (5 mm) solid state lamp, spec. DSAF0012 rev. V.14A: package dimensions and \"Recommended PCB Layout\"",
+        "url": "https://www.kingbrightusa.com/images/catalog/SPEC/wp7113id.pdf"
+      }
+    ],
+    "note": "PDF: Recommended PCB layout: two 0.9 mm holes 2.54 mm apart. Leads 0.5 mm square (+0.25 / -0.1), lens 5.0 mm, flange 5.9 mm, body 8.6 mm high. The cathode is the shorter lead at the flat of the flange. Pad 1 (square) = cathode."
+  },
+  "keywords": [
+    "led"
+  ]
+}

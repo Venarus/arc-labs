@@ -1,0 +1,72 @@
+{
+  "name": "@notreda/simulation",
+  "version": "0.1.1",
+  "private": true,
+  "description": "Arc Labs elektronik devre simülasyon motoru (PC 4/5): MNA çözücü, DC/AC/geçici durum analizi, sayısal mantık, karma sinyal, SPICE katmanı, AVR emülasyonu ve sanal laboratuvar cihazları.",
+  "license": "UNLICENSED",
+  "type": "module",
+  "sideEffects": false,
+  "engines": {
+    "node": "^22.18.0 || >=24.0.0"
+  },
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./worker": {
+      "types": "./dist/workers/simulation.worker.d.ts",
+      "import": "./dist/workers/simulation.worker.js"
+    },
+    "./worker-node": {
+      "types": "./dist/workers/simulation.worker.node.d.ts",
+      "import": "./dist/workers/simulation.worker.node.js"
+    },
+    "./contracts/*": "./contracts/*",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "contracts",
+    "SIMULATION_MODEL_CATALOG.json",
+    "README.md",
+    "LICENSE_NOTICES.md"
+  ],
+  "scripts": {
+    "dev": "vite",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "build": "npm run build:lib && npm run build:preview",
+    "build:lib": "node scripts/clean.ts dist && tsc -p tsconfig.build.json && node scripts/fix-dts.ts",
+    "build:preview": "vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "smoke": "node scripts/smoke-dist.mjs",
+    "e2e": "node scripts/capture-screenshots.ts",
+    "bench": "node --expose-gc benchmarks/run-benchmarks.ts",
+    "catalog": "node scripts/generate-catalog.ts",
+    "examples": "node scripts/run-examples.ts",
+    "firmware": "node scripts/build-firmware.ts",
+    "reports": "node scripts/generate-reports.ts",
+    "verify": "npm run typecheck && npm run test && npm run build && npm run smoke"
+  },
+  "dependencies": {
+    "avr8js": "0.21.1"
+  },
+  "devDependencies": {
+    "@types/node": "24.19.4",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "@vitejs/plugin-react": "6.3.1",
+    "ajv": "8.20.0",
+    "eecircuit-engine": "1.9.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "typescript": "7.0.2",
+    "vite": "8.4.1",
+    "vitest": "5.1.2"
+  }
+}

@@ -1,0 +1,868 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "ntc.pwr.l298n.multiwatt-15",
+ "typeNumber": 2519,
+ "category": "power",
+ "classification": {
+  "contractCategory": "integrated-circuits",
+  "group": {
+   "id": "motor-driver-ics",
+   "names": {
+    "tr": "Motor Sürücü Entegreleri",
+    "en": "Motor Driver ICs"
+   }
+  }
+ },
+ "names": {
+  "tr": "L298N çift tam köprü motor sürücüsü (2 × 2 A)",
+  "en": "L298N dual full-bridge motor driver (2 x 2 A)"
+ },
+ "description": {
+  "tr": "L298N çift tam köprü motor sürücüsü (2 × 2 A). Kılıf/yapı: 15 bacaklı Multiwatt15 güç kılıfı, iki sıra kademeli bacak. Başlıca değerler: Çıkış akımı (en çok) 2 A (köprü başına); Giriş gerilimi (en çok) 46 V (motor beslemesi VS); Anma besleme gerilimi 5 V (lojik VSS). Soğutma sekmesi GND'ye bağlıdır.",
+  "en": "L298N dual full-bridge motor driver (2 x 2 A). Package: MULTIWATT-15. Key values: Output current (max) 2 A; Input voltage (max) 46 V; Nominal supply voltage 5 V."
+ },
+ "keywords": [
+  "l298n",
+  "multiwatt-15",
+  "stmicroelectronics",
+  "motor driver",
+  "motor sürücü entegreleri"
+ ],
+ "referenceDesignatorPrefix": "U",
+ "variant": {
+  "package": "MULTIWATT-15",
+  "manufacturer": "STMicroelectronics",
+  "partNumber": "L298N"
+ },
+ "mounting": {
+  "type": "tht",
+  "breadboardCompatible": false,
+  "pinPitchMm": 2.54,
+  "rowSpacingMm": 5.08,
+  "placement": {
+   "hosts": [
+    "pcb"
+   ],
+   "snap": "none",
+   "rotationStepDeg": 90,
+   "straddlesCentreChannel": false,
+   "insertion": "downward-plugs",
+   "notesTr": null
+  }
+ },
+ "physical": {
+  "units": "mm",
+  "frame": "right-handed, +Y up, seating plane Y = 0",
+  "boundingBox": {
+   "min": [
+    -9.8,
+    -3.0,
+    -2.67
+   ],
+   "max": [
+    9.8,
+    22.1,
+    5.33
+   ]
+  },
+  "size": {
+   "x": 19.6,
+   "y": 25.1,
+   "z": 8.0
+  },
+  "nominalBody": {
+   "length": 19.6,
+   "width": 5.0,
+   "height": 17.5
+  },
+  "dimensionSource": "nominal değerler; kaynak: ST Multiwatt15 (dikey, kademeli bacak)",
+  "dimensionVerification": "nominal-generic"
+ },
+ "pins": [
+  {
+   "id": "p1",
+   "number": "1",
+   "name": "SENSE_A",
+   "displayName": {
+    "tr": "SENSE_A",
+    "en": "SENSE_A"
+   },
+   "electricalType": "passive",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_000_1",
+     "position": [
+      -8.89,
+      0.0,
+      0.0
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "tht-lead",
+     "contact": {
+      "shape": "flat",
+      "sizeMm": [
+       0.6,
+       0.5
+      ],
+      "lengthMm": 3.0
+     },
+     "anchorOffsetMm": [
+      0.0,
+      3.0,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2",
+   "number": "2",
+   "name": "OUT1",
+   "displayName": {
+    "tr": "OUT1",
+    "en": "OUT1"
+   },
+   "electricalType": "output",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_001_2",
+     "position": [
+      -7.62,
+      0.0,
+      5.08
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "tht-lead",
+     "contact": {
+      "shape": "flat",
+      "sizeMm": [
+       0.6,
+       0.5
+      ],
+      "lengthMm": 3.0
+     },
+     "anchorOffsetMm": [
+      0.0,
+      3.0,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p3",
+   "number": "3",
+   "name": "OUT2",
+   "displayName": {
+    "tr": "OUT2",
+    "en": "OUT2"
+   },
+   "electricalType": "output",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_002_3",
+     "position": [
+      -6.35,
+      0.0,
+      0.0
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "tht-lead",
+     "contact": {
+      "shape": "flat",
+      "sizeMm": [
+       0.6,
+       0.5
+      ],
+      "lengthMm": 3.0
+     },
+     "anchorOffsetMm": [
+      0.0,
+      3.0,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p4",
+   "number": "4",
+   "name": "VS",
+   "displayName": {
+    "tr": "VS",
+    "en": "VS"
+   },
+   "electricalType": "power-in",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_003_4",
+     "position": [
+      -5.08,
+      0.0,
+      5.08
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "tht-lead",
+     "contact": {
+      "shape": "flat",
+      "sizeMm": [
+       0.6,
+       0.5
+      ],
+      "lengthMm": 3.0
+     },
+     "anchorOffsetMm": [
+      0.0,
+      3.0,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p5",
+   "number": "5",
+   "name": "IN1",
+   "displayName": {
+    "tr": "IN1",
+    "en": "IN1"
+   },
+   "electricalType": "input",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_004_5",
+     "position": [
+      -3.81,
+      0.0,
+      0.0
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "tht-lead",
+     "contact": {
+      "shape": "flat",
+      "sizeMm": [
+       0.6,
+       0.5
+      ],
+      "lengthMm": 3.0
+     },
+     "anchorOffsetMm": [
+      0.0,
+      3.0,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p6",
+   "number": "6",
+   "name": "EN_A",
+   "displayName": {
+    "tr": "EN_A",
+    "en": "EN_A"
+   },
+   "electricalType": "input",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_005_6",
+     "position": [
+      -2.54,
+      0.0,
+      5.08
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "tht-lead",
+     "contact": {
+      "shape": "flat",
+      "sizeMm": [
+       0.6,
+       0.5
+      ],
+      "lengthMm": 3.0
+     },
+     "anchorOffsetMm": [
+      0.0,
+      3.0,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p7",
+   "number": "7",
+   "name": "IN2",
+   "displayName": {
+    "tr": "IN2",
+    "en": "IN2"
+   },
+   "electricalType": "input",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_006_7",
+     "position": [
+      -1.27,
+      0.0,
+      0.0
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "tht-lead",
+     "contact": {
+      "shape": "flat",
+      "sizeMm": [
+       0.6,
+       0.5
+      ],
+      "lengthMm": 3.0
+     },
+     "anchorOffsetMm": [
+      0.0,
+      3.0,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p8",
+   "number": "8",
+   "name": "GND",
+   "displayName": {
+    "tr": "GND",
+    "en": "GND"
+   },
+   "electricalType": "ground",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_007_8",
+     "position": [
+      0.0,
+      0.0,
+      5.08
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "tht-lead",
+     "contact": {
+      "shape": "flat",
+      "sizeMm": [
+       0.6,
+       0.5
+      ],
+      "lengthMm": 3.0
+     },
+     "anchorOffsetMm": [
+      0.0,
+      3.0,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p9",
+   "number": "9",
+   "name": "VSS",
+   "displayName": {
+    "tr": "VSS",
+    "en": "VSS"
+   },
+   "electricalType": "power-in",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_008_9",
+     "position": [
+      1.27,
+      0.0,
+      0.0
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "tht-lead",
+     "contact": {
+      "shape": "flat",
+      "sizeMm": [
+       0.6,
+       0.5
+      ],
+      "lengthMm": 3.0
+     },
+     "anchorOffsetMm": [
+      0.0,
+      3.0,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p10",
+   "number": "10",
+   "name": "IN3",
+   "displayName": {
+    "tr": "IN3",
+    "en": "IN3"
+   },
+   "electricalType": "input",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_009_10",
+     "position": [
+      2.54,
+      0.0,
+      5.08
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "tht-lead",
+     "contact": {
+      "shape": "flat",
+      "sizeMm": [
+       0.6,
+       0.5
+      ],
+      "lengthMm": 3.0
+     },
+     "anchorOffsetMm": [
+      0.0,
+      3.0,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p11",
+   "number": "11",
+   "name": "EN_B",
+   "displayName": {
+    "tr": "EN_B",
+    "en": "EN_B"
+   },
+   "electricalType": "input",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_010_11",
+     "position": [
+      3.81,
+      0.0,
+      0.0
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "tht-lead",
+     "contact": {
+      "shape": "flat",
+      "sizeMm": [
+       0.6,
+       0.5
+      ],
+      "lengthMm": 3.0
+     },
+     "anchorOffsetMm": [
+      0.0,
+      3.0,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p12",
+   "number": "12",
+   "name": "IN4",
+   "displayName": {
+    "tr": "IN4",
+    "en": "IN4"
+   },
+   "electricalType": "input",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_011_12",
+     "position": [
+      5.08,
+      0.0,
+      5.08
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "tht-lead",
+     "contact": {
+      "shape": "flat",
+      "sizeMm": [
+       0.6,
+       0.5
+      ],
+      "lengthMm": 3.0
+     },
+     "anchorOffsetMm": [
+      0.0,
+      3.0,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p13",
+   "number": "13",
+   "name": "OUT3",
+   "displayName": {
+    "tr": "OUT3",
+    "en": "OUT3"
+   },
+   "electricalType": "output",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_012_13",
+     "position": [
+      6.35,
+      0.0,
+      0.0
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "tht-lead",
+     "contact": {
+      "shape": "flat",
+      "sizeMm": [
+       0.6,
+       0.5
+      ],
+      "lengthMm": 3.0
+     },
+     "anchorOffsetMm": [
+      0.0,
+      3.0,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p14",
+   "number": "14",
+   "name": "OUT4",
+   "displayName": {
+    "tr": "OUT4",
+    "en": "OUT4"
+   },
+   "electricalType": "output",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_013_14",
+     "position": [
+      7.62,
+      0.0,
+      5.08
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "tht-lead",
+     "contact": {
+      "shape": "flat",
+      "sizeMm": [
+       0.6,
+       0.5
+      ],
+      "lengthMm": 3.0
+     },
+     "anchorOffsetMm": [
+      0.0,
+      3.0,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p15",
+   "number": "15",
+   "name": "SENSE_B",
+   "displayName": {
+    "tr": "SENSE_B",
+    "en": "SENSE_B"
+   },
+   "electricalType": "passive",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_014_15",
+     "position": [
+      8.89,
+      0.0,
+      0.0
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "tht-lead",
+     "contact": {
+      "shape": "flat",
+      "sizeMm": [
+       0.6,
+       0.5
+      ],
+      "lengthMm": 3.0
+     },
+     "anchorOffsetMm": [
+      0.0,
+      3.0,
+      0.0
+     ]
+    }
+   ]
+  }
+ ],
+ "internalConnections": [],
+ "electrical": {
+  "parameters": [
+   {
+    "id": "iout_max",
+    "name": {
+     "tr": "Çıkış akımı (en çok)",
+     "en": "Output current (max)"
+    },
+    "unit": "A",
+    "unitSymbol": "A",
+    "valueType": "number",
+    "default": 2.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": "köprü başına"
+   },
+   {
+    "id": "vin_max",
+    "name": {
+     "tr": "Giriş gerilimi (en çok)",
+     "en": "Input voltage (max)"
+    },
+    "unit": "V",
+    "unitSymbol": "V",
+    "valueType": "number",
+    "default": 46.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": "motor beslemesi VS"
+   },
+   {
+    "id": "vcc_nom",
+    "name": {
+     "tr": "Anma besleme gerilimi",
+     "en": "Nominal supply voltage"
+    },
+    "unit": "V",
+    "unitSymbol": "V",
+    "valueType": "number",
+    "default": 5.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": "lojik VSS"
+   }
+  ],
+  "simulation": {
+   "modelRef": null,
+   "deviceHint": "regulator",
+   "status": "not-available"
+  }
+ },
+ "schematic": {
+  "symbolRef": null,
+  "status": "generated-block"
+ },
+ "pcb": {
+  "footprintRef": "ntc.fp.multiwatt-15.e5a2cce5",
+  "kicadEquivalent": null,
+  "packageName": "MULTIWATT-15",
+  "footprintVerified": false,
+  "status": "available"
+ },
+ "assets": {
+  "model": "models/ntc.pwr.l298n.multiwatt-15.glb",
+  "thumbnail": "thumbnails/ntc.pwr.l298n.multiwatt-15.webp",
+  "metadata": "metadata/ntc.pwr.l298n.multiwatt-15.json",
+  "blendSource": ""
+ },
+ "materials": [
+  "pin_tin",
+  "epoxy_black",
+  "hole_dark",
+  "marking"
+ ],
+ "dynamicMaterials": [],
+ "interactiveParts": [],
+ "attachPoints": [],
+ "extensions": {
+  "source": {
+   "package": "notreda-labs-yeni-bilesenler-0.1.0-20261203",
+   "libraryVersion": "0.1.0",
+   "category": "power",
+   "subcategory": "motor_driver",
+   "family": "L298N",
+   "geometryId": "g8947f0a25b7e99c2",
+   "template": "to220",
+   "technicalVerification": "pending_review"
+  },
+  "marking": [
+   "L298N"
+  ]
+ },
+ "modelStats": {
+  "triangles": 430,
+  "vertices": 698,
+  "meshes": 1,
+  "nodes": 17,
+  "instancedNodes": 0,
+  "materials": 4,
+  "textures": 0,
+  "glbBytes": 26368,
+  "generationSeconds": 0,
+  "exportSeconds": 0,
+  "thumbnailSeconds": 0,
+  "usesGpuInstancing": false,
+  "glbDrawCalls": 4
+ },
+ "capabilities": {
+  "visualModel": "available",
+  "physicalMetadata": "validated",
+  "electricalPins": "requires-validation",
+  "simulationModel": "not-applicable",
+  "schematicSymbol": "not-available",
+  "pcbFootprint": "available"
+ },
+ "validation": {
+  "status": "validated",
+  "pinMappingSource": "requires-validation",
+  "checks": {
+   "sourceGeometryValidation": {
+    "ok": true,
+    "detail": "automatic geometry validation of the source package"
+   },
+   "anchorPositions": {
+    "ok": true,
+    "detail": "every pin anchor of the GLB within 0.02 mm of the metadata position"
+   },
+   "glbContainer": {
+    "ok": true
+   },
+   "noTextures": {
+    "ok": true
+   }
+  },
+  "validatedAt": "2026-12-02T23:41:47Z",
+  "validatorVersion": "import_expansion 1.0.0"
+ },
+ "notes": {
+  "tr": [
+   "Teknik veriler (pin adları, anma değerleri, ölçüler) atıf yapılan belgelere dayanılarak derlenmiştir; üretici belgesiyle karşılaştırılarak doğrulanmamıştır."
+  ]
+ },
+ "references": [
+  {
+   "title": "L298 datasheet",
+   "publisher": "STMicroelectronics",
+   "url": "https://www.st.com/resource/en/datasheet/l298.pdf",
+   "document": null,
+   "usedFor": [
+    "pinout",
+    "ratings",
+    "package"
+   ],
+   "verification": "engineering-knowledge",
+   "accessed": "2026-12-02",
+   "redistributed": false
+  }
+ ],
+ "provenance": {
+  "geometry": "Bu proje için üretilmiş özgün parametrik model (şablon: to220)",
+  "data": "Belirtilen üretici belgeleri ve standartlardan yapay zekâ destekli derleme",
+  "authoring": "ai_assisted",
+  "generator": "notreda_gen",
+  "sourcePackage": "notreda-labs-yeni-bilesenler-0.1.0-20261203",
+  "license": {
+   "model_3d": "Özgün geometri; üçüncü taraf CAD verisi kullanılmamıştır. Hak sahibi: proje sahibi.",
+   "metadata": "Olgusal teknik veriler; atıf yapılan belgeler yayıncılarına aittir.",
+   "generator": "GPL-3.0-or-later (Blender bpy betikleri)",
+   "trademarks": "Üretici adları ve parça numaraları yalnızca tanımlama amacıyla kullanılır."
+  },
+  "thirdPartyAssets": []
+ }
+}

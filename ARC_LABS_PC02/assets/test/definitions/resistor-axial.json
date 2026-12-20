@@ -1,0 +1,140 @@
+{
+  "id": "notreda.test.resistor-axial",
+  "version": "1.0.0",
+  "name": "Direnç 220 Ω (test)",
+  "names": {
+    "tr": "Direnç 220 Ω (test)",
+    "en": "Resistor 220 Ω (test)"
+  },
+  "category": "passive",
+  "description": "Geçici mühendislik test varlığı. Eksenel direnç, bacak aralığı 10,16 mm.",
+  "designatorPrefix": "R",
+  "asset": {
+    "uri": "test/models/resistor-axial.glb",
+    "format": "glb",
+    "units": "m",
+    "lodDistances": [
+      350
+    ]
+  },
+  "dimensions": {
+    "x": 10.76,
+    "y": 9.47,
+    "z": 2.54
+  },
+  "bounds": {
+    "min": {
+      "x": -5.38,
+      "y": -6,
+      "z": -1.27
+    },
+    "max": {
+      "x": 5.38,
+      "y": 3.47,
+      "z": 1.27
+    }
+  },
+  "collision": [
+    {
+      "role": "body",
+      "min": {
+        "x": -5.38,
+        "y": 0.95,
+        "z": -1.27
+      },
+      "max": {
+        "x": 5.38,
+        "y": 3.47,
+        "z": 1.27
+      },
+      "id": "body"
+    },
+    {
+      "role": "pin",
+      "min": {
+        "x": -5.38,
+        "y": -6,
+        "z": -0.3
+      },
+      "max": {
+        "x": -4.78,
+        "y": 0.95,
+        "z": 0.3
+      },
+      "id": "lead-1"
+    },
+    {
+      "role": "pin",
+      "min": {
+        "x": 4.78,
+        "y": -6,
+        "z": -0.3
+      },
+      "max": {
+        "x": 5.38,
+        "y": 0.95,
+        "z": 0.3
+      },
+      "id": "lead-2"
+    }
+  ],
+  "pins": [
+    {
+      "id": "1",
+      "name": "Uç 1",
+      "label": "1",
+      "contact": "lead",
+      "electricalType": "passive",
+      "position": {
+        "x": -5.08,
+        "y": 0,
+        "z": 0
+      },
+      "direction": {
+        "x": 0,
+        "y": -1,
+        "z": 0
+      },
+      "wireAnchor": {
+        "x": -5.08,
+        "y": 1.2,
+        "z": 0
+      },
+      "anchorNode": "pin_1"
+    },
+    {
+      "id": "2",
+      "name": "Uç 2",
+      "label": "2",
+      "contact": "lead",
+      "electricalType": "passive",
+      "position": {
+        "x": 5.08,
+        "y": 0,
+        "z": 0
+      },
+      "direction": {
+        "x": 0,
+        "y": -1,
+        "z": 0
+      },
+      "wireAnchor": {
+        "x": 5.08,
+        "y": 1.2,
+        "z": 0
+      },
+      "anchorNode": "pin_2"
+    }
+  ],
+  "placement": {
+    "mounting": "through-hole",
+    "rotationStep": 90,
+    "restHeight": 6
+  },
+  "defaultProperties": {
+    "resistance": 220
+  },
+  "simulationModel": "resistor",
+  "schematicSymbol": "resistor",
+  "temporaryTestAsset": true
+}

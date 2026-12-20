@@ -1,0 +1,615 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "ntc.sen.ina219-module",
+ "typeNumber": 2632,
+ "category": "sensor-module",
+ "classification": {
+  "contractCategory": "sensors",
+  "group": {
+   "id": "current-sensors",
+   "names": {
+    "tr": "Akım Sensörleri",
+    "en": "Current Sensors"
+   }
+  }
+ },
+ "names": {
+  "tr": "INA219 çift yönlü akım ve güç ölçüm modülü",
+  "en": "INA219 bidirectional current and power monitor module"
+ },
+ "description": {
+  "tr": "INA219 çift yönlü akım ve güç ölçüm modülü. Kılıf/yapı: Baskılı devre kartı, 25,5 × 22,3 mm. Başlıca değerler: Besleme gerilimi (en az) 3 V; Besleme gerilimi (en çok) 5,5 V; Anma gerilimi 26 V (ölçülen hat gerilimi, en çok); Anma akımı 3,2 A (0,1 Ω şönt ile); Çözünürlük 12 bit. Kart üzerindeki eleman yerleşimi temsilidir; kart ölçüleri ile bağlantı uçlarının konumu ve etiketleri esas alınmıştır. Farklı üreticilerin kartlarında ölçüler ve uç sırası değişebilir; kullanmadan önce kart üzerindeki etiketleri kontrol edin.",
+  "en": "INA219 bidirectional current and power monitor module. Package: PCB 25.5x22.3 mm. Key values: Supply voltage (min) 3 V; Supply voltage (max) 5,5 V; Rated voltage 26 V; Rated current 3,2 A; Resolution 12 bit."
+ },
+ "keywords": [
+  "gy-ina219",
+  "ina219 module",
+  "pcb 25.5x22.3 mm",
+  "çeşitli üreticiler",
+  "current",
+  "akım sensörleri"
+ ],
+ "referenceDesignatorPrefix": "A",
+ "variant": {
+  "package": "PCB 25.5x22.3 mm",
+  "manufacturer": "Çeşitli üreticiler",
+  "partNumber": "GY-INA219"
+ },
+ "mounting": {
+  "type": "module",
+  "breadboardCompatible": true,
+  "pinPitchMm": 2.54,
+  "rowSpacingMm": null,
+  "placement": {
+   "hosts": [
+    "breadboard",
+    "pcb"
+   ],
+   "snap": "breadboard-grid",
+   "rotationStepDeg": 90,
+   "straddlesCentreChannel": false,
+   "insertion": "downward-plugs",
+   "notesTr": null
+  }
+ },
+ "physical": {
+  "units": "mm",
+  "frame": "right-handed, +Y up, seating plane Y = 0",
+  "boundingBox": {
+   "min": [
+    -12.75,
+    -6.1,
+    -11.17
+   ],
+   "max": [
+    12.75,
+    12.71,
+    11.15
+   ]
+  },
+  "size": {
+   "x": 25.5,
+   "y": 18.81,
+   "z": 22.32
+  },
+  "nominalBody": {
+   "length": 25.5,
+   "width": 22.3,
+   "height": 1.6
+  },
+  "dimensionSource": "nominal değerler; kaynak: üretici belgesi",
+  "dimensionVerification": "nominal-generic"
+ },
+ "pins": [
+  {
+   "id": "p1",
+   "number": "1",
+   "name": "VCC",
+   "displayName": {
+    "tr": "VCC",
+    "en": "VCC"
+   },
+   "electricalType": "power-in",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_000_1",
+     "position": [
+      -6.35,
+      -6.1,
+      9.55
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "header-pin-0.64",
+     "contact": {
+      "shape": "flat",
+      "sizeMm": [
+       0.64,
+       0.64
+      ],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p2",
+   "number": "2",
+   "name": "GND",
+   "displayName": {
+    "tr": "GND",
+    "en": "GND"
+   },
+   "electricalType": "ground",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_001_2",
+     "position": [
+      -3.81,
+      -6.1,
+      9.55
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "header-pin-0.64",
+     "contact": {
+      "shape": "flat",
+      "sizeMm": [
+       0.64,
+       0.64
+      ],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p3",
+   "number": "3",
+   "name": "SCL",
+   "displayName": {
+    "tr": "SCL",
+    "en": "SCL"
+   },
+   "electricalType": "input",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_002_3",
+     "position": [
+      -1.27,
+      -6.1,
+      9.55
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "header-pin-0.64",
+     "contact": {
+      "shape": "flat",
+      "sizeMm": [
+       0.64,
+       0.64
+      ],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p4",
+   "number": "4",
+   "name": "SDA",
+   "displayName": {
+    "tr": "SDA",
+    "en": "SDA"
+   },
+   "electricalType": "bidirectional",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_003_4",
+     "position": [
+      1.27,
+      -6.1,
+      9.55
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "header-pin-0.64",
+     "contact": {
+      "shape": "flat",
+      "sizeMm": [
+       0.64,
+       0.64
+      ],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p5",
+   "number": "5",
+   "name": "VIN-",
+   "displayName": {
+    "tr": "VIN-",
+    "en": "VIN-"
+   },
+   "electricalType": "analog-in",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_004_5",
+     "position": [
+      3.81,
+      -6.1,
+      9.55
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "header-pin-0.64",
+     "contact": {
+      "shape": "flat",
+      "sizeMm": [
+       0.64,
+       0.64
+      ],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p6",
+   "number": "6",
+   "name": "VIN+",
+   "displayName": {
+    "tr": "VIN+",
+    "en": "VIN+"
+   },
+   "electricalType": "analog-in",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_005_6",
+     "position": [
+      6.35,
+      -6.1,
+      9.55
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "header-pin-0.64",
+     "contact": {
+      "shape": "flat",
+      "sizeMm": [
+       0.64,
+       0.64
+      ],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p7",
+   "number": "7",
+   "name": "VIN+",
+   "displayName": {
+    "tr": "VIN+",
+    "en": "VIN+"
+   },
+   "electricalType": "analog-in",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_006_7",
+     "position": [
+      1.75,
+      5.8264,
+      -11.17
+     ],
+     "direction": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "connector": "screw-terminal",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p8",
+   "number": "8",
+   "name": "VIN-",
+   "displayName": {
+    "tr": "VIN-",
+    "en": "VIN-"
+   },
+   "electricalType": "analog-in",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_007_8",
+     "position": [
+      -1.75,
+      5.8264,
+      -11.17
+     ],
+     "direction": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "connector": "screw-terminal",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [],
+      "lengthMm": null
+     }
+    }
+   ]
+  }
+ ],
+ "internalConnections": [
+  [
+   "p5",
+   "p8"
+  ],
+  [
+   "p6",
+   "p7"
+  ]
+ ],
+ "electrical": {
+  "parameters": [
+   {
+    "id": "vcc_min",
+    "name": {
+     "tr": "Besleme gerilimi (en az)",
+     "en": "Supply voltage (min)"
+    },
+    "unit": "V",
+    "unitSymbol": "V",
+    "valueType": "number",
+    "default": 3.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "rating",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": null
+   },
+   {
+    "id": "vcc_max",
+    "name": {
+     "tr": "Besleme gerilimi (en çok)",
+     "en": "Supply voltage (max)"
+    },
+    "unit": "V",
+    "unitSymbol": "V",
+    "valueType": "number",
+    "default": 5.5,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "rating",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": null
+   },
+   {
+    "id": "v_rated",
+    "name": {
+     "tr": "Anma gerilimi",
+     "en": "Rated voltage"
+    },
+    "unit": "V",
+    "unitSymbol": "V",
+    "valueType": "number",
+    "default": 26.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": "ölçülen hat gerilimi, en çok"
+   },
+   {
+    "id": "i_rated",
+    "name": {
+     "tr": "Anma akımı",
+     "en": "Rated current"
+    },
+    "unit": "A",
+    "unitSymbol": "A",
+    "valueType": "number",
+    "default": 3.2,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": "0,1 Ω şönt ile"
+   },
+   {
+    "id": "resolution",
+    "name": {
+     "tr": "Çözünürlük",
+     "en": "Resolution"
+    },
+    "unit": "bit",
+    "unitSymbol": "bit",
+    "valueType": "number",
+    "default": 12.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": null
+   },
+   {
+    "id": "resistance",
+    "name": {
+     "tr": "Direnç",
+     "en": "Resistance"
+    },
+    "unit": "ohm",
+    "unitSymbol": "Ω",
+    "valueType": "number",
+    "default": 0.1,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": "şönt direnci"
+   }
+  ],
+  "simulation": {
+   "modelRef": null,
+   "deviceHint": null,
+   "status": "not-available"
+  }
+ },
+ "schematic": {
+  "symbolRef": null,
+  "status": "generated-block"
+ },
+ "pcb": {
+  "footprintRef": "ntc.fp.pcb-25.5x22.3-mm.0c3a1d7c",
+  "kicadEquivalent": null,
+  "packageName": "PCB 25.5x22.3 mm",
+  "footprintVerified": false,
+  "status": "available"
+ },
+ "assets": {
+  "model": "models/ntc.sen.ina219-module.glb",
+  "thumbnail": "thumbnails/ntc.sen.ina219-module.webp",
+  "metadata": "metadata/ntc.sen.ina219-module.json",
+  "blendSource": ""
+ },
+ "materials": [
+  "pcb_purple",
+  "plastic_black",
+  "pin_gold",
+  "plastic_blue",
+  "metal_steel",
+  "metal_dark",
+  "hole_dark",
+  "pin_tin",
+  "epoxy_black",
+  "resistor_black",
+  "silk_white"
+ ],
+ "dynamicMaterials": [],
+ "interactiveParts": [],
+ "attachPoints": [],
+ "extensions": {
+  "source": {
+   "package": "notreda-labs-yeni-bilesenler-0.1.0-20261203",
+   "libraryVersion": "0.1.0",
+   "category": "sensor_module",
+   "subcategory": "current",
+   "family": "INA219 module",
+   "geometryId": "gd6020ed544bf5e04",
+   "template": "board",
+   "technicalVerification": "pending_review"
+  },
+  "marking": [
+   "INA219 module"
+  ]
+ },
+ "modelStats": {
+  "triangles": 642,
+  "vertices": 988,
+  "meshes": 1,
+  "nodes": 9,
+  "instancedNodes": 0,
+  "materials": 11,
+  "textures": 0,
+  "glbBytes": 38240,
+  "generationSeconds": 0,
+  "exportSeconds": 0,
+  "thumbnailSeconds": 0,
+  "usesGpuInstancing": false,
+  "glbDrawCalls": 11
+ },
+ "capabilities": {
+  "visualModel": "available",
+  "physicalMetadata": "validated",
+  "electricalPins": "requires-validation",
+  "simulationModel": "not-applicable",
+  "schematicSymbol": "not-available",
+  "pcbFootprint": "available"
+ },
+ "validation": {
+  "status": "validated",
+  "pinMappingSource": "requires-validation",
+  "checks": {
+   "sourceGeometryValidation": {
+    "ok": true,
+    "detail": "automatic geometry validation of the source package"
+   },
+   "anchorPositions": {
+    "ok": true,
+    "detail": "every pin anchor of the GLB within 0.02 mm of the metadata position"
+   },
+   "glbContainer": {
+    "ok": true
+   },
+   "noTextures": {
+    "ok": true
+   }
+  },
+  "validatedAt": "2026-12-02T23:44:51Z",
+  "validatorVersion": "import_expansion 1.0.0"
+ },
+ "notes": {
+  "tr": [
+   "Şablonda işaretleme alanı yok; işaret yalnızca üst veride tutulur.",
+   "Teknik veriler (pin adları, anma değerleri, ölçüler) atıf yapılan belgelere dayanılarak derlenmiştir; üretici belgesiyle karşılaştırılarak doğrulanmamıştır."
+  ]
+ },
+ "references": [
+  {
+   "title": "INA219 data sheet",
+   "publisher": "Texas Instruments",
+   "url": "https://www.ti.com/lit/ds/symlink/ina219.pdf",
+   "document": null,
+   "usedFor": [
+    "pinout",
+    "ratings",
+    "package"
+   ],
+   "verification": "engineering-knowledge",
+   "accessed": "2026-12-02",
+   "redistributed": false
+  }
+ ],
+ "provenance": {
+  "geometry": "Bu proje için üretilmiş özgün parametrik model (şablon: board)",
+  "data": "Belirtilen üretici belgeleri ve standartlardan yapay zekâ destekli derleme",
+  "authoring": "ai_assisted",
+  "generator": "notreda_gen",
+  "sourcePackage": "notreda-labs-yeni-bilesenler-0.1.0-20261203",
+  "license": {
+   "model_3d": "Özgün geometri; üçüncü taraf CAD verisi kullanılmamıştır. Hak sahibi: proje sahibi.",
+   "metadata": "Olgusal teknik veriler; atıf yapılan belgeler yayıncılarına aittir.",
+   "generator": "GPL-3.0-or-later (Blender bpy betikleri)",
+   "trademarks": "Üretici adları ve parça numaraları yalnızca tanımlama amacıyla kullanılır."
+  },
+  "thirdPartyAssets": []
+ }
+}

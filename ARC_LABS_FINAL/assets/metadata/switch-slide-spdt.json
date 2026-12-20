@@ -1,0 +1,420 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "switch-slide-spdt",
+ "typeNumber": 83,
+ "category": "switch-relay",
+ "names": {
+  "tr": "Sürgülü Anahtar (SPDT)",
+  "en": "Slide Switch (SPDT)"
+ },
+ "description": {
+  "tr": "Tek kutuplu çift konumlu minyatür sürgülü anahtar. Metal gövde 8,6 × 3,6 × 3,5 mm, üç bacak; orta bacak ortak uçtur."
+ },
+ "keywords": [
+  "sürgülü",
+  "slide",
+  "anahtar",
+  "spdt"
+ ],
+ "referenceDesignatorPrefix": "SW",
+ "variant": {
+  "manufacturer": "generic",
+  "partNumber": "SS12D00G3",
+  "package": "SS12D00, 3 pin THT"
+ },
+ "mounting": {
+  "type": "tht",
+  "breadboardCompatible": true,
+  "pinPitchMm": 2.54,
+  "rowSpacingMm": null,
+  "placement": {
+   "hosts": [
+    "breadboard",
+    "pcb"
+   ],
+   "snap": "breadboard-grid",
+   "rotationStepDeg": 90,
+   "straddlesCentreChannel": false,
+   "notesTr": "Üç bacak ardışık üç ayrı şeride takılır."
+  }
+ },
+ "physical": {
+  "units": "mm",
+  "frame": "right-handed, +Y up, seating plane Y = 0",
+  "boundingBox": {
+   "min": [
+    -4.3,
+    -3.0,
+    -1.8
+   ],
+   "max": [
+    4.3,
+    6.5,
+    1.8
+   ]
+  },
+  "size": {
+   "x": 8.6,
+   "y": 9.5,
+   "z": 3.6
+  },
+  "nominalBody": {
+   "length": 8.6,
+   "width": 3.6,
+   "height": 3.5,
+   "actuatorHeight": 3.0,
+   "pinPitch": 2.54
+  },
+  "dimensionSource": "manufacturer-datasheet",
+  "dimensionVerification": "web-crosscheck"
+ },
+ "pins": [
+  {
+   "id": "p1",
+   "number": "1",
+   "name": "1",
+   "electricalType": "passive",
+   "displayName": {
+    "tr": "Uç 1",
+    "en": "Throw 1"
+   },
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "CP__p1__main",
+     "position": [
+      -2.54,
+      0.0,
+      0.0
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "tht-lead",
+     "contact": {
+      "shape": "flat",
+      "sizeMm": [
+       0.5,
+       0.3
+      ],
+      "lengthMm": 3.0
+     }
+    }
+   ]
+  },
+  {
+   "id": "p2",
+   "number": "2",
+   "name": "COM",
+   "electricalType": "passive",
+   "displayName": {
+    "tr": "Ortak uç",
+    "en": "Common"
+   },
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "CP__p2__main",
+     "position": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "tht-lead",
+     "contact": {
+      "shape": "flat",
+      "sizeMm": [
+       0.5,
+       0.3
+      ],
+      "lengthMm": 3.0
+     }
+    }
+   ]
+  },
+  {
+   "id": "p3",
+   "number": "3",
+   "name": "3",
+   "electricalType": "passive",
+   "displayName": {
+    "tr": "Uç 3",
+    "en": "Throw 3"
+   },
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "CP__p3__main",
+     "position": [
+      2.54,
+      0.0,
+      0.0
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "tht-lead",
+     "contact": {
+      "shape": "flat",
+      "sizeMm": [
+       0.5,
+       0.3
+      ],
+      "lengthMm": 3.0
+     }
+    }
+   ]
+  }
+ ],
+ "internalConnections": [],
+ "electrical": {
+  "parameters": [
+   {
+    "id": "position",
+    "name": {
+     "tr": "Sürgü konumu",
+     "en": "Slider position"
+    },
+    "unit": null,
+    "unitSymbol": "",
+    "valueType": "enum",
+    "default": "1",
+    "min": null,
+    "max": null,
+    "options": [
+     "1",
+     "3"
+    ],
+    "kind": "configurable",
+    "source": "generic-default",
+    "editable": true,
+    "noteTr": "Ortak ucun bağlı olduğu uç numarası."
+   },
+   {
+    "id": "maxCurrent",
+    "name": {
+     "tr": "Azami akım",
+     "en": "Maximum current"
+    },
+    "unit": "A",
+    "unitSymbol": "A",
+    "valueType": "number",
+    "default": 0.3,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "rating",
+    "source": "generic-default",
+    "editable": false,
+    "noteTr": null
+   },
+   {
+    "id": "maxVoltage",
+    "name": {
+     "tr": "Azami gerilim (DC)",
+     "en": "Maximum voltage (DC)"
+    },
+    "unit": "V",
+    "unitSymbol": "V",
+    "valueType": "number",
+    "default": 50.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "rating",
+    "source": "generic-default",
+    "editable": false,
+    "noteTr": null
+   }
+  ],
+  "simulation": {
+   "modelRef": "notreda.sim.switch-spdt",
+   "deviceHint": null,
+   "status": "reference-only"
+  }
+ },
+ "schematic": {
+  "symbolRef": "notreda.sym.switch-spdt",
+  "status": "reference-only"
+ },
+ "pcb": {
+  "footprintRef": "notreda.fp.SW_Slide_SPDT_SS12D00_P2.54mm",
+  "kicadEquivalent": null,
+  "packageName": "SS12D00, 3 pin THT",
+  "footprintVerified": false,
+  "status": "reference-only"
+ },
+ "assets": {
+  "model": "assets/models/switch-slide-spdt.glb",
+  "thumbnail": "assets/thumbnails/switch-slide-spdt.png",
+  "metadata": "assets/metadata/switch-slide-spdt.json",
+  "blendSource": "blender/source/switch-slide-spdt.blend"
+ },
+ "materials": [
+  "NL_metal_steel",
+  "NL_metal_tin",
+  "NL_plastic_black",
+  "NL_rubber_black"
+ ],
+ "dynamicMaterials": [],
+ "interactiveParts": [
+  {
+   "node": "PART__actuator",
+   "kind": "linear",
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "pivot": [
+    0.0,
+    3.5,
+    0.0
+   ],
+   "limits": [
+    0.0,
+    2.0
+   ],
+   "parameter": "position",
+   "noteTr": "Sürgü 2 mm kayar; modelde 1 numaralı uç tarafındadır (ortak uç 2, 1'e bağlı)."
+  }
+ ],
+ "attachPoints": [],
+ "extensions": {},
+ "modelStats": {
+  "triangles": 84,
+  "vertices": 56,
+  "meshes": 2,
+  "nodes": 6,
+  "instancedNodes": 0,
+  "materials": 4,
+  "textures": 0,
+  "glbBytes": 8876,
+  "generationSeconds": 0.2074,
+  "exportSeconds": 1.8091,
+  "thumbnailSeconds": 2.4564,
+  "usesGpuInstancing": false,
+  "glbVertices": 168,
+  "glbDrawCalls": 5,
+  "worstAnchorDistanceMm": 0.1
+ },
+ "capabilities": {
+  "visualModel": "available",
+  "physicalMetadata": "validated",
+  "electricalPins": "validated",
+  "simulationModel": "reference-only",
+  "schematicSymbol": "reference-only",
+  "pcbFootprint": "reference-only"
+ },
+ "validation": {
+  "status": "validated",
+  "pinMappingSource": "by-construction",
+  "checks": {
+   "requiredFields": {
+    "ok": true
+   },
+   "schemaVersion": {
+    "ok": true
+   },
+   "assetPathsPortable": {
+    "ok": true
+   },
+   "assetFilesExist": {
+    "ok": true
+   },
+   "thumbnail": {
+    "ok": true
+   },
+   "thumbnailMetadataFree": {
+    "ok": true
+   },
+   "blendSource": {
+    "ok": true
+   },
+   "pinDefinitions": {
+    "ok": true
+   },
+   "internalConnections": {
+    "ok": true
+   },
+   "electricalParameters": {
+    "ok": true
+   },
+   "materialsKnown": {
+    "ok": true
+   },
+   "glbContainer": {
+    "ok": true
+   },
+   "rootNode": {
+    "ok": true,
+    "detail": "scene roots: ['NL_ROOT__switch-slide-spdt']"
+   },
+   "noTextures": {
+    "ok": true
+   },
+   "materialsMatch": {
+    "ok": true
+   },
+   "triangleCount": {
+    "ok": true
+   },
+   "unitScaleMetres": {
+    "ok": true,
+    "detail": "largest dimension 9.500 mm"
+   },
+   "boundingBox": {
+    "ok": true
+   },
+   "anchorPositions": {
+    "ok": true
+   },
+   "interactiveAndAttachNodes": {
+    "ok": true
+   },
+   "anchorGeometry": {
+    "ok": true
+   }
+  },
+  "validatedAt": "2026-12-10T06:24:15Z",
+  "validatorVersion": "1.0.0"
+ },
+ "notes": {
+  "tr": [
+   "Bacak aralığı kaynaklarda 2,5–2,54 mm olarak verilir; model 2,54 mm kullanır."
+  ]
+ },
+ "references": [
+  {
+   "title": "SS12D00 slide switch specification",
+   "publisher": "generic",
+   "url": null,
+   "document": null,
+   "usedFor": [
+    "dimensions",
+    "pinout"
+   ],
+   "verification": "web-crosscheck",
+   "accessed": "2026-12-02",
+   "redistributed": false
+  }
+ ],
+ "provenance": {
+  "geometry": "original-procedural",
+  "generator": "nlgen 1.0.0",
+  "template": "electromech.slide_switch",
+  "blenderVersion": "5.3.0",
+  "generatedAt": "2026-12-02T13:15:40Z",
+  "thirdPartyAssets": [],
+  "license": "unassigned - pending NOTREDA Labs licensing decision"
+ }
+}

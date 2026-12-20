@@ -1,0 +1,89 @@
+{
+  "id": "push_button",
+  "componentDefinitionId": "push_button",
+  "name": {
+    "tr": "Buton (Tact 6x6)",
+    "en": "Push Button (Tact 6x6)"
+  },
+  "category": "switch",
+  "referencePrefix": "SW",
+  "units": [
+    {
+      "name": "",
+      "graphics": [
+        {
+          "type": "circle",
+          "cx": -2.5,
+          "cy": 0,
+          "r": 0.6,
+          "fill": "none"
+        },
+        {
+          "type": "circle",
+          "cx": 2.5,
+          "cy": 0,
+          "r": 0.6,
+          "fill": "none"
+        },
+        {
+          "type": "line",
+          "x1": -3.2,
+          "y1": -1.6,
+          "x2": 3.2,
+          "y2": -1.6
+        },
+        {
+          "type": "line",
+          "x1": 0,
+          "y1": -1.6,
+          "x2": 0,
+          "y2": -3.4
+        },
+        {
+          "type": "line",
+          "x1": -1.2,
+          "y1": -3.4,
+          "x2": 1.2,
+          "y2": -3.4
+        }
+      ],
+      "pins": [
+        {
+          "id": "1",
+          "name": "1",
+          "number": "1",
+          "x": -7.5,
+          "y": 0,
+          "side": "left",
+          "length": 4.4,
+          "electricalType": "passive",
+          "hideName": true
+        },
+        {
+          "id": "2",
+          "name": "2",
+          "number": "2",
+          "x": 7.5,
+          "y": 0,
+          "side": "right",
+          "length": 4.4,
+          "electricalType": "passive",
+          "hideName": true
+        }
+      ]
+    }
+  ],
+  "parameters": [],
+  "defaultValue": "BUTON",
+  "keywords": [
+    "buton",
+    "düğme",
+    "tact",
+    "push button"
+  ],
+  "verification": {
+    "status": "generic",
+    "sources": [],
+    "note": "Normally open. The 6x6 mm footprint has two pads per contact."
+  }
+}

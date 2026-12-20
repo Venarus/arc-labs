@@ -1,0 +1,1849 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "board-esp32-devkitc",
+ "typeNumber": 51,
+ "category": "development-board",
+ "names": {
+  "tr": "ESP32 DevKitC V4",
+  "en": "ESP32 DevKitC V4"
+ },
+ "description": {
+  "tr": "ESP32-WROOM-32E modüllü Wi-Fi ve Bluetooth geliştirme kartı. İki sıra 19'ar pin, sıra aralığı 25,4 mm; kart 48,26 × 27,94 mm, anten çıkıntısıyla toplam 54,3 mm. 3,3 V lojik."
+ },
+ "keywords": [
+  "geliştirme kartı",
+  "mikrodenetleyici",
+  "board",
+  "esp32",
+  "wifi",
+  "bluetooth",
+  "devkitc",
+  "espressif"
+ ],
+ "referenceDesignatorPrefix": "A",
+ "variant": {
+  "manufacturer": "Espressif Systems",
+  "partNumber": "ESP32-DevKitC-32E",
+  "package": "Geliştirme kartı",
+  "revision": "V4 (ESP32-WROOM-32E)"
+ },
+ "mounting": {
+  "type": "board",
+  "breadboardCompatible": true,
+  "pinPitchMm": 2.54,
+  "rowSpacingMm": 25.4,
+  "placement": {
+   "hosts": [
+    "breadboard",
+    "pcb"
+   ],
+   "snap": "breadboard-grid",
+   "rotationStepDeg": 90,
+   "straddlesCentreChannel": true,
+   "notesTr": "25,4 mm sıra aralığı nedeniyle tek breadboard'da yalnızca bir yanda bir delik boş kalır."
+  }
+ },
+ "physical": {
+  "units": "mm",
+  "frame": "right-handed, +Y up, seating plane Y = 0",
+  "boundingBox": {
+   "min": [
+    -25.13,
+    -6.1,
+    -13.97
+   ],
+   "max": [
+    30.17,
+    7.36,
+    13.97
+   ]
+  },
+  "size": {
+   "x": 55.3,
+   "y": 13.46,
+   "z": 27.94
+  },
+  "nominalBody": {
+   "pcb": [
+    48.26,
+    27.94,
+    1.6
+   ],
+   "overallLength": 54.3,
+   "antennaOverhang": 6.04,
+   "moduleWidth": 18.0,
+   "rowSpacing": 25.4,
+   "pitch": 2.54
+  },
+  "dimensionSource": "reference-design",
+  "dimensionVerification": "datasheet-read"
+ },
+ "pins": [
+  {
+   "id": "3v3",
+   "number": "3V3",
+   "name": "3V3",
+   "electricalType": "power-out",
+   "displayName": {
+    "tr": "3,3 V hattı",
+    "en": "3.3 V rail"
+   },
+   "connectionPoints": [
+    {
+     "id": "j2_1",
+     "node": "CP__3v3__j2_1",
+     "position": [
+      22.86,
+      0.0,
+      -12.7
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "header-pin-0.64",
+     "contact": {
+      "shape": "square",
+      "sizeMm": [
+       0.64
+      ],
+      "lengthMm": 6.1
+     }
+    }
+   ]
+  },
+  {
+   "id": "en",
+   "number": "EN",
+   "name": "EN",
+   "electricalType": "input",
+   "displayName": {
+    "tr": "Etkinleştirme / sıfırlama",
+    "en": "Enable / reset"
+   },
+   "connectionPoints": [
+    {
+     "id": "j2_2",
+     "node": "CP__en__j2_2",
+     "position": [
+      20.32,
+      0.0,
+      -12.7
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "header-pin-0.64",
+     "contact": {
+      "shape": "square",
+      "sizeMm": [
+       0.64
+      ],
+      "lengthMm": 6.1
+     }
+    }
+   ]
+  },
+  {
+   "id": "gpio36",
+   "number": "IO36",
+   "name": "GPIO36",
+   "electricalType": "input",
+   "displayName": {
+    "tr": "GPIO36 (yalnızca giriş)",
+    "en": "GPIO36 (VP, ADC1_CH0)"
+   },
+   "functions": [
+    "VP",
+    "ADC1_CH0"
+   ],
+   "connectionPoints": [
+    {
+     "id": "j2_3",
+     "node": "CP__gpio36__j2_3",
+     "position": [
+      17.78,
+      0.0,
+      -12.7
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "header-pin-0.64",
+     "contact": {
+      "shape": "square",
+      "sizeMm": [
+       0.64
+      ],
+      "lengthMm": 6.1
+     }
+    }
+   ]
+  },
+  {
+   "id": "gpio39",
+   "number": "IO39",
+   "name": "GPIO39",
+   "electricalType": "input",
+   "displayName": {
+    "tr": "GPIO39 (yalnızca giriş)",
+    "en": "GPIO39 (VN, ADC1_CH3)"
+   },
+   "functions": [
+    "VN",
+    "ADC1_CH3"
+   ],
+   "connectionPoints": [
+    {
+     "id": "j2_4",
+     "node": "CP__gpio39__j2_4",
+     "position": [
+      15.24,
+      0.0,
+      -12.7
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "header-pin-0.64",
+     "contact": {
+      "shape": "square",
+      "sizeMm": [
+       0.64
+      ],
+      "lengthMm": 6.1
+     }
+    }
+   ]
+  },
+  {
+   "id": "gpio34",
+   "number": "IO34",
+   "name": "GPIO34",
+   "electricalType": "input",
+   "displayName": {
+    "tr": "GPIO34 (yalnızca giriş)",
+    "en": "GPIO34 (ADC1_CH6)"
+   },
+   "functions": [
+    "ADC1_CH6"
+   ],
+   "connectionPoints": [
+    {
+     "id": "j2_5",
+     "node": "CP__gpio34__j2_5",
+     "position": [
+      12.7,
+      0.0,
+      -12.7
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "header-pin-0.64",
+     "contact": {
+      "shape": "square",
+      "sizeMm": [
+       0.64
+      ],
+      "lengthMm": 6.1
+     }
+    }
+   ]
+  },
+  {
+   "id": "gpio35",
+   "number": "IO35",
+   "name": "GPIO35",
+   "electricalType": "input",
+   "displayName": {
+    "tr": "GPIO35 (yalnızca giriş)",
+    "en": "GPIO35 (ADC1_CH7)"
+   },
+   "functions": [
+    "ADC1_CH7"
+   ],
+   "connectionPoints": [
+    {
+     "id": "j2_6",
+     "node": "CP__gpio35__j2_6",
+     "position": [
+      10.16,
+      0.0,
+      -12.7
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "header-pin-0.64",
+     "contact": {
+      "shape": "square",
+      "sizeMm": [
+       0.64
+      ],
+      "lengthMm": 6.1
+     }
+    }
+   ]
+  },
+  {
+   "id": "gpio32",
+   "number": "IO32",
+   "name": "GPIO32",
+   "electricalType": "bidirectional",
+   "displayName": {
+    "tr": "GPIO32",
+    "en": "GPIO32 (ADC1_CH4, TOUCH9)"
+   },
+   "functions": [
+    "ADC1_CH4",
+    "TOUCH9"
+   ],
+   "connectionPoints": [
+    {
+     "id": "j2_7",
+     "node": "CP__gpio32__j2_7",
+     "position": [
+      7.62,
+      0.0,
+      -12.7
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "header-pin-0.64",
+     "contact": {
+      "shape": "square",
+      "sizeMm": [
+       0.64
+      ],
+      "lengthMm": 6.1
+     }
+    }
+   ]
+  },
+  {
+   "id": "gpio33",
+   "number": "IO33",
+   "name": "GPIO33",
+   "electricalType": "bidirectional",
+   "displayName": {
+    "tr": "GPIO33",
+    "en": "GPIO33 (ADC1_CH5, TOUCH8)"
+   },
+   "functions": [
+    "ADC1_CH5",
+    "TOUCH8"
+   ],
+   "connectionPoints": [
+    {
+     "id": "j2_8",
+     "node": "CP__gpio33__j2_8",
+     "position": [
+      5.08,
+      0.0,
+      -12.7
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "header-pin-0.64",
+     "contact": {
+      "shape": "square",
+      "sizeMm": [
+       0.64
+      ],
+      "lengthMm": 6.1
+     }
+    }
+   ]
+  },
+  {
+   "id": "gpio25",
+   "number": "IO25",
+   "name": "GPIO25",
+   "electricalType": "bidirectional",
+   "displayName": {
+    "tr": "GPIO25",
+    "en": "GPIO25 (DAC1, ADC2_CH8)"
+   },
+   "functions": [
+    "DAC1",
+    "ADC2_CH8"
+   ],
+   "connectionPoints": [
+    {
+     "id": "j2_9",
+     "node": "CP__gpio25__j2_9",
+     "position": [
+      2.54,
+      0.0,
+      -12.7
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "header-pin-0.64",
+     "contact": {
+      "shape": "square",
+      "sizeMm": [
+       0.64
+      ],
+      "lengthMm": 6.1
+     }
+    }
+   ]
+  },
+  {
+   "id": "gpio26",
+   "number": "IO26",
+   "name": "GPIO26",
+   "electricalType": "bidirectional",
+   "displayName": {
+    "tr": "GPIO26",
+    "en": "GPIO26 (DAC2, ADC2_CH9)"
+   },
+   "functions": [
+    "DAC2",
+    "ADC2_CH9"
+   ],
+   "connectionPoints": [
+    {
+     "id": "j2_10",
+     "node": "CP__gpio26__j2_10",
+     "position": [
+      -0.0,
+      0.0,
+      -12.7
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "header-pin-0.64",
+     "contact": {
+      "shape": "square",
+      "sizeMm": [
+       0.64
+      ],
+      "lengthMm": 6.1
+     }
+    }
+   ]
+  },
+  {
+   "id": "gpio27",
+   "number": "IO27",
+   "name": "GPIO27",
+   "electricalType": "bidirectional",
+   "displayName": {
+    "tr": "GPIO27",
+    "en": "GPIO27 (ADC2_CH7, TOUCH7)"
+   },
+   "functions": [
+    "ADC2_CH7",
+    "TOUCH7"
+   ],
+   "connectionPoints": [
+    {
+     "id": "j2_11",
+     "node": "CP__gpio27__j2_11",
+     "position": [
+      -2.54,
+      0.0,
+      -12.7
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "header-pin-0.64",
+     "contact": {
+      "shape": "square",
+      "sizeMm": [
+       0.64
+      ],
+      "lengthMm": 6.1
+     }
+    }
+   ]
+  },
+  {
+   "id": "gpio14",
+   "number": "IO14",
+   "name": "GPIO14",
+   "electricalType": "bidirectional",
+   "displayName": {
+    "tr": "GPIO14",
+    "en": "GPIO14 (ADC2_CH6, TOUCH6, HSPI_CLK)"
+   },
+   "functions": [
+    "ADC2_CH6",
+    "TOUCH6",
+    "HSPI_CLK"
+   ],
+   "connectionPoints": [
+    {
+     "id": "j2_12",
+     "node": "CP__gpio14__j2_12",
+     "position": [
+      -5.08,
+      0.0,
+      -12.7
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "header-pin-0.64",
+     "contact": {
+      "shape": "square",
+      "sizeMm": [
+       0.64
+      ],
+      "lengthMm": 6.1
+     }
+    }
+   ]
+  },
+  {
+   "id": "gpio12",
+   "number": "IO12",
+   "name": "GPIO12",
+   "electricalType": "bidirectional",
+   "displayName": {
+    "tr": "GPIO12",
+    "en": "GPIO12 (ADC2_CH5, TOUCH5, HSPI_MISO)"
+   },
+   "functions": [
+    "ADC2_CH5",
+    "TOUCH5",
+    "HSPI_MISO",
+    "STRAP"
+   ],
+   "connectionPoints": [
+    {
+     "id": "j2_13",
+     "node": "CP__gpio12__j2_13",
+     "position": [
+      -7.62,
+      0.0,
+      -12.7
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "header-pin-0.64",
+     "contact": {
+      "shape": "square",
+      "sizeMm": [
+       0.64
+      ],
+      "lengthMm": 6.1
+     }
+    }
+   ]
+  },
+  {
+   "id": "gnd",
+   "number": "GND",
+   "name": "GND",
+   "electricalType": "ground",
+   "displayName": {
+    "tr": "Toprak (GND)",
+    "en": "Ground"
+   },
+   "connectionPoints": [
+    {
+     "id": "j2_14",
+     "node": "CP__gnd__j2_14",
+     "position": [
+      -10.16,
+      0.0,
+      -12.7
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "header-pin-0.64",
+     "contact": {
+      "shape": "square",
+      "sizeMm": [
+       0.64
+      ],
+      "lengthMm": 6.1
+     }
+    },
+    {
+     "id": "j3_1",
+     "node": "CP__gnd__j3_1",
+     "position": [
+      22.86,
+      0.0,
+      12.7
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "header-pin-0.64",
+     "contact": {
+      "shape": "square",
+      "sizeMm": [
+       0.64
+      ],
+      "lengthMm": 6.1
+     }
+    },
+    {
+     "id": "j3_7",
+     "node": "CP__gnd__j3_7",
+     "position": [
+      7.62,
+      0.0,
+      12.7
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "header-pin-0.64",
+     "contact": {
+      "shape": "square",
+      "sizeMm": [
+       0.64
+      ],
+      "lengthMm": 6.1
+     }
+    }
+   ]
+  },
+  {
+   "id": "gpio13",
+   "number": "IO13",
+   "name": "GPIO13",
+   "electricalType": "bidirectional",
+   "displayName": {
+    "tr": "GPIO13",
+    "en": "GPIO13 (ADC2_CH4, TOUCH4, HSPI_MOSI)"
+   },
+   "functions": [
+    "ADC2_CH4",
+    "TOUCH4",
+    "HSPI_MOSI"
+   ],
+   "connectionPoints": [
+    {
+     "id": "j2_15",
+     "node": "CP__gpio13__j2_15",
+     "position": [
+      -12.7,
+      0.0,
+      -12.7
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "header-pin-0.64",
+     "contact": {
+      "shape": "square",
+      "sizeMm": [
+       0.64
+      ],
+      "lengthMm": 6.1
+     }
+    }
+   ]
+  },
+  {
+   "id": "gpio9",
+   "number": "IO9",
+   "name": "GPIO9",
+   "electricalType": "bidirectional",
+   "displayName": {
+    "tr": "GPIO9 (dahili flaşa bağlı)",
+    "en": "GPIO9 (SD2, FLASH)"
+   },
+   "functions": [
+    "SD2",
+    "FLASH"
+   ],
+   "connectionPoints": [
+    {
+     "id": "j2_16",
+     "node": "CP__gpio9__j2_16",
+     "position": [
+      -15.24,
+      0.0,
+      -12.7
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "header-pin-0.64",
+     "contact": {
+      "shape": "square",
+      "sizeMm": [
+       0.64
+      ],
+      "lengthMm": 6.1
+     }
+    }
+   ]
+  },
+  {
+   "id": "gpio10",
+   "number": "IO10",
+   "name": "GPIO10",
+   "electricalType": "bidirectional",
+   "displayName": {
+    "tr": "GPIO10 (dahili flaşa bağlı)",
+    "en": "GPIO10 (SD3, FLASH)"
+   },
+   "functions": [
+    "SD3",
+    "FLASH"
+   ],
+   "connectionPoints": [
+    {
+     "id": "j2_17",
+     "node": "CP__gpio10__j2_17",
+     "position": [
+      -17.78,
+      0.0,
+      -12.7
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "header-pin-0.64",
+     "contact": {
+      "shape": "square",
+      "sizeMm": [
+       0.64
+      ],
+      "lengthMm": 6.1
+     }
+    }
+   ]
+  },
+  {
+   "id": "gpio11",
+   "number": "IO11",
+   "name": "GPIO11",
+   "electricalType": "bidirectional",
+   "displayName": {
+    "tr": "GPIO11 (dahili flaşa bağlı)",
+    "en": "GPIO11 (CMD, FLASH)"
+   },
+   "functions": [
+    "CMD",
+    "FLASH"
+   ],
+   "connectionPoints": [
+    {
+     "id": "j2_18",
+     "node": "CP__gpio11__j2_18",
+     "position": [
+      -20.32,
+      0.0,
+      -12.7
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "header-pin-0.64",
+     "contact": {
+      "shape": "square",
+      "sizeMm": [
+       0.64
+      ],
+      "lengthMm": 6.1
+     }
+    }
+   ]
+  },
+  {
+   "id": "5v",
+   "number": "5V",
+   "name": "5V",
+   "electricalType": "power-in",
+   "displayName": {
+    "tr": "5 V hattı (USB / harici)",
+    "en": "5 V rail (USB / external)"
+   },
+   "connectionPoints": [
+    {
+     "id": "j2_19",
+     "node": "CP__5v__j2_19",
+     "position": [
+      -22.86,
+      0.0,
+      -12.7
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "header-pin-0.64",
+     "contact": {
+      "shape": "square",
+      "sizeMm": [
+       0.64
+      ],
+      "lengthMm": 6.1
+     }
+    }
+   ]
+  },
+  {
+   "id": "gpio23",
+   "number": "IO23",
+   "name": "GPIO23",
+   "electricalType": "bidirectional",
+   "displayName": {
+    "tr": "GPIO23",
+    "en": "GPIO23 (VSPI_MOSI)"
+   },
+   "functions": [
+    "VSPI_MOSI"
+   ],
+   "connectionPoints": [
+    {
+     "id": "j3_2",
+     "node": "CP__gpio23__j3_2",
+     "position": [
+      20.32,
+      0.0,
+      12.7
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "header-pin-0.64",
+     "contact": {
+      "shape": "square",
+      "sizeMm": [
+       0.64
+      ],
+      "lengthMm": 6.1
+     }
+    }
+   ]
+  },
+  {
+   "id": "gpio22",
+   "number": "IO22",
+   "name": "GPIO22",
+   "electricalType": "bidirectional",
+   "displayName": {
+    "tr": "GPIO22",
+    "en": "GPIO22 (I2C_SCL)"
+   },
+   "functions": [
+    "I2C_SCL"
+   ],
+   "connectionPoints": [
+    {
+     "id": "j3_3",
+     "node": "CP__gpio22__j3_3",
+     "position": [
+      17.78,
+      0.0,
+      12.7
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "header-pin-0.64",
+     "contact": {
+      "shape": "square",
+      "sizeMm": [
+       0.64
+      ],
+      "lengthMm": 6.1
+     }
+    }
+   ]
+  },
+  {
+   "id": "gpio1",
+   "number": "IO1",
+   "name": "GPIO1",
+   "electricalType": "bidirectional",
+   "displayName": {
+    "tr": "GPIO1",
+    "en": "GPIO1 (U0TXD)"
+   },
+   "functions": [
+    "U0TXD"
+   ],
+   "connectionPoints": [
+    {
+     "id": "j3_4",
+     "node": "CP__gpio1__j3_4",
+     "position": [
+      15.24,
+      0.0,
+      12.7
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "header-pin-0.64",
+     "contact": {
+      "shape": "square",
+      "sizeMm": [
+       0.64
+      ],
+      "lengthMm": 6.1
+     }
+    }
+   ]
+  },
+  {
+   "id": "gpio3",
+   "number": "IO3",
+   "name": "GPIO3",
+   "electricalType": "bidirectional",
+   "displayName": {
+    "tr": "GPIO3",
+    "en": "GPIO3 (U0RXD)"
+   },
+   "functions": [
+    "U0RXD"
+   ],
+   "connectionPoints": [
+    {
+     "id": "j3_5",
+     "node": "CP__gpio3__j3_5",
+     "position": [
+      12.7,
+      0.0,
+      12.7
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "header-pin-0.64",
+     "contact": {
+      "shape": "square",
+      "sizeMm": [
+       0.64
+      ],
+      "lengthMm": 6.1
+     }
+    }
+   ]
+  },
+  {
+   "id": "gpio21",
+   "number": "IO21",
+   "name": "GPIO21",
+   "electricalType": "bidirectional",
+   "displayName": {
+    "tr": "GPIO21",
+    "en": "GPIO21 (I2C_SDA)"
+   },
+   "functions": [
+    "I2C_SDA"
+   ],
+   "connectionPoints": [
+    {
+     "id": "j3_6",
+     "node": "CP__gpio21__j3_6",
+     "position": [
+      10.16,
+      0.0,
+      12.7
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "header-pin-0.64",
+     "contact": {
+      "shape": "square",
+      "sizeMm": [
+       0.64
+      ],
+      "lengthMm": 6.1
+     }
+    }
+   ]
+  },
+  {
+   "id": "gpio19",
+   "number": "IO19",
+   "name": "GPIO19",
+   "electricalType": "bidirectional",
+   "displayName": {
+    "tr": "GPIO19",
+    "en": "GPIO19 (VSPI_MISO)"
+   },
+   "functions": [
+    "VSPI_MISO"
+   ],
+   "connectionPoints": [
+    {
+     "id": "j3_8",
+     "node": "CP__gpio19__j3_8",
+     "position": [
+      5.08,
+      0.0,
+      12.7
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "header-pin-0.64",
+     "contact": {
+      "shape": "square",
+      "sizeMm": [
+       0.64
+      ],
+      "lengthMm": 6.1
+     }
+    }
+   ]
+  },
+  {
+   "id": "gpio18",
+   "number": "IO18",
+   "name": "GPIO18",
+   "electricalType": "bidirectional",
+   "displayName": {
+    "tr": "GPIO18",
+    "en": "GPIO18 (VSPI_CLK)"
+   },
+   "functions": [
+    "VSPI_CLK"
+   ],
+   "connectionPoints": [
+    {
+     "id": "j3_9",
+     "node": "CP__gpio18__j3_9",
+     "position": [
+      2.54,
+      0.0,
+      12.7
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "header-pin-0.64",
+     "contact": {
+      "shape": "square",
+      "sizeMm": [
+       0.64
+      ],
+      "lengthMm": 6.1
+     }
+    }
+   ]
+  },
+  {
+   "id": "gpio5",
+   "number": "IO5",
+   "name": "GPIO5",
+   "electricalType": "bidirectional",
+   "displayName": {
+    "tr": "GPIO5",
+    "en": "GPIO5 (VSPI_CS, STRAP)"
+   },
+   "functions": [
+    "VSPI_CS",
+    "STRAP"
+   ],
+   "connectionPoints": [
+    {
+     "id": "j3_10",
+     "node": "CP__gpio5__j3_10",
+     "position": [
+      -0.0,
+      0.0,
+      12.7
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "header-pin-0.64",
+     "contact": {
+      "shape": "square",
+      "sizeMm": [
+       0.64
+      ],
+      "lengthMm": 6.1
+     }
+    }
+   ]
+  },
+  {
+   "id": "gpio17",
+   "number": "IO17",
+   "name": "GPIO17",
+   "electricalType": "bidirectional",
+   "displayName": {
+    "tr": "GPIO17",
+    "en": "GPIO17 (U2TXD)"
+   },
+   "functions": [
+    "U2TXD"
+   ],
+   "connectionPoints": [
+    {
+     "id": "j3_11",
+     "node": "CP__gpio17__j3_11",
+     "position": [
+      -2.54,
+      0.0,
+      12.7
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "header-pin-0.64",
+     "contact": {
+      "shape": "square",
+      "sizeMm": [
+       0.64
+      ],
+      "lengthMm": 6.1
+     }
+    }
+   ]
+  },
+  {
+   "id": "gpio16",
+   "number": "IO16",
+   "name": "GPIO16",
+   "electricalType": "bidirectional",
+   "displayName": {
+    "tr": "GPIO16",
+    "en": "GPIO16 (U2RXD)"
+   },
+   "functions": [
+    "U2RXD"
+   ],
+   "connectionPoints": [
+    {
+     "id": "j3_12",
+     "node": "CP__gpio16__j3_12",
+     "position": [
+      -5.08,
+      0.0,
+      12.7
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "header-pin-0.64",
+     "contact": {
+      "shape": "square",
+      "sizeMm": [
+       0.64
+      ],
+      "lengthMm": 6.1
+     }
+    }
+   ]
+  },
+  {
+   "id": "gpio4",
+   "number": "IO4",
+   "name": "GPIO4",
+   "electricalType": "bidirectional",
+   "displayName": {
+    "tr": "GPIO4",
+    "en": "GPIO4 (ADC2_CH0, TOUCH0)"
+   },
+   "functions": [
+    "ADC2_CH0",
+    "TOUCH0"
+   ],
+   "connectionPoints": [
+    {
+     "id": "j3_13",
+     "node": "CP__gpio4__j3_13",
+     "position": [
+      -7.62,
+      0.0,
+      12.7
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "header-pin-0.64",
+     "contact": {
+      "shape": "square",
+      "sizeMm": [
+       0.64
+      ],
+      "lengthMm": 6.1
+     }
+    }
+   ]
+  },
+  {
+   "id": "gpio0",
+   "number": "IO0",
+   "name": "GPIO0",
+   "electricalType": "bidirectional",
+   "displayName": {
+    "tr": "GPIO0",
+    "en": "GPIO0 (BOOT, ADC2_CH1, TOUCH1)"
+   },
+   "functions": [
+    "BOOT",
+    "ADC2_CH1",
+    "TOUCH1",
+    "STRAP"
+   ],
+   "connectionPoints": [
+    {
+     "id": "j3_14",
+     "node": "CP__gpio0__j3_14",
+     "position": [
+      -10.16,
+      0.0,
+      12.7
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "header-pin-0.64",
+     "contact": {
+      "shape": "square",
+      "sizeMm": [
+       0.64
+      ],
+      "lengthMm": 6.1
+     }
+    }
+   ]
+  },
+  {
+   "id": "gpio2",
+   "number": "IO2",
+   "name": "GPIO2",
+   "electricalType": "bidirectional",
+   "displayName": {
+    "tr": "GPIO2",
+    "en": "GPIO2 (ADC2_CH2, TOUCH2, STRAP)"
+   },
+   "functions": [
+    "ADC2_CH2",
+    "TOUCH2",
+    "STRAP"
+   ],
+   "connectionPoints": [
+    {
+     "id": "j3_15",
+     "node": "CP__gpio2__j3_15",
+     "position": [
+      -12.7,
+      0.0,
+      12.7
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "header-pin-0.64",
+     "contact": {
+      "shape": "square",
+      "sizeMm": [
+       0.64
+      ],
+      "lengthMm": 6.1
+     }
+    }
+   ]
+  },
+  {
+   "id": "gpio15",
+   "number": "IO15",
+   "name": "GPIO15",
+   "electricalType": "bidirectional",
+   "displayName": {
+    "tr": "GPIO15",
+    "en": "GPIO15 (ADC2_CH3, TOUCH3, HSPI_CS)"
+   },
+   "functions": [
+    "ADC2_CH3",
+    "TOUCH3",
+    "HSPI_CS",
+    "STRAP"
+   ],
+   "connectionPoints": [
+    {
+     "id": "j3_16",
+     "node": "CP__gpio15__j3_16",
+     "position": [
+      -15.24,
+      0.0,
+      12.7
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "header-pin-0.64",
+     "contact": {
+      "shape": "square",
+      "sizeMm": [
+       0.64
+      ],
+      "lengthMm": 6.1
+     }
+    }
+   ]
+  },
+  {
+   "id": "gpio8",
+   "number": "IO8",
+   "name": "GPIO8",
+   "electricalType": "bidirectional",
+   "displayName": {
+    "tr": "GPIO8 (dahili flaşa bağlı)",
+    "en": "GPIO8 (SD1, FLASH)"
+   },
+   "functions": [
+    "SD1",
+    "FLASH"
+   ],
+   "connectionPoints": [
+    {
+     "id": "j3_17",
+     "node": "CP__gpio8__j3_17",
+     "position": [
+      -17.78,
+      0.0,
+      12.7
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "header-pin-0.64",
+     "contact": {
+      "shape": "square",
+      "sizeMm": [
+       0.64
+      ],
+      "lengthMm": 6.1
+     }
+    }
+   ]
+  },
+  {
+   "id": "gpio7",
+   "number": "IO7",
+   "name": "GPIO7",
+   "electricalType": "bidirectional",
+   "displayName": {
+    "tr": "GPIO7 (dahili flaşa bağlı)",
+    "en": "GPIO7 (SD0, FLASH)"
+   },
+   "functions": [
+    "SD0",
+    "FLASH"
+   ],
+   "connectionPoints": [
+    {
+     "id": "j3_18",
+     "node": "CP__gpio7__j3_18",
+     "position": [
+      -20.32,
+      0.0,
+      12.7
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "header-pin-0.64",
+     "contact": {
+      "shape": "square",
+      "sizeMm": [
+       0.64
+      ],
+      "lengthMm": 6.1
+     }
+    }
+   ]
+  },
+  {
+   "id": "gpio6",
+   "number": "IO6",
+   "name": "GPIO6",
+   "electricalType": "bidirectional",
+   "displayName": {
+    "tr": "GPIO6 (dahili flaşa bağlı)",
+    "en": "GPIO6 (CLK, FLASH)"
+   },
+   "functions": [
+    "CLK",
+    "FLASH"
+   ],
+   "connectionPoints": [
+    {
+     "id": "j3_19",
+     "node": "CP__gpio6__j3_19",
+     "position": [
+      -22.86,
+      0.0,
+      12.7
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "header-pin-0.64",
+     "contact": {
+      "shape": "square",
+      "sizeMm": [
+       0.64
+      ],
+      "lengthMm": 6.1
+     }
+    }
+   ]
+  }
+ ],
+ "internalConnections": [],
+ "electrical": {
+  "parameters": [
+   {
+    "id": "usbPowered",
+    "name": {
+     "tr": "USB'den besleniyor",
+     "en": "Powered from USB"
+    },
+    "unit": null,
+    "unitSymbol": "",
+    "valueType": "boolean",
+    "default": true,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "configurable",
+    "source": "generic-default",
+    "editable": true,
+    "noteTr": null
+   },
+   {
+    "id": "inputVoltage",
+    "name": {
+     "tr": "Harici giriş gerilimi",
+     "en": "External input voltage"
+    },
+    "unit": "V",
+    "unitSymbol": "V",
+    "valueType": "number",
+    "default": 5.0,
+    "min": 4.5,
+    "max": 5.5,
+    "options": null,
+    "kind": "configurable",
+    "source": "generic-default",
+    "editable": true,
+    "noteTr": null
+   },
+   {
+    "id": "logicLevel",
+    "name": {
+     "tr": "Lojik seviye",
+     "en": "Logic level"
+    },
+    "unit": "V",
+    "unitSymbol": "V",
+    "valueType": "number",
+    "default": 3.3,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "manufacturer-spec",
+    "editable": false,
+    "noteTr": null
+   },
+   {
+    "id": "ioPinVoltageMax",
+    "name": {
+     "tr": "G/Ç pini azami gerilimi",
+     "en": "Maximum I/O pin voltage"
+    },
+    "unit": "V",
+    "unitSymbol": "V",
+    "valueType": "number",
+    "default": 3.6,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "rating",
+    "source": "manufacturer-spec",
+    "editable": false,
+    "noteTr": null
+   },
+   {
+    "id": "ioPinCurrent",
+    "name": {
+     "tr": "G/Ç pini başına önerilen akım",
+     "en": "Recommended current per I/O pin"
+    },
+    "unit": "A",
+    "unitSymbol": "A",
+    "valueType": "number",
+    "default": 0.012,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "rating",
+    "source": "generic-default",
+    "editable": false,
+    "noteTr": "Katalogdan doğrulanmalıdır."
+   }
+  ],
+  "simulation": {
+   "modelRef": "notreda.sim.mcu.esp32",
+   "deviceHint": "ESP32-DevKitC-32E",
+   "status": "reference-only"
+  }
+ },
+ "schematic": {
+  "symbolRef": "notreda.sym.board.esp32-devkitc",
+  "status": "reference-only"
+ },
+ "pcb": {
+  "footprintRef": null,
+  "kicadEquivalent": null,
+  "packageName": "Geliştirme kartı",
+  "footprintVerified": false,
+  "status": "not-applicable"
+ },
+ "assets": {
+  "model": "assets/models/board-esp32-devkitc.glb",
+  "thumbnail": "assets/thumbnails/board-esp32-devkitc.png",
+  "metadata": "assets/metadata/board-esp32-devkitc.json",
+  "blendSource": "blender/source/board-esp32-devkitc.blend"
+ },
+ "materials": [
+  "NL_ceramic_mlcc",
+  "NL_dyn_led_power",
+  "NL_epoxy_black",
+  "NL_ink_black",
+  "NL_ink_laser",
+  "NL_metal_gold",
+  "NL_metal_steel",
+  "NL_metal_tin",
+  "NL_pcb_black",
+  "NL_pcb_fr4_edge",
+  "NL_pcb_pad_gold",
+  "NL_plastic_black",
+  "NL_rubber_black",
+  "NL_silk_white"
+ ],
+ "dynamicMaterials": [
+  {
+   "material": "NL_dyn_led_power",
+   "role": "indicator-led",
+   "parameter": null
+  }
+ ],
+ "interactiveParts": [
+  {
+   "node": "PART__button_en",
+   "kind": "push",
+   "axis": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "pivot": [
+    -20.43,
+    5.74,
+    -7.63
+   ],
+   "limits": [
+    0.0,
+    0.2
+   ],
+   "parameter": "enPressed",
+   "noteTr": "EN (sıfırlama) düğmesi."
+  },
+  {
+   "node": "PART__button_boot",
+   "kind": "push",
+   "axis": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "pivot": [
+    -20.43,
+    5.74,
+    7.67
+   ],
+   "limits": [
+    0.0,
+    0.2
+   ],
+   "parameter": "bootPressed",
+   "noteTr": "BOOT (GPIO0) düğmesi."
+  }
+ ],
+ "attachPoints": [
+  {
+   "id": "usb",
+   "node": "ATTACH__usb",
+   "kind": "usb-micro-b-receptacle",
+   "position": [
+    -25.13,
+    5.49,
+    0.0
+   ],
+   "direction": [
+    -1.0,
+    0.0,
+    0.0
+   ]
+  }
+ ],
+ "extensions": {
+  "indicators": [
+   {
+    "node": "PART__led_power",
+    "name": "power",
+    "role": "power",
+    "pin": "5v",
+    "colour": "red",
+    "activeLow": false,
+    "driver": null,
+    "activityOf": null
+   }
+  ],
+  "board": {
+   "mcu": "ESP32-D0WD-V3 (ESP32-WROOM-32E module)",
+   "usbBridge": "CP2102N",
+   "pcbMm": [
+    48.26,
+    27.94,
+    1.6
+   ],
+   "rowSpacingMm": 25.4,
+   "antennaOverhangMm": 6.04,
+   "overallLengthMm": 54.3
+  }
+ },
+ "modelStats": {
+  "triangles": 2741,
+  "vertices": 2663,
+  "meshes": 4,
+  "nodes": 44,
+  "instancedNodes": 0,
+  "materials": 14,
+  "textures": 0,
+  "glbBytes": 135060,
+  "generationSeconds": 0.1599,
+  "exportSeconds": 0.8256,
+  "thumbnailSeconds": 2.2338,
+  "usesGpuInstancing": false,
+  "glbVertices": 4010,
+  "glbDrawCalls": 17,
+  "worstAnchorDistanceMm": 0.0
+ },
+ "capabilities": {
+  "visualModel": "available",
+  "physicalMetadata": "validated",
+  "electricalPins": "validated",
+  "simulationModel": "reference-only",
+  "schematicSymbol": "reference-only",
+  "pcbFootprint": "not-applicable"
+ },
+ "validation": {
+  "status": "validated",
+  "pinMappingSource": "datasheet-read",
+  "checks": {
+   "requiredFields": {
+    "ok": true
+   },
+   "schemaVersion": {
+    "ok": true
+   },
+   "assetPathsPortable": {
+    "ok": true
+   },
+   "assetFilesExist": {
+    "ok": true
+   },
+   "thumbnail": {
+    "ok": true
+   },
+   "thumbnailMetadataFree": {
+    "ok": true
+   },
+   "blendSource": {
+    "ok": true
+   },
+   "pinDefinitions": {
+    "ok": true
+   },
+   "internalConnections": {
+    "ok": true
+   },
+   "electricalParameters": {
+    "ok": true
+   },
+   "materialsKnown": {
+    "ok": true
+   },
+   "glbContainer": {
+    "ok": true
+   },
+   "rootNode": {
+    "ok": true,
+    "detail": "scene roots: ['NL_ROOT__board-esp32-devkitc']"
+   },
+   "noTextures": {
+    "ok": true
+   },
+   "materialsMatch": {
+    "ok": true
+   },
+   "triangleCount": {
+    "ok": true
+   },
+   "unitScaleMetres": {
+    "ok": true,
+    "detail": "largest dimension 55.300 mm"
+   },
+   "boundingBox": {
+    "ok": true
+   },
+   "anchorPositions": {
+    "ok": true
+   },
+   "interactiveAndAttachNodes": {
+    "ok": true
+   },
+   "anchorGeometry": {
+    "ok": true
+   }
+  },
+  "validatedAt": "2026-12-02T13:18:32Z",
+  "validatorVersion": "1.0.0"
+ },
+ "notes": {
+  "tr": [
+   "J2 ve J3 başlıklarının 38 konumunun tamamı Espressif kullanıcı kılavuzundaki tablolarla tek tek karşılaştırılmıştır; pin 1 anten ucundadır ve anten yukarıdayken J2 solda, J3 sağdadır.",
+   "Kart 48,26 × 27,94 mm, sıra aralığı 25,40 mm, modül genişliği 18,00 mm ve anten çıkıntısı 6,04 mm ölçüleri üreticinin ölçü çiziminden okunmuştur.",
+   "Kırmızı LED 5 V besleme göstergesidir (USB veya harici 5 V bağlıyken yanar).",
+   "GPIO6–GPIO11 modül içi SPI flaşa bağlıdır ve genel amaçlı kullanılmamalıdır; GPIO34–39 yalnızca giriştir.",
+   "Başlık, montaj deliği ve kart çevresi ölçüleri referans tasarıma göredir; entegre, pasif eleman, LED ve düğme konumları yaklaşık olarak yerleştirilmiştir."
+  ]
+ },
+ "references": [
+  {
+   "title": "ESP32-DevKitC V4 user guide (header block tables J2/J3, pin layout, board photo)",
+   "publisher": "Espressif Systems",
+   "url": "https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32/esp32-devkitc/user_guide.html",
+   "document": null,
+   "usedFor": [
+    "pinout",
+    "pin-types",
+    "connector-sides",
+    "part-placement"
+   ],
+   "verification": "datasheet-read",
+   "accessed": "2026-12-02",
+   "redistributed": false
+  },
+  {
+   "title": "ESP32-DevKitC V4 dimensions (esp32_devkitc_v4_dimensions.pdf)",
+   "publisher": "Espressif Systems",
+   "url": "https://dl.espressif.com/dl/schematics/esp32_devkitc_v4_dimensions.pdf",
+   "document": null,
+   "usedFor": [
+    "dimensions",
+    "row-spacing",
+    "antenna-overhang"
+   ],
+   "verification": "datasheet-read",
+   "accessed": "2026-12-02",
+   "redistributed": false
+  }
+ ],
+ "provenance": {
+  "geometry": "original-procedural",
+  "generator": "nlgen 1.0.0",
+  "template": "dev_boards.esp32_devkitc",
+  "blenderVersion": "5.3.0",
+  "generatedAt": "2026-12-02T13:14:04Z",
+  "thirdPartyAssets": [],
+  "license": "unassigned - pending NOTREDA Labs licensing decision"
+ }
+}

@@ -1,0 +1,783 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "ntc.dmr.lcd2004",
+ "typeNumber": 1730,
+ "category": "display-motor-relay",
+ "classification": {
+  "contractCategory": "displays",
+  "group": {
+   "id": "lcd-displays",
+   "names": {
+    "tr": "LCD Ekranlar",
+    "en": "LCD Displays"
+   }
+  }
+ },
+ "names": {
+  "tr": "LCD2004 20×4 karakter LCD modülü (HD44780 uyumlu)",
+  "en": "LCD2004 20×4 character LCD module (HD44780 compatible)"
+ },
+ "description": {
+  "tr": "LCD2004 20×4 karakter LCD modülü (HD44780 uyumlu). Kılıf/yapı: Baskılı devre kartı, 98 × 60 mm. Başlıca değerler: Anma besleme gerilimi 5 V; Sütun sayısı 20; Satır sayısı 4. Kart üzerindeki eleman yerleşimi temsilidir; kart ölçüleri ile bağlantı uçlarının konumu ve etiketleri esas alınmıştır. Farklı üreticilerin kartlarında ölçüler ve uç sırası değişebilir; kullanmadan önce kart üzerindeki etiketleri kontrol edin.",
+  "en": "LCD2004 20×4 character LCD module (HD44780 compatible). Package: PCB 98x60 mm. Key values: Nominal supply voltage 5 V; Columns 20; Rows 4."
+ },
+ "keywords": [
+  "lcd2004",
+  "lcd2004a",
+  "pcb 98x60 mm",
+  "çeşitli üreticiler",
+  "lcd",
+  "lcd ekranlar"
+ ],
+ "referenceDesignatorPrefix": "DS",
+ "variant": {
+  "package": "PCB 98x60 mm",
+  "manufacturer": "Çeşitli üreticiler",
+  "partNumber": "LCD2004A"
+ },
+ "mounting": {
+  "type": "module",
+  "breadboardCompatible": false,
+  "pinPitchMm": null,
+  "rowSpacingMm": null,
+  "placement": {
+   "hosts": [
+    "bench"
+   ],
+   "snap": "none",
+   "rotationStepDeg": 90,
+   "straddlesCentreChannel": false,
+   "insertion": "downward-plugs",
+   "notesTr": null
+  }
+ },
+ "physical": {
+  "units": "mm",
+  "frame": "right-handed, +Y up, seating plane Y = 0",
+  "boundingBox": {
+   "min": [
+    -49.0,
+    -0.02,
+    -30.0
+   ],
+   "max": [
+    49.0,
+    8.63,
+    30.0
+   ]
+  },
+  "size": {
+   "x": 98.0,
+   "y": 8.65,
+   "z": 60.0
+  },
+  "nominalBody": {
+   "length": 98.0,
+   "width": 60.0,
+   "height": 1.6
+  },
+  "dimensionSource": "nominal değerler; kaynak: üretici belgesi",
+  "dimensionVerification": "nominal-generic"
+ },
+ "pins": [
+  {
+   "id": "p1",
+   "number": "1",
+   "name": "VSS",
+   "displayName": {
+    "tr": "VSS",
+    "en": "VSS"
+   },
+   "electricalType": "ground",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_000_1",
+     "position": [
+      -39.0,
+      1.61,
+      -27.5
+     ],
+     "direction": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "connector": "solder-pad",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p2",
+   "number": "2",
+   "name": "VDD",
+   "displayName": {
+    "tr": "VDD",
+    "en": "VDD"
+   },
+   "electricalType": "power-in",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_001_2",
+     "position": [
+      -36.46,
+      1.61,
+      -27.5
+     ],
+     "direction": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "connector": "solder-pad",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p3",
+   "number": "3",
+   "name": "V0",
+   "displayName": {
+    "tr": "V0",
+    "en": "V0"
+   },
+   "electricalType": "analog-in",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_002_3",
+     "position": [
+      -33.92,
+      1.61,
+      -27.5
+     ],
+     "direction": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "connector": "solder-pad",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p4",
+   "number": "4",
+   "name": "RS",
+   "displayName": {
+    "tr": "RS",
+    "en": "RS"
+   },
+   "electricalType": "input",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_003_4",
+     "position": [
+      -31.38,
+      1.61,
+      -27.5
+     ],
+     "direction": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "connector": "solder-pad",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p5",
+   "number": "5",
+   "name": "RW",
+   "displayName": {
+    "tr": "RW",
+    "en": "RW"
+   },
+   "electricalType": "input",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_004_5",
+     "position": [
+      -28.84,
+      1.61,
+      -27.5
+     ],
+     "direction": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "connector": "solder-pad",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p6",
+   "number": "6",
+   "name": "E",
+   "displayName": {
+    "tr": "E",
+    "en": "E"
+   },
+   "electricalType": "input",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_005_6",
+     "position": [
+      -26.3,
+      1.61,
+      -27.5
+     ],
+     "direction": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "connector": "solder-pad",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p7",
+   "number": "7",
+   "name": "D0",
+   "displayName": {
+    "tr": "D0",
+    "en": "D0"
+   },
+   "electricalType": "bidirectional",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_006_7",
+     "position": [
+      -23.76,
+      1.61,
+      -27.5
+     ],
+     "direction": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "connector": "solder-pad",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p8",
+   "number": "8",
+   "name": "D1",
+   "displayName": {
+    "tr": "D1",
+    "en": "D1"
+   },
+   "electricalType": "bidirectional",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_007_8",
+     "position": [
+      -21.22,
+      1.61,
+      -27.5
+     ],
+     "direction": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "connector": "solder-pad",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p9",
+   "number": "9",
+   "name": "D2",
+   "displayName": {
+    "tr": "D2",
+    "en": "D2"
+   },
+   "electricalType": "bidirectional",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_008_9",
+     "position": [
+      -18.68,
+      1.61,
+      -27.5
+     ],
+     "direction": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "connector": "solder-pad",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p10",
+   "number": "10",
+   "name": "D3",
+   "displayName": {
+    "tr": "D3",
+    "en": "D3"
+   },
+   "electricalType": "bidirectional",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_009_10",
+     "position": [
+      -16.14,
+      1.61,
+      -27.5
+     ],
+     "direction": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "connector": "solder-pad",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p11",
+   "number": "11",
+   "name": "D4",
+   "displayName": {
+    "tr": "D4",
+    "en": "D4"
+   },
+   "electricalType": "bidirectional",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_010_11",
+     "position": [
+      -13.6,
+      1.61,
+      -27.5
+     ],
+     "direction": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "connector": "solder-pad",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p12",
+   "number": "12",
+   "name": "D5",
+   "displayName": {
+    "tr": "D5",
+    "en": "D5"
+   },
+   "electricalType": "bidirectional",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_011_12",
+     "position": [
+      -11.06,
+      1.61,
+      -27.5
+     ],
+     "direction": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "connector": "solder-pad",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p13",
+   "number": "13",
+   "name": "D6",
+   "displayName": {
+    "tr": "D6",
+    "en": "D6"
+   },
+   "electricalType": "bidirectional",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_012_13",
+     "position": [
+      -8.52,
+      1.61,
+      -27.5
+     ],
+     "direction": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "connector": "solder-pad",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p14",
+   "number": "14",
+   "name": "D7",
+   "displayName": {
+    "tr": "D7",
+    "en": "D7"
+   },
+   "electricalType": "bidirectional",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_013_14",
+     "position": [
+      -5.98,
+      1.61,
+      -27.5
+     ],
+     "direction": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "connector": "solder-pad",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p15",
+   "number": "15",
+   "name": "A",
+   "displayName": {
+    "tr": "A",
+    "en": "A"
+   },
+   "electricalType": "power-in",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_014_15",
+     "position": [
+      -3.44,
+      1.61,
+      -27.5
+     ],
+     "direction": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "connector": "solder-pad",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p16",
+   "number": "16",
+   "name": "K",
+   "displayName": {
+    "tr": "K",
+    "en": "K"
+   },
+   "electricalType": "ground",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_015_16",
+     "position": [
+      -0.9,
+      1.61,
+      -27.5
+     ],
+     "direction": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "connector": "solder-pad",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [],
+      "lengthMm": null
+     }
+    }
+   ]
+  }
+ ],
+ "internalConnections": [],
+ "electrical": {
+  "parameters": [
+   {
+    "id": "vcc_nom",
+    "name": {
+     "tr": "Anma besleme gerilimi",
+     "en": "Nominal supply voltage"
+    },
+    "unit": "V",
+    "unitSymbol": "V",
+    "valueType": "number",
+    "default": 5.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": null
+   },
+   {
+    "id": "columns",
+    "name": {
+     "tr": "Sütun sayısı",
+     "en": "Columns"
+    },
+    "unit": null,
+    "unitSymbol": "",
+    "valueType": "number",
+    "default": 20.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": null
+   },
+   {
+    "id": "rows",
+    "name": {
+     "tr": "Satır sayısı",
+     "en": "Rows"
+    },
+    "unit": null,
+    "unitSymbol": "",
+    "valueType": "number",
+    "default": 4.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": null
+   }
+  ],
+  "simulation": {
+   "modelRef": null,
+   "deviceHint": null,
+   "status": "not-available"
+  }
+ },
+ "schematic": {
+  "symbolRef": null,
+  "status": "generated-block"
+ },
+ "pcb": {
+  "footprintRef": "ntc.fp.pcb-98x60-mm.7dbf6fef",
+  "kicadEquivalent": null,
+  "packageName": "PCB 98x60 mm",
+  "footprintVerified": false,
+  "status": "available"
+ },
+ "assets": {
+  "model": "models/ntc.dmr.lcd2004.glb",
+  "thumbnail": "thumbnails/ntc.dmr.lcd2004.webp",
+  "metadata": "metadata/ntc.dmr.lcd2004.json",
+  "blendSource": ""
+ },
+ "materials": [
+  "pcb_green",
+  "pad_gold",
+  "hole_dark",
+  "metal_dark",
+  "lcd_blue"
+ ],
+ "dynamicMaterials": [],
+ "interactiveParts": [],
+ "attachPoints": [],
+ "extensions": {
+  "source": {
+   "package": "notreda-labs-yeni-bilesenler-0.1.0-20261203",
+   "libraryVersion": "0.1.0",
+   "category": "display_motor_relay",
+   "subcategory": "lcd",
+   "family": "LCD2004",
+   "geometryId": "g898c532696b91174",
+   "template": "board",
+   "technicalVerification": "pending_review"
+  },
+  "marking": [
+   "LCD2004"
+  ]
+ },
+ "modelStats": {
+  "triangles": 906,
+  "vertices": 1092,
+  "meshes": 1,
+  "nodes": 17,
+  "instancedNodes": 0,
+  "materials": 5,
+  "textures": 0,
+  "glbBytes": 39596,
+  "generationSeconds": 0,
+  "exportSeconds": 0,
+  "thumbnailSeconds": 0,
+  "usesGpuInstancing": false,
+  "glbDrawCalls": 5
+ },
+ "capabilities": {
+  "visualModel": "available",
+  "physicalMetadata": "validated",
+  "electricalPins": "requires-validation",
+  "simulationModel": "not-applicable",
+  "schematicSymbol": "not-available",
+  "pcbFootprint": "available"
+ },
+ "validation": {
+  "status": "validated",
+  "pinMappingSource": "requires-validation",
+  "checks": {
+   "sourceGeometryValidation": {
+    "ok": true,
+    "detail": "automatic geometry validation of the source package"
+   },
+   "anchorPositions": {
+    "ok": true,
+    "detail": "every pin anchor of the GLB within 0.02 mm of the metadata position"
+   },
+   "glbContainer": {
+    "ok": true
+   },
+   "noTextures": {
+    "ok": true
+   }
+  },
+  "validatedAt": "2026-12-02T23:41:48Z",
+  "validatorVersion": "import_expansion 1.0.0"
+ },
+ "notes": {
+  "tr": [
+   "Şablonda işaretleme alanı yok; işaret yalnızca üst veride tutulur.",
+   "Teknik veriler (pin adları, anma değerleri, ölçüler) atıf yapılan belgelere dayanılarak derlenmiştir; üretici belgesiyle karşılaştırılarak doğrulanmamıştır."
+  ]
+ },
+ "references": [
+  {
+   "title": "HD44780U (LCD-II) Dot Matrix Liquid Crystal Display Controller/Driver data sheet",
+   "publisher": "Hitachi",
+   "url": null,
+   "document": null,
+   "usedFor": [
+    "pinout",
+    "ratings",
+    "package"
+   ],
+   "verification": "engineering-knowledge",
+   "accessed": "",
+   "redistributed": false
+  }
+ ],
+ "provenance": {
+  "geometry": "Bu proje için üretilmiş özgün parametrik model (şablon: board)",
+  "data": "Belirtilen üretici belgeleri ve standartlardan yapay zekâ destekli derleme",
+  "authoring": "ai_assisted",
+  "generator": "notreda_gen",
+  "sourcePackage": "notreda-labs-yeni-bilesenler-0.1.0-20261203",
+  "license": {
+   "model_3d": "Özgün geometri; üçüncü taraf CAD verisi kullanılmamıştır. Hak sahibi: proje sahibi.",
+   "metadata": "Olgusal teknik veriler; atıf yapılan belgeler yayıncılarına aittir.",
+   "generator": "GPL-3.0-or-later (Blender bpy betikleri)",
+   "trademarks": "Üretici adları ve parça numaraları yalnızca tanımlama amacıyla kullanılır."
+  },
+  "thirdPartyAssets": []
+ }
+}

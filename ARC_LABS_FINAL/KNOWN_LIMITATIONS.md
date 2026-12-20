@@ -1,0 +1,484 @@
+# KNOWN_LIMITATIONS — Bilinen Sınırlamalar
+
+Bütünleşik ürünün (Arc Labs 0.12.0) bilinen eksikleri ve sınırları. Buradaki her madde
+bilinçli olarak belgelenmiştir; hiçbiri gizlenmemiş ya da sahte bir işlevle örtülmemiştir.
+Özelliklerin doğrulama durumu: `FEATURE_SUPPORT_MATRIX.md`.
+
+## 1. Sürüm ve dağıtım
+
+- **Sürüm 0.12.0 bir ön sürümdür.** Temel iş akışı uçtan uca doğrulanmıştır; aşağıdaki sınırlar
+  nedeniyle ürün “1.0” olarak adlandırılmamıştır.
+- **Kurulum dosyası imzasızdır.** Kod imzalama sertifikası yoktur; Windows SmartScreen uyarı gösterebilir.
+- **Kurulum programı çalıştırılarak denenmedi.** İçeriği açılmış ve doğrulanmış uygulamayla dosya
+  dosya karşılaştırılmıştır; kısayolların, kaldırma kaydının ve `.arclabs` dosya ilişkilendirmesinin
+  kurulumdan sonraki davranışı elle doğrulanmalıdır. Taşınabilir arşiv ise açılıp çalıştırılarak denenmiştir.
+- **Ürün lisansı seçilmemiştir** (`UNLICENSED`); karar proje sahibinindir.
+- **Modül paketlerinin sürüm numaraları 0.11.0’dan beri yükseltilmedi.** Uygulama 0.12.0’dır; Modül
+  Yöneticisi’nde görünen modül numaraları (`@notreda/core` 0.2.1, `engine3d` 0.4.0, `components`
+  1.2.0, `simulation` 0.1.1, `pcb-schematic` 0.3.0) 0.10.0 ile aynıdır, oysa beşi de değişmiştir.
+  Numara, şematik/PCB modülünün yüzden fazla kayıtlı örnek çıktısına ve üretim dosyalarının
+  başlığına yazılır; hepsinin yeniden üretilmesi gerektiği için dokunulmadı. Bir
+  derlemeyi uygulama sürümü ve `release/SHA256SUMS.txt` tanımlar.
+- Yalnızca Windows x64 için paketlenmiştir. 0.12.0’ın bütün testleri (birim, entegrasyon, uçtan uca,
+  paket doğrulaması) **Windows 11 Pro** (derleme 26300) üzerinde çalıştırılmıştır; 0.12.0
+  Windows 10 üzerinde **denenmemiştir** (0.11.x Windows 10 Pro 22H2’de denenmişti).
+- **Önceki sürümle kaydedilmiş projeler.** Proje dosyası, kullandığı her bileşenin tanımının bir
+  kopyasını taşır ve uygulama bu kopyayı kütüphaneye tercih eder. 0.11.0 bir projeyi açarken kopyayı
+  kütüphanedeki güncel tanımla yeniler — yalnızca devreyi değiştiremeyeceği durumda: bacaklar ve iç
+  bağlantılar aynıysa, kopyadaki her parametre hâlâ varsa, şematik simgesi ve ayak izi aynıysa
+  (`tests/integration/old-projects.test.ts`, e2e/20). Yenilenen bileşenler Mesajlar panelinde
+  söylenir; dosya, proje kaydedilene kadar değişmez. **Simgesi 0.11.0’da değişen yedi parça**
+  (JFET, tristör, triyak, PTC termistör, adım motoru, DIP anahtar, döner kodlayıcı) eski projelerde
+  eski tanımıyla kalır: yeni simülasyon modelini ve 3D kontrolünü kullanmak için parça silinip
+  kütüphaneden yeniden eklenmelidir (uygulama bunu da söyler). Proje açıldıktan sonra düzenleme
+  yapılmışsa ve kütüphane o sırada hâlâ yükleniyorsa yenileme bir sonraki açılışa kalır.
+  **0.12.0’da simülasyon modeli kazanan genişleme parçaları** aynı kuralla yenilenir: 0.11.1’in
+  tanımlarıyla kaydedilmiş 1.088 parçanın 1.085’i açılışta güncel tanımını alır ve simüle edilir.
+  İç bağlantıları bu sürümde düzeltilen dört parça (üç yalıtılmış direnç dizisi ve ortak mod bobini,
+  §2) eski tanımıyla kalır; silinip yeniden eklenmeleri gerekir.
+
+## 2. Bileşen kütüphanesi
+
+Kütüphane 1.793 bileşendir: çekirdek kütüphanenin 103 bileşeni ve “NOTREDA Component 0.1.0”
+genişleme paketinin 1.690 bileşeni (`packages/components/EXPANSION_PACKAGES.md`). Çekirdek
+kütüphaneye 0.11.0’da üç tezgâh ölçü aleti eklendi (multimetre, osiloskop, fonksiyon üreteci); aşağıdaki
+maddelerin çoğu **genişleme paketinin bileşenleri** içindir. Sayıların kaynağı: `COMPONENT_SUPPORT_MATRIX.json`,
+`packages/components/expansions/notreda-component-0.1.0/PACKAGE.json` ve `tests/integration/expansion-*.test.ts`.
+
+- **Teknik veriler doğrulanmamıştır.** Kaynak paket 1.690 bileşenin tamamının bacak adlarını,
+  anma değerlerini ve ölçülerini “inceleme bekliyor” (`pending_review`) olarak işaretler; veriler
+  yapay zekâ desteğiyle derlenmiş, üretici belgeleriyle tek tek karşılaştırılmamıştır. İçe aktarma
+  bu işareti kaldırmaz: uygulama her parçanın ayrıntı kartında bir bildirim gösterir, ŞEMA ve PCB
+  göstergeleri turuncudur (“var ama doğrulanmamış”), 3D göstergesinin açıklaması ölçülerin üretici
+  belgesiyle doğrulanmadığını söyler. **Bu parçalar gerçek bir devrede ya da kart siparişinde
+  kullanılmadan önce veri sayfasıyla karşılaştırılmalıdır.** Denetlenen yalnızca geometridir:
+  1.690 modelin pin çapaları üst verideki konumlarla 0,02 mm içinde aynıdır.
+- **Simülasyon aile modelleriyle yapılır; parça değerleri doğrulanmamıştır.** Paket simülasyon
+  modeli getirmez. 0.12.0’da 1.088 parça, türüne göre motorun genel modellerinden birine bağlandı
+  (58 aile: direnç, kondansatör, bobin, diyot türleri, LED, BJT, MOSFET, JFET, IGBT, tristör, triyak,
+  optokuplör, işlemsel yükselteç, karşılaştırıcı, 555, doğrusal regülatör, gerilim referansı, analog
+  anahtar, pil, DC motor, servo, anahtar, buton, 264 lojik entegre …). Bunun anlamı ve sınırı:
+  - Model **ailenin** modelidir, parçanın değil: bir işlemsel yükselteç, kazanç-bant genişliği,
+    dönüş hızı ve çıkış salınımıyla tanımlanan genel makro modelle; bir MOSFET eşik gerilimi ve
+    iletim direnciyle; bir lojik entegre işlev tablosu, ailesinin (HC, HCT, LS, CD4000) eşikleri,
+    tek bir yayılma gecikmesi ve çıkış direnciyle benzetilir. Parçaya özgü ikinci derece etkiler
+    (gürültü, sıcaklık kayması, giriş kutuplama akımı ayrıntıları, gecikmenin yüke bağlılığı,
+    kurulum / tutma süreleri, yarı kararlılık …) yoktur.
+  - Modele verilen **değerler paketin doğrulanmamış verisidir** (çoğu “tipik” değer; BJT’de paketin
+    verdiği en küçük hFE). Üretici belgeleriyle tek tek karşılaştırılmamıştır; ayrıntı kartı ve destek
+    matrisi (`partData: unverified`) bunu söyler. Doğrulanan, modelin ve bağlamanın (bacak eşlemesi,
+    parametreler) tutarlılığıdır: 1.088 parçanın her biri ailesinin referans devresinde çözülür
+    (2.122 ölçüm, `ACCURACY_REPORT.md`).
+  - **490 parça simüle edilmez** (açık devre sayılır ve tanılamada adıyla bildirilir):
+    mikrodenetleyici kartları ve modülleri (92), sensör modülleri (91), bellek / arayüz / veri
+    dönüştürücü entegreleri (85), özel analog entegreler (61), anahtarlamalı regülatörler, motor ve
+    geçit sürücüleri, negatif regülatörler (58), çoklu kılıflar (çift MOSFET / BJT), özel
+    optokuplörler, adreslenebilir LED’ler (43), seri arayüzlü ekranlar, çok haneli göstergeler, röle
+    modülleri, adım motorları, tuş takımları (40), yalnızca görsel laboratuvar aleti modelleri (18),
+    bir LDR serisi ve bir ortak mod bobini. Bunlardan birini içeren devrenin sonucu **eksiktir**;
+    uygulama bunu sonuçla birlikte bildirir.
+  - 112 parça yalnızca iletkendir (104 bağlantı elemanı, delikli plaketler, kısa devre köprüsü,
+    kollu klemensler).
+  - Paketteki 18 laboratuvar aleti modeli (multimetre, osiloskop, sinyal üreteci, lojik analizör,
+    panel ölçü aleti, programlayıcı, lehim istasyonu) **yalnızca görseldir**: ölçmez, ekranındaki yazı
+    modelin parçasıdır ve değişmez. (Paketin “laboratuvar” grubundaki diğer dört parça delikli
+    plakettir ve iletken olarak simüle edilir.)
+    Çalışan ölçü aletleri çekirdek kütüphanenin “Ölçüm Cihazları” kategorisindeki dört alettir (§3a).
+- **Paketin dört tanımı okunurken düzeltilir** (`packages/components/src/expansions/corrections.ts`):
+  üç yalıtılmış direnç dizisi (4×0402, 4×0603, DIP-16) ve ortak mod bobini, elemanlarının iki ucunu
+  “gövde içinde bağlı” diye bildirir; olduğu gibi alınsa her direnç kısa devre sayılırdı. Bu
+  bağlantılar tanımdan çıkarılır ve derleme çıktısında listelenir; paketin dosyaları değiştirilmez.
+  Başka parçalarda benzer bir veri hatası olup olmadığı **tek tek denetlenmemiştir**.
+- **Şematik sembolleri geneldir.** 1.678 parçanın 536’sı düzenleyicinin 29 genel sembolünden
+  biriyle (direnç, diyot, BJT, MOSFET, tek sıra bağlantı elemanı…), 1.142’si pin listesinden
+  üretilen dikdörtgen blok sembolle çizilir; parçaya özel çizilmiş sembol yoktur (işlemsel
+  yükselteç üçgeni, lojik kapı biçimi gibi). Pin numaraları parçanın kendi numaralarıdır.
+- **Lehim desenlerinin çoğu doğrulanmamıştır.** 1.678 parçanın 739’u doğrulanmış yerleşik ayak
+  izine, 64’ü doğrulanmamış yerleşik ayak izine oturur (modelin pedleri ayak izinin pedleriyle
+  0,13 mm içinde çakışır). 769 parça, modelin pin konumlarından ve bacak kesitlerinden **üretilen**
+  389 lehim desenini kullanır; bunların hiçbiri bir üretici çizimiyle karşılaştırılmamıştır ve
+  böyle bir parça içeren kartın üretim raporu “Engellendi” durumundadır (dosyalar yine de yazılır).
+  - İki üretilmiş desen varsayılan tasarım kurallarıyla kendi pedlerinde ihlal verir, çünkü
+    parçanın bacakları kuralların izin verdiğinden yakındır: 4 bacaklı 5 mm RGB LED (bacak aralığı
+    1,27 mm; delikler arası uzaklık ve halka genişliği) ve 2×6 mm silindirik kristal (bacak aralığı
+    0,7 mm; ayrıca açıklık). Bu parçalar kullanılırken kartın kural değerleri gevşetilmeli ya da
+    bacaklar açılarak başka bir desen kullanılmalıdır.
+  - Beş desende içe aktarma uyarısı vardır (USB-C yuvası, SOD-523, iki QFN-48: komşu pedler
+    yaklaşmasın diye ped uzantıları kısaltıldı; 2×6 mm kristal: pedler 0,2 mm’den yakın).
+  - Yarık (oval) delik üretilmez: yassı kesitli bacak, köşegenini alan yuvarlak delik alır.
+- **Karta lehimlenmeyen 123 parça** (piller ve pil yuvaları, motorlar, fanlar, ölçü aletleri,
+  kablolu sensör modülleri…) kartta yalnızca uç başına bir kablo pedi olarak yer alır (106’sı yerleşik pin başlığı
+  deseniyle, 17’si üretilmiş ped sırasıyla); modelleri 3D PCB görünümünde karta konmaz. 11 karma
+  parçada lehimlenen uçların yanında kablo pedleri de bulunur.
+- **12 yardımcı parça yalnızca 3D’dedir:** üç soğutucu, lehim istasyonu, dört delikli plaket,
+  kısa devre köprüsü (jumper) ve üç kollu klemens şemada ve kartta yer almaz.
+- **Breadboard’a her delikli parça oturmaz.** 767 parça (712 delikli parça, 55 modül) oturur ve
+  bunun tamamı 3D motorda sınanmıştır. Bacak aralığı 2,54 mm ızgaraya uymayan parçalar (ör. 1,27 mm
+  aralıklı TO-92 transistörler, bacakları bükülmeden) ve iki sırası aynı şeride düşen 2×N pin
+  başlıkları oturmaz; tezgâha serbest konur ve bacaklarına atlama kablosu bağlanır. Yüzey montaj
+  parçalar (555) breadboard’da kullanılamaz.
+- Kütüphane panelinde çok geniş aramalar (tek harf “a”: 1.756 sonuç, 641 satır çizilir) ölçüm
+  bilgisayarında yaklaşık 0,17 s sürer; ölçülen diğer aramalar 12–23 ms’dir (`PERFORMANCE_REPORT.md` §3a).
+  Daha büyük kataloglarla (on binlerce bileşen) ölçüm yapılmamıştır.
+- Kütüphanedeki 3D önizleme modeli varsayılan görünümüyle gösterir; LED rengi gibi parametreler
+  önizlemeye uygulanmaz (çekirdek kütüphanenin parçalarında tezgâhta uygulanır).
+- Genişleme paketinin küçük resimleri 256 piksel WebP’ye küçültülmüştür; modeller değiştirilmemiştir.
+
+## 2a. Devre Kütüphanesi
+
+Kaynak: `education/library/index.json`, `education/README.md`, `education/SOURCES.md`,
+`tests/integration/circuit-library.test.ts`, `tests/e2e/product/21-circuit-library.test.mjs`.
+
+- **Kütüphane 226 devredir, binlerce değil.** Her devre elle yazılmış bir tariftir: parçalar,
+  breadboard yerleşimi, bağlantılar, Türkçe açıklama ve el hesabıyla bulunan beklenen değerler.
+  Yalnızca değeri değiştirilmiş kopyalar ayrı devre sayılmamıştır. Sayıyı artırmak yeni tarif yazmayı
+  gerektirir (`education/README.md`); otomatik çoğaltma yapılmamıştır.
+- **Metinler yalnızca Türkçedir.** Arayüz İngilizceye alındığında devre başlıkları, açıklamaları ve
+  “Deneyin” adımları Türkçe kalır.
+- **Doğrulanan, kütüphanedeki değerlerdir.** 993 beklenen değer kütüphane üretilirken ve testlerde
+  simülasyonla karşılaştırılır (devrenin açıldığı analizle, açıldığı parametrelerle). Kullanıcı bir
+  değeri değiştirdiğinde tablodaki “beklenen” sütunu yeniden hesaplanmaz: tablo, devrenin teslim
+  edildiği hâlini anlatır.
+- **Beklenen değerler parçaların modelleriyle hesaplanır** (pilin iç direnci, LED’in ileri gerilimi,
+  transistörün kazancı). Gerçek parçaların toleransı yoktur: gerçek bir breadboard’da ölçülen değer
+  tablodakinden parça toleransı kadar sapar. Devreler gerçek donanımda **kurulup ölçülmemiştir**.
+- **Kart, otomatik adımların sonucudur.** Her devre karta aktarılabilir ve tam yönlendirilir; pil,
+  motor ve ölçü aleti gibi karta lehimlenmeyen parçalar bağlantı elemanıyla temsil edilir (§5).
+  Ölçü aletleri (multimetre, osiloskop, fonksiyon üreteci) karta aktarılmaz. Kartlar üretim için
+  gözden geçirilmiş tasarımlar değildir.
+- **Arduino devreleri hazır makine koduyla çalışır** (11 örnek program, AVR çevirici kaynağıyla).
+  Uygulamada derleyici yoktur; öğrencinin kendi Arduino taslağı (.ino) derlenip yüklenemez, yalnızca
+  dışarıda derlenmiş bir HEX dosyası yüklenebilir.
+- Kütüphane hiçbir kurumun öğretim programının resmî karşılığı değildir ve herhangi bir kurum
+  tarafından onaylanmamıştır; kapsam için bakılan kaynaklar `education/SOURCES.md` dosyasındadır.
+- Kütüphane uygulamayla birlikte gelir ve salt okunurdur: kullanıcı kendi devresini kütüphaneye
+  ekleyemez, devreler arasında “sonraki / önceki” gezinme ve ilerleme kaydı yoktur.
+
+## 3. Simülasyon
+
+- **Çekirdek kütüphanenin 15 bileşeninin simülasyon modeli yoktur** (genişleme paketinin
+  bileşenleri için §2). Devrede açık devre sayılırlar ve tanılamada adlarıyla bildirilirler: ortak
+  mod bobini, sayısal veri yolu kullanan altı parça (DHT11, DHT22, DS18B20, BMP280, MPU6050, OLED
+  SSD1306: tek hat / I²C iletişimi modellenmez) ve sekiz geliştirme kartı (Arduino Mega 2560,
+  Leonardo, Micro, ESP32 DevKitC, ESP8266 NodeMCU, STM32 Nucleo F401RE, Raspberry Pi Pico ve
+  Pico W: işlemci emülasyonu yalnızca ATmega328P içindir). 0.11.0’da 22 bileşen model kazandı
+  (58 → 80); sekiz parça (breadboard’lar, atlama telleri, pin başlığı, pil yuvası) yalnızca iletkendir.
+- **64 model “basitleştirilmiş”tir:** parçanın temel davranışını verir, veri sayfasındaki bütün
+  etkileri içermez; her modelin sınırları `packages/simulation/SIMULATION_MODEL_CATALOG.json`
+  dosyasında yazılıdır (ör. servo: yük torku yok; tristör/triyak: dv/dt ile tetikleme yok; HC-SR04:
+  yankı süresi ortam parametresinden; LCD 1602: yalnızca yazma arayüzü). LM386 modeli **deneysel**dir.
+- **Mikrodenetleyici emülasyonu yalnızca ATmega328P içindir** (Arduino Uno R3 ve Nano). Derleyici
+  yoktur: program derlenmiş Intel HEX dosyası olarak yüklenir; on bir örnek program kaynak koduyla
+  hazır gelir (`examples/firmware`).
+- **Canlı simülasyon hızı bilgisayara bağlıdır.** Bir Arduino devresi ölçüm bilgisayarlarında gerçek
+  zamanın yaklaşık 0,8–1,6 katı hızla çözülebilmiştir; daha yavaş bilgisayarlarda devre zamanı
+  gerçek zamanın gerisinde kalır (arayüz geçen devre zamanını gösterir). Yüksek frekanslı PWM gibi
+  çok sayıda kenar üreten programlar canlı kipte gerçek zamandan yavaş çalışır.
+- Canlı simülasyon bir seferde **1 saatlik devre zamanını** kapsar; sonra kendiliğinden tamamlanır
+  ve yeniden başlatılabilir.
+- Seri kaydeden analizlerde (geçici durum, taramalar) en çok **64 ağ gerilimi ve 64 bileşen akımı**
+  kaydedilir; osiloskop kanalları önceliklidir ve kaydedilmeyen ağ sayısı bildirilir. Bu
+  analizlerde bir parçanın **yalnızca ilk bacağının akımı** kaydedilir: iki uçlu parçalarda bu
+  parçanın akımıdır, transistörde ise kolektör ve emiter akımları eğri olarak ayrı ayrı okunamaz
+  (DC çalışma noktası sonucunda bütün bacak akımları vardır).
+- **Sınır denetimi anlık değere bakar.** Akım, gerilim ve güç sınırları kaydedilen her noktada anlık
+  değerle karşılaştırılır; ısıl zaman sabiti ve darbe dayanımı modellenmez. Ortalaması sınırın altında
+  kalan kısa bir darbe de uyarı üretir. “Sıfır durumdan başla” analizinin ilk anı (t = 0) denetlenmez:
+  kaynaklar o anda sıfır sürede yerine gelir ve boş sığalar kısa devre gibi görünür.
+- **Kutuplu kondansatör** 0,5 V’u aşan ters gerilimde uyarı verir (hasar modellenmez). Klasik iki
+  transistörlü kararsız multivibratörde elektrolitik kondansatör yaklaşık 0,65 V ters gerilim görür;
+  kütüphanedeki devre bu yüzden film kondansatörle kuruludur.
+- **Transistörün beyz–emiter ters kırılması modellenmez** (gerçekte yaklaşık 5–7 V). Besleme gerilimi
+  bunu aşan multivibratörlerde gerçek devre simülasyondan farklı davranır; kütüphanedeki devre 5 V
+  ile kuruludur.
+- **DC motor:** tork sabiti, sürtünme torku ve sargı direnci üreticinin üç çalışma noktasından
+  türetilmiştir (Mabuchi FA-130RA; boşta, en yüksek verimde ve kilitli rotorda ±%2 içinde).
+  **Rotor ataleti ve sargı endüktansı tahmindir** (veri sayfasında yoktur): kalkış süresi ve akım
+  dalgalılığı gerçek motordan farklı olabilir. Kilitli rotor tam durmuş sayılmaz, çok yavaş döner
+  ve “kilitli” olarak bildirilir.
+- **Adım motoru** ilk enerjilendiğinde bulunduğu konumda kilitlenir (ilk hizalanma sıçraması
+  modellenmez); yük torku, rezonans ve zıt EMK yoktur.
+- **Yalıtılmış bölümler.** Toprağa iletken yolu olmayan ama kendi kaynağı olan bir bölüm (optokuplörün
+  pille beslenen giriş tarafı, ayrı kaynaklı röle kontak devresi) kendi kaynağının eksi ucuna göre
+  çözülür ve bilgi notuyla bildirilir; iki bölüm arasındaki gerilim farkı tanımsızdır (her bölümün
+  gerilimleri kendi referansına göredir).
+  Kaynağı olmayan boşta düğümler yine uyarıdır.
+- Lojik analizör yalnızca üzerinde sayısal bir uç (lojik entegre ya da mikrodenetleyici pini)
+  bulunan ağları kaydeder; diğer kanallar “kaydedilmedi” olarak listelenir.
+- Devrede toprak sembolü yoksa gerilimler otomatik seçilen bir düğüme göre verilir; bu, bilgi notu
+  olarak gösterilir. Proje sıcaklığı varsayılan olarak 300,15 K’dir (model parametreleri 25 °C anma).
+  Uçtan uca testlerdeki beklenen değerler 25 °C içindir; örnek projeler 27 °C’de çözüldüğünden LED
+  akımı beklenenden %0,06 düşüktür (testler %0,1 tolerans tanır; 25 °C’de fark 10⁻¹² düzeyindedir).
+  LED modelinin sıcaklık davranışı basitleştirilmiştir: doyma akımı silisyumun bant aralığıyla
+  ölçeklenir, gerçek LED’lerin sıcaklık katsayısını (yaklaşık −2 mV/K) vermez.
+- **AC taraması** düğüm gerilimlerini ve aktarım işlevini (kazanç, faz, −3 dB frekansı) verir;
+  bileşen akımları kaydedilmez. Giriş kaynağı fonksiyon üreteci ya da devredeki bir pildir;
+  akım sınırlı laboratuvar güç kaynağı AC girişi olamaz. **DC taraması** tek bir kaynağın
+  gerilimini tarar (pil, laboratuvar kaynağı ya da bağlı bir sanal kaynak).
+- **SPICE:** devre, Dosya › Dışa Aktar › “SPICE netlist (.cir)” ile SPICE3 netlist olarak yazılır
+  (motorun çözdüğü ilkel elemanlar ve model parametreleri). SPICE karşılığı olmayan davranışsal
+  modeller (işlemsel yükselteç makrosu, NE555, lojik entegreler, mikrodenetleyici kartları, sanal
+  laboratuvar kaynağı…) dosyaya yazılmaz; hangilerinin yazılmadığı dosyada ve tanılama panelinde
+  bildirilir. Canlı analiz `.op` olarak yazılır. **SPICE dosyası içe aktarılamaz** (motorun içe
+  aktarıcısı arayüze bağlı değildir). Dışa aktarılan dosya yalnızca ngspice 45 (WebAssembly
+  derlemesi, geliştirme bağımlılığı) ile ve referans devre için denenmiştir; LTspice gibi başka
+  programlarda denenmemiştir.
+- Şematik çalışma alanındaki Netlist bölümünün “SPICE metni (deneysel)” biçimi okunabilir bir
+  dökümdür (bileşenler yorum satırıdır); bir SPICE simülatörünün girdisi değildir.
+- Doğruluk, `ACCURACY_REPORT.md` içindeki devre sınıfları için ölçülmüştür. **Simülasyon sonuçları
+  fiziksel devrenin elektriksel güvenliği için garanti değildir.**
+
+## 3a. Tezgâhtaki ölçü aletleri ve dokunulabilen parçalar
+
+Kaynak: `COMPONENT_SUPPORT_MATRIX.json` (`interaction` alanı), `tests/integration/interactive-parts.test.ts`,
+`tests/integration/bench-circuits.test.ts`, `tests/e2e/product/19-interactive-instruments.test.mjs`.
+
+- **3D’de kullanılabilen parçalar 35 bileşenle sınırlıdır** (71 kontrol). Çekirdek kütüphaneden 16:
+  buton, üç anahtar türü, DIP anahtar, potansiyometre, trimpot, ayarlı kondansatör, döner kodlayıcı,
+  güç kaynağı, multimetre, osiloskop, fonksiyon üreteci, Arduino Uno ve Nano’nun sıfırlama düğmesi.
+  Genişleme paketinden 19 (0.12.0): iki panel potansiyometresi, yedi trimpot, üç toggle anahtar,
+  rocker anahtar, dört DIP anahtar, iki buton. 20 bileşen yalnızca canlanır: çekirdek kütüphaneden
+  altısı (LED, RGB LED, 7 parçalı gösterge, DC motor, servo, adım motoru) ve genişleme paketinin 13
+  LED’i ile RGB LED’i (0.12.0: gövdeleri hesaplanan akımla orantılı ışır). Kalan 1.738 bileşen
+  durağan modeldir. Genişleme paketinin simüle edilen **16 DC motoru, 6 servosu, hoparlörleri ve
+  7 parçalı göstergesi durağandır**: paket modelleri tek parçadır (milin ya da bir parçanın tek
+  başına ışıyan bölümünün kendi düğümü yoktur), durumları yalnızca sonuçlarda ve etiketlerde
+  görünür. LED gövdesinin ışık rengi modelin malzeme adından gelir (kırmızı, beyaz); bu LED’lerin
+  renk parametresi yoktur.
+- **Genişleme parçalarının hareket aralıkları.** Panel potansiyometreleri 300° (paket verisi),
+  çok turlu trimpotlar 10 / 12 / 25 tur, Bourns 3386 310° (veri sayfası), toggle kolları modelin
+  kendi yatıklığı kadar (18°) döner. RM-065 için 270°, rocker için 10°, B3S butonu için 0,25 mm
+  **tipik değerlerdir** (parçanın notunda yazar); üretici belgesiyle doğrulanmamıştır. Hareket
+  yalnızca görünüştür: elektriksel davranışı parametre belirler.
+- **Sıfırlama düğmesi yalnızca emülasyonu yapılan iki kartta çalışır** (Arduino Uno R3, Nano):
+  basılı tutulduğu sürece işlemci sıfırlamada kalır, bırakılınca program baştan başlar. Düğme
+  işlemciyi doğrudan tutar: RESET başlık pinine bağlı dış devre düğmeye basıldığını görmez
+  (düğmenin hattı toprağa çekmesi ve karttaki 10 kΩ çekme direnci modellenmez). Diğer **sekiz
+  kartın düğmelerine basılamaz** (Mega, Leonardo, Micro, ESP32, ESP8266, Nucleo, Pico, Pico W:
+  sıfırlama / BOOT / kullanıcı düğmeleri modelde ayrı parçadır ama işlemci emülasyonu olmadığı için
+  arkalarında bir işlev yoktur; basılabilen ama hiçbir şey yapmayan bir düğme süs olurdu).
+  **Röle ve dil kontağının** görünen hareketli parçası yoktur: röle kapalı (opak) gövdelidir, gerçekte
+  de armatürü dışarıdan görülmez. Durumları (“Enerjili / Bırakılmış”) sonuçlarda ve simülasyon
+  panelinde görünür; modele gerçekte olmayan bir gösterge eklenmedi.
+- **OLED SSD1306 ekranı karanlık kalır**: I²C denetleyicisi modellenmediği için gösterilecek bir
+  içerik yoktur; uydurma bir görüntü çizilmez. **LCD 1602** karakterleri simüle edilen HD44780
+  denetleyicisinden gelir, ancak karakterler nokta matrisi olarak değil düz yazı tipiyle çizilir
+  (programın tanımladığı sekiz özel karakter nokta nokta çizilir); A00 ROM’unun Japonca
+  karakterleri “▒” olarak gösterilir.
+- **Multimetre** otomatik kademelidir (dört basamak); kademe seçimi, sayım hatası ve doğruluk sınıfı
+  modellenmez, sigorta atmaz (aşırı akım yalnızca uyarıdır), kapasite / sıcaklık / transistör kipleri
+  yoktur. DC çalışma noktası analizinde AC ve frekans okuması 0’dır (bunlar zaman analizinde ve
+  canlı simülasyonda ölçülür). **Osiloskop** süpürme başına 120 nokta ve 8 bit düşey çözünürlükle
+  çizer; tetik kaynağı 1. kanaldır, yükselen kenardır; XY kipi, imleçler ve AC kuplaj yoktur.
+  **Fonksiyon üreteci** sinüs, kare (%50) ve üçgen üretir; görev oranı ve süpürme ayarı yoktur.
+- **Problar ayrı nesne değildir**: ölçü aletinin girişine atlama kablosu bağlanır.
+- **Tezgâha konabilen bir lojik analizör yoktur.** Simülasyon çalışma alanındaki sanal lojik
+  analizör paneli çalışır (kanalları proje pinlerinden seçilir).
+- 3D’de bir kontrolü kullanmak için **Seç** aracı etkin olmalıdır; **Taşı** ve **Döndür** araçlarında
+  aynı tıklama parçayı taşır. Ctrl basılıyken tıklama her zaman seçimdir. Tekerlekle ayar yoktur
+  (tekerlek yakınlaştırır). Dokunmatik ekran hareketleri denenmemiştir.
+- Atlama **kablolarının** rengi serbesttir (10 standart + özel renk); kütüphanedeki atlama teli
+  **parçalarının** (jumper-wire-mm/mf/ff) rengi yalnızca kendi on seçeneğinden biri olabilir ve
+  yerleştirilmeden önce değil, yerleştirildikten sonra Özellikler panelinden değiştirilir.
+
+## 4. Şematik ve 3D eşzamanlaması
+
+- Şematikte yapılan bağlantı için tezgâhta kablo **kendiliğinden çizilmez**; bağlantı “çözülmemiş”
+  olarak listelenir. Kullanıcı bildirimdeki bağlantıya tıklayarak kabloyu çektirebilir (bacak
+  breadboard’daysa aynı şeridin boş deliğine; yer yoksa çizilmez ve nedeni söylenir) ya da kendisi
+  çeker. Simülasyon ve kart bu bağlantıyı her durumda kullanır.
+- Şematikte eklenen bileşen tezgâhın kenarına bırakılır ve taşınana kadar “yerleştirilmeyi
+  bekliyor” olarak işaretlenir.
+- Tezgâhta fiziksel olarak kurulu bir bağlantı şematikten kaldırılamaz (düzenleme reddedilir);
+  önce 3D çalışma alanında kablo sökülmeli ya da parça çıkarılmalıdır.
+- 3D’de kurulan devrenin şema çizimi otomatik oluşturulur; çizim ancak kullanıcı şemayı
+  düzenlediğinde projeye kalıcı olarak yazılır (yalnızca değer değiştirmek çizimi kalıcılaştırmaz).
+- **Otomatik çizim bir yerleşim sezgiselidir, şema tasarımcısı değildir.** Semboller kaynaktan
+  başlayarak sütunlara dizilir, hatlar 2,5 mm ızgarada gövdelerden kaçınarak ve yabancı hatları
+  yalnızca dik keserek çekilir; aynı ağın dalları bağlantı noktasıyla birleşir. 80’den fazla sembol
+  içeren devrelerde sütun yerleşimi yerine sıra paketleme kullanılır ve sayfa genişletilir. Yoğun
+  devrelerde hatlar yine de kesişebilir; yolu bulunamayan bir bağlantı gövdelerin çevresinden dolaşan
+  yedek bir hatla çizilir. Okunaklı bir şema için sembolleri taşımak kullanıcıya kalır. Sınanan:
+  6, 17, 79, 151 ve 401 sembollü devreler (`tests/integration/schematic-auto-draw.test.ts`).
+- Bir ağ etiketine, başka bir ağın taşıdığı ad verilemez (düzenleme reddedilir): iki ağı adla
+  birleştirmek için hatla bağlamak gerekir.
+- Breadboard’lar, atlama kabloları ve pin başlığı prototipleme parçalarıdır: şemada ve kartta yer almazlar.
+- Çekirdek kütüphanenin 14 parçasının özel sembolü yoktur (sekiz geliştirme kartı, direnç ağı, ortak
+  mod bobini, BMP280, IR alıcı, Hall sensörü, toprak nemi sensörü, pil yuvası… ); pinlerinden üretilen dikdörtgen blok
+  sembolle çizilirler. Bağlı 82 sembolün 21’i veri sayfasına göre doğrulanmış, 44’ü genel, 17’si
+  doğrulanmamıştır. Genişleme paketinin sembolleri için §2.
+- Şematik düzenleyicinin “Bileşen Ekle” listesi bir kerede 200 satır gösterir (1.774 parça
+  sunulur); kalanına arama ya da kategori seçimiyle ulaşılır.
+
+## 5. PCB ve üretim
+
+- **Yerleşik 47 ayak izinin 42’si doğrulanmıştır**; kalan beşi doğrulanmamıştır: `bluepill_socket`
+  (resmî çizimi olmayan kart), `buzzer_12mm_p7.6` (veri sayfası pin çapını vermez), `led_0805`,
+  `radial_p5.08` (genel iki bacaklı desen) ve `soic16`. Bunlardan birini kullanan kartın üretim raporu
+  “Engellendi” durumundadır ve hangi parçanın hangi deseni kullandığını söyler; dosyalar yine de
+  yazılır. 5 Aralık 2026’da doğrulananlar: yuvarlak 5 mm ve 3 mm LED ile 0,56 inç 7 parçalı gösterge
+  (Kingbright veri sayfalarının “Recommended PCB Layout” çizimleri), Arduino Nano ve ESP32-DevKitC
+  soketleri (Arduino ve Espressif ölçü çizimleri), Arduino Uno kalkan başlıkları (Uno R3’ün resmî
+  kart dosyasındaki 32 başlık deliği ve 4 montaj deliği). ESP32 soketi yalnızca Espressif’in kendi
+  kartına uyar (sıra aralığı 25,40 mm); 22,86 mm aralıklı kartlar oturmaz. 0.12.0’da eklenen SIP-9
+  direnç ağı deseni (`r_array_sip9`) Bourns 4600X veri sayfasının ölçülerine dayanır (2,54 mm adım,
+  uç kesiti, gövde); veri sayfası lehim deseni vermediği için **delik (0,9 mm) ve ped (1,6 mm)
+  çapları kuralla türetilmiştir** (en büyük uç köşegeni + 0,2 mm) ve desenin notunda böyle yazar.
+- **Çekirdek kütüphanenin 96 parçasının 67’sinin ayak izi vardır**: 48’i doğrulanmış desenle tam
+  eşleşir, 19’u kısıtlıdır (uyumlu bir desen, doğrulanmamış bir desen ya da kart dışı parçanın kablo
+  pedleri). **29 parçanın ayak izi yoktur:** potansiyometre (PTV09A), trimpot (3362P), röle (SRD),
+  döner kodlayıcı (EC11), köprü doğrultucu (DB107), eksenel ve SMD bobin, ortak mod bobini, TVS diyot,
+  reed anahtar, yedi geliştirme kartı (Mega 2560, Leonardo, Micro, NodeMCU, Nucleo F401RE, Pico,
+  Pico W), toprak nemi sensörü, DC motor, toggle ve rocker anahtar, piller, pil yuvası, laboratuvar
+  güç kaynağı ve üç tezgâh ölçü aleti. Bu parçalar karta aktarılırken karar ister; uygulama bir bağlantı
+  elemanı önerir (kaynak ve motorlar için vidalı klemens, diğerleri için pin başlığı) ve öneri tek
+  tıkla atanır. Karta lehimlenen bir parçanın (ör. potansiyometre) pin başlığıyla temsil edilmesi
+  parçanın kendi kılıfı değildir: kart üzerinde parçanın gövdesi için yer ayrılmaz.
+  Genişleme paketinin lehim desenleri için §2.
+- **“Otomatik Yerleştir” bir yardımcıdır, yerleşim tasarımcısı değildir.** Kartın dışında bekleyen
+  (ya da seçili) ayak izlerini bağlantı sırasına göre, bağlandıkları pedlere yakın ve birbirinden
+  2,54 mm açıkta, 1,27 mm ızgaraya dizer; karttaki parçalara ve yollara dokunmaz, yolları bağlı ya da
+  kilitli ayak izlerini yerinde bırakır. Kart yalnızca **dikdörtgense** ve parçalar sığmıyorsa sağa
+  ve aşağı doğru 5 mm’lik adımlarla büyütülür (en çok 500 mm); dikdörtgen olmayan kartta sığmayan
+  parçalar dışarıda bekler. Sonuç her zaman kural denetiminden geçmek zorunda değildir ve en kısa
+  yolları vermez; yoğun kartlarda parçaları elle düzeltmek gerekir. Klemensin kablo girişinin kart
+  kenarına bakması ya da ısınan parçaların ayrılması gibi tasarım kuralları gözetilmez. Arduino Uno
+  kalkanında parçalar kalkanın dış hattının **yanına** konur (kalkan alanı tek bir yerleşim alanı
+  sayılır), bu yüzden kart Uno’dan büyük olur. Sınanan: altı devre ve 11 örnek kartın tamamı
+  otomatik yerleşimden sonra tam yönlenir ve kural denetiminden bulgusuz geçer
+  (`tests/integration/pcb-auto-flow.test.ts`, `packages/pcb-schematic/tests/autoPlace.test.ts`).
+- Çok sayıda parça bir kerede karta aktarıldığında ayak izleri kart dış hattının altına, kart
+  genişliğinde (en az 300 mm) satırlar hâlinde bırakılır; art arda yapılan büyük aktarımların
+  satırları üst üste gelebilir.
+- 9 V pil gibi kart üstü olmayan parçalar kartta bağlantı elemanıyla temsil edilir; 3D PCB
+  görünümünde pil modeli değil klemens ya da pin başlığı çizilir (bunlar yordamsal yer tutuculardır).
+- **Arduino Uno’nun 3D modeli kalkan ayak izinin üzerine konmaz:** A4, A5 ve GND uçları kartta iki
+  yerde bulunduğundan model–ped eşleştirmesi sınırın üzerinde sapma verir; 3D PCB görünümünde yalnızca
+  başlık delikleri ve sade bir gövde görünür. Çekirdek kütüphanenin diğer 66 bağlı modelinde pin–ped
+  sapması en çok 0,29 mm’dir; genişleme paketinin karta lehimlenen 1.555 parçasının tamamı
+  pedlerinin üzerindedir (en büyük sapma 0,275 mm).
+- **Otomatik yönlendirici bir ızgara aramasıdır, kart tasarımcısı değildir.** Her kartı tamamlaması
+  garanti değildir; tamamlanmayan bağlantılar sayılır ve gösterilir. Bağlantılar kısadan uzuna, birer
+  birer yönlendirilir; önce çekilen yol sonrakinin önünü kapatabilir (yırtıp yeniden yönlendirme
+  yoktur; ikinci geçişte başarısız bağlantılar öne alınır). Yol genişliği bütün ağlarda aynıdır
+  (kuralların varsayılanı):
+  güç yolları kendiliğinden kalınlaştırılmaz, diferansiyel çift, uzunluk eşleme ve 45° dışında köşe
+  biçimi yoktur. Eşit maliyetli yollarda delikli pedler arası bağlantı yüzey montaj pedi az olan yüze
+  konur; yüzey montaj parçası olmayan kartta üst yüze. **Tek yüzlü kart** isteniyorsa kartın katman
+  yapısı tek katmana alınmalıdır (hiçbir şey seçili değilken sağ panelde Kart › Bakır katman yapısı);
+  iki katmanlı kartta yönlendirici kendiliğinden tek yüzde kalmaz (226 kütüphane kartının 121’i iki
+  yüzü kullanır, 10’unda via vardır). Sınanan: 226 kütüphane devresi, 11 örnek kart ve
+  500 bileşene kadar ölçüm kartları tam yönlenir (`tests/integration/circuit-library.test.ts`,
+  `PERFORMANCE_REPORT.md`).
+- **“Kartı Sığdır” yalnızca dikdörtgen kartta çalışır.** Kartı, üzerindeki ayak izlerini, bakırı,
+  delikleri ve serigrafiyi içine alan en küçük tam milimetrelik dikdörtgene ayarlar; hiçbir şeyi
+  taşımaz ve parçaları sıkıştırmaz (yerleşim seyrekse kart da büyük kalır). Çokgen sınıra dokunmaz,
+  kartın dışında bekleyen ayak izlerini saymaz ve bildirir. Kart küçülünce **bakır alan dolguları
+  eskir** ve yeniden doldurulmalıdır (uygulama bunu işaretler). Montaj deliği, kenar payı ya da kutu
+  ölçüsü gibi mekanik gereksinimleri bilmez: kart boyutu Özellikler panelinden elle de yazılabilir.
+- Üretim dosyaları bağımsız ayrıştırıcılarla (`gerber-parser`, `pcb-stackup`) doğrulanmıştır;
+  **bir üreticiye gönderilerek doğrulanmamıştır.** Kural denetimleri kartın üretilebileceğinin
+  ya da elektriksel olarak güvenli olduğunun garantisi değildir.
+- Elle yol çizme, via, bakır alan, kart dış hattı düzenleme ve 4 katmanlı kartlar modülün kendi
+  testleriyle doğrulanmıştır; bütünleşik uygulamada arayüz üzerinden uçtan uca testleri yoktur.
+
+## 6. 3D çalışma alanı
+
+- Motor, başka bir parçayla çakışan yerleşimi kabul etmez; parça en yakın serbest konuma kayar.
+- Yerleştirilen bir parça, bırakıldığı yönde deliklere oturmuyorsa ya da bacakları aynı şeride
+  düşüyorsa kendiliğinden çeyrek tur döner (dört bacaklı buton ve entegreler orta oluğun iki
+  yanına oturur). Bu yalnızca **yeni yerleştirilen** parça içindir ve kullanıcı R’ye basana kadar
+  geçerlidir; tezgâhta duran bir parça taşınırken kendiliğinden dönmez.
+- Motor mili, röle ve ekran gibi görsel bağlamalar modülün testleriyle doğrulanmıştır; bütünleşik
+  uygulamada uçtan uca LED parlaklığı ve rengi ile ağ gerilimi / pin akımı etiketleri sınanmıştır.
+- Ölçüm ve uyarı etiketleri birbirini örtmez: uzaktan bakıldığında bir kısmı çizilmez, görünüm
+  yakınlaştıkça görünür. Simülasyon çalışma alanında gerilim etiketleri önce yerleştirilir; akım
+  etiketlerinin hepsini görmek için 3D görünümü yakınlaştırmak ya da ayırıcıyı sürükleyip
+  büyütmek gerekir.
+- **Çoğalt (Ctrl+D):** breadboard’a takılı bir parçanın kopyası aynı kartın sıradaki boş deliklerine
+  oturur (2,54 mm adımlarla, önce X sonra Z boyunca aranır). Kart 90°’nin katı olmayan bir açıyla
+  duruyorsa ya da boş delik kalmamışsa kopya, eskisi gibi, parçanın yanına serbest konur.
+- Parçaya sağ tıkla açılan bir bağlam menüsü yoktur (sağ tuş görünümü döndürür); çoğaltma, döndürme
+  ve silme Düzenle menüsünde ve klavye kısayollarındadır. 3D Tasarım’da görünüm sağ tuşla, 3D PCB
+  görüntüleyicisinde sol tuşla döndürülür; her iki alanda da ipucu satırı bunu yazar.
+- Bir LED’in iki bacağı aynı breadboard şeridine takılabilir (gerçek kartta olduğu gibi); uygulama
+  bunu engellemez ve ayrıca uyarmaz, simülasyon LED’in yanmadığını gösterir.
+- **Jumper rotası gövde hacimlerine göre çizilir; kablo fiziği değildir.** Çarpışma için modele ait
+  döndürülmüş gövde kutuları (yoksa parça sınırları) kullanılır. Bu nedenle jumper girintili bir
+  gövdeden gerekenden geniş geçebilir. Sabit fiş başka bir
+  parçayla fiziksel olarak örtüşüyorsa fiş taşınmaz; esnek bölüm için de açık yol bulunamazsa
+  kablo turuncu çizilir ve Seç aracında üzerine gelince uyarı görünür. Parçaları ayırın veya bir
+  rota noktası ekleyin. Kendi gövdesine gömülü kontakta yalnızca ilk çıkış / son giriş bölümü
+  muaf tutulur. Kablo yarıçapı ve görsel boşluk **elektriksel güvenlik mesafesi değildir**.
+- **Kablolar birbirine yol verir (0.11.1); bu da kablo fiziği değildir.** Sonra çekilen kablo önce
+  çekilene ve bütün fişlere yer verir: yanına yatar, üstünden aşar ya da fişin çevresinden dolanır.
+  Sınırları: (a) kablonun fişten çıktığı ilk ~5 mm sabittir; aynı bacağa ya da birbirine değen
+  kontaklara takılan kablolar bu bölümde yine üst üste görünebilir. (b) Çok sayıda kablo aynı dar
+  yerden geçiyorsa (sık bir demet) birkaç geçişten sonra küçük örtüşmeler kalabilir; kablolar
+  yığılmaz, ağırlıkla sarkmaz. (c) Yol verirken kablo bir bileşen gövdesine yaklaşabilir; gövde
+  kaçınması bu son adımdan önce yapılır. (d) Öncelik çekilme sırasıdır, kullanıcı değiştiremez; bir
+  kabloyu elle yönlendirmek için rota noktası eklenir. (e) Çıtçıt başlık ve krokodil/klips uçları
+  engel sayılmaz. (f) Çizilmekte olan (taslak) kablo herkese yol verir, kimse ona yol vermez.
+  Kabloların birbirine değmesi ya da ayrılması **elektriksel bağlantıyı değiştirmez**.
+- **Pil başlığı ve banana fiş yalnızca çizimdir.** Modelin kontak düğümü “9 V çıtçıt” ya da
+  “4 mm klemens / yuva” diyorsa kablo ucunda bunlar çizilir; ayrı bir bileşen değildirler, şematikte
+  ve malzeme listesinde yer almazlar. Kütüphanedeki “9 V pil başlığı” bileşeni (`ntc.con.9v-battery-snap`)
+  ayrı bir parçadır ve pile takılmaz.
+- **Bileşenlerin görünüşü malzeme adından türetilir.** Modeller düz renkli malzemeler taşır; motor
+  malzemenin adına bakarak (metal, siyah plastik, mercek, cam…) parlaklık, yansıma ve saydamlık
+  verir. Kütüphanelerin kullandığı adlar tanınır; tanınmayan bir ad, değerlerine göre
+  değerlendirilir. Yüzey dokusu, yazı kabartması ya da kenar yuvarlaması eklenmez: model ne kadar
+  ayrıntılıysa o kadar ayrıntılı görünür (genişleme paketindeki mikrofon kapsülü ve ultrasonik
+  dönüştürücü gibi birkaç parça hâlâ yalın silindirlerdir).
+- **Yuvarlak yüzeylerdeki dikişler yalnızca gölgelendirmede giderilir.** Motor, yuvarlak bir
+  yüzeyin parçaları arasındaki sığ açılı (32°’ye kadar) dikişlerde yüzey normallerini birleştirir;
+  modelin noktalarına dokunmaz. Bu yüzden parçanın dış çizgisi değişmez: 16 kenarla çizilmiş bir
+  silindirin kenarı yakından bakıldığında yine çokgendir. Daha keskin açıyla çizilmiş yuvarlaklar
+  (sekiz kenarlı bir gövde, iki basamaklı bir köşe) ve tek bir sığ kenarı olan düz yüzler olduğu
+  gibi kalır.
+- 3D PCB görünümü kendi ışıklandırmasını kullanır; 3D tasarım alanındaki yeni görünüm oraya uygulanmadı.
+
+## 7. Performans ölçümleri
+
+- Bütün ölçümler tek bir bilgisayarda (Intel Core 7 240H, 16 mantıksal çekirdek, 23,6 GB RAM,
+  Windows 11), ekran dışı pencerelerde yapılmıştır (`PERFORMANCE_REPORT.md`). **Düşük donanımlı
+  bilgisayarlarda bu sürüm ölçülmemiştir:** 0.11.0’ın raporundaki daha küçük bilgisayarın
+  (Intel Core i5-12400, tümleşik grafik, 7,3 GB RAM) ölçümleri 0.12.0 için yinelenmemiştir.
+- 500’den fazla bileşenli projeler ve uzun süreli çalışma (saatler) ölçülmemiştir.
+- **0.11.1 ile karşılaştırma aynı bilgisayarda, art arda yapılmıştır** (`PERFORMANCE_REPORT.md` §1a;
+  ham veriler `benchmarks/results/baseline/`). Başlangıç süresi, 3D kare hızları ve simülasyon
+  süreleri ölçüm oynaklığı içinde aynıdır; otomatik yönlendirme hızlanmıştır. Bedeli ölçülmüştür ve
+  gizlenmemiştir: bellek yaklaşık %3 artmıştır (genişleme parçalarının simülasyon bağlamaları ve
+  devre kütüphanesinin dizini bellekte tutulur), arayüz paketi %7 büyümüştür, şematik ve simülasyon
+  çalışma alanlarının **ilk** açılışı 18 ve 27 ms uzamıştır (nedeni belirlenememiştir; CPU profili
+  JavaScript süresinde fark göstermez), simülasyon motorunun her kuruluşu yaklaşık 0,2 ms daha uzun
+  sürer (model kaydı 125 modelden 220 modele büyümüştür), ölçüm kartının alt yüzündeki bakır dolgusu
+  daha çok yolun çevresinden dolaştığı için daha uzun sürer (500 bileşende 250 → 306 ms).
+- Kare hızı ekranın yenileme hızıyla sınırlıdır (ölçüm bilgisayarında 144 Hz): 500 bileşene kadar
+  ölçülen sahneler bu hıza ulaşır. Hepsi farklı 500 genişleme parçası içeren sahne 115,5 kare/s
+  ile çizilir (2.084 çizim çağrısı, kare başına 7,9 ms CPU, 1,16 GB bellek): her
+  farklı model ayrı çizilir, aynı modelin kopyaları ise tek çağrıda. Bütün kütüphane yüklüyken boş
+  projede bellek 0,69 GB, kütüphane panelinde aramalar yapıldıktan sonra (görünen küçük
+  resimler yüklü) 0,98 GB’dir.
+- Devre Kütüphanesi listesi sayfalanmaz: 226 devrenin tamamı çizilir (pencerenin ilk açılışı
+  0,33 s, sonrakiler 26 ms). Binlerce devrelik bir kütüphane için liste
+  sanallaştırılmalıdır; bu ölçülmemiştir.
+- Kare hızı ve süre ölçümleri bilgisayar başka işlerle de kullanılırken yapılır ve bundan etkilenir
+  (ölçüm sırasında başka uygulamalar açıktı). Dönüşler art arda üç kez, çalışma alanı açılışları
+  dokuz kez, başlangıç beş kez ölçülür; rapora ortancaları yazılır.
+
+## 8. Geliştirme ortamı notları
+
+- Modüllerin kendi uçtan uca testlerinden biri (PC 5, piksel karşılaştırması) %125 ekran ölçeğinde
+  başarısızdır; bütünleşik ürünün uçtan uca testleri pencereleri ölçek 1 ile açtığı için etkilenmez.
+- Modüllerin önizleme uygulamaları (PC 2, PC 4, PC 5) paketlerinde geliştirme aracı olarak durur;
+  bütünleşik çalışma alanında ayrıca derlenip sınanmamıştır.
+- **Bağımlılık güvenlik taraması** (`npm audit`, 12 Aralık 2026’da yinelendi; 478 paket): 12 bulgu (11 orta, 1 yüksek).
+  Hepsi paketleme aracı `electron-builder` 26.18.0’ın geçişli bağımlılıklarındadır (`tar`, `glob`,
+  `minimatch`; `@electron/asar`, `app-builder-lib` üzerinden). **Dağıtılan uygulamaya girmezler**:
+  pakete `node_modules` konmaz, uygulama yalnızca kendi derlenmiş kodunu taşır; uygulamanın çalışma
+  zamanı bağımlılıklarında (React, three.js, yazı tipleri, simgeler) bulgu yoktur. Bulgular arşiv
+  açma ve dosya deseni eşleme hatalarıdır ve yalnızca paketleme sırasında, electron-builder’ın
+  kendi indirdiği (SHA-512 ile doğruladığı) araç arşivleri için çalışır. `npm audit`’in önerdiği
+  “düzeltme” electron-builder’ı 25.1.0’a **düşürmektir**; uygulanmadı. electron-builder bu
+  bağımlılıkları güncellediğinde sürüm yükseltilmelidir.

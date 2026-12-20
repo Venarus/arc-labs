@@ -1,0 +1,506 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "jumper-wire-mf",
+ "typeNumber": 99,
+ "category": "prototyping",
+ "names": {
+  "tr": "Atlama Kablosu (Erkek–Dişi)",
+  "en": "Jumper Wire (Male–Female)"
+ },
+ "description": {
+  "tr": "Bir ucu erkek pinli, diğer ucu dişi yuvalı 2,54 mm atlama kablosu; modül pinlerini breadboard'a taşımak için kullanılır."
+ },
+ "keywords": [
+  "jumper",
+  "atlama kablosu",
+  "dupont",
+  "kablo",
+  "bağlantı"
+ ],
+ "referenceDesignatorPrefix": "W",
+ "variant": {
+  "manufacturer": "generic",
+  "partNumber": "Dupont 2.54 mm male-female jumper lead",
+  "package": "2,54 mm tekli krimp yuva"
+ },
+ "mounting": {
+  "type": "free",
+  "breadboardCompatible": false,
+  "pinPitchMm": null,
+  "rowSpacingMm": null,
+  "placement": {
+   "hosts": [
+    "breadboard",
+    "workbench"
+   ],
+   "snap": "connector",
+   "rotationStepDeg": 0,
+   "straddlesCentreChannel": false,
+   "notesTr": "Uçlar uyumlu bağlantı noktalarına takılır; kablo gövdesi esnektir."
+  }
+ },
+ "physical": {
+  "units": "mm",
+  "frame": "right-handed, +Y up, seating plane Y = 0",
+  "boundingBox": {
+   "min": [
+    -13.95,
+    -6.0,
+    -1.25
+   ],
+   "max": [
+    13.95,
+    26.0346,
+    1.265
+   ]
+  },
+  "size": {
+   "x": 27.9,
+   "y": 32.0346,
+   "z": 2.515
+  },
+  "nominalBody": {
+   "housing": [
+    2.5,
+    2.5,
+    14.0
+   ],
+   "wireDiameter": 1.4
+  },
+  "dimensionSource": "generic-nominal",
+  "dimensionVerification": "nominal-generic"
+ },
+ "pins": [
+  {
+   "id": "a",
+   "number": "A",
+   "name": "A",
+   "electricalType": "passive",
+   "displayName": {
+    "tr": "A ucu",
+    "en": "End A"
+   },
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "CP__a__main",
+     "position": [
+      -12.7,
+      0.0,
+      0.0
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "dupont-male",
+     "contact": {
+      "shape": "square",
+      "sizeMm": [
+       0.64
+      ],
+      "lengthMm": 6.0
+     },
+     "parentNode": "PART__end_a"
+    }
+   ]
+  },
+  {
+   "id": "b",
+   "number": "B",
+   "name": "B",
+   "electricalType": "passive",
+   "displayName": {
+    "tr": "B ucu",
+    "en": "End B"
+   },
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "CP__b__main",
+     "position": [
+      12.7,
+      0.0,
+      0.0
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "dupont-female",
+     "contact": {
+      "shape": "square",
+      "sizeMm": [
+       0.9
+      ],
+      "lengthMm": 6.5
+     },
+     "parentNode": "PART__end_b"
+    }
+   ]
+  }
+ ],
+ "internalConnections": [
+  [
+   "a",
+   "b"
+  ]
+ ],
+ "electrical": {
+  "parameters": [
+   {
+    "id": "color",
+    "name": {
+     "tr": "Kablo rengi",
+     "en": "Wire colour"
+    },
+    "unit": null,
+    "unitSymbol": "",
+    "valueType": "color",
+    "default": "#c22b2e",
+    "min": null,
+    "max": null,
+    "options": [
+     "#c22b2e",
+     "#151515",
+     "#e2c21f",
+     "#2e8f4a",
+     "#2463c4",
+     "#e2731d",
+     "#eceae4",
+     "#6b4423",
+     "#7a3fa0",
+     "#8b8d90"
+    ],
+    "kind": "configurable",
+    "source": "generic-default",
+    "editable": true,
+    "noteTr": null
+   },
+   {
+    "id": "length",
+    "name": {
+     "tr": "Kablo uzunluğu",
+     "en": "Wire length"
+    },
+    "unit": "m",
+    "unitSymbol": "m",
+    "valueType": "number",
+    "default": 0.2,
+    "min": 0.05,
+    "max": 0.5,
+    "options": null,
+    "kind": "configurable",
+    "source": "generic-default",
+    "editable": true,
+    "noteTr": null
+   },
+   {
+    "id": "resistance",
+    "name": {
+     "tr": "Seri direnç (model)",
+     "en": "Series resistance (model)"
+    },
+    "unit": "ohm",
+    "unitSymbol": "Ω",
+    "valueType": "number",
+    "default": 0.05,
+    "min": 0.0,
+    "max": 1.0,
+    "options": null,
+    "kind": "configurable",
+    "source": "generic-default",
+    "editable": true,
+    "noteTr": "Genel varsayılan; ideal iletken için 0 seçilebilir."
+   },
+   {
+    "id": "maxCurrent",
+    "name": {
+     "tr": "Önerilen azami akım",
+     "en": "Recommended maximum current"
+    },
+    "unit": "A",
+    "unitSymbol": "A",
+    "valueType": "number",
+    "default": 1.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "rating",
+    "source": "generic-default",
+    "editable": false,
+    "noteTr": "Tipik 26 AWG atlama kablosu için ihtiyatlı genel değer."
+   }
+  ],
+  "simulation": {
+   "modelRef": "notreda.sim.wire",
+   "deviceHint": null,
+   "status": "reference-only"
+  }
+ },
+ "schematic": {
+  "symbolRef": "notreda.sym.wire",
+  "status": "reference-only"
+ },
+ "pcb": {
+  "footprintRef": null,
+  "kicadEquivalent": null,
+  "packageName": "2,54 mm tekli krimp yuva",
+  "footprintVerified": false,
+  "status": "not-applicable"
+ },
+ "assets": {
+  "model": "assets/models/jumper-wire-mf.glb",
+  "thumbnail": "assets/thumbnails/jumper-wire-mf.png",
+  "metadata": "assets/metadata/jumper-wire-mf.json",
+  "blendSource": "blender/source/jumper-wire-mf.blend"
+ },
+ "materials": [
+  "NL_dyn_wire_insulation",
+  "NL_metal_gold",
+  "NL_plastic_black",
+  "NL_rubber_black"
+ ],
+ "dynamicMaterials": [
+  {
+   "material": "NL_dyn_wire_insulation",
+   "role": "wire-colour",
+   "parameter": "color"
+  }
+ ],
+ "interactiveParts": [
+  {
+   "node": "PART__end_a",
+   "kind": "free-end",
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "pivot": [
+    -12.7,
+    0.0,
+    0.0
+   ],
+   "limits": [
+    0.0,
+    0.0
+   ],
+   "parameter": null,
+   "noteTr": "A ucu bağımsız konumlandırılır; kablo gövdesi 3B motor tarafından üretilir."
+  },
+  {
+   "node": "PART__end_b",
+   "kind": "free-end",
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "pivot": [
+    12.7,
+    0.0,
+    0.0
+   ],
+   "limits": [
+    0.0,
+    0.0
+   ],
+   "parameter": null,
+   "noteTr": "B ucu bağımsız konumlandırılır; kablo gövdesi 3B motor tarafından üretilir."
+  }
+ ],
+ "attachPoints": [
+  {
+   "id": "wire_a",
+   "node": "ATTACH__wire_a",
+   "kind": "wire-exit",
+   "position": [
+    -12.7,
+    15.2,
+    0.0
+   ],
+   "direction": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "parentNode": "PART__end_a"
+  },
+  {
+   "id": "wire_b",
+   "node": "ATTACH__wire_b",
+   "kind": "wire-exit",
+   "position": [
+    12.7,
+    15.2,
+    0.0
+   ],
+   "direction": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "parentNode": "PART__end_b"
+  }
+ ],
+ "extensions": {
+  "wire": {
+   "ends": [
+    {
+     "node": "PART__end_a",
+     "pin": "a",
+     "gender": "male",
+     "attachPoint": "wire_a"
+    },
+    {
+     "node": "PART__end_b",
+     "pin": "b",
+     "gender": "female",
+     "attachPoint": "wire_b"
+    }
+   ],
+   "previewNode": "PART__wire_preview",
+   "previewSpanMm": 25.4,
+   "insulationDiameterMm": 1.4,
+   "conductor": "26 AWG stranded copper (typical)",
+   "nominalLengthMm": 200.0,
+   "minBendRadiusMm": 4.0,
+   "housingMm": [
+    2.5,
+    2.5,
+    14.0
+   ],
+   "dynamicBody": true
+  }
+ },
+ "modelStats": {
+  "triangles": 344,
+  "vertices": 262,
+  "meshes": 3,
+  "nodes": 8,
+  "instancedNodes": 0,
+  "materials": 4,
+  "textures": 0,
+  "glbBytes": 16768,
+  "generationSeconds": 1.9358,
+  "exportSeconds": 11.4878,
+  "thumbnailSeconds": 7.1387,
+  "usesGpuInstancing": false,
+  "glbVertices": 338,
+  "glbDrawCalls": 8,
+  "worstAnchorDistanceMm": 0.4743
+ },
+ "capabilities": {
+  "visualModel": "available",
+  "physicalMetadata": "validated",
+  "electricalPins": "validated",
+  "simulationModel": "reference-only",
+  "schematicSymbol": "reference-only",
+  "pcbFootprint": "not-applicable"
+ },
+ "validation": {
+  "status": "validated",
+  "pinMappingSource": "by-construction",
+  "checks": {
+   "requiredFields": {
+    "ok": true
+   },
+   "schemaVersion": {
+    "ok": true
+   },
+   "assetPathsPortable": {
+    "ok": true
+   },
+   "assetFilesExist": {
+    "ok": true
+   },
+   "thumbnail": {
+    "ok": true
+   },
+   "thumbnailMetadataFree": {
+    "ok": true
+   },
+   "blendSource": {
+    "ok": true
+   },
+   "pinDefinitions": {
+    "ok": true
+   },
+   "internalConnections": {
+    "ok": true
+   },
+   "electricalParameters": {
+    "ok": true
+   },
+   "materialsKnown": {
+    "ok": true
+   },
+   "glbContainer": {
+    "ok": true
+   },
+   "rootNode": {
+    "ok": true,
+    "detail": "scene roots: ['NL_ROOT__jumper-wire-mf']"
+   },
+   "noTextures": {
+    "ok": true
+   },
+   "materialsMatch": {
+    "ok": true
+   },
+   "triangleCount": {
+    "ok": true
+   },
+   "unitScaleMetres": {
+    "ok": true,
+    "detail": "largest dimension 32.035 mm"
+   },
+   "boundingBox": {
+    "ok": true
+   },
+   "anchorPositions": {
+    "ok": true
+   },
+   "interactiveAndAttachNodes": {
+    "ok": true
+   },
+   "anchorGeometry": {
+    "ok": true
+   }
+  },
+  "validatedAt": "2026-12-10T06:24:15Z",
+  "validatorVersion": "1.0.0"
+ },
+ "notes": {
+  "tr": [
+   "Konnektör uçları (PART__end_a, PART__end_b) ve kablo önizlemesi (PART__wire_preview) ayrı düğümlerdir.",
+   "3B motor önizleme gövdesini gizleyip ATTACH__wire_a ile ATTACH__wire_b arasında kendi dinamik eğrisini üretmelidir; sabit uzunluk dayatılmaz."
+  ]
+ },
+ "references": [
+  {
+   "title": "2.54 mm crimp housing and jumper lead - generic industry practice",
+   "publisher": "generic",
+   "url": null,
+   "document": null,
+   "usedFor": [
+    "dimensions"
+   ],
+   "verification": "engineering-knowledge",
+   "accessed": "2026-12-02",
+   "redistributed": false
+  }
+ ],
+ "provenance": {
+  "geometry": "original-procedural",
+  "generator": "nlgen 1.0.0",
+  "template": "prototyping.jumper",
+  "blenderVersion": "5.3.0",
+  "generatedAt": "2026-12-02T13:17:56Z",
+  "thirdPartyAssets": [],
+  "license": "unassigned - pending NOTREDA Labs licensing decision"
+ }
+}

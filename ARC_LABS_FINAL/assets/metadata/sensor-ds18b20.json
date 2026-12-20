@@ -1,0 +1,429 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "sensor-ds18b20",
+ "typeNumber": 63,
+ "category": "sensor",
+ "names": {
+  "tr": "DS18B20 Sıcaklık Sensörü",
+  "en": "DS18B20 Temperature Sensor"
+ },
+ "description": {
+  "tr": "1-Wire arayüzlü programlanabilir çözünürlüklü sayısal sıcaklık sensörü. Bacak sırası (düz yüz önde): GND, DQ, VDD."
+ },
+ "keywords": [
+  "sensör",
+  "sensor",
+  "sıcaklık",
+  "ds18b20",
+  "1-wire",
+  "onewire"
+ ],
+ "referenceDesignatorPrefix": "U",
+ "variant": {
+  "manufacturer": "Analog Devices (Maxim Integrated)",
+  "partNumber": "DS18B20",
+  "package": "TO-92"
+ },
+ "mounting": {
+  "type": "tht",
+  "breadboardCompatible": true,
+  "pinPitchMm": 2.54,
+  "rowSpacingMm": null,
+  "placement": {
+   "hosts": [
+    "breadboard",
+    "pcb"
+   ],
+   "snap": "breadboard-grid",
+   "rotationStepDeg": 90,
+   "straddlesCentreChannel": false,
+   "notesTr": "Üç bacak ardışık üç ayrı şeride takılır."
+  }
+ },
+ "physical": {
+  "units": "mm",
+  "frame": "right-handed, +Y up, seating plane Y = 0",
+  "boundingBox": {
+   "min": [
+    -2.765,
+    -5.0,
+    -2.1
+   ],
+   "max": [
+    2.765,
+    9.0,
+    1.52
+   ]
+  },
+  "size": {
+   "x": 5.53,
+   "y": 14.0,
+   "z": 3.62
+  },
+  "nominalBody": null,
+  "dimensionSource": "standard-outline",
+  "dimensionVerification": "web-crosscheck"
+ },
+ "pins": [
+  {
+   "id": "gnd",
+   "number": "1",
+   "name": "GND",
+   "electricalType": "ground",
+   "displayName": {
+    "tr": "Toprak (GND)",
+    "en": "Ground"
+   },
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "CP__gnd__main",
+     "position": [
+      -2.54,
+      0.0,
+      0.0
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "tht-lead",
+     "contact": {
+      "shape": "flat",
+      "sizeMm": [
+       0.45,
+       0.4
+      ],
+      "lengthMm": 5.0
+     }
+    }
+   ]
+  },
+  {
+   "id": "dq",
+   "number": "2",
+   "name": "DQ",
+   "electricalType": "bidirectional",
+   "displayName": {
+    "tr": "Veri (1-Wire)",
+    "en": "Data (1-Wire)"
+   },
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "CP__dq__main",
+     "position": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "tht-lead",
+     "contact": {
+      "shape": "flat",
+      "sizeMm": [
+       0.45,
+       0.4
+      ],
+      "lengthMm": 5.0
+     }
+    }
+   ]
+  },
+  {
+   "id": "vdd",
+   "number": "3",
+   "name": "VDD",
+   "electricalType": "power-in",
+   "displayName": {
+    "tr": "Besleme (+)",
+    "en": "Supply"
+   },
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "CP__vdd__main",
+     "position": [
+      2.54,
+      0.0,
+      0.0
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "tht-lead",
+     "contact": {
+      "shape": "flat",
+      "sizeMm": [
+       0.45,
+       0.4
+      ],
+      "lengthMm": 5.0
+     }
+    }
+   ]
+  }
+ ],
+ "internalConnections": [],
+ "electrical": {
+  "parameters": [
+   {
+    "id": "supplyVoltage",
+    "name": {
+     "tr": "Besleme gerilimi",
+     "en": "Supply voltage"
+    },
+    "unit": "V",
+    "unitSymbol": "V",
+    "valueType": "number",
+    "default": 5.0,
+    "min": 3.0,
+    "max": 5.5,
+    "options": null,
+    "kind": "configurable",
+    "source": "generic-default",
+    "editable": true,
+    "noteTr": null
+   },
+   {
+    "id": "supplyVoltageMin",
+    "name": {
+     "tr": "En düşük besleme gerilimi",
+     "en": "Minimum supply voltage"
+    },
+    "unit": "V",
+    "unitSymbol": "V",
+    "valueType": "number",
+    "default": 3.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "rating",
+    "source": "manufacturer-spec",
+    "editable": false,
+    "noteTr": null
+   },
+   {
+    "id": "supplyVoltageMax",
+    "name": {
+     "tr": "En yüksek besleme gerilimi",
+     "en": "Maximum supply voltage"
+    },
+    "unit": "V",
+    "unitSymbol": "V",
+    "valueType": "number",
+    "default": 5.5,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "rating",
+    "source": "manufacturer-spec",
+    "editable": false,
+    "noteTr": null
+   },
+   {
+    "id": "temperature",
+    "name": {
+     "tr": "Sıcaklık (ortam girdisi)",
+     "en": "Temperature (environment input)"
+    },
+    "unit": "degC",
+    "unitSymbol": "°C",
+    "valueType": "number",
+    "default": 25.0,
+    "min": -55.0,
+    "max": 125.0,
+    "options": null,
+    "kind": "configurable",
+    "source": "generic-default",
+    "editable": true,
+    "noteTr": null
+   },
+   {
+    "id": "resolution",
+    "name": {
+     "tr": "Çözünürlük",
+     "en": "Resolution"
+    },
+    "unit": "bit",
+    "unitSymbol": "bit",
+    "valueType": "number",
+    "default": 12,
+    "min": 9,
+    "max": 12,
+    "options": null,
+    "kind": "configurable",
+    "source": "generic-default",
+    "editable": true,
+    "noteTr": null
+   }
+  ],
+  "simulation": {
+   "modelRef": "notreda.sim.sensor.ds18b20",
+   "deviceHint": "DS18B20",
+   "status": "reference-only"
+  }
+ },
+ "schematic": {
+  "symbolRef": "notreda.sym.ds18b20",
+  "status": "reference-only"
+ },
+ "pcb": {
+  "footprintRef": "notreda.fp.TO-92_Inline_Wide",
+  "kicadEquivalent": "Package_TO_SOT_THT:TO-92_Inline_Wide",
+  "packageName": "TO-92",
+  "footprintVerified": false,
+  "status": "reference-only"
+ },
+ "assets": {
+  "model": "assets/models/sensor-ds18b20.glb",
+  "thumbnail": "assets/thumbnails/sensor-ds18b20.png",
+  "metadata": "assets/metadata/sensor-ds18b20.json",
+  "blendSource": "blender/source/sensor-ds18b20.blend"
+ },
+ "materials": [
+  "NL_epoxy_black",
+  "NL_ink_laser",
+  "NL_metal_tin"
+ ],
+ "dynamicMaterials": [],
+ "interactiveParts": [],
+ "attachPoints": [],
+ "extensions": {},
+ "modelStats": {
+  "triangles": 255,
+  "vertices": 261,
+  "meshes": 1,
+  "nodes": 5,
+  "instancedNodes": 0,
+  "materials": 3,
+  "textures": 0,
+  "glbBytes": 12604,
+  "generationSeconds": 0.0581,
+  "exportSeconds": 0.0095,
+  "thumbnailSeconds": 1.8435,
+  "usesGpuInstancing": false,
+  "glbVertices": 317,
+  "glbDrawCalls": 3,
+  "worstAnchorDistanceMm": 0.2
+ },
+ "capabilities": {
+  "visualModel": "available",
+  "physicalMetadata": "validated",
+  "electricalPins": "validated",
+  "simulationModel": "reference-only",
+  "schematicSymbol": "reference-only",
+  "pcbFootprint": "reference-only"
+ },
+ "validation": {
+  "status": "validated",
+  "pinMappingSource": "datasheet-read",
+  "checks": {
+   "requiredFields": {
+    "ok": true
+   },
+   "schemaVersion": {
+    "ok": true
+   },
+   "assetPathsPortable": {
+    "ok": true
+   },
+   "assetFilesExist": {
+    "ok": true
+   },
+   "thumbnail": {
+    "ok": true
+   },
+   "thumbnailMetadataFree": {
+    "ok": true
+   },
+   "blendSource": {
+    "ok": true
+   },
+   "pinDefinitions": {
+    "ok": true
+   },
+   "internalConnections": {
+    "ok": true
+   },
+   "electricalParameters": {
+    "ok": true
+   },
+   "materialsKnown": {
+    "ok": true
+   },
+   "glbContainer": {
+    "ok": true
+   },
+   "rootNode": {
+    "ok": true,
+    "detail": "scene roots: ['NL_ROOT__sensor-ds18b20']"
+   },
+   "noTextures": {
+    "ok": true
+   },
+   "materialsMatch": {
+    "ok": true
+   },
+   "triangleCount": {
+    "ok": true
+   },
+   "unitScaleMetres": {
+    "ok": true,
+    "detail": "largest dimension 14.000 mm"
+   },
+   "boundingBox": {
+    "ok": true
+   },
+   "anchorPositions": {
+    "ok": true
+   },
+   "interactiveAndAttachNodes": {
+    "ok": true
+   },
+   "anchorGeometry": {
+    "ok": true
+   }
+  },
+  "validatedAt": "2026-12-10T06:24:15Z",
+  "validatorVersion": "1.0.0"
+ },
+ "notes": {
+  "tr": [
+   "Bacaklar breadboard için 2,54 mm aralığa açılmış olarak modellenmiştir. Pin 1, düz (yazılı) yüz size bakarken soldadır.",
+   "Pin atamaları (TO-92: 1 GND, 2 DQ, 3 VDD) veri sayfasının 'Pin Description' tablosundan okunmuştur (yetkili dağıtıcının barındırdığı kopya)."
+  ]
+ },
+ "references": [
+  {
+   "title": "DS18B20 programmable resolution 1-Wire digital thermometer (REV 042208): pin description table",
+   "publisher": "Analog Devices (Maxim Integrated)",
+   "url": "https://www.analog.com/media/en/technical-documentation/data-sheets/DS18B20.pdf",
+   "document": null,
+   "usedFor": [
+    "pinout",
+    "ratings",
+    "package"
+   ],
+   "verification": "datasheet-read",
+   "accessed": "2026-12-02",
+   "redistributed": false
+  }
+ ],
+ "provenance": {
+  "geometry": "original-procedural",
+  "generator": "nlgen 1.0.0",
+  "template": "leaded.to92",
+  "blenderVersion": "5.3.0",
+  "generatedAt": "2026-12-02T13:14:32Z",
+  "thirdPartyAssets": [],
+  "license": "unassigned - pending NOTREDA Labs licensing decision"
+ }
+}

@@ -1,0 +1,420 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "ntc.dmr.23hs22-2804s",
+ "typeNumber": 1698,
+ "category": "display-motor-relay",
+ "classification": {
+  "contractCategory": "motors",
+  "group": {
+   "id": "stepper-motors",
+   "names": {
+    "tr": "Adım Motorları",
+    "en": "Stepper Motors"
+   }
+  }
+ },
+ "names": {
+  "tr": "23HS22-2804S NEMA 23 iki fazlı hibrit adım motoru (1,8°)",
+  "en": "23HS22-2804S NEMA 23 two-phase hybrid stepper motor (1.8°)"
+ },
+ "description": {
+  "tr": "23HS22-2804S NEMA 23 iki fazlı hibrit adım motoru (1,8°). Kılıf/yapı: NEMA 23 flanşlı adım motoru, 4 telli. Başlıca değerler: Adım açısı 1,8 °; Faz akımı 2,8 A; Tutma torku 1,26 N·m; Bobin direnci 0,9 Ω (faz başına). Tel renkleri (yaygın): siyah A+, yeşil A−, kırmızı B+, mavi B−; üreticiye göre değişebilir.",
+  "en": "23HS22-2804S NEMA 23 two-phase hybrid stepper motor (1.8°). Package: NEMA 23 stepper, 4 leads. Key values: Step angle 1,8 °; Phase current 2,8 A; Holding torque 1,26 N·m; Coil resistance 0,9 Ω."
+ },
+ "keywords": [
+  "23hs22-2804s",
+  "nema 23 stepper, 4 leads",
+  "stepperonline (omc)",
+  "stepper",
+  "adım motorları"
+ ],
+ "referenceDesignatorPrefix": "M",
+ "variant": {
+  "package": "NEMA 23 stepper, 4 leads",
+  "manufacturer": "StepperOnline (OMC)",
+  "partNumber": "23HS22-2804S"
+ },
+ "mounting": {
+  "type": "free",
+  "breadboardCompatible": false,
+  "pinPitchMm": null,
+  "rowSpacingMm": null,
+  "placement": {
+   "hosts": [
+    "bench"
+   ],
+   "snap": "none",
+   "rotationStepDeg": 90,
+   "straddlesCentreChannel": false,
+   "insertion": "downward-plugs",
+   "notesTr": null
+  }
+ },
+ "physical": {
+  "units": "mm",
+  "frame": "right-handed, +Y up, seating plane Y = 0",
+  "boundingBox": {
+   "min": [
+    -28.5,
+    0.0,
+    -28.5
+   ],
+   "max": [
+    28.5,
+    78.6,
+    61.5
+   ]
+  },
+  "size": {
+   "x": 57.0,
+   "y": 78.6,
+   "z": 90.0
+  },
+  "nominalBody": {
+   "length": 57.0,
+   "width": 57.0,
+   "height": 56.0
+  },
+  "dimensionSource": "nominal değerler; kaynak: üretici belgesi",
+  "dimensionVerification": "nominal-generic"
+ },
+ "pins": [
+  {
+   "id": "p1",
+   "number": "1",
+   "name": "A+",
+   "displayName": {
+    "tr": "A+",
+    "en": "A+"
+   },
+   "electricalType": "passive",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_000_1",
+     "position": [
+      -2.4,
+      4.5,
+      61.5
+     ],
+     "direction": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "connector": "wire-tail",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p2",
+   "number": "2",
+   "name": "A-",
+   "displayName": {
+    "tr": "A-",
+    "en": "A-"
+   },
+   "electricalType": "passive",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_001_2",
+     "position": [
+      -0.8,
+      4.5,
+      61.5
+     ],
+     "direction": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "connector": "wire-tail",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p3",
+   "number": "3",
+   "name": "B+",
+   "displayName": {
+    "tr": "B+",
+    "en": "B+"
+   },
+   "electricalType": "passive",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_002_3",
+     "position": [
+      0.8,
+      4.5,
+      61.5
+     ],
+     "direction": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "connector": "wire-tail",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p4",
+   "number": "4",
+   "name": "B-",
+   "displayName": {
+    "tr": "B-",
+    "en": "B-"
+   },
+   "electricalType": "passive",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_003_4",
+     "position": [
+      2.4,
+      4.5,
+      61.5
+     ],
+     "direction": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "connector": "wire-tail",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [],
+      "lengthMm": null
+     }
+    }
+   ]
+  }
+ ],
+ "internalConnections": [],
+ "electrical": {
+  "parameters": [
+   {
+    "id": "step_angle",
+    "name": {
+     "tr": "Adım açısı",
+     "en": "Step angle"
+    },
+    "unit": "deg",
+    "unitSymbol": "°",
+    "valueType": "number",
+    "default": 1.8,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": null
+   },
+   {
+    "id": "i_phase",
+    "name": {
+     "tr": "Faz akımı",
+     "en": "Phase current"
+    },
+    "unit": "A",
+    "unitSymbol": "A",
+    "valueType": "number",
+    "default": 2.8,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": null
+   },
+   {
+    "id": "holding_torque",
+    "name": {
+     "tr": "Tutma torku",
+     "en": "Holding torque"
+    },
+    "unit": "N·m",
+    "unitSymbol": "N·m",
+    "valueType": "number",
+    "default": 1.26,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": null
+   },
+   {
+    "id": "r_coil",
+    "name": {
+     "tr": "Bobin direnci",
+     "en": "Coil resistance"
+    },
+    "unit": "ohm",
+    "unitSymbol": "Ω",
+    "valueType": "number",
+    "default": 0.9,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": "faz başına"
+   }
+  ],
+  "simulation": {
+   "modelRef": null,
+   "deviceHint": null,
+   "status": "not-available"
+  }
+ },
+ "schematic": {
+  "symbolRef": null,
+  "status": "generated-block"
+ },
+ "pcb": {
+  "footprintRef": "pinheader_1x04",
+  "kicadEquivalent": null,
+  "packageName": "NEMA 23 stepper, 4 leads",
+  "footprintVerified": false,
+  "status": "available"
+ },
+ "assets": {
+  "model": "models/ntc.dmr.23hs22-2804s.glb",
+  "thumbnail": "thumbnails/ntc.dmr.23hs22-2804s.webp",
+  "metadata": "metadata/ntc.dmr.23hs22-2804s.json",
+  "blendSource": ""
+ },
+ "materials": [
+  "metal_alu",
+  "metal_black",
+  "metal_can",
+  "hole_dark",
+  "wire_black",
+  "pin_tin",
+  "wire_green",
+  "wire_red",
+  "wire_blue",
+  "sticker_silver"
+ ],
+ "dynamicMaterials": [],
+ "interactiveParts": [],
+ "attachPoints": [],
+ "extensions": {
+  "source": {
+   "package": "notreda-labs-yeni-bilesenler-0.1.0-20261203",
+   "libraryVersion": "0.1.0",
+   "category": "display_motor_relay",
+   "subcategory": "stepper",
+   "family": "23HS22-2804S",
+   "geometryId": "g89dd4ad216929777",
+   "template": "stepper",
+   "technicalVerification": "pending_review"
+  },
+  "marking": [
+   "23HS22-2804S"
+  ]
+ },
+ "modelStats": {
+  "triangles": 622,
+  "vertices": 746,
+  "meshes": 1,
+  "nodes": 5,
+  "instancedNodes": 0,
+  "materials": 10,
+  "textures": 0,
+  "glbBytes": 30148,
+  "generationSeconds": 0,
+  "exportSeconds": 0,
+  "thumbnailSeconds": 0,
+  "usesGpuInstancing": false,
+  "glbDrawCalls": 10
+ },
+ "capabilities": {
+  "visualModel": "available",
+  "physicalMetadata": "validated",
+  "electricalPins": "requires-validation",
+  "simulationModel": "not-applicable",
+  "schematicSymbol": "not-available",
+  "pcbFootprint": "available"
+ },
+ "validation": {
+  "status": "validated",
+  "pinMappingSource": "requires-validation",
+  "checks": {
+   "sourceGeometryValidation": {
+    "ok": true,
+    "detail": "automatic geometry validation of the source package"
+   },
+   "anchorPositions": {
+    "ok": true,
+    "detail": "every pin anchor of the GLB within 0.02 mm of the metadata position"
+   },
+   "glbContainer": {
+    "ok": true
+   },
+   "noTextures": {
+    "ok": true
+   }
+  },
+  "validatedAt": "2026-12-02T23:41:48Z",
+  "validatorVersion": "import_expansion 1.0.0"
+ },
+ "notes": {
+  "tr": [
+   "Teknik veriler (pin adları, anma değerleri, ölçüler) atıf yapılan belgelere dayanılarak derlenmiştir; üretici belgesiyle karşılaştırılarak doğrulanmamıştır."
+  ]
+ },
+ "references": [
+  {
+   "title": "23HS22-2804S data sheet",
+   "publisher": "StepperOnline",
+   "url": null,
+   "document": null,
+   "usedFor": [
+    "pinout",
+    "ratings",
+    "package"
+   ],
+   "verification": "engineering-knowledge",
+   "accessed": "",
+   "redistributed": false
+  }
+ ],
+ "provenance": {
+  "geometry": "Bu proje için üretilmiş özgün parametrik model (şablon: stepper)",
+  "data": "Belirtilen üretici belgeleri ve standartlardan yapay zekâ destekli derleme",
+  "authoring": "ai_assisted",
+  "generator": "notreda_gen",
+  "sourcePackage": "notreda-labs-yeni-bilesenler-0.1.0-20261203",
+  "license": {
+   "model_3d": "Özgün geometri; üçüncü taraf CAD verisi kullanılmamıştır. Hak sahibi: proje sahibi.",
+   "metadata": "Olgusal teknik veriler; atıf yapılan belgeler yayıncılarına aittir.",
+   "generator": "GPL-3.0-or-later (Blender bpy betikleri)",
+   "trademarks": "Üretici adları ve parça numaraları yalnızca tanımlama amacıyla kullanılır."
+  },
+  "thirdPartyAssets": []
+ }
+}

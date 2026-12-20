@@ -1,0 +1,106 @@
+{
+  "id": "battery",
+  "componentDefinitionId": "battery",
+  "name": {
+    "tr": "Pil",
+    "en": "Battery"
+  },
+  "category": "source",
+  "referencePrefix": "BT",
+  "units": [
+    {
+      "name": "",
+      "graphics": [
+        {
+          "type": "line",
+          "x1": -3,
+          "y1": -1.5,
+          "x2": 3,
+          "y2": -1.5
+        },
+        {
+          "type": "line",
+          "x1": -1.5,
+          "y1": -0.5,
+          "x2": 1.5,
+          "y2": -0.5
+        },
+        {
+          "type": "line",
+          "x1": -3,
+          "y1": 0.5,
+          "x2": 3,
+          "y2": 0.5
+        },
+        {
+          "type": "line",
+          "x1": -1.5,
+          "y1": 1.5,
+          "x2": 1.5,
+          "y2": 1.5
+        },
+        {
+          "type": "line",
+          "x1": -4.6,
+          "y1": -3.4,
+          "x2": -3.2,
+          "y2": -3.4
+        },
+        {
+          "type": "line",
+          "x1": -3.9,
+          "y1": -4.1,
+          "x2": -3.9,
+          "y2": -2.7
+        }
+      ],
+      "pins": [
+        {
+          "id": "POS",
+          "name": "+",
+          "number": "1",
+          "x": 0,
+          "y": -7.5,
+          "side": "up",
+          "length": 6,
+          "electricalType": "power_out",
+          "hideName": true
+        },
+        {
+          "id": "NEG",
+          "name": "-",
+          "number": "2",
+          "x": 0,
+          "y": 7.5,
+          "side": "down",
+          "length": 6,
+          "electricalType": "passive",
+          "hideName": true
+        }
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "id": "voltage",
+      "name": {
+        "tr": "Gerilim",
+        "en": "Voltage"
+      },
+      "type": "number",
+      "unit": "V",
+      "default": 9
+    }
+  ],
+  "defaultValue": "9V",
+  "keywords": [
+    "pil",
+    "batarya",
+    "battery"
+  ],
+  "verification": {
+    "status": "generic",
+    "sources": [],
+    "note": "Pin 1 is the positive terminal. No footprint: decide how the battery connects to the board."
+  }
+}

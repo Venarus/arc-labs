@@ -1,0 +1,417 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "sensor-soil-moisture-capacitive",
+ "typeNumber": 70,
+ "category": "sensor",
+ "names": {
+  "tr": "Toprak Nem Sensörü Modülü (Kapasitif v1.2)",
+  "en": "Soil Moisture Sensor Module (Capacitive v1.2)"
+ },
+ "description": {
+  "tr": "Korozyona dayanıklı kapasitif toprak nemi sensörü. Kart 98 × 23 mm; 3 pinli PH2.0 konnektör: GND, VCC, AOUT. Analog çıkış nem arttıkça düşer."
+ },
+ "keywords": [
+  "toprak",
+  "nem",
+  "soil",
+  "moisture",
+  "kapasitif",
+  "tarım"
+ ],
+ "referenceDesignatorPrefix": "A",
+ "variant": {
+  "manufacturer": "generic (DFRobot SEN0193 sınıfı)",
+  "partNumber": "Capacitive Soil Moisture Sensor v1.2",
+  "package": "98 × 23 mm kart, PH2.0 3 pin"
+ },
+ "mounting": {
+  "type": "module",
+  "breadboardCompatible": false,
+  "pinPitchMm": 2.0,
+  "rowSpacingMm": null,
+  "placement": {
+   "hosts": [
+    "workbench"
+   ],
+   "snap": "free",
+   "rotationStepDeg": 90,
+   "straddlesCentreChannel": false,
+   "notesTr": "PH2.0 kablosuyla bağlanır; prob ucu toprağa, beyaz çizgiye kadar daldırılır."
+  }
+ },
+ "physical": {
+  "units": "mm",
+  "frame": "right-handed, +Y up, seating plane Y = 0",
+  "boundingBox": {
+   "min": [
+    -49.2,
+    0.0,
+    -11.5
+   ],
+   "max": [
+    49.0,
+    6.2,
+    11.5
+   ]
+  },
+  "size": {
+   "x": 98.2,
+   "y": 6.2,
+   "z": 23.0
+  },
+  "nominalBody": {
+   "pcb": [
+    98.0,
+    23.0,
+    1.6
+   ]
+  },
+  "dimensionSource": "reference-design",
+  "dimensionVerification": "web-crosscheck"
+ },
+ "pins": [
+  {
+   "id": "gnd",
+   "number": "1",
+   "name": "GND",
+   "electricalType": "ground",
+   "displayName": {
+    "tr": "Toprak (GND)",
+    "en": "Ground"
+   },
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "CP__gnd__main",
+     "position": [
+      -48.8,
+      3.45,
+      -2.0
+     ],
+     "direction": [
+      -1.0,
+      0.0,
+      0.0
+     ],
+     "connector": "jst-ph-header-2.0",
+     "contact": {
+      "shape": "square",
+      "sizeMm": [
+       0.5
+      ],
+      "lengthMm": 4.0
+     }
+    }
+   ]
+  },
+  {
+   "id": "vcc",
+   "number": "2",
+   "name": "VCC",
+   "electricalType": "power-in",
+   "displayName": {
+    "tr": "Besleme (+)",
+    "en": "Supply"
+   },
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "CP__vcc__main",
+     "position": [
+      -48.8,
+      3.45,
+      0.0
+     ],
+     "direction": [
+      -1.0,
+      0.0,
+      0.0
+     ],
+     "connector": "jst-ph-header-2.0",
+     "contact": {
+      "shape": "square",
+      "sizeMm": [
+       0.5
+      ],
+      "lengthMm": 4.0
+     }
+    }
+   ]
+  },
+  {
+   "id": "aout",
+   "number": "3",
+   "name": "AOUT",
+   "electricalType": "analog-out",
+   "displayName": {
+    "tr": "Analog çıkış",
+    "en": "Analog output"
+   },
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "CP__aout__main",
+     "position": [
+      -48.8,
+      3.45,
+      2.0
+     ],
+     "direction": [
+      -1.0,
+      0.0,
+      0.0
+     ],
+     "connector": "jst-ph-header-2.0",
+     "contact": {
+      "shape": "square",
+      "sizeMm": [
+       0.5
+      ],
+      "lengthMm": 4.0
+     }
+    }
+   ]
+  }
+ ],
+ "internalConnections": [],
+ "electrical": {
+  "parameters": [
+   {
+    "id": "supplyVoltage",
+    "name": {
+     "tr": "Besleme gerilimi",
+     "en": "Supply voltage"
+    },
+    "unit": "V",
+    "unitSymbol": "V",
+    "valueType": "number",
+    "default": 5.0,
+    "min": 3.3,
+    "max": 5.5,
+    "options": null,
+    "kind": "configurable",
+    "source": "generic-default",
+    "editable": true,
+    "noteTr": null
+   },
+   {
+    "id": "soilMoisture",
+    "name": {
+     "tr": "Toprak nemi (ortam girdisi)",
+     "en": "Soil moisture (environment input)"
+    },
+    "unit": "percent",
+    "unitSymbol": "%",
+    "valueType": "number",
+    "default": 30.0,
+    "min": 0.0,
+    "max": 100.0,
+    "options": null,
+    "kind": "configurable",
+    "source": "generic-default",
+    "editable": true,
+    "noteTr": null
+   },
+   {
+    "id": "outputVoltageDry",
+    "name": {
+     "tr": "Kuru çıkış gerilimi (model)",
+     "en": "Output voltage dry (model)"
+    },
+    "unit": "V",
+    "unitSymbol": "V",
+    "valueType": "number",
+    "default": 2.8,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "generic-default",
+    "editable": false,
+    "noteTr": null
+   },
+   {
+    "id": "outputVoltageWet",
+    "name": {
+     "tr": "Islak çıkış gerilimi (model)",
+     "en": "Output voltage wet (model)"
+    },
+    "unit": "V",
+    "unitSymbol": "V",
+    "valueType": "number",
+    "default": 1.2,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "generic-default",
+    "editable": false,
+    "noteTr": null
+   }
+  ],
+  "simulation": {
+   "modelRef": "notreda.sim.sensor.soil-moisture",
+   "deviceHint": null,
+   "status": "reference-only"
+  }
+ },
+ "schematic": {
+  "symbolRef": "notreda.sym.module-3pin",
+  "status": "reference-only"
+ },
+ "pcb": {
+  "footprintRef": null,
+  "kicadEquivalent": null,
+  "packageName": "98 × 23 mm kart, PH2.0 3 pin",
+  "footprintVerified": false,
+  "status": "not-applicable"
+ },
+ "assets": {
+  "model": "assets/models/sensor-soil-moisture-capacitive.glb",
+  "thumbnail": "assets/thumbnails/sensor-soil-moisture-capacitive.png",
+  "metadata": "assets/metadata/sensor-soil-moisture-capacitive.json",
+  "blendSource": "blender/source/sensor-soil-moisture-capacitive.blend"
+ },
+ "materials": [
+  "NL_ceramic_mlcc",
+  "NL_epoxy_black",
+  "NL_ink_laser",
+  "NL_metal_tin",
+  "NL_pcb_black",
+  "NL_pcb_fr4_edge",
+  "NL_plastic_white",
+  "NL_silk_white"
+ ],
+ "dynamicMaterials": [],
+ "interactiveParts": [],
+ "attachPoints": [],
+ "extensions": {},
+ "modelStats": {
+  "triangles": 966,
+  "vertices": 958,
+  "meshes": 1,
+  "nodes": 5,
+  "instancedNodes": 0,
+  "materials": 8,
+  "textures": 0,
+  "glbBytes": 45544,
+  "generationSeconds": 0.0579,
+  "exportSeconds": 0.0146,
+  "thumbnailSeconds": 1.9269,
+  "usesGpuInstancing": false,
+  "glbVertices": 1342,
+  "glbDrawCalls": 8,
+  "worstAnchorDistanceMm": 0.0
+ },
+ "capabilities": {
+  "visualModel": "available",
+  "physicalMetadata": "validated",
+  "electricalPins": "validated",
+  "simulationModel": "reference-only",
+  "schematicSymbol": "reference-only",
+  "pcbFootprint": "not-applicable"
+ },
+ "validation": {
+  "status": "validated",
+  "pinMappingSource": "web-crosscheck",
+  "checks": {
+   "requiredFields": {
+    "ok": true
+   },
+   "schemaVersion": {
+    "ok": true
+   },
+   "assetPathsPortable": {
+    "ok": true
+   },
+   "assetFilesExist": {
+    "ok": true
+   },
+   "thumbnail": {
+    "ok": true
+   },
+   "thumbnailMetadataFree": {
+    "ok": true
+   },
+   "blendSource": {
+    "ok": true
+   },
+   "pinDefinitions": {
+    "ok": true
+   },
+   "internalConnections": {
+    "ok": true
+   },
+   "electricalParameters": {
+    "ok": true
+   },
+   "materialsKnown": {
+    "ok": true
+   },
+   "glbContainer": {
+    "ok": true
+   },
+   "rootNode": {
+    "ok": true,
+    "detail": "scene roots: ['NL_ROOT__sensor-soil-moisture-capacitive']"
+   },
+   "noTextures": {
+    "ok": true
+   },
+   "materialsMatch": {
+    "ok": true
+   },
+   "triangleCount": {
+    "ok": true
+   },
+   "unitScaleMetres": {
+    "ok": true,
+    "detail": "largest dimension 98.200 mm"
+   },
+   "boundingBox": {
+    "ok": true
+   },
+   "anchorPositions": {
+    "ok": true
+   },
+   "interactiveAndAttachNodes": {
+    "ok": true
+   },
+   "anchorGeometry": {
+    "ok": true
+   }
+  },
+  "validatedAt": "2026-12-02T13:19:11Z",
+  "validatorVersion": "1.0.0"
+ },
+ "notes": {
+  "tr": [
+   "Pin sırası GND, VCC, AOUT olarak doğrulanmıştır; konnektörün hangi ucunun GND olduğu modelde varsayımdır ve fiziksel kartla doğrulanmalıdır."
+  ]
+ },
+ "references": [
+  {
+   "title": "Capacitive Soil Moisture Sensor SKU SEN0193 wiki",
+   "publisher": "DFRobot",
+   "url": "https://wiki.dfrobot.com",
+   "document": null,
+   "usedFor": [
+    "pinout",
+    "dimensions",
+    "ratings"
+   ],
+   "verification": "web-crosscheck",
+   "accessed": "2026-12-02",
+   "redistributed": false
+  }
+ ],
+ "provenance": {
+  "geometry": "original-procedural",
+  "generator": "nlgen 1.0.0",
+  "template": "modules.soil_sensor",
+  "blenderVersion": "5.3.0",
+  "generatedAt": "2026-12-02T13:14:50Z",
+  "thirdPartyAssets": [],
+  "license": "unassigned - pending NOTREDA Labs licensing decision"
+ }
+}

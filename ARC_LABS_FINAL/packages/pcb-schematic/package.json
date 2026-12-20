@@ -1,0 +1,108 @@
+{
+  "name": "@notreda/pcb-schematic",
+  "version": "0.3.0",
+  "description": "Arc Labs schematic capture, PCB layout, design checking, 3D PCB viewer and manufacturing export module (PC 5/5).",
+  "private": true,
+  "type": "module",
+  "license": "UNLICENSED",
+  "engines": {
+    "node": "^22.12.0 || ^24.0.0 || >=26.0.0"
+  },
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/types/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./react": {
+      "types": "./dist/types/react.d.ts",
+      "import": "./dist/react.js"
+    },
+    "./viewer3d": {
+      "types": "./dist/types/viewer3d/index.d.ts",
+      "import": "./dist/viewer3d.js"
+    },
+    "./workers/engine.worker": {
+      "import": "./dist/workers/engine.worker.js"
+    },
+    "./style.css": "./dist/style.css",
+    "./contracts/*": "./contracts/*",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "contracts",
+    "assets",
+    "README.md",
+    "LICENSE_NOTICES.md"
+  ],
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "scripts": {
+    "dev": "vite --config vite.preview.config.ts",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "build": "npm run typecheck && npm run build:lib && npm run build:types && npm run build:preview",
+    "build:lib": "vite build --config vite.lib.config.ts",
+    "build:types": "tsc -p tsconfig.build.json",
+    "build:preview": "vite build --config vite.preview.config.ts",
+    "preview": "vite preview --config vite.preview.config.ts",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:e2e": "node scripts/run-e2e.mjs",
+    "test:consumer": "node scripts/consumer-smoke.mjs",
+    "electron": "electron src/preview/electron/main.cjs",
+    "catalogs": "tsx scripts/build-catalogs.ts",
+    "examples": "tsx scripts/build-examples.ts",
+    "bench": "node --expose-gc --import tsx benchmarks/run-benchmarks.ts",
+    "bench:render": "node scripts/run-e2e.mjs --bench",
+    "screenshots": "node scripts/run-e2e.mjs --screenshots",
+    "clean": "node scripts/clean.mjs",
+    "verify": "npm run typecheck && npm run test && npm run build"
+  },
+  "dependencies": {
+    "clipper-lib": "6.4.2",
+    "fflate": "0.8.3"
+  },
+  "peerDependencies": {
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "three": ">=0.170.0"
+  },
+  "peerDependenciesMeta": {
+    "react": {
+      "optional": true
+    },
+    "react-dom": {
+      "optional": true
+    },
+    "three": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@testing-library/dom": "10.4.2",
+    "@testing-library/react": "16.3.3",
+    "@types/clipper-lib": "6.4.0",
+    "@types/node": "24.19.4",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "@types/three": "0.187.0",
+    "@vitejs/plugin-react": "6.3.1",
+    "ajv": "8.20.0",
+    "electron": "45.6.0",
+    "gerber-parser": "4.2.7",
+    "gerber-plotter": "4.2.8",
+    "happy-dom": "21.0.4",
+    "pcb-stackup": "4.2.8",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "three": "0.187.0",
+    "tsx": "4.23.15",
+    "typescript": "7.0.2",
+    "vite": "8.4.1",
+    "vitest": "5.1.2"
+  }
+}

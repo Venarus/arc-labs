@@ -1,0 +1,214 @@
+{
+  "id": "lcd1602",
+  "componentDefinitionId": "lcd1602",
+  "name": {
+    "tr": "LCD 16x2 (HD44780)",
+    "en": "LCD 16x2 (HD44780)"
+  },
+  "category": "display",
+  "referencePrefix": "DS",
+  "units": [
+    {
+      "name": "",
+      "graphics": [
+        {
+          "type": "rect",
+          "x": -10,
+          "y": -17.5,
+          "width": 20,
+          "height": 35,
+          "fill": "body"
+        },
+        {
+          "type": "text",
+          "x": 0,
+          "y": 0,
+          "text": "LCD 16x2",
+          "size": 1.8,
+          "anchor": "middle"
+        }
+      ],
+      "pins": [
+        {
+          "id": "RS",
+          "name": "RS",
+          "number": "4",
+          "x": -15,
+          "y": -12.5,
+          "side": "left",
+          "length": 5,
+          "electricalType": "input"
+        },
+        {
+          "id": "RW",
+          "name": "R/W",
+          "number": "5",
+          "x": -15,
+          "y": -10,
+          "side": "left",
+          "length": 5,
+          "electricalType": "input"
+        },
+        {
+          "id": "E",
+          "name": "E",
+          "number": "6",
+          "x": -15,
+          "y": -7.5,
+          "side": "left",
+          "length": 5,
+          "electricalType": "input"
+        },
+        {
+          "id": "D0",
+          "name": "D0",
+          "number": "7",
+          "x": -15,
+          "y": -5,
+          "side": "left",
+          "length": 5,
+          "electricalType": "bidirectional",
+          "required": false
+        },
+        {
+          "id": "D1",
+          "name": "D1",
+          "number": "8",
+          "x": -15,
+          "y": -2.5,
+          "side": "left",
+          "length": 5,
+          "electricalType": "bidirectional",
+          "required": false
+        },
+        {
+          "id": "D2",
+          "name": "D2",
+          "number": "9",
+          "x": -15,
+          "y": 0,
+          "side": "left",
+          "length": 5,
+          "electricalType": "bidirectional",
+          "required": false
+        },
+        {
+          "id": "D3",
+          "name": "D3",
+          "number": "10",
+          "x": -15,
+          "y": 2.5,
+          "side": "left",
+          "length": 5,
+          "electricalType": "bidirectional",
+          "required": false
+        },
+        {
+          "id": "D4",
+          "name": "D4",
+          "number": "11",
+          "x": -15,
+          "y": 5,
+          "side": "left",
+          "length": 5,
+          "electricalType": "bidirectional"
+        },
+        {
+          "id": "D5",
+          "name": "D5",
+          "number": "12",
+          "x": -15,
+          "y": 7.5,
+          "side": "left",
+          "length": 5,
+          "electricalType": "bidirectional"
+        },
+        {
+          "id": "D6",
+          "name": "D6",
+          "number": "13",
+          "x": -15,
+          "y": 10,
+          "side": "left",
+          "length": 5,
+          "electricalType": "bidirectional"
+        },
+        {
+          "id": "D7",
+          "name": "D7",
+          "number": "14",
+          "x": -15,
+          "y": 12.5,
+          "side": "left",
+          "length": 5,
+          "electricalType": "bidirectional"
+        },
+        {
+          "id": "VO",
+          "name": "VO",
+          "number": "3",
+          "x": 15,
+          "y": -12.5,
+          "side": "right",
+          "length": 5,
+          "electricalType": "input"
+        },
+        {
+          "id": "LED_A",
+          "name": "A",
+          "number": "15",
+          "x": 15,
+          "y": -10,
+          "side": "right",
+          "length": 5,
+          "electricalType": "passive",
+          "required": false
+        },
+        {
+          "id": "LED_K",
+          "name": "K",
+          "number": "16",
+          "x": 15,
+          "y": -7.5,
+          "side": "right",
+          "length": 5,
+          "electricalType": "passive",
+          "required": false
+        },
+        {
+          "id": "VDD",
+          "name": "VDD",
+          "number": "2",
+          "x": 0,
+          "y": -22.5,
+          "side": "up",
+          "length": 5,
+          "electricalType": "power_in"
+        },
+        {
+          "id": "VSS",
+          "name": "VSS",
+          "number": "1",
+          "x": 0,
+          "y": 22.5,
+          "side": "down",
+          "length": 5,
+          "electricalType": "power_in"
+        }
+      ]
+    }
+  ],
+  "parameters": [],
+  "defaultValue": "LCD1602",
+  "keywords": [
+    "lcd",
+    "16x2",
+    "hd44780",
+    "gösterge"
+  ],
+  "verification": {
+    "status": "unverified",
+    "sources": [],
+    "note": "Standard HD44780 16-pin module order VSS / VDD / VO / RS / RW / E / D0-D7 / A / K."
+  }
+}

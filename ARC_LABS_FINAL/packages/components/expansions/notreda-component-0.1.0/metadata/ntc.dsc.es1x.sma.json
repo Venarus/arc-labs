@@ -1,0 +1,377 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "ntc.dsc.es1x.sma",
+ "typeNumber": 1936,
+ "category": "discrete",
+ "classification": {
+  "contractCategory": "diodes",
+  "group": {
+   "id": "rectifier-diodes",
+   "names": {
+    "tr": "Doğrultucu Diyotlar",
+    "en": "Rectifier Diodes"
+   }
+  }
+ },
+ "names": {
+  "tr": "ES1A–ES1J süper hızlı yüzey montaj doğrultucu serisi (1 A)",
+  "en": "ES1A-ES1J superfast surface-mount rectifier series (1 A)"
+ },
+ "description": {
+  "tr": "ES1A–ES1J süper hızlı yüzey montaj doğrultucu serisi (1 A). Kılıf/yapı: SMA yüzey montaj diyot kılıfı, katot bantlı. Başlıca değerler: Ortalama ileri akım IF(AV) 1 A; Tekrarlı tepe ters gerilim VRRM 600 V (serinin en yüksek değeri); Ters toparlanma süresi trr 35 ns.",
+  "en": "ES1A-ES1J superfast surface-mount rectifier series (1 A). Package: SMA. Key values: Average forward current IF(AV) 1 A; Repetitive peak reverse voltage VRRM 600 V; Reverse recovery time trr 35 ns."
+ },
+ "keywords": [
+  "es1x",
+  "sma",
+  "rectifier",
+  "doğrultucu diyotlar",
+  "es1a",
+  "es1b",
+  "es1c",
+  "es1d",
+  "es1g",
+  "es1j"
+ ],
+ "referenceDesignatorPrefix": "D",
+ "variant": {
+  "package": "SMA"
+ },
+ "mounting": {
+  "type": "smd",
+  "breadboardCompatible": false,
+  "pinPitchMm": null,
+  "rowSpacingMm": null,
+  "placement": {
+   "hosts": [
+    "pcb"
+   ],
+   "snap": "none",
+   "rotationStepDeg": 90,
+   "straddlesCentreChannel": false,
+   "insertion": "downward-plugs",
+   "notesTr": null
+  }
+ },
+ "physical": {
+  "units": "mm",
+  "frame": "right-handed, +Y up, seating plane Y = 0",
+  "boundingBox": {
+   "min": [
+    -2.51,
+    0.0,
+    -1.3
+   ],
+   "max": [
+    2.51,
+    2.17,
+    1.3
+   ]
+  },
+  "size": {
+   "x": 5.02,
+   "y": 2.17,
+   "z": 2.6
+  },
+  "nominalBody": {
+   "length": 4.3,
+   "width": 2.6,
+   "height": 2.1
+  },
+  "dimensionSource": "nominal değerler; kaynak: JEDEC DO-214AC (SMA)",
+  "dimensionVerification": "nominal-generic"
+ },
+ "pins": [
+  {
+   "id": "p1",
+   "number": "1",
+   "name": "K",
+   "displayName": {
+    "tr": "K",
+    "en": "K"
+   },
+   "electricalType": "passive",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_000_1",
+     "position": [
+      -1.852,
+      0.0,
+      0.0
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "smd-pad",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [
+       1.5,
+       1.306
+      ],
+      "lengthMm": null
+     }
+    }
+   ],
+   "noteTr": "Katot",
+   "polarity": "cathode"
+  },
+  {
+   "id": "p2",
+   "number": "2",
+   "name": "A",
+   "displayName": {
+    "tr": "A",
+    "en": "A"
+   },
+   "electricalType": "passive",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_001_2",
+     "position": [
+      1.852,
+      0.0,
+      0.0
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "smd-pad",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [
+       1.5,
+       1.306
+      ],
+      "lengthMm": null
+     }
+    }
+   ],
+   "noteTr": "Anot",
+   "polarity": "anode"
+  }
+ ],
+ "internalConnections": [],
+ "electrical": {
+  "parameters": [
+   {
+    "id": "if_avg",
+    "name": {
+     "tr": "Ortalama ileri akım IF(AV)",
+     "en": "Average forward current IF(AV)"
+    },
+    "unit": "A",
+    "unitSymbol": "A",
+    "valueType": "number",
+    "default": 1.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": null
+   },
+   {
+    "id": "vrrm",
+    "name": {
+     "tr": "Tekrarlı tepe ters gerilim VRRM",
+     "en": "Repetitive peak reverse voltage VRRM"
+    },
+    "unit": "V",
+    "unitSymbol": "V",
+    "valueType": "number",
+    "default": 600.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": "serinin en yüksek değeri"
+   },
+   {
+    "id": "trr",
+    "name": {
+     "tr": "Ters toparlanma süresi trr",
+     "en": "Reverse recovery time trr"
+    },
+    "unit": "s",
+    "unitSymbol": "s",
+    "valueType": "number",
+    "default": 3.5e-08,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "rating",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": null
+   }
+  ],
+  "simulation": {
+   "modelRef": null,
+   "deviceHint": "diode",
+   "status": "not-available"
+  }
+ },
+ "schematic": {
+  "symbolRef": "diode",
+  "status": "available"
+ },
+ "pcb": {
+  "footprintRef": "ntc.fp.sma.9587c171",
+  "kicadEquivalent": null,
+  "packageName": "SMA",
+  "footprintVerified": false,
+  "status": "available"
+ },
+ "assets": {
+  "model": "models/ntc.dsc.es1x.sma.glb",
+  "thumbnail": "thumbnails/ntc.dsc.es1x.sma.webp",
+  "metadata": "metadata/ntc.dsc.es1x.sma.json",
+  "blendSource": ""
+ },
+ "materials": [
+  "epoxy_black",
+  "pin_tin",
+  "marking"
+ ],
+ "dynamicMaterials": [],
+ "interactiveParts": [],
+ "attachPoints": [],
+ "extensions": {
+  "source": {
+   "package": "notreda-labs-yeni-bilesenler-0.1.0-20261203",
+   "libraryVersion": "0.1.0",
+   "category": "discrete",
+   "subcategory": "rectifier",
+   "family": "ES1x",
+   "geometryId": "gd1edca84eb175eee",
+   "template": "molded2",
+   "technicalVerification": "pending_review"
+  },
+  "variants": [
+   {
+    "part_number": "ES1A",
+    "voltage_V": 50
+   },
+   {
+    "part_number": "ES1B",
+    "voltage_V": 100
+   },
+   {
+    "part_number": "ES1C",
+    "voltage_V": 150
+   },
+   {
+    "part_number": "ES1D",
+    "voltage_V": 200
+   },
+   {
+    "part_number": "ES1G",
+    "voltage_V": 400
+   },
+   {
+    "part_number": "ES1J",
+    "voltage_V": 600
+   }
+  ],
+  "polarity": {
+   "polarized": true,
+   "cathode_pin": "1",
+   "anode_pin": "2",
+   "marking": "Bant katot ucunu gösterir"
+  },
+  "marking": [
+   "ES1J"
+  ]
+ },
+ "modelStats": {
+  "triangles": 111,
+  "vertices": 189,
+  "meshes": 1,
+  "nodes": 3,
+  "instancedNodes": 0,
+  "materials": 3,
+  "textures": 0,
+  "glbBytes": 8420,
+  "generationSeconds": 0,
+  "exportSeconds": 0,
+  "thumbnailSeconds": 0,
+  "usesGpuInstancing": false,
+  "glbDrawCalls": 3
+ },
+ "capabilities": {
+  "visualModel": "available",
+  "physicalMetadata": "validated",
+  "electricalPins": "requires-validation",
+  "simulationModel": "not-applicable",
+  "schematicSymbol": "available",
+  "pcbFootprint": "available"
+ },
+ "validation": {
+  "status": "validated",
+  "pinMappingSource": "requires-validation",
+  "checks": {
+   "sourceGeometryValidation": {
+    "ok": true,
+    "detail": "automatic geometry validation of the source package"
+   },
+   "anchorPositions": {
+    "ok": true,
+    "detail": "every pin anchor of the GLB within 0.02 mm of the metadata position"
+   },
+   "glbContainer": {
+    "ok": true
+   },
+   "noTextures": {
+    "ok": true
+   }
+  },
+  "validatedAt": "2026-12-02T23:44:26Z",
+  "validatorVersion": "import_expansion 1.0.0"
+ },
+ "notes": {
+  "tr": [
+   "Bant katot ucunu gösterir",
+   "Teknik veriler (pin adları, anma değerleri, ölçüler) atıf yapılan belgelere dayanılarak derlenmiştir; üretici belgesiyle karşılaştırılarak doğrulanmamıştır."
+  ]
+ },
+ "references": [
+  {
+   "title": "ES1x data sheet",
+   "publisher": "çok kaynaklı (ör. Vishay, Diodes Inc., onsemi)",
+   "url": null,
+   "document": null,
+   "usedFor": [
+    "pinout",
+    "ratings",
+    "package"
+   ],
+   "verification": "engineering-knowledge",
+   "accessed": "",
+   "redistributed": false
+  }
+ ],
+ "provenance": {
+  "geometry": "Bu proje için üretilmiş özgün parametrik model (şablon: molded2)",
+  "data": "Belirtilen üretici belgeleri ve standartlardan yapay zekâ destekli derleme",
+  "authoring": "ai_assisted",
+  "generator": "notreda_gen",
+  "sourcePackage": "notreda-labs-yeni-bilesenler-0.1.0-20261203",
+  "license": {
+   "model_3d": "Özgün geometri; üçüncü taraf CAD verisi kullanılmamıştır. Hak sahibi: proje sahibi.",
+   "metadata": "Olgusal teknik veriler; atıf yapılan belgeler yayıncılarına aittir.",
+   "generator": "GPL-3.0-or-later (Blender bpy betikleri)",
+   "trademarks": "Üretici adları ve parça numaraları yalnızca tanımlama amacıyla kullanılır."
+  },
+  "thirdPartyAssets": []
+ }
+}

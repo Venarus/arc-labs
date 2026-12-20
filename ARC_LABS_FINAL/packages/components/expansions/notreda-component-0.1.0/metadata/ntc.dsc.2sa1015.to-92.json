@@ -1,0 +1,443 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "ntc.dsc.2sa1015.to-92",
+ "typeNumber": 1806,
+ "category": "discrete",
+ "classification": {
+  "contractCategory": "transistors",
+  "group": {
+   "id": "bipolar-transistors",
+   "names": {
+    "tr": "BJT Transistörler",
+    "en": "Bipolar Transistors"
+   }
+  }
+ },
+ "names": {
+  "tr": "2SA1015 PNP transistör",
+  "en": "2SA1015 PNP transistor"
+ },
+ "description": {
+  "tr": "2SA1015 PNP transistör. Kılıf/yapı: 3 bacaklı TO-92 plastik kılıf, 1,27 mm bacak aralığı. Başlıca değerler: Kollektör-emiter gerilimi VCEO 50 V; Kollektör akımı IC 150 mA; Toplam güç kaybı 400 mW; DC akım kazancı hFE (en az) 70 hFE; Geçiş frekansı fT 80 MHz.",
+  "en": "2SA1015 PNP transistor. Package: TO-92. Key values: Collector-emitter voltage VCEO 50 V; Collector current IC 150 mA; Total power dissipation 400 mW; DC current gain hFE (min) 70 hFE; Transition frequency fT 80 MHz."
+ },
+ "keywords": [
+  "2sa1015",
+  "to-92",
+  "toshiba",
+  "bjt",
+  "bjt transistörler"
+ ],
+ "referenceDesignatorPrefix": "Q",
+ "variant": {
+  "package": "TO-92",
+  "manufacturer": "Toshiba",
+  "partNumber": "2SA1015"
+ },
+ "mounting": {
+  "type": "tht",
+  "breadboardCompatible": false,
+  "pinPitchMm": 1.27,
+  "rowSpacingMm": null,
+  "placement": {
+   "hosts": [
+    "pcb"
+   ],
+   "snap": "none",
+   "rotationStepDeg": 90,
+   "straddlesCentreChannel": false,
+   "insertion": "downward-plugs",
+   "notesTr": null
+  }
+ },
+ "physical": {
+  "units": "mm",
+  "frame": "right-handed, +Y up, seating plane Y = 0",
+  "boundingBox": {
+   "min": [
+    -2.3,
+    -3.0,
+    -2.2
+   ],
+   "max": [
+    2.3,
+    7.6,
+    1.42
+   ]
+  },
+  "size": {
+   "x": 4.6,
+   "y": 10.6,
+   "z": 3.62
+  },
+  "nominalBody": {
+   "length": 4.6,
+   "width": 3.6,
+   "height": 4.6
+  },
+  "dimensionSource": "nominal değerler; kaynak: JEDEC TO-226AA (TO-92)",
+  "dimensionVerification": "nominal-generic"
+ },
+ "pins": [
+  {
+   "id": "p1",
+   "number": "1",
+   "name": "E",
+   "displayName": {
+    "tr": "E",
+    "en": "E"
+   },
+   "electricalType": "passive",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_000_1",
+     "position": [
+      -1.27,
+      0.0,
+      0.0
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "tht-lead",
+     "contact": {
+      "shape": "flat",
+      "sizeMm": [
+       0.45,
+       0.4
+      ],
+      "lengthMm": 3.0
+     },
+     "anchorOffsetMm": [
+      0.0,
+      3.0,
+      0.0
+     ]
+    }
+   ],
+   "noteTr": "Emiter"
+  },
+  {
+   "id": "p2",
+   "number": "2",
+   "name": "C",
+   "displayName": {
+    "tr": "C",
+    "en": "C"
+   },
+   "electricalType": "passive",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_001_2",
+     "position": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "tht-lead",
+     "contact": {
+      "shape": "flat",
+      "sizeMm": [
+       0.45,
+       0.4
+      ],
+      "lengthMm": 3.0
+     },
+     "anchorOffsetMm": [
+      0.0,
+      3.0,
+      0.0
+     ]
+    }
+   ],
+   "noteTr": "Kollektör"
+  },
+  {
+   "id": "p3",
+   "number": "3",
+   "name": "B",
+   "displayName": {
+    "tr": "B",
+    "en": "B"
+   },
+   "electricalType": "passive",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_002_3",
+     "position": [
+      1.27,
+      0.0,
+      0.0
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "tht-lead",
+     "contact": {
+      "shape": "flat",
+      "sizeMm": [
+       0.45,
+       0.4
+      ],
+      "lengthMm": 3.0
+     },
+     "anchorOffsetMm": [
+      0.0,
+      3.0,
+      0.0
+     ]
+    }
+   ],
+   "noteTr": "Baz"
+  }
+ ],
+ "internalConnections": [],
+ "electrical": {
+  "parameters": [
+   {
+    "id": "vceo",
+    "name": {
+     "tr": "Kollektör-emiter gerilimi VCEO",
+     "en": "Collector-emitter voltage VCEO"
+    },
+    "unit": "V",
+    "unitSymbol": "V",
+    "valueType": "number",
+    "default": 50.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": null
+   },
+   {
+    "id": "ic_max",
+    "name": {
+     "tr": "Kollektör akımı IC",
+     "en": "Collector current IC"
+    },
+    "unit": "A",
+    "unitSymbol": "A",
+    "valueType": "number",
+    "default": 0.15,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": null
+   },
+   {
+    "id": "ptot",
+    "name": {
+     "tr": "Toplam güç kaybı",
+     "en": "Total power dissipation"
+    },
+    "unit": "W",
+    "unitSymbol": "W",
+    "valueType": "number",
+    "default": 0.4,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": null
+   },
+   {
+    "id": "hfe_min",
+    "name": {
+     "tr": "DC akım kazancı hFE (en az)",
+     "en": "DC current gain hFE (min)"
+    },
+    "unit": null,
+    "unitSymbol": "",
+    "valueType": "number",
+    "default": 70.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": null
+   },
+   {
+    "id": "ft",
+    "name": {
+     "tr": "Geçiş frekansı fT",
+     "en": "Transition frequency fT"
+    },
+    "unit": "Hz",
+    "unitSymbol": "Hz",
+    "valueType": "number",
+    "default": 80000000.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": "tipik değer"
+   }
+  ],
+  "simulation": {
+   "modelRef": null,
+   "deviceHint": "bjt_pnp",
+   "status": "not-available"
+  }
+ },
+ "schematic": {
+  "symbolRef": "bjt_pnp",
+  "status": "available"
+ },
+ "pcb": {
+  "footprintRef": "ntc.fp.to-92.151e0d42",
+  "kicadEquivalent": null,
+  "packageName": "TO-92",
+  "footprintVerified": false,
+  "status": "available"
+ },
+ "assets": {
+  "model": "models/ntc.dsc.2sa1015.to-92.glb",
+  "thumbnail": "thumbnails/ntc.dsc.2sa1015.to-92.webp",
+  "metadata": "metadata/ntc.dsc.2sa1015.to-92.json",
+  "blendSource": ""
+ },
+ "materials": [
+  "epoxy_black",
+  "pin_tin",
+  "marking"
+ ],
+ "dynamicMaterials": [],
+ "interactiveParts": [],
+ "attachPoints": [],
+ "extensions": {
+  "source": {
+   "package": "notreda-labs-yeni-bilesenler-0.1.0-20261203",
+   "libraryVersion": "0.1.0",
+   "category": "discrete",
+   "subcategory": "bjt",
+   "family": "2SA1015",
+   "geometryId": "ga15506063f28278b",
+   "template": "to92",
+   "technicalVerification": "pending_review"
+  },
+  "deviceType": {
+   "class": "bjt",
+   "polarity": "PNP",
+   "darlington": false
+  },
+  "marking": [
+   "2SA1015"
+  ]
+ },
+ "modelStats": {
+  "triangles": 176,
+  "vertices": 230,
+  "meshes": 1,
+  "nodes": 4,
+  "instancedNodes": 0,
+  "materials": 3,
+  "textures": 0,
+  "glbBytes": 10052,
+  "generationSeconds": 0,
+  "exportSeconds": 0,
+  "thumbnailSeconds": 0,
+  "usesGpuInstancing": false,
+  "glbDrawCalls": 3
+ },
+ "capabilities": {
+  "visualModel": "available",
+  "physicalMetadata": "validated",
+  "electricalPins": "requires-validation",
+  "simulationModel": "not-applicable",
+  "schematicSymbol": "available",
+  "pcbFootprint": "available"
+ },
+ "validation": {
+  "status": "validated",
+  "pinMappingSource": "requires-validation",
+  "checks": {
+   "sourceGeometryValidation": {
+    "ok": true,
+    "detail": "automatic geometry validation of the source package"
+   },
+   "anchorPositions": {
+    "ok": true,
+    "detail": "every pin anchor of the GLB within 0.02 mm of the metadata position"
+   },
+   "glbContainer": {
+    "ok": true
+   },
+   "noTextures": {
+    "ok": true
+   }
+  },
+  "validatedAt": "2026-12-02T23:42:42Z",
+  "validatorVersion": "import_expansion 1.0.0"
+ },
+ "notes": {
+  "tr": [
+   "Teknik veriler (pin adları, anma değerleri, ölçüler) atıf yapılan belgelere dayanılarak derlenmiştir; üretici belgesiyle karşılaştırılarak doğrulanmamıştır."
+  ]
+ },
+ "references": [
+  {
+   "title": "2SA1015 data sheet",
+   "publisher": "Toshiba",
+   "url": null,
+   "document": null,
+   "usedFor": [
+    "pinout",
+    "ratings",
+    "package"
+   ],
+   "verification": "engineering-knowledge",
+   "accessed": "",
+   "redistributed": false
+  },
+  {
+   "title": "JEDEC TO-226AA",
+   "publisher": "JEDEC",
+   "url": null,
+   "document": "JEDEC TO-226AA",
+   "usedFor": [
+    "package"
+   ],
+   "verification": "engineering-knowledge",
+   "accessed": "",
+   "redistributed": false
+  }
+ ],
+ "provenance": {
+  "geometry": "Bu proje için üretilmiş özgün parametrik model (şablon: to92)",
+  "data": "Belirtilen üretici belgeleri ve standartlardan yapay zekâ destekli derleme",
+  "authoring": "ai_assisted",
+  "generator": "notreda_gen",
+  "sourcePackage": "notreda-labs-yeni-bilesenler-0.1.0-20261203",
+  "license": {
+   "model_3d": "Özgün geometri; üçüncü taraf CAD verisi kullanılmamıştır. Hak sahibi: proje sahibi.",
+   "metadata": "Olgusal teknik veriler; atıf yapılan belgeler yayıncılarına aittir.",
+   "generator": "GPL-3.0-or-later (Blender bpy betikleri)",
+   "trademarks": "Üretici adları ve parça numaraları yalnızca tanımlama amacıyla kullanılır."
+  },
+  "thirdPartyAssets": []
+ }
+}

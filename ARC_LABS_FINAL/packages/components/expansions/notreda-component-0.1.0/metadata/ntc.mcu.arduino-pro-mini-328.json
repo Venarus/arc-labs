@@ -1,0 +1,1510 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "ntc.mcu.arduino-pro-mini-328",
+ "typeNumber": 2230,
+ "category": "mcu-board",
+ "classification": {
+  "contractCategory": "microcontrollers",
+  "group": {
+   "id": "development-boards",
+   "names": {
+    "tr": "Geliştirme Kartları",
+    "en": "Development Boards"
+   }
+  }
+ },
+ "names": {
+  "tr": "Arduino Pro Mini 328 geliştirme kartı (ATmega328P, 5 V / 16 MHz)",
+  "en": "Arduino Pro Mini 328 development board (ATmega328P, 5 V / 16 MHz)"
+ },
+ "description": {
+  "tr": "Arduino Pro Mini 328 geliştirme kartı (ATmega328P, 5 V / 16 MHz). Kılıf/yapı: Baskılı devre kartı, 17,78 × 33,02 mm. Başlıca değerler: Lojik gerilimi 5 V; Önerilen giriş gerilimi (en az) 5 V; Önerilen giriş gerilimi (en çok) 12 V; Flash bellek 32 kB; RAM 2 kB. Kart üzerindeki eleman yerleşimi temsilidir; kart ölçüleri ile bağlantı uçlarının konumu ve etiketleri esas alınmıştır. Farklı üreticilerin kartlarında ölçüler ve uç sırası değişebilir; kullanmadan önce kart üzerindeki etiketleri kontrol edin.",
+  "en": "Arduino Pro Mini 328 development board (ATmega328P, 5 V / 16 MHz). Package: PCB 17.78x33.02 mm. Key values: Logic voltage 5 V; Recommended input voltage (min) 5 V; Recommended input voltage (max) 12 V; Flash memory 32 kB; RAM 2 kB."
+ },
+ "keywords": [
+  "arduino pro mini 328",
+  "dev-11113",
+  "pro mini",
+  "pcb 17.78x33.02 mm",
+  "sparkfun electronics",
+  "development board",
+  "geliştirme kartları",
+  "dev-11114"
+ ],
+ "referenceDesignatorPrefix": "A",
+ "variant": {
+  "package": "PCB 17.78x33.02 mm",
+  "manufacturer": "SparkFun Electronics",
+  "partNumber": "DEV-11113"
+ },
+ "mounting": {
+  "type": "module",
+  "breadboardCompatible": true,
+  "pinPitchMm": 2.54,
+  "rowSpacingMm": 15.24,
+  "placement": {
+   "hosts": [
+    "breadboard",
+    "pcb"
+   ],
+   "snap": "breadboard-grid",
+   "rotationStepDeg": 90,
+   "straddlesCentreChannel": true,
+   "insertion": "downward-plugs",
+   "notesTr": null
+  }
+ },
+ "physical": {
+  "units": "mm",
+  "frame": "right-handed, +Y up, seating plane Y = 0",
+  "boundingBox": {
+   "min": [
+    -8.89,
+    -6.1,
+    -16.51
+   ],
+   "max": [
+    8.89,
+    6.68,
+    16.51
+   ]
+  },
+  "size": {
+   "x": 17.78,
+   "y": 12.78,
+   "z": 33.02
+  },
+  "nominalBody": {
+   "length": 17.78,
+   "width": 33.02,
+   "height": 1.6
+  },
+  "dimensionSource": "nominal değerler; kaynak: üretici belgesi",
+  "dimensionVerification": "nominal-generic"
+ },
+ "pins": [
+  {
+   "id": "p1",
+   "number": "1",
+   "name": "TXO",
+   "displayName": {
+    "tr": "TXO",
+    "en": "TXO"
+   },
+   "electricalType": "bidirectional",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_000_1",
+     "position": [
+      -7.62,
+      -6.1,
+      -12.7
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "header-pin-0.64",
+     "contact": {
+      "shape": "flat",
+      "sizeMm": [
+       0.64,
+       0.64
+      ],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p2",
+   "number": "2",
+   "name": "RXI",
+   "displayName": {
+    "tr": "RXI",
+    "en": "RXI"
+   },
+   "electricalType": "bidirectional",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_001_2",
+     "position": [
+      -7.62,
+      -6.1,
+      -10.16
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "header-pin-0.64",
+     "contact": {
+      "shape": "flat",
+      "sizeMm": [
+       0.64,
+       0.64
+      ],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p3",
+   "number": "3",
+   "name": "RST",
+   "displayName": {
+    "tr": "RST",
+    "en": "RST"
+   },
+   "electricalType": "input",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_002_3",
+     "position": [
+      -7.62,
+      -6.1,
+      -7.62
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "header-pin-0.64",
+     "contact": {
+      "shape": "flat",
+      "sizeMm": [
+       0.64,
+       0.64
+      ],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p4",
+   "number": "4",
+   "name": "GND",
+   "displayName": {
+    "tr": "GND",
+    "en": "GND"
+   },
+   "electricalType": "ground",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_003_4",
+     "position": [
+      -7.62,
+      -6.1,
+      -5.08
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "header-pin-0.64",
+     "contact": {
+      "shape": "flat",
+      "sizeMm": [
+       0.64,
+       0.64
+      ],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p5",
+   "number": "5",
+   "name": "D2",
+   "displayName": {
+    "tr": "D2",
+    "en": "D2"
+   },
+   "electricalType": "bidirectional",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_004_5",
+     "position": [
+      -7.62,
+      -6.1,
+      -2.54
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "header-pin-0.64",
+     "contact": {
+      "shape": "flat",
+      "sizeMm": [
+       0.64,
+       0.64
+      ],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p6",
+   "number": "6",
+   "name": "D3",
+   "displayName": {
+    "tr": "D3",
+    "en": "D3"
+   },
+   "electricalType": "bidirectional",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_005_6",
+     "position": [
+      -7.62,
+      -6.1,
+      0.0
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "header-pin-0.64",
+     "contact": {
+      "shape": "flat",
+      "sizeMm": [
+       0.64,
+       0.64
+      ],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p7",
+   "number": "7",
+   "name": "D4",
+   "displayName": {
+    "tr": "D4",
+    "en": "D4"
+   },
+   "electricalType": "bidirectional",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_006_7",
+     "position": [
+      -7.62,
+      -6.1,
+      2.54
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "header-pin-0.64",
+     "contact": {
+      "shape": "flat",
+      "sizeMm": [
+       0.64,
+       0.64
+      ],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p8",
+   "number": "8",
+   "name": "D5",
+   "displayName": {
+    "tr": "D5",
+    "en": "D5"
+   },
+   "electricalType": "bidirectional",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_007_8",
+     "position": [
+      -7.62,
+      -6.1,
+      5.08
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "header-pin-0.64",
+     "contact": {
+      "shape": "flat",
+      "sizeMm": [
+       0.64,
+       0.64
+      ],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p9",
+   "number": "9",
+   "name": "D6",
+   "displayName": {
+    "tr": "D6",
+    "en": "D6"
+   },
+   "electricalType": "bidirectional",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_008_9",
+     "position": [
+      -7.62,
+      -6.1,
+      7.62
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "header-pin-0.64",
+     "contact": {
+      "shape": "flat",
+      "sizeMm": [
+       0.64,
+       0.64
+      ],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p10",
+   "number": "10",
+   "name": "D7",
+   "displayName": {
+    "tr": "D7",
+    "en": "D7"
+   },
+   "electricalType": "bidirectional",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_009_10",
+     "position": [
+      -7.62,
+      -6.1,
+      10.16
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "header-pin-0.64",
+     "contact": {
+      "shape": "flat",
+      "sizeMm": [
+       0.64,
+       0.64
+      ],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p11",
+   "number": "11",
+   "name": "D8",
+   "displayName": {
+    "tr": "D8",
+    "en": "D8"
+   },
+   "electricalType": "bidirectional",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_010_11",
+     "position": [
+      -7.62,
+      -6.1,
+      12.7
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "header-pin-0.64",
+     "contact": {
+      "shape": "flat",
+      "sizeMm": [
+       0.64,
+       0.64
+      ],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p12",
+   "number": "12",
+   "name": "D9",
+   "displayName": {
+    "tr": "D9",
+    "en": "D9"
+   },
+   "electricalType": "bidirectional",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_011_12",
+     "position": [
+      -7.62,
+      -6.1,
+      15.24
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "header-pin-0.64",
+     "contact": {
+      "shape": "flat",
+      "sizeMm": [
+       0.64,
+       0.64
+      ],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p13",
+   "number": "13",
+   "name": "RAW",
+   "displayName": {
+    "tr": "RAW",
+    "en": "RAW"
+   },
+   "electricalType": "bidirectional",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_012_13",
+     "position": [
+      7.62,
+      -6.1,
+      -12.7
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "header-pin-0.64",
+     "contact": {
+      "shape": "flat",
+      "sizeMm": [
+       0.64,
+       0.64
+      ],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p14",
+   "number": "14",
+   "name": "GND",
+   "displayName": {
+    "tr": "GND",
+    "en": "GND"
+   },
+   "electricalType": "ground",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_013_14",
+     "position": [
+      7.62,
+      -6.1,
+      -10.16
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "header-pin-0.64",
+     "contact": {
+      "shape": "flat",
+      "sizeMm": [
+       0.64,
+       0.64
+      ],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p15",
+   "number": "15",
+   "name": "RST",
+   "displayName": {
+    "tr": "RST",
+    "en": "RST"
+   },
+   "electricalType": "input",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_014_15",
+     "position": [
+      7.62,
+      -6.1,
+      -7.62
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "header-pin-0.64",
+     "contact": {
+      "shape": "flat",
+      "sizeMm": [
+       0.64,
+       0.64
+      ],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p16",
+   "number": "16",
+   "name": "VCC",
+   "displayName": {
+    "tr": "VCC",
+    "en": "VCC"
+   },
+   "electricalType": "power-in",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_015_16",
+     "position": [
+      7.62,
+      -6.1,
+      -5.08
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "header-pin-0.64",
+     "contact": {
+      "shape": "flat",
+      "sizeMm": [
+       0.64,
+       0.64
+      ],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p17",
+   "number": "17",
+   "name": "A3",
+   "displayName": {
+    "tr": "A3",
+    "en": "A3"
+   },
+   "electricalType": "bidirectional",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_016_17",
+     "position": [
+      7.62,
+      -6.1,
+      -2.54
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "header-pin-0.64",
+     "contact": {
+      "shape": "flat",
+      "sizeMm": [
+       0.64,
+       0.64
+      ],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p18",
+   "number": "18",
+   "name": "A2",
+   "displayName": {
+    "tr": "A2",
+    "en": "A2"
+   },
+   "electricalType": "bidirectional",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_017_18",
+     "position": [
+      7.62,
+      -6.1,
+      0.0
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "header-pin-0.64",
+     "contact": {
+      "shape": "flat",
+      "sizeMm": [
+       0.64,
+       0.64
+      ],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p19",
+   "number": "19",
+   "name": "A1",
+   "displayName": {
+    "tr": "A1",
+    "en": "A1"
+   },
+   "electricalType": "bidirectional",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_018_19",
+     "position": [
+      7.62,
+      -6.1,
+      2.54
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "header-pin-0.64",
+     "contact": {
+      "shape": "flat",
+      "sizeMm": [
+       0.64,
+       0.64
+      ],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p20",
+   "number": "20",
+   "name": "A0",
+   "displayName": {
+    "tr": "A0",
+    "en": "A0"
+   },
+   "electricalType": "bidirectional",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_019_20",
+     "position": [
+      7.62,
+      -6.1,
+      5.08
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "header-pin-0.64",
+     "contact": {
+      "shape": "flat",
+      "sizeMm": [
+       0.64,
+       0.64
+      ],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p21",
+   "number": "21",
+   "name": "D13",
+   "displayName": {
+    "tr": "D13",
+    "en": "D13"
+   },
+   "electricalType": "bidirectional",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_020_21",
+     "position": [
+      7.62,
+      -6.1,
+      7.62
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "header-pin-0.64",
+     "contact": {
+      "shape": "flat",
+      "sizeMm": [
+       0.64,
+       0.64
+      ],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p22",
+   "number": "22",
+   "name": "D12",
+   "displayName": {
+    "tr": "D12",
+    "en": "D12"
+   },
+   "electricalType": "bidirectional",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_021_22",
+     "position": [
+      7.62,
+      -6.1,
+      10.16
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "header-pin-0.64",
+     "contact": {
+      "shape": "flat",
+      "sizeMm": [
+       0.64,
+       0.64
+      ],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p23",
+   "number": "23",
+   "name": "D11",
+   "displayName": {
+    "tr": "D11",
+    "en": "D11"
+   },
+   "electricalType": "bidirectional",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_022_23",
+     "position": [
+      7.62,
+      -6.1,
+      12.7
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "header-pin-0.64",
+     "contact": {
+      "shape": "flat",
+      "sizeMm": [
+       0.64,
+       0.64
+      ],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p24",
+   "number": "24",
+   "name": "D10",
+   "displayName": {
+    "tr": "D10",
+    "en": "D10"
+   },
+   "electricalType": "bidirectional",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_023_24",
+     "position": [
+      7.62,
+      -6.1,
+      15.24
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "header-pin-0.64",
+     "contact": {
+      "shape": "flat",
+      "sizeMm": [
+       0.64,
+       0.64
+      ],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p25",
+   "number": "25",
+   "name": "DTR",
+   "displayName": {
+    "tr": "DTR",
+    "en": "DTR"
+   },
+   "electricalType": "input",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_024_25",
+     "position": [
+      -6.35,
+      5.41,
+      -5.1
+     ],
+     "direction": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "connector": "header-pin-0.64",
+     "contact": {
+      "shape": "square",
+      "sizeMm": [
+       0.64,
+       0.64
+      ],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p26",
+   "number": "26",
+   "name": "TXO",
+   "displayName": {
+    "tr": "TXO",
+    "en": "TXO"
+   },
+   "electricalType": "bidirectional",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_025_26",
+     "position": [
+      -3.81,
+      5.41,
+      -5.1
+     ],
+     "direction": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "connector": "header-pin-0.64",
+     "contact": {
+      "shape": "square",
+      "sizeMm": [
+       0.64,
+       0.64
+      ],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p27",
+   "number": "27",
+   "name": "RXI",
+   "displayName": {
+    "tr": "RXI",
+    "en": "RXI"
+   },
+   "electricalType": "bidirectional",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_026_27",
+     "position": [
+      -1.27,
+      5.41,
+      -5.1
+     ],
+     "direction": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "connector": "header-pin-0.64",
+     "contact": {
+      "shape": "square",
+      "sizeMm": [
+       0.64,
+       0.64
+      ],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p28",
+   "number": "28",
+   "name": "VCC",
+   "displayName": {
+    "tr": "VCC",
+    "en": "VCC"
+   },
+   "electricalType": "power-in",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_027_28",
+     "position": [
+      1.27,
+      5.41,
+      -5.1
+     ],
+     "direction": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "connector": "header-pin-0.64",
+     "contact": {
+      "shape": "square",
+      "sizeMm": [
+       0.64,
+       0.64
+      ],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p29",
+   "number": "29",
+   "name": "GND",
+   "displayName": {
+    "tr": "GND",
+    "en": "GND"
+   },
+   "electricalType": "ground",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_028_29",
+     "position": [
+      3.81,
+      5.41,
+      -5.1
+     ],
+     "direction": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "connector": "header-pin-0.64",
+     "contact": {
+      "shape": "square",
+      "sizeMm": [
+       0.64,
+       0.64
+      ],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p30",
+   "number": "30",
+   "name": "GND",
+   "displayName": {
+    "tr": "GND",
+    "en": "GND"
+   },
+   "electricalType": "ground",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_029_30",
+     "position": [
+      6.35,
+      5.41,
+      -5.1
+     ],
+     "direction": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "connector": "header-pin-0.64",
+     "contact": {
+      "shape": "square",
+      "sizeMm": [
+       0.64,
+       0.64
+      ],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p31",
+   "number": "31",
+   "name": "A4/SDA",
+   "displayName": {
+    "tr": "A4/SDA",
+    "en": "A4/SDA"
+   },
+   "electricalType": "bidirectional",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_030_31",
+     "position": [
+      5.08,
+      4.15,
+      -6.35
+     ],
+     "direction": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "connector": "solder-pad",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p32",
+   "number": "32",
+   "name": "A5/SCL",
+   "displayName": {
+    "tr": "A5/SCL",
+    "en": "A5/SCL"
+   },
+   "electricalType": "bidirectional",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_031_32",
+     "position": [
+      5.08,
+      4.15,
+      -3.81
+     ],
+     "direction": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "connector": "solder-pad",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [],
+      "lengthMm": null
+     }
+    }
+   ]
+  }
+ ],
+ "internalConnections": [],
+ "electrical": {
+  "parameters": [
+   {
+    "id": "v_logic",
+    "name": {
+     "tr": "Lojik gerilimi",
+     "en": "Logic voltage"
+    },
+    "unit": "V",
+    "unitSymbol": "V",
+    "valueType": "number",
+    "default": 5.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": null
+   },
+   {
+    "id": "vin_rec_min",
+    "name": {
+     "tr": "Önerilen giriş gerilimi (en az)",
+     "en": "Recommended input voltage (min)"
+    },
+    "unit": "V",
+    "unitSymbol": "V",
+    "valueType": "number",
+    "default": 5.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "rating",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": null
+   },
+   {
+    "id": "vin_rec_max",
+    "name": {
+     "tr": "Önerilen giriş gerilimi (en çok)",
+     "en": "Recommended input voltage (max)"
+    },
+    "unit": "V",
+    "unitSymbol": "V",
+    "valueType": "number",
+    "default": 12.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "rating",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": null
+   },
+   {
+    "id": "flash",
+    "name": {
+     "tr": "Flash bellek",
+     "en": "Flash memory"
+    },
+    "unit": "bit",
+    "unitSymbol": "bit",
+    "valueType": "number",
+    "default": 262144.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": null
+   },
+   {
+    "id": "ram",
+    "name": {
+     "tr": "RAM",
+     "en": "RAM"
+    },
+    "unit": "bit",
+    "unitSymbol": "bit",
+    "valueType": "number",
+    "default": 16384.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": null
+   },
+   {
+    "id": "eeprom",
+    "name": {
+     "tr": "EEPROM",
+     "en": "EEPROM"
+    },
+    "unit": "bit",
+    "unitSymbol": "bit",
+    "valueType": "number",
+    "default": 8192.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": null
+   },
+   {
+    "id": "clock",
+    "name": {
+     "tr": "Saat frekansı (en çok)",
+     "en": "Clock frequency (max)"
+    },
+    "unit": "Hz",
+    "unitSymbol": "Hz",
+    "valueType": "number",
+    "default": 16000000.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": null
+   },
+   {
+    "id": "gpio",
+    "name": {
+     "tr": "G/Ç pin sayısı",
+     "en": "I/O pins"
+    },
+    "unit": null,
+    "unitSymbol": "",
+    "valueType": "number",
+    "default": 20.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": null
+   },
+   {
+    "id": "adc_bits",
+    "name": {
+     "tr": "ADC çözünürlüğü",
+     "en": "ADC resolution"
+    },
+    "unit": "bit",
+    "unitSymbol": "bit",
+    "valueType": "number",
+    "default": 10.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": null
+   }
+  ],
+  "simulation": {
+   "modelRef": null,
+   "deviceHint": null,
+   "status": "not-available"
+  }
+ },
+ "schematic": {
+  "symbolRef": null,
+  "status": "generated-block"
+ },
+ "pcb": {
+  "footprintRef": "ntc.fp.pcb-17.78x33.02-mm.1416af99",
+  "kicadEquivalent": null,
+  "packageName": "PCB 17.78x33.02 mm",
+  "footprintVerified": false,
+  "status": "available"
+ },
+ "assets": {
+  "model": "models/ntc.mcu.arduino-pro-mini-328.glb",
+  "thumbnail": "thumbnails/ntc.mcu.arduino-pro-mini-328.webp",
+  "metadata": "metadata/ntc.mcu.arduino-pro-mini-328.json",
+  "blendSource": ""
+ },
+ "materials": [
+  "pcb_red",
+  "plastic_black",
+  "pin_gold",
+  "pad_gold",
+  "hole_dark",
+  "epoxy_black",
+  "pin_tin",
+  "epoxy_mark",
+  "metal_steel",
+  "metal_dark",
+  "led_red",
+  "led_green",
+  "silk_white"
+ ],
+ "dynamicMaterials": [],
+ "interactiveParts": [],
+ "attachPoints": [],
+ "extensions": {
+  "source": {
+   "package": "notreda-labs-yeni-bilesenler-0.1.0-20261203",
+   "libraryVersion": "0.1.0",
+   "category": "mcu_board",
+   "subcategory": "development_board",
+   "family": "Arduino Pro Mini 328",
+   "geometryId": "g2ee12e69fb8b3654",
+   "template": "board",
+   "technicalVerification": "pending_review"
+  },
+  "variants": [
+   {
+    "part_number": "DEV-11114",
+    "description_tr": "3,3 V / 8 MHz sürümü"
+   }
+  ],
+  "marking": [
+   "Arduino Pro Mini 328"
+  ]
+ },
+ "modelStats": {
+  "triangles": 2607,
+  "vertices": 3939,
+  "meshes": 1,
+  "nodes": 33,
+  "instancedNodes": 0,
+  "materials": 13,
+  "textures": 0,
+  "glbBytes": 127860,
+  "generationSeconds": 0,
+  "exportSeconds": 0,
+  "thumbnailSeconds": 0,
+  "usesGpuInstancing": false,
+  "glbDrawCalls": 13
+ },
+ "capabilities": {
+  "visualModel": "available",
+  "physicalMetadata": "validated",
+  "electricalPins": "requires-validation",
+  "simulationModel": "not-applicable",
+  "schematicSymbol": "not-available",
+  "pcbFootprint": "available"
+ },
+ "validation": {
+  "status": "validated",
+  "pinMappingSource": "requires-validation",
+  "checks": {
+   "sourceGeometryValidation": {
+    "ok": true,
+    "detail": "automatic geometry validation of the source package"
+   },
+   "anchorPositions": {
+    "ok": true,
+    "detail": "every pin anchor of the GLB within 0.02 mm of the metadata position"
+   },
+   "glbContainer": {
+    "ok": true
+   },
+   "noTextures": {
+    "ok": true
+   }
+  },
+  "validatedAt": "2026-12-02T23:39:00Z",
+  "validatorVersion": "import_expansion 1.0.0"
+ },
+ "notes": {
+  "tr": [
+   "Şablonda işaretleme alanı yok; işaret yalnızca üst veride tutulur.",
+   "Teknik veriler (pin adları, anma değerleri, ölçüler) atıf yapılan belgelere dayanılarak derlenmiştir; üretici belgesiyle karşılaştırılarak doğrulanmamıştır."
+  ]
+ },
+ "references": [
+  {
+   "title": "Arduino Pro Mini 328 - 5V/16MHz (DEV-11113) graphical datasheet",
+   "publisher": "SparkFun Electronics",
+   "url": "https://www.sparkfun.com/products/11113",
+   "document": "DEV-11113",
+   "usedFor": [
+    "pinout",
+    "ratings",
+    "package"
+   ],
+   "verification": "engineering-knowledge",
+   "accessed": "2026-12-02",
+   "redistributed": false
+  }
+ ],
+ "provenance": {
+  "geometry": "Bu proje için üretilmiş özgün parametrik model (şablon: board)",
+  "data": "Belirtilen üretici belgeleri ve standartlardan yapay zekâ destekli derleme",
+  "authoring": "ai_assisted",
+  "generator": "notreda_gen",
+  "sourcePackage": "notreda-labs-yeni-bilesenler-0.1.0-20261203",
+  "license": {
+   "model_3d": "Özgün geometri; üçüncü taraf CAD verisi kullanılmamıştır. Hak sahibi: proje sahibi.",
+   "metadata": "Olgusal teknik veriler; atıf yapılan belgeler yayıncılarına aittir.",
+   "generator": "GPL-3.0-or-later (Blender bpy betikleri)",
+   "trademarks": "Üretici adları ve parça numaraları yalnızca tanımlama amacıyla kullanılır."
+  },
+  "thirdPartyAssets": []
+ }
+}

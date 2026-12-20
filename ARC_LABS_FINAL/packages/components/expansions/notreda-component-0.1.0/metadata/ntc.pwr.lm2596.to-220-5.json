@@ -1,0 +1,525 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "ntc.pwr.lm2596.to-220-5",
+ "typeNumber": 2543,
+ "category": "power",
+ "classification": {
+  "contractCategory": "integrated-circuits",
+  "group": {
+   "id": "switching-regulators",
+   "names": {
+    "tr": "Anahtarlamalı Regülatörler",
+    "en": "Switching Regulators"
+   }
+  }
+ },
+ "names": {
+  "tr": "LM2596 düşürücü (buck) anahtarlamalı regülatör (3 A, 150 kHz)",
+  "en": "LM2596 step-down (buck) switching regulator (3 A, 150 kHz)"
+ },
+ "description": {
+  "tr": "LM2596 düşürücü (buck) anahtarlamalı regülatör (3 A, 150 kHz). Kılıf/yapı: 5 bacaklı TO-220 güç kılıfı. Başlıca değerler: Çıkış akımı (en çok) 3 A; Giriş gerilimi (en çok) 40 V; Anahtarlama frekansı 150 kHz; Çıkış gerilimi (en az) 1,23 V (ADJ sürümü).",
+  "en": "LM2596 step-down (buck) switching regulator (3 A, 150 kHz). Package: TO-220-5. Key values: Output current (max) 3 A; Input voltage (max) 40 V; Switching frequency 150 kHz; Output voltage (min) 1,23 V."
+ },
+ "keywords": [
+  "lm2596",
+  "lm2596t-adj",
+  "to-220-5",
+  "texas instruments",
+  "switching regulator",
+  "anahtarlamalı regülatörler",
+  "lm2596t-3.3",
+  "lm2596t-5.0",
+  "lm2596t-12"
+ ],
+ "referenceDesignatorPrefix": "U",
+ "variant": {
+  "package": "TO-220-5",
+  "manufacturer": "Texas Instruments",
+  "partNumber": "LM2596T-ADJ"
+ },
+ "mounting": {
+  "type": "tht",
+  "breadboardCompatible": false,
+  "pinPitchMm": 1.7,
+  "rowSpacingMm": null,
+  "placement": {
+   "hosts": [
+    "pcb"
+   ],
+   "snap": "none",
+   "rotationStepDeg": 90,
+   "straddlesCentreChannel": false,
+   "insertion": "downward-plugs",
+   "notesTr": null
+  }
+ },
+ "physical": {
+  "units": "mm",
+  "frame": "right-handed, +Y up, seating plane Y = 0",
+  "boundingBox": {
+   "min": [
+    -5.0,
+    -3.0,
+    -2.62
+   ],
+   "max": [
+    5.0,
+    19.6,
+    1.92
+   ]
+  },
+  "size": {
+   "x": 10.0,
+   "y": 22.6,
+   "z": 4.54
+  },
+  "nominalBody": {
+   "length": 10.0,
+   "width": 4.5,
+   "height": 15.6
+  },
+  "dimensionSource": "nominal değerler; kaynak: JEDEC TO-220-5 (Pentawatt, düz bacak)",
+  "dimensionVerification": "nominal-generic"
+ },
+ "pins": [
+  {
+   "id": "p1",
+   "number": "1",
+   "name": "VIN",
+   "displayName": {
+    "tr": "VIN",
+    "en": "VIN"
+   },
+   "electricalType": "power-in",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_000_1",
+     "position": [
+      -3.4,
+      0.0,
+      0.0
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "tht-lead",
+     "contact": {
+      "shape": "flat",
+      "sizeMm": [
+       0.8,
+       0.5
+      ],
+      "lengthMm": 3.0
+     },
+     "anchorOffsetMm": [
+      0.0,
+      3.0,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2",
+   "number": "2",
+   "name": "OUTPUT",
+   "displayName": {
+    "tr": "OUTPUT",
+    "en": "OUTPUT"
+   },
+   "electricalType": "power-out",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_001_2",
+     "position": [
+      -1.7,
+      0.0,
+      0.0
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "tht-lead",
+     "contact": {
+      "shape": "flat",
+      "sizeMm": [
+       0.8,
+       0.5
+      ],
+      "lengthMm": 3.0
+     },
+     "anchorOffsetMm": [
+      0.0,
+      3.0,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p3",
+   "number": "3",
+   "name": "GND",
+   "displayName": {
+    "tr": "GND",
+    "en": "GND"
+   },
+   "electricalType": "ground",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_002_3",
+     "position": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "tht-lead",
+     "contact": {
+      "shape": "flat",
+      "sizeMm": [
+       0.8,
+       0.5
+      ],
+      "lengthMm": 3.0
+     },
+     "anchorOffsetMm": [
+      0.0,
+      3.0,
+      0.0
+     ]
+    },
+    {
+     "id": "tab",
+     "node": "ANCHOR_005_TAB",
+     "position": [
+      0.0,
+      16.8,
+      -2.6
+     ],
+     "direction": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "connector": "mounting-tab",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p4",
+   "number": "4",
+   "name": "FEEDBACK",
+   "displayName": {
+    "tr": "FEEDBACK",
+    "en": "FEEDBACK"
+   },
+   "electricalType": "analog-in",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_003_4",
+     "position": [
+      1.7,
+      0.0,
+      0.0
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "tht-lead",
+     "contact": {
+      "shape": "flat",
+      "sizeMm": [
+       0.8,
+       0.5
+      ],
+      "lengthMm": 3.0
+     },
+     "anchorOffsetMm": [
+      0.0,
+      3.0,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p5",
+   "number": "5",
+   "name": "~ON/OFF",
+   "displayName": {
+    "tr": "~ON/OFF",
+    "en": "~ON/OFF"
+   },
+   "electricalType": "input",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_004_5",
+     "position": [
+      3.4,
+      0.0,
+      0.0
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "tht-lead",
+     "contact": {
+      "shape": "flat",
+      "sizeMm": [
+       0.8,
+       0.5
+      ],
+      "lengthMm": 3.0
+     },
+     "anchorOffsetMm": [
+      0.0,
+      3.0,
+      0.0
+     ]
+    }
+   ]
+  }
+ ],
+ "internalConnections": [],
+ "electrical": {
+  "parameters": [
+   {
+    "id": "iout_max",
+    "name": {
+     "tr": "Çıkış akımı (en çok)",
+     "en": "Output current (max)"
+    },
+    "unit": "A",
+    "unitSymbol": "A",
+    "valueType": "number",
+    "default": 3.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": null
+   },
+   {
+    "id": "vin_max",
+    "name": {
+     "tr": "Giriş gerilimi (en çok)",
+     "en": "Input voltage (max)"
+    },
+    "unit": "V",
+    "unitSymbol": "V",
+    "valueType": "number",
+    "default": 40.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": null
+   },
+   {
+    "id": "fsw",
+    "name": {
+     "tr": "Anahtarlama frekansı",
+     "en": "Switching frequency"
+    },
+    "unit": "Hz",
+    "unitSymbol": "Hz",
+    "valueType": "number",
+    "default": 150000.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": null
+   },
+   {
+    "id": "vout_min",
+    "name": {
+     "tr": "Çıkış gerilimi (en az)",
+     "en": "Output voltage (min)"
+    },
+    "unit": "V",
+    "unitSymbol": "V",
+    "valueType": "number",
+    "default": 1.23,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": "ADJ sürümü"
+   }
+  ],
+  "simulation": {
+   "modelRef": null,
+   "deviceHint": "regulator",
+   "status": "not-available"
+  }
+ },
+ "schematic": {
+  "symbolRef": null,
+  "status": "generated-block"
+ },
+ "pcb": {
+  "footprintRef": "ntc.fp.to-220-5.70a80ca7",
+  "kicadEquivalent": null,
+  "packageName": "TO-220-5",
+  "footprintVerified": false,
+  "status": "available"
+ },
+ "assets": {
+  "model": "models/ntc.pwr.lm2596.to-220-5.glb",
+  "thumbnail": "thumbnails/ntc.pwr.lm2596.to-220-5.webp",
+  "metadata": "metadata/ntc.pwr.lm2596.to-220-5.json",
+  "blendSource": ""
+ },
+ "materials": [
+  "pin_tin",
+  "epoxy_black",
+  "hole_dark",
+  "marking"
+ ],
+ "dynamicMaterials": [],
+ "interactiveParts": [],
+ "attachPoints": [],
+ "extensions": {
+  "source": {
+   "package": "notreda-labs-yeni-bilesenler-0.1.0-20261203",
+   "libraryVersion": "0.1.0",
+   "category": "power",
+   "subcategory": "switching_regulator",
+   "family": "LM2596",
+   "geometryId": "g84462e7d11e6e29b",
+   "template": "to220",
+   "technicalVerification": "pending_review"
+  },
+  "variants": [
+   {
+    "part_number": "LM2596T-ADJ"
+   },
+   {
+    "part_number": "LM2596T-3.3"
+   },
+   {
+    "part_number": "LM2596T-5.0"
+   },
+   {
+    "part_number": "LM2596T-12"
+   }
+  ],
+  "marking": [
+   "LM2596T",
+   "ADJ"
+  ]
+ },
+ "modelStats": {
+  "triangles": 306,
+  "vertices": 466,
+  "meshes": 1,
+  "nodes": 7,
+  "instancedNodes": 0,
+  "materials": 4,
+  "textures": 0,
+  "glbBytes": 17912,
+  "generationSeconds": 0,
+  "exportSeconds": 0,
+  "thumbnailSeconds": 0,
+  "usesGpuInstancing": false,
+  "glbDrawCalls": 4
+ },
+ "capabilities": {
+  "visualModel": "available",
+  "physicalMetadata": "validated",
+  "electricalPins": "requires-validation",
+  "simulationModel": "not-applicable",
+  "schematicSymbol": "not-available",
+  "pcbFootprint": "available"
+ },
+ "validation": {
+  "status": "validated",
+  "pinMappingSource": "requires-validation",
+  "checks": {
+   "sourceGeometryValidation": {
+    "ok": true,
+    "detail": "automatic geometry validation of the source package"
+   },
+   "anchorPositions": {
+    "ok": true,
+    "detail": "every pin anchor of the GLB within 0.02 mm of the metadata position"
+   },
+   "glbContainer": {
+    "ok": true
+   },
+   "noTextures": {
+    "ok": true
+   }
+  },
+  "validatedAt": "2026-12-02T23:41:42Z",
+  "validatorVersion": "import_expansion 1.0.0"
+ },
+ "notes": {
+  "tr": [
+   "Teknik veriler (pin adları, anma değerleri, ölçüler) atıf yapılan belgelere dayanılarak derlenmiştir; üretici belgesiyle karşılaştırılarak doğrulanmamıştır."
+  ]
+ },
+ "references": [
+  {
+   "title": "LM2596 data sheet",
+   "publisher": "Texas Instruments",
+   "url": "https://www.ti.com/lit/ds/symlink/lm2596.pdf",
+   "document": null,
+   "usedFor": [
+    "pinout",
+    "ratings",
+    "package"
+   ],
+   "verification": "engineering-knowledge",
+   "accessed": "2026-12-02",
+   "redistributed": false
+  }
+ ],
+ "provenance": {
+  "geometry": "Bu proje için üretilmiş özgün parametrik model (şablon: to220)",
+  "data": "Belirtilen üretici belgeleri ve standartlardan yapay zekâ destekli derleme",
+  "authoring": "ai_assisted",
+  "generator": "notreda_gen",
+  "sourcePackage": "notreda-labs-yeni-bilesenler-0.1.0-20261203",
+  "license": {
+   "model_3d": "Özgün geometri; üçüncü taraf CAD verisi kullanılmamıştır. Hak sahibi: proje sahibi.",
+   "metadata": "Olgusal teknik veriler; atıf yapılan belgeler yayıncılarına aittir.",
+   "generator": "GPL-3.0-or-later (Blender bpy betikleri)",
+   "trademarks": "Üretici adları ve parça numaraları yalnızca tanımlama amacıyla kullanılır."
+  },
+  "thirdPartyAssets": []
+ }
+}

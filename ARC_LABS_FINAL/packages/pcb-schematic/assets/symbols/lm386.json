@@ -1,0 +1,127 @@
+{
+  "id": "lm386",
+  "componentDefinitionId": "lm386",
+  "name": {
+    "tr": "LM386 Ses Yükselteci",
+    "en": "LM386 Audio Amplifier"
+  },
+  "category": "opamp",
+  "referencePrefix": "U",
+  "units": [
+    {
+      "name": "",
+      "graphics": [
+        {
+          "type": "rect",
+          "x": -7.5,
+          "y": -10,
+          "width": 15,
+          "height": 20,
+          "fill": "body"
+        }
+      ],
+      "pins": [
+        {
+          "id": "IN_P",
+          "name": "+IN",
+          "number": "3",
+          "x": -12.5,
+          "y": -5,
+          "side": "left",
+          "length": 5,
+          "electricalType": "input"
+        },
+        {
+          "id": "IN_N",
+          "name": "-IN",
+          "number": "2",
+          "x": -12.5,
+          "y": -2.5,
+          "side": "left",
+          "length": 5,
+          "electricalType": "input"
+        },
+        {
+          "id": "GAIN1",
+          "name": "GAIN",
+          "number": "1",
+          "x": -12.5,
+          "y": 0,
+          "side": "left",
+          "length": 5,
+          "electricalType": "passive",
+          "required": false
+        },
+        {
+          "id": "GAIN8",
+          "name": "GAIN",
+          "number": "8",
+          "x": -12.5,
+          "y": 2.5,
+          "side": "left",
+          "length": 5,
+          "electricalType": "passive",
+          "required": false
+        },
+        {
+          "id": "BYPASS",
+          "name": "BYP",
+          "number": "7",
+          "x": -12.5,
+          "y": 5,
+          "side": "left",
+          "length": 5,
+          "electricalType": "passive",
+          "required": false
+        },
+        {
+          "id": "OUT",
+          "name": "VOUT",
+          "number": "5",
+          "x": 12.5,
+          "y": -5,
+          "side": "right",
+          "length": 5,
+          "electricalType": "output"
+        },
+        {
+          "id": "VS",
+          "name": "VS",
+          "number": "6",
+          "x": 0,
+          "y": -15,
+          "side": "up",
+          "length": 5,
+          "electricalType": "power_in"
+        },
+        {
+          "id": "GND",
+          "name": "GND",
+          "number": "4",
+          "x": 0,
+          "y": 15,
+          "side": "down",
+          "length": 5,
+          "electricalType": "power_in"
+        }
+      ]
+    }
+  ],
+  "parameters": [],
+  "defaultValue": "LM386",
+  "keywords": [
+    "ses",
+    "yükselteç",
+    "audio"
+  ],
+  "verification": {
+    "status": "datasheet",
+    "sources": [
+      {
+        "title": "Texas Instruments LM386 datasheet (SNAS545)",
+        "url": "https://www.ti.com/lit/ds/symlink/lm386.pdf"
+      }
+    ],
+    "note": "8-pin PDIP / SOIC."
+  }
+}

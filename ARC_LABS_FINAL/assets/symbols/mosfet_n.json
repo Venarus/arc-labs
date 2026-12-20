@@ -1,0 +1,151 @@
+{
+  "id": "mosfet_n",
+  "componentDefinitionId": "mosfet_n",
+  "name": {
+    "tr": "N-Kanal MOSFET",
+    "en": "N-Channel MOSFET"
+  },
+  "category": "transistor",
+  "referencePrefix": "Q",
+  "units": [
+    {
+      "name": "",
+      "graphics": [
+        {
+          "type": "circle",
+          "cx": 0.6,
+          "cy": 0,
+          "r": 5.4,
+          "fill": "body"
+        },
+        {
+          "type": "line",
+          "x1": -2.5,
+          "y1": -2.5,
+          "x2": -2.5,
+          "y2": 2.5
+        },
+        {
+          "type": "line",
+          "x1": -1.25,
+          "y1": -3.4,
+          "x2": -1.25,
+          "y2": -1.6
+        },
+        {
+          "type": "line",
+          "x1": -1.25,
+          "y1": -0.9,
+          "x2": -1.25,
+          "y2": 0.9
+        },
+        {
+          "type": "line",
+          "x1": -1.25,
+          "y1": 1.6,
+          "x2": -1.25,
+          "y2": 3.4
+        },
+        {
+          "type": "polyline",
+          "points": [
+            -1.25,
+            -2.5,
+            2.5,
+            -2.5,
+            2.5,
+            -5
+          ],
+          "closed": false,
+          "fill": "none"
+        },
+        {
+          "type": "polyline",
+          "points": [
+            -1.25,
+            2.5,
+            2.5,
+            2.5,
+            2.5,
+            5
+          ],
+          "closed": false,
+          "fill": "none"
+        },
+        {
+          "type": "polyline",
+          "points": [
+            -1.25,
+            0,
+            2.5,
+            0,
+            2.5,
+            2.5
+          ],
+          "closed": false,
+          "fill": "none"
+        },
+        {
+          "type": "polyline",
+          "points": [
+            -1.25,
+            0,
+            0.15,
+            -0.63,
+            0.15,
+            0.63
+          ],
+          "closed": true,
+          "fill": "solid"
+        }
+      ],
+      "pins": [
+        {
+          "id": "G",
+          "name": "G",
+          "number": "1",
+          "x": -7.5,
+          "y": 2.5,
+          "side": "left",
+          "length": 5,
+          "electricalType": "input",
+          "hideName": true
+        },
+        {
+          "id": "D",
+          "name": "D",
+          "number": "2",
+          "x": 2.5,
+          "y": -7.5,
+          "side": "up",
+          "length": 2.5,
+          "electricalType": "passive",
+          "hideName": true
+        },
+        {
+          "id": "S",
+          "name": "S",
+          "number": "3",
+          "x": 2.5,
+          "y": 7.5,
+          "side": "down",
+          "length": 2.5,
+          "electricalType": "passive",
+          "hideName": true
+        }
+      ]
+    }
+  ],
+  "parameters": [],
+  "defaultValue": "NMOS",
+  "keywords": [
+    "mosfet",
+    "transistör",
+    "n-kanal"
+  ],
+  "verification": {
+    "status": "generic",
+    "sources": [],
+    "note": "Generic symbol: pad numbering 1=G, 2=D, 3=S is a placeholder; pick a specific part before PCB layout."
+  }
+}

@@ -1,0 +1,88 @@
+{
+  "id": "oled_ssd1306_i2c",
+  "componentDefinitionId": "oled_ssd1306_i2c",
+  "name": {
+    "tr": "OLED 0.96\" SSD1306 (I2C)",
+    "en": "OLED 0.96\" SSD1306 (I2C)"
+  },
+  "category": "display",
+  "referencePrefix": "DS",
+  "units": [
+    {
+      "name": "",
+      "graphics": [
+        {
+          "type": "rect",
+          "x": -7.5,
+          "y": -5,
+          "width": 15,
+          "height": 12.5,
+          "fill": "body"
+        },
+        {
+          "type": "text",
+          "x": 0,
+          "y": 1.25,
+          "text": "OLED",
+          "size": 1.8,
+          "anchor": "middle"
+        }
+      ],
+      "pins": [
+        {
+          "id": "SCL",
+          "name": "SCL",
+          "number": "3",
+          "x": -12.5,
+          "y": 0,
+          "side": "left",
+          "length": 5,
+          "electricalType": "input"
+        },
+        {
+          "id": "SDA",
+          "name": "SDA",
+          "number": "4",
+          "x": -12.5,
+          "y": 2.5,
+          "side": "left",
+          "length": 5,
+          "electricalType": "bidirectional"
+        },
+        {
+          "id": "VCC",
+          "name": "VCC",
+          "number": "2",
+          "x": 0,
+          "y": -10,
+          "side": "up",
+          "length": 5,
+          "electricalType": "power_in"
+        },
+        {
+          "id": "GND",
+          "name": "GND",
+          "number": "1",
+          "x": 0,
+          "y": 12.5,
+          "side": "down",
+          "length": 5,
+          "electricalType": "power_in"
+        }
+      ]
+    }
+  ],
+  "parameters": [],
+  "defaultValue": "SSD1306",
+  "keywords": [
+    "oled",
+    "ssd1306",
+    "i2c",
+    "ekran"
+  ],
+  "verification": {
+    "status": "unverified",
+    "sources": [],
+    "note": "Header order GND / VCC / SCL / SDA is common, but VCC / GND / SCL / SDA modules also exist. Check before powering."
+  }
+}

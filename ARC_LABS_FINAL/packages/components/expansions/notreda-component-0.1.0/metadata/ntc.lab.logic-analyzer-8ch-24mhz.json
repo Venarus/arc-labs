@@ -1,0 +1,622 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "ntc.lab.logic-analyzer-8ch-24mhz",
+ "typeNumber": 2211,
+ "category": "lab-instrument",
+ "classification": {
+  "contractCategory": "instruments",
+  "group": {
+   "id": "logic-analyzers",
+   "names": {
+    "tr": "Lojik Analizörler",
+    "en": "Logic Analyzers"
+   }
+  }
+ },
+ "names": {
+  "tr": "8 kanallı 24 MHz USB lojik analizör",
+  "en": "8-channel 24 MHz USB logic analyzer"
+ },
+ "description": {
+  "tr": "8 kanallı 24 MHz USB lojik analizör. Kılıf/yapı: Baskılı devre kartı, 27 × 55 mm. Başlıca değerler: Kanal sayısı 8; Örnekleme hızı 24 MSPS (en çok); En yüksek giriş gerilimi 5,25 V. Gerçek cihazda uçlar 2 × 5 başlık üzerindedir; modelde etiket sırasıyla tek sıra gösterilmiştir.",
+  "en": "8-channel 24 MHz USB logic analyzer. Package: PCB 27x55 mm. Key values: Channels 8; Sample rate 24 MSPS; Maximum input voltage 5,25 V."
+ },
+ "keywords": [
+  "fx2lp 8ch logic analyzer",
+  "logic analyzer 8ch 24mhz",
+  "pcb 27x55 mm",
+  "çeşitli üreticiler",
+  "logic analyzer",
+  "lojik analizörler"
+ ],
+ "referenceDesignatorPrefix": "LA",
+ "variant": {
+  "package": "PCB 27x55 mm",
+  "manufacturer": "Çeşitli üreticiler",
+  "partNumber": "FX2LP 8ch logic analyzer"
+ },
+ "mounting": {
+  "type": "module",
+  "breadboardCompatible": false,
+  "pinPitchMm": null,
+  "rowSpacingMm": null,
+  "placement": {
+   "hosts": [
+    "bench"
+   ],
+   "snap": "none",
+   "rotationStepDeg": 90,
+   "straddlesCentreChannel": false,
+   "insertion": "downward-plugs",
+   "notesTr": null
+  }
+ },
+ "physical": {
+  "units": "mm",
+  "frame": "right-handed, +Y up, seating plane Y = 0",
+  "boundingBox": {
+   "min": [
+    -13.5,
+    0.0,
+    -29.17
+   ],
+   "max": [
+    13.5,
+    13.6,
+    33.64
+   ]
+  },
+  "size": {
+   "x": 27.0,
+   "y": 13.6,
+   "z": 62.81
+  },
+  "nominalBody": {
+   "length": 27.0,
+   "width": 55.0,
+   "height": 1.6
+  },
+  "dimensionSource": "nominal değerler; kaynak: üretici belgesi",
+  "dimensionVerification": "nominal-generic"
+ },
+ "pins": [
+  {
+   "id": "p1",
+   "number": "1",
+   "name": "CH1",
+   "displayName": {
+    "tr": "CH1",
+    "en": "CH1"
+   },
+   "electricalType": "input",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_000_1",
+     "position": [
+      -11.43,
+      2.87,
+      33.64
+     ],
+     "direction": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "connector": "header-pin-0.64",
+     "contact": {
+      "shape": "square",
+      "sizeMm": [
+       0.64,
+       0.64
+      ],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p2",
+   "number": "2",
+   "name": "CH2",
+   "displayName": {
+    "tr": "CH2",
+    "en": "CH2"
+   },
+   "electricalType": "input",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_001_2",
+     "position": [
+      -8.89,
+      2.87,
+      33.64
+     ],
+     "direction": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "connector": "header-pin-0.64",
+     "contact": {
+      "shape": "square",
+      "sizeMm": [
+       0.64,
+       0.64
+      ],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p3",
+   "number": "3",
+   "name": "CH3",
+   "displayName": {
+    "tr": "CH3",
+    "en": "CH3"
+   },
+   "electricalType": "input",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_002_3",
+     "position": [
+      -6.35,
+      2.87,
+      33.64
+     ],
+     "direction": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "connector": "header-pin-0.64",
+     "contact": {
+      "shape": "square",
+      "sizeMm": [
+       0.64,
+       0.64
+      ],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p4",
+   "number": "4",
+   "name": "CH4",
+   "displayName": {
+    "tr": "CH4",
+    "en": "CH4"
+   },
+   "electricalType": "input",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_003_4",
+     "position": [
+      -3.81,
+      2.87,
+      33.64
+     ],
+     "direction": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "connector": "header-pin-0.64",
+     "contact": {
+      "shape": "square",
+      "sizeMm": [
+       0.64,
+       0.64
+      ],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p5",
+   "number": "5",
+   "name": "CH5",
+   "displayName": {
+    "tr": "CH5",
+    "en": "CH5"
+   },
+   "electricalType": "input",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_004_5",
+     "position": [
+      -1.27,
+      2.87,
+      33.64
+     ],
+     "direction": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "connector": "header-pin-0.64",
+     "contact": {
+      "shape": "square",
+      "sizeMm": [
+       0.64,
+       0.64
+      ],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p6",
+   "number": "6",
+   "name": "CH6",
+   "displayName": {
+    "tr": "CH6",
+    "en": "CH6"
+   },
+   "electricalType": "input",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_005_6",
+     "position": [
+      1.27,
+      2.87,
+      33.64
+     ],
+     "direction": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "connector": "header-pin-0.64",
+     "contact": {
+      "shape": "square",
+      "sizeMm": [
+       0.64,
+       0.64
+      ],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p7",
+   "number": "7",
+   "name": "CH7",
+   "displayName": {
+    "tr": "CH7",
+    "en": "CH7"
+   },
+   "electricalType": "input",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_006_7",
+     "position": [
+      3.81,
+      2.87,
+      33.64
+     ],
+     "direction": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "connector": "header-pin-0.64",
+     "contact": {
+      "shape": "square",
+      "sizeMm": [
+       0.64,
+       0.64
+      ],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p8",
+   "number": "8",
+   "name": "CH8",
+   "displayName": {
+    "tr": "CH8",
+    "en": "CH8"
+   },
+   "electricalType": "input",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_007_8",
+     "position": [
+      6.35,
+      2.87,
+      33.64
+     ],
+     "direction": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "connector": "header-pin-0.64",
+     "contact": {
+      "shape": "square",
+      "sizeMm": [
+       0.64,
+       0.64
+      ],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p9",
+   "number": "9",
+   "name": "GND",
+   "displayName": {
+    "tr": "GND",
+    "en": "GND"
+   },
+   "electricalType": "ground",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_008_9",
+     "position": [
+      8.89,
+      2.87,
+      33.64
+     ],
+     "direction": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "connector": "header-pin-0.64",
+     "contact": {
+      "shape": "square",
+      "sizeMm": [
+       0.64,
+       0.64
+      ],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p10",
+   "number": "10",
+   "name": "CLK",
+   "displayName": {
+    "tr": "CLK",
+    "en": "CLK"
+   },
+   "electricalType": "input",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_009_10",
+     "position": [
+      11.43,
+      2.87,
+      33.64
+     ],
+     "direction": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "connector": "header-pin-0.64",
+     "contact": {
+      "shape": "square",
+      "sizeMm": [
+       0.64,
+       0.64
+      ],
+      "lengthMm": null
+     }
+    }
+   ]
+  }
+ ],
+ "internalConnections": [],
+ "electrical": {
+  "parameters": [
+   {
+    "id": "channels",
+    "name": {
+     "tr": "Kanal sayısı",
+     "en": "Channels"
+    },
+    "unit": null,
+    "unitSymbol": "",
+    "valueType": "number",
+    "default": 8.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": null
+   },
+   {
+    "id": "sample_rate",
+    "name": {
+     "tr": "Örnekleme hızı",
+     "en": "Sample rate"
+    },
+    "unit": "Sa/s",
+    "unitSymbol": "Sa/s",
+    "valueType": "number",
+    "default": 24000000.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": "en çok"
+   },
+   {
+    "id": "v_in_max",
+    "name": {
+     "tr": "En yüksek giriş gerilimi",
+     "en": "Maximum input voltage"
+    },
+    "unit": "V",
+    "unitSymbol": "V",
+    "valueType": "number",
+    "default": 5.25,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": null
+   }
+  ],
+  "simulation": {
+   "modelRef": null,
+   "deviceHint": null,
+   "status": "not-available"
+  }
+ },
+ "schematic": {
+  "symbolRef": null,
+  "status": "generated-block"
+ },
+ "pcb": {
+  "footprintRef": "pinheader_1x10",
+  "kicadEquivalent": null,
+  "packageName": "PCB 27x55 mm",
+  "footprintVerified": false,
+  "status": "available"
+ },
+ "assets": {
+  "model": "models/ntc.lab.logic-analyzer-8ch-24mhz.glb",
+  "thumbnail": "thumbnails/ntc.lab.logic-analyzer-8ch-24mhz.webp",
+  "metadata": "metadata/ntc.lab.logic-analyzer-8ch-24mhz.json",
+  "blendSource": ""
+ },
+ "materials": [
+  "pcb_black",
+  "plastic_black",
+  "pin_gold",
+  "metal_shell",
+  "hole_dark",
+  "plastic_white"
+ ],
+ "dynamicMaterials": [],
+ "interactiveParts": [],
+ "attachPoints": [],
+ "extensions": {
+  "source": {
+   "package": "notreda-labs-yeni-bilesenler-0.1.0-20261203",
+   "libraryVersion": "0.1.0",
+   "category": "lab_instrument",
+   "subcategory": "logic_analyzer",
+   "family": "Logic analyzer 8ch 24MHz",
+   "geometryId": "g25016fef35323b4b",
+   "template": "board",
+   "technicalVerification": "pending_review"
+  },
+  "marking": [
+   "Logic analyzer 8ch 24MHz"
+  ]
+ },
+ "modelStats": {
+  "triangles": 252,
+  "vertices": 464,
+  "meshes": 1,
+  "nodes": 11,
+  "instancedNodes": 0,
+  "materials": 6,
+  "textures": 0,
+  "glbBytes": 20020,
+  "generationSeconds": 0,
+  "exportSeconds": 0,
+  "thumbnailSeconds": 0,
+  "usesGpuInstancing": false,
+  "glbDrawCalls": 6
+ },
+ "capabilities": {
+  "visualModel": "available",
+  "physicalMetadata": "validated",
+  "electricalPins": "requires-validation",
+  "simulationModel": "not-applicable",
+  "schematicSymbol": "not-available",
+  "pcbFootprint": "available"
+ },
+ "validation": {
+  "status": "validated",
+  "pinMappingSource": "requires-validation",
+  "checks": {
+   "sourceGeometryValidation": {
+    "ok": true,
+    "detail": "automatic geometry validation of the source package"
+   },
+   "anchorPositions": {
+    "ok": true,
+    "detail": "every pin anchor of the GLB within 0.02 mm of the metadata position"
+   },
+   "glbContainer": {
+    "ok": true
+   },
+   "noTextures": {
+    "ok": true
+   }
+  },
+  "validatedAt": "2026-12-02T23:38:38Z",
+  "validatorVersion": "import_expansion 1.0.0"
+ },
+ "notes": {
+  "tr": [
+   "Şablonda işaretleme alanı yok; işaret yalnızca üst veride tutulur.",
+   "Teknik veriler (pin adları, anma değerleri, ölçüler) atıf yapılan belgelere dayanılarak derlenmiştir; üretici belgesiyle karşılaştırılarak doğrulanmamıştır."
+  ]
+ },
+ "references": [
+  {
+   "title": "CY7C68013A EZ-USB FX2LP USB Microcontroller data sheet",
+   "publisher": "Cypress Semiconductor (Infineon)",
+   "url": null,
+   "document": null,
+   "usedFor": [
+    "pinout",
+    "ratings",
+    "package"
+   ],
+   "verification": "engineering-knowledge",
+   "accessed": "",
+   "redistributed": false
+  }
+ ],
+ "provenance": {
+  "geometry": "Bu proje için üretilmiş özgün parametrik model (şablon: board)",
+  "data": "Belirtilen üretici belgeleri ve standartlardan yapay zekâ destekli derleme",
+  "authoring": "ai_assisted",
+  "generator": "notreda_gen",
+  "sourcePackage": "notreda-labs-yeni-bilesenler-0.1.0-20261203",
+  "license": {
+   "model_3d": "Özgün geometri; üçüncü taraf CAD verisi kullanılmamıştır. Hak sahibi: proje sahibi.",
+   "metadata": "Olgusal teknik veriler; atıf yapılan belgeler yayıncılarına aittir.",
+   "generator": "GPL-3.0-or-later (Blender bpy betikleri)",
+   "trademarks": "Üretici adları ve parça numaraları yalnızca tanımlama amacıyla kullanılır."
+  },
+  "thirdPartyAssets": []
+ }
+}

@@ -1,0 +1,372 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "buzzer-piezo-passive",
+ "typeNumber": 79,
+ "category": "output",
+ "names": {
+  "tr": "Pasif Piezo Buzzer",
+  "en": "Passive Piezo Buzzer"
+ },
+ "description": {
+  "tr": "Dahili osilatörü olmayan piezoelektrik ses dönüştürücü; kare dalga ile sürülür. Çap yaklaşık 12,6 mm, yükseklik 6,9 mm, bacak aralığı 5 mm."
+ },
+ "keywords": [
+  "buzzer",
+  "piezo",
+  "pasif",
+  "ses",
+  "hoparlör"
+ ],
+ "referenceDesignatorPrefix": "BZ",
+ "variant": {
+  "manufacturer": "Murata",
+  "partNumber": "PKM13EPYH4000-A0",
+  "package": "Piezo D12.6mm P5.0mm"
+ },
+ "mounting": {
+  "type": "tht",
+  "breadboardCompatible": true,
+  "pinPitchMm": 5.0,
+  "rowSpacingMm": null,
+  "placement": {
+   "hosts": [
+    "breadboard",
+    "pcb"
+   ],
+   "snap": "breadboard-grid",
+   "rotationStepDeg": 90,
+   "straddlesCentreChannel": false,
+   "notesTr": "Kutupsuzdur; iki bacak farklı şeritlere takılır."
+  }
+ },
+ "physical": {
+  "units": "mm",
+  "frame": "right-handed, +Y up, seating plane Y = 0",
+  "boundingBox": {
+   "min": [
+    -6.3,
+    -5.0,
+    -6.3
+   ],
+   "max": [
+    6.3,
+    6.95,
+    6.3
+   ]
+  },
+  "size": {
+   "x": 12.6,
+   "y": 11.95,
+   "z": 12.6
+  },
+  "nominalBody": {
+   "diameter": 12.6,
+   "height": 6.9,
+   "leadPitch": 5.0
+  },
+  "dimensionSource": "manufacturer-datasheet",
+  "dimensionVerification": "engineering-knowledge"
+ },
+ "pins": [
+  {
+   "id": "1",
+   "number": "1",
+   "name": "1",
+   "electricalType": "passive",
+   "displayName": {
+    "tr": "Uç 1",
+    "en": "Terminal 1"
+   },
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "CP__1__main",
+     "position": [
+      -2.5,
+      0.0,
+      0.0
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "tht-lead",
+     "contact": {
+      "shape": "round",
+      "sizeMm": [
+       0.6
+      ],
+      "lengthMm": 5.0
+     }
+    }
+   ]
+  },
+  {
+   "id": "2",
+   "number": "2",
+   "name": "2",
+   "electricalType": "passive",
+   "displayName": {
+    "tr": "Uç 2",
+    "en": "Terminal 2"
+   },
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "CP__2__main",
+     "position": [
+      2.5,
+      0.0,
+      0.0
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "tht-lead",
+     "contact": {
+      "shape": "round",
+      "sizeMm": [
+       0.6
+      ],
+      "lengthMm": 5.0
+     }
+    }
+   ]
+  }
+ ],
+ "internalConnections": [],
+ "electrical": {
+  "parameters": [
+   {
+    "id": "driveFrequency",
+    "name": {
+     "tr": "Sürme frekansı",
+     "en": "Drive frequency"
+    },
+    "unit": "Hz",
+    "unitSymbol": "Hz",
+    "valueType": "number",
+    "default": 4000.0,
+    "min": 100.0,
+    "max": 20000.0,
+    "options": null,
+    "kind": "configurable",
+    "source": "generic-default",
+    "editable": true,
+    "noteTr": null
+   },
+   {
+    "id": "resonantFrequency",
+    "name": {
+     "tr": "Rezonans frekansı",
+     "en": "Resonant frequency"
+    },
+    "unit": "Hz",
+    "unitSymbol": "Hz",
+    "valueType": "number",
+    "default": 4000.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "manufacturer-spec",
+    "editable": false,
+    "noteTr": null
+   },
+   {
+    "id": "capacitance",
+    "name": {
+     "tr": "Eşdeğer kapasite (model)",
+     "en": "Equivalent capacitance (model)"
+    },
+    "unit": "F",
+    "unitSymbol": "F",
+    "valueType": "number",
+    "default": 5.5e-09,
+    "min": 1e-09,
+    "max": 5e-08,
+    "options": null,
+    "kind": "configurable",
+    "source": "generic-default",
+    "editable": true,
+    "noteTr": null
+   },
+   {
+    "id": "maxVoltage",
+    "name": {
+     "tr": "Azami sürme gerilimi (tepe-tepe)",
+     "en": "Maximum drive voltage (peak-to-peak)"
+    },
+    "unit": "V",
+    "unitSymbol": "V",
+    "valueType": "number",
+    "default": 30.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "rating",
+    "source": "generic-default",
+    "editable": false,
+    "noteTr": "Katalogdan doğrulanmalıdır."
+   }
+  ],
+  "simulation": {
+   "modelRef": "notreda.sim.piezo-sounder",
+   "deviceHint": null,
+   "status": "reference-only"
+  }
+ },
+ "schematic": {
+  "symbolRef": "notreda.sym.buzzer",
+  "status": "reference-only"
+ },
+ "pcb": {
+  "footprintRef": "notreda.fp.Buzzer_Murata_PKM13EPYH4000-A0",
+  "kicadEquivalent": "Buzzer_Beeper:Buzzer_Murata_PKM13EPYH4000-A0",
+  "packageName": "Piezo D12.6mm P5.0mm",
+  "footprintVerified": false,
+  "status": "reference-only"
+ },
+ "assets": {
+  "model": "assets/models/buzzer-piezo-passive.glb",
+  "thumbnail": "assets/thumbnails/buzzer-piezo-passive.png",
+  "metadata": "assets/metadata/buzzer-piezo-passive.json",
+  "blendSource": "blender/source/buzzer-piezo-passive.blend"
+ },
+ "materials": [
+  "NL_metal_tin",
+  "NL_plastic_black"
+ ],
+ "dynamicMaterials": [],
+ "interactiveParts": [],
+ "attachPoints": [],
+ "extensions": {},
+ "modelStats": {
+  "triangles": 280,
+  "vertices": 290,
+  "meshes": 1,
+  "nodes": 4,
+  "instancedNodes": 0,
+  "materials": 2,
+  "textures": 0,
+  "glbBytes": 11164,
+  "generationSeconds": 0.1804,
+  "exportSeconds": 0.0482,
+  "thumbnailSeconds": 2.0628,
+  "usesGpuInstancing": false,
+  "glbVertices": 290,
+  "glbDrawCalls": 2,
+  "worstAnchorDistanceMm": 0.05
+ },
+ "capabilities": {
+  "visualModel": "available",
+  "physicalMetadata": "validated",
+  "electricalPins": "validated",
+  "simulationModel": "reference-only",
+  "schematicSymbol": "reference-only",
+  "pcbFootprint": "reference-only"
+ },
+ "validation": {
+  "status": "validated",
+  "pinMappingSource": "by-construction",
+  "checks": {
+   "requiredFields": {
+    "ok": true
+   },
+   "schemaVersion": {
+    "ok": true
+   },
+   "assetPathsPortable": {
+    "ok": true
+   },
+   "assetFilesExist": {
+    "ok": true
+   },
+   "thumbnail": {
+    "ok": true
+   },
+   "thumbnailMetadataFree": {
+    "ok": true
+   },
+   "blendSource": {
+    "ok": true
+   },
+   "pinDefinitions": {
+    "ok": true
+   },
+   "internalConnections": {
+    "ok": true
+   },
+   "electricalParameters": {
+    "ok": true
+   },
+   "materialsKnown": {
+    "ok": true
+   },
+   "glbContainer": {
+    "ok": true
+   },
+   "rootNode": {
+    "ok": true,
+    "detail": "scene roots: ['NL_ROOT__buzzer-piezo-passive']"
+   },
+   "noTextures": {
+    "ok": true
+   },
+   "materialsMatch": {
+    "ok": true
+   },
+   "triangleCount": {
+    "ok": true
+   },
+   "unitScaleMetres": {
+    "ok": true,
+    "detail": "largest dimension 12.600 mm"
+   },
+   "boundingBox": {
+    "ok": true
+   },
+   "anchorPositions": {
+    "ok": true
+   },
+   "interactiveAndAttachNodes": {
+    "ok": true
+   },
+   "anchorGeometry": {
+    "ok": true
+   }
+  },
+  "validatedAt": "2026-12-02T13:18:40Z",
+  "validatorVersion": "1.0.0"
+ },
+ "notes": {
+  "tr": []
+ },
+ "references": [
+  {
+   "title": "PKM13EPYH4000-A0 piezoelectric sounder data sheet",
+   "publisher": "Murata",
+   "url": "https://www.murata.com",
+   "document": null,
+   "usedFor": [
+    "dimensions",
+    "ratings"
+   ],
+   "verification": "engineering-knowledge",
+   "accessed": "2026-12-02",
+   "redistributed": false
+  }
+ ],
+ "provenance": {
+  "geometry": "original-procedural",
+  "generator": "nlgen 1.0.0",
+  "template": "leaded.buzzer",
+  "blenderVersion": "5.3.0",
+  "generatedAt": "2026-12-02T13:15:23Z",
+  "thirdPartyAssets": [],
+  "license": "unassigned - pending NOTREDA Labs licensing decision"
+ }
+}

@@ -1,0 +1,585 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "ntc.ana.lm358.msop-8",
+ "typeNumber": 1065,
+ "category": "analog-ic",
+ "classification": {
+  "contractCategory": "integrated-circuits",
+  "group": {
+   "id": "operational-amplifiers",
+   "names": {
+    "tr": "İşlemsel Yükselteçler",
+    "en": "Operational Amplifiers"
+   }
+  }
+ },
+ "names": {
+  "tr": "LM358 çift işlemsel yükselteç (op-amp), tek kaynaktan çalışabilen",
+  "en": "LM358 dual operational amplifier, single-supply capable"
+ },
+ "description": {
+  "tr": "LM358 çift işlemsel yükselteç (op-amp), tek kaynaktan çalışabilen. Kılıf/yapı: 8 bacaklı MSOP kılıf, 0,65 mm bacak aralığı. Başlıca değerler: Besleme gerilimi (en az) 3 V (toplam besleme V+ − V−); Besleme gerilimi (en çok) 32 V (toplam besleme V+ − V−); Kazanç-bant genişliği çarpımı 0,7 MHz; Yükselme hızı (slew rate) 0,3 V/µs; Kanal sayısı 2.",
+  "en": "LM358 dual operational amplifier, single-supply capable. Package: MSOP-8. Key values: Supply voltage (min) 3 V; Supply voltage (max) 32 V; Gain-bandwidth product 0,7 MHz; Slew rate 0,3 V/µs; Channels 2."
+ },
+ "keywords": [
+  "lm358",
+  "lm358dgk",
+  "msop-8",
+  "texas instruments",
+  "opamp",
+  "işlemsel yükselteçler"
+ ],
+ "referenceDesignatorPrefix": "U",
+ "variant": {
+  "package": "MSOP-8",
+  "manufacturer": "Texas Instruments",
+  "partNumber": "LM358DGK"
+ },
+ "mounting": {
+  "type": "smd",
+  "breadboardCompatible": false,
+  "pinPitchMm": null,
+  "rowSpacingMm": null,
+  "placement": {
+   "hosts": [
+    "pcb"
+   ],
+   "snap": "none",
+   "rotationStepDeg": 90,
+   "straddlesCentreChannel": false,
+   "insertion": "downward-plugs",
+   "notesTr": null
+  }
+ },
+ "physical": {
+  "units": "mm",
+  "frame": "right-handed, +Y up, seating plane Y = 0",
+  "boundingBox": {
+   "min": [
+    -2.45,
+    0.0,
+    -1.5
+   ],
+   "max": [
+    2.45,
+    0.98,
+    1.5
+   ]
+  },
+  "size": {
+   "x": 4.9,
+   "y": 0.98,
+   "z": 3.0
+  },
+  "nominalBody": {
+   "length": 3.0,
+   "width": 3.0,
+   "height": 1.1
+  },
+  "dimensionSource": "nominal değerler; kaynak: JEDEC MO-187 (MSOP / VSSOP-8)",
+  "dimensionVerification": "nominal-generic"
+ },
+ "pins": [
+  {
+   "id": "p1",
+   "number": "1",
+   "name": "OUTA",
+   "displayName": {
+    "tr": "OUTA",
+    "en": "OUTA"
+   },
+   "electricalType": "analog-out",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_000_1",
+     "position": [
+      -2.175,
+      0.0,
+      -0.975
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "smd-pad",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [
+       0.594,
+       0.3
+      ],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p2",
+   "number": "2",
+   "name": "INA-",
+   "displayName": {
+    "tr": "INA-",
+    "en": "INA-"
+   },
+   "electricalType": "analog-in",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_001_2",
+     "position": [
+      -2.175,
+      0.0,
+      -0.325
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "smd-pad",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [
+       0.594,
+       0.3
+      ],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p3",
+   "number": "3",
+   "name": "INA+",
+   "displayName": {
+    "tr": "INA+",
+    "en": "INA+"
+   },
+   "electricalType": "analog-in",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_002_3",
+     "position": [
+      -2.175,
+      0.0,
+      0.325
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "smd-pad",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [
+       0.594,
+       0.3
+      ],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p4",
+   "number": "4",
+   "name": "GND",
+   "displayName": {
+    "tr": "GND",
+    "en": "GND"
+   },
+   "electricalType": "ground",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_003_4",
+     "position": [
+      -2.175,
+      0.0,
+      0.975
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "smd-pad",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [
+       0.594,
+       0.3
+      ],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p5",
+   "number": "5",
+   "name": "INB+",
+   "displayName": {
+    "tr": "INB+",
+    "en": "INB+"
+   },
+   "electricalType": "analog-in",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_007_5",
+     "position": [
+      2.175,
+      0.0,
+      0.975
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "smd-pad",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [
+       0.594,
+       0.3
+      ],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p6",
+   "number": "6",
+   "name": "INB-",
+   "displayName": {
+    "tr": "INB-",
+    "en": "INB-"
+   },
+   "electricalType": "analog-in",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_006_6",
+     "position": [
+      2.175,
+      0.0,
+      0.325
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "smd-pad",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [
+       0.594,
+       0.3
+      ],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p7",
+   "number": "7",
+   "name": "OUTB",
+   "displayName": {
+    "tr": "OUTB",
+    "en": "OUTB"
+   },
+   "electricalType": "analog-out",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_005_7",
+     "position": [
+      2.175,
+      0.0,
+      -0.325
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "smd-pad",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [
+       0.594,
+       0.3
+      ],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p8",
+   "number": "8",
+   "name": "V+",
+   "displayName": {
+    "tr": "V+",
+    "en": "V+"
+   },
+   "electricalType": "power-in",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_004_8",
+     "position": [
+      2.175,
+      0.0,
+      -0.975
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "smd-pad",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [
+       0.594,
+       0.3
+      ],
+      "lengthMm": null
+     }
+    }
+   ]
+  }
+ ],
+ "internalConnections": [],
+ "electrical": {
+  "parameters": [
+   {
+    "id": "vcc_min",
+    "name": {
+     "tr": "Besleme gerilimi (en az)",
+     "en": "Supply voltage (min)"
+    },
+    "unit": "V",
+    "unitSymbol": "V",
+    "valueType": "number",
+    "default": 3.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "rating",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": "toplam besleme V+ − V−"
+   },
+   {
+    "id": "vcc_max",
+    "name": {
+     "tr": "Besleme gerilimi (en çok)",
+     "en": "Supply voltage (max)"
+    },
+    "unit": "V",
+    "unitSymbol": "V",
+    "valueType": "number",
+    "default": 32.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "rating",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": "toplam besleme V+ − V−"
+   },
+   {
+    "id": "gbw",
+    "name": {
+     "tr": "Kazanç-bant genişliği çarpımı",
+     "en": "Gain-bandwidth product"
+    },
+    "unit": "Hz",
+    "unitSymbol": "Hz",
+    "valueType": "number",
+    "default": 700000.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": "tipik değer"
+   },
+   {
+    "id": "slew",
+    "name": {
+     "tr": "Yükselme hızı (slew rate)",
+     "en": "Slew rate"
+    },
+    "unit": "V/s",
+    "unitSymbol": "V/s",
+    "valueType": "number",
+    "default": 300000.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": "tipik değer"
+   },
+   {
+    "id": "channels",
+    "name": {
+     "tr": "Kanal sayısı",
+     "en": "Channels"
+    },
+    "unit": null,
+    "unitSymbol": "",
+    "valueType": "number",
+    "default": 2.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": null
+   }
+  ],
+  "simulation": {
+   "modelRef": null,
+   "deviceHint": "opamp",
+   "status": "not-available"
+  }
+ },
+ "schematic": {
+  "symbolRef": null,
+  "status": "generated-block"
+ },
+ "pcb": {
+  "footprintRef": "ntc.fp.msop-8.dc29c56d",
+  "kicadEquivalent": null,
+  "packageName": "MSOP-8",
+  "footprintVerified": false,
+  "status": "available"
+ },
+ "assets": {
+  "model": "models/ntc.ana.lm358.msop-8.glb",
+  "thumbnail": "thumbnails/ntc.ana.lm358.msop-8.webp",
+  "metadata": "metadata/ntc.ana.lm358.msop-8.json",
+  "blendSource": ""
+ },
+ "materials": [
+  "epoxy_black",
+  "pin_tin",
+  "epoxy_mark",
+  "marking"
+ ],
+ "dynamicMaterials": [],
+ "interactiveParts": [],
+ "attachPoints": [],
+ "extensions": {
+  "source": {
+   "package": "notreda-labs-yeni-bilesenler-0.1.0-20261203",
+   "libraryVersion": "0.1.0",
+   "category": "analog_ic",
+   "subcategory": "opamp",
+   "family": "LM358",
+   "geometryId": "g1550899f07b1db0d",
+   "template": "gullwing",
+   "technicalVerification": "pending_review"
+  },
+  "marking": [
+   "LM358DGK"
+  ]
+ },
+ "modelStats": {
+  "triangles": 387,
+  "vertices": 579,
+  "meshes": 1,
+  "nodes": 9,
+  "instancedNodes": 0,
+  "materials": 4,
+  "textures": 0,
+  "glbBytes": 21532,
+  "generationSeconds": 0,
+  "exportSeconds": 0,
+  "thumbnailSeconds": 0,
+  "usesGpuInstancing": false,
+  "glbDrawCalls": 4
+ },
+ "capabilities": {
+  "visualModel": "available",
+  "physicalMetadata": "validated",
+  "electricalPins": "requires-validation",
+  "simulationModel": "not-applicable",
+  "schematicSymbol": "not-available",
+  "pcbFootprint": "available"
+ },
+ "validation": {
+  "status": "validated",
+  "pinMappingSource": "requires-validation",
+  "checks": {
+   "sourceGeometryValidation": {
+    "ok": true,
+    "detail": "automatic geometry validation of the source package"
+   },
+   "anchorPositions": {
+    "ok": true,
+    "detail": "every pin anchor of the GLB within 0.02 mm of the metadata position"
+   },
+   "glbContainer": {
+    "ok": true
+   },
+   "noTextures": {
+    "ok": true
+   }
+  },
+  "validatedAt": "2026-12-02T23:37:24Z",
+  "validatorVersion": "import_expansion 1.0.0"
+ },
+ "notes": {
+  "tr": [
+   "Teknik veriler (pin adları, anma değerleri, ölçüler) atıf yapılan belgelere dayanılarak derlenmiştir; üretici belgesiyle karşılaştırılarak doğrulanmamıştır."
+  ]
+ },
+ "references": [
+  {
+   "title": "LM358 data sheet",
+   "publisher": "Texas Instruments",
+   "url": "https://www.ti.com/lit/ds/symlink/lm358.pdf",
+   "document": null,
+   "usedFor": [
+    "pinout",
+    "ratings",
+    "package"
+   ],
+   "verification": "engineering-knowledge",
+   "accessed": "2026-12-02",
+   "redistributed": false
+  }
+ ],
+ "provenance": {
+  "geometry": "Bu proje için üretilmiş özgün parametrik model (şablon: gullwing)",
+  "data": "Belirtilen üretici belgeleri ve standartlardan yapay zekâ destekli derleme",
+  "authoring": "ai_assisted",
+  "generator": "notreda_gen",
+  "sourcePackage": "notreda-labs-yeni-bilesenler-0.1.0-20261203",
+  "license": {
+   "model_3d": "Özgün geometri; üçüncü taraf CAD verisi kullanılmamıştır. Hak sahibi: proje sahibi.",
+   "metadata": "Olgusal teknik veriler; atıf yapılan belgeler yayıncılarına aittir.",
+   "generator": "GPL-3.0-or-later (Blender bpy betikleri)",
+   "trademarks": "Üretici adları ve parça numaraları yalnızca tanımlama amacıyla kullanılır."
+  },
+  "thirdPartyAssets": []
+ }
+}

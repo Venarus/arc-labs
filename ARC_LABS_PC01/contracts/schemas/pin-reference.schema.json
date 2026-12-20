@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:notreda:contract:1.0.0:pin-reference",
+  "title": "NOTREDA PinReference",
+  "$ref": "#/$defs/PinReference",
+  "$defs": {
+    "Id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_][A-Za-z0-9_.-]{0,127}$",
+      "description": "Stable identifier."
+    },
+    "PinReference": {
+      "type": "object",
+      "properties": {
+        "componentId": {
+          "$ref": "#/$defs/Id"
+        },
+        "pinId": {
+          "$ref": "#/$defs/Id"
+        }
+      },
+      "required": [
+        "componentId",
+        "pinId"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

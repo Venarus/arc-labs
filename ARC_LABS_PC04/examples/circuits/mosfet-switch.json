@@ -1,0 +1,216 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "mosfet-switch",
+  "title": "MOSFET anahtar (N kanal)",
+  "description": "2N7000, 12 V besleme, 240 Ω yük. Kapı gerilimi 0–5 V taranır: VGS < Vto iken kesim, 5 V iken doğrusal (triyot) bölge.",
+  "category": "dc",
+  "project": {
+    "schemaVersion": "1.0.0",
+    "id": "ex-mosfet-switch",
+    "name": "MOSFET anahtar",
+    "revision": 1,
+    "components": [
+      {
+        "id": "VDD",
+        "definitionId": "dc-voltage-source",
+        "reference": "VDD",
+        "parameters": {
+          "voltage": 12
+        }
+      },
+      {
+        "id": "VG",
+        "definitionId": "dc-voltage-source",
+        "reference": "VG",
+        "parameters": {
+          "voltage": 5
+        }
+      },
+      {
+        "id": "RL",
+        "definitionId": "resistor",
+        "reference": "RL",
+        "parameters": {
+          "resistance": 240
+        }
+      },
+      {
+        "id": "M1",
+        "definitionId": "mosfet-n",
+        "reference": "M1",
+        "parameters": {
+          "preset": "2n7000"
+        }
+      },
+      {
+        "id": "GND",
+        "definitionId": "ground",
+        "reference": "GND",
+        "parameters": {}
+      }
+    ],
+    "nets": [
+      {
+        "id": "vdd",
+        "pins": [
+          {
+            "componentId": "VDD",
+            "pinId": "pos"
+          },
+          {
+            "componentId": "RL",
+            "pinId": "a"
+          }
+        ]
+      },
+      {
+        "id": "gate",
+        "pins": [
+          {
+            "componentId": "VG",
+            "pinId": "pos"
+          },
+          {
+            "componentId": "M1",
+            "pinId": "gate"
+          }
+        ]
+      },
+      {
+        "id": "drain",
+        "pins": [
+          {
+            "componentId": "RL",
+            "pinId": "b"
+          },
+          {
+            "componentId": "M1",
+            "pinId": "drain"
+          }
+        ]
+      },
+      {
+        "id": "gnd",
+        "pins": [
+          {
+            "componentId": "GND",
+            "pinId": "gnd"
+          },
+          {
+            "componentId": "VDD",
+            "pinId": "neg"
+          },
+          {
+            "componentId": "VG",
+            "pinId": "neg"
+          },
+          {
+            "componentId": "M1",
+            "pinId": "source"
+          }
+        ],
+        "role": "ground"
+      }
+    ],
+    "wires": [],
+    "schematic": null,
+    "pcb": null,
+    "settings": {}
+  },
+  "request": {
+    "schemaVersion": "1.0.0",
+    "analysis": {
+      "type": "dc-sweep",
+      "sourceComponentId": "VG",
+      "start": 0,
+      "stop": 5,
+      "points": 51
+    },
+    "probes": [
+      {
+        "kind": "node-voltage",
+        "nodeId": "drain",
+        "id": "vd"
+      },
+      {
+        "kind": "component-current",
+        "componentId": "RL",
+        "pinId": "a",
+        "id": "id"
+      }
+    ]
+  },
+  "expected": [
+    {
+      "name": "Kesimde savak gerilimi (VGS = 0)",
+      "unit": "V",
+      "value": 12,
+      "source": "ID ≈ 0 → VD = VDD",
+      "tolerance": 0.000001,
+      "toleranceKind": "relative"
+    },
+    {
+      "name": "İletimde savak akımı (VGS = 5 V)",
+      "unit": "A",
+      "value": 0.04935365199983556,
+      "source": "seviye 1 triyot denklemi + yük doğrusu, ikiye bölme çözümü",
+      "tolerance": 0.000001,
+      "toleranceKind": "relative"
+    },
+    {
+      "name": "İletimde savak gerilimi (VGS = 5 V)",
+      "unit": "V",
+      "value": 0.15512352003946683,
+      "source": "VDS(iç) + ID·rd",
+      "tolerance": 0.00001,
+      "toleranceKind": "relative"
+    }
+  ],
+  "actual": {
+    "status": "completed",
+    "analysis": "dc-sweep",
+    "simulationTime": 0,
+    "checks": [
+      {
+        "name": "Kesimde savak gerilimi (VGS = 0)",
+        "value": 11.999999994216452,
+        "absoluteError": 5.783547862847627e-9,
+        "relativeError": 4.819623219039689e-10,
+        "passed": true
+      },
+      {
+        "name": "İletimde savak akımı (VGS = 5 V)",
+        "value": 0.049353651999840396,
+        "absoluteError": 4.836409051023338e-15,
+        "relativeError": 9.799495792204905e-14,
+        "passed": true
+      },
+      {
+        "name": "İletimde savak gerilimi (VGS = 5 V)",
+        "value": 0.15512352003830598,
+        "absoluteError": 1.1608491945480637e-12,
+        "relativeError": 7.48338610581244e-12,
+        "passed": true
+      }
+    ],
+    "convergence": {
+      "converged": true,
+      "method": "newton",
+      "solver": "dense",
+      "unknowns": 6,
+      "iterations": 195,
+      "acceptedSteps": null,
+      "rejectedSteps": null
+    },
+    "diagnostics": []
+  },
+  "validation": {
+    "status": "doğrulandı",
+    "passedChecks": 3,
+    "totalChecks": 3
+  },
+  "limitations": [
+    "MOSFET, SPICE seviye 1 (Shichman–Hodges) modelidir; eşik altı iletim, hareketlilik azalması ve ısıl etkiler modellenmez.",
+    "2N7000 parametreleri tipik eğitim değerleridir; üretici onaylı değildir."
+  ]
+}

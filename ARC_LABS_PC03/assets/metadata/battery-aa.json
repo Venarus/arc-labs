@@ -1,0 +1,396 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "battery-aa",
+ "typeNumber": 89,
+ "category": "power",
+ "names": {
+  "tr": "AA Pil (LR6, 1,5 V)",
+  "en": "AA Battery (LR6, 1.5 V)"
+ },
+ "description": {
+  "tr": "IEC LR6 ölçülerinde 1,5 V silindirik alkalin pil. Çap en fazla 14,5 mm, uzunluk en fazla 50,5 mm; çıkıntılı uç artı kutuptur."
+ },
+ "keywords": [
+  "pil",
+  "batarya",
+  "aa",
+  "kalem pil",
+  "battery",
+  "lr6"
+ ],
+ "referenceDesignatorPrefix": "BT",
+ "variant": {
+  "manufacturer": "generic",
+  "partNumber": "AA / IEC LR6 alkalin",
+  "package": "AA (R6) silindirik"
+ },
+ "mounting": {
+  "type": "free",
+  "breadboardCompatible": false,
+  "pinPitchMm": null,
+  "rowSpacingMm": null,
+  "placement": {
+   "hosts": [
+    "workbench",
+    "battery-holder"
+   ],
+   "snap": "battery-slot-aa",
+   "rotationStepDeg": 0,
+   "straddlesCentreChannel": false,
+   "notesTr": "Pil yuvasına artı ucu yuvadaki '+' işaretine gelecek şekilde yerleştirilir."
+  }
+ },
+ "physical": {
+  "units": "mm",
+  "frame": "right-handed, +Y up, seating plane Y = 0",
+  "boundingBox": {
+   "min": [
+    -25.25,
+    -0.0,
+    -7.25
+   ],
+   "max": [
+    25.25,
+    14.5,
+    7.25
+   ]
+  },
+  "size": {
+   "x": 50.5,
+   "y": 14.5,
+   "z": 14.5
+  },
+  "nominalBody": {
+   "diameterMax": 14.5,
+   "diameterMin": 13.7,
+   "lengthMax": 50.5,
+   "lengthMin": 49.5
+  },
+  "dimensionSource": "standard-outline",
+  "dimensionVerification": "web-crosscheck"
+ },
+ "pins": [
+  {
+   "id": "pos",
+   "number": "+",
+   "name": "+",
+   "electricalType": "passive",
+   "displayName": {
+    "tr": "Artı (+)",
+    "en": "Positive (+)"
+   },
+   "polarity": "positive",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "CP__pos__main",
+     "position": [
+      25.25,
+      7.25,
+      0.0
+     ],
+     "direction": [
+      1.0,
+      0.0,
+      0.0
+     ],
+     "connector": "battery-terminal",
+     "contact": {
+      "shape": "round",
+      "sizeMm": [
+       5.5
+      ],
+      "lengthMm": 1.0
+     }
+    }
+   ]
+  },
+  {
+   "id": "neg",
+   "number": "-",
+   "name": "-",
+   "electricalType": "passive",
+   "displayName": {
+    "tr": "Eksi (−)",
+    "en": "Negative (−)"
+   },
+   "polarity": "negative",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "CP__neg__main",
+     "position": [
+      -25.25,
+      7.25,
+      0.0
+     ],
+     "direction": [
+      -1.0,
+      0.0,
+      0.0
+     ],
+     "connector": "battery-terminal",
+     "contact": {
+      "shape": "round",
+      "sizeMm": [
+       9.0
+      ],
+      "lengthMm": 0.0
+     }
+    }
+   ]
+  }
+ ],
+ "internalConnections": [],
+ "electrical": {
+  "parameters": [
+   {
+    "id": "voltage",
+    "name": {
+     "tr": "Açık devre gerilimi",
+     "en": "Open-circuit voltage"
+    },
+    "unit": "V",
+    "unitSymbol": "V",
+    "valueType": "number",
+    "default": 1.5,
+    "min": 0.0,
+    "max": 1.7249999999999999,
+    "options": null,
+    "kind": "configurable",
+    "source": "generic-default",
+    "editable": true,
+    "noteTr": null
+   },
+   {
+    "id": "capacity",
+    "name": {
+     "tr": "Kapasite (model)",
+     "en": "Capacity (model)"
+    },
+    "unit": "Ah",
+    "unitSymbol": "Ah",
+    "valueType": "number",
+    "default": 2.5,
+    "min": 0.001,
+    "max": 10.0,
+    "options": null,
+    "kind": "configurable",
+    "source": "generic-default",
+    "editable": true,
+    "noteTr": "Tipik değer; kimya ve yüke göre değişir."
+   },
+   {
+    "id": "internalResistance",
+    "name": {
+     "tr": "İç direnç (model)",
+     "en": "Internal resistance (model)"
+    },
+    "unit": "ohm",
+    "unitSymbol": "Ω",
+    "valueType": "number",
+    "default": 0.15,
+    "min": 0.0,
+    "max": 50.0,
+    "options": null,
+    "kind": "configurable",
+    "source": "generic-default",
+    "editable": true,
+    "noteTr": null
+   },
+   {
+    "id": "stateOfCharge",
+    "name": {
+     "tr": "Doluluk oranı",
+     "en": "State of charge"
+    },
+    "unit": "ratio",
+    "unitSymbol": "",
+    "valueType": "number",
+    "default": 1.0,
+    "min": 0.0,
+    "max": 1.0,
+    "options": null,
+    "kind": "configurable",
+    "source": "generic-default",
+    "editable": true,
+    "noteTr": null
+   },
+   {
+    "id": "nominalVoltage",
+    "name": {
+     "tr": "Anma gerilimi",
+     "en": "Nominal voltage"
+    },
+    "unit": "V",
+    "unitSymbol": "V",
+    "valueType": "number",
+    "default": 1.5,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "rating",
+    "source": "manufacturer-spec",
+    "editable": false,
+    "noteTr": null
+   }
+  ],
+  "simulation": {
+   "modelRef": "notreda.sim.battery",
+   "deviceHint": null,
+   "status": "reference-only"
+  }
+ },
+ "schematic": {
+  "symbolRef": "notreda.sym.battery-cell",
+  "status": "reference-only"
+ },
+ "pcb": {
+  "footprintRef": null,
+  "kicadEquivalent": null,
+  "packageName": "AA (R6) silindirik",
+  "footprintVerified": false,
+  "status": "not-applicable"
+ },
+ "assets": {
+  "model": "assets/models/battery-aa.glb",
+  "thumbnail": "assets/thumbnails/battery-aa.png",
+  "metadata": "assets/metadata/battery-aa.json",
+  "blendSource": "blender/source/battery-aa.blend"
+ },
+ "materials": [
+  "NL_ink_black",
+  "NL_ink_white",
+  "NL_label_black",
+  "NL_label_silver",
+  "NL_metal_steel"
+ ],
+ "dynamicMaterials": [],
+ "interactiveParts": [],
+ "attachPoints": [],
+ "extensions": {},
+ "modelStats": {
+  "triangles": 640,
+  "vertices": 656,
+  "meshes": 1,
+  "nodes": 4,
+  "instancedNodes": 0,
+  "materials": 5,
+  "textures": 0,
+  "glbBytes": 23832,
+  "generationSeconds": 0.2001,
+  "exportSeconds": 0.0706,
+  "thumbnailSeconds": 1.9364,
+  "usesGpuInstancing": false,
+  "glbVertices": 658,
+  "glbDrawCalls": 5,
+  "worstAnchorDistanceMm": 0.0
+ },
+ "capabilities": {
+  "visualModel": "available",
+  "physicalMetadata": "validated",
+  "electricalPins": "validated",
+  "simulationModel": "reference-only",
+  "schematicSymbol": "reference-only",
+  "pcbFootprint": "not-applicable"
+ },
+ "validation": {
+  "status": "validated",
+  "pinMappingSource": "by-construction",
+  "checks": {
+   "requiredFields": {
+    "ok": true
+   },
+   "schemaVersion": {
+    "ok": true
+   },
+   "assetPathsPortable": {
+    "ok": true
+   },
+   "assetFilesExist": {
+    "ok": true
+   },
+   "thumbnail": {
+    "ok": true
+   },
+   "thumbnailMetadataFree": {
+    "ok": true
+   },
+   "blendSource": {
+    "ok": true
+   },
+   "pinDefinitions": {
+    "ok": true
+   },
+   "internalConnections": {
+    "ok": true
+   },
+   "electricalParameters": {
+    "ok": true
+   },
+   "materialsKnown": {
+    "ok": true
+   },
+   "glbContainer": {
+    "ok": true
+   },
+   "rootNode": {
+    "ok": true,
+    "detail": "scene roots: ['NL_ROOT__battery-aa']"
+   },
+   "noTextures": {
+    "ok": true
+   },
+   "materialsMatch": {
+    "ok": true
+   },
+   "triangleCount": {
+    "ok": true
+   },
+   "unitScaleMetres": {
+    "ok": true,
+    "detail": "largest dimension 50.500 mm"
+   },
+   "boundingBox": {
+    "ok": true
+   },
+   "anchorPositions": {
+    "ok": true
+   },
+   "interactiveAndAttachNodes": {
+    "ok": true
+   },
+   "anchorGeometry": {
+    "ok": true
+   }
+  },
+  "validatedAt": "2026-12-02T13:18:25Z",
+  "validatorVersion": "1.0.0"
+ },
+ "notes": {
+  "tr": []
+ },
+ "references": [
+  {
+   "title": "IEC 60086-2 primary batteries - physical and electrical specifications (LR6)",
+   "publisher": "IEC",
+   "url": null,
+   "document": null,
+   "usedFor": [
+    "dimensions"
+   ],
+   "verification": "web-crosscheck",
+   "accessed": "2026-12-02",
+   "redistributed": false
+  }
+ ],
+ "provenance": {
+  "geometry": "original-procedural",
+  "generator": "nlgen 1.0.0",
+  "template": "power.aa_battery",
+  "blenderVersion": "5.3.0",
+  "generatedAt": "2026-12-02T13:15:55Z",
+  "thirdPartyAssets": [],
+  "license": "unassigned - pending NOTREDA Labs licensing decision"
+ }
+}

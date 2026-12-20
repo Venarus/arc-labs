@@ -1,0 +1,212 @@
+{
+  "id": "lm393",
+  "componentDefinitionId": "lm393",
+  "name": {
+    "tr": "LM393 Çift Karşılaştırıcı",
+    "en": "LM393 Dual Comparator"
+  },
+  "category": "opamp",
+  "referencePrefix": "U",
+  "units": [
+    {
+      "name": "A",
+      "graphics": [
+        {
+          "type": "polyline",
+          "points": [
+            -5,
+            -7.5,
+            -5,
+            7.5,
+            7.5,
+            0
+          ],
+          "closed": true,
+          "fill": "body"
+        },
+        {
+          "type": "line",
+          "x1": -4,
+          "y1": -2.5,
+          "x2": -2.4,
+          "y2": -2.5
+        },
+        {
+          "type": "line",
+          "x1": -3.2,
+          "y1": -3.3,
+          "x2": -3.2,
+          "y2": -1.7
+        },
+        {
+          "type": "line",
+          "x1": -4,
+          "y1": 2.5,
+          "x2": -2.4,
+          "y2": 2.5
+        }
+      ],
+      "pins": [
+        {
+          "id": "INA_P",
+          "name": "+",
+          "number": "3",
+          "x": -10,
+          "y": -2.5,
+          "side": "left",
+          "length": 5,
+          "electricalType": "input",
+          "hideName": true
+        },
+        {
+          "id": "INA_N",
+          "name": "-",
+          "number": "2",
+          "x": -10,
+          "y": 2.5,
+          "side": "left",
+          "length": 5,
+          "electricalType": "input",
+          "hideName": true
+        },
+        {
+          "id": "OUTA",
+          "name": "OUT A",
+          "number": "1",
+          "x": 12.5,
+          "y": 0,
+          "side": "right",
+          "length": 5,
+          "electricalType": "open_collector",
+          "hideName": true
+        }
+      ]
+    },
+    {
+      "name": "B",
+      "graphics": [
+        {
+          "type": "polyline",
+          "points": [
+            -5,
+            -7.5,
+            -5,
+            7.5,
+            7.5,
+            0
+          ],
+          "closed": true,
+          "fill": "body"
+        },
+        {
+          "type": "line",
+          "x1": -4,
+          "y1": -2.5,
+          "x2": -2.4,
+          "y2": -2.5
+        },
+        {
+          "type": "line",
+          "x1": -3.2,
+          "y1": -3.3,
+          "x2": -3.2,
+          "y2": -1.7
+        },
+        {
+          "type": "line",
+          "x1": -4,
+          "y1": 2.5,
+          "x2": -2.4,
+          "y2": 2.5
+        }
+      ],
+      "pins": [
+        {
+          "id": "INB_P",
+          "name": "+",
+          "number": "5",
+          "x": -10,
+          "y": -2.5,
+          "side": "left",
+          "length": 5,
+          "electricalType": "input",
+          "hideName": true
+        },
+        {
+          "id": "INB_N",
+          "name": "-",
+          "number": "6",
+          "x": -10,
+          "y": 2.5,
+          "side": "left",
+          "length": 5,
+          "electricalType": "input",
+          "hideName": true
+        },
+        {
+          "id": "OUTB",
+          "name": "OUT B",
+          "number": "7",
+          "x": 12.5,
+          "y": 0,
+          "side": "right",
+          "length": 5,
+          "electricalType": "open_collector",
+          "hideName": true
+        }
+      ]
+    },
+    {
+      "name": "C",
+      "graphics": [
+        {
+          "type": "rect",
+          "x": -2.5,
+          "y": -5,
+          "width": 5,
+          "height": 10,
+          "fill": "body"
+        }
+      ],
+      "pins": [
+        {
+          "id": "VCC",
+          "name": "V+",
+          "number": "8",
+          "x": 0,
+          "y": -10,
+          "side": "up",
+          "length": 5,
+          "electricalType": "power_in"
+        },
+        {
+          "id": "VEE",
+          "name": "GND",
+          "number": "4",
+          "x": 0,
+          "y": 10,
+          "side": "down",
+          "length": 5,
+          "electricalType": "power_in"
+        }
+      ]
+    }
+  ],
+  "parameters": [],
+  "defaultValue": "LM393",
+  "keywords": [
+    "opamp",
+    "işlemsel yükselteç",
+    "karşılaştırıcı"
+  ],
+  "verification": {
+    "status": "datasheet",
+    "sources": [
+      {
+        "title": "Texas Instruments LM393 datasheet (SLCS005)",
+        "url": "https://www.ti.com/lit/ds/symlink/lm393.pdf"
+      }
+    ],
+    "note": "8-pin D / P package."
+  }
+}

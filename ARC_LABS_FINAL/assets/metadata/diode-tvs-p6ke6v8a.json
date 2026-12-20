@@ -1,0 +1,357 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "diode-tvs-p6ke6v8a",
+ "typeNumber": 20,
+ "category": "semiconductor",
+ "names": {
+  "tr": "TVS Diyot (P6KE6.8A)",
+  "en": "TVS Diode (P6KE6.8A)"
+ },
+ "description": {
+  "tr": "600 W tepe güçlü tek yönlü geçici gerilim bastırıcı diyot. DO-15 kılıf; bant katodu gösterir."
+ },
+ "keywords": [
+  "diyot",
+  "diode",
+  "tvs",
+  "transil",
+  "koruma",
+  "p6ke"
+ ],
+ "referenceDesignatorPrefix": "D",
+ "variant": {
+  "manufacturer": "Vishay",
+  "partNumber": "P6KE6.8A",
+  "package": "DO-15 (DO-204AC)"
+ },
+ "mounting": {
+  "type": "tht",
+  "breadboardCompatible": true,
+  "pinPitchMm": 12.7,
+  "rowSpacingMm": null,
+  "placement": {
+   "hosts": [
+    "breadboard",
+    "pcb"
+   ],
+   "snap": "breadboard-grid",
+   "rotationStepDeg": 90,
+   "straddlesCentreChannel": false,
+   "notesTr": "Kutupludur; iki bacak farklı şeritlere takılmalıdır."
+  }
+ },
+ "physical": {
+  "units": "mm",
+  "frame": "right-handed, +Y up, seating plane Y = 0",
+  "boundingBox": {
+   "min": [
+    -6.75,
+    -5.0,
+    -1.6281
+   ],
+   "max": [
+    6.75,
+    3.57,
+    1.6281
+   ]
+  },
+  "size": {
+   "x": 13.5,
+   "y": 8.57,
+   "z": 3.2563
+  },
+  "nominalBody": null,
+  "dimensionSource": "standard-outline",
+  "dimensionVerification": "engineering-knowledge"
+ },
+ "pins": [
+  {
+   "id": "anode",
+   "number": "A",
+   "name": "A",
+   "electricalType": "passive",
+   "displayName": {
+    "tr": "Anot",
+    "en": "Anode"
+   },
+   "polarity": "anode",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "CP__anode__main",
+     "position": [
+      -6.35,
+      0.0,
+      0.0
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "tht-lead",
+     "contact": {
+      "shape": "round",
+      "sizeMm": [
+       0.8
+      ],
+      "lengthMm": 5.0
+     }
+    }
+   ]
+  },
+  {
+   "id": "cathode",
+   "number": "K",
+   "name": "K",
+   "electricalType": "passive",
+   "displayName": {
+    "tr": "Katot",
+    "en": "Cathode"
+   },
+   "polarity": "cathode",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "CP__cathode__main",
+     "position": [
+      6.35,
+      0.0,
+      0.0
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "tht-lead",
+     "contact": {
+      "shape": "round",
+      "sizeMm": [
+       0.8
+      ],
+      "lengthMm": 5.0
+     }
+    }
+   ]
+  }
+ ],
+ "internalConnections": [],
+ "electrical": {
+  "parameters": [
+   {
+    "id": "breakdownVoltage",
+    "name": {
+     "tr": "Kırılma gerilimi",
+     "en": "Breakdown voltage"
+    },
+    "unit": "V",
+    "unitSymbol": "V",
+    "valueType": "number",
+    "default": 6.8,
+    "min": 5.0,
+    "max": 600.0,
+    "options": null,
+    "kind": "configurable",
+    "source": "generic-default",
+    "editable": true,
+    "noteTr": null
+   },
+   {
+    "id": "standoffVoltage",
+    "name": {
+     "tr": "Çalışma (stand-off) gerilimi",
+     "en": "Stand-off voltage"
+    },
+    "unit": "V",
+    "unitSymbol": "V",
+    "valueType": "number",
+    "default": 5.8,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "rating",
+    "source": "manufacturer-spec",
+    "editable": false,
+    "noteTr": null
+   },
+   {
+    "id": "peakPulsePower",
+    "name": {
+     "tr": "Tepe darbe gücü (10/1000 µs)",
+     "en": "Peak pulse power (10/1000 µs)"
+    },
+    "unit": "W",
+    "unitSymbol": "W",
+    "valueType": "number",
+    "default": 600.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "rating",
+    "source": "manufacturer-spec",
+    "editable": false,
+    "noteTr": null
+   }
+  ],
+  "simulation": {
+   "modelRef": "notreda.sim.diode",
+   "deviceHint": "P6KE6.8A",
+   "status": "reference-only"
+  }
+ },
+ "schematic": {
+  "symbolRef": "notreda.sym.diode-tvs",
+  "status": "reference-only"
+ },
+ "pcb": {
+  "footprintRef": "notreda.fp.D_DO-15_P12.70mm_Horizontal",
+  "kicadEquivalent": "Diode_THT:D_DO-15_P12.70mm_Horizontal",
+  "packageName": "DO-15 (DO-204AC)",
+  "footprintVerified": false,
+  "status": "reference-only"
+ },
+ "assets": {
+  "model": "assets/models/diode-tvs-p6ke6v8a.glb",
+  "thumbnail": "assets/thumbnails/diode-tvs-p6ke6v8a.png",
+  "metadata": "assets/metadata/diode-tvs-p6ke6v8a.json",
+  "blendSource": "blender/source/diode-tvs-p6ke6v8a.blend"
+ },
+ "materials": [
+  "NL_epoxy_black",
+  "NL_ink_silver",
+  "NL_metal_tin"
+ ],
+ "dynamicMaterials": [],
+ "interactiveParts": [],
+ "attachPoints": [],
+ "extensions": {},
+ "modelStats": {
+  "triangles": 276,
+  "vertices": 240,
+  "meshes": 1,
+  "nodes": 4,
+  "instancedNodes": 0,
+  "materials": 3,
+  "textures": 0,
+  "glbBytes": 10716,
+  "generationSeconds": 0.2844,
+  "exportSeconds": 0.0781,
+  "thumbnailSeconds": 3.3633,
+  "usesGpuInstancing": false,
+  "glbVertices": 240,
+  "glbDrawCalls": 3,
+  "worstAnchorDistanceMm": 0.3453
+ },
+ "capabilities": {
+  "visualModel": "available",
+  "physicalMetadata": "validated",
+  "electricalPins": "validated",
+  "simulationModel": "reference-only",
+  "schematicSymbol": "reference-only",
+  "pcbFootprint": "reference-only"
+ },
+ "validation": {
+  "status": "validated",
+  "pinMappingSource": "by-construction",
+  "checks": {
+   "requiredFields": {
+    "ok": true
+   },
+   "schemaVersion": {
+    "ok": true
+   },
+   "assetPathsPortable": {
+    "ok": true
+   },
+   "assetFilesExist": {
+    "ok": true
+   },
+   "thumbnail": {
+    "ok": true
+   },
+   "thumbnailMetadataFree": {
+    "ok": true
+   },
+   "blendSource": {
+    "ok": true
+   },
+   "pinDefinitions": {
+    "ok": true
+   },
+   "internalConnections": {
+    "ok": true
+   },
+   "electricalParameters": {
+    "ok": true
+   },
+   "materialsKnown": {
+    "ok": true
+   },
+   "glbContainer": {
+    "ok": true
+   },
+   "rootNode": {
+    "ok": true,
+    "detail": "scene roots: ['NL_ROOT__diode-tvs-p6ke6v8a']"
+   },
+   "noTextures": {
+    "ok": true
+   },
+   "materialsMatch": {
+    "ok": true
+   },
+   "triangleCount": {
+    "ok": true
+   },
+   "unitScaleMetres": {
+    "ok": true,
+    "detail": "largest dimension 13.500 mm"
+   },
+   "boundingBox": {
+    "ok": true
+   },
+   "anchorPositions": {
+    "ok": true
+   },
+   "interactiveAndAttachNodes": {
+    "ok": true
+   },
+   "anchorGeometry": {
+    "ok": true
+   }
+  },
+  "validatedAt": "2026-12-10T06:24:15Z",
+  "validatorVersion": "1.0.0"
+ },
+ "notes": {
+  "tr": [
+   "Gövdedeki bant katot (K) ucunu gösterir; modelde katot +X tarafındadır.",
+   "Bacak çapı 0,8 mm'dir; breadboard üreticisinin önerdiği 0,4–0,7 mm aralığının üzerindedir, takılabilir ancak kontakları zorlayabilir."
+  ]
+ },
+ "references": [
+  {
+   "title": "P6KE series TRANSZORB transient voltage suppressors",
+   "publisher": "Vishay",
+   "url": "https://www.vishay.com",
+   "document": null,
+   "usedFor": [
+    "ratings",
+    "package"
+   ],
+   "verification": "engineering-knowledge",
+   "accessed": "2026-12-02",
+   "redistributed": false
+  }
+ ],
+ "provenance": {
+  "geometry": "original-procedural",
+  "generator": "nlgen 1.0.0",
+  "template": "leaded.axial",
+  "blenderVersion": "5.3.0",
+  "generatedAt": "2026-12-02T13:11:20Z",
+  "thirdPartyAssets": [],
+  "license": "unassigned - pending NOTREDA Labs licensing decision"
+ }
+}

@@ -1,0 +1,317 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.notreda.local/components/1.0.0/component-catalog.schema.json",
+  "title": "ComponentCatalog",
+  "description": "Light index of a component package (COMPONENT_CATALOG.json). Full definitions are loaded lazily.",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "catalogVersion",
+    "package",
+    "packageId",
+    "defaultLocale",
+    "componentCount",
+    "categories",
+    "components"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": "1.0.0"
+    },
+    "catalogVersion": {
+      "type": "string"
+    },
+    "package": {
+      "type": "string"
+    },
+    "packageId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "generator": {
+      "type": "string"
+    },
+    "generatedAt": {
+      "type": "string"
+    },
+    "defaultLocale": {
+      "enum": [
+        "tr",
+        "en"
+      ]
+    },
+    "locales": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "units": {
+      "type": "object"
+    },
+    "coordinateSystem": {
+      "type": "string"
+    },
+    "targetComponentCount": {
+      "type": "integer"
+    },
+    "componentCount": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "categories": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "order",
+          "names",
+          "count"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "order": {
+            "type": "integer"
+          },
+          "names": {
+            "type": "object",
+            "required": [
+              "tr"
+            ],
+            "properties": {
+              "tr": {
+                "type": "string",
+                "minLength": 1
+              },
+              "en": {
+                "type": "string"
+              }
+            },
+            "additionalProperties": false
+          },
+          "expectedCount": {
+            "type": "integer"
+          },
+          "count": {
+            "type": "integer"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "components": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "typeNumber",
+          "category",
+          "names",
+          "summary",
+          "keywords",
+          "referenceDesignatorPrefix",
+          "mountingType",
+          "breadboardCompatible",
+          "pinCount",
+          "connectionPointCount",
+          "sizeMm",
+          "assets",
+          "capabilities",
+          "validationStatus",
+          "stats"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9_-]*$"
+          },
+          "typeNumber": {
+            "type": "integer"
+          },
+          "category": {
+            "type": "string"
+          },
+          "names": {
+            "type": "object",
+            "required": [
+              "tr"
+            ],
+            "properties": {
+              "tr": {
+                "type": "string",
+                "minLength": 1
+              },
+              "en": {
+                "type": "string"
+              }
+            },
+            "additionalProperties": false
+          },
+          "summary": {
+            "type": "object",
+            "required": [
+              "tr"
+            ],
+            "properties": {
+              "tr": {
+                "type": "string",
+                "minLength": 1
+              },
+              "en": {
+                "type": "string"
+              }
+            },
+            "additionalProperties": false
+          },
+          "keywords": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "referenceDesignatorPrefix": {
+            "type": "string"
+          },
+          "variant": {
+            "type": "object"
+          },
+          "mountingType": {
+            "type": "string"
+          },
+          "breadboardCompatible": {
+            "type": "boolean"
+          },
+          "pinCount": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "connectionPointCount": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "sizeMm": {
+            "type": "object",
+            "required": [
+              "x",
+              "y",
+              "z"
+            ]
+          },
+          "assets": {
+            "type": "object",
+            "required": [
+              "model",
+              "thumbnail",
+              "metadata"
+            ],
+            "properties": {
+              "model": {
+                "type": "string",
+                "pattern": "^(?![/\\\\])(?!.*(?:^|/)\\.{1,2}(?:/|$))[^\\\\:]+$",
+                "maxLength": 512
+              },
+              "thumbnail": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "pattern": "^(?![/\\\\])(?!.*(?:^|/)\\.{1,2}(?:/|$))[^\\\\:]+$",
+                    "maxLength": 512
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "metadata": {
+                "type": "string",
+                "pattern": "^(?![/\\\\])(?!.*(?:^|/)\\.{1,2}(?:/|$))[^\\\\:]+$",
+                "maxLength": 512
+              }
+            },
+            "additionalProperties": false
+          },
+          "capabilities": {
+            "type": "object",
+            "required": [
+              "visualModel",
+              "physicalMetadata",
+              "electricalPins",
+              "simulationModel",
+              "schematicSymbol",
+              "pcbFootprint"
+            ],
+            "properties": {
+              "visualModel": {
+                "enum": [
+                  "available",
+                  "missing"
+                ]
+              },
+              "physicalMetadata": {
+                "enum": [
+                  "validated",
+                  "unvalidated",
+                  "failed"
+                ]
+              },
+              "electricalPins": {
+                "enum": [
+                  "validated",
+                  "structure-validated",
+                  "requires-validation",
+                  "unvalidated",
+                  "failed"
+                ]
+              },
+              "simulationModel": {
+                "enum": [
+                  "reference-only",
+                  "not-applicable",
+                  "available"
+                ]
+              },
+              "schematicSymbol": {
+                "enum": [
+                  "reference-only",
+                  "not-available",
+                  "available"
+                ]
+              },
+              "pcbFootprint": {
+                "enum": [
+                  "reference-only",
+                  "not-applicable",
+                  "available"
+                ]
+              }
+            },
+            "additionalProperties": false
+          },
+          "validationStatus": {
+            "type": "string"
+          },
+          "stats": {
+            "type": "object",
+            "required": [
+              "triangles",
+              "materials",
+              "textures"
+            ]
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "connectorParts": {
+      "type": "array"
+    },
+    "sharedAssets": {
+      "type": "object"
+    }
+  },
+  "additionalProperties": false
+}

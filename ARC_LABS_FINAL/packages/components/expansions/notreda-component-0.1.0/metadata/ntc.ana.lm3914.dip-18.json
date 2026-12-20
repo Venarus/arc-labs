@@ -1,0 +1,990 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "ntc.ana.lm3914.dip-18",
+ "typeNumber": 1069,
+ "category": "analog-ic",
+ "classification": {
+  "contractCategory": "integrated-circuits",
+  "group": {
+   "id": "display-drivers",
+   "names": {
+    "tr": "Gösterge Sürücüleri",
+    "en": "Display Drivers"
+   }
+  }
+ },
+ "names": {
+  "tr": "LM3914 doğrusal nokta/çubuk gösterge sürücüsü",
+  "en": "LM3914 linear dot/bar display driver"
+ },
+ "description": {
+  "tr": "LM3914 doğrusal nokta/çubuk gösterge sürücüsü. Kılıf/yapı: 18 bacaklı plastik çift sıralı kılıf (DIP), 2,54 mm bacak aralığı, 7,62 mm sıra aralığı. Başlıca değerler: Besleme gerilimi (en az) 3 V; Besleme gerilimi (en çok) 25 V; Kanal sayısı 10.",
+  "en": "LM3914 linear dot/bar display driver. Package: DIP-18. Key values: Supply voltage (min) 3 V; Supply voltage (max) 25 V; Channels 10."
+ },
+ "keywords": [
+  "lm3914",
+  "lm3914n-1",
+  "dip-18",
+  "texas instruments",
+  "display driver",
+  "gösterge sürücüleri"
+ ],
+ "referenceDesignatorPrefix": "U",
+ "variant": {
+  "package": "DIP-18",
+  "manufacturer": "Texas Instruments",
+  "partNumber": "LM3914N-1"
+ },
+ "mounting": {
+  "type": "tht",
+  "breadboardCompatible": true,
+  "pinPitchMm": 2.54,
+  "rowSpacingMm": 7.62,
+  "placement": {
+   "hosts": [
+    "breadboard",
+    "pcb"
+   ],
+   "snap": "breadboard-grid",
+   "rotationStepDeg": 90,
+   "straddlesCentreChannel": true,
+   "insertion": "downward-plugs",
+   "notesTr": null
+  }
+ },
+ "physical": {
+  "units": "mm",
+  "frame": "right-handed, +Y up, seating plane Y = 0",
+  "boundingBox": {
+   "min": [
+    -3.935,
+    -3.3,
+    -11.43
+   ],
+   "max": [
+    3.935,
+    3.83,
+    11.43
+   ]
+  },
+  "size": {
+   "x": 7.87,
+   "y": 7.13,
+   "z": 22.86
+  },
+  "nominalBody": {
+   "length": 22.86,
+   "width": 6.35,
+   "height": 3.3
+  },
+  "dimensionSource": "nominal değerler; kaynak: JEDEC MS-001 (PDIP, 7.62 mm sıra aralığı)",
+  "dimensionVerification": "nominal-generic"
+ },
+ "pins": [
+  {
+   "id": "p1",
+   "number": "1",
+   "name": "LED1",
+   "displayName": {
+    "tr": "LED1",
+    "en": "LED1"
+   },
+   "electricalType": "open-collector",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_000_1",
+     "position": [
+      -3.81,
+      0.0,
+      -10.16
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "tht-lead",
+     "contact": {
+      "shape": "flat",
+      "sizeMm": [
+       0.46,
+       0.25
+      ],
+      "lengthMm": 3.3
+     },
+     "anchorOffsetMm": [
+      0.0,
+      3.3,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2",
+   "number": "2",
+   "name": "V-",
+   "displayName": {
+    "tr": "V-",
+    "en": "V-"
+   },
+   "electricalType": "power-in",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_001_2",
+     "position": [
+      -3.81,
+      0.0,
+      -7.62
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "tht-lead",
+     "contact": {
+      "shape": "flat",
+      "sizeMm": [
+       0.46,
+       0.25
+      ],
+      "lengthMm": 3.3
+     },
+     "anchorOffsetMm": [
+      0.0,
+      3.3,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p3",
+   "number": "3",
+   "name": "V+",
+   "displayName": {
+    "tr": "V+",
+    "en": "V+"
+   },
+   "electricalType": "power-in",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_002_3",
+     "position": [
+      -3.81,
+      0.0,
+      -5.08
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "tht-lead",
+     "contact": {
+      "shape": "flat",
+      "sizeMm": [
+       0.46,
+       0.25
+      ],
+      "lengthMm": 3.3
+     },
+     "anchorOffsetMm": [
+      0.0,
+      3.3,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p4",
+   "number": "4",
+   "name": "RLO",
+   "displayName": {
+    "tr": "RLO",
+    "en": "RLO"
+   },
+   "electricalType": "passive",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_003_4",
+     "position": [
+      -3.81,
+      0.0,
+      -2.54
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "tht-lead",
+     "contact": {
+      "shape": "flat",
+      "sizeMm": [
+       0.46,
+       0.25
+      ],
+      "lengthMm": 3.3
+     },
+     "anchorOffsetMm": [
+      0.0,
+      3.3,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p5",
+   "number": "5",
+   "name": "SIG",
+   "displayName": {
+    "tr": "SIG",
+    "en": "SIG"
+   },
+   "electricalType": "analog-in",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_004_5",
+     "position": [
+      -3.81,
+      0.0,
+      0.0
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "tht-lead",
+     "contact": {
+      "shape": "flat",
+      "sizeMm": [
+       0.46,
+       0.25
+      ],
+      "lengthMm": 3.3
+     },
+     "anchorOffsetMm": [
+      0.0,
+      3.3,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p6",
+   "number": "6",
+   "name": "RHI",
+   "displayName": {
+    "tr": "RHI",
+    "en": "RHI"
+   },
+   "electricalType": "passive",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_005_6",
+     "position": [
+      -3.81,
+      0.0,
+      2.54
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "tht-lead",
+     "contact": {
+      "shape": "flat",
+      "sizeMm": [
+       0.46,
+       0.25
+      ],
+      "lengthMm": 3.3
+     },
+     "anchorOffsetMm": [
+      0.0,
+      3.3,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p7",
+   "number": "7",
+   "name": "REF_OUT",
+   "displayName": {
+    "tr": "REF_OUT",
+    "en": "REF_OUT"
+   },
+   "electricalType": "analog-out",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_006_7",
+     "position": [
+      -3.81,
+      0.0,
+      5.08
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "tht-lead",
+     "contact": {
+      "shape": "flat",
+      "sizeMm": [
+       0.46,
+       0.25
+      ],
+      "lengthMm": 3.3
+     },
+     "anchorOffsetMm": [
+      0.0,
+      3.3,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p8",
+   "number": "8",
+   "name": "REF_ADJ",
+   "displayName": {
+    "tr": "REF_ADJ",
+    "en": "REF_ADJ"
+   },
+   "electricalType": "passive",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_007_8",
+     "position": [
+      -3.81,
+      0.0,
+      7.62
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "tht-lead",
+     "contact": {
+      "shape": "flat",
+      "sizeMm": [
+       0.46,
+       0.25
+      ],
+      "lengthMm": 3.3
+     },
+     "anchorOffsetMm": [
+      0.0,
+      3.3,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p9",
+   "number": "9",
+   "name": "MODE",
+   "displayName": {
+    "tr": "MODE",
+    "en": "MODE"
+   },
+   "electricalType": "input",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_008_9",
+     "position": [
+      -3.81,
+      0.0,
+      10.16
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "tht-lead",
+     "contact": {
+      "shape": "flat",
+      "sizeMm": [
+       0.46,
+       0.25
+      ],
+      "lengthMm": 3.3
+     },
+     "anchorOffsetMm": [
+      0.0,
+      3.3,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p10",
+   "number": "10",
+   "name": "LED10",
+   "displayName": {
+    "tr": "LED10",
+    "en": "LED10"
+   },
+   "electricalType": "open-collector",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_009_10",
+     "position": [
+      3.81,
+      0.0,
+      10.16
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "tht-lead",
+     "contact": {
+      "shape": "flat",
+      "sizeMm": [
+       0.46,
+       0.25
+      ],
+      "lengthMm": 3.3
+     },
+     "anchorOffsetMm": [
+      0.0,
+      3.3,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p11",
+   "number": "11",
+   "name": "LED9",
+   "displayName": {
+    "tr": "LED9",
+    "en": "LED9"
+   },
+   "electricalType": "open-collector",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_010_11",
+     "position": [
+      3.81,
+      0.0,
+      7.62
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "tht-lead",
+     "contact": {
+      "shape": "flat",
+      "sizeMm": [
+       0.46,
+       0.25
+      ],
+      "lengthMm": 3.3
+     },
+     "anchorOffsetMm": [
+      0.0,
+      3.3,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p12",
+   "number": "12",
+   "name": "LED8",
+   "displayName": {
+    "tr": "LED8",
+    "en": "LED8"
+   },
+   "electricalType": "open-collector",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_011_12",
+     "position": [
+      3.81,
+      0.0,
+      5.08
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "tht-lead",
+     "contact": {
+      "shape": "flat",
+      "sizeMm": [
+       0.46,
+       0.25
+      ],
+      "lengthMm": 3.3
+     },
+     "anchorOffsetMm": [
+      0.0,
+      3.3,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p13",
+   "number": "13",
+   "name": "LED7",
+   "displayName": {
+    "tr": "LED7",
+    "en": "LED7"
+   },
+   "electricalType": "open-collector",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_012_13",
+     "position": [
+      3.81,
+      0.0,
+      2.54
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "tht-lead",
+     "contact": {
+      "shape": "flat",
+      "sizeMm": [
+       0.46,
+       0.25
+      ],
+      "lengthMm": 3.3
+     },
+     "anchorOffsetMm": [
+      0.0,
+      3.3,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p14",
+   "number": "14",
+   "name": "LED6",
+   "displayName": {
+    "tr": "LED6",
+    "en": "LED6"
+   },
+   "electricalType": "open-collector",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_013_14",
+     "position": [
+      3.81,
+      0.0,
+      0.0
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "tht-lead",
+     "contact": {
+      "shape": "flat",
+      "sizeMm": [
+       0.46,
+       0.25
+      ],
+      "lengthMm": 3.3
+     },
+     "anchorOffsetMm": [
+      0.0,
+      3.3,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p15",
+   "number": "15",
+   "name": "LED5",
+   "displayName": {
+    "tr": "LED5",
+    "en": "LED5"
+   },
+   "electricalType": "open-collector",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_014_15",
+     "position": [
+      3.81,
+      0.0,
+      -2.54
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "tht-lead",
+     "contact": {
+      "shape": "flat",
+      "sizeMm": [
+       0.46,
+       0.25
+      ],
+      "lengthMm": 3.3
+     },
+     "anchorOffsetMm": [
+      0.0,
+      3.3,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p16",
+   "number": "16",
+   "name": "LED4",
+   "displayName": {
+    "tr": "LED4",
+    "en": "LED4"
+   },
+   "electricalType": "open-collector",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_015_16",
+     "position": [
+      3.81,
+      0.0,
+      -5.08
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "tht-lead",
+     "contact": {
+      "shape": "flat",
+      "sizeMm": [
+       0.46,
+       0.25
+      ],
+      "lengthMm": 3.3
+     },
+     "anchorOffsetMm": [
+      0.0,
+      3.3,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p17",
+   "number": "17",
+   "name": "LED3",
+   "displayName": {
+    "tr": "LED3",
+    "en": "LED3"
+   },
+   "electricalType": "open-collector",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_016_17",
+     "position": [
+      3.81,
+      0.0,
+      -7.62
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "tht-lead",
+     "contact": {
+      "shape": "flat",
+      "sizeMm": [
+       0.46,
+       0.25
+      ],
+      "lengthMm": 3.3
+     },
+     "anchorOffsetMm": [
+      0.0,
+      3.3,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p18",
+   "number": "18",
+   "name": "LED2",
+   "displayName": {
+    "tr": "LED2",
+    "en": "LED2"
+   },
+   "electricalType": "open-collector",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_017_18",
+     "position": [
+      3.81,
+      0.0,
+      -10.16
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "tht-lead",
+     "contact": {
+      "shape": "flat",
+      "sizeMm": [
+       0.46,
+       0.25
+      ],
+      "lengthMm": 3.3
+     },
+     "anchorOffsetMm": [
+      0.0,
+      3.3,
+      0.0
+     ]
+    }
+   ]
+  }
+ ],
+ "internalConnections": [],
+ "electrical": {
+  "parameters": [
+   {
+    "id": "vcc_min",
+    "name": {
+     "tr": "Besleme gerilimi (en az)",
+     "en": "Supply voltage (min)"
+    },
+    "unit": "V",
+    "unitSymbol": "V",
+    "valueType": "number",
+    "default": 3.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "rating",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": null
+   },
+   {
+    "id": "vcc_max",
+    "name": {
+     "tr": "Besleme gerilimi (en çok)",
+     "en": "Supply voltage (max)"
+    },
+    "unit": "V",
+    "unitSymbol": "V",
+    "valueType": "number",
+    "default": 25.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "rating",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": null
+   },
+   {
+    "id": "channels",
+    "name": {
+     "tr": "Kanal sayısı",
+     "en": "Channels"
+    },
+    "unit": null,
+    "unitSymbol": "",
+    "valueType": "number",
+    "default": 10.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": null
+   }
+  ],
+  "simulation": {
+   "modelRef": null,
+   "deviceHint": null,
+   "status": "not-available"
+  }
+ },
+ "schematic": {
+  "symbolRef": null,
+  "status": "generated-block"
+ },
+ "pcb": {
+  "footprintRef": "ntc.fp.dip-18.2ad850b4",
+  "kicadEquivalent": null,
+  "packageName": "DIP-18",
+  "footprintVerified": false,
+  "status": "available"
+ },
+ "assets": {
+  "model": "models/ntc.ana.lm3914.dip-18.glb",
+  "thumbnail": "thumbnails/ntc.ana.lm3914.dip-18.webp",
+  "metadata": "metadata/ntc.ana.lm3914.dip-18.json",
+  "blendSource": ""
+ },
+ "materials": [
+  "epoxy_black",
+  "epoxy_mark",
+  "pin_tin",
+  "marking"
+ ],
+ "dynamicMaterials": [],
+ "interactiveParts": [],
+ "attachPoints": [],
+ "extensions": {
+  "source": {
+   "package": "notreda-labs-yeni-bilesenler-0.1.0-20261203",
+   "libraryVersion": "0.1.0",
+   "category": "analog_ic",
+   "subcategory": "display_driver",
+   "family": "LM3914",
+   "geometryId": "gea1422e18a776b0c",
+   "template": "dip",
+   "technicalVerification": "pending_review"
+  },
+  "marking": [
+   "LM3914"
+  ]
+ },
+ "modelStats": {
+  "triangles": 690,
+  "vertices": 1224,
+  "meshes": 1,
+  "nodes": 19,
+  "instancedNodes": 0,
+  "materials": 4,
+  "textures": 0,
+  "glbBytes": 41160,
+  "generationSeconds": 0,
+  "exportSeconds": 0,
+  "thumbnailSeconds": 0,
+  "usesGpuInstancing": false,
+  "glbDrawCalls": 4
+ },
+ "capabilities": {
+  "visualModel": "available",
+  "physicalMetadata": "validated",
+  "electricalPins": "requires-validation",
+  "simulationModel": "not-applicable",
+  "schematicSymbol": "not-available",
+  "pcbFootprint": "available"
+ },
+ "validation": {
+  "status": "validated",
+  "pinMappingSource": "requires-validation",
+  "checks": {
+   "sourceGeometryValidation": {
+    "ok": true,
+    "detail": "automatic geometry validation of the source package"
+   },
+   "anchorPositions": {
+    "ok": true,
+    "detail": "every pin anchor of the GLB within 0.02 mm of the metadata position"
+   },
+   "glbContainer": {
+    "ok": true
+   },
+   "noTextures": {
+    "ok": true
+   }
+  },
+  "validatedAt": "2026-12-02T23:45:03Z",
+  "validatorVersion": "import_expansion 1.0.0"
+ },
+ "notes": {
+  "tr": [
+   "Teknik veriler (pin adları, anma değerleri, ölçüler) atıf yapılan belgelere dayanılarak derlenmiştir; üretici belgesiyle karşılaştırılarak doğrulanmamıştır."
+  ]
+ },
+ "references": [
+  {
+   "title": "LM3914 data sheet",
+   "publisher": "Texas Instruments",
+   "url": "https://www.ti.com/lit/ds/symlink/lm3914.pdf",
+   "document": null,
+   "usedFor": [
+    "pinout",
+    "ratings",
+    "package"
+   ],
+   "verification": "engineering-knowledge",
+   "accessed": "2026-12-02",
+   "redistributed": false
+  }
+ ],
+ "provenance": {
+  "geometry": "Bu proje için üretilmiş özgün parametrik model (şablon: dip)",
+  "data": "Belirtilen üretici belgeleri ve standartlardan yapay zekâ destekli derleme",
+  "authoring": "ai_assisted",
+  "generator": "notreda_gen",
+  "sourcePackage": "notreda-labs-yeni-bilesenler-0.1.0-20261203",
+  "license": {
+   "model_3d": "Özgün geometri; üçüncü taraf CAD verisi kullanılmamıştır. Hak sahibi: proje sahibi.",
+   "metadata": "Olgusal teknik veriler; atıf yapılan belgeler yayıncılarına aittir.",
+   "generator": "GPL-3.0-or-later (Blender bpy betikleri)",
+   "trademarks": "Üretici adları ve parça numaraları yalnızca tanımlama amacıyla kullanılır."
+  },
+  "thirdPartyAssets": []
+ }
+}

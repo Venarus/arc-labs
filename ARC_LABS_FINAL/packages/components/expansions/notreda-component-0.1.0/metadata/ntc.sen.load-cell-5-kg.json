@@ -1,0 +1,443 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "ntc.sen.load-cell-5-kg",
+ "typeNumber": 2651,
+ "category": "sensor-module",
+ "classification": {
+  "contractCategory": "sensors",
+  "group": {
+   "id": "force-sensors",
+   "names": {
+    "tr": "Kuvvet Sensörleri",
+    "en": "Force Sensors"
+   }
+  }
+ },
+ "names": {
+  "tr": "Yük hücresi (çubuk tip, 5 kg)",
+  "en": "Load cell (bar type, 5 kg)"
+ },
+ "description": {
+  "tr": "Yük hücresi (çubuk tip, 5 kg). Kılıf/yapı: 80 × 12,7 × 12,7 mm alüminyum çubuk, 4 telli. Başlıca değerler: Anma yükü 5 kg; Direnç 1 kΩ (çıkış direnci); Besleme gerilimi (en az) 5 V (uyartım); Besleme gerilimi (en çok) 10 V (uyartım). Tel renkleri (yaygın): kırmızı E+, siyah E−, beyaz A−, yeşil A+; üreticiye göre değişebilir.",
+  "en": "Load cell (bar type, 5 kg). Package: Aluminium bar 80x12.7x12.7 mm. Key values: Rated load 5 kg; Resistance 1 kΩ; Supply voltage (min) 5 V; Supply voltage (max) 10 V."
+ },
+ "keywords": [
+  "load cell 5 kg",
+  "yzc-131 5 kg",
+  "aluminium bar 80x12.7x12.7 mm",
+  "çeşitli üreticiler",
+  "force",
+  "kuvvet sensörleri",
+  "yzc-131 1 kg",
+  "yzc-131 2 kg",
+  "yzc-131 3 kg",
+  "yzc-131 10 kg",
+  "yzc-131 20 kg"
+ ],
+ "referenceDesignatorPrefix": "U",
+ "variant": {
+  "package": "Aluminium bar 80x12.7x12.7 mm",
+  "manufacturer": "Çeşitli üreticiler",
+  "partNumber": "YZC-131 5 kg"
+ },
+ "mounting": {
+  "type": "free",
+  "breadboardCompatible": false,
+  "pinPitchMm": null,
+  "rowSpacingMm": null,
+  "placement": {
+   "hosts": [
+    "bench"
+   ],
+   "snap": "none",
+   "rotationStepDeg": 90,
+   "straddlesCentreChannel": false,
+   "insertion": "downward-plugs",
+   "notesTr": null
+  }
+ },
+ "physical": {
+  "units": "mm",
+  "frame": "right-handed, +Y up, seating plane Y = 0",
+  "boundingBox": {
+   "min": [
+    -40.0,
+    0.0,
+    -6.4
+   ],
+   "max": [
+    73.0,
+    13.1,
+    6.4
+   ]
+  },
+  "size": {
+   "x": 113.0,
+   "y": 13.1,
+   "z": 12.8
+  },
+  "nominalBody": {
+   "length": 80.0,
+   "width": 12.7,
+   "height": 12.7
+  },
+  "dimensionSource": "nominal değerler; kaynak: üretici belgesi",
+  "dimensionVerification": "nominal-generic"
+ },
+ "pins": [
+  {
+   "id": "p1",
+   "number": "1",
+   "name": "E+",
+   "displayName": {
+    "tr": "E+",
+    "en": "E+"
+   },
+   "electricalType": "power-in",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_000_1",
+     "position": [
+      73.0,
+      6.0,
+      -3.3
+     ],
+     "direction": [
+      1.0,
+      0.0,
+      0.0
+     ],
+     "connector": "wire-tail",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p2",
+   "number": "2",
+   "name": "E-",
+   "displayName": {
+    "tr": "E-",
+    "en": "E-"
+   },
+   "electricalType": "ground",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_001_2",
+     "position": [
+      73.0,
+      6.0,
+      -1.1
+     ],
+     "direction": [
+      1.0,
+      0.0,
+      0.0
+     ],
+     "connector": "wire-tail",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p3",
+   "number": "3",
+   "name": "A-",
+   "displayName": {
+    "tr": "A-",
+    "en": "A-"
+   },
+   "electricalType": "analog-out",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_002_3",
+     "position": [
+      73.0,
+      6.0,
+      1.1
+     ],
+     "direction": [
+      1.0,
+      0.0,
+      0.0
+     ],
+     "connector": "wire-tail",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p4",
+   "number": "4",
+   "name": "A+",
+   "displayName": {
+    "tr": "A+",
+    "en": "A+"
+   },
+   "electricalType": "analog-out",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_003_4",
+     "position": [
+      73.0,
+      6.0,
+      3.3
+     ],
+     "direction": [
+      1.0,
+      0.0,
+      0.0
+     ],
+     "connector": "wire-tail",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [],
+      "lengthMm": null
+     }
+    }
+   ]
+  }
+ ],
+ "internalConnections": [],
+ "electrical": {
+  "parameters": [
+   {
+    "id": "load_capacity",
+    "name": {
+     "tr": "Anma yükü",
+     "en": "Rated load"
+    },
+    "unit": "kg",
+    "unitSymbol": "kg",
+    "valueType": "number",
+    "default": 5.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": null
+   },
+   {
+    "id": "resistance",
+    "name": {
+     "tr": "Direnç",
+     "en": "Resistance"
+    },
+    "unit": "ohm",
+    "unitSymbol": "Ω",
+    "valueType": "number",
+    "default": 1000.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": "çıkış direnci"
+   },
+   {
+    "id": "vcc_min",
+    "name": {
+     "tr": "Besleme gerilimi (en az)",
+     "en": "Supply voltage (min)"
+    },
+    "unit": "V",
+    "unitSymbol": "V",
+    "valueType": "number",
+    "default": 5.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "rating",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": "uyartım"
+   },
+   {
+    "id": "vcc_max",
+    "name": {
+     "tr": "Besleme gerilimi (en çok)",
+     "en": "Supply voltage (max)"
+    },
+    "unit": "V",
+    "unitSymbol": "V",
+    "valueType": "number",
+    "default": 10.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "rating",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": "uyartım"
+   }
+  ],
+  "simulation": {
+   "modelRef": null,
+   "deviceHint": null,
+   "status": "not-available"
+  }
+ },
+ "schematic": {
+  "symbolRef": null,
+  "status": "generated-block"
+ },
+ "pcb": {
+  "footprintRef": "pinheader_1x04",
+  "kicadEquivalent": null,
+  "packageName": "Aluminium bar 80x12.7x12.7 mm",
+  "footprintVerified": false,
+  "status": "available"
+ },
+ "assets": {
+  "model": "models/ntc.sen.load-cell-5-kg.glb",
+  "thumbnail": "thumbnails/ntc.sen.load-cell-5-kg.webp",
+  "metadata": "metadata/ntc.sen.load-cell-5-kg.json",
+  "blendSource": ""
+ },
+ "materials": [
+  "metal_alu",
+  "hole_dark",
+  "plastic_white",
+  "wire_red",
+  "pin_tin",
+  "wire_black",
+  "wire_white",
+  "wire_green"
+ ],
+ "dynamicMaterials": [],
+ "interactiveParts": [],
+ "attachPoints": [],
+ "extensions": {
+  "source": {
+   "package": "notreda-labs-yeni-bilesenler-0.1.0-20261203",
+   "libraryVersion": "0.1.0",
+   "category": "sensor_module",
+   "subcategory": "force",
+   "family": "Load cell 5 kg",
+   "geometryId": "gc00e623ebc43ae5c",
+   "template": "assembly",
+   "technicalVerification": "pending_review"
+  },
+  "variants": [
+   {
+    "part_number": "YZC-131 1 kg",
+    "capacity_kg": 1.0
+   },
+   {
+    "part_number": "YZC-131 2 kg",
+    "capacity_kg": 2.0
+   },
+   {
+    "part_number": "YZC-131 3 kg",
+    "capacity_kg": 3.0
+   },
+   {
+    "part_number": "YZC-131 10 kg",
+    "capacity_kg": 10.0
+   },
+   {
+    "part_number": "YZC-131 20 kg",
+    "capacity_kg": 20.0
+   }
+  ]
+ },
+ "modelStats": {
+  "triangles": 304,
+  "vertices": 368,
+  "meshes": 1,
+  "nodes": 5,
+  "instancedNodes": 0,
+  "materials": 8,
+  "textures": 0,
+  "glbBytes": 17324,
+  "generationSeconds": 0,
+  "exportSeconds": 0,
+  "thumbnailSeconds": 0,
+  "usesGpuInstancing": false,
+  "glbDrawCalls": 8
+ },
+ "capabilities": {
+  "visualModel": "available",
+  "physicalMetadata": "validated",
+  "electricalPins": "requires-validation",
+  "simulationModel": "not-applicable",
+  "schematicSymbol": "not-available",
+  "pcbFootprint": "available"
+ },
+ "validation": {
+  "status": "validated",
+  "pinMappingSource": "requires-validation",
+  "checks": {
+   "sourceGeometryValidation": {
+    "ok": true,
+    "detail": "automatic geometry validation of the source package"
+   },
+   "anchorPositions": {
+    "ok": true,
+    "detail": "every pin anchor of the GLB within 0.02 mm of the metadata position"
+   },
+   "glbContainer": {
+    "ok": true
+   },
+   "noTextures": {
+    "ok": true
+   }
+  },
+  "validatedAt": "2026-12-02T23:44:05Z",
+  "validatorVersion": "import_expansion 1.0.0"
+ },
+ "notes": {
+  "tr": [
+   "Teknik veriler (pin adları, anma değerleri, ölçüler) atıf yapılan belgelere dayanılarak derlenmiştir; üretici belgesiyle karşılaştırılarak doğrulanmamıştır."
+  ]
+ },
+ "references": [
+  {
+   "title": "YZC-131 micro load cell data sheet",
+   "publisher": "Çeşitli üreticiler",
+   "url": null,
+   "document": null,
+   "usedFor": [
+    "pinout",
+    "ratings",
+    "package"
+   ],
+   "verification": "engineering-knowledge",
+   "accessed": "",
+   "redistributed": false
+  }
+ ],
+ "provenance": {
+  "geometry": "Bu proje için üretilmiş özgün parametrik model (şablon: assembly)",
+  "data": "Belirtilen üretici belgeleri ve standartlardan yapay zekâ destekli derleme",
+  "authoring": "ai_assisted",
+  "generator": "notreda_gen",
+  "sourcePackage": "notreda-labs-yeni-bilesenler-0.1.0-20261203",
+  "license": {
+   "model_3d": "Özgün geometri; üçüncü taraf CAD verisi kullanılmamıştır. Hak sahibi: proje sahibi.",
+   "metadata": "Olgusal teknik veriler; atıf yapılan belgeler yayıncılarına aittir.",
+   "generator": "GPL-3.0-or-later (Blender bpy betikleri)",
+   "trademarks": "Üretici adları ve parça numaraları yalnızca tanımlama amacıyla kullanılır."
+  },
+  "thirdPartyAssets": []
+ }
+}

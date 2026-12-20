@@ -1,0 +1,444 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "ntc.dmr.ws2812b-led-ring-12",
+ "typeNumber": 1768,
+ "category": "display-motor-relay",
+ "classification": {
+  "contractCategory": "displays",
+  "group": {
+   "id": "addressable-leds",
+   "names": {
+    "tr": "Adreslenebilir LED'ler",
+    "en": "Addressable LEDs"
+   }
+  }
+ },
+ "names": {
+  "tr": "WS2812B 12 LED'li adreslenebilir RGB LED halkası",
+  "en": "WS2812B 12-LED addressable RGB LED ring"
+ },
+ "description": {
+  "tr": "WS2812B 12 LED'li adreslenebilir RGB LED halkası. Kılıf/yapı: Halka kart, dış çap 37 mm. Başlıca değerler: Besleme gerilimi (en az) 4 V; Besleme gerilimi (en çok) 7 V; LED sayısı 12; Besleme akımı 60 mA (LED başına en çok (tam beyaz)); Veri hızı 800 kbps. Lehim pedlerinin halka üzerindeki konumu temsilidir; pedler gerçek kartta arka yüzdedir.",
+  "en": "WS2812B 12-LED addressable RGB LED ring. Package: Ring PCB OD 37 mm. Key values: Supply voltage (min) 4 V; Supply voltage (max) 7 V; LED count 12; Supply current 60 mA; Data rate 800 kbps."
+ },
+ "keywords": [
+  "1643",
+  "ws2812b led ring 12",
+  "ring pcb od 37 mm",
+  "adafruit industries",
+  "led addressable",
+  "adreslenebilir led'ler"
+ ],
+ "referenceDesignatorPrefix": "DS",
+ "variant": {
+  "package": "Ring PCB OD 37 mm",
+  "manufacturer": "Adafruit Industries",
+  "partNumber": "1643"
+ },
+ "mounting": {
+  "type": "module",
+  "breadboardCompatible": false,
+  "pinPitchMm": null,
+  "rowSpacingMm": null,
+  "placement": {
+   "hosts": [
+    "bench"
+   ],
+   "snap": "none",
+   "rotationStepDeg": 90,
+   "straddlesCentreChannel": false,
+   "insertion": "downward-plugs",
+   "notesTr": null
+  }
+ },
+ "physical": {
+  "units": "mm",
+  "frame": "right-handed, +Y up, seating plane Y = 0",
+  "boundingBox": {
+   "min": [
+    -18.5,
+    0.0,
+    -18.5
+   ],
+   "max": [
+    18.5,
+    3.2,
+    18.5
+   ]
+  },
+  "size": {
+   "x": 37.0,
+   "y": 3.2,
+   "z": 37.0
+  },
+  "nominalBody": {
+   "outer_diameter": 37.0,
+   "inner_diameter": 23.0,
+   "height": 3.2
+  },
+  "dimensionSource": "nominal değerler; kaynak: üretici belgesi",
+  "dimensionVerification": "nominal-generic"
+ },
+ "pins": [
+  {
+   "id": "p1",
+   "number": "1",
+   "name": "5V",
+   "displayName": {
+    "tr": "5V",
+    "en": "5V"
+   },
+   "electricalType": "power-in",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_000_1",
+     "position": [
+      -12.028,
+      1.64,
+      4.378
+     ],
+     "direction": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "connector": "solder-pad",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p2",
+   "number": "2",
+   "name": "GND",
+   "displayName": {
+    "tr": "GND",
+    "en": "GND"
+   },
+   "electricalType": "ground",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_001_2",
+     "position": [
+      -8.228,
+      1.64,
+      9.805
+     ],
+     "direction": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "connector": "solder-pad",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p3",
+   "number": "3",
+   "name": "DIN",
+   "displayName": {
+    "tr": "DIN",
+    "en": "DIN"
+   },
+   "electricalType": "input",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_002_3",
+     "position": [
+      -2.223,
+      1.64,
+      12.606
+     ],
+     "direction": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "connector": "solder-pad",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p4",
+   "number": "4",
+   "name": "DOUT",
+   "displayName": {
+    "tr": "DOUT",
+    "en": "DOUT"
+   },
+   "electricalType": "output",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_003_4",
+     "position": [
+      4.378,
+      1.64,
+      12.028
+     ],
+     "direction": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "connector": "solder-pad",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [],
+      "lengthMm": null
+     }
+    }
+   ]
+  }
+ ],
+ "internalConnections": [],
+ "electrical": {
+  "parameters": [
+   {
+    "id": "vcc_min",
+    "name": {
+     "tr": "Besleme gerilimi (en az)",
+     "en": "Supply voltage (min)"
+    },
+    "unit": "V",
+    "unitSymbol": "V",
+    "valueType": "number",
+    "default": 4.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "rating",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": null
+   },
+   {
+    "id": "vcc_max",
+    "name": {
+     "tr": "Besleme gerilimi (en çok)",
+     "en": "Supply voltage (max)"
+    },
+    "unit": "V",
+    "unitSymbol": "V",
+    "valueType": "number",
+    "default": 7.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "rating",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": null
+   },
+   {
+    "id": "leds",
+    "name": {
+     "tr": "LED sayısı",
+     "en": "LED count"
+    },
+    "unit": null,
+    "unitSymbol": "",
+    "valueType": "number",
+    "default": 12.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": null
+   },
+   {
+    "id": "icc",
+    "name": {
+     "tr": "Besleme akımı",
+     "en": "Supply current"
+    },
+    "unit": "A",
+    "unitSymbol": "A",
+    "valueType": "number",
+    "default": 0.06,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": "LED başına en çok (tam beyaz)"
+   },
+   {
+    "id": "data_rate",
+    "name": {
+     "tr": "Veri hızı",
+     "en": "Data rate"
+    },
+    "unit": "bit/s",
+    "unitSymbol": "bit/s",
+    "valueType": "number",
+    "default": 800000.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": null
+   }
+  ],
+  "simulation": {
+   "modelRef": null,
+   "deviceHint": null,
+   "status": "not-available"
+  }
+ },
+ "schematic": {
+  "symbolRef": null,
+  "status": "generated-block"
+ },
+ "pcb": {
+  "footprintRef": "ntc.fp.ring-pcb-od-37-mm.1fece933",
+  "kicadEquivalent": null,
+  "packageName": "Ring PCB OD 37 mm",
+  "footprintVerified": false,
+  "status": "available"
+ },
+ "assets": {
+  "model": "models/ntc.dmr.ws2812b-led-ring-12.glb",
+  "thumbnail": "thumbnails/ntc.dmr.ws2812b-led-ring-12.webp",
+  "metadata": "metadata/ntc.dmr.ws2812b-led-ring-12.json",
+  "blendSource": ""
+ },
+ "materials": [
+  "pcb_black",
+  "plastic_white",
+  "led_clear",
+  "pad_gold"
+ ],
+ "dynamicMaterials": [],
+ "interactiveParts": [],
+ "attachPoints": [],
+ "extensions": {
+  "source": {
+   "package": "notreda-labs-yeni-bilesenler-0.1.0-20261203",
+   "libraryVersion": "0.1.0",
+   "category": "display_motor_relay",
+   "subcategory": "led_addressable",
+   "family": "WS2812B LED ring 12",
+   "geometryId": "g7b5b3d2b5ec544e1",
+   "template": "assembly",
+   "technicalVerification": "pending_review"
+  }
+ },
+ "modelStats": {
+  "triangles": 536,
+  "vertices": 752,
+  "meshes": 1,
+  "nodes": 5,
+  "instancedNodes": 0,
+  "materials": 4,
+  "textures": 0,
+  "glbBytes": 25824,
+  "generationSeconds": 0,
+  "exportSeconds": 0,
+  "thumbnailSeconds": 0,
+  "usesGpuInstancing": false,
+  "glbDrawCalls": 4
+ },
+ "capabilities": {
+  "visualModel": "available",
+  "physicalMetadata": "validated",
+  "electricalPins": "requires-validation",
+  "simulationModel": "not-applicable",
+  "schematicSymbol": "not-available",
+  "pcbFootprint": "available"
+ },
+ "validation": {
+  "status": "validated",
+  "pinMappingSource": "requires-validation",
+  "checks": {
+   "sourceGeometryValidation": {
+    "ok": true,
+    "detail": "automatic geometry validation of the source package"
+   },
+   "anchorPositions": {
+    "ok": true,
+    "detail": "every pin anchor of the GLB within 0.02 mm of the metadata position"
+   },
+   "glbContainer": {
+    "ok": true
+   },
+   "noTextures": {
+    "ok": true
+   }
+  },
+  "validatedAt": "2026-12-02T23:41:24Z",
+  "validatorVersion": "import_expansion 1.0.0"
+ },
+ "notes": {
+  "tr": [
+   "Teknik veriler (pin adları, anma değerleri, ölçüler) atıf yapılan belgelere dayanılarak derlenmiştir; üretici belgesiyle karşılaştırılarak doğrulanmamıştır."
+  ]
+ },
+ "references": [
+  {
+   "title": "NeoPixel Ring - 12 x 5050 RGB LED (product 1643)",
+   "publisher": "Adafruit Industries",
+   "url": "https://www.adafruit.com/product/1643",
+   "document": "1643",
+   "usedFor": [
+    "pinout",
+    "ratings",
+    "package"
+   ],
+   "verification": "engineering-knowledge",
+   "accessed": "2026-12-02",
+   "redistributed": false
+  },
+  {
+   "title": "WS2812B Intelligent control LED integrated light source data sheet",
+   "publisher": "Worldsemi",
+   "url": null,
+   "document": null,
+   "usedFor": [
+    "pinout",
+    "ratings",
+    "package"
+   ],
+   "verification": "engineering-knowledge",
+   "accessed": "",
+   "redistributed": false
+  }
+ ],
+ "provenance": {
+  "geometry": "Bu proje için üretilmiş özgün parametrik model (şablon: assembly)",
+  "data": "Belirtilen üretici belgeleri ve standartlardan yapay zekâ destekli derleme",
+  "authoring": "ai_assisted",
+  "generator": "notreda_gen",
+  "sourcePackage": "notreda-labs-yeni-bilesenler-0.1.0-20261203",
+  "license": {
+   "model_3d": "Özgün geometri; üçüncü taraf CAD verisi kullanılmamıştır. Hak sahibi: proje sahibi.",
+   "metadata": "Olgusal teknik veriler; atıf yapılan belgeler yayıncılarına aittir.",
+   "generator": "GPL-3.0-or-later (Blender bpy betikleri)",
+   "trademarks": "Üretici adları ve parça numaraları yalnızca tanımlama amacıyla kullanılır."
+  },
+  "thirdPartyAssets": []
+ }
+}

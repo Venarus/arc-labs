@@ -1,0 +1,534 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "power-supply-lab",
+ "typeNumber": 93,
+ "category": "power",
+ "names": {
+  "tr": "Ayarlı Laboratuvar DC Güç Kaynağı",
+  "en": "Adjustable Laboratory DC Power Supply"
+ },
+ "description": {
+  "tr": "Tek kanallı, sabit gerilim / sabit akım modlu ayarlı masaüstü güç kaynağı (0–30 V, 0–5 A sınıfı). 19 mm aralıklı üç adet 4 mm bağlama direği: − (siyah), GND (yeşil), + (kırmızı)."
+ },
+ "keywords": [
+  "güç kaynağı",
+  "power supply",
+  "ayarlı",
+  "laboratuvar",
+  "dc kaynak",
+  "psu"
+ ],
+ "referenceDesignatorPrefix": "PS",
+ "variant": {
+  "manufacturer": "generic",
+  "partNumber": "0–30 V / 0–5 A tek kanallı doğrusal/anahtarlamalı kaynak",
+  "package": "Masaüstü 110 × 156 × 260 mm"
+ },
+ "mounting": {
+  "type": "free",
+  "breadboardCompatible": false,
+  "pinPitchMm": null,
+  "rowSpacingMm": null,
+  "placement": {
+   "hosts": [
+    "workbench"
+   ],
+   "snap": "free",
+   "rotationStepDeg": 90,
+   "straddlesCentreChannel": false,
+   "notesTr": "Çıkış uçları yalıtılmıştır (yüzer); GND direği şasi toprağıdır."
+  }
+ },
+ "physical": {
+  "units": "mm",
+  "frame": "right-handed, +Y up, seating plane Y = 0",
+  "boundingBox": {
+   "min": [
+    -55.0,
+    0.0,
+    -130.0
+   ],
+   "max": [
+    55.0,
+    156.0,
+    151.5
+   ]
+  },
+  "size": {
+   "x": 110.0,
+   "y": 156.0,
+   "z": 281.5
+  },
+  "nominalBody": {
+   "width": 110.0,
+   "height": 156.0,
+   "depth": 260.0,
+   "bindingPostSpacing": 19.0
+  },
+  "dimensionSource": "generic-nominal",
+  "dimensionVerification": "nominal-generic"
+ },
+ "pins": [
+  {
+   "id": "pos",
+   "number": "+",
+   "name": "+",
+   "electricalType": "power-out",
+   "displayName": {
+    "tr": "Artı çıkış (+)",
+    "en": "Positive output (+)"
+   },
+   "polarity": "positive",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "CP__pos__main",
+     "position": [
+      19.0,
+      32.0,
+      151.5
+     ],
+     "direction": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "connector": "binding-post-4mm",
+     "contact": {
+      "shape": "round",
+      "sizeMm": [
+       4.0
+      ],
+      "lengthMm": 8.0
+     }
+    }
+   ]
+  },
+  {
+   "id": "neg",
+   "number": "-",
+   "name": "-",
+   "electricalType": "power-out",
+   "displayName": {
+    "tr": "Eksi çıkış (−)",
+    "en": "Negative output (−)"
+   },
+   "polarity": "negative",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "CP__neg__main",
+     "position": [
+      -19.0,
+      32.0,
+      151.5
+     ],
+     "direction": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "connector": "binding-post-4mm",
+     "contact": {
+      "shape": "round",
+      "sizeMm": [
+       4.0
+      ],
+      "lengthMm": 8.0
+     }
+    }
+   ]
+  },
+  {
+   "id": "gnd",
+   "number": "GND",
+   "name": "GND",
+   "electricalType": "ground",
+   "displayName": {
+    "tr": "Şasi / koruma toprağı",
+    "en": "Chassis / protective earth"
+   },
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "CP__gnd__main",
+     "position": [
+      0.0,
+      32.0,
+      151.5
+     ],
+     "direction": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "connector": "binding-post-4mm",
+     "contact": {
+      "shape": "round",
+      "sizeMm": [
+       4.0
+      ],
+      "lengthMm": 8.0
+     }
+    }
+   ]
+  }
+ ],
+ "internalConnections": [],
+ "electrical": {
+  "parameters": [
+   {
+    "id": "voltage",
+    "name": {
+     "tr": "Çıkış gerilimi ayarı",
+     "en": "Output voltage setting"
+    },
+    "unit": "V",
+    "unitSymbol": "V",
+    "valueType": "number",
+    "default": 5.0,
+    "min": 0.0,
+    "max": 30.0,
+    "options": null,
+    "kind": "configurable",
+    "source": "generic-default",
+    "editable": true,
+    "noteTr": null
+   },
+   {
+    "id": "currentLimit",
+    "name": {
+     "tr": "Akım sınırı ayarı",
+     "en": "Current limit setting"
+    },
+    "unit": "A",
+    "unitSymbol": "A",
+    "valueType": "number",
+    "default": 1.0,
+    "min": 0.0,
+    "max": 5.0,
+    "options": null,
+    "kind": "configurable",
+    "source": "generic-default",
+    "editable": true,
+    "noteTr": null
+   },
+   {
+    "id": "outputEnabled",
+    "name": {
+     "tr": "Çıkış açık",
+     "en": "Output enabled"
+    },
+    "unit": null,
+    "unitSymbol": "",
+    "valueType": "boolean",
+    "default": false,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "configurable",
+    "source": "generic-default",
+    "editable": true,
+    "noteTr": null
+   },
+   {
+    "id": "maxVoltage",
+    "name": {
+     "tr": "Azami çıkış gerilimi",
+     "en": "Maximum output voltage"
+    },
+    "unit": "V",
+    "unitSymbol": "V",
+    "valueType": "number",
+    "default": 30.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "rating",
+    "source": "generic-default",
+    "editable": false,
+    "noteTr": null
+   },
+   {
+    "id": "maxCurrent",
+    "name": {
+     "tr": "Azami çıkış akımı",
+     "en": "Maximum output current"
+    },
+    "unit": "A",
+    "unitSymbol": "A",
+    "valueType": "number",
+    "default": 5.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "rating",
+    "source": "generic-default",
+    "editable": false,
+    "noteTr": null
+   }
+  ],
+  "simulation": {
+   "modelRef": "notreda.sim.source-dc-cv-cc",
+   "deviceHint": null,
+   "status": "reference-only"
+  }
+ },
+ "schematic": {
+  "symbolRef": "notreda.sym.power-supply-dc",
+  "status": "reference-only"
+ },
+ "pcb": {
+  "footprintRef": null,
+  "kicadEquivalent": null,
+  "packageName": "Masaüstü 110 × 156 × 260 mm",
+  "footprintVerified": false,
+  "status": "not-applicable"
+ },
+ "assets": {
+  "model": "assets/models/power-supply-lab.glb",
+  "thumbnail": "assets/thumbnails/power-supply-lab.png",
+  "metadata": "assets/metadata/power-supply-lab.json",
+  "blendSource": "blender/source/power-supply-lab.blend"
+ },
+ "materials": [
+  "NL_bezel_black",
+  "NL_dyn_screen",
+  "NL_ink_black",
+  "NL_ink_white",
+  "NL_metal_brass",
+  "NL_plastic_black",
+  "NL_plastic_dark_grey",
+  "NL_plastic_green",
+  "NL_plastic_grey",
+  "NL_plastic_red",
+  "NL_rubber_black"
+ ],
+ "dynamicMaterials": [
+  {
+   "material": "NL_dyn_screen",
+   "role": "display-surface",
+   "parameter": null
+  }
+ ],
+ "interactiveParts": [
+  {
+   "node": "PART__knob_voltage",
+   "kind": "rotary",
+   "axis": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "pivot": [
+    -27.0,
+    72.0,
+    132.5
+   ],
+   "limits": [
+    -150.0,
+    150.0
+   ],
+   "parameter": "voltage",
+   "noteTr": "Düğme -150°..+150° döner; ayar aralığını doğrusal olarak tarar."
+  },
+  {
+   "node": "PART__knob_current",
+   "kind": "rotary",
+   "axis": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "pivot": [
+    27.0,
+    72.0,
+    132.5
+   ],
+   "limits": [
+    -150.0,
+    150.0
+   ],
+   "parameter": "currentLimit",
+   "noteTr": "Düğme -150°..+150° döner; ayar aralığını doğrusal olarak tarar."
+  },
+  {
+   "node": "PART__button_output",
+   "kind": "push",
+   "axis": [
+    0.0,
+    -0.0,
+    -1.0
+   ],
+   "pivot": [
+    0.0,
+    72.0,
+    132.5
+   ],
+   "limits": [
+    0.0,
+    1.0
+   ],
+   "parameter": "outputEnabled",
+   "noteTr": "Çıkışı açıp kapatan kilitlemeli düğme."
+  }
+ ],
+ "attachPoints": [],
+ "extensions": {
+  "display": {
+   "node": "PART__screen",
+   "type": "instrument-readout",
+   "activeAreaMm": [
+    72.0,
+    32.0
+   ],
+   "uv": "0..1 across the window, +U right, +V up",
+   "fields": [
+    "voltage",
+    "current",
+    "outputEnabled",
+    "ccMode"
+   ]
+  },
+  "bindingPostSpacingMm": 19.0
+ },
+ "modelStats": {
+  "triangles": 1314,
+  "vertices": 1303,
+  "meshes": 5,
+  "nodes": 9,
+  "instancedNodes": 0,
+  "materials": 11,
+  "textures": 0,
+  "glbBytes": 51844,
+  "generationSeconds": 0.1928,
+  "exportSeconds": 0.0986,
+  "thumbnailSeconds": 2.4366,
+  "usesGpuInstancing": false,
+  "glbVertices": 1459,
+  "glbDrawCalls": 15,
+  "worstAnchorDistanceMm": 1.9319
+ },
+ "capabilities": {
+  "visualModel": "available",
+  "physicalMetadata": "validated",
+  "electricalPins": "validated",
+  "simulationModel": "reference-only",
+  "schematicSymbol": "reference-only",
+  "pcbFootprint": "not-applicable"
+ },
+ "validation": {
+  "status": "validated",
+  "pinMappingSource": "by-construction",
+  "checks": {
+   "requiredFields": {
+    "ok": true
+   },
+   "schemaVersion": {
+    "ok": true
+   },
+   "assetPathsPortable": {
+    "ok": true
+   },
+   "assetFilesExist": {
+    "ok": true
+   },
+   "thumbnail": {
+    "ok": true
+   },
+   "thumbnailMetadataFree": {
+    "ok": true
+   },
+   "blendSource": {
+    "ok": true
+   },
+   "pinDefinitions": {
+    "ok": true
+   },
+   "internalConnections": {
+    "ok": true
+   },
+   "electricalParameters": {
+    "ok": true
+   },
+   "materialsKnown": {
+    "ok": true
+   },
+   "glbContainer": {
+    "ok": true
+   },
+   "rootNode": {
+    "ok": true,
+    "detail": "scene roots: ['NL_ROOT__power-supply-lab']"
+   },
+   "noTextures": {
+    "ok": true
+   },
+   "materialsMatch": {
+    "ok": true
+   },
+   "triangleCount": {
+    "ok": true
+   },
+   "unitScaleMetres": {
+    "ok": true,
+    "detail": "largest dimension 281.500 mm"
+   },
+   "boundingBox": {
+    "ok": true
+   },
+   "anchorPositions": {
+    "ok": true
+   },
+   "interactiveAndAttachNodes": {
+    "ok": true
+   },
+   "anchorGeometry": {
+    "ok": true
+   }
+  },
+  "validatedAt": "2026-12-10T06:24:15Z",
+  "validatorVersion": "1.0.0"
+ },
+ "notes": {
+  "tr": [
+   "Belirli bir markanın kopyası değildir; ölçüler bu sınıftaki cihazlar için nominaldir.",
+   "Gösterge (PART__screen) 0..1 UV'lidir; düğmeler (PART__knob_voltage, PART__knob_current) ve çıkış düğmesi (PART__button_output) hareketli düğümlerdir."
+  ]
+ },
+ "references": [
+  {
+   "title": "Bench DC power supply - generic single-channel 30 V / 5 A class",
+   "publisher": "generic",
+   "url": null,
+   "document": null,
+   "usedFor": [
+    "dimensions"
+   ],
+   "verification": "engineering-knowledge",
+   "accessed": "2026-12-02",
+   "redistributed": false
+  },
+  {
+   "title": "4 mm binding posts on 19 mm (0.75 inch) centres - industry practice",
+   "publisher": "generic",
+   "url": null,
+   "document": null,
+   "usedFor": [
+    "connector-spacing"
+   ],
+   "verification": "web-crosscheck",
+   "accessed": "2026-12-02",
+   "redistributed": false
+  }
+ ],
+ "provenance": {
+  "geometry": "original-procedural",
+  "generator": "nlgen 1.0.0",
+  "template": "power.lab_psu",
+  "blenderVersion": "5.3.0",
+  "generatedAt": "2026-12-02T13:16:14Z",
+  "thirdPartyAssets": [],
+  "license": "unassigned - pending NOTREDA Labs licensing decision"
+ }
+}

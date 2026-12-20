@@ -1,0 +1,327 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "ntc.con.antenna-2_4ghz-sma",
+ "typeNumber": 1222,
+ "category": "connector",
+ "classification": {
+  "contractCategory": "wires",
+  "group": {
+   "id": "antennas",
+   "names": {
+    "tr": "Antenler",
+    "en": "Antennas"
+   }
+  }
+ },
+ "names": {
+  "tr": "2,4 GHz çubuk anten (SMA erkek, 2 dBi)",
+  "en": "2.4 GHz whip antenna (SMA male, 2 dBi)"
+ },
+ "description": {
+  "tr": "2,4 GHz çubuk anten (SMA erkek, 2 dBi). Kılıf/yapı: SMA erkek konnektörlü çubuk anten. Başlıca değerler: Frekans 2,4 GHz; Anten kazancı 2 dBi; Empedans 50 Ω.",
+  "en": "2.4 GHz whip antenna (SMA male, 2 dBi). Package: Whip antenna 108 mm, SMA male. Key values: Frequency 2,4 GHz; Antenna gain 2 dBi; Impedance 50 Ω."
+ },
+ "keywords": [
+  "2.4 ghz 2 dbi sma antenna",
+  "antenna 2.4ghz sma",
+  "whip antenna 108 mm, sma male",
+  "çeşitli üreticiler",
+  "antenna",
+  "antenler"
+ ],
+ "referenceDesignatorPrefix": "AE",
+ "variant": {
+  "package": "Whip antenna 108 mm, SMA male",
+  "manufacturer": "Çeşitli üreticiler",
+  "partNumber": "2.4 GHz 2 dBi SMA antenna"
+ },
+ "mounting": {
+  "type": "free",
+  "breadboardCompatible": false,
+  "pinPitchMm": null,
+  "rowSpacingMm": null,
+  "placement": {
+   "hosts": [
+    "bench"
+   ],
+   "snap": "none",
+   "rotationStepDeg": 90,
+   "straddlesCentreChannel": false,
+   "insertion": "downward-plugs",
+   "notesTr": null
+  }
+ },
+ "physical": {
+  "units": "mm",
+  "frame": "right-handed, +Y up, seating plane Y = 0",
+  "boundingBox": {
+   "min": [
+    -4.8,
+    -0.02,
+    -4.727
+   ],
+   "max": [
+    4.8,
+    108.0,
+    4.727
+   ]
+  },
+  "size": {
+   "x": 9.6,
+   "y": 108.02,
+   "z": 9.454
+  },
+  "nominalBody": {
+   "diameter": 9.6,
+   "height": 108.0
+  },
+  "dimensionSource": "nominal değerler; kaynak: üretici belgesi",
+  "dimensionVerification": "nominal-generic"
+ },
+ "pins": [
+  {
+   "id": "p1",
+   "number": "1",
+   "name": "RF",
+   "displayName": {
+    "tr": "RF",
+    "en": "RF"
+   },
+   "electricalType": "analog-in",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_000_1",
+     "position": [
+      0.0,
+      -0.02,
+      0.0
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "sma-plug",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p2",
+   "number": "2",
+   "name": "GND",
+   "displayName": {
+    "tr": "GND",
+    "en": "GND"
+   },
+   "electricalType": "ground",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_001_2",
+     "position": [
+      4.0,
+      0.0,
+      0.0
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "sma-plug",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [],
+      "lengthMm": null
+     }
+    }
+   ]
+  }
+ ],
+ "internalConnections": [],
+ "electrical": {
+  "parameters": [
+   {
+    "id": "frequency",
+    "name": {
+     "tr": "Frekans",
+     "en": "Frequency"
+    },
+    "unit": "Hz",
+    "unitSymbol": "Hz",
+    "valueType": "number",
+    "default": 2400000000.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": null
+   },
+   {
+    "id": "antenna_gain",
+    "name": {
+     "tr": "Anten kazancı",
+     "en": "Antenna gain"
+    },
+    "unit": "dBi",
+    "unitSymbol": "dBi",
+    "valueType": "number",
+    "default": 2.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": null
+   },
+   {
+    "id": "impedance",
+    "name": {
+     "tr": "Empedans",
+     "en": "Impedance"
+    },
+    "unit": "ohm",
+    "unitSymbol": "Ω",
+    "valueType": "number",
+    "default": 50.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": null
+   }
+  ],
+  "simulation": {
+   "modelRef": null,
+   "deviceHint": null,
+   "status": "not-available"
+  }
+ },
+ "schematic": {
+  "symbolRef": null,
+  "status": "generated-block"
+ },
+ "pcb": {
+  "footprintRef": "pinheader_1x02",
+  "kicadEquivalent": null,
+  "packageName": "Whip antenna 108 mm, SMA male",
+  "footprintVerified": false,
+  "status": "available"
+ },
+ "assets": {
+  "model": "models/ntc.con.antenna-2_4ghz-sma.glb",
+  "thumbnail": "thumbnails/ntc.con.antenna-2_4ghz-sma.webp",
+  "metadata": "metadata/ntc.con.antenna-2_4ghz-sma.json",
+  "blendSource": ""
+ },
+ "materials": [
+  "pin_gold",
+  "plastic_black"
+ ],
+ "dynamicMaterials": [],
+ "interactiveParts": [],
+ "attachPoints": [],
+ "extensions": {
+  "source": {
+   "package": "notreda-labs-yeni-bilesenler-0.1.0-20261203",
+   "libraryVersion": "0.1.0",
+   "category": "connector",
+   "subcategory": "antenna",
+   "family": "Antenna 2.4GHz SMA",
+   "geometryId": "g4a9be8b5f64d77d0",
+   "template": "assembly",
+   "technicalVerification": "pending_review"
+  }
+ },
+ "modelStats": {
+  "triangles": 168,
+  "vertices": 182,
+  "meshes": 1,
+  "nodes": 3,
+  "instancedNodes": 0,
+  "materials": 2,
+  "textures": 0,
+  "glbBytes": 7844,
+  "generationSeconds": 0,
+  "exportSeconds": 0,
+  "thumbnailSeconds": 0,
+  "usesGpuInstancing": false,
+  "glbDrawCalls": 2
+ },
+ "capabilities": {
+  "visualModel": "available",
+  "physicalMetadata": "validated",
+  "electricalPins": "requires-validation",
+  "simulationModel": "not-applicable",
+  "schematicSymbol": "not-available",
+  "pcbFootprint": "available"
+ },
+ "validation": {
+  "status": "validated",
+  "pinMappingSource": "requires-validation",
+  "checks": {
+   "sourceGeometryValidation": {
+    "ok": true,
+    "detail": "automatic geometry validation of the source package"
+   },
+   "anchorPositions": {
+    "ok": true,
+    "detail": "every pin anchor of the GLB within 0.02 mm of the metadata position"
+   },
+   "glbContainer": {
+    "ok": true
+   },
+   "noTextures": {
+    "ok": true
+   }
+  },
+  "validatedAt": "2026-12-02T23:40:14Z",
+  "validatorVersion": "import_expansion 1.0.0"
+ },
+ "notes": {
+  "tr": [
+   "Teknik veriler (pin adları, anma değerleri, ölçüler) atıf yapılan belgelere dayanılarak derlenmiştir; üretici belgesiyle karşılaştırılarak doğrulanmamıştır."
+  ]
+ },
+ "references": [
+  {
+   "title": "2.4 GHz 2 dBi rubber duck antenna data sheet",
+   "publisher": "Çeşitli üreticiler",
+   "url": null,
+   "document": null,
+   "usedFor": [
+    "pinout",
+    "ratings",
+    "package"
+   ],
+   "verification": "engineering-knowledge",
+   "accessed": "",
+   "redistributed": false
+  }
+ ],
+ "provenance": {
+  "geometry": "Bu proje için üretilmiş özgün parametrik model (şablon: assembly)",
+  "data": "Belirtilen üretici belgeleri ve standartlardan yapay zekâ destekli derleme",
+  "authoring": "ai_assisted",
+  "generator": "notreda_gen",
+  "sourcePackage": "notreda-labs-yeni-bilesenler-0.1.0-20261203",
+  "license": {
+   "model_3d": "Özgün geometri; üçüncü taraf CAD verisi kullanılmamıştır. Hak sahibi: proje sahibi.",
+   "metadata": "Olgusal teknik veriler; atıf yapılan belgeler yayıncılarına aittir.",
+   "generator": "GPL-3.0-or-later (Blender bpy betikleri)",
+   "trademarks": "Üretici adları ve parça numaraları yalnızca tanımlama amacıyla kullanılır."
+  },
+  "thirdPartyAssets": []
+ }
+}

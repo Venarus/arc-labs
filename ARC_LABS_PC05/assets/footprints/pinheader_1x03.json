@@ -1,0 +1,107 @@
+{
+  "id": "pinheader_1x03",
+  "name": {
+    "tr": "Pin Başlığı 1x3 (2.54 mm)",
+    "en": "Pin Header 1x3 (2.54 mm)"
+  },
+  "packageName": "PinHeader-1x03-P2.54",
+  "mounting": "through_hole",
+  "compatibleComponents": [],
+  "pads": [
+    {
+      "number": "1",
+      "type": "through_hole",
+      "shape": "rect",
+      "x": -2.54,
+      "y": 0,
+      "width": 1.7,
+      "height": 1.7,
+      "drill": {
+        "diameter": 1
+      }
+    },
+    {
+      "number": "2",
+      "type": "through_hole",
+      "shape": "circle",
+      "x": 0,
+      "y": 0,
+      "width": 1.7,
+      "height": 1.7,
+      "drill": {
+        "diameter": 1
+      }
+    },
+    {
+      "number": "3",
+      "type": "through_hole",
+      "shape": "circle",
+      "x": 2.54,
+      "y": 0,
+      "width": 1.7,
+      "height": 1.7,
+      "drill": {
+        "diameter": 1
+      }
+    }
+  ],
+  "graphics": [
+    {
+      "type": "polygon",
+      "layer": "silk",
+      "points": [
+        -3.81,
+        -1.27,
+        3.81,
+        -1.27,
+        3.81,
+        1.27,
+        -3.81,
+        1.27
+      ],
+      "width": 0.15
+    },
+    {
+      "type": "line",
+      "layer": "silk",
+      "x1": -4.21,
+      "y1": -1.27,
+      "x2": -4.21,
+      "y2": 1.27,
+      "width": 0.15
+    }
+  ],
+  "courtyard": {
+    "minX": -4.06,
+    "minY": -1.52,
+    "maxX": 4.06,
+    "maxY": 1.52
+  },
+  "origin": "centre",
+  "orientation": "Pins in a row along X; pin 1 at the left (square pad, marked with a bar).",
+  "body": {
+    "shape": "header",
+    "width": 7.62,
+    "length": 2.54,
+    "height": 8.5
+  },
+  "verification": {
+    "status": "verified",
+    "sources": [
+      {
+        "title": "Harwin M20 series 2.54 mm pin headers",
+        "url": "https://www.farnell.com/datasheets/5481.pdf"
+      },
+      {
+        "title": "Samtec TSW series through-hole .025\" square post header",
+        "url": "https://suddendocs.samtec.com/catalog_english/tsw_th.pdf"
+      }
+    ],
+    "note": "RESEARCH: 0.64 mm square pins on a 2.54 mm pitch; 1.0 mm (Harwin) / 1.02 mm (Samtec) recommended hole."
+  },
+  "keywords": [
+    "header",
+    "tht",
+    "connector"
+  ]
+}

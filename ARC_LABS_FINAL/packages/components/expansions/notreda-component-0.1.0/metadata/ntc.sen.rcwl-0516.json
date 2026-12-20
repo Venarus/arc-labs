@@ -1,0 +1,468 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "ntc.sen.rcwl-0516",
+ "typeNumber": 2673,
+ "category": "sensor-module",
+ "classification": {
+  "contractCategory": "sensors",
+  "group": {
+   "id": "motion-sensors",
+   "names": {
+    "tr": "Hareket Sensörleri",
+    "en": "Motion Sensors"
+   }
+  }
+ },
+ "names": {
+  "tr": "RCWL-0516 mikrodalga radar hareket sensörü modülü",
+  "en": "RCWL-0516 microwave radar motion sensor module"
+ },
+ "description": {
+  "tr": "RCWL-0516 mikrodalga radar hareket sensörü modülü. Kılıf/yapı: Baskılı devre kartı, 35,9 × 17,3 mm. Başlıca değerler: Giriş gerilimi (en az) 4 V; Giriş gerilimi (en çok) 28 V; Çıkış gerilimi 3,3 V (çıkış yüksek düzeyi); Ölçüm mesafesi (en çok) 7 m; Frekans 3,18 GHz (yaklaşık). Kart üzerindeki eleman yerleşimi temsilidir; kart ölçüleri ile bağlantı uçlarının konumu ve etiketleri esas alınmıştır. Farklı üreticilerin kartlarında ölçüler ve uç sırası değişebilir; kullanmadan önce kart üzerindeki etiketleri kontrol edin.",
+  "en": "RCWL-0516 microwave radar motion sensor module. Package: PCB 35.9x17.3 mm. Key values: Input voltage (min) 4 V; Input voltage (max) 28 V; Output voltage 3,3 V; Range (max) 7 m; Frequency 3,18 GHz."
+ },
+ "keywords": [
+  "rcwl-0516",
+  "pcb 35.9x17.3 mm",
+  "çeşitli üreticiler",
+  "motion",
+  "hareket sensörleri"
+ ],
+ "referenceDesignatorPrefix": "A",
+ "variant": {
+  "package": "PCB 35.9x17.3 mm",
+  "manufacturer": "Çeşitli üreticiler",
+  "partNumber": "RCWL-0516"
+ },
+ "mounting": {
+  "type": "module",
+  "breadboardCompatible": false,
+  "pinPitchMm": null,
+  "rowSpacingMm": null,
+  "placement": {
+   "hosts": [
+    "bench"
+   ],
+   "snap": "none",
+   "rotationStepDeg": 90,
+   "straddlesCentreChannel": false,
+   "insertion": "downward-plugs",
+   "notesTr": null
+  }
+ },
+ "physical": {
+  "units": "mm",
+  "frame": "right-handed, +Y up, seating plane Y = 0",
+  "boundingBox": {
+   "min": [
+    -17.95,
+    -0.02,
+    -8.65
+   ],
+   "max": [
+    17.95,
+    3.27,
+    8.65
+   ]
+  },
+  "size": {
+   "x": 35.9,
+   "y": 3.29,
+   "z": 17.3
+  },
+  "nominalBody": {
+   "length": 35.9,
+   "width": 17.3,
+   "height": 1.6
+  },
+  "dimensionSource": "nominal değerler; kaynak: üretici belgesi",
+  "dimensionVerification": "nominal-generic"
+ },
+ "pins": [
+  {
+   "id": "p1",
+   "number": "1",
+   "name": "3V3",
+   "displayName": {
+    "tr": "3V3",
+    "en": "3V3"
+   },
+   "electricalType": "power-out",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_000_1",
+     "position": [
+      -16.35,
+      1.61,
+      -5.08
+     ],
+     "direction": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "connector": "solder-pad",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p2",
+   "number": "2",
+   "name": "GND",
+   "displayName": {
+    "tr": "GND",
+    "en": "GND"
+   },
+   "electricalType": "ground",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_001_2",
+     "position": [
+      -16.35,
+      1.61,
+      -2.54
+     ],
+     "direction": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "connector": "solder-pad",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p3",
+   "number": "3",
+   "name": "OUT",
+   "displayName": {
+    "tr": "OUT",
+    "en": "OUT"
+   },
+   "electricalType": "output",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_002_3",
+     "position": [
+      -16.35,
+      1.61,
+      0.0
+     ],
+     "direction": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "connector": "solder-pad",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p4",
+   "number": "4",
+   "name": "VIN",
+   "displayName": {
+    "tr": "VIN",
+    "en": "VIN"
+   },
+   "electricalType": "power-in",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_003_4",
+     "position": [
+      -16.35,
+      1.61,
+      2.54
+     ],
+     "direction": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "connector": "solder-pad",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p5",
+   "number": "5",
+   "name": "CDS",
+   "displayName": {
+    "tr": "CDS",
+    "en": "CDS"
+   },
+   "electricalType": "analog-in",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_004_5",
+     "position": [
+      -16.35,
+      1.61,
+      5.08
+     ],
+     "direction": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "connector": "solder-pad",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [],
+      "lengthMm": null
+     }
+    }
+   ]
+  }
+ ],
+ "internalConnections": [],
+ "electrical": {
+  "parameters": [
+   {
+    "id": "vin_min",
+    "name": {
+     "tr": "Giriş gerilimi (en az)",
+     "en": "Input voltage (min)"
+    },
+    "unit": "V",
+    "unitSymbol": "V",
+    "valueType": "number",
+    "default": 4.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "rating",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": null
+   },
+   {
+    "id": "vin_max",
+    "name": {
+     "tr": "Giriş gerilimi (en çok)",
+     "en": "Input voltage (max)"
+    },
+    "unit": "V",
+    "unitSymbol": "V",
+    "valueType": "number",
+    "default": 28.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "rating",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": null
+   },
+   {
+    "id": "vout",
+    "name": {
+     "tr": "Çıkış gerilimi",
+     "en": "Output voltage"
+    },
+    "unit": "V",
+    "unitSymbol": "V",
+    "valueType": "number",
+    "default": 3.3,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": "çıkış yüksek düzeyi"
+   },
+   {
+    "id": "distance_max",
+    "name": {
+     "tr": "Ölçüm mesafesi (en çok)",
+     "en": "Range (max)"
+    },
+    "unit": "m",
+    "unitSymbol": "m",
+    "valueType": "number",
+    "default": 7.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": null
+   },
+   {
+    "id": "frequency",
+    "name": {
+     "tr": "Frekans",
+     "en": "Frequency"
+    },
+    "unit": "Hz",
+    "unitSymbol": "Hz",
+    "valueType": "number",
+    "default": 3180000000.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": "yaklaşık"
+   }
+  ],
+  "simulation": {
+   "modelRef": null,
+   "deviceHint": null,
+   "status": "not-available"
+  }
+ },
+ "schematic": {
+  "symbolRef": null,
+  "status": "generated-block"
+ },
+ "pcb": {
+  "footprintRef": "ntc.fp.pcb-35.9x17.3-mm.1a566d2c",
+  "kicadEquivalent": null,
+  "packageName": "PCB 35.9x17.3 mm",
+  "footprintVerified": false,
+  "status": "available"
+ },
+ "assets": {
+  "model": "models/ntc.sen.rcwl-0516.glb",
+  "thumbnail": "thumbnails/ntc.sen.rcwl-0516.webp",
+  "metadata": "metadata/ntc.sen.rcwl-0516.json",
+  "blendSource": ""
+ },
+ "materials": [
+  "pcb_green",
+  "pad_gold",
+  "hole_dark",
+  "epoxy_black",
+  "pin_tin",
+  "epoxy_mark",
+  "silk_white"
+ ],
+ "dynamicMaterials": [],
+ "interactiveParts": [],
+ "attachPoints": [],
+ "extensions": {
+  "source": {
+   "package": "notreda-labs-yeni-bilesenler-0.1.0-20261203",
+   "libraryVersion": "0.1.0",
+   "category": "sensor_module",
+   "subcategory": "motion",
+   "family": "RCWL-0516",
+   "geometryId": "g868de003faa52819",
+   "template": "board",
+   "technicalVerification": "pending_review"
+  },
+  "marking": [
+   "RCWL-0516"
+  ]
+ },
+ "modelStats": {
+  "triangles": 908,
+  "vertices": 1326,
+  "meshes": 1,
+  "nodes": 6,
+  "instancedNodes": 0,
+  "materials": 7,
+  "textures": 0,
+  "glbBytes": 44432,
+  "generationSeconds": 0,
+  "exportSeconds": 0,
+  "thumbnailSeconds": 0,
+  "usesGpuInstancing": false,
+  "glbDrawCalls": 7
+ },
+ "capabilities": {
+  "visualModel": "available",
+  "physicalMetadata": "validated",
+  "electricalPins": "requires-validation",
+  "simulationModel": "not-applicable",
+  "schematicSymbol": "not-available",
+  "pcbFootprint": "available"
+ },
+ "validation": {
+  "status": "validated",
+  "pinMappingSource": "requires-validation",
+  "checks": {
+   "sourceGeometryValidation": {
+    "ok": true,
+    "detail": "automatic geometry validation of the source package"
+   },
+   "anchorPositions": {
+    "ok": true,
+    "detail": "every pin anchor of the GLB within 0.02 mm of the metadata position"
+   },
+   "glbContainer": {
+    "ok": true
+   },
+   "noTextures": {
+    "ok": true
+   }
+  },
+  "validatedAt": "2026-12-02T23:41:43Z",
+  "validatorVersion": "import_expansion 1.0.0"
+ },
+ "notes": {
+  "tr": [
+   "Şablonda işaretleme alanı yok; işaret yalnızca üst veride tutulur.",
+   "Teknik veriler (pin adları, anma değerleri, ölçüler) atıf yapılan belgelere dayanılarak derlenmiştir; üretici belgesiyle karşılaştırılarak doğrulanmamıştır."
+  ]
+ },
+ "references": [
+  {
+   "title": "RCWL-0516 microwave radar sensor module description",
+   "publisher": "Çeşitli üreticiler",
+   "url": null,
+   "document": null,
+   "usedFor": [
+    "pinout",
+    "ratings",
+    "package"
+   ],
+   "verification": "engineering-knowledge",
+   "accessed": "",
+   "redistributed": false
+  }
+ ],
+ "provenance": {
+  "geometry": "Bu proje için üretilmiş özgün parametrik model (şablon: board)",
+  "data": "Belirtilen üretici belgeleri ve standartlardan yapay zekâ destekli derleme",
+  "authoring": "ai_assisted",
+  "generator": "notreda_gen",
+  "sourcePackage": "notreda-labs-yeni-bilesenler-0.1.0-20261203",
+  "license": {
+   "model_3d": "Özgün geometri; üçüncü taraf CAD verisi kullanılmamıştır. Hak sahibi: proje sahibi.",
+   "metadata": "Olgusal teknik veriler; atıf yapılan belgeler yayıncılarına aittir.",
+   "generator": "GPL-3.0-or-later (Blender bpy betikleri)",
+   "trademarks": "Üretici adları ve parça numaraları yalnızca tanımlama amacıyla kullanılır."
+  },
+  "thirdPartyAssets": []
+ }
+}

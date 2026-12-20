@@ -1,0 +1,259 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "prj_000002",
+  "name": "Örnek: yanıp sönen LED (blink)",
+  "components": [
+    {
+      "id": "cmp_000003",
+      "definitionId": "notreda.test.breadboard-830",
+      "name": "BB1",
+      "transform": {
+        "position": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "rotation": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        }
+      },
+      "links": {
+        "bridge-TP": true
+      }
+    },
+    {
+      "id": "cmp_000005",
+      "definitionId": "notreda.test.arduino-compatible-uno",
+      "name": "U1",
+      "transform": {
+        "position": {
+          "x": 0,
+          "y": 0,
+          "z": -78.74
+        },
+        "rotation": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        }
+      }
+    },
+    {
+      "id": "cmp_000007",
+      "definitionId": "notreda.test.resistor-axial",
+      "name": "R1",
+      "transform": {
+        "position": {
+          "x": -50.8,
+          "y": 8.5,
+          "z": 13.97
+        },
+        "rotation": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        }
+      },
+      "properties": {
+        "resistance": 220
+      },
+      "contacts": [
+        {
+          "pinId": "1",
+          "target": {
+            "componentId": "cmp_000003",
+            "pinId": "A10"
+          }
+        },
+        {
+          "pinId": "2",
+          "target": {
+            "componentId": "cmp_000003",
+            "pinId": "A14"
+          }
+        }
+      ]
+    },
+    {
+      "id": "cmp_000011",
+      "definitionId": "notreda.test.led-5mm-red",
+      "name": "D1",
+      "transform": {
+        "position": {
+          "x": -54.61,
+          "y": 8.5,
+          "z": 6.35
+        },
+        "rotation": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        }
+      },
+      "properties": {
+        "color": "red",
+        "forwardVoltage": 2
+      },
+      "contacts": [
+        {
+          "pinId": "A",
+          "target": {
+            "componentId": "cmp_000003",
+            "pinId": "D10"
+          }
+        },
+        {
+          "pinId": "K",
+          "target": {
+            "componentId": "cmp_000003",
+            "pinId": "D11"
+          }
+        }
+      ]
+    }
+  ],
+  "nets": [
+    {
+      "id": "net_000009",
+      "name": "NET1",
+      "pins": [
+        {
+          "componentId": "cmp_000003",
+          "pinId": "A10"
+        },
+        {
+          "componentId": "cmp_000003",
+          "pinId": "D10"
+        },
+        {
+          "componentId": "cmp_000007",
+          "pinId": "1"
+        },
+        {
+          "componentId": "cmp_000011",
+          "pinId": "A"
+        }
+      ]
+    },
+    {
+      "id": "net_000010",
+      "name": "NET2",
+      "pins": [
+        {
+          "componentId": "cmp_000003",
+          "pinId": "A14"
+        },
+        {
+          "componentId": "cmp_000003",
+          "pinId": "C14"
+        },
+        {
+          "componentId": "cmp_000005",
+          "pinId": "D13"
+        },
+        {
+          "componentId": "cmp_000007",
+          "pinId": "2"
+        }
+      ]
+    },
+    {
+      "id": "net_000013",
+      "name": "NET3",
+      "pins": [
+        {
+          "componentId": "cmp_000003",
+          "pinId": "C11"
+        },
+        {
+          "componentId": "cmp_000003",
+          "pinId": "D11"
+        },
+        {
+          "componentId": "cmp_000005",
+          "pinId": "GND1"
+        },
+        {
+          "componentId": "cmp_000011",
+          "pinId": "K"
+        }
+      ]
+    }
+  ],
+  "wires": [
+    {
+      "id": "wire_000014",
+      "start": {
+        "pin": {
+          "componentId": "cmp_000005",
+          "pinId": "D13"
+        }
+      },
+      "end": {
+        "pin": {
+          "componentId": "cmp_000003",
+          "pinId": "C14"
+        }
+      },
+      "netId": "net_000010",
+      "color": "#2e9e4f",
+      "route": {
+        "points": [
+          {
+            "x": -30,
+            "y": 30,
+            "z": -30
+          }
+        ],
+        "curvature": 0.45
+      },
+      "diameter": 1.4
+    },
+    {
+      "id": "wire_000016",
+      "start": {
+        "pin": {
+          "componentId": "cmp_000003",
+          "pinId": "C11"
+        }
+      },
+      "end": {
+        "pin": {
+          "componentId": "cmp_000005",
+          "pinId": "GND1"
+        }
+      },
+      "netId": "net_000013",
+      "color": "#26272a",
+      "route": {
+        "points": [],
+        "curvature": 0.6
+      },
+      "diameter": 1.4
+    }
+  ],
+  "schematic": {},
+  "pcb": {},
+  "settings": {
+    "lengthUnit": "mm",
+    "angleUnit": "deg",
+    "locale": "tr",
+    "engine3d": {
+      "gridSnap": true,
+      "gridSize": 2.54,
+      "camera": {
+        "projection": "perspective",
+        "target": {
+          "x": 0,
+          "y": 8,
+          "z": 0
+        },
+        "distance": 430,
+        "azimuth": 28,
+        "polar": 54
+      }
+    }
+  }
+}

@@ -1,0 +1,89 @@
+{
+  "id": "current_source",
+  "componentDefinitionId": "current_source",
+  "name": {
+    "tr": "Akım Kaynağı",
+    "en": "Current Source"
+  },
+  "category": "source",
+  "referencePrefix": "I",
+  "units": [
+    {
+      "name": "",
+      "graphics": [
+        {
+          "type": "circle",
+          "cx": 0,
+          "cy": 0,
+          "r": 5,
+          "fill": "body"
+        },
+        {
+          "type": "line",
+          "x1": 0,
+          "y1": 3,
+          "x2": 0,
+          "y2": -1.6
+        },
+        {
+          "type": "polyline",
+          "points": [
+            0,
+            -3.2,
+            0.81,
+            -1.4,
+            -0.81,
+            -1.4
+          ],
+          "closed": true,
+          "fill": "solid"
+        }
+      ],
+      "pins": [
+        {
+          "id": "POS",
+          "name": "+",
+          "number": "1",
+          "x": 0,
+          "y": -7.5,
+          "side": "up",
+          "length": 2.5,
+          "electricalType": "passive",
+          "hideName": true
+        },
+        {
+          "id": "NEG",
+          "name": "-",
+          "number": "2",
+          "x": 0,
+          "y": 7.5,
+          "side": "down",
+          "length": 2.5,
+          "electricalType": "passive",
+          "hideName": true
+        }
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "id": "current",
+      "name": {
+        "tr": "Akım",
+        "en": "Current"
+      },
+      "type": "number",
+      "unit": "A",
+      "default": 0.01
+    }
+  ],
+  "defaultValue": "10mA",
+  "keywords": [
+    "akım kaynağı",
+    "current"
+  ],
+  "verification": {
+    "status": "generic",
+    "sources": []
+  }
+}

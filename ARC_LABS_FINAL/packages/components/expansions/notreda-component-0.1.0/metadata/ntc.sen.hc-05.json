@@ -1,0 +1,540 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "ntc.sen.hc-05",
+ "typeNumber": 2629,
+ "category": "sensor-module",
+ "classification": {
+  "contractCategory": "sensors",
+  "group": {
+   "id": "wireless-modules",
+   "names": {
+    "tr": "Kablosuz Modüller",
+    "en": "Wireless Modules"
+   }
+  }
+ },
+ "names": {
+  "tr": "HC-05 Bluetooth seri haberleşme modülü (ana/uydu)",
+  "en": "HC-05 Bluetooth serial module (master/slave)"
+ },
+ "description": {
+  "tr": "HC-05 Bluetooth seri haberleşme modülü (ana/uydu). Kılıf/yapı: Baskılı devre kartı, 15,6 × 37,3 mm. Başlıca değerler: Besleme gerilimi (en az) 3,6 V; Besleme gerilimi (en çok) 6 V; Lojik gerilimi 3,3 V; Frekans 2,4 GHz (Bluetooth 2.0 + EDR); En yüksek UART hızı 9600 bps (varsayılan). RXD ucu 3,3 V düzeyindedir; 5 V mikrodenetleyicide gerilim bölücü kullanılmalıdır.",
+  "en": "HC-05 Bluetooth serial module (master/slave). Package: PCB 15.6x37.3 mm. Key values: Supply voltage (min) 3,6 V; Supply voltage (max) 6 V; Logic voltage 3,3 V; Frequency 2,4 GHz; Maximum UART baud rate 9600 bps."
+ },
+ "keywords": [
+  "hc-05",
+  "zs-040 (hc-05)",
+  "pcb 15.6x37.3 mm",
+  "çeşitli üreticiler",
+  "wireless",
+  "kablosuz modüller"
+ ],
+ "referenceDesignatorPrefix": "A",
+ "variant": {
+  "package": "PCB 15.6x37.3 mm",
+  "manufacturer": "Çeşitli üreticiler",
+  "partNumber": "ZS-040 (HC-05)"
+ },
+ "mounting": {
+  "type": "module",
+  "breadboardCompatible": false,
+  "pinPitchMm": null,
+  "rowSpacingMm": null,
+  "placement": {
+   "hosts": [
+    "bench"
+   ],
+   "snap": "none",
+   "rotationStepDeg": 90,
+   "straddlesCentreChannel": false,
+   "insertion": "downward-plugs",
+   "notesTr": null
+  }
+ },
+ "physical": {
+  "units": "mm",
+  "frame": "right-handed, +Y up, seating plane Y = 0",
+  "boundingBox": {
+   "min": [
+    -7.8,
+    0.0,
+    -18.65
+   ],
+   "max": [
+    7.8,
+    4.14,
+    27.19
+   ]
+  },
+  "size": {
+   "x": 15.6,
+   "y": 4.14,
+   "z": 45.84
+  },
+  "nominalBody": {
+   "length": 15.6,
+   "width": 37.3,
+   "height": 1.6
+  },
+  "dimensionSource": "nominal değerler; kaynak: üretici belgesi",
+  "dimensionVerification": "nominal-generic"
+ },
+ "pins": [
+  {
+   "id": "p1",
+   "number": "1",
+   "name": "STATE",
+   "displayName": {
+    "tr": "STATE",
+    "en": "STATE"
+   },
+   "electricalType": "output",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_000_1",
+     "position": [
+      -6.35,
+      2.87,
+      27.19
+     ],
+     "direction": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "connector": "header-pin-0.64",
+     "contact": {
+      "shape": "square",
+      "sizeMm": [
+       0.64,
+       0.64
+      ],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p2",
+   "number": "2",
+   "name": "RXD",
+   "displayName": {
+    "tr": "RXD",
+    "en": "RXD"
+   },
+   "electricalType": "input",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_001_2",
+     "position": [
+      -3.81,
+      2.87,
+      27.19
+     ],
+     "direction": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "connector": "header-pin-0.64",
+     "contact": {
+      "shape": "square",
+      "sizeMm": [
+       0.64,
+       0.64
+      ],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p3",
+   "number": "3",
+   "name": "TXD",
+   "displayName": {
+    "tr": "TXD",
+    "en": "TXD"
+   },
+   "electricalType": "output",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_002_3",
+     "position": [
+      -1.27,
+      2.87,
+      27.19
+     ],
+     "direction": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "connector": "header-pin-0.64",
+     "contact": {
+      "shape": "square",
+      "sizeMm": [
+       0.64,
+       0.64
+      ],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p4",
+   "number": "4",
+   "name": "GND",
+   "displayName": {
+    "tr": "GND",
+    "en": "GND"
+   },
+   "electricalType": "ground",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_003_4",
+     "position": [
+      1.27,
+      2.87,
+      27.19
+     ],
+     "direction": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "connector": "header-pin-0.64",
+     "contact": {
+      "shape": "square",
+      "sizeMm": [
+       0.64,
+       0.64
+      ],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p5",
+   "number": "5",
+   "name": "VCC",
+   "displayName": {
+    "tr": "VCC",
+    "en": "VCC"
+   },
+   "electricalType": "power-in",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_004_5",
+     "position": [
+      3.81,
+      2.87,
+      27.19
+     ],
+     "direction": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "connector": "header-pin-0.64",
+     "contact": {
+      "shape": "square",
+      "sizeMm": [
+       0.64,
+       0.64
+      ],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p6",
+   "number": "6",
+   "name": "EN",
+   "displayName": {
+    "tr": "EN",
+    "en": "EN"
+   },
+   "electricalType": "input",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_005_6",
+     "position": [
+      6.35,
+      2.87,
+      27.19
+     ],
+     "direction": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "connector": "header-pin-0.64",
+     "contact": {
+      "shape": "square",
+      "sizeMm": [
+       0.64,
+       0.64
+      ],
+      "lengthMm": null
+     }
+    }
+   ]
+  }
+ ],
+ "internalConnections": [],
+ "electrical": {
+  "parameters": [
+   {
+    "id": "vcc_min",
+    "name": {
+     "tr": "Besleme gerilimi (en az)",
+     "en": "Supply voltage (min)"
+    },
+    "unit": "V",
+    "unitSymbol": "V",
+    "valueType": "number",
+    "default": 3.6,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "rating",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": null
+   },
+   {
+    "id": "vcc_max",
+    "name": {
+     "tr": "Besleme gerilimi (en çok)",
+     "en": "Supply voltage (max)"
+    },
+    "unit": "V",
+    "unitSymbol": "V",
+    "valueType": "number",
+    "default": 6.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "rating",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": null
+   },
+   {
+    "id": "v_logic",
+    "name": {
+     "tr": "Lojik gerilimi",
+     "en": "Logic voltage"
+    },
+    "unit": "V",
+    "unitSymbol": "V",
+    "valueType": "number",
+    "default": 3.3,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": null
+   },
+   {
+    "id": "frequency",
+    "name": {
+     "tr": "Frekans",
+     "en": "Frequency"
+    },
+    "unit": "Hz",
+    "unitSymbol": "Hz",
+    "valueType": "number",
+    "default": 2400000000.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": "Bluetooth 2.0 + EDR"
+   },
+   {
+    "id": "uart_baud",
+    "name": {
+     "tr": "En yüksek UART hızı",
+     "en": "Maximum UART baud rate"
+    },
+    "unit": "bit/s",
+    "unitSymbol": "bit/s",
+    "valueType": "number",
+    "default": 9600.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": "varsayılan"
+   },
+   {
+    "id": "rf_power",
+    "name": {
+     "tr": "RF çıkış gücü",
+     "en": "RF output power"
+    },
+    "unit": "dBm",
+    "unitSymbol": "dBm",
+    "valueType": "number",
+    "default": 4.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": "Sınıf 2"
+   }
+  ],
+  "simulation": {
+   "modelRef": null,
+   "deviceHint": null,
+   "status": "not-available"
+  }
+ },
+ "schematic": {
+  "symbolRef": null,
+  "status": "generated-block"
+ },
+ "pcb": {
+  "footprintRef": "pinheader_1x06",
+  "kicadEquivalent": null,
+  "packageName": "PCB 15.6x37.3 mm",
+  "footprintVerified": false,
+  "status": "available"
+ },
+ "assets": {
+  "model": "models/ntc.sen.hc-05.glb",
+  "thumbnail": "thumbnails/ntc.sen.hc-05.webp",
+  "metadata": "metadata/ntc.sen.hc-05.json",
+  "blendSource": ""
+ },
+ "materials": [
+  "pcb_blue",
+  "plastic_black",
+  "pin_gold",
+  "pcb_green",
+  "epoxy_black",
+  "pin_tin",
+  "epoxy_mark",
+  "pad_gold",
+  "led_red",
+  "silk_white"
+ ],
+ "dynamicMaterials": [],
+ "interactiveParts": [],
+ "attachPoints": [],
+ "extensions": {
+  "source": {
+   "package": "notreda-labs-yeni-bilesenler-0.1.0-20261203",
+   "libraryVersion": "0.1.0",
+   "category": "sensor_module",
+   "subcategory": "wireless",
+   "family": "HC-05",
+   "geometryId": "gbad9c80db5bb4d8c",
+   "template": "board",
+   "technicalVerification": "pending_review"
+  },
+  "marking": [
+   "HC-05"
+  ]
+ },
+ "modelStats": {
+  "triangles": 1050,
+  "vertices": 1870,
+  "meshes": 1,
+  "nodes": 7,
+  "instancedNodes": 0,
+  "materials": 10,
+  "textures": 0,
+  "glbBytes": 60340,
+  "generationSeconds": 0,
+  "exportSeconds": 0,
+  "thumbnailSeconds": 0,
+  "usesGpuInstancing": false,
+  "glbDrawCalls": 10
+ },
+ "capabilities": {
+  "visualModel": "available",
+  "physicalMetadata": "validated",
+  "electricalPins": "requires-validation",
+  "simulationModel": "not-applicable",
+  "schematicSymbol": "not-available",
+  "pcbFootprint": "available"
+ },
+ "validation": {
+  "status": "validated",
+  "pinMappingSource": "requires-validation",
+  "checks": {
+   "sourceGeometryValidation": {
+    "ok": true,
+    "detail": "automatic geometry validation of the source package"
+   },
+   "anchorPositions": {
+    "ok": true,
+    "detail": "every pin anchor of the GLB within 0.02 mm of the metadata position"
+   },
+   "glbContainer": {
+    "ok": true
+   },
+   "noTextures": {
+    "ok": true
+   }
+  },
+  "validatedAt": "2026-12-02T23:44:03Z",
+  "validatorVersion": "import_expansion 1.0.0"
+ },
+ "notes": {
+  "tr": [
+   "Şablonda işaretleme alanı yok; işaret yalnızca üst veride tutulur.",
+   "Teknik veriler (pin adları, anma değerleri, ölçüler) atıf yapılan belgelere dayanılarak derlenmiştir; üretici belgesiyle karşılaştırılarak doğrulanmamıştır."
+  ]
+ },
+ "references": [
+  {
+   "title": "HC-05 Bluetooth module data sheet",
+   "publisher": "Çeşitli üreticiler",
+   "url": null,
+   "document": null,
+   "usedFor": [
+    "pinout",
+    "ratings",
+    "package"
+   ],
+   "verification": "engineering-knowledge",
+   "accessed": "",
+   "redistributed": false
+  }
+ ],
+ "provenance": {
+  "geometry": "Bu proje için üretilmiş özgün parametrik model (şablon: board)",
+  "data": "Belirtilen üretici belgeleri ve standartlardan yapay zekâ destekli derleme",
+  "authoring": "ai_assisted",
+  "generator": "notreda_gen",
+  "sourcePackage": "notreda-labs-yeni-bilesenler-0.1.0-20261203",
+  "license": {
+   "model_3d": "Özgün geometri; üçüncü taraf CAD verisi kullanılmamıştır. Hak sahibi: proje sahibi.",
+   "metadata": "Olgusal teknik veriler; atıf yapılan belgeler yayıncılarına aittir.",
+   "generator": "GPL-3.0-or-later (Blender bpy betikleri)",
+   "trademarks": "Üretici adları ve parça numaraları yalnızca tanımlama amacıyla kullanılır."
+  },
+  "thirdPartyAssets": []
+ }
+}

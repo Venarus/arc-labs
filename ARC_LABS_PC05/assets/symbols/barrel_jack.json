@@ -1,0 +1,70 @@
+{
+  "id": "barrel_jack",
+  "componentDefinitionId": "barrel_jack",
+  "name": {
+    "tr": "DC Güç Jakı",
+    "en": "DC Barrel Jack"
+  },
+  "category": "connector",
+  "referencePrefix": "J",
+  "units": [
+    {
+      "name": "",
+      "graphics": [
+        {
+          "type": "rect",
+          "x": -7.5,
+          "y": -5,
+          "width": 15,
+          "height": 10,
+          "fill": "body"
+        }
+      ],
+      "pins": [
+        {
+          "id": "TIP",
+          "name": "UÇ (+)",
+          "number": "1",
+          "x": 12.5,
+          "y": -2.5,
+          "side": "right",
+          "length": 5,
+          "electricalType": "passive"
+        },
+        {
+          "id": "SLEEVE",
+          "name": "GÖVDE",
+          "number": "2",
+          "x": 12.5,
+          "y": 0,
+          "side": "right",
+          "length": 5,
+          "electricalType": "passive"
+        },
+        {
+          "id": "SWITCH",
+          "name": "ANAHTAR",
+          "number": "3",
+          "x": 12.5,
+          "y": 2.5,
+          "side": "right",
+          "length": 5,
+          "electricalType": "passive",
+          "required": false
+        }
+      ]
+    }
+  ],
+  "parameters": [],
+  "defaultValue": "DC-005",
+  "keywords": [
+    "güç jakı",
+    "dc jack",
+    "barrel"
+  ],
+  "verification": {
+    "status": "unverified",
+    "sources": [],
+    "note": "Pin numbering and polarity depend on the connector and adapter; no footprint is assigned."
+  }
+}

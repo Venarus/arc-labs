@@ -1,0 +1,142 @@
+{
+  "id": "relay_spdt",
+  "componentDefinitionId": "relay_spdt",
+  "name": {
+    "tr": "Röle (SPDT)",
+    "en": "Relay (SPDT)"
+  },
+  "category": "relay",
+  "referencePrefix": "K",
+  "units": [
+    {
+      "name": "",
+      "graphics": [
+        {
+          "type": "rect",
+          "x": -7.5,
+          "y": -5,
+          "width": 15,
+          "height": 10,
+          "fill": "body"
+        },
+        {
+          "type": "rect",
+          "x": -6,
+          "y": -2.5,
+          "width": 3,
+          "height": 5,
+          "fill": "none"
+        },
+        {
+          "type": "line",
+          "x1": -6,
+          "y1": 2.5,
+          "x2": -3,
+          "y2": -2.5
+        },
+        {
+          "type": "circle",
+          "cx": 2.5,
+          "cy": 0,
+          "r": 0.5,
+          "fill": "none"
+        },
+        {
+          "type": "circle",
+          "cx": 5.5,
+          "cy": -2.5,
+          "r": 0.5,
+          "fill": "none"
+        },
+        {
+          "type": "circle",
+          "cx": 5.5,
+          "cy": 2.5,
+          "r": 0.5,
+          "fill": "none"
+        },
+        {
+          "type": "line",
+          "x1": 2.9,
+          "y1": -0.2,
+          "x2": 5.4,
+          "y2": -1.9
+        }
+      ],
+      "pins": [
+        {
+          "id": "COIL1",
+          "name": "A1",
+          "number": "1",
+          "x": -5,
+          "y": -10,
+          "side": "up",
+          "length": 5,
+          "electricalType": "passive"
+        },
+        {
+          "id": "COIL2",
+          "name": "A2",
+          "number": "2",
+          "x": -5,
+          "y": 10,
+          "side": "down",
+          "length": 5,
+          "electricalType": "passive"
+        },
+        {
+          "id": "COM",
+          "name": "COM",
+          "number": "3",
+          "x": 2.5,
+          "y": 10,
+          "side": "down",
+          "length": 5,
+          "electricalType": "passive"
+        },
+        {
+          "id": "NC",
+          "name": "NC",
+          "number": "4",
+          "x": 12.5,
+          "y": -2.5,
+          "side": "right",
+          "length": 5,
+          "electricalType": "passive"
+        },
+        {
+          "id": "NO",
+          "name": "NO",
+          "number": "5",
+          "x": 12.5,
+          "y": 2.5,
+          "side": "right",
+          "length": 5,
+          "electricalType": "passive"
+        }
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "id": "voltage",
+      "name": {
+        "tr": "Gerilim",
+        "en": "Voltage"
+      },
+      "type": "number",
+      "unit": "V",
+      "default": 5
+    }
+  ],
+  "defaultValue": "5V",
+  "keywords": [
+    "röle",
+    "relay"
+  ],
+  "verification": {
+    "status": "unverified",
+    "sources": [],
+    "note": "Pin numbers are placeholders; relay pin layouts are manufacturer specific. No footprint is assigned."
+  }
+}

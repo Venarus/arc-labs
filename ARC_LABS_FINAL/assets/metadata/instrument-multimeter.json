@@ -1,0 +1,516 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "instrument-multimeter",
+ "typeNumber": 101,
+ "category": "instrument",
+ "names": {
+  "tr": "Dijital Multimetre (El Tipi)",
+  "en": "Digital Multimeter (Hand-Held)"
+ },
+ "description": {
+  "tr": "Seçici düğmeli el tipi dijital multimetre: DC/AC gerilim, DC/AC akım, direnç, süreklilik, diyot ve frekans. Üç adet 4 mm giriş: A (akım, 0,1 Ω şönt), COM ve VΩ (10 MΩ giriş direnci). Ekran, simülasyonun hesapladığı değeri gösterir."
+ },
+ "keywords": [
+  "multimetre",
+  "multimeter",
+  "avometre",
+  "ölçü aleti",
+  "voltmetre",
+  "ampermetre",
+  "ohmmetre",
+  "dmm"
+ ],
+ "referenceDesignatorPrefix": "MM",
+ "variant": {
+  "manufacturer": "generic",
+  "partNumber": "Arc Labs DMM-1 (genel el tipi multimetre)",
+  "package": "El tipi 84 × 164 × 37 mm"
+ },
+ "mounting": {
+  "type": "free",
+  "breadboardCompatible": false,
+  "pinPitchMm": null,
+  "rowSpacingMm": null,
+  "placement": {
+   "hosts": [
+    "workbench"
+   ],
+   "snap": "free",
+   "rotationStepDeg": 90,
+   "straddlesCentreChannel": false,
+   "notesTr": "Tezgâha yatık konur; girişlere 4 mm banana fişli kablolar takılır."
+  }
+ },
+ "physical": {
+  "units": "mm",
+  "frame": "right-handed, +Y up, seating plane Y = 0",
+  "boundingBox": {
+   "min": [
+    -42.0,
+    0.0,
+    -82.0
+   ],
+   "max": [
+    42.0,
+    47.62,
+    82.0
+   ]
+  },
+  "size": {
+   "x": 84.0,
+   "y": 47.62,
+   "z": 164.0
+  },
+  "nominalBody": {
+   "width": 84.0,
+   "height": 37.0,
+   "length": 164.0,
+   "socketSpacing": 24.0
+  },
+  "dimensionSource": "generic-nominal",
+  "dimensionVerification": "nominal-generic"
+ },
+ "pins": [
+  {
+   "id": "v",
+   "number": "VΩ",
+   "name": "VΩ",
+   "electricalType": "passive",
+   "displayName": {
+    "tr": "Gerilim / direnç girişi (VΩ)",
+    "en": "Voltage / resistance input (VΩ)"
+   },
+   "polarity": "positive",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "CP__v__main",
+     "position": [
+      24.0,
+      38.2,
+      62.0
+     ],
+     "direction": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "connector": "binding-post-4mm",
+     "contact": {
+      "shape": "round",
+      "sizeMm": [
+       4.0
+      ],
+      "lengthMm": 12.0
+     }
+    }
+   ]
+  },
+  {
+   "id": "com",
+   "number": "COM",
+   "name": "COM",
+   "electricalType": "passive",
+   "displayName": {
+    "tr": "Ortak uç (COM)",
+    "en": "Common (COM)"
+   },
+   "polarity": "negative",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "CP__com__main",
+     "position": [
+      0.0,
+      38.2,
+      62.0
+     ],
+     "direction": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "connector": "binding-post-4mm",
+     "contact": {
+      "shape": "round",
+      "sizeMm": [
+       4.0
+      ],
+      "lengthMm": 12.0
+     }
+    }
+   ]
+  },
+  {
+   "id": "a",
+   "number": "A",
+   "name": "A",
+   "electricalType": "passive",
+   "displayName": {
+    "tr": "Akım girişi (A)",
+    "en": "Current input (A)"
+   },
+   "polarity": "positive",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "CP__a__main",
+     "position": [
+      -24.0,
+      38.2,
+      62.0
+     ],
+     "direction": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "connector": "binding-post-4mm",
+     "contact": {
+      "shape": "round",
+      "sizeMm": [
+       4.0
+      ],
+      "lengthMm": 12.0
+     }
+    }
+   ]
+  }
+ ],
+ "internalConnections": [],
+ "electrical": {
+  "parameters": [
+   {
+    "id": "mode",
+    "name": {
+     "tr": "Ölçüm kipi",
+     "en": "Measurement mode"
+    },
+    "unit": null,
+    "unitSymbol": "",
+    "valueType": "enum",
+    "default": "dc-voltage",
+    "min": null,
+    "max": null,
+    "options": [
+     "off",
+     "dc-voltage",
+     "ac-voltage",
+     "dc-current",
+     "ac-current",
+     "resistance",
+     "continuity",
+     "diode",
+     "frequency"
+    ],
+    "kind": "configurable",
+    "source": "generic-default",
+    "editable": true,
+    "noteTr": "Seçici düğmenin konumu. Akım kiplerinde kırmızı prob A girişine takılır ve alet devreye seri bağlanır."
+   },
+   {
+    "id": "inputResistance",
+    "name": {
+     "tr": "Giriş direnci (gerilim kipleri)",
+     "en": "Input resistance (voltage modes)"
+    },
+    "unit": "ohm",
+    "unitSymbol": "Ω",
+    "valueType": "number",
+    "default": 10000000.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "generic-default",
+    "editable": false,
+    "noteTr": null
+   },
+   {
+    "id": "shuntResistance",
+    "name": {
+     "tr": "Akım şöntü direnci",
+     "en": "Current shunt resistance"
+    },
+    "unit": "ohm",
+    "unitSymbol": "Ω",
+    "valueType": "number",
+    "default": 0.1,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "generic-default",
+    "editable": false,
+    "noteTr": null
+   },
+   {
+    "id": "maxCurrent",
+    "name": {
+     "tr": "Azami ölçüm akımı",
+     "en": "Maximum measured current"
+    },
+    "unit": "A",
+    "unitSymbol": "A",
+    "valueType": "number",
+    "default": 10.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "rating",
+    "source": "generic-default",
+    "editable": false,
+    "noteTr": null
+   },
+   {
+    "id": "maxVoltage",
+    "name": {
+     "tr": "Azami giriş gerilimi",
+     "en": "Maximum input voltage"
+    },
+    "unit": "V",
+    "unitSymbol": "V",
+    "valueType": "number",
+    "default": 600.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "rating",
+    "source": "generic-default",
+    "editable": false,
+    "noteTr": null
+   }
+  ],
+  "simulation": {
+   "modelRef": "notreda.sim.instrument-multimeter",
+   "deviceHint": null,
+   "status": "reference-only"
+  }
+ },
+ "schematic": {
+  "symbolRef": "notreda.sym.multimeter",
+  "status": "reference-only"
+ },
+ "pcb": {
+  "footprintRef": null,
+  "kicadEquivalent": null,
+  "packageName": "El tipi 84 × 164 × 37 mm",
+  "footprintVerified": false,
+  "status": "not-applicable"
+ },
+ "assets": {
+  "model": "assets/models/instrument-multimeter.glb",
+  "thumbnail": "assets/thumbnails/instrument-multimeter.png",
+  "metadata": "assets/metadata/instrument-multimeter.json",
+  "blendSource": "blender/source/instrument-multimeter.blend"
+ },
+ "materials": [
+  "NL_bezel_black",
+  "NL_dyn_screen",
+  "NL_ink_laser",
+  "NL_ink_red",
+  "NL_ink_white",
+  "NL_metal_brass",
+  "NL_plastic_black",
+  "NL_plastic_dark_grey",
+  "NL_plastic_grey",
+  "NL_plastic_orange",
+  "NL_plastic_red"
+ ],
+ "dynamicMaterials": [
+  {
+   "material": "NL_dyn_screen",
+   "role": "display-surface",
+   "parameter": null
+  }
+ ],
+ "interactiveParts": [
+  {
+   "node": "PART__selector",
+   "kind": "rotary",
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "pivot": [
+    0.0,
+    36.0,
+    6.0
+   ],
+   "limits": [
+    120.0,
+    -120.0
+   ],
+   "parameter": "mode",
+   "noteTr": "Seçici düğme dokuz konumludur (30° aralıklı): KAPALI, DC gerilim, AC gerilim, DC akım, AC akım, direnç, süreklilik, diyot, frekans."
+  }
+ ],
+ "attachPoints": [],
+ "extensions": {
+  "display": {
+   "node": "PART__screen",
+   "type": "multimeter",
+   "activeAreaMm": [
+    58.0,
+    30.0
+   ],
+   "uv": "0..1 across the window, +U right, +V up",
+   "fields": [
+    "reading",
+    "unit",
+    "mode",
+    "overload",
+    "beep",
+    "warning"
+   ]
+  },
+  "instrument": {
+   "kind": "multimeter",
+   "socketSpacingMm": 24.0,
+   "controls": {
+    "selector": "PART__selector"
+   }
+  }
+ },
+ "modelStats": {
+  "triangles": 1659,
+  "vertices": 1752,
+  "meshes": 3,
+  "nodes": 7,
+  "instancedNodes": 0,
+  "materials": 11,
+  "textures": 0,
+  "glbBytes": 64920,
+  "generationSeconds": 0.0174,
+  "exportSeconds": 0.0294,
+  "thumbnailSeconds": 1.4296,
+  "usesGpuInstancing": false,
+  "glbVertices": 1800,
+  "glbDrawCalls": 14,
+  "worstAnchorDistanceMm": 1.9
+ },
+ "capabilities": {
+  "visualModel": "available",
+  "physicalMetadata": "validated",
+  "electricalPins": "validated",
+  "simulationModel": "reference-only",
+  "schematicSymbol": "reference-only",
+  "pcbFootprint": "not-applicable"
+ },
+ "validation": {
+  "status": "validated",
+  "pinMappingSource": "by-construction",
+  "checks": {
+   "requiredFields": {
+    "ok": true
+   },
+   "schemaVersion": {
+    "ok": true
+   },
+   "assetPathsPortable": {
+    "ok": true
+   },
+   "assetFilesExist": {
+    "ok": true
+   },
+   "thumbnail": {
+    "ok": true
+   },
+   "thumbnailMetadataFree": {
+    "ok": true
+   },
+   "blendSource": {
+    "ok": true
+   },
+   "pinDefinitions": {
+    "ok": true
+   },
+   "internalConnections": {
+    "ok": true
+   },
+   "electricalParameters": {
+    "ok": true
+   },
+   "materialsKnown": {
+    "ok": true
+   },
+   "glbContainer": {
+    "ok": true
+   },
+   "rootNode": {
+    "ok": true,
+    "detail": "scene roots: ['NL_ROOT__instrument-multimeter']"
+   },
+   "noTextures": {
+    "ok": true
+   },
+   "materialsMatch": {
+    "ok": true
+   },
+   "triangleCount": {
+    "ok": true
+   },
+   "unitScaleMetres": {
+    "ok": true,
+    "detail": "largest dimension 164.000 mm"
+   },
+   "boundingBox": {
+    "ok": true
+   },
+   "anchorPositions": {
+    "ok": true
+   },
+   "interactiveAndAttachNodes": {
+    "ok": true
+   },
+   "anchorGeometry": {
+    "ok": true
+   }
+  },
+  "validatedAt": "2026-12-10T06:24:15Z",
+  "validatorVersion": "1.0.0"
+ },
+ "notes": {
+  "tr": [
+   "Belirli bir markanın kopyası değildir; ölçüler bu sınıftaki el multimetreleri için nominaldir.",
+   "Ekran (PART__screen) 0..1 UV'lidir; seçici düğme (PART__selector) ayrı ve dönebilen bir düğümdür.",
+   "Kademe seçimi yoktur (otomatik kademe varsayılır); kapasite ve sıcaklık kipleri bulunmaz."
+  ]
+ },
+ "references": [
+  {
+   "title": "Hand-held digital multimeter - generic 3 1/2 digit class (dimensions nominal)",
+   "publisher": "generic",
+   "url": null,
+   "document": null,
+   "usedFor": [
+    "dimensions"
+   ],
+   "verification": "engineering-knowledge",
+   "accessed": "2026-12-02",
+   "redistributed": false
+  },
+  {
+   "title": "4 mm laboratory sockets and plugs (banana) - common laboratory practice",
+   "publisher": "generic",
+   "url": null,
+   "document": null,
+   "usedFor": [
+    "connector"
+   ],
+   "verification": "engineering-knowledge",
+   "accessed": "2026-12-02",
+   "redistributed": false
+  }
+ ],
+ "provenance": {
+  "geometry": "original-procedural",
+  "generator": "nlgen 1.0.0",
+  "template": "instruments.multimeter",
+  "blenderVersion": "5.3.1",
+  "generatedAt": "2026-12-10T06:23:57Z",
+  "thirdPartyAssets": [],
+  "license": "unassigned - pending NOTREDA Labs licensing decision"
+ }
+}

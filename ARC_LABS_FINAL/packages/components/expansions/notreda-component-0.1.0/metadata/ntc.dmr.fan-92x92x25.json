@@ -1,0 +1,297 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "ntc.dmr.fan-92x92x25",
+ "typeNumber": 1721,
+ "category": "display-motor-relay",
+ "classification": {
+  "contractCategory": "motors",
+  "group": {
+   "id": "fans",
+   "names": {
+    "tr": "Fanlar",
+    "en": "Fans"
+   }
+  }
+ },
+ "names": {
+  "tr": "92 × 92 × 25 mm fırçasız DC eksenel fan",
+  "en": "92 × 92 × 25 mm brushless DC axial fan"
+ },
+ "description": {
+  "tr": "92 × 92 × 25 mm fırçasız DC eksenel fan. Kılıf/yapı: Kare çerçeveli eksenel fan, 2 telli. Başlıca değerler: Anma gerilimi 12 V (5 V ve 24 V sürümleri de üretilir). Akım, devir ve hava debisi üretici ve modele göre değişir; kırmızı tel +, siyah tel −.",
+  "en": "92 × 92 × 25 mm brushless DC axial fan. Package: Axial fan 92x92x25 mm, 2 leads. Key values: Nominal voltage 12 V."
+ },
+ "keywords": [
+  "fan 92x92x25",
+  "axial fan 92x92x25 mm, 2 leads",
+  "çeşitli üreticiler",
+  "fan",
+  "fanlar"
+ ],
+ "referenceDesignatorPrefix": "M",
+ "variant": {
+  "package": "Axial fan 92x92x25 mm, 2 leads",
+  "manufacturer": "Çeşitli üreticiler",
+  "partNumber": "Fan 92x92x25"
+ },
+ "mounting": {
+  "type": "free",
+  "breadboardCompatible": false,
+  "pinPitchMm": null,
+  "rowSpacingMm": null,
+  "placement": {
+   "hosts": [
+    "bench"
+   ],
+   "snap": "none",
+   "rotationStepDeg": 90,
+   "straddlesCentreChannel": false,
+   "insertion": "downward-plugs",
+   "notesTr": null
+  }
+ },
+ "physical": {
+  "units": "mm",
+  "frame": "right-handed, +Y up, seating plane Y = 0",
+  "boundingBox": {
+   "min": [
+    -46.0,
+    0.0,
+    -46.0
+   ],
+   "max": [
+    79.0,
+    25.02,
+    46.0
+   ]
+  },
+  "size": {
+   "x": 125.0,
+   "y": 25.02,
+   "z": 92.0
+  },
+  "nominalBody": {
+   "length": 92.0,
+   "width": 92.0,
+   "height": 25.0,
+   "mounting_hole_pitch": 82.5
+  },
+  "dimensionSource": "nominal değerler; kaynak: üretici belgesi",
+  "dimensionVerification": "nominal-generic"
+ },
+ "pins": [
+  {
+   "id": "p1",
+   "number": "1",
+   "name": "+",
+   "displayName": {
+    "tr": "+",
+    "en": "+"
+   },
+   "electricalType": "power-in",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_000_1",
+     "position": [
+      79.0,
+      5.0,
+      43.0
+     ],
+     "direction": [
+      1.0,
+      0.0,
+      0.0
+     ],
+     "connector": "wire-tail",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p2",
+   "number": "2",
+   "name": "-",
+   "displayName": {
+    "tr": "-",
+    "en": "-"
+   },
+   "electricalType": "ground",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_001_2",
+     "position": [
+      79.0,
+      5.0,
+      41.6
+     ],
+     "direction": [
+      1.0,
+      0.0,
+      0.0
+     ],
+     "connector": "wire-tail",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [],
+      "lengthMm": null
+     }
+    }
+   ]
+  }
+ ],
+ "internalConnections": [],
+ "electrical": {
+  "parameters": [
+   {
+    "id": "v_nom",
+    "name": {
+     "tr": "Anma gerilimi",
+     "en": "Nominal voltage"
+    },
+    "unit": "V",
+    "unitSymbol": "V",
+    "valueType": "number",
+    "default": 12.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": "5 V ve 24 V sürümleri de üretilir"
+   }
+  ],
+  "simulation": {
+   "modelRef": null,
+   "deviceHint": null,
+   "status": "not-available"
+  }
+ },
+ "schematic": {
+  "symbolRef": null,
+  "status": "generated-block"
+ },
+ "pcb": {
+  "footprintRef": "pinheader_1x02",
+  "kicadEquivalent": null,
+  "packageName": "Axial fan 92x92x25 mm, 2 leads",
+  "footprintVerified": false,
+  "status": "available"
+ },
+ "assets": {
+  "model": "models/ntc.dmr.fan-92x92x25.glb",
+  "thumbnail": "thumbnails/ntc.dmr.fan-92x92x25.webp",
+  "metadata": "metadata/ntc.dmr.fan-92x92x25.json",
+  "blendSource": ""
+ },
+ "materials": [
+  "plastic_black",
+  "hole_dark",
+  "sticker_silver",
+  "plastic_dark",
+  "wire_red",
+  "pin_tin",
+  "wire_black"
+ ],
+ "dynamicMaterials": [],
+ "interactiveParts": [],
+ "attachPoints": [],
+ "extensions": {
+  "source": {
+   "package": "notreda-labs-yeni-bilesenler-0.1.0-20261203",
+   "libraryVersion": "0.1.0",
+   "category": "display_motor_relay",
+   "subcategory": "fan",
+   "family": "Fan 92x92x25",
+   "geometryId": "g59ceb41d9e1f0ad4",
+   "template": "fan_axial",
+   "technicalVerification": "pending_review"
+  }
+ },
+ "modelStats": {
+  "triangles": 658,
+  "vertices": 868,
+  "meshes": 1,
+  "nodes": 3,
+  "instancedNodes": 0,
+  "materials": 7,
+  "textures": 0,
+  "glbBytes": 31008,
+  "generationSeconds": 0,
+  "exportSeconds": 0,
+  "thumbnailSeconds": 0,
+  "usesGpuInstancing": false,
+  "glbDrawCalls": 7
+ },
+ "capabilities": {
+  "visualModel": "available",
+  "physicalMetadata": "validated",
+  "electricalPins": "requires-validation",
+  "simulationModel": "not-applicable",
+  "schematicSymbol": "not-available",
+  "pcbFootprint": "available"
+ },
+ "validation": {
+  "status": "validated",
+  "pinMappingSource": "requires-validation",
+  "checks": {
+   "sourceGeometryValidation": {
+    "ok": true,
+    "detail": "automatic geometry validation of the source package"
+   },
+   "anchorPositions": {
+    "ok": true,
+    "detail": "every pin anchor of the GLB within 0.02 mm of the metadata position"
+   },
+   "glbContainer": {
+    "ok": true
+   },
+   "noTextures": {
+    "ok": true
+   }
+  },
+  "validatedAt": "2026-12-02T23:40:42Z",
+  "validatorVersion": "import_expansion 1.0.0"
+ },
+ "notes": {
+  "tr": [
+   "Teknik veriler (pin adları, anma değerleri, ölçüler) atıf yapılan belgelere dayanılarak derlenmiştir; üretici belgesiyle karşılaştırılarak doğrulanmamıştır."
+  ]
+ },
+ "references": [
+  {
+   "title": "Brushless DC axial fan 92x92x25 mm data sheet",
+   "publisher": "Çeşitli üreticiler",
+   "url": null,
+   "document": null,
+   "usedFor": [
+    "pinout",
+    "ratings",
+    "package"
+   ],
+   "verification": "engineering-knowledge",
+   "accessed": "",
+   "redistributed": false
+  }
+ ],
+ "provenance": {
+  "geometry": "Bu proje için üretilmiş özgün parametrik model (şablon: fan_axial)",
+  "data": "Belirtilen üretici belgeleri ve standartlardan yapay zekâ destekli derleme",
+  "authoring": "ai_assisted",
+  "generator": "notreda_gen",
+  "sourcePackage": "notreda-labs-yeni-bilesenler-0.1.0-20261203",
+  "license": {
+   "model_3d": "Özgün geometri; üçüncü taraf CAD verisi kullanılmamıştır. Hak sahibi: proje sahibi.",
+   "metadata": "Olgusal teknik veriler; atıf yapılan belgeler yayıncılarına aittir.",
+   "generator": "GPL-3.0-or-later (Blender bpy betikleri)",
+   "trademarks": "Üretici adları ve parça numaraları yalnızca tanımlama amacıyla kullanılır."
+  },
+  "thirdPartyAssets": []
+ }
+}

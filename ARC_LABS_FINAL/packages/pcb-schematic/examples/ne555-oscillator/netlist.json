@@ -1,0 +1,458 @@
+{
+  "schemaVersion": "1.0.0",
+  "format": "notreda-netlist",
+  "purpose": "full",
+  "projectId": "ne555_project1",
+  "projectName": "NE555 Osilatör",
+  "components": [
+    {
+      "id": "ne555_cmp5",
+      "reference": "C1",
+      "value": "10u",
+      "definitionId": "capacitor_polarized",
+      "category": "passive",
+      "role": "part",
+      "footprintId": "cp_radial_d5_p2",
+      "parameters": {
+        "capacitance": 0.000009999999999999999
+      },
+      "pins": [
+        {
+          "pinId": "1",
+          "name": "+",
+          "number": "1",
+          "electricalType": "passive",
+          "netId": "ne555_net3"
+        },
+        {
+          "pinId": "2",
+          "name": "-",
+          "number": "2",
+          "electricalType": "passive",
+          "netId": "ne555_net7"
+        }
+      ]
+    },
+    {
+      "id": "ne555_cmp6",
+      "reference": "C2",
+      "value": "10n",
+      "definitionId": "capacitor",
+      "category": "passive",
+      "role": "part",
+      "footprintId": "c_disc_p5.08",
+      "parameters": {
+        "capacitance": 1e-8
+      },
+      "pins": [
+        {
+          "pinId": "1",
+          "name": "1",
+          "number": "1",
+          "electricalType": "passive",
+          "netId": "ne555_net4"
+        },
+        {
+          "pinId": "2",
+          "name": "2",
+          "number": "2",
+          "electricalType": "passive",
+          "netId": "ne555_net7"
+        }
+      ]
+    },
+    {
+      "id": "ne555_cmp8",
+      "reference": "D1",
+      "value": "Kırmızı",
+      "definitionId": "led",
+      "category": "diode",
+      "role": "part",
+      "footprintId": "led_5mm",
+      "parameters": {
+        "color": "red",
+        "forwardVoltage": 2
+      },
+      "pins": [
+        {
+          "pinId": "A",
+          "name": "A",
+          "number": "2",
+          "electricalType": "passive",
+          "netId": "ne555_net6"
+        },
+        {
+          "pinId": "K",
+          "name": "K",
+          "number": "1",
+          "electricalType": "passive",
+          "netId": "ne555_net7"
+        }
+      ]
+    },
+    {
+      "id": "ne555_cmp1",
+      "reference": "J1",
+      "value": "5V GİRİŞ",
+      "definitionId": "screw_terminal_2",
+      "category": "connector",
+      "role": "part",
+      "footprintId": "screw_terminal_1x02_p5.08",
+      "parameters": {},
+      "pins": [
+        {
+          "pinId": "1",
+          "name": "1",
+          "number": "1",
+          "electricalType": "passive",
+          "netId": "ne555_net1"
+        },
+        {
+          "pinId": "2",
+          "name": "2",
+          "number": "2",
+          "electricalType": "passive",
+          "netId": "ne555_net7"
+        }
+      ]
+    },
+    {
+      "id": "ne555_cmp3",
+      "reference": "R1",
+      "value": "1k",
+      "definitionId": "resistor",
+      "category": "passive",
+      "role": "part",
+      "footprintId": "r_axial_p10.16",
+      "parameters": {
+        "resistance": 1000
+      },
+      "pins": [
+        {
+          "pinId": "1",
+          "name": "1",
+          "number": "1",
+          "electricalType": "passive",
+          "netId": "ne555_net1"
+        },
+        {
+          "pinId": "2",
+          "name": "2",
+          "number": "2",
+          "electricalType": "passive",
+          "netId": "ne555_net2"
+        }
+      ]
+    },
+    {
+      "id": "ne555_cmp4",
+      "reference": "R2",
+      "value": "47k",
+      "definitionId": "resistor",
+      "category": "passive",
+      "role": "part",
+      "footprintId": "r_axial_p10.16",
+      "parameters": {
+        "resistance": 47000
+      },
+      "pins": [
+        {
+          "pinId": "1",
+          "name": "1",
+          "number": "1",
+          "electricalType": "passive",
+          "netId": "ne555_net2"
+        },
+        {
+          "pinId": "2",
+          "name": "2",
+          "number": "2",
+          "electricalType": "passive",
+          "netId": "ne555_net3"
+        }
+      ]
+    },
+    {
+      "id": "ne555_cmp7",
+      "reference": "R3",
+      "value": "330",
+      "definitionId": "resistor",
+      "category": "passive",
+      "role": "part",
+      "footprintId": "r_axial_p10.16",
+      "parameters": {
+        "resistance": 330
+      },
+      "pins": [
+        {
+          "pinId": "1",
+          "name": "1",
+          "number": "1",
+          "electricalType": "passive",
+          "netId": "ne555_net5"
+        },
+        {
+          "pinId": "2",
+          "name": "2",
+          "number": "2",
+          "electricalType": "passive",
+          "netId": "ne555_net6"
+        }
+      ]
+    },
+    {
+      "id": "ne555_cmp2",
+      "reference": "U1",
+      "value": "NE555",
+      "definitionId": "ne555",
+      "category": "timer",
+      "role": "part",
+      "footprintId": "dip8",
+      "parameters": {},
+      "pins": [
+        {
+          "pinId": "TRIG",
+          "name": "TRIG",
+          "number": "2",
+          "electricalType": "input",
+          "netId": "ne555_net3"
+        },
+        {
+          "pinId": "THR",
+          "name": "THR",
+          "number": "6",
+          "electricalType": "input",
+          "netId": "ne555_net3"
+        },
+        {
+          "pinId": "RESET",
+          "name": "RESET",
+          "number": "4",
+          "electricalType": "input",
+          "netId": "ne555_net1"
+        },
+        {
+          "pinId": "CTRL",
+          "name": "CTRL",
+          "number": "5",
+          "electricalType": "input",
+          "netId": "ne555_net4"
+        },
+        {
+          "pinId": "OUT",
+          "name": "OUT",
+          "number": "3",
+          "electricalType": "output",
+          "netId": "ne555_net5"
+        },
+        {
+          "pinId": "DIS",
+          "name": "DIS",
+          "number": "7",
+          "electricalType": "open_collector",
+          "netId": "ne555_net2"
+        },
+        {
+          "pinId": "VCC",
+          "name": "VCC",
+          "number": "8",
+          "electricalType": "power_in",
+          "netId": "ne555_net1"
+        },
+        {
+          "pinId": "GND",
+          "name": "GND",
+          "number": "1",
+          "electricalType": "power_in",
+          "netId": "ne555_net7"
+        }
+      ]
+    }
+  ],
+  "nets": [
+    {
+      "id": "ne555_net1",
+      "name": "+5V",
+      "kind": "power",
+      "nodes": [
+        {
+          "componentId": "ne555_cmp1",
+          "reference": "J1",
+          "pinId": "1",
+          "pinNumber": "1"
+        },
+        {
+          "componentId": "ne555_cmp3",
+          "reference": "R1",
+          "pinId": "1",
+          "pinNumber": "1"
+        },
+        {
+          "componentId": "ne555_cmp2",
+          "reference": "U1",
+          "pinId": "RESET",
+          "pinNumber": "4"
+        },
+        {
+          "componentId": "ne555_cmp2",
+          "reference": "U1",
+          "pinId": "VCC",
+          "pinNumber": "8"
+        }
+      ]
+    },
+    {
+      "id": "ne555_net7",
+      "name": "GND",
+      "kind": "ground",
+      "nodes": [
+        {
+          "componentId": "ne555_cmp5",
+          "reference": "C1",
+          "pinId": "2",
+          "pinNumber": "2"
+        },
+        {
+          "componentId": "ne555_cmp6",
+          "reference": "C2",
+          "pinId": "2",
+          "pinNumber": "2"
+        },
+        {
+          "componentId": "ne555_cmp8",
+          "reference": "D1",
+          "pinId": "K",
+          "pinNumber": "1"
+        },
+        {
+          "componentId": "ne555_cmp1",
+          "reference": "J1",
+          "pinId": "2",
+          "pinNumber": "2"
+        },
+        {
+          "componentId": "ne555_cmp2",
+          "reference": "U1",
+          "pinId": "GND",
+          "pinNumber": "1"
+        }
+      ]
+    },
+    {
+      "id": "ne555_net2",
+      "name": "N$1",
+      "kind": "signal",
+      "nodes": [
+        {
+          "componentId": "ne555_cmp3",
+          "reference": "R1",
+          "pinId": "2",
+          "pinNumber": "2"
+        },
+        {
+          "componentId": "ne555_cmp4",
+          "reference": "R2",
+          "pinId": "1",
+          "pinNumber": "1"
+        },
+        {
+          "componentId": "ne555_cmp2",
+          "reference": "U1",
+          "pinId": "DIS",
+          "pinNumber": "7"
+        }
+      ]
+    },
+    {
+      "id": "ne555_net4",
+      "name": "N$3",
+      "kind": "signal",
+      "nodes": [
+        {
+          "componentId": "ne555_cmp6",
+          "reference": "C2",
+          "pinId": "1",
+          "pinNumber": "1"
+        },
+        {
+          "componentId": "ne555_cmp2",
+          "reference": "U1",
+          "pinId": "CTRL",
+          "pinNumber": "5"
+        }
+      ]
+    },
+    {
+      "id": "ne555_net6",
+      "name": "N$5",
+      "kind": "signal",
+      "nodes": [
+        {
+          "componentId": "ne555_cmp8",
+          "reference": "D1",
+          "pinId": "A",
+          "pinNumber": "2"
+        },
+        {
+          "componentId": "ne555_cmp7",
+          "reference": "R3",
+          "pinId": "2",
+          "pinNumber": "2"
+        }
+      ]
+    },
+    {
+      "id": "ne555_net3",
+      "name": "OSC",
+      "kind": "signal",
+      "nodes": [
+        {
+          "componentId": "ne555_cmp5",
+          "reference": "C1",
+          "pinId": "1",
+          "pinNumber": "1"
+        },
+        {
+          "componentId": "ne555_cmp4",
+          "reference": "R2",
+          "pinId": "2",
+          "pinNumber": "2"
+        },
+        {
+          "componentId": "ne555_cmp2",
+          "reference": "U1",
+          "pinId": "THR",
+          "pinNumber": "6"
+        },
+        {
+          "componentId": "ne555_cmp2",
+          "reference": "U1",
+          "pinId": "TRIG",
+          "pinNumber": "2"
+        }
+      ]
+    },
+    {
+      "id": "ne555_net5",
+      "name": "OUT",
+      "kind": "signal",
+      "nodes": [
+        {
+          "componentId": "ne555_cmp7",
+          "reference": "R3",
+          "pinId": "1",
+          "pinNumber": "1"
+        },
+        {
+          "componentId": "ne555_cmp2",
+          "reference": "U1",
+          "pinId": "OUT",
+          "pinNumber": "3"
+        }
+      ]
+    }
+  ],
+  "unconnectedPins": [],
+  "groundNetId": "ne555_net7",
+  "excluded": []
+}

@@ -1,0 +1,398 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "resistor-axial",
+ "typeNumber": 1,
+ "category": "passive",
+ "names": {
+  "tr": "Eksenel Direnç (THT, 1/4 W)",
+  "en": "Axial Through-Hole Resistor (1/4 W)"
+ },
+ "description": {
+  "tr": "Dört renk bantlı 1/4 W eksenel film direnç. Gövde 6,3 × 2,4 mm, bacak çapı 0,55 mm; breadboard'a 10,16 mm (4 delik) aralıkla yerleşir. Renk bantları direnç değerine göre güncellenir."
+ },
+ "keywords": [
+  "direnç",
+  "resistor",
+  "ohm",
+  "rezistans",
+  "tht"
+ ],
+ "referenceDesignatorPrefix": "R",
+ "variant": {
+  "manufacturer": "Yageo",
+  "partNumber": "CFR-25 / MFR-25 serisi",
+  "package": "Axial DIN 0207"
+ },
+ "mounting": {
+  "type": "tht",
+  "breadboardCompatible": true,
+  "pinPitchMm": 10.16,
+  "rowSpacingMm": null,
+  "placement": {
+   "hosts": [
+    "breadboard",
+    "pcb"
+   ],
+   "snap": "breadboard-grid",
+   "rotationStepDeg": 90,
+   "straddlesCentreChannel": false,
+   "notesTr": "Bacaklar 2,54 mm ızgaraya oturur; breadboard'da iki ucu farklı şeritlere gelmelidir."
+  }
+ },
+ "physical": {
+  "units": "mm",
+  "frame": "right-handed, +Y up, seating plane Y = 0",
+  "boundingBox": {
+   "min": [
+    -5.355,
+    -5.0,
+    -1.1699
+   ],
+   "max": [
+    5.355,
+    2.65,
+    1.1699
+   ]
+  },
+  "size": {
+   "x": 10.71,
+   "y": 7.65,
+   "z": 2.3398
+  },
+  "nominalBody": {
+   "length": 6.3,
+   "diameter": 2.4,
+   "leadDiameter": 0.55
+  },
+  "dimensionSource": "manufacturer-datasheet",
+  "dimensionVerification": "web-crosscheck"
+ },
+ "pins": [
+  {
+   "id": "1",
+   "number": "1",
+   "name": "1",
+   "electricalType": "passive",
+   "displayName": {
+    "tr": "Uç 1",
+    "en": "Terminal 1"
+   },
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "CP__1__main",
+     "position": [
+      -5.08,
+      0.0,
+      0.0
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "tht-lead",
+     "contact": {
+      "shape": "round",
+      "sizeMm": [
+       0.55
+      ],
+      "lengthMm": 5.0
+     }
+    }
+   ]
+  },
+  {
+   "id": "2",
+   "number": "2",
+   "name": "2",
+   "electricalType": "passive",
+   "displayName": {
+    "tr": "Uç 2",
+    "en": "Terminal 2"
+   },
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "CP__2__main",
+     "position": [
+      5.08,
+      0.0,
+      0.0
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "tht-lead",
+     "contact": {
+      "shape": "round",
+      "sizeMm": [
+       0.55
+      ],
+      "lengthMm": 5.0
+     }
+    }
+   ]
+  }
+ ],
+ "internalConnections": [],
+ "electrical": {
+  "parameters": [
+   {
+    "id": "resistance",
+    "name": {
+     "tr": "Direnç",
+     "en": "Resistance"
+    },
+    "unit": "ohm",
+    "unitSymbol": "Ω",
+    "valueType": "number",
+    "default": 1000.0,
+    "min": 0.1,
+    "max": 10000000.0,
+    "options": null,
+    "kind": "configurable",
+    "source": "generic-default",
+    "editable": true,
+    "noteTr": null
+   },
+   {
+    "id": "tolerance",
+    "name": {
+     "tr": "Tolerans",
+     "en": "Tolerance"
+    },
+    "unit": "percent",
+    "unitSymbol": "%",
+    "valueType": "number",
+    "default": 5.0,
+    "min": 0.05,
+    "max": 20.0,
+    "options": null,
+    "kind": "configurable",
+    "source": "generic-default",
+    "editable": true,
+    "noteTr": null
+   },
+   {
+    "id": "powerRating",
+    "name": {
+     "tr": "Güç sınırı",
+     "en": "Power rating"
+    },
+    "unit": "W",
+    "unitSymbol": "W",
+    "valueType": "number",
+    "default": 0.25,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "rating",
+    "source": "manufacturer-spec",
+    "editable": false,
+    "noteTr": null
+   },
+   {
+    "id": "maxVoltage",
+    "name": {
+     "tr": "Azami çalışma gerilimi",
+     "en": "Maximum working voltage"
+    },
+    "unit": "V",
+    "unitSymbol": "V",
+    "valueType": "number",
+    "default": 250.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "rating",
+    "source": "generic-default",
+    "editable": false,
+    "noteTr": "Seri tipik değeri; üretici kataloğundan doğrulanmalıdır."
+   }
+  ],
+  "simulation": {
+   "modelRef": "notreda.sim.resistor",
+   "deviceHint": null,
+   "status": "reference-only"
+  }
+ },
+ "schematic": {
+  "symbolRef": "notreda.sym.resistor",
+  "status": "reference-only"
+ },
+ "pcb": {
+  "footprintRef": "notreda.fp.R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal",
+  "kicadEquivalent": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal",
+  "packageName": "Axial DIN 0207",
+  "footprintVerified": false,
+  "status": "reference-only"
+ },
+ "assets": {
+  "model": "assets/models/resistor-axial.glb",
+  "thumbnail": "assets/thumbnails/resistor-axial.png",
+  "metadata": "assets/metadata/resistor-axial.json",
+  "blendSource": "blender/source/resistor-axial.blend"
+ },
+ "materials": [
+  "NL_coat_resistor_beige",
+  "NL_dyn_band_1",
+  "NL_dyn_band_2",
+  "NL_dyn_band_3",
+  "NL_dyn_band_tolerance",
+  "NL_metal_tin"
+ ],
+ "dynamicMaterials": [
+  {
+   "material": "NL_dyn_band_1",
+   "role": "value-colour-band",
+   "parameter": "resistance"
+  },
+  {
+   "material": "NL_dyn_band_2",
+   "role": "value-colour-band",
+   "parameter": "resistance"
+  },
+  {
+   "material": "NL_dyn_band_3",
+   "role": "value-colour-band",
+   "parameter": "resistance"
+  },
+  {
+   "material": "NL_dyn_band_tolerance",
+   "role": "value-colour-band",
+   "parameter": "resistance"
+  }
+ ],
+ "interactiveParts": [],
+ "attachPoints": [],
+ "extensions": {},
+ "modelStats": {
+  "triangles": 472,
+  "vertices": 330,
+  "meshes": 1,
+  "nodes": 4,
+  "instancedNodes": 0,
+  "materials": 6,
+  "textures": 0,
+  "glbBytes": 15504,
+  "generationSeconds": 0.1541,
+  "exportSeconds": 1.4726,
+  "thumbnailSeconds": 2.8933,
+  "usesGpuInstancing": false,
+  "glbVertices": 330,
+  "glbDrawCalls": 6,
+  "worstAnchorDistanceMm": 0.2373
+ },
+ "capabilities": {
+  "visualModel": "available",
+  "physicalMetadata": "validated",
+  "electricalPins": "validated",
+  "simulationModel": "reference-only",
+  "schematicSymbol": "reference-only",
+  "pcbFootprint": "reference-only"
+ },
+ "validation": {
+  "status": "validated",
+  "pinMappingSource": "by-construction",
+  "checks": {
+   "requiredFields": {
+    "ok": true
+   },
+   "schemaVersion": {
+    "ok": true
+   },
+   "assetPathsPortable": {
+    "ok": true
+   },
+   "assetFilesExist": {
+    "ok": true
+   },
+   "thumbnail": {
+    "ok": true
+   },
+   "thumbnailMetadataFree": {
+    "ok": true
+   },
+   "blendSource": {
+    "ok": true
+   },
+   "pinDefinitions": {
+    "ok": true
+   },
+   "internalConnections": {
+    "ok": true
+   },
+   "electricalParameters": {
+    "ok": true
+   },
+   "materialsKnown": {
+    "ok": true
+   },
+   "glbContainer": {
+    "ok": true
+   },
+   "rootNode": {
+    "ok": true,
+    "detail": "scene roots: ['NL_ROOT__resistor-axial']"
+   },
+   "noTextures": {
+    "ok": true
+   },
+   "materialsMatch": {
+    "ok": true
+   },
+   "triangleCount": {
+    "ok": true
+   },
+   "unitScaleMetres": {
+    "ok": true,
+    "detail": "largest dimension 10.710 mm"
+   },
+   "boundingBox": {
+    "ok": true
+   },
+   "anchorPositions": {
+    "ok": true
+   },
+   "interactiveAndAttachNodes": {
+    "ok": true
+   },
+   "anchorGeometry": {
+    "ok": true
+   }
+  },
+  "validatedAt": "2026-12-10T06:24:15Z",
+  "validatorVersion": "1.0.0"
+ },
+ "notes": {
+  "tr": [
+   "Renk bantları NL_dyn_band_* malzemeleridir; resistorColorBands() yardımcı işlevi ile boyanır."
+  ]
+ },
+ "references": [
+  {
+   "title": "CFR / MFR series axial leaded film resistors",
+   "publisher": "Yageo",
+   "url": "https://www.yageo.com",
+   "document": null,
+   "usedFor": [
+    "dimensions"
+   ],
+   "verification": "web-crosscheck",
+   "accessed": "2026-12-02",
+   "redistributed": false
+  }
+ ],
+ "provenance": {
+  "geometry": "original-procedural",
+  "generator": "nlgen 1.0.0",
+  "template": "leaded.axial",
+  "blenderVersion": "5.3.0",
+  "generatedAt": "2026-12-02T13:10:11Z",
+  "thirdPartyAssets": [],
+  "license": "unassigned - pending NOTREDA Labs licensing decision"
+ }
+}

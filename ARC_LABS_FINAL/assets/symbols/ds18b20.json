@@ -1,0 +1,78 @@
+{
+  "id": "ds18b20",
+  "componentDefinitionId": "ds18b20",
+  "name": {
+    "tr": "DS18B20 Sıcaklık Sensörü",
+    "en": "DS18B20 Temperature Sensor"
+  },
+  "category": "sensor",
+  "referencePrefix": "U",
+  "units": [
+    {
+      "name": "",
+      "graphics": [
+        {
+          "type": "rect",
+          "x": -7.5,
+          "y": -5,
+          "width": 15,
+          "height": 10,
+          "fill": "body"
+        },
+        {
+          "type": "text",
+          "x": 0,
+          "y": 0,
+          "text": "DS18B20",
+          "size": 1.8,
+          "anchor": "middle"
+        }
+      ],
+      "pins": [
+        {
+          "id": "DQ",
+          "name": "DQ",
+          "number": "2",
+          "x": -12.5,
+          "y": 0,
+          "side": "left",
+          "length": 5,
+          "electricalType": "bidirectional"
+        },
+        {
+          "id": "VDD",
+          "name": "VDD",
+          "number": "3",
+          "x": 0,
+          "y": -10,
+          "side": "up",
+          "length": 5,
+          "electricalType": "power_in"
+        },
+        {
+          "id": "GND",
+          "name": "GND",
+          "number": "1",
+          "x": 0,
+          "y": 10,
+          "side": "down",
+          "length": 5,
+          "electricalType": "power_in"
+        }
+      ]
+    }
+  ],
+  "parameters": [],
+  "defaultValue": "DS18B20",
+  "keywords": [
+    "sıcaklık",
+    "ds18b20",
+    "1-wire",
+    "sensör"
+  ],
+  "verification": {
+    "status": "unverified",
+    "sources": [],
+    "note": "TO-92 pin order GND / DQ / VDD entered from the datasheet by memory."
+  }
+}

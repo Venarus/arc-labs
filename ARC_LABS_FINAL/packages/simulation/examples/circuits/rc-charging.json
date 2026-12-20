@@ -1,0 +1,199 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "rc-charging",
+  "title": "RC yükleme devresi",
+  "description": "5 V basamak, R = 10 kΩ, C = 100 nF (τ = 1 ms). Kondansatör başlangıçta boş.",
+  "category": "transient",
+  "project": {
+    "schemaVersion": "1.0.0",
+    "id": "ex-rc-charging",
+    "name": "RC yükleme devresi",
+    "revision": 1,
+    "components": [
+      {
+        "id": "V1",
+        "definitionId": "dc-voltage-source",
+        "reference": "V1",
+        "parameters": {
+          "voltage": 5
+        }
+      },
+      {
+        "id": "R1",
+        "definitionId": "resistor",
+        "reference": "R1",
+        "parameters": {
+          "resistance": 10000
+        }
+      },
+      {
+        "id": "C1",
+        "definitionId": "capacitor",
+        "reference": "C1",
+        "parameters": {
+          "capacitance": 1e-7,
+          "initialVoltage": 0
+        }
+      },
+      {
+        "id": "GND",
+        "definitionId": "ground",
+        "reference": "GND",
+        "parameters": {}
+      }
+    ],
+    "nets": [
+      {
+        "id": "in",
+        "pins": [
+          {
+            "componentId": "V1",
+            "pinId": "pos"
+          },
+          {
+            "componentId": "R1",
+            "pinId": "a"
+          }
+        ]
+      },
+      {
+        "id": "out",
+        "pins": [
+          {
+            "componentId": "R1",
+            "pinId": "b"
+          },
+          {
+            "componentId": "C1",
+            "pinId": "pos"
+          }
+        ]
+      },
+      {
+        "id": "gnd",
+        "pins": [
+          {
+            "componentId": "GND",
+            "pinId": "gnd"
+          },
+          {
+            "componentId": "V1",
+            "pinId": "neg"
+          },
+          {
+            "componentId": "C1",
+            "pinId": "neg"
+          }
+        ],
+        "role": "ground"
+      }
+    ],
+    "wires": [],
+    "schematic": null,
+    "pcb": null,
+    "settings": {}
+  },
+  "request": {
+    "schemaVersion": "1.0.0",
+    "analysis": {
+      "type": "transient",
+      "stopTime": 0.006,
+      "maxStep": 0.000005,
+      "startMode": "initial-conditions"
+    },
+    "probes": [
+      {
+        "kind": "node-voltage",
+        "nodeId": "out",
+        "id": "vc"
+      }
+    ]
+  },
+  "expected": [
+    {
+      "name": "Bir zaman sabiti sonunda kondansatör gerilimi (τ = 1 ms)",
+      "unit": "V",
+      "value": 3.1606027941427883,
+      "source": "V·(1 − e⁻¹) ≈ %63,2",
+      "tolerance": 0.0001,
+      "toleranceKind": "relative"
+    },
+    {
+      "name": "t = τ anında son değere oran",
+      "unit": "",
+      "value": 0.6321205588285577,
+      "source": "1 − e⁻¹ = 0,6321",
+      "tolerance": 0.0001,
+      "toleranceKind": "relative"
+    },
+    {
+      "name": "t = 3τ anında gerilim",
+      "unit": "V",
+      "value": 4.75106465816068,
+      "source": "V·(1 − e⁻³)",
+      "tolerance": 0.0001,
+      "toleranceKind": "relative"
+    },
+    {
+      "name": "t = 5τ anında gerilim",
+      "unit": "V",
+      "value": 4.966310265004573,
+      "source": "V·(1 − e⁻⁵)",
+      "tolerance": 0.0001,
+      "toleranceKind": "relative"
+    }
+  ],
+  "actual": {
+    "status": "completed",
+    "analysis": "transient",
+    "simulationTime": 0.006,
+    "checks": [
+      {
+        "name": "Bir zaman sabiti sonunda kondansatör gerilimi (τ = 1 ms)",
+        "value": 3.1606061140088206,
+        "absoluteError": 0.0000033198660323030538,
+        "relativeError": 0.0000010503901466060243,
+        "passed": true
+      },
+      {
+        "name": "t = τ anında son değere oran",
+        "value": 0.6321212228017641,
+        "absoluteError": 6.639732064162018e-7,
+        "relativeError": 0.0000010503901465357705,
+        "passed": true
+      },
+      {
+        "name": "t = 3τ anında gerilim",
+        "value": 4.751066144685979,
+        "absoluteError": 0.0000014865252992990463,
+        "relativeError": 3.128825655415385e-7,
+        "passed": true
+      },
+      {
+        "name": "t = 5τ anında gerilim",
+        "value": 4.966310606557019,
+        "absoluteError": 3.4155244588163214e-7,
+        "relativeError": 6.877388396137945e-8,
+        "passed": true
+      }
+    ],
+    "convergence": {
+      "converged": true,
+      "method": "linear",
+      "solver": "dense",
+      "unknowns": 3,
+      "iterations": 2418,
+      "acceptedSteps": 1208,
+      "rejectedSteps": 0
+    },
+    "diagnostics": []
+  },
+  "validation": {
+    "status": "doğrulandı",
+    "passedChecks": 4,
+    "totalChecks": 4
+  },
+  "limitations": [
+    "İdeal kondansatör (ESR = 0, kaçak yok). Zaman adımı uyarlamalıdır; sonuç zaman tümlevleme hatası içerir (ölçülen hata raporlanır)."
+  ]
+}

@@ -1,0 +1,258 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "transistor-switch",
+  "title": "Transistörlü anahtar (NPN)",
+  "description": "2N2222 NPN transistör, RC = 1 kΩ (5 V), RB = 10 kΩ. Giriş gerilimi 0–5 V taranır: kesim → doyum.",
+  "category": "dc",
+  "project": {
+    "schemaVersion": "1.0.0",
+    "id": "ex-transistor-switch",
+    "name": "Transistörlü anahtar",
+    "revision": 1,
+    "components": [
+      {
+        "id": "VCC",
+        "definitionId": "dc-voltage-source",
+        "reference": "VCC",
+        "parameters": {
+          "voltage": 5
+        }
+      },
+      {
+        "id": "VIN",
+        "definitionId": "dc-voltage-source",
+        "reference": "VIN",
+        "parameters": {
+          "voltage": 5
+        }
+      },
+      {
+        "id": "RB",
+        "definitionId": "resistor",
+        "reference": "RB",
+        "parameters": {
+          "resistance": 10000
+        }
+      },
+      {
+        "id": "RC",
+        "definitionId": "resistor",
+        "reference": "RC",
+        "parameters": {
+          "resistance": 1000
+        }
+      },
+      {
+        "id": "Q1",
+        "definitionId": "bjt-npn",
+        "reference": "Q1",
+        "parameters": {
+          "preset": "2n2222"
+        }
+      },
+      {
+        "id": "GND",
+        "definitionId": "ground",
+        "reference": "GND",
+        "parameters": {}
+      }
+    ],
+    "nets": [
+      {
+        "id": "vcc",
+        "pins": [
+          {
+            "componentId": "VCC",
+            "pinId": "pos"
+          },
+          {
+            "componentId": "RC",
+            "pinId": "a"
+          }
+        ]
+      },
+      {
+        "id": "vin",
+        "pins": [
+          {
+            "componentId": "VIN",
+            "pinId": "pos"
+          },
+          {
+            "componentId": "RB",
+            "pinId": "a"
+          }
+        ]
+      },
+      {
+        "id": "base",
+        "pins": [
+          {
+            "componentId": "RB",
+            "pinId": "b"
+          },
+          {
+            "componentId": "Q1",
+            "pinId": "base"
+          }
+        ]
+      },
+      {
+        "id": "collector",
+        "pins": [
+          {
+            "componentId": "RC",
+            "pinId": "b"
+          },
+          {
+            "componentId": "Q1",
+            "pinId": "collector"
+          }
+        ]
+      },
+      {
+        "id": "gnd",
+        "pins": [
+          {
+            "componentId": "GND",
+            "pinId": "gnd"
+          },
+          {
+            "componentId": "VCC",
+            "pinId": "neg"
+          },
+          {
+            "componentId": "VIN",
+            "pinId": "neg"
+          },
+          {
+            "componentId": "Q1",
+            "pinId": "emitter"
+          }
+        ],
+        "role": "ground"
+      }
+    ],
+    "wires": [],
+    "schematic": null,
+    "pcb": null,
+    "settings": {}
+  },
+  "request": {
+    "schemaVersion": "1.0.0",
+    "analysis": {
+      "type": "dc-sweep",
+      "sourceComponentId": "VIN",
+      "start": 0,
+      "stop": 5,
+      "points": 51
+    },
+    "probes": [
+      {
+        "kind": "node-voltage",
+        "nodeId": "collector",
+        "id": "vc"
+      },
+      {
+        "kind": "component-current",
+        "componentId": "RC",
+        "pinId": "a",
+        "id": "ic"
+      },
+      {
+        "kind": "component-current",
+        "componentId": "RB",
+        "pinId": "a",
+        "id": "ib"
+      }
+    ]
+  },
+  "expected": [
+    {
+      "name": "Kesimde kolektör gerilimi (Vin = 0)",
+      "unit": "V",
+      "value": 5,
+      "source": "IC ≈ 0 → VC = VCC",
+      "tolerance": 0.000001,
+      "toleranceKind": "relative"
+    },
+    {
+      "name": "Doyumda kolektör gerilimi (Vin = 5 V)",
+      "unit": "V",
+      "value": 0.1,
+      "source": "el hesabı: VCE(sat) ≈ 0,05–0,2 V",
+      "tolerance": 0.1,
+      "toleranceKind": "absolute"
+    },
+    {
+      "name": "Doyumda kolektör akımı",
+      "unit": "A",
+      "value": 0.0049,
+      "source": "el hesabı: (VCC − VCE(sat))/RC ≈ 4,9 mA",
+      "tolerance": 0.03,
+      "toleranceKind": "relative"
+    },
+    {
+      "name": "Doyumda baz akımı",
+      "unit": "A",
+      "value": 0.00043,
+      "source": "el hesabı: (Vin − 0,7 V)/RB ≈ 0,43 mA",
+      "tolerance": 0.06,
+      "toleranceKind": "relative"
+    }
+  ],
+  "actual": {
+    "status": "completed",
+    "analysis": "dc-sweep",
+    "simulationTime": 0,
+    "checks": [
+      {
+        "name": "Kesimde kolektör gerilimi (Vin = 0)",
+        "value": 4.999999994987781,
+        "absoluteError": 5.01221908422167e-9,
+        "relativeError": 1.0024438168443338e-9,
+        "passed": true
+      },
+      {
+        "name": "Doyumda kolektör gerilimi (Vin = 5 V)",
+        "value": 0.04359514694529978,
+        "absoluteError": 0.05640485305470023,
+        "relativeError": 0.5640485305470022,
+        "passed": true
+      },
+      {
+        "name": "Doyumda kolektör akımı",
+        "value": 0.0049564048530547,
+        "absoluteError": 0.000056404853054700145,
+        "relativeError": 0.011511194500959214,
+        "passed": true
+      },
+      {
+        "name": "Doyumda baz akımı",
+        "value": 0.00042988950287077207,
+        "absoluteError": 1.104971292279172e-7,
+        "relativeError": 0.00025697006797190043,
+        "passed": true
+      }
+    ],
+    "convergence": {
+      "converged": true,
+      "method": "newton",
+      "solver": "dense",
+      "unknowns": 7,
+      "iterations": 233,
+      "acceptedSteps": null,
+      "rejectedSteps": null
+    },
+    "diagnostics": []
+  },
+  "validation": {
+    "status": "doğrulandı",
+    "passedChecks": 4,
+    "totalChecks": 4
+  },
+  "limitations": [
+    "Transistör Gummel–Poon (taşıma) modelidir; 2N2222 parametreleri tipik eğitim değerleridir, üretici onaylı değildir.",
+    "Beklenen değerler ders kitabı el hesabıdır (VBE ≈ 0,7 V, VCE(sat) ≈ 0,1 V); bu nedenle toleranslar geniştir. Modelin sayısal doğruluğu ngspice karşılaştırmasıyla ayrıca sınanır (ACCURACY_REPORT.md)."
+  ]
+}

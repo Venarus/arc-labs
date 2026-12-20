@@ -1,0 +1,1810 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:notreda:contract:1.0.0:bundle",
+  "title": "NOTREDA Labs shared data contract",
+  "description": "Contract version 1.0.0. Lengths in millimeters, angles in degrees, electrical quantities in SI units.",
+  "$defs": {
+    "Id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_][A-Za-z0-9_.-]{0,127}$",
+      "description": "Stable identifier."
+    },
+    "Vec2": {
+      "type": "object",
+      "properties": {
+        "x": {
+          "type": "number",
+          "minimum": -1000000,
+          "maximum": 1000000
+        },
+        "y": {
+          "type": "number",
+          "minimum": -1000000,
+          "maximum": 1000000
+        }
+      },
+      "required": [
+        "x",
+        "y"
+      ],
+      "additionalProperties": false
+    },
+    "Vec3": {
+      "type": "object",
+      "properties": {
+        "x": {
+          "type": "number",
+          "minimum": -1000000,
+          "maximum": 1000000
+        },
+        "y": {
+          "type": "number",
+          "minimum": -1000000,
+          "maximum": 1000000
+        },
+        "z": {
+          "type": "number",
+          "minimum": -1000000,
+          "maximum": 1000000
+        }
+      },
+      "required": [
+        "x",
+        "y",
+        "z"
+      ],
+      "additionalProperties": false
+    },
+    "Transform3D": {
+      "type": "object",
+      "description": "Position in millimeters, rotation in degrees (intrinsic Euler XYZ), optional unitless scale.",
+      "properties": {
+        "position": {
+          "$ref": "#/$defs/Vec3"
+        },
+        "rotation": {
+          "$ref": "#/$defs/Vec3"
+        },
+        "scale": {
+          "$ref": "#/$defs/Vec3"
+        }
+      },
+      "required": [
+        "position",
+        "rotation"
+      ],
+      "additionalProperties": false
+    },
+    "Extensions": {
+      "type": "object",
+      "description": "Module-owned JSON data keyed by owner namespace.",
+      "propertyNames": {
+        "type": "string",
+        "pattern": "^[@A-Za-z0-9_][A-Za-z0-9_./@-]{0,127}$"
+      }
+    },
+    "LocalizedText": {
+      "type": "object",
+      "properties": {
+        "tr": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2000
+        },
+        "en": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 2000
+        }
+      },
+      "required": [
+        "tr"
+      ],
+      "propertyNames": {
+        "type": "string",
+        "pattern": "^[a-z]{2}(-[A-Z]{2})?$"
+      },
+      "additionalProperties": {
+        "type": "string",
+        "minLength": 0,
+        "maxLength": 2000
+      }
+    },
+    "ParameterValue": {
+      "type": [
+        "number",
+        "string",
+        "boolean"
+      ]
+    },
+    "PinDefinition": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/Id"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "number": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 16
+        },
+        "electricalType": {
+          "enum": [
+            "passive",
+            "input",
+            "output",
+            "bidirectional",
+            "power-in",
+            "power-out",
+            "ground",
+            "open-collector",
+            "open-emitter",
+            "tri-state",
+            "analog",
+            "no-connect"
+          ]
+        },
+        "position": {
+          "$ref": "#/$defs/Vec3"
+        },
+        "direction": {
+          "$ref": "#/$defs/Vec3"
+        },
+        "description": {
+          "$ref": "#/$defs/LocalizedText"
+        },
+        "limits": {
+          "type": "object",
+          "properties": {
+            "maxVoltage": {
+              "type": "number"
+            },
+            "maxCurrent": {
+              "type": "number"
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "electricalType",
+        "position"
+      ],
+      "additionalProperties": false
+    },
+    "ParameterDefinition": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/Id"
+        },
+        "name": {
+          "$ref": "#/$defs/LocalizedText"
+        },
+        "kind": {
+          "enum": [
+            "number",
+            "integer",
+            "boolean",
+            "string",
+            "enum"
+          ]
+        },
+        "unit": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 16
+        },
+        "default": {
+          "$ref": "#/$defs/ParameterValue"
+        },
+        "min": {
+          "type": "number"
+        },
+        "max": {
+          "type": "number"
+        },
+        "options": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "value": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 64
+              },
+              "label": {
+                "$ref": "#/$defs/LocalizedText"
+              }
+            },
+            "required": [
+              "value",
+              "label"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 0,
+          "maxItems": 256
+        },
+        "description": {
+          "$ref": "#/$defs/LocalizedText"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "kind",
+        "default"
+      ],
+      "additionalProperties": false
+    },
+    "ComponentAssets": {
+      "type": "object",
+      "description": "Relative, portable asset paths.",
+      "properties": {
+        "model": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_][A-Za-z0-9_.-]*(/[A-Za-z0-9_][A-Za-z0-9_.-]*)*$",
+          "maxLength": 260
+        },
+        "thumbnail": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_][A-Za-z0-9_.-]*(/[A-Za-z0-9_][A-Za-z0-9_.-]*)*$",
+          "maxLength": 260
+        },
+        "symbol": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_][A-Za-z0-9_.-]*(/[A-Za-z0-9_][A-Za-z0-9_.-]*)*$",
+          "maxLength": 260
+        },
+        "footprint": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_][A-Za-z0-9_.-]*(/[A-Za-z0-9_][A-Za-z0-9_.-]*)*$",
+          "maxLength": 260
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "ComponentDefinition": {
+      "type": "object",
+      "properties": {
+        "schemaVersion": {
+          "const": "1.0.0"
+        },
+        "id": {
+          "$ref": "#/$defs/Id"
+        },
+        "version": {
+          "type": "string",
+          "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+(-[0-9A-Za-z.-]+)?(\\+[0-9A-Za-z.-]+)?$"
+        },
+        "name": {
+          "$ref": "#/$defs/LocalizedText"
+        },
+        "description": {
+          "$ref": "#/$defs/LocalizedText"
+        },
+        "category": {
+          "enum": [
+            "basic",
+            "resistors",
+            "capacitors",
+            "diodes",
+            "transistors",
+            "integrated-circuits",
+            "microcontrollers",
+            "sensors",
+            "motors",
+            "displays",
+            "power-sources",
+            "breadboards",
+            "wires",
+            "instruments"
+          ]
+        },
+        "tags": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 48
+          },
+          "minItems": 0,
+          "maxItems": 64
+        },
+        "manufacturer": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 120
+        },
+        "partNumber": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 120
+        },
+        "referencePrefix": {
+          "type": "string",
+          "pattern": "^[A-Z]{1,4}$"
+        },
+        "pins": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/PinDefinition"
+          },
+          "minItems": 0,
+          "maxItems": 8192
+        },
+        "internalConnections": {
+          "type": "array",
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/Id"
+            },
+            "minItems": 2,
+            "maxItems": 8192
+          },
+          "minItems": 0,
+          "maxItems": 8192
+        },
+        "parameters": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ParameterDefinition"
+          },
+          "minItems": 0,
+          "maxItems": 256
+        },
+        "dimensions": {
+          "type": "object",
+          "properties": {
+            "width": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1000000
+            },
+            "height": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1000000
+            },
+            "depth": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1000000
+            }
+          },
+          "required": [
+            "width",
+            "height",
+            "depth"
+          ],
+          "additionalProperties": false
+        },
+        "assets": {
+          "$ref": "#/$defs/ComponentAssets"
+        },
+        "simulation": {
+          "type": "object",
+          "properties": {
+            "model": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 120
+            },
+            "parameterMap": {
+              "type": "object",
+              "propertyNames": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9_][A-Za-z0-9_.-]{0,127}$"
+              },
+              "additionalProperties": {
+                "type": "string",
+                "minLength": 0,
+                "maxLength": 120
+              }
+            }
+          },
+          "required": [
+            "model"
+          ],
+          "additionalProperties": false
+        },
+        "extensions": {
+          "$ref": "#/$defs/Extensions"
+        }
+      },
+      "required": [
+        "schemaVersion",
+        "id",
+        "version",
+        "name",
+        "category",
+        "referencePrefix",
+        "pins",
+        "parameters",
+        "dimensions",
+        "assets"
+      ],
+      "additionalProperties": false
+    },
+    "ComponentInstance": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/Id"
+        },
+        "definitionId": {
+          "$ref": "#/$defs/Id"
+        },
+        "definitionVersion": {
+          "type": "string",
+          "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+(-[0-9A-Za-z.-]+)?(\\+[0-9A-Za-z.-]+)?$"
+        },
+        "reference": {
+          "type": "string",
+          "pattern": "^[A-Za-z][A-Za-z0-9_]{0,23}$"
+        },
+        "label": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 200
+        },
+        "transform": {
+          "$ref": "#/$defs/Transform3D"
+        },
+        "parameters": {
+          "type": "object",
+          "propertyNames": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_][A-Za-z0-9_.-]{0,127}$"
+          },
+          "additionalProperties": {
+            "$ref": "#/$defs/ParameterValue"
+          }
+        },
+        "locked": {
+          "type": "boolean"
+        },
+        "extensions": {
+          "$ref": "#/$defs/Extensions"
+        }
+      },
+      "required": [
+        "id",
+        "definitionId",
+        "reference",
+        "transform",
+        "parameters"
+      ],
+      "additionalProperties": false
+    },
+    "PinReference": {
+      "type": "object",
+      "properties": {
+        "componentId": {
+          "$ref": "#/$defs/Id"
+        },
+        "pinId": {
+          "$ref": "#/$defs/Id"
+        }
+      },
+      "required": [
+        "componentId",
+        "pinId"
+      ],
+      "additionalProperties": false
+    },
+    "Net": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/Id"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "class": {
+          "enum": [
+            "signal",
+            "power",
+            "ground"
+          ]
+        },
+        "pins": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/PinReference"
+          },
+          "minItems": 0,
+          "maxItems": 100000
+        },
+        "extensions": {
+          "$ref": "#/$defs/Extensions"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "class",
+        "pins"
+      ],
+      "additionalProperties": false
+    },
+    "Wire": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/Id"
+        },
+        "netId": {
+          "$ref": "#/$defs/Id"
+        },
+        "kind": {
+          "enum": [
+            "jumper",
+            "contact",
+            "logical"
+          ]
+        },
+        "from": {
+          "$ref": "#/$defs/PinReference"
+        },
+        "to": {
+          "$ref": "#/$defs/PinReference"
+        },
+        "color": {
+          "type": "string",
+          "pattern": "^#[0-9A-Fa-f]{6}$"
+        },
+        "path": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Vec3"
+          },
+          "minItems": 0,
+          "maxItems": 4096
+        },
+        "extensions": {
+          "$ref": "#/$defs/Extensions"
+        }
+      },
+      "required": [
+        "id",
+        "netId",
+        "kind",
+        "from",
+        "to"
+      ],
+      "additionalProperties": false
+    },
+    "SchematicSymbol": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/Id"
+        },
+        "componentId": {
+          "$ref": "#/$defs/Id"
+        },
+        "symbolId": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 120
+        },
+        "position": {
+          "$ref": "#/$defs/Vec2"
+        },
+        "rotation": {
+          "type": "number",
+          "minimum": -1000000,
+          "maximum": 1000000
+        },
+        "mirrored": {
+          "type": "boolean"
+        },
+        "extensions": {
+          "$ref": "#/$defs/Extensions"
+        }
+      },
+      "required": [
+        "id",
+        "componentId",
+        "position",
+        "rotation"
+      ],
+      "additionalProperties": false
+    },
+    "SchematicWire": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/Id"
+        },
+        "netId": {
+          "$ref": "#/$defs/Id"
+        },
+        "points": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Vec2"
+          },
+          "minItems": 2,
+          "maxItems": 4096
+        }
+      },
+      "required": [
+        "id",
+        "netId",
+        "points"
+      ],
+      "additionalProperties": false
+    },
+    "SchematicLabel": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/Id"
+        },
+        "netId": {
+          "$ref": "#/$defs/Id"
+        },
+        "position": {
+          "$ref": "#/$defs/Vec2"
+        },
+        "rotation": {
+          "type": "number",
+          "minimum": -1000000,
+          "maximum": 1000000
+        }
+      },
+      "required": [
+        "id",
+        "netId",
+        "position"
+      ],
+      "additionalProperties": false
+    },
+    "SchematicSheet": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/Id"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "size": {
+          "type": "object",
+          "properties": {
+            "width": {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "maximum": 1000000
+            },
+            "height": {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "maximum": 1000000
+            }
+          },
+          "required": [
+            "width",
+            "height"
+          ],
+          "additionalProperties": false
+        },
+        "symbols": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SchematicSymbol"
+          },
+          "minItems": 0,
+          "maxItems": 100000
+        },
+        "wires": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SchematicWire"
+          },
+          "minItems": 0,
+          "maxItems": 400000
+        },
+        "labels": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SchematicLabel"
+          },
+          "minItems": 0,
+          "maxItems": 100000
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "size",
+        "symbols",
+        "wires",
+        "labels"
+      ],
+      "additionalProperties": false
+    },
+    "SchematicDocument": {
+      "type": "object",
+      "properties": {
+        "schemaVersion": {
+          "const": "1.0.0"
+        },
+        "sheets": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SchematicSheet"
+          },
+          "minItems": 0,
+          "maxItems": 256
+        },
+        "extensions": {
+          "$ref": "#/$defs/Extensions"
+        }
+      },
+      "required": [
+        "schemaVersion",
+        "sheets"
+      ],
+      "additionalProperties": false
+    },
+    "PcbLayer": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/Id"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "type": {
+          "enum": [
+            "copper",
+            "silkscreen",
+            "soldermask",
+            "paste",
+            "mechanical",
+            "edge-cuts"
+          ]
+        },
+        "side": {
+          "enum": [
+            "top",
+            "bottom",
+            "inner"
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "type"
+      ],
+      "additionalProperties": false
+    },
+    "PcbFootprint": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/Id"
+        },
+        "componentId": {
+          "$ref": "#/$defs/Id"
+        },
+        "footprintId": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 120
+        },
+        "position": {
+          "$ref": "#/$defs/Vec2"
+        },
+        "rotation": {
+          "type": "number",
+          "minimum": -1000000,
+          "maximum": 1000000
+        },
+        "side": {
+          "enum": [
+            "top",
+            "bottom"
+          ]
+        },
+        "locked": {
+          "type": "boolean"
+        },
+        "extensions": {
+          "$ref": "#/$defs/Extensions"
+        }
+      },
+      "required": [
+        "id",
+        "componentId",
+        "position",
+        "rotation",
+        "side"
+      ],
+      "additionalProperties": false
+    },
+    "PcbTrace": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/Id"
+        },
+        "netId": {
+          "$ref": "#/$defs/Id"
+        },
+        "layerId": {
+          "$ref": "#/$defs/Id"
+        },
+        "width": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 1000
+        },
+        "points": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Vec2"
+          },
+          "minItems": 2,
+          "maxItems": 4096
+        }
+      },
+      "required": [
+        "id",
+        "netId",
+        "layerId",
+        "width",
+        "points"
+      ],
+      "additionalProperties": false
+    },
+    "PcbVia": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/Id"
+        },
+        "netId": {
+          "$ref": "#/$defs/Id"
+        },
+        "position": {
+          "$ref": "#/$defs/Vec2"
+        },
+        "diameter": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 1000
+        },
+        "drill": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 1000
+        }
+      },
+      "required": [
+        "id",
+        "netId",
+        "position",
+        "diameter",
+        "drill"
+      ],
+      "additionalProperties": false
+    },
+    "PcbZone": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/Id"
+        },
+        "netId": {
+          "$ref": "#/$defs/Id"
+        },
+        "layerId": {
+          "$ref": "#/$defs/Id"
+        },
+        "outline": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Vec2"
+          },
+          "minItems": 3,
+          "maxItems": 4096
+        }
+      },
+      "required": [
+        "id",
+        "netId",
+        "layerId",
+        "outline"
+      ],
+      "additionalProperties": false
+    },
+    "PcbDesignRules": {
+      "type": "object",
+      "description": "All values in millimeters.",
+      "properties": {
+        "minTraceWidth": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 1000
+        },
+        "minClearance": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 1000
+        },
+        "minViaDiameter": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 1000
+        },
+        "minViaDrill": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 1000
+        }
+      },
+      "required": [
+        "minTraceWidth",
+        "minClearance",
+        "minViaDiameter",
+        "minViaDrill"
+      ],
+      "additionalProperties": false
+    },
+    "PcbDocument": {
+      "type": "object",
+      "properties": {
+        "schemaVersion": {
+          "const": "1.0.0"
+        },
+        "board": {
+          "type": "object",
+          "properties": {
+            "outline": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Vec2"
+              },
+              "minItems": 0,
+              "maxItems": 4096
+            },
+            "thickness": {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "maximum": 100
+            },
+            "copperLayers": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 64
+            }
+          },
+          "required": [
+            "outline",
+            "thickness",
+            "copperLayers"
+          ],
+          "additionalProperties": false
+        },
+        "layers": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/PcbLayer"
+          },
+          "minItems": 0,
+          "maxItems": 256
+        },
+        "footprints": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/PcbFootprint"
+          },
+          "minItems": 0,
+          "maxItems": 100000
+        },
+        "traces": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/PcbTrace"
+          },
+          "minItems": 0,
+          "maxItems": 400000
+        },
+        "vias": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/PcbVia"
+          },
+          "minItems": 0,
+          "maxItems": 400000
+        },
+        "zones": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/PcbZone"
+          },
+          "minItems": 0,
+          "maxItems": 10000
+        },
+        "designRules": {
+          "$ref": "#/$defs/PcbDesignRules"
+        },
+        "extensions": {
+          "$ref": "#/$defs/Extensions"
+        }
+      },
+      "required": [
+        "schemaVersion",
+        "board",
+        "layers",
+        "footprints",
+        "traces",
+        "vias",
+        "designRules"
+      ],
+      "additionalProperties": false
+    },
+    "SimulationAnalysis": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "const": "dc-operating-point"
+            }
+          },
+          "required": [
+            "type"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "const": "transient"
+            },
+            "stopTime": {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "maximum": 1000000000
+            },
+            "timeStep": {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "maximum": 1000000000
+            },
+            "startTime": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1000000000
+            }
+          },
+          "required": [
+            "type",
+            "stopTime",
+            "timeStep"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "const": "dc-sweep"
+            },
+            "sourceComponentId": {
+              "$ref": "#/$defs/Id"
+            },
+            "parameterId": {
+              "$ref": "#/$defs/Id"
+            },
+            "start": {
+              "type": "number"
+            },
+            "stop": {
+              "type": "number"
+            },
+            "step": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "type",
+            "sourceComponentId",
+            "parameterId",
+            "start",
+            "stop",
+            "step"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "const": "ac-sweep"
+            },
+            "startFrequency": {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "maximum": 1000000000000000
+            },
+            "stopFrequency": {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "maximum": 1000000000000000
+            },
+            "pointsPerDecade": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 10000
+            }
+          },
+          "required": [
+            "type",
+            "startFrequency",
+            "stopFrequency",
+            "pointsPerDecade"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "const": "interactive"
+            },
+            "timeStep": {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "maximum": 1000000000
+            },
+            "realTimeFactor": {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "maximum": 1000000
+            }
+          },
+          "required": [
+            "type",
+            "timeStep"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "SimulationProbe": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "id": {
+              "$ref": "#/$defs/Id"
+            },
+            "kind": {
+              "const": "voltage"
+            },
+            "netId": {
+              "$ref": "#/$defs/Id"
+            },
+            "referenceNetId": {
+              "$ref": "#/$defs/Id"
+            }
+          },
+          "required": [
+            "id",
+            "kind",
+            "netId"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "id": {
+              "$ref": "#/$defs/Id"
+            },
+            "kind": {
+              "const": "current"
+            },
+            "pin": {
+              "$ref": "#/$defs/PinReference"
+            }
+          },
+          "required": [
+            "id",
+            "kind",
+            "pin"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "SimulationFirmware": {
+      "type": "object",
+      "properties": {
+        "componentId": {
+          "$ref": "#/$defs/Id"
+        },
+        "path": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_][A-Za-z0-9_.-]*(/[A-Za-z0-9_][A-Za-z0-9_.-]*)*$",
+          "maxLength": 260
+        },
+        "format": {
+          "enum": [
+            "hex",
+            "elf",
+            "bin"
+          ]
+        }
+      },
+      "required": [
+        "componentId",
+        "path",
+        "format"
+      ],
+      "additionalProperties": false
+    },
+    "SimulationRequest": {
+      "type": "object",
+      "properties": {
+        "schemaVersion": {
+          "const": "1.0.0"
+        },
+        "id": {
+          "$ref": "#/$defs/Id"
+        },
+        "projectId": {
+          "$ref": "#/$defs/Id"
+        },
+        "createdAt": {
+          "type": "string",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(\\.[0-9]{1,9})?(Z|[+-][0-9]{2}:[0-9]{2})$"
+        },
+        "analysis": {
+          "$ref": "#/$defs/SimulationAnalysis"
+        },
+        "circuit": {
+          "type": "object",
+          "properties": {
+            "components": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/ComponentInstance"
+              },
+              "minItems": 0,
+              "maxItems": 100000
+            },
+            "nets": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Net"
+              },
+              "minItems": 0,
+              "maxItems": 200000
+            },
+            "definitions": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/ComponentDefinition"
+              },
+              "minItems": 0,
+              "maxItems": 10000
+            }
+          },
+          "required": [
+            "components",
+            "nets",
+            "definitions"
+          ],
+          "additionalProperties": false
+        },
+        "groundNetId": {
+          "$ref": "#/$defs/Id"
+        },
+        "probes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SimulationProbe"
+          },
+          "minItems": 0,
+          "maxItems": 10000
+        },
+        "firmware": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SimulationFirmware"
+          },
+          "minItems": 0,
+          "maxItems": 256
+        },
+        "options": {
+          "type": "object",
+          "properties": {
+            "temperature": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 10000
+            },
+            "maxIterations": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100000000
+            },
+            "relativeTolerance": {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "maximum": 1
+            },
+            "absoluteTolerance": {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "maximum": 1
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "schemaVersion",
+        "id",
+        "projectId",
+        "createdAt",
+        "analysis",
+        "circuit"
+      ],
+      "additionalProperties": false
+    },
+    "SimulationDiagnostic": {
+      "type": "object",
+      "properties": {
+        "severity": {
+          "enum": [
+            "info",
+            "warning",
+            "error"
+          ]
+        },
+        "code": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "message": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 4000
+        },
+        "componentId": {
+          "$ref": "#/$defs/Id"
+        },
+        "netId": {
+          "$ref": "#/$defs/Id"
+        },
+        "pin": {
+          "$ref": "#/$defs/PinReference"
+        }
+      },
+      "required": [
+        "severity",
+        "code",
+        "message"
+      ],
+      "additionalProperties": false
+    },
+    "SimulationResult": {
+      "type": "object",
+      "properties": {
+        "schemaVersion": {
+          "const": "1.0.0"
+        },
+        "requestId": {
+          "$ref": "#/$defs/Id"
+        },
+        "status": {
+          "enum": [
+            "completed",
+            "failed",
+            "cancelled"
+          ]
+        },
+        "analysisType": {
+          "enum": [
+            "dc-operating-point",
+            "transient",
+            "dc-sweep",
+            "ac-sweep",
+            "interactive"
+          ]
+        },
+        "startedAt": {
+          "type": "string",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(\\.[0-9]{1,9})?(Z|[+-][0-9]{2}:[0-9]{2})$"
+        },
+        "finishedAt": {
+          "type": "string",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(\\.[0-9]{1,9})?(Z|[+-][0-9]{2}:[0-9]{2})$"
+        },
+        "sweep": {
+          "type": "object",
+          "properties": {
+            "quantity": {
+              "enum": [
+                "time",
+                "frequency",
+                "parameter"
+              ]
+            },
+            "unit": {
+              "type": "string",
+              "minLength": 0,
+              "maxLength": 16
+            },
+            "values": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 0,
+              "maxItems": 10000000
+            }
+          },
+          "required": [
+            "quantity",
+            "unit",
+            "values"
+          ],
+          "additionalProperties": false
+        },
+        "netVoltages": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "netId": {
+                "$ref": "#/$defs/Id"
+              },
+              "values": {
+                "type": "array",
+                "items": {
+                  "type": "number"
+                },
+                "minItems": 0,
+                "maxItems": 10000000
+              }
+            },
+            "required": [
+              "netId",
+              "values"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 0,
+          "maxItems": 200000
+        },
+        "pinCurrents": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "pin": {
+                "$ref": "#/$defs/PinReference"
+              },
+              "values": {
+                "type": "array",
+                "items": {
+                  "type": "number"
+                },
+                "minItems": 0,
+                "maxItems": 10000000
+              }
+            },
+            "required": [
+              "pin",
+              "values"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 0,
+          "maxItems": 400000
+        },
+        "componentStates": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "componentId": {
+                "$ref": "#/$defs/Id"
+              },
+              "quantities": {
+                "type": "object",
+                "propertyNames": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9_][A-Za-z0-9_.-]{0,127}$"
+                },
+                "additionalProperties": {
+                  "type": [
+                    "number",
+                    "string",
+                    "boolean"
+                  ]
+                }
+              }
+            },
+            "required": [
+              "componentId",
+              "quantities"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 0,
+          "maxItems": 100000
+        },
+        "diagnostics": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SimulationDiagnostic"
+          },
+          "minItems": 0,
+          "maxItems": 10000
+        },
+        "statistics": {
+          "type": "object",
+          "properties": {
+            "solveTimeMs": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1000000000000
+            },
+            "iterations": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "steps": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "schemaVersion",
+        "requestId",
+        "status",
+        "analysisType",
+        "startedAt",
+        "finishedAt",
+        "netVoltages",
+        "pinCurrents",
+        "diagnostics"
+      ],
+      "additionalProperties": false
+    },
+    "ProjectSettings": {
+      "type": "object",
+      "properties": {
+        "units": {
+          "type": "object",
+          "properties": {
+            "length": {
+              "const": "mm"
+            },
+            "angle": {
+              "const": "deg"
+            }
+          },
+          "required": [
+            "length",
+            "angle"
+          ],
+          "additionalProperties": false
+        },
+        "grid": {
+          "type": "object",
+          "properties": {
+            "size": {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "maximum": 1000
+            },
+            "visible": {
+              "type": "boolean"
+            },
+            "snap": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "size",
+            "visible",
+            "snap"
+          ],
+          "additionalProperties": false
+        },
+        "simulation": {
+          "type": "object",
+          "properties": {
+            "analysis": {
+              "enum": [
+                "dc-operating-point",
+                "transient",
+                "dc-sweep",
+                "ac-sweep",
+                "interactive"
+              ]
+            },
+            "temperature": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 10000
+            }
+          },
+          "required": [
+            "analysis",
+            "temperature"
+          ],
+          "additionalProperties": false
+        },
+        "extensions": {
+          "$ref": "#/$defs/Extensions"
+        }
+      },
+      "required": [
+        "units",
+        "grid",
+        "simulation"
+      ],
+      "additionalProperties": false
+    },
+    "ProjectMetadata": {
+      "type": "object",
+      "properties": {
+        "createdAt": {
+          "type": "string",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(\\.[0-9]{1,9})?(Z|[+-][0-9]{2}:[0-9]{2})$"
+        },
+        "modifiedAt": {
+          "type": "string",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(\\.[0-9]{1,9})?(Z|[+-][0-9]{2}:[0-9]{2})$"
+        },
+        "description": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 4000
+        },
+        "generator": {
+          "type": "object",
+          "properties": {
+            "name": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 120
+            },
+            "version": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 64
+            }
+          },
+          "required": [
+            "name",
+            "version"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "createdAt",
+        "modifiedAt",
+        "generator"
+      ],
+      "additionalProperties": false
+    },
+    "Project": {
+      "type": "object",
+      "description": "NOTREDA Labs project document (*.arclabs).",
+      "properties": {
+        "schemaVersion": {
+          "const": "1.0.0"
+        },
+        "id": {
+          "$ref": "#/$defs/Id"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "metadata": {
+          "$ref": "#/$defs/ProjectMetadata"
+        },
+        "settings": {
+          "$ref": "#/$defs/ProjectSettings"
+        },
+        "definitions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ComponentDefinition"
+          },
+          "minItems": 0,
+          "maxItems": 10000
+        },
+        "components": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ComponentInstance"
+          },
+          "minItems": 0,
+          "maxItems": 100000
+        },
+        "nets": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Net"
+          },
+          "minItems": 0,
+          "maxItems": 200000
+        },
+        "wires": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Wire"
+          },
+          "minItems": 0,
+          "maxItems": 400000
+        },
+        "schematic": {
+          "$ref": "#/$defs/SchematicDocument"
+        },
+        "pcb": {
+          "$ref": "#/$defs/PcbDocument"
+        },
+        "extensions": {
+          "$ref": "#/$defs/Extensions"
+        }
+      },
+      "required": [
+        "schemaVersion",
+        "id",
+        "name",
+        "components",
+        "nets",
+        "wires",
+        "schematic",
+        "pcb",
+        "settings"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

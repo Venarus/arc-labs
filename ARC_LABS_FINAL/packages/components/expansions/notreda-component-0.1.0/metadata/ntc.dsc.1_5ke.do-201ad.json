@@ -1,0 +1,381 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "ntc.dsc.1_5ke.do-201ad",
+ "typeNumber": 1773,
+ "category": "discrete",
+ "classification": {
+  "contractCategory": "diodes",
+  "group": {
+   "id": "tvs-diodes",
+   "names": {
+    "tr": "TVS Diyotlar",
+    "en": "TVS Diodes"
+   }
+  }
+ },
+ "names": {
+  "tr": "1.5KE serisi geçici gerilim bastırıcı (TVS) diyot, 1500 W",
+  "en": "1.5KE series transient voltage suppressor (TVS) diode, 1500 W"
+ },
+ "description": {
+  "tr": "1.5KE serisi geçici gerilim bastırıcı (TVS) diyot, 1500 W. Kılıf/yapı: DO-201AD eksenel diyot kılıfı, katot bantlı. Başlıca değerler: Darbe gücü 1500 W (10/1000 µs darbe); Seri gerilim aralığı 440 V (seri 6,8–440 V). Tam gerilim listesi için üretici veri sayfasına bakın.",
+  "en": "1.5KE series transient voltage suppressor (TVS) diode, 1500 W. Package: DO-201AD. Key values: Peak pulse power 1500 W; Series voltage range 440 V."
+ },
+ "keywords": [
+  "1.5ke",
+  "do-201ad",
+  "tvs",
+  "tvs diyotlar",
+  "1.5ke6.8a",
+  "1.5ke15a",
+  "1.5ke33a",
+  "1.5ke200a",
+  "1.5ke440a"
+ ],
+ "referenceDesignatorPrefix": "D",
+ "variant": {
+  "package": "DO-201AD",
+  "partNumber": "1.5KE"
+ },
+ "mounting": {
+  "type": "tht",
+  "breadboardCompatible": true,
+  "pinPitchMm": 15.24,
+  "rowSpacingMm": null,
+  "placement": {
+   "hosts": [
+    "breadboard",
+    "pcb"
+   ],
+   "snap": "breadboard-grid",
+   "rotationStepDeg": 90,
+   "straddlesCentreChannel": false,
+   "insertion": "downward-plugs",
+   "notesTr": null
+  }
+ },
+ "physical": {
+  "units": "mm",
+  "frame": "right-handed, +Y up, seating plane Y = 0",
+  "boundingBox": {
+   "min": [
+    -8.245,
+    -3.0,
+    -2.63
+   ],
+   "max": [
+    8.245,
+    5.38,
+    2.63
+   ]
+  },
+  "size": {
+   "x": 16.49,
+   "y": 8.38,
+   "z": 5.26
+  },
+  "nominalBody": {
+   "length": 9.0,
+   "width": 5.2,
+   "height": 5.2
+  },
+  "dimensionSource": "nominal değerler; kaynak: JEDEC DO-201AD",
+  "dimensionVerification": "nominal-generic"
+ },
+ "pins": [
+  {
+   "id": "p1",
+   "number": "1",
+   "name": "K",
+   "displayName": {
+    "tr": "K",
+    "en": "K"
+   },
+   "electricalType": "passive",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_000_1",
+     "position": [
+      -7.62,
+      0.0,
+      0.0
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "tht-lead",
+     "contact": {
+      "shape": "round",
+      "sizeMm": [
+       1.25,
+       1.25
+      ],
+      "lengthMm": 3.0
+     },
+     "anchorOffsetMm": [
+      0.0,
+      3.0,
+      0.0
+     ]
+    }
+   ],
+   "noteTr": "Katot (tek yönlü tiplerde bantlı uç)",
+   "polarity": "cathode"
+  },
+  {
+   "id": "p2",
+   "number": "2",
+   "name": "A",
+   "displayName": {
+    "tr": "A",
+    "en": "A"
+   },
+   "electricalType": "passive",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_001_2",
+     "position": [
+      7.62,
+      0.0,
+      0.0
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "tht-lead",
+     "contact": {
+      "shape": "round",
+      "sizeMm": [
+       1.25,
+       1.25
+      ],
+      "lengthMm": 3.0
+     },
+     "anchorOffsetMm": [
+      0.0,
+      3.0,
+      0.0
+     ]
+    }
+   ],
+   "noteTr": "Anot",
+   "polarity": "anode"
+  }
+ ],
+ "internalConnections": [],
+ "electrical": {
+  "parameters": [
+   {
+    "id": "p_pulse",
+    "name": {
+     "tr": "Darbe gücü",
+     "en": "Peak pulse power"
+    },
+    "unit": "W",
+    "unitSymbol": "W",
+    "valueType": "number",
+    "default": 1500.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": "10/1000 µs darbe"
+   },
+   {
+    "id": "v_range_series",
+    "name": {
+     "tr": "Seri gerilim aralığı",
+     "en": "Series voltage range"
+    },
+    "unit": "V",
+    "unitSymbol": "V",
+    "valueType": "number",
+    "default": 440.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": "seri 6,8–440 V"
+   }
+  ],
+  "simulation": {
+   "modelRef": null,
+   "deviceHint": "tvs",
+   "status": "not-available"
+  }
+ },
+ "schematic": {
+  "symbolRef": "diode_zener",
+  "status": "available"
+ },
+ "pcb": {
+  "footprintRef": "ntc.fp.do-201ad.ac7d5984",
+  "kicadEquivalent": null,
+  "packageName": "DO-201AD",
+  "footprintVerified": false,
+  "status": "available"
+ },
+ "assets": {
+  "model": "models/ntc.dsc.1_5ke.do-201ad.glb",
+  "thumbnail": "thumbnails/ntc.dsc.1_5ke.do-201ad.webp",
+  "metadata": "metadata/ntc.dsc.1_5ke.do-201ad.json",
+  "blendSource": ""
+ },
+ "materials": [
+  "epoxy_black",
+  "band_silver",
+  "pin_tin"
+ ],
+ "dynamicMaterials": [],
+ "interactiveParts": [],
+ "attachPoints": [],
+ "extensions": {
+  "source": {
+   "package": "notreda-labs-yeni-bilesenler-0.1.0-20261203",
+   "libraryVersion": "0.1.0",
+   "category": "discrete",
+   "subcategory": "tvs",
+   "family": "1.5KE",
+   "geometryId": "ga97a5f612bf5f109",
+   "template": "axial",
+   "technicalVerification": "pending_review"
+  },
+  "variants": [
+   {
+    "part_number": "1.5KE6.8A",
+    "note_tr": "tek yönlü; çift yönlü için CA soneki"
+   },
+   {
+    "part_number": "1.5KE15A",
+    "note_tr": "tek yönlü; çift yönlü için CA soneki"
+   },
+   {
+    "part_number": "1.5KE33A",
+    "note_tr": "tek yönlü; çift yönlü için CA soneki"
+   },
+   {
+    "part_number": "1.5KE200A",
+    "note_tr": "tek yönlü; çift yönlü için CA soneki"
+   },
+   {
+    "part_number": "1.5KE440A",
+    "note_tr": "tek yönlü; çift yönlü için CA soneki"
+   }
+  ],
+  "polarity": {
+   "polarized": true,
+   "cathode_pin": "1",
+   "anode_pin": "2",
+   "marking": "Bant katot ucunu gösterir"
+  },
+  "marking": [
+   "1.5KE15A"
+  ]
+ },
+ "modelStats": {
+  "triangles": 280,
+  "vertices": 226,
+  "meshes": 1,
+  "nodes": 3,
+  "instancedNodes": 0,
+  "materials": 3,
+  "textures": 0,
+  "glbBytes": 10428,
+  "generationSeconds": 0,
+  "exportSeconds": 0,
+  "thumbnailSeconds": 0,
+  "usesGpuInstancing": false,
+  "glbDrawCalls": 3
+ },
+ "capabilities": {
+  "visualModel": "available",
+  "physicalMetadata": "validated",
+  "electricalPins": "requires-validation",
+  "simulationModel": "not-applicable",
+  "schematicSymbol": "available",
+  "pcbFootprint": "available"
+ },
+ "validation": {
+  "status": "validated",
+  "pinMappingSource": "requires-validation",
+  "checks": {
+   "sourceGeometryValidation": {
+    "ok": true,
+    "detail": "automatic geometry validation of the source package"
+   },
+   "anchorPositions": {
+    "ok": true,
+    "detail": "every pin anchor of the GLB within 0.02 mm of the metadata position"
+   },
+   "glbContainer": {
+    "ok": true
+   },
+   "noTextures": {
+    "ok": true
+   }
+  },
+  "validatedAt": "2026-12-02T23:42:58Z",
+  "validatorVersion": "import_expansion 1.0.0"
+ },
+ "notes": {
+  "tr": [
+   "Şablonda işaretleme alanı yok; işaret yalnızca üst veride tutulur.",
+   "Bant katot ucunu gösterir",
+   "Teknik veriler (pin adları, anma değerleri, ölçüler) atıf yapılan belgelere dayanılarak derlenmiştir; üretici belgesiyle karşılaştırılarak doğrulanmamıştır."
+  ]
+ },
+ "references": [
+  {
+   "title": "1.5KE series data sheet",
+   "publisher": "Littelfuse",
+   "url": null,
+   "document": null,
+   "usedFor": [
+    "pinout",
+    "ratings",
+    "package"
+   ],
+   "verification": "engineering-knowledge",
+   "accessed": "",
+   "redistributed": false
+  },
+  {
+   "title": "1.5KE series TransZorb",
+   "publisher": "Vishay",
+   "url": null,
+   "document": null,
+   "usedFor": [
+    "pinout",
+    "ratings",
+    "package"
+   ],
+   "verification": "engineering-knowledge",
+   "accessed": "",
+   "redistributed": false
+  }
+ ],
+ "provenance": {
+  "geometry": "Bu proje için üretilmiş özgün parametrik model (şablon: axial)",
+  "data": "Belirtilen üretici belgeleri ve standartlardan yapay zekâ destekli derleme",
+  "authoring": "ai_assisted",
+  "generator": "notreda_gen",
+  "sourcePackage": "notreda-labs-yeni-bilesenler-0.1.0-20261203",
+  "license": {
+   "model_3d": "Özgün geometri; üçüncü taraf CAD verisi kullanılmamıştır. Hak sahibi: proje sahibi.",
+   "metadata": "Olgusal teknik veriler; atıf yapılan belgeler yayıncılarına aittir.",
+   "generator": "GPL-3.0-or-later (Blender bpy betikleri)",
+   "trademarks": "Üretici adları ve parça numaraları yalnızca tanımlama amacıyla kullanılır."
+  },
+  "thirdPartyAssets": []
+ }
+}

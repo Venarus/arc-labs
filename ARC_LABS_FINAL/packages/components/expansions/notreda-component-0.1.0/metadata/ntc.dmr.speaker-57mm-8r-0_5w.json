@@ -1,0 +1,310 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "ntc.dmr.speaker-57mm-8r-0_5w",
+ "typeNumber": 1755,
+ "category": "display-motor-relay",
+ "classification": {
+  "contractCategory": "basic",
+  "group": {
+   "id": "speakers",
+   "names": {
+    "tr": "Hoparlörler",
+    "en": "Speakers"
+   }
+  }
+ },
+ "names": {
+  "tr": "57 mm hoparlör, 8 Ω, 0,5 W",
+  "en": "57 mm loudspeaker, 8 Ω, 0.5 W"
+ },
+ "description": {
+  "tr": "57 mm hoparlör, 8 Ω, 0,5 W. Kılıf/yapı: Dinamik hoparlör, lehim uçlu. Başlıca değerler: Empedans 8 Ω; Anma gücü 0,5 W.",
+  "en": "57 mm loudspeaker, 8 Ω, 0.5 W. Package: Loudspeaker 57 mm. Key values: Impedance 8 Ω; Rated power 0,5 W."
+ },
+ "keywords": [
+  "speaker 57mm 8r 0.5w",
+  "loudspeaker 57 mm",
+  "çeşitli üreticiler",
+  "speaker",
+  "hoparlörler"
+ ],
+ "referenceDesignatorPrefix": "LS",
+ "variant": {
+  "package": "Loudspeaker 57 mm",
+  "manufacturer": "Çeşitli üreticiler",
+  "partNumber": "Speaker 57mm 8R 0.5W"
+ },
+ "mounting": {
+  "type": "free",
+  "breadboardCompatible": false,
+  "pinPitchMm": null,
+  "rowSpacingMm": null,
+  "placement": {
+   "hosts": [
+    "bench"
+   ],
+   "snap": "none",
+   "rotationStepDeg": 90,
+   "straddlesCentreChannel": false,
+   "insertion": "downward-plugs",
+   "notesTr": null
+  }
+ },
+ "physical": {
+  "units": "mm",
+  "frame": "right-handed, +Y up, seating plane Y = 0",
+  "boundingBox": {
+   "min": [
+    -28.5,
+    0.0,
+    -28.5
+   ],
+   "max": [
+    28.5,
+    17.02,
+    28.5
+   ]
+  },
+  "size": {
+   "x": 57.0,
+   "y": 17.02,
+   "z": 57.0
+  },
+  "nominalBody": {
+   "diameter": 57.0,
+   "height": 17.0
+  },
+  "dimensionSource": "nominal değerler; kaynak: üretici belgesi",
+  "dimensionVerification": "nominal-generic"
+ },
+ "pins": [
+  {
+   "id": "p1",
+   "number": "1",
+   "name": "+",
+   "displayName": {
+    "tr": "+",
+    "en": "+"
+   },
+   "electricalType": "passive",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_000_1",
+     "position": [
+      -3.0,
+      8.9,
+      24.23
+     ],
+     "direction": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "connector": "solder-lug",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p2",
+   "number": "2",
+   "name": "-",
+   "displayName": {
+    "tr": "-",
+    "en": "-"
+   },
+   "electricalType": "passive",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_001_2",
+     "position": [
+      3.0,
+      8.9,
+      24.23
+     ],
+     "direction": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "connector": "solder-lug",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [],
+      "lengthMm": null
+     }
+    }
+   ]
+  }
+ ],
+ "internalConnections": [],
+ "electrical": {
+  "parameters": [
+   {
+    "id": "impedance",
+    "name": {
+     "tr": "Empedans",
+     "en": "Impedance"
+    },
+    "unit": "ohm",
+    "unitSymbol": "Ω",
+    "valueType": "number",
+    "default": 8.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": null
+   },
+   {
+    "id": "p_rated",
+    "name": {
+     "tr": "Anma gücü",
+     "en": "Rated power"
+    },
+    "unit": "W",
+    "unitSymbol": "W",
+    "valueType": "number",
+    "default": 0.5,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": null
+   }
+  ],
+  "simulation": {
+   "modelRef": null,
+   "deviceHint": null,
+   "status": "not-available"
+  }
+ },
+ "schematic": {
+  "symbolRef": "speaker",
+  "status": "available"
+ },
+ "pcb": {
+  "footprintRef": "pinheader_1x02",
+  "kicadEquivalent": null,
+  "packageName": "Loudspeaker 57 mm",
+  "footprintVerified": false,
+  "status": "available"
+ },
+ "assets": {
+  "model": "models/ntc.dmr.speaker-57mm-8r-0_5w.glb",
+  "thumbnail": "thumbnails/ntc.dmr.speaker-57mm-8r-0_5w.webp",
+  "metadata": "metadata/ntc.dmr.speaker-57mm-8r-0_5w.json",
+  "blendSource": ""
+ },
+ "materials": [
+  "metal_dark",
+  "metal_steel",
+  "plastic_dark",
+  "metal_brass"
+ ],
+ "dynamicMaterials": [],
+ "interactiveParts": [],
+ "attachPoints": [],
+ "extensions": {
+  "source": {
+   "package": "notreda-labs-yeni-bilesenler-0.1.0-20261203",
+   "libraryVersion": "0.1.0",
+   "category": "display_motor_relay",
+   "subcategory": "speaker",
+   "family": "Speaker 57mm 8R 0.5W",
+   "geometryId": "gdf87417be176dc3a",
+   "template": "speaker",
+   "technicalVerification": "pending_review"
+  }
+ },
+ "modelStats": {
+  "triangles": 436,
+  "vertices": 438,
+  "meshes": 1,
+  "nodes": 3,
+  "instancedNodes": 0,
+  "materials": 4,
+  "textures": 0,
+  "glbBytes": 17208,
+  "generationSeconds": 0,
+  "exportSeconds": 0,
+  "thumbnailSeconds": 0,
+  "usesGpuInstancing": false,
+  "glbDrawCalls": 4
+ },
+ "capabilities": {
+  "visualModel": "available",
+  "physicalMetadata": "validated",
+  "electricalPins": "requires-validation",
+  "simulationModel": "not-applicable",
+  "schematicSymbol": "available",
+  "pcbFootprint": "available"
+ },
+ "validation": {
+  "status": "validated",
+  "pinMappingSource": "requires-validation",
+  "checks": {
+   "sourceGeometryValidation": {
+    "ok": true,
+    "detail": "automatic geometry validation of the source package"
+   },
+   "anchorPositions": {
+    "ok": true,
+    "detail": "every pin anchor of the GLB within 0.02 mm of the metadata position"
+   },
+   "glbContainer": {
+    "ok": true
+   },
+   "noTextures": {
+    "ok": true
+   }
+  },
+  "validatedAt": "2026-12-02T23:44:57Z",
+  "validatorVersion": "import_expansion 1.0.0"
+ },
+ "notes": {
+  "tr": [
+   "Teknik veriler (pin adları, anma değerleri, ölçüler) atıf yapılan belgelere dayanılarak derlenmiştir; üretici belgesiyle karşılaştırılarak doğrulanmamıştır."
+  ]
+ },
+ "references": [
+  {
+   "title": "57 mm 8 ohm miniature loudspeaker data sheet",
+   "publisher": "Çeşitli üreticiler",
+   "url": null,
+   "document": null,
+   "usedFor": [
+    "pinout",
+    "ratings",
+    "package"
+   ],
+   "verification": "engineering-knowledge",
+   "accessed": "",
+   "redistributed": false
+  }
+ ],
+ "provenance": {
+  "geometry": "Bu proje için üretilmiş özgün parametrik model (şablon: speaker)",
+  "data": "Belirtilen üretici belgeleri ve standartlardan yapay zekâ destekli derleme",
+  "authoring": "ai_assisted",
+  "generator": "notreda_gen",
+  "sourcePackage": "notreda-labs-yeni-bilesenler-0.1.0-20261203",
+  "license": {
+   "model_3d": "Özgün geometri; üçüncü taraf CAD verisi kullanılmamıştır. Hak sahibi: proje sahibi.",
+   "metadata": "Olgusal teknik veriler; atıf yapılan belgeler yayıncılarına aittir.",
+   "generator": "GPL-3.0-or-later (Blender bpy betikleri)",
+   "trademarks": "Üretici adları ve parça numaraları yalnızca tanımlama amacıyla kullanılır."
+  },
+  "thirdPartyAssets": []
+ }
+}

@@ -1,0 +1,54 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:notreda:contract:1.0.0:transform3d",
+  "title": "NOTREDA Transform3D",
+  "$ref": "#/$defs/Transform3D",
+  "$defs": {
+    "Vec3": {
+      "type": "object",
+      "properties": {
+        "x": {
+          "type": "number",
+          "minimum": -1000000,
+          "maximum": 1000000
+        },
+        "y": {
+          "type": "number",
+          "minimum": -1000000,
+          "maximum": 1000000
+        },
+        "z": {
+          "type": "number",
+          "minimum": -1000000,
+          "maximum": 1000000
+        }
+      },
+      "required": [
+        "x",
+        "y",
+        "z"
+      ],
+      "additionalProperties": false
+    },
+    "Transform3D": {
+      "type": "object",
+      "description": "Position in millimeters, rotation in degrees (intrinsic Euler XYZ), optional unitless scale.",
+      "properties": {
+        "position": {
+          "$ref": "#/$defs/Vec3"
+        },
+        "rotation": {
+          "$ref": "#/$defs/Vec3"
+        },
+        "scale": {
+          "$ref": "#/$defs/Vec3"
+        }
+      },
+      "required": [
+        "position",
+        "rotation"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

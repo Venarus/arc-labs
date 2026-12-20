@@ -1,0 +1,513 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "prj_sample_led_resistor",
+  "name": "LED ve Akım Sınırlama Direnci",
+  "metadata": {
+    "createdAt": "2026-12-02T09:00:00.000Z",
+    "modifiedAt": "2026-12-02T09:00:00.000Z",
+    "description": "9 V kaynak, 330 Ω seri direnç ve kırmızı LED. Yalnızca proje verisi içeren örnek.",
+    "generator": {
+      "name": "NOTREDA Labs",
+      "version": "0.1.0"
+    }
+  },
+  "settings": {
+    "units": {
+      "length": "mm",
+      "angle": "deg"
+    },
+    "grid": {
+      "size": 2.54,
+      "visible": true,
+      "snap": true
+    },
+    "simulation": {
+      "analysis": "dc-operating-point",
+      "temperature": 300.15
+    }
+  },
+  "definitions": [
+    {
+      "schemaVersion": "1.0.0",
+      "id": "sample.dc-voltage-source",
+      "version": "1.0.0",
+      "name": {
+        "tr": "DC Gerilim Kaynağı",
+        "en": "DC Voltage Source"
+      },
+      "description": {
+        "tr": "İdeal doğru akım gerilim kaynağı (örnek veri tanımı).",
+        "en": "Ideal DC voltage source (sample data definition)."
+      },
+      "category": "power-sources",
+      "referencePrefix": "V",
+      "pins": [
+        {
+          "id": "pos",
+          "name": "+",
+          "number": "1",
+          "electricalType": "power-out",
+          "position": {
+            "x": -6.35,
+            "y": 0,
+            "z": 0
+          }
+        },
+        {
+          "id": "neg",
+          "name": "−",
+          "number": "2",
+          "electricalType": "passive",
+          "position": {
+            "x": 6.35,
+            "y": 0,
+            "z": 0
+          }
+        }
+      ],
+      "parameters": [
+        {
+          "id": "voltage",
+          "name": {
+            "tr": "Gerilim",
+            "en": "Voltage"
+          },
+          "kind": "number",
+          "unit": "V",
+          "default": 9,
+          "min": -1000,
+          "max": 1000
+        }
+      ],
+      "dimensions": {
+        "width": 26.5,
+        "height": 48.5,
+        "depth": 17.5
+      },
+      "assets": {}
+    },
+    {
+      "schemaVersion": "1.0.0",
+      "id": "sample.resistor",
+      "version": "1.0.0",
+      "name": {
+        "tr": "Direnç",
+        "en": "Resistor"
+      },
+      "description": {
+        "tr": "Eksenel bacaklı direnç (örnek veri tanımı).",
+        "en": "Axial resistor (sample data definition)."
+      },
+      "category": "resistors",
+      "referencePrefix": "R",
+      "pins": [
+        {
+          "id": "p1",
+          "name": "1",
+          "number": "1",
+          "electricalType": "passive",
+          "position": {
+            "x": -5.08,
+            "y": 0,
+            "z": 0
+          }
+        },
+        {
+          "id": "p2",
+          "name": "2",
+          "number": "2",
+          "electricalType": "passive",
+          "position": {
+            "x": 5.08,
+            "y": 0,
+            "z": 0
+          }
+        }
+      ],
+      "parameters": [
+        {
+          "id": "resistance",
+          "name": {
+            "tr": "Direnç",
+            "en": "Resistance"
+          },
+          "kind": "number",
+          "unit": "Ω",
+          "default": 1000,
+          "min": 0.001,
+          "max": 1000000000.0
+        },
+        {
+          "id": "powerRating",
+          "name": {
+            "tr": "Güç sınırı",
+            "en": "Power rating"
+          },
+          "kind": "number",
+          "unit": "W",
+          "default": 0.25,
+          "min": 0.01,
+          "max": 100
+        }
+      ],
+      "dimensions": {
+        "width": 10.16,
+        "height": 2.3,
+        "depth": 2.3
+      },
+      "assets": {}
+    },
+    {
+      "schemaVersion": "1.0.0",
+      "id": "sample.led",
+      "version": "1.0.0",
+      "name": {
+        "tr": "LED",
+        "en": "LED"
+      },
+      "description": {
+        "tr": "5 mm ışık yayan diyot (örnek veri tanımı).",
+        "en": "5 mm light-emitting diode (sample data definition)."
+      },
+      "category": "diodes",
+      "referencePrefix": "D",
+      "pins": [
+        {
+          "id": "anode",
+          "name": "Anot",
+          "number": "1",
+          "electricalType": "passive",
+          "position": {
+            "x": -1.27,
+            "y": 0,
+            "z": 0
+          }
+        },
+        {
+          "id": "cathode",
+          "name": "Katot",
+          "number": "2",
+          "electricalType": "passive",
+          "position": {
+            "x": 1.27,
+            "y": 0,
+            "z": 0
+          }
+        }
+      ],
+      "parameters": [
+        {
+          "id": "forwardVoltage",
+          "name": {
+            "tr": "İleri gerilim",
+            "en": "Forward voltage"
+          },
+          "kind": "number",
+          "unit": "V",
+          "default": 2,
+          "min": 0.1,
+          "max": 10
+        },
+        {
+          "id": "maxCurrent",
+          "name": {
+            "tr": "En yüksek akım",
+            "en": "Maximum current"
+          },
+          "kind": "number",
+          "unit": "A",
+          "default": 0.02,
+          "min": 0.0001,
+          "max": 5
+        },
+        {
+          "id": "color",
+          "name": {
+            "tr": "Renk",
+            "en": "Color"
+          },
+          "kind": "enum",
+          "default": "red",
+          "options": [
+            {
+              "value": "red",
+              "label": {
+                "tr": "Kırmızı",
+                "en": "Red"
+              }
+            },
+            {
+              "value": "green",
+              "label": {
+                "tr": "Yeşil",
+                "en": "Green"
+              }
+            },
+            {
+              "value": "blue",
+              "label": {
+                "tr": "Mavi",
+                "en": "Blue"
+              }
+            },
+            {
+              "value": "yellow",
+              "label": {
+                "tr": "Sarı",
+                "en": "Yellow"
+              }
+            },
+            {
+              "value": "white",
+              "label": {
+                "tr": "Beyaz",
+                "en": "White"
+              }
+            }
+          ]
+        }
+      ],
+      "dimensions": {
+        "width": 5,
+        "height": 8.6,
+        "depth": 5
+      },
+      "assets": {}
+    }
+  ],
+  "components": [
+    {
+      "id": "cmp_v1",
+      "definitionId": "sample.dc-voltage-source",
+      "definitionVersion": "1.0.0",
+      "reference": "V1",
+      "transform": {
+        "position": {
+          "x": -30.48,
+          "y": 0,
+          "z": 0.0
+        },
+        "rotation": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        }
+      },
+      "parameters": {
+        "voltage": 9
+      }
+    },
+    {
+      "id": "cmp_r1",
+      "definitionId": "sample.resistor",
+      "definitionVersion": "1.0.0",
+      "reference": "R1",
+      "transform": {
+        "position": {
+          "x": 0,
+          "y": 0,
+          "z": 0.0
+        },
+        "rotation": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        }
+      },
+      "parameters": {
+        "resistance": 330,
+        "powerRating": 0.25
+      }
+    },
+    {
+      "id": "cmp_d1",
+      "definitionId": "sample.led",
+      "definitionVersion": "1.0.0",
+      "reference": "D1",
+      "transform": {
+        "position": {
+          "x": 30.48,
+          "y": 0,
+          "z": 0.0
+        },
+        "rotation": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        }
+      },
+      "parameters": {
+        "forwardVoltage": 2,
+        "maxCurrent": 0.02,
+        "color": "red"
+      }
+    }
+  ],
+  "nets": [
+    {
+      "id": "net_vcc",
+      "name": "VCC",
+      "class": "power",
+      "pins": [
+        {
+          "componentId": "cmp_v1",
+          "pinId": "pos"
+        },
+        {
+          "componentId": "cmp_r1",
+          "pinId": "p1"
+        }
+      ]
+    },
+    {
+      "id": "net_led",
+      "name": "NET1",
+      "class": "signal",
+      "pins": [
+        {
+          "componentId": "cmp_r1",
+          "pinId": "p2"
+        },
+        {
+          "componentId": "cmp_d1",
+          "pinId": "anode"
+        }
+      ]
+    },
+    {
+      "id": "net_gnd",
+      "name": "GND",
+      "class": "ground",
+      "pins": [
+        {
+          "componentId": "cmp_d1",
+          "pinId": "cathode"
+        },
+        {
+          "componentId": "cmp_v1",
+          "pinId": "neg"
+        }
+      ]
+    }
+  ],
+  "wires": [
+    {
+      "id": "wire_1",
+      "netId": "net_vcc",
+      "kind": "jumper",
+      "from": {
+        "componentId": "cmp_v1",
+        "pinId": "pos"
+      },
+      "to": {
+        "componentId": "cmp_r1",
+        "pinId": "p1"
+      },
+      "color": "#B03A2E"
+    },
+    {
+      "id": "wire_2",
+      "netId": "net_led",
+      "kind": "jumper",
+      "from": {
+        "componentId": "cmp_r1",
+        "pinId": "p2"
+      },
+      "to": {
+        "componentId": "cmp_d1",
+        "pinId": "anode"
+      },
+      "color": "#B7950B"
+    },
+    {
+      "id": "wire_3",
+      "netId": "net_gnd",
+      "kind": "jumper",
+      "from": {
+        "componentId": "cmp_d1",
+        "pinId": "cathode"
+      },
+      "to": {
+        "componentId": "cmp_v1",
+        "pinId": "neg"
+      },
+      "color": "#2E4053"
+    }
+  ],
+  "schematic": {
+    "schemaVersion": "1.0.0",
+    "sheets": [
+      {
+        "id": "sheet_1",
+        "name": "Sayfa 1",
+        "size": {
+          "width": 297,
+          "height": 210
+        },
+        "symbols": [],
+        "wires": [],
+        "labels": []
+      }
+    ]
+  },
+  "pcb": {
+    "schemaVersion": "1.0.0",
+    "board": {
+      "outline": [],
+      "thickness": 1.6,
+      "copperLayers": 2
+    },
+    "layers": [
+      {
+        "id": "copper-top",
+        "name": "Üst Bakır",
+        "type": "copper",
+        "side": "top"
+      },
+      {
+        "id": "copper-bottom",
+        "name": "Alt Bakır",
+        "type": "copper",
+        "side": "bottom"
+      },
+      {
+        "id": "silkscreen-top",
+        "name": "Üst Serigrafi",
+        "type": "silkscreen",
+        "side": "top"
+      },
+      {
+        "id": "silkscreen-bottom",
+        "name": "Alt Serigrafi",
+        "type": "silkscreen",
+        "side": "bottom"
+      },
+      {
+        "id": "soldermask-top",
+        "name": "Üst Lehim Maskesi",
+        "type": "soldermask",
+        "side": "top"
+      },
+      {
+        "id": "soldermask-bottom",
+        "name": "Alt Lehim Maskesi",
+        "type": "soldermask",
+        "side": "bottom"
+      },
+      {
+        "id": "edge-cuts",
+        "name": "Kart Kenarı",
+        "type": "edge-cuts"
+      }
+    ],
+    "footprints": [],
+    "traces": [],
+    "vias": [],
+    "designRules": {
+      "minTraceWidth": 0.2,
+      "minClearance": 0.2,
+      "minViaDiameter": 0.6,
+      "minViaDrill": 0.3
+    }
+  }
+}

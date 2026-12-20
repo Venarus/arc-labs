@@ -1,0 +1,381 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "ntc.pas.c-polymer-6_3x8_0",
+ "typeNumber": 2364,
+ "category": "passive",
+ "classification": {
+  "contractCategory": "capacitors",
+  "group": {
+   "id": "polymer-capacitors",
+   "names": {
+    "tr": "Polimer Kondansatörler",
+    "en": "Polymer Capacitors"
+   }
+  }
+ },
+ "names": {
+  "tr": "Katı polimer alüminyum kondansatör, radyal, ø6,3 × 8,0 mm",
+  "en": "Solid polymer aluminium capacitor, radial, 6.3 x 8.0 mm"
+ },
+ "description": {
+  "tr": "Katı polimer alüminyum kondansatör, radyal, ø6,3 × 8,0 mm. Kılıf/yapı: kılıfsız alüminyum kutu; renkli şerit eksi ucu gösterir. Başlıca değerler: Tolerans 20 %; Çalışma sıcaklığı (en çok) 105 °C; Eşdeğer seri direnç 10 mΩ (tipik mertebe).",
+  "en": "Solid polymer aluminium capacitor, radial, 6.3 x 8.0 mm. Package: Radyal ø6.3x8.0. Key values: Tolerance 20 %; Operating temperature (max) 105 °C; Equivalent series resistance 10 mΩ."
+ },
+ "keywords": [
+  "c-polymer-6.3x8.0",
+  "radyal ø6.3x8.0",
+  "capacitor polymer",
+  "polimer kondansatörler"
+ ],
+ "referenceDesignatorPrefix": "C",
+ "variant": {
+  "package": "Radyal ø6.3x8.0"
+ },
+ "mounting": {
+  "type": "tht",
+  "breadboardCompatible": true,
+  "pinPitchMm": 2.5,
+  "rowSpacingMm": null,
+  "placement": {
+   "hosts": [
+    "breadboard",
+    "pcb"
+   ],
+   "snap": "breadboard-grid",
+   "rotationStepDeg": 90,
+   "straddlesCentreChannel": false,
+   "insertion": "downward-plugs",
+   "notesTr": null
+  }
+ },
+ "physical": {
+  "units": "mm",
+  "frame": "right-handed, +Y up, seating plane Y = 0",
+  "boundingBox": {
+   "min": [
+    -3.15,
+    -3.0,
+    -3.15
+   ],
+   "max": [
+    3.15,
+    8.0,
+    3.15
+   ]
+  },
+  "size": {
+   "x": 6.3,
+   "y": 11.0,
+   "z": 6.3
+  },
+  "nominalBody": {
+   "diameter": 6.3,
+   "height": 8.0
+  },
+  "dimensionSource": "nominal değerler; kaynak: üretici gövde boyutu",
+  "dimensionVerification": "nominal-generic"
+ },
+ "pins": [
+  {
+   "id": "p1",
+   "number": "1",
+   "name": "+",
+   "displayName": {
+    "tr": "+",
+    "en": "+"
+   },
+   "electricalType": "passive",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_000_1",
+     "position": [
+      -1.25,
+      0.0,
+      0.0
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "tht-lead",
+     "contact": {
+      "shape": "round",
+      "sizeMm": [
+       0.5,
+       0.5
+      ],
+      "lengthMm": 3.0
+     },
+     "anchorOffsetMm": [
+      0.0,
+      3.0,
+      0.0
+     ]
+    }
+   ],
+   "noteTr": "Pozitif uç",
+   "polarity": "positive"
+  },
+  {
+   "id": "p2",
+   "number": "2",
+   "name": "-",
+   "displayName": {
+    "tr": "-",
+    "en": "-"
+   },
+   "electricalType": "passive",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_001_2",
+     "position": [
+      1.25,
+      0.0,
+      0.0
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "tht-lead",
+     "contact": {
+      "shape": "round",
+      "sizeMm": [
+       0.5,
+       0.5
+      ],
+      "lengthMm": 3.0
+     },
+     "anchorOffsetMm": [
+      0.0,
+      3.0,
+      0.0
+     ]
+    }
+   ],
+   "noteTr": "Negatif uç",
+   "polarity": "negative"
+  }
+ ],
+ "internalConnections": [],
+ "electrical": {
+  "parameters": [
+   {
+    "id": "capacitance",
+    "name": {
+     "tr": "Kapasite",
+     "en": "Capacitance"
+    },
+    "unit": "F",
+    "unitSymbol": "F",
+    "valueType": "number",
+    "default": 0.0001,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "configurable",
+    "source": "generic-default",
+    "editable": true,
+    "noteTr": "Tasarımda seçilen değer: şematikte ve malzeme listesinde yazılır."
+   },
+   {
+    "id": "tolerance",
+    "name": {
+     "tr": "Tolerans",
+     "en": "Tolerance"
+    },
+    "unit": "%",
+    "unitSymbol": "%",
+    "valueType": "number",
+    "default": 20.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": null
+   },
+   {
+    "id": "t_op_max",
+    "name": {
+     "tr": "Çalışma sıcaklığı (en çok)",
+     "en": "Operating temperature (max)"
+    },
+    "unit": "degC",
+    "unitSymbol": "°C",
+    "valueType": "number",
+    "default": 105.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": null
+   },
+   {
+    "id": "esr",
+    "name": {
+     "tr": "Eşdeğer seri direnç",
+     "en": "Equivalent series resistance"
+    },
+    "unit": "ohm",
+    "unitSymbol": "Ω",
+    "valueType": "number",
+    "default": 0.01,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": "tipik değer; tipik mertebe"
+   }
+  ],
+  "simulation": {
+   "modelRef": null,
+   "deviceHint": "capacitor",
+   "status": "not-available"
+  }
+ },
+ "schematic": {
+  "symbolRef": "capacitor_polarized",
+  "status": "available"
+ },
+ "pcb": {
+  "footprintRef": "cp_radial_d6.3_p2.5",
+  "kicadEquivalent": null,
+  "packageName": "Radyal ø6.3x8.0",
+  "footprintVerified": true,
+  "status": "available"
+ },
+ "assets": {
+  "model": "models/ntc.pas.c-polymer-6_3x8_0.glb",
+  "thumbnail": "thumbnails/ntc.pas.c-polymer-6_3x8_0.webp",
+  "metadata": "metadata/ntc.pas.c-polymer-6_3x8_0.json",
+  "blendSource": ""
+ },
+ "materials": [
+  "metal_alu",
+  "plastic_blue",
+  "rubber_black",
+  "pin_tin"
+ ],
+ "dynamicMaterials": [],
+ "interactiveParts": [],
+ "attachPoints": [],
+ "extensions": {
+  "source": {
+   "package": "notreda-labs-yeni-bilesenler-0.1.0-20261203",
+   "libraryVersion": "0.1.0",
+   "category": "passive",
+   "subcategory": "capacitor_polymer",
+   "family": "C-POLYMER-6.3x8.0",
+   "geometryId": "g3ca320600219f149",
+   "template": "radial_can",
+   "technicalVerification": "pending_review"
+  },
+  "polarity": {
+   "polarized": true,
+   "positive_pin": "1",
+   "negative_pin": "2"
+  }
+ },
+ "modelStats": {
+  "triangles": 292,
+  "vertices": 320,
+  "meshes": 1,
+  "nodes": 3,
+  "instancedNodes": 0,
+  "materials": 4,
+  "textures": 0,
+  "glbBytes": 13448,
+  "generationSeconds": 0,
+  "exportSeconds": 0,
+  "thumbnailSeconds": 0,
+  "usesGpuInstancing": false,
+  "glbDrawCalls": 4
+ },
+ "capabilities": {
+  "visualModel": "available",
+  "physicalMetadata": "validated",
+  "electricalPins": "requires-validation",
+  "simulationModel": "not-applicable",
+  "schematicSymbol": "available",
+  "pcbFootprint": "available"
+ },
+ "validation": {
+  "status": "validated",
+  "pinMappingSource": "requires-validation",
+  "checks": {
+   "sourceGeometryValidation": {
+    "ok": true,
+    "detail": "automatic geometry validation of the source package"
+   },
+   "anchorPositions": {
+    "ok": true,
+    "detail": "every pin anchor of the GLB within 0.02 mm of the metadata position"
+   },
+   "glbContainer": {
+    "ok": true
+   },
+   "noTextures": {
+    "ok": true
+   }
+  },
+  "validatedAt": "2026-12-02T23:39:07Z",
+  "validatorVersion": "import_expansion 1.0.0"
+ },
+ "notes": {
+  "tr": [
+   "Teknik veriler (pin adları, anma değerleri, ölçüler) atıf yapılan belgelere dayanılarak derlenmiştir; üretici belgesiyle karşılaştırılarak doğrulanmamıştır."
+  ]
+ },
+ "references": [
+  {
+   "title": "Kondansatör seri veri sayfaları",
+   "publisher": "çok kaynaklı (ör. Murata, Samsung, TDK, Nichicon, Panasonic, WIMA)",
+   "url": null,
+   "document": null,
+   "usedFor": [
+    "pinout",
+    "ratings",
+    "package"
+   ],
+   "verification": "engineering-knowledge",
+   "accessed": "",
+   "redistributed": false
+  },
+  {
+   "title": "Fixed capacitors for use in electronic equipment",
+   "publisher": "IEC",
+   "url": null,
+   "document": "IEC 60384",
+   "usedFor": [
+    "package"
+   ],
+   "verification": "engineering-knowledge",
+   "accessed": "",
+   "redistributed": false
+  }
+ ],
+ "provenance": {
+  "geometry": "Bu proje için üretilmiş özgün parametrik model (şablon: radial_can)",
+  "data": "Belirtilen üretici belgeleri ve standartlardan yapay zekâ destekli derleme",
+  "authoring": "ai_assisted",
+  "generator": "notreda_gen",
+  "sourcePackage": "notreda-labs-yeni-bilesenler-0.1.0-20261203",
+  "license": {
+   "model_3d": "Özgün geometri; üçüncü taraf CAD verisi kullanılmamıştır. Hak sahibi: proje sahibi.",
+   "metadata": "Olgusal teknik veriler; atıf yapılan belgeler yayıncılarına aittir.",
+   "generator": "GPL-3.0-or-later (Blender bpy betikleri)",
+   "trademarks": "Üretici adları ve parça numaraları yalnızca tanımlama amacıyla kullanılır."
+  },
+  "thirdPartyAssets": []
+ }
+}

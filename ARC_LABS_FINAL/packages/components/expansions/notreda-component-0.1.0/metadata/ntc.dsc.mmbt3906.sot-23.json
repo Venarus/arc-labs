@@ -1,0 +1,428 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "ntc.dsc.mmbt3906.sot-23",
+ "typeNumber": 2089,
+ "category": "discrete",
+ "classification": {
+  "contractCategory": "transistors",
+  "group": {
+   "id": "bipolar-transistors",
+   "names": {
+    "tr": "BJT Transistörler",
+    "en": "Bipolar Transistors"
+   }
+  }
+ },
+ "names": {
+  "tr": "MMBT3906 PNP transistör (SOT-23)",
+  "en": "MMBT3906 PNP transistor (SOT-23)"
+ },
+ "description": {
+  "tr": "MMBT3906 PNP transistör (SOT-23). Kılıf/yapı: 3 bacaklı SOT-23 yüzey montaj kılıf. Başlıca değerler: Kollektör-emiter gerilimi VCEO 40 V; Kollektör akımı IC 200 mA; Toplam güç kaybı 350 mW; DC akım kazancı hFE (en az) 100 hFE; Geçiş frekansı fT 250 MHz. İşaret kodu (2A) üreticiye göre değişebilir.",
+  "en": "MMBT3906 PNP transistor (SOT-23). Package: SOT-23. Key values: Collector-emitter voltage VCEO 40 V; Collector current IC 200 mA; Total power dissipation 350 mW; DC current gain hFE (min) 100 hFE; Transition frequency fT 250 MHz."
+ },
+ "keywords": [
+  "mmbt3906",
+  "sot-23",
+  "onsemi",
+  "bjt",
+  "bjt transistörler"
+ ],
+ "referenceDesignatorPrefix": "Q",
+ "variant": {
+  "package": "SOT-23",
+  "manufacturer": "onsemi",
+  "partNumber": "MMBT3906"
+ },
+ "mounting": {
+  "type": "smd",
+  "breadboardCompatible": false,
+  "pinPitchMm": null,
+  "rowSpacingMm": null,
+  "placement": {
+   "hosts": [
+    "pcb"
+   ],
+   "snap": "none",
+   "rotationStepDeg": 90,
+   "straddlesCentreChannel": false,
+   "insertion": "downward-plugs",
+   "notesTr": null
+  }
+ },
+ "physical": {
+  "units": "mm",
+  "frame": "right-handed, +Y up, seating plane Y = 0",
+  "boundingBox": {
+   "min": [
+    -1.2,
+    0.0,
+    -1.45
+   ],
+   "max": [
+    1.2,
+    1.02,
+    1.45
+   ]
+  },
+  "size": {
+   "x": 2.4,
+   "y": 1.02,
+   "z": 2.9
+  },
+  "nominalBody": {
+   "length": 2.9,
+   "width": 1.3,
+   "height": 1.0
+  },
+  "dimensionSource": "nominal değerler; kaynak: JEDEC TO-236AB (SOT-23)",
+  "dimensionVerification": "nominal-generic"
+ },
+ "pins": [
+  {
+   "id": "p1",
+   "number": "1",
+   "name": "B",
+   "displayName": {
+    "tr": "B",
+    "en": "B"
+   },
+   "electricalType": "passive",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_000_1",
+     "position": [
+      -1.035,
+      0.0,
+      -0.95
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "smd-pad",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [
+       0.4,
+       0.378
+      ],
+      "lengthMm": null
+     }
+    }
+   ],
+   "noteTr": "Baz"
+  },
+  {
+   "id": "p2",
+   "number": "2",
+   "name": "E",
+   "displayName": {
+    "tr": "E",
+    "en": "E"
+   },
+   "electricalType": "passive",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_001_2",
+     "position": [
+      -1.035,
+      0.0,
+      0.95
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "smd-pad",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [
+       0.4,
+       0.378
+      ],
+      "lengthMm": null
+     }
+    }
+   ],
+   "noteTr": "Emiter"
+  },
+  {
+   "id": "p3",
+   "number": "3",
+   "name": "C",
+   "displayName": {
+    "tr": "C",
+    "en": "C"
+   },
+   "electricalType": "passive",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_002_3",
+     "position": [
+      1.035,
+      0.0,
+      0.0
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "smd-pad",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [
+       0.4,
+       0.378
+      ],
+      "lengthMm": null
+     }
+    }
+   ],
+   "noteTr": "Kollektör"
+  }
+ ],
+ "internalConnections": [],
+ "electrical": {
+  "parameters": [
+   {
+    "id": "vceo",
+    "name": {
+     "tr": "Kollektör-emiter gerilimi VCEO",
+     "en": "Collector-emitter voltage VCEO"
+    },
+    "unit": "V",
+    "unitSymbol": "V",
+    "valueType": "number",
+    "default": 40.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": null
+   },
+   {
+    "id": "ic_max",
+    "name": {
+     "tr": "Kollektör akımı IC",
+     "en": "Collector current IC"
+    },
+    "unit": "A",
+    "unitSymbol": "A",
+    "valueType": "number",
+    "default": 0.2,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": null
+   },
+   {
+    "id": "ptot",
+    "name": {
+     "tr": "Toplam güç kaybı",
+     "en": "Total power dissipation"
+    },
+    "unit": "W",
+    "unitSymbol": "W",
+    "valueType": "number",
+    "default": 0.35,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": null
+   },
+   {
+    "id": "hfe_min",
+    "name": {
+     "tr": "DC akım kazancı hFE (en az)",
+     "en": "DC current gain hFE (min)"
+    },
+    "unit": null,
+    "unitSymbol": "",
+    "valueType": "number",
+    "default": 100.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": null
+   },
+   {
+    "id": "ft",
+    "name": {
+     "tr": "Geçiş frekansı fT",
+     "en": "Transition frequency fT"
+    },
+    "unit": "Hz",
+    "unitSymbol": "Hz",
+    "valueType": "number",
+    "default": 250000000.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": "tipik değer"
+   }
+  ],
+  "simulation": {
+   "modelRef": null,
+   "deviceHint": "bjt_pnp",
+   "status": "not-available"
+  }
+ },
+ "schematic": {
+  "symbolRef": "bjt_pnp",
+  "status": "available"
+ },
+ "pcb": {
+  "footprintRef": "sot23",
+  "kicadEquivalent": null,
+  "packageName": "SOT-23",
+  "footprintVerified": true,
+  "status": "available"
+ },
+ "assets": {
+  "model": "models/ntc.dsc.mmbt3906.sot-23.glb",
+  "thumbnail": "thumbnails/ntc.dsc.mmbt3906.sot-23.webp",
+  "metadata": "metadata/ntc.dsc.mmbt3906.sot-23.json",
+  "blendSource": ""
+ },
+ "materials": [
+  "epoxy_black",
+  "pin_tin",
+  "marking"
+ ],
+ "dynamicMaterials": [],
+ "interactiveParts": [],
+ "attachPoints": [],
+ "extensions": {
+  "source": {
+   "package": "notreda-labs-yeni-bilesenler-0.1.0-20261203",
+   "libraryVersion": "0.1.0",
+   "category": "discrete",
+   "subcategory": "bjt",
+   "family": "MMBT3906",
+   "geometryId": "g0feb4a887b387e58",
+   "template": "gullwing",
+   "technicalVerification": "pending_review"
+  },
+  "deviceType": {
+   "class": "bjt",
+   "polarity": "PNP",
+   "darlington": false
+  },
+  "marking": [
+   "2A"
+  ]
+ },
+ "modelStats": {
+  "triangles": 132,
+  "vertices": 214,
+  "meshes": 1,
+  "nodes": 4,
+  "instancedNodes": 0,
+  "materials": 3,
+  "textures": 0,
+  "glbBytes": 9392,
+  "generationSeconds": 0,
+  "exportSeconds": 0,
+  "thumbnailSeconds": 0,
+  "usesGpuInstancing": false,
+  "glbDrawCalls": 3
+ },
+ "capabilities": {
+  "visualModel": "available",
+  "physicalMetadata": "validated",
+  "electricalPins": "requires-validation",
+  "simulationModel": "not-applicable",
+  "schematicSymbol": "available",
+  "pcbFootprint": "available"
+ },
+ "validation": {
+  "status": "validated",
+  "pinMappingSource": "requires-validation",
+  "checks": {
+   "sourceGeometryValidation": {
+    "ok": true,
+    "detail": "automatic geometry validation of the source package"
+   },
+   "anchorPositions": {
+    "ok": true,
+    "detail": "every pin anchor of the GLB within 0.02 mm of the metadata position"
+   },
+   "glbContainer": {
+    "ok": true
+   },
+   "noTextures": {
+    "ok": true
+   }
+  },
+  "validatedAt": "2026-12-02T23:36:21Z",
+  "validatorVersion": "import_expansion 1.0.0"
+ },
+ "notes": {
+  "tr": [
+   "Teknik veriler (pin adları, anma değerleri, ölçüler) atıf yapılan belgelere dayanılarak derlenmiştir; üretici belgesiyle karşılaştırılarak doğrulanmamıştır."
+  ]
+ },
+ "references": [
+  {
+   "title": "MMBT3906 data sheet",
+   "publisher": "onsemi",
+   "url": null,
+   "document": null,
+   "usedFor": [
+    "pinout",
+    "ratings",
+    "package"
+   ],
+   "verification": "engineering-knowledge",
+   "accessed": "",
+   "redistributed": false
+  },
+  {
+   "title": "JEDEC TO-236AB",
+   "publisher": "JEDEC",
+   "url": null,
+   "document": "JEDEC TO-236AB",
+   "usedFor": [
+    "package"
+   ],
+   "verification": "engineering-knowledge",
+   "accessed": "",
+   "redistributed": false
+  }
+ ],
+ "provenance": {
+  "geometry": "Bu proje için üretilmiş özgün parametrik model (şablon: gullwing)",
+  "data": "Belirtilen üretici belgeleri ve standartlardan yapay zekâ destekli derleme",
+  "authoring": "ai_assisted",
+  "generator": "notreda_gen",
+  "sourcePackage": "notreda-labs-yeni-bilesenler-0.1.0-20261203",
+  "license": {
+   "model_3d": "Özgün geometri; üçüncü taraf CAD verisi kullanılmamıştır. Hak sahibi: proje sahibi.",
+   "metadata": "Olgusal teknik veriler; atıf yapılan belgeler yayıncılarına aittir.",
+   "generator": "GPL-3.0-or-later (Blender bpy betikleri)",
+   "trademarks": "Üretici adları ve parça numaraları yalnızca tanımlama amacıyla kullanılır."
+  },
+  "thirdPartyAssets": []
+ }
+}

@@ -1,0 +1,607 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "ntc.lab.usbasp",
+ "typeNumber": 2220,
+ "category": "lab-instrument",
+ "classification": {
+  "contractCategory": "instruments",
+  "group": {
+   "id": "programmers",
+   "names": {
+    "tr": "Programlayıcılar",
+    "en": "Programmers"
+   }
+  }
+ },
+ "names": {
+  "tr": "USBasp AVR ISP programlayıcı (10 uçlu)",
+  "en": "USBasp AVR ISP programmer (10-pin)"
+ },
+ "description": {
+  "tr": "USBasp AVR ISP programlayıcı (10 uçlu). Kılıf/yapı: Baskılı devre kartı, 18 × 45 mm. Başlıca değerler: Lojik gerilimi 5 V (atlama ile 3,3 V seçilebilir); SPI saat frekansı (en çok) 375 kHz (varsayılan en çok). 10 uçlu ISP başlığı numaralandırması: 1 MOSI, 2 VCC, 3 NC, 4 GND, 5 RST, 6 GND, 7 SCK, 8 GND, 9 MISO, 10 GND.",
+  "en": "USBasp AVR ISP programmer (10-pin). Package: PCB 18x45 mm. Key values: Logic voltage 5 V; SPI clock frequency (max) 375 kHz."
+ },
+ "keywords": [
+  "usbasp",
+  "usbasp v2.0",
+  "pcb 18x45 mm",
+  "çeşitli üreticiler",
+  "programmer",
+  "programlayıcılar"
+ ],
+ "referenceDesignatorPrefix": "PRG",
+ "variant": {
+  "package": "PCB 18x45 mm",
+  "manufacturer": "Çeşitli üreticiler",
+  "partNumber": "USBasp V2.0"
+ },
+ "mounting": {
+  "type": "module",
+  "breadboardCompatible": false,
+  "pinPitchMm": null,
+  "rowSpacingMm": null,
+  "placement": {
+   "hosts": [
+    "bench"
+   ],
+   "snap": "none",
+   "rotationStepDeg": 90,
+   "straddlesCentreChannel": false,
+   "insertion": "downward-plugs",
+   "notesTr": null
+  }
+ },
+ "physical": {
+  "units": "mm",
+  "frame": "right-handed, +Y up, seating plane Y = 0",
+  "boundingBox": {
+   "min": [
+    -10.15,
+    0.0,
+    -28.5
+   ],
+   "max": [
+    10.15,
+    10.6,
+    22.5
+   ]
+  },
+  "size": {
+   "x": 20.3,
+   "y": 10.6,
+   "z": 51.0
+  },
+  "nominalBody": {
+   "length": 18.0,
+   "width": 45.0,
+   "height": 1.6
+  },
+  "dimensionSource": "nominal değerler; kaynak: üretici belgesi",
+  "dimensionVerification": "nominal-generic"
+ },
+ "pins": [
+  {
+   "id": "p1",
+   "number": "1",
+   "name": "MOSI",
+   "displayName": {
+    "tr": "MOSI",
+    "en": "MOSI"
+   },
+   "electricalType": "output",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_000_1",
+     "position": [
+      -5.08,
+      10.24,
+      18.57
+     ],
+     "direction": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "connector": "header-pin-0.64",
+     "contact": {
+      "shape": "square",
+      "sizeMm": [
+       0.64,
+       0.64
+      ],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p2",
+   "number": "2",
+   "name": "VCC",
+   "displayName": {
+    "tr": "VCC",
+    "en": "VCC"
+   },
+   "electricalType": "power-out",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_001_2",
+     "position": [
+      -5.08,
+      10.24,
+      16.03
+     ],
+     "direction": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "connector": "header-pin-0.64",
+     "contact": {
+      "shape": "square",
+      "sizeMm": [
+       0.64,
+       0.64
+      ],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p3",
+   "number": "3",
+   "name": "NC",
+   "displayName": {
+    "tr": "NC",
+    "en": "NC"
+   },
+   "electricalType": "no-connect",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_002_3",
+     "position": [
+      -2.54,
+      10.24,
+      18.57
+     ],
+     "direction": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "connector": "header-pin-0.64",
+     "contact": {
+      "shape": "square",
+      "sizeMm": [
+       0.64,
+       0.64
+      ],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p4",
+   "number": "4",
+   "name": "GND",
+   "displayName": {
+    "tr": "GND",
+    "en": "GND"
+   },
+   "electricalType": "ground",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_003_4",
+     "position": [
+      -2.54,
+      10.24,
+      16.03
+     ],
+     "direction": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "connector": "header-pin-0.64",
+     "contact": {
+      "shape": "square",
+      "sizeMm": [
+       0.64,
+       0.64
+      ],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p5",
+   "number": "5",
+   "name": "RST",
+   "displayName": {
+    "tr": "RST",
+    "en": "RST"
+   },
+   "electricalType": "output",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_004_5",
+     "position": [
+      0.0,
+      10.24,
+      18.57
+     ],
+     "direction": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "connector": "header-pin-0.64",
+     "contact": {
+      "shape": "square",
+      "sizeMm": [
+       0.64,
+       0.64
+      ],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p6",
+   "number": "6",
+   "name": "GND",
+   "displayName": {
+    "tr": "GND",
+    "en": "GND"
+   },
+   "electricalType": "ground",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_005_6",
+     "position": [
+      0.0,
+      10.24,
+      16.03
+     ],
+     "direction": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "connector": "header-pin-0.64",
+     "contact": {
+      "shape": "square",
+      "sizeMm": [
+       0.64,
+       0.64
+      ],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p7",
+   "number": "7",
+   "name": "SCK",
+   "displayName": {
+    "tr": "SCK",
+    "en": "SCK"
+   },
+   "electricalType": "output",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_006_7",
+     "position": [
+      2.54,
+      10.24,
+      18.57
+     ],
+     "direction": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "connector": "header-pin-0.64",
+     "contact": {
+      "shape": "square",
+      "sizeMm": [
+       0.64,
+       0.64
+      ],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p8",
+   "number": "8",
+   "name": "GND",
+   "displayName": {
+    "tr": "GND",
+    "en": "GND"
+   },
+   "electricalType": "ground",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_007_8",
+     "position": [
+      2.54,
+      10.24,
+      16.03
+     ],
+     "direction": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "connector": "header-pin-0.64",
+     "contact": {
+      "shape": "square",
+      "sizeMm": [
+       0.64,
+       0.64
+      ],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p9",
+   "number": "9",
+   "name": "MISO",
+   "displayName": {
+    "tr": "MISO",
+    "en": "MISO"
+   },
+   "electricalType": "input",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_008_9",
+     "position": [
+      5.08,
+      10.24,
+      18.57
+     ],
+     "direction": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "connector": "header-pin-0.64",
+     "contact": {
+      "shape": "square",
+      "sizeMm": [
+       0.64,
+       0.64
+      ],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p10",
+   "number": "10",
+   "name": "GND",
+   "displayName": {
+    "tr": "GND",
+    "en": "GND"
+   },
+   "electricalType": "ground",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_009_10",
+     "position": [
+      5.08,
+      10.24,
+      16.03
+     ],
+     "direction": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "connector": "header-pin-0.64",
+     "contact": {
+      "shape": "square",
+      "sizeMm": [
+       0.64,
+       0.64
+      ],
+      "lengthMm": null
+     }
+    }
+   ]
+  }
+ ],
+ "internalConnections": [],
+ "electrical": {
+  "parameters": [
+   {
+    "id": "v_logic",
+    "name": {
+     "tr": "Lojik gerilimi",
+     "en": "Logic voltage"
+    },
+    "unit": "V",
+    "unitSymbol": "V",
+    "valueType": "number",
+    "default": 5.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": "atlama ile 3,3 V seçilebilir"
+   },
+   {
+    "id": "spi_clock",
+    "name": {
+     "tr": "SPI saat frekansı (en çok)",
+     "en": "SPI clock frequency (max)"
+    },
+    "unit": "Hz",
+    "unitSymbol": "Hz",
+    "valueType": "number",
+    "default": 375000.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": "varsayılan en çok"
+   }
+  ],
+  "simulation": {
+   "modelRef": null,
+   "deviceHint": null,
+   "status": "not-available"
+  }
+ },
+ "schematic": {
+  "symbolRef": null,
+  "status": "generated-block"
+ },
+ "pcb": {
+  "footprintRef": "ntc.fp.pcb-18x45-mm.a1b680a6",
+  "kicadEquivalent": null,
+  "packageName": "PCB 18x45 mm",
+  "footprintVerified": false,
+  "status": "available"
+ },
+ "assets": {
+  "model": "models/ntc.lab.usbasp.glb",
+  "thumbnail": "thumbnails/ntc.lab.usbasp.webp",
+  "metadata": "metadata/ntc.lab.usbasp.json",
+  "blendSource": ""
+ },
+ "materials": [
+  "pcb_blue",
+  "plastic_black",
+  "pin_gold",
+  "metal_shell",
+  "epoxy_black",
+  "pin_tin",
+  "epoxy_mark",
+  "led_red",
+  "led_green"
+ ],
+ "dynamicMaterials": [],
+ "interactiveParts": [],
+ "attachPoints": [],
+ "extensions": {
+  "source": {
+   "package": "notreda-labs-yeni-bilesenler-0.1.0-20261203",
+   "libraryVersion": "0.1.0",
+   "category": "lab_instrument",
+   "subcategory": "programmer",
+   "family": "USBasp",
+   "geometryId": "ge41bb03f4ed91adc",
+   "template": "board",
+   "technicalVerification": "pending_review"
+  },
+  "marking": [
+   "USBasp"
+  ]
+ },
+ "modelStats": {
+  "triangles": 1224,
+  "vertices": 2186,
+  "meshes": 1,
+  "nodes": 11,
+  "instancedNodes": 0,
+  "materials": 9,
+  "textures": 0,
+  "glbBytes": 69240,
+  "generationSeconds": 0,
+  "exportSeconds": 0,
+  "thumbnailSeconds": 0,
+  "usesGpuInstancing": false,
+  "glbDrawCalls": 9
+ },
+ "capabilities": {
+  "visualModel": "available",
+  "physicalMetadata": "validated",
+  "electricalPins": "requires-validation",
+  "simulationModel": "not-applicable",
+  "schematicSymbol": "not-available",
+  "pcbFootprint": "available"
+ },
+ "validation": {
+  "status": "validated",
+  "pinMappingSource": "requires-validation",
+  "checks": {
+   "sourceGeometryValidation": {
+    "ok": true,
+    "detail": "automatic geometry validation of the source package"
+   },
+   "anchorPositions": {
+    "ok": true,
+    "detail": "every pin anchor of the GLB within 0.02 mm of the metadata position"
+   },
+   "glbContainer": {
+    "ok": true
+   },
+   "noTextures": {
+    "ok": true
+   }
+  },
+  "validatedAt": "2026-12-02T23:44:59Z",
+  "validatorVersion": "import_expansion 1.0.0"
+ },
+ "notes": {
+  "tr": [
+   "Şablonda işaretleme alanı yok; işaret yalnızca üst veride tutulur.",
+   "Teknik veriler (pin adları, anma değerleri, ölçüler) atıf yapılan belgelere dayanılarak derlenmiştir; üretici belgesiyle karşılaştırılarak doğrulanmamıştır."
+  ]
+ },
+ "references": [
+  {
+   "title": "USBasp - USB programmer for Atmel AVR controllers",
+   "publisher": "Thomas Fischl",
+   "url": "https://www.fischl.de/usbasp/",
+   "document": null,
+   "usedFor": [
+    "pinout",
+    "ratings",
+    "package"
+   ],
+   "verification": "engineering-knowledge",
+   "accessed": "2026-12-02",
+   "redistributed": false
+  }
+ ],
+ "provenance": {
+  "geometry": "Bu proje için üretilmiş özgün parametrik model (şablon: board)",
+  "data": "Belirtilen üretici belgeleri ve standartlardan yapay zekâ destekli derleme",
+  "authoring": "ai_assisted",
+  "generator": "notreda_gen",
+  "sourcePackage": "notreda-labs-yeni-bilesenler-0.1.0-20261203",
+  "license": {
+   "model_3d": "Özgün geometri; üçüncü taraf CAD verisi kullanılmamıştır. Hak sahibi: proje sahibi.",
+   "metadata": "Olgusal teknik veriler; atıf yapılan belgeler yayıncılarına aittir.",
+   "generator": "GPL-3.0-or-later (Blender bpy betikleri)",
+   "trademarks": "Üretici adları ve parça numaraları yalnızca tanımlama amacıyla kullanılır."
+  },
+  "thirdPartyAssets": []
+ }
+}

@@ -1,0 +1,867 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "ntc.con.usb-c-receptacle-16p",
+ "typeNumber": 1325,
+ "category": "connector",
+ "classification": {
+  "contractCategory": "wires",
+  "group": {
+   "id": "usb-connectors",
+   "names": {
+    "tr": "USB Konnektörler",
+    "en": "USB Connectors"
+   }
+  }
+ },
+ "names": {
+  "tr": "USB Tip-C dişi konnektör (16 uçlu, USB 2.0, yüzey montaj)",
+  "en": "USB Type-C receptacle (16-pin, USB 2.0, surface mount)"
+ },
+ "description": {
+  "tr": "USB Tip-C dişi konnektör (16 uçlu, USB 2.0, yüzey montaj). Kılıf/yapı: USB-C dişi, yüzey montaj. Başlıca değerler: Anma akımı 3 A (VBUS, tipik); Anma gerilimi 20 V; Takma-çıkarma ömrü 10000.",
+  "en": "USB Type-C receptacle (16-pin, USB 2.0, surface mount). Package: USB-C receptacle 8.94x7.35 mm. Key values: Rated current 3 A; Rated voltage 20 V; Mating cycles 10000."
+ },
+ "keywords": [
+  "type-c-31-m-12",
+  "usb-c receptacle 16p",
+  "usb-c receptacle 8.94x7.35 mm",
+  "korean hroparts elec",
+  "usb",
+  "usb konnektörler"
+ ],
+ "referenceDesignatorPrefix": "J",
+ "variant": {
+  "package": "USB-C receptacle 8.94x7.35 mm",
+  "manufacturer": "Korean Hroparts Elec",
+  "partNumber": "TYPE-C-31-M-12"
+ },
+ "mounting": {
+  "type": "smd",
+  "breadboardCompatible": false,
+  "pinPitchMm": 4.2,
+  "rowSpacingMm": 8.64,
+  "placement": {
+   "hosts": [
+    "pcb"
+   ],
+   "snap": "none",
+   "rotationStepDeg": 90,
+   "straddlesCentreChannel": false,
+   "insertion": "downward-plugs",
+   "notesTr": null
+  }
+ },
+ "physical": {
+  "units": "mm",
+  "frame": "right-handed, +Y up, seating plane Y = 0",
+  "boundingBox": {
+   "min": [
+    -4.57,
+    -1.0,
+    -4.7
+   ],
+   "max": [
+    4.57,
+    3.26,
+    3.695
+   ]
+  },
+  "size": {
+   "x": 9.14,
+   "y": 4.26,
+   "z": 8.395
+  },
+  "nominalBody": {
+   "length": 7.35,
+   "width": 8.94,
+   "height": 3.26
+  },
+  "dimensionSource": "nominal değerler; kaynak: üretici belgesi",
+  "dimensionVerification": "nominal-generic"
+ },
+ "pins": [
+  {
+   "id": "pa1b12",
+   "number": "A1B12",
+   "name": "GND",
+   "displayName": {
+    "tr": "GND",
+    "en": "GND"
+   },
+   "electricalType": "ground",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_004_A1B12",
+     "position": [
+      -3.2,
+      0.0,
+      -4.1
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "smd-pad",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [
+       1.2,
+       0.6
+      ],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "pa4b9",
+   "number": "A4B9",
+   "name": "VBUS",
+   "displayName": {
+    "tr": "VBUS",
+    "en": "VBUS"
+   },
+   "electricalType": "power-in",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_005_A4B9",
+     "position": [
+      -2.4,
+      0.0,
+      -4.1
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "smd-pad",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [
+       1.2,
+       0.6
+      ],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "pb8",
+   "number": "B8",
+   "name": "SBU2",
+   "displayName": {
+    "tr": "SBU2",
+    "en": "SBU2"
+   },
+   "electricalType": "passive",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_006_B8",
+     "position": [
+      -1.75,
+      0.0,
+      -4.1
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "smd-pad",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [
+       1.2,
+       0.3
+      ],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "pa5",
+   "number": "A5",
+   "name": "CC1",
+   "displayName": {
+    "tr": "CC1",
+    "en": "CC1"
+   },
+   "electricalType": "passive",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_007_A5",
+     "position": [
+      -1.25,
+      0.0,
+      -4.1
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "smd-pad",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [
+       1.2,
+       0.3
+      ],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "pb7",
+   "number": "B7",
+   "name": "D-",
+   "displayName": {
+    "tr": "D-",
+    "en": "D-"
+   },
+   "electricalType": "passive",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_008_B7",
+     "position": [
+      -0.75,
+      0.0,
+      -4.1
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "smd-pad",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [
+       1.2,
+       0.3
+      ],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "pa6",
+   "number": "A6",
+   "name": "D+",
+   "displayName": {
+    "tr": "D+",
+    "en": "D+"
+   },
+   "electricalType": "passive",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_009_A6",
+     "position": [
+      -0.25,
+      0.0,
+      -4.1
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "smd-pad",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [
+       1.2,
+       0.3
+      ],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "pa7",
+   "number": "A7",
+   "name": "D-",
+   "displayName": {
+    "tr": "D-",
+    "en": "D-"
+   },
+   "electricalType": "passive",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_010_A7",
+     "position": [
+      0.25,
+      0.0,
+      -4.1
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "smd-pad",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [
+       1.2,
+       0.3
+      ],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "pb6",
+   "number": "B6",
+   "name": "D+",
+   "displayName": {
+    "tr": "D+",
+    "en": "D+"
+   },
+   "electricalType": "passive",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_011_B6",
+     "position": [
+      0.75,
+      0.0,
+      -4.1
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "smd-pad",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [
+       1.2,
+       0.3
+      ],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "pa8",
+   "number": "A8",
+   "name": "SBU1",
+   "displayName": {
+    "tr": "SBU1",
+    "en": "SBU1"
+   },
+   "electricalType": "passive",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_012_A8",
+     "position": [
+      1.25,
+      0.0,
+      -4.1
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "smd-pad",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [
+       1.2,
+       0.3
+      ],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "pb5",
+   "number": "B5",
+   "name": "CC2",
+   "displayName": {
+    "tr": "CC2",
+    "en": "CC2"
+   },
+   "electricalType": "passive",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_013_B5",
+     "position": [
+      1.75,
+      0.0,
+      -4.1
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "smd-pad",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [
+       1.2,
+       0.3
+      ],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "pb4a9",
+   "number": "B4A9",
+   "name": "VBUS",
+   "displayName": {
+    "tr": "VBUS",
+    "en": "VBUS"
+   },
+   "electricalType": "power-in",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_014_B4A9",
+     "position": [
+      2.4,
+      0.0,
+      -4.1
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "smd-pad",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [
+       1.2,
+       0.6
+      ],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "pb1a12",
+   "number": "B1A12",
+   "name": "GND",
+   "displayName": {
+    "tr": "GND",
+    "en": "GND"
+   },
+   "electricalType": "ground",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_015_B1A12",
+     "position": [
+      3.2,
+      0.0,
+      -4.1
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "smd-pad",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [
+       1.2,
+       0.6
+      ],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "ps1",
+   "number": "S1",
+   "name": "SHIELD",
+   "displayName": {
+    "tr": "SHIELD",
+    "en": "SHIELD"
+   },
+   "electricalType": "passive",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_000_S1",
+     "position": [
+      -4.32,
+      0.0,
+      -2.6
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "tht-lead",
+     "contact": {
+      "shape": "flat",
+      "sizeMm": [
+       1.2,
+       0.5
+      ],
+      "lengthMm": 1.0
+     },
+     "anchorOffsetMm": [
+      0.0,
+      1.0,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ps2",
+   "number": "S2",
+   "name": "SHIELD",
+   "displayName": {
+    "tr": "SHIELD",
+    "en": "SHIELD"
+   },
+   "electricalType": "passive",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_001_S2",
+     "position": [
+      4.32,
+      0.0,
+      -2.6
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "tht-lead",
+     "contact": {
+      "shape": "flat",
+      "sizeMm": [
+       1.2,
+       0.5
+      ],
+      "lengthMm": 1.0
+     },
+     "anchorOffsetMm": [
+      0.0,
+      1.0,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ps3",
+   "number": "S3",
+   "name": "SHIELD",
+   "displayName": {
+    "tr": "SHIELD",
+    "en": "SHIELD"
+   },
+   "electricalType": "passive",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_002_S3",
+     "position": [
+      -4.32,
+      0.0,
+      1.6
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "tht-lead",
+     "contact": {
+      "shape": "flat",
+      "sizeMm": [
+       1.6,
+       0.5
+      ],
+      "lengthMm": 1.0
+     },
+     "anchorOffsetMm": [
+      0.0,
+      1.0,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ps4",
+   "number": "S4",
+   "name": "SHIELD",
+   "displayName": {
+    "tr": "SHIELD",
+    "en": "SHIELD"
+   },
+   "electricalType": "passive",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_003_S4",
+     "position": [
+      4.32,
+      0.0,
+      1.6
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "tht-lead",
+     "contact": {
+      "shape": "flat",
+      "sizeMm": [
+       1.6,
+       0.5
+      ],
+      "lengthMm": 1.0
+     },
+     "anchorOffsetMm": [
+      0.0,
+      1.0,
+      0.0
+     ]
+    }
+   ]
+  }
+ ],
+ "internalConnections": [
+  [
+   "pa1b12",
+   "pb1a12"
+  ],
+  [
+   "pa4b9",
+   "pb4a9"
+  ]
+ ],
+ "electrical": {
+  "parameters": [
+   {
+    "id": "i_rated",
+    "name": {
+     "tr": "Anma akımı",
+     "en": "Rated current"
+    },
+    "unit": "A",
+    "unitSymbol": "A",
+    "valueType": "number",
+    "default": 3.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": "VBUS, tipik"
+   },
+   {
+    "id": "v_rated",
+    "name": {
+     "tr": "Anma gerilimi",
+     "en": "Rated voltage"
+    },
+    "unit": "V",
+    "unitSymbol": "V",
+    "valueType": "number",
+    "default": 20.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": null
+   },
+   {
+    "id": "cycles",
+    "name": {
+     "tr": "Takma-çıkarma ömrü",
+     "en": "Mating cycles"
+    },
+    "unit": null,
+    "unitSymbol": "",
+    "valueType": "number",
+    "default": 10000.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": null
+   }
+  ],
+  "simulation": {
+   "modelRef": null,
+   "deviceHint": null,
+   "status": "not-available"
+  }
+ },
+ "schematic": {
+  "symbolRef": null,
+  "status": "generated-block"
+ },
+ "pcb": {
+  "footprintRef": "ntc.fp.usb-c-receptacle-8.94x7.35-mm.2a0ec116",
+  "kicadEquivalent": null,
+  "packageName": "USB-C receptacle 8.94x7.35 mm",
+  "footprintVerified": false,
+  "status": "available"
+ },
+ "assets": {
+  "model": "models/ntc.con.usb-c-receptacle-16p.glb",
+  "thumbnail": "thumbnails/ntc.con.usb-c-receptacle-16p.webp",
+  "metadata": "metadata/ntc.con.usb-c-receptacle-16p.json",
+  "blendSource": ""
+ },
+ "materials": [
+  "metal_shell",
+  "hole_dark",
+  "plastic_black",
+  "pin_tin"
+ ],
+ "dynamicMaterials": [],
+ "interactiveParts": [],
+ "attachPoints": [],
+ "extensions": {
+  "source": {
+   "package": "notreda-labs-yeni-bilesenler-0.1.0-20261203",
+   "libraryVersion": "0.1.0",
+   "category": "connector",
+   "subcategory": "usb",
+   "family": "USB-C receptacle 16P",
+   "geometryId": "g71c976b7841ca615",
+   "template": "shell_conn",
+   "technicalVerification": "pending_review"
+  }
+ },
+ "modelStats": {
+  "triangles": 208,
+  "vertices": 416,
+  "meshes": 1,
+  "nodes": 17,
+  "instancedNodes": 0,
+  "materials": 4,
+  "textures": 0,
+  "glbBytes": 18064,
+  "generationSeconds": 0,
+  "exportSeconds": 0,
+  "thumbnailSeconds": 0,
+  "usesGpuInstancing": false,
+  "glbDrawCalls": 4
+ },
+ "capabilities": {
+  "visualModel": "available",
+  "physicalMetadata": "validated",
+  "electricalPins": "requires-validation",
+  "simulationModel": "not-applicable",
+  "schematicSymbol": "not-available",
+  "pcbFootprint": "available"
+ },
+ "validation": {
+  "status": "validated",
+  "pinMappingSource": "requires-validation",
+  "checks": {
+   "sourceGeometryValidation": {
+    "ok": true,
+    "detail": "automatic geometry validation of the source package"
+   },
+   "anchorPositions": {
+    "ok": true,
+    "detail": "every pin anchor of the GLB within 0.02 mm of the metadata position"
+   },
+   "glbContainer": {
+    "ok": true
+   },
+   "noTextures": {
+    "ok": true
+   }
+  },
+  "validatedAt": "2026-12-02T23:41:18Z",
+  "validatorVersion": "import_expansion 1.0.0"
+ },
+ "notes": {
+  "tr": [
+   "Teknik veriler (pin adları, anma değerleri, ölçüler) atıf yapılan belgelere dayanılarak derlenmiştir; üretici belgesiyle karşılaştırılarak doğrulanmamıştır."
+  ]
+ },
+ "references": [
+  {
+   "title": "TYPE-C-31-M-12 data sheet",
+   "publisher": "Korean Hroparts Elec",
+   "url": null,
+   "document": null,
+   "usedFor": [
+    "pinout",
+    "ratings",
+    "package"
+   ],
+   "verification": "engineering-knowledge",
+   "accessed": "",
+   "redistributed": false
+  },
+  {
+   "title": "USB Type-C Cable and Connector Specification",
+   "publisher": "USB Implementers Forum",
+   "url": null,
+   "document": "USB Type-C",
+   "usedFor": [
+    "package"
+   ],
+   "verification": "engineering-knowledge",
+   "accessed": "",
+   "redistributed": false
+  }
+ ],
+ "provenance": {
+  "geometry": "Bu proje için üretilmiş özgün parametrik model (şablon: shell_conn)",
+  "data": "Belirtilen üretici belgeleri ve standartlardan yapay zekâ destekli derleme",
+  "authoring": "ai_assisted",
+  "generator": "notreda_gen",
+  "sourcePackage": "notreda-labs-yeni-bilesenler-0.1.0-20261203",
+  "license": {
+   "model_3d": "Özgün geometri; üçüncü taraf CAD verisi kullanılmamıştır. Hak sahibi: proje sahibi.",
+   "metadata": "Olgusal teknik veriler; atıf yapılan belgeler yayıncılarına aittir.",
+   "generator": "GPL-3.0-or-later (Blender bpy betikleri)",
+   "trademarks": "Üretici adları ve parça numaraları yalnızca tanımlama amacıyla kullanılır."
+  },
+  "thirdPartyAssets": []
+ }
+}

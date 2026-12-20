@@ -1,0 +1,583 @@
+/**
+ * Runs simulations for the application.
+ *
+ * The engine of @notreda/simulation works in its own worker; this service owns that worker,
+ * translates between the application's circuit and the engine (circuitTranslator,
+ * resultTranslator) and keeps the state the simulation workspace displays.
+ *
+ * Results never outlive the circuit they were computed for:
+ * - a bounded analysis whose circuit changed while it ran is reported as cancelled, with a
+ *   note, and its values are dropped;
+ * - a result that is on display is marked `outdated` as soon as a component value or a
+ *   connection changes;
+ * - a live simulation takes over changes it can (a pressed button, a turned knob) and is
+ *   restarted with the new netlist for every other change.
+ */
+import { electricalPinOf } from '@notreda/components';
+import { buildSimulationRequest } from '@notreda/core/src/core/simulation/buildRequest';
+import { createStore } from '@notreda/core/src/core/store/createStore';
+import type { SimulationObserver, SimulationSession, SimulationSessionState } from '@notreda/core/src/integration/moduleApis';
+import type { ModuleContext } from '@notreda/core/src/integration/moduleTypes';
+import type { PinReference, Project, SimulationAnalysis, SimulationAnalysisType, SimulationRequest, SimulationResult } from '@notreda/shared';
+import type { MultimeterConfig, RemoteSimulationHandle, SimulationProgress, SimulationResult as EngineResult, SimulationWorkerClient } from '@notreda/simulation';
+import { isBlocked, type TranslatedCircuit } from './circuitTranslator';
+import type { MeasuredReading, MeasureRequest, MeasureResponse } from './instrument.worker';
+import { createDiagnosticTranslator, failedResult, toContractResult, toLiveResult } from './resultTranslator';
+import { liveUpdateFor, planRun, type RunPlan } from './runPlan';
+import { readSimulationSettings, type MultimeterModeSetting, type SimulationSettings } from './settings';
+import { circuitSignature, parameterSignature, topologySignature } from './signature';
+
+export type RunStatus = 'idle' | 'starting' | 'running' | 'paused' | 'completed' | 'failed' | 'stopped';
+
+export interface RunSnapshot {
+  status: RunStatus;
+  analysisType: SimulationAnalysisType | null;
+  /** Progress of a bounded analysis, 0..1; null for a live simulation. */
+  fraction: number | null;
+  /** Simulated time in seconds. */
+  simulatedTime: number | null;
+  plan: RunPlan | null;
+  /** Result of the engine for the last finished run (waveforms, frequency response, digital traces). */
+  native: EngineResult | null;
+  /** Latest result in the form of the shared contract (the last state of a running live simulation, or the final result). */
+  result: SimulationResult | null;
+  /** The result is a state of a simulation that is still running. */
+  live: boolean;
+  /** A component value or a connection changed after the result was computed. */
+  outdated: boolean;
+}
+
+/** The worker the multimeter readings are computed in, as far as the service uses it. */
+export interface InstrumentWorkerLike {
+  postMessage(message: MeasureRequest): void;
+  addEventListener(type: 'message', listener: (event: { data: MeasureResponse }) => void): void;
+  addEventListener(type: 'error', listener: (event: { message?: string }) => void): void;
+  terminate(): void;
+}
+
+/**
+ * Where the computing happens. The application supplies browser workers (workers.ts); tests
+ * supply hosts that run in the same process, so that the service is tested as it is.
+ */
+export interface SimulationWorkers {
+  createClient(locale: 'tr' | 'en'): SimulationWorkerClient;
+  createInstrumentWorker(): InstrumentWorkerLike;
+}
+
+export interface SimulationServiceOptions {
+  /** How long the engine may take to accept a circuit before the run is reported as failed. */
+  loadTimeoutMs?: number;
+  /** How long the engine may take to end a run that was stopped before its worker is replaced. */
+  stopTimeoutMs?: number;
+}
+
+const DEFAULT_LOAD_TIMEOUT_MS = 20_000;
+const DEFAULT_STOP_TIMEOUT_MS = 4_000;
+
+const IDLE: RunSnapshot = { status: 'idle', analysisType: null, fraction: null, simulatedTime: null, plan: null, native: null, result: null, live: false, outdated: false };
+
+interface ActiveRun {
+  observer: SimulationObserver;
+  analysis: SimulationAnalysis;
+  plan: RunPlan | null;
+  handle: RemoteSimulationHandle | null;
+  state: SimulationSessionState;
+  startedAt: string;
+  stopRequested: boolean;
+  interactive: boolean;
+  /** Incremented by every (re)start, so that a launch that was overtaken ends quietly. */
+  generation: number;
+  /**
+   * The project changed while the run was being started or restarted. A change in that window
+   * cannot be handed to the engine (there is no running job yet); it is taken over as soon as
+   * the job exists, so that the simulation never keeps running an older circuit.
+   */
+  pendingChange: boolean;
+  /** Replaces the worker when a stopped run does not end. */
+  stopTimer: ReturnType<typeof setTimeout> | null;
+  topology: string;
+  parameters: string;
+  settingsKey: string;
+  signature: string;
+}
+
+const describe = (error: unknown): string => (error instanceof Error ? error.message : String(error));
+
+/** The part of the settings a running simulation depends on. */
+function runSettingsKey(settings: SimulationSettings): string {
+  const firmware = Object.entries(settings.firmware).map(([componentId, image]) => `${componentId}:${image.name}:${image.hex.length}`);
+  return JSON.stringify([settings.analysis, settings.instruments.functionGenerator, settings.instruments.powerSupply, settings.instruments.oscilloscope.channels, settings.instruments.logicAnalyzer, firmware]);
+}
+
+export class SimulationService {
+  readonly store = createStore<RunSnapshot>(IDLE);
+  private client: SimulationWorkerClient | null = null;
+  private instrumentWorker: InstrumentWorkerLike | null = null;
+  private readonly pendingMeasurements = new Map<number, { resolve(reading: MeasuredReading): void; reject(error: Error): void }>();
+  private nextMeasurementId = 1;
+  private active: ActiveRun | null = null;
+  private resultSignature = '';
+  private readonly unsubscribeProject: () => void;
+  private disposed = false;
+
+  private readonly loadTimeoutMs: number;
+  private readonly stopTimeoutMs: number;
+
+  constructor(
+    private readonly context: ModuleContext,
+    private readonly workers: SimulationWorkers,
+    options: SimulationServiceOptions = {},
+  ) {
+    this.loadTimeoutMs = options.loadTimeoutMs ?? DEFAULT_LOAD_TIMEOUT_MS;
+    this.stopTimeoutMs = options.stopTimeoutMs ?? DEFAULT_STOP_TIMEOUT_MS;
+    this.unsubscribeProject = context.project.subscribe((document) => this.onProjectChanged(document));
+  }
+
+  /** URL of a file in the application's asset folder (example firmware). */
+  assetUrl(relativePath: string): string {
+    return this.context.assets.resolveUrl(relativePath);
+  }
+
+  private get locale(): 'tr' | 'en' {
+    return this.context.locale.getLanguage() === 'en' ? 'en' : 'tr';
+  }
+
+  private ensureClient(): SimulationWorkerClient {
+    if (this.client && !this.client.isTerminated) return this.client;
+    this.client = this.workers.createClient(this.locale);
+    return this.client;
+  }
+
+  /** The engine did not answer in time: a message the user can act on, in the language of the interface. */
+  private timeoutError(seconds: number): Error {
+    const error = new Error(
+      this.locale === 'en'
+        ? `The simulation engine did not answer within ${seconds} s. It was restarted; run the simulation again.`
+        : `Simülasyon motoru ${seconds} saniye içinde yanıt vermedi. Motor yeniden başlatıldı; simülasyonu tekrar çalıştırın.`,
+    );
+    error.name = 'SIMULATION_TIMEOUT';
+    return error;
+  }
+
+  private withTimeout<T>(promise: Promise<T>, milliseconds: number): Promise<T> {
+    return new Promise<T>((resolve, reject) => {
+      const timer = setTimeout(() => reject(this.timeoutError(Math.round(milliseconds / 1000))), milliseconds);
+      promise.then(
+        (value) => {
+          clearTimeout(timer);
+          resolve(value);
+        },
+        (error: unknown) => {
+          clearTimeout(timer);
+          reject(error instanceof Error ? error : new Error(String(error)));
+        },
+      );
+    });
+  }
+
+  private clearStopTimer(run: ActiveRun): void {
+    if (run.stopTimer !== null) clearTimeout(run.stopTimer);
+    run.stopTimer = null;
+  }
+
+  /** A worker that failed is replaced by a fresh one at the next run. */
+  private dropClient(): void {
+    const client = this.client;
+    this.client = null;
+    void client?.terminate().catch(() => undefined);
+  }
+
+  /* ---------------------------------------------------------------- */
+  /* Runs                                                             */
+  /* ---------------------------------------------------------------- */
+
+  start(request: SimulationRequest, observer: SimulationObserver): SimulationSession {
+    this.abandonActive();
+    const run: ActiveRun = {
+      observer,
+      analysis: request.analysis,
+      plan: null,
+      handle: null,
+      state: 'running',
+      startedAt: new Date().toISOString(),
+      stopRequested: false,
+      interactive: request.analysis.type === 'interactive',
+      generation: 0,
+      pendingChange: false,
+      stopTimer: null,
+      topology: '',
+      parameters: '',
+      settingsKey: '',
+      signature: '',
+    };
+    this.active = run;
+    this.store.setState({ ...IDLE, status: 'starting', analysisType: request.analysis.type });
+    void this.launch(run, request);
+    return {
+      pause: () => {
+        if (this.active === run && run.state === 'running') run.handle?.pause();
+      },
+      resume: () => {
+        if (this.active === run && run.state === 'paused') run.handle?.resume();
+      },
+      stop: () => this.stop(run),
+      getState: () => run.state,
+    };
+  }
+
+  private async launch(run: ActiveRun, hostRequest: SimulationRequest): Promise<void> {
+    const generation = (run.generation += 1);
+    const overtaken = (): boolean => this.active !== run || run.generation !== generation;
+    try {
+      const document = this.context.project.getDocument();
+      const settings = readSimulationSettings(document);
+      // The analysis chosen in the project decides: the host asks for an operating point when the
+      // user chose a DC sweep (see planRun).
+      const plan = planRun(hostRequest, settings, document?.settings.simulation.analysis);
+      run.plan = plan;
+      run.topology = topologySignature(plan.request.circuit);
+      run.parameters = parameterSignature(plan.request.circuit);
+      run.signature = circuitSignature(plan.request.circuit);
+      run.settingsKey = runSettingsKey(settings);
+      this.store.setState({ plan, analysisType: plan.request.analysis.type });
+
+      // A request the translation knows cannot be solved (an AC sweep without an input, a sweep
+      // of a source that is not connected) ends here, with the note that says what is missing.
+      if (isBlocked(plan.circuit)) {
+        // Reported after `start` has returned its session, like every other result.
+        await Promise.resolve();
+        if (!overtaken()) this.finish(run, failedResult(plan.request, [...plan.circuit.notes], new Date(run.startedAt)), null);
+        return;
+      }
+
+      const client = this.ensureClient();
+      const loaded = await this.withTimeout(client.loadProject(plan.circuit.project), this.loadTimeoutMs);
+      if (overtaken()) return;
+      if (run.stopRequested) {
+        this.finish(run, failedResult(plan.request, [], new Date(run.startedAt), 'cancelled'), null);
+        return;
+      }
+      if (!loaded.ok) {
+        const diagnostics = loaded.diagnostics.map(createDiagnosticTranslator(plan.request, plan.circuit));
+        this.finish(run, failedResult(plan.request, [...plan.circuit.notes, ...diagnostics], new Date(run.startedAt)), null);
+        return;
+      }
+
+      const handle = client.start(plan.circuit.request);
+      run.handle = handle;
+      run.state = 'running';
+      this.store.setState({ status: 'running' });
+      run.observer.onStateChange?.('running');
+      handle.onProgress((progress) => {
+        if (run.handle !== handle || this.active !== run) return;
+        try {
+          this.onProgress(run, progress);
+        } catch (error) {
+          // A state that cannot be shown must not leave an older one on display as if it were current.
+          handle.cancel();
+          this.fail(run, error);
+        }
+      });
+      handle.result.then(
+        (native) => {
+          if (run.handle === handle && this.active === run) this.onFinished(run, native);
+        },
+        (error: unknown) => {
+          if (run.handle === handle && this.active === run) this.fail(run, error);
+        },
+      );
+      // The circuit may have changed while the engine was loading it.
+      if (run.pendingChange) {
+        run.pendingChange = false;
+        const current = this.context.project.getDocument();
+        if (current && run.interactive && this.active === run) this.followProject(run, current);
+      }
+    } catch (error) {
+      if (!overtaken()) this.fail(run, error);
+    }
+  }
+
+  private onProgress(run: ActiveRun, progress: SimulationProgress): void {
+    const plan = run.plan;
+    if (!plan) return;
+    const state: SimulationSessionState = progress.status === 'paused' ? 'paused' : 'running';
+    if (state !== run.state) {
+      run.state = state;
+      run.observer.onStateChange?.(state);
+    }
+    const simulatedTime = Number.isFinite(progress.simulationTime) ? progress.simulationTime : 0;
+    run.observer.onProgress?.(run.interactive ? { simulatedTime } : { fraction: Math.min(1, Math.max(0, progress.fraction)), simulatedTime });
+    const patch: Partial<RunSnapshot> = { status: state, fraction: run.interactive ? null : progress.fraction, simulatedTime };
+    if (run.interactive) {
+      // The state of the circuit at this moment, for the 3D view and the readings.
+      const live = toLiveResult(progress, plan.request, plan.circuit, run.startedAt);
+      if (live) {
+        patch.result = live;
+        patch.live = true;
+        patch.outdated = false;
+        this.resultSignature = run.signature;
+        run.observer.onResult(live);
+      }
+    }
+    this.store.setState(patch);
+  }
+
+  private onFinished(run: ActiveRun, native: EngineResult): void {
+    const plan = run.plan as RunPlan;
+    let result = toContractResult(native, plan.request, plan.circuit);
+    let kept: EngineResult | null = native;
+    const document = this.context.project.getDocument();
+    if (!run.interactive && result.status === 'completed' && (!document || circuitSignature(document) !== run.signature)) {
+      // The circuit is no longer the one that was solved: its values must not be shown.
+      result = {
+        ...result,
+        status: 'cancelled',
+        netVoltages: [],
+        pinCurrents: [],
+        componentStates: [],
+        diagnostics: [{ severity: 'warning', code: 'RESULT_OUTDATED', message: this.locale === 'en' ? 'The circuit changed while the simulation was running; the result was discarded.' : 'Simülasyon sürerken devre değişti; sonuç uygulanmadı. Simülasyonu yeniden çalıştırın.' }],
+      };
+      delete result.sweep;
+      kept = null;
+    }
+    this.finish(run, result, kept);
+  }
+
+  private finish(run: ActiveRun, result: SimulationResult, native: EngineResult | null): void {
+    if (this.active === run) this.active = null;
+    this.clearStopTimer(run);
+    run.handle = null;
+    const state: SimulationSessionState = result.status === 'completed' ? 'completed' : result.status === 'cancelled' ? 'stopped' : 'failed';
+    run.state = state;
+    this.resultSignature = run.signature;
+    this.store.setState({
+      status: state,
+      native,
+      result,
+      live: false,
+      outdated: false,
+      fraction: state === 'completed' && !run.interactive ? 1 : this.store.getState().fraction,
+      // The time the run really reached, not the time of its last progress report.
+      simulatedTime: native && Number.isFinite(native.simulationTime) ? native.simulationTime : this.store.getState().simulatedTime,
+    });
+    run.observer.onResult(result);
+    run.observer.onStateChange?.(state);
+  }
+
+  private fail(run: ActiveRun, error: unknown): void {
+    if (this.active === run) this.active = null;
+    this.clearStopTimer(run);
+    run.handle = null;
+    run.state = 'failed';
+    this.context.logger.error('Simulation failed', describe(error));
+    this.store.setState({ status: 'failed', live: false });
+    // The worker may be unusable after an error of its own; the next run gets a new one.
+    this.dropClient();
+    run.observer.onError({ code: error instanceof Error ? error.name : 'SIMULATION_ERROR', message: describe(error) });
+  }
+
+  private stop(run: ActiveRun): void {
+    if (this.active !== run) return;
+    run.stopRequested = true;
+    run.handle?.cancel();
+    // A worker that is busy with a hard step answers late; one that never answers is replaced,
+    // so that the next run does not depend on it.
+    if (run.handle && run.stopTimer === null) run.stopTimer = setTimeout(() => this.forceStop(run), this.stopTimeoutMs);
+  }
+
+  private forceStop(run: ActiveRun): void {
+    run.stopTimer = null;
+    if (this.active !== run || !run.plan) return;
+    this.context.logger.warn('Simulation worker did not stop in time; it was replaced');
+    this.dropClient();
+    const message =
+      this.locale === 'en'
+        ? 'The simulation engine did not answer the stop request and was restarted. The values of the stopped run were discarded.'
+        : 'Simülasyon motoru durdurma isteğine yanıt vermedi ve yeniden başlatıldı. Durdurulan çalışmanın değerleri uygulanmadı.';
+    this.finish(run, failedResult(run.plan.request, [{ severity: 'warning', code: 'SIMULATION_STOP_TIMEOUT', message }], new Date(run.startedAt), 'cancelled'), null);
+  }
+
+  /** A new run replaces the one in progress; the old one ends without reporting. */
+  private abandonActive(): void {
+    const run = this.active;
+    if (!run) return;
+    this.active = null;
+    this.clearStopTimer(run);
+    const handle = run.handle;
+    run.handle = null;
+    run.state = 'stopped';
+    handle?.cancel();
+  }
+
+  /* ---------------------------------------------------------------- */
+  /* Changes of the project                                           */
+  /* ---------------------------------------------------------------- */
+
+  private onProjectChanged(document: Project | null): void {
+    if (this.disposed) return;
+    const run = this.active;
+    if (!document) {
+      this.abandonActive();
+      this.resultSignature = '';
+      this.store.setState(IDLE);
+      return;
+    }
+    if (run?.interactive) {
+      // While the engine is loading the circuit there is no job to hand the change to: it is
+      // remembered and taken over as soon as the job runs (see `launch`).
+      if (!run.plan || !run.handle) run.pendingChange = true;
+      else this.followProject(run, document);
+      return;
+    }
+    const snapshot = this.store.getState();
+    if (snapshot.result && !snapshot.outdated && !run && this.resultSignature !== circuitSignature(document)) {
+      this.store.setState({ outdated: true });
+    }
+  }
+
+  /**
+   * Brings a running live simulation in step with the project: values the engine can take over
+   * on the fly are handed to the running job, every other change starts the job again with the
+   * new netlist.
+   */
+  private followProject(run: ActiveRun, document: Project): void {
+    if (!run.plan || !run.handle) return;
+    const settingsKey = runSettingsKey(readSimulationSettings(document));
+    if (topologySignature(document) !== run.topology || settingsKey !== run.settingsKey) {
+      this.restart(run, document);
+      return;
+    }
+    if (parameterSignature(document) === run.parameters) return;
+    const update = liveUpdateFor(run.plan.request.circuit.components, document.components, run.plan.circuit);
+    if (update.kind === 'restart') {
+      this.restart(run, document);
+      return;
+    }
+    for (const entry of update.updates) run.handle.setComponentState(entry.componentId, entry.state);
+    // Keep the translation in step with the document: the next state is reported for these values.
+    const request = this.requestFor(document, run.plan.request);
+    run.plan = planRun(request, readSimulationSettings(document));
+    run.parameters = parameterSignature(document);
+    run.signature = circuitSignature(document);
+    this.store.setState({ plan: run.plan });
+  }
+
+  private requestFor(document: Project, previous: SimulationRequest): SimulationRequest {
+    const { request } = buildSimulationRequest(document, (definitionId) => this.context.definitions.resolve(definitionId), previous.analysis);
+    return { ...request, id: previous.id };
+  }
+
+  /** A live simulation continues with the changed circuit: the running job is replaced. */
+  private restart(run: ActiveRun, document: Project): void {
+    if (!run.plan) return;
+    const handle = run.handle;
+    run.handle = null;
+    handle?.cancel();
+    void this.launch(run, this.requestFor(document, { ...run.plan.request, analysis: run.analysis }));
+  }
+
+  /**
+   * What a run of the given project would hand to the engine now: the circuit with the virtual
+   * sources that are switched on and the analysis chosen in the project. Nothing is run.
+   */
+  planFor(document: Project): RunPlan {
+    const { request } = buildSimulationRequest(document, (definitionId) => this.context.definitions.resolve(definitionId));
+    return planRun(request, readSimulationSettings(document), document.settings.simulation.analysis);
+  }
+
+  /* ---------------------------------------------------------------- */
+  /* Multimeter                                                       */
+  /* ---------------------------------------------------------------- */
+
+  /**
+   * Takes a reading on the circuit as it is now, with the virtual sources that are switched on.
+   * Pins are given in terms of the application; the reading is computed by the engine's
+   * multimeter in a worker.
+   */
+  async measure(mode: MultimeterModeSetting, positive: PinReference | null, negative: PinReference | null): Promise<MeasuredReading> {
+    const document = this.context.project.getDocument();
+    if (!document) throw new Error(this.locale === 'en' ? 'No project is open.' : 'Açık proje yok.');
+    const settings = readSimulationSettings(document);
+    const { request } = buildSimulationRequest(document, (definitionId) => this.context.definitions.resolve(definitionId), { type: 'dc-operating-point' });
+    const plan = planRun(request, settings);
+    const current = mode === 'dc-current' || mode === 'ac-current';
+    const config: MultimeterConfig = { mode };
+    const missing = this.locale === 'en' ? 'The probe is not connected to a pin of the circuit.' : 'Prob devredeki bir pine bağlı değil.';
+    if (current) {
+      // The meter is inserted in series at this pin.
+      const pin = positive ? this.seriesPin(plan.circuit, positive) : undefined;
+      if (!pin) throw new Error(missing);
+      config.seriesPin = pin;
+    } else {
+      const high = positive ? plan.circuit.enginePinFor(positive) : undefined;
+      const low = negative ? plan.circuit.enginePinFor(negative) : undefined;
+      if (!high || !low) throw new Error(missing);
+      config.positive = high;
+      config.negative = low;
+    }
+    if (mode === 'ac-voltage' || mode === 'ac-current') {
+      // Five periods of the function generator after two periods of settling, or 100 ms without one.
+      const generator = settings.instruments.functionGenerator;
+      const period = generator.enabled && generator.waveform !== 'dc' ? 1 / generator.frequency : 0.02;
+      config.window = { duration: period * 5, settle: period * 2 };
+    }
+    // The reading is taken under the conditions of the simulation: same temperature, same sensor inputs.
+    const { options, environment } = plan.circuit.request;
+    return this.postMeasurement({
+      id: 0,
+      project: plan.circuit.project,
+      config,
+      locale: this.locale,
+      ...(options ? { numerical: options } : {}),
+      ...(environment ? { environment } : {}),
+    });
+  }
+
+  private seriesPin(circuit: TranslatedCircuit, pin: PinReference): PinReference | undefined {
+    // The current of a pin is measured at the pin itself, not somewhere else on its net.
+    const component = circuit.components.get(pin.componentId);
+    if (!component || component.role !== 'model' || !component.definition) return undefined;
+    const modelPin = component.modelPinsOfElectricalPin.get(electricalPinOf(component.definition, pin.pinId))?.[0];
+    return modelPin !== undefined ? { componentId: pin.componentId, pinId: modelPin } : undefined;
+  }
+
+  private postMeasurement(request: MeasureRequest): Promise<MeasuredReading> {
+    if (!this.instrumentWorker) {
+      const worker = this.workers.createInstrumentWorker();
+      worker.addEventListener('message', (event) => {
+        const pending = this.pendingMeasurements.get(event.data.id);
+        if (!pending) return;
+        this.pendingMeasurements.delete(event.data.id);
+        if (event.data.ok) pending.resolve(event.data.reading);
+        else pending.reject(new Error(event.data.message));
+      });
+      worker.addEventListener('error', (event) => {
+        for (const pending of this.pendingMeasurements.values()) pending.reject(new Error(event.message || 'Instrument worker failed'));
+        this.pendingMeasurements.clear();
+        this.instrumentWorker?.terminate();
+        this.instrumentWorker = null;
+      });
+      this.instrumentWorker = worker;
+    }
+    const id = this.nextMeasurementId;
+    this.nextMeasurementId += 1;
+    return new Promise<MeasuredReading>((resolve, reject) => {
+      this.pendingMeasurements.set(id, { resolve, reject });
+      this.instrumentWorker?.postMessage({ ...request, id });
+    });
+  }
+
+  dispose(): void {
+    this.disposed = true;
+    this.unsubscribeProject();
+    this.abandonActive();
+    for (const pending of this.pendingMeasurements.values()) pending.reject(new Error('Simulation module was deactivated'));
+    this.pendingMeasurements.clear();
+    this.instrumentWorker?.terminate();
+    this.instrumentWorker = null;
+    const client = this.client;
+    this.client = null;
+    void client?.dispose().catch(() => undefined);
+    this.store.setState(IDLE);
+  }
+}

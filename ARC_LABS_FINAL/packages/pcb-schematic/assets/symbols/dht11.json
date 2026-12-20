@@ -1,0 +1,78 @@
+{
+  "id": "dht11",
+  "componentDefinitionId": "dht11",
+  "name": {
+    "tr": "DHT11 Sıcaklık/Nem Sensörü",
+    "en": "DHT11 Temperature/Humidity Sensor"
+  },
+  "category": "sensor",
+  "referencePrefix": "U",
+  "units": [
+    {
+      "name": "",
+      "graphics": [
+        {
+          "type": "rect",
+          "x": -7.5,
+          "y": -5,
+          "width": 15,
+          "height": 10,
+          "fill": "body"
+        },
+        {
+          "type": "text",
+          "x": 0,
+          "y": 0,
+          "text": "DHT11",
+          "size": 1.8,
+          "anchor": "middle"
+        }
+      ],
+      "pins": [
+        {
+          "id": "DATA",
+          "name": "DATA",
+          "number": "2",
+          "x": -12.5,
+          "y": 0,
+          "side": "left",
+          "length": 5,
+          "electricalType": "bidirectional"
+        },
+        {
+          "id": "VDD",
+          "name": "VDD",
+          "number": "1",
+          "x": 0,
+          "y": -10,
+          "side": "up",
+          "length": 5,
+          "electricalType": "power_in"
+        },
+        {
+          "id": "GND",
+          "name": "GND",
+          "number": "4",
+          "x": 0,
+          "y": 10,
+          "side": "down",
+          "length": 5,
+          "electricalType": "power_in"
+        }
+      ]
+    }
+  ],
+  "parameters": [],
+  "defaultValue": "DHT11",
+  "keywords": [
+    "sıcaklık",
+    "nem",
+    "dht11",
+    "sensör"
+  ],
+  "verification": {
+    "status": "unverified",
+    "sources": [],
+    "note": "Bare 4-pin sensor order VDD / DATA / NC / GND; 3-pin breakout modules use a different order."
+  }
+}

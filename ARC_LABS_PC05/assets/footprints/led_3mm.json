@@ -1,0 +1,79 @@
+{
+  "id": "led_3mm",
+  "name": {
+    "tr": "LED 3 mm",
+    "en": "LED 3 mm"
+  },
+  "packageName": "LED-D3.0-P2.54",
+  "mounting": "through_hole",
+  "compatibleComponents": [
+    "led"
+  ],
+  "pads": [
+    {
+      "number": "1",
+      "type": "through_hole",
+      "shape": "rect",
+      "x": -1.27,
+      "y": 0,
+      "width": 1.6,
+      "height": 1.6,
+      "drill": {
+        "diameter": 0.9
+      }
+    },
+    {
+      "number": "2",
+      "type": "through_hole",
+      "shape": "circle",
+      "x": 1.27,
+      "y": 0,
+      "width": 1.6,
+      "height": 1.6,
+      "drill": {
+        "diameter": 0.9
+      }
+    }
+  ],
+  "graphics": [
+    {
+      "type": "circle",
+      "layer": "silk",
+      "cx": 0,
+      "cy": 0,
+      "r": 1.9,
+      "width": 0.15
+    },
+    {
+      "type": "line",
+      "layer": "silk",
+      "x1": -3.0700000000000003,
+      "y1": -1.2,
+      "x2": -2.2700000000000005,
+      "y2": -1.2,
+      "width": 0.15
+    }
+  ],
+  "courtyard": {
+    "minX": -2.32,
+    "minY": -2.15,
+    "maxX": 2.32,
+    "maxY": 2.15
+  },
+  "origin": "centre",
+  "orientation": "Pin 1 at the left (two-pin and in-line parts) or top-left (dual row parts).",
+  "body": {
+    "shape": "led",
+    "width": 3.8,
+    "length": 3.8,
+    "height": 5.3
+  },
+  "verification": {
+    "status": "unverified",
+    "sources": [],
+    "note": "Lead pitch 2.54 mm was confirmed (RESEARCH). Lead cross-section and lens size were not confirmed. Pad 1 (square) = cathode."
+  },
+  "keywords": [
+    "led"
+  ]
+}

@@ -1,0 +1,531 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "ntc.ana.ad8221.soic-8",
+ "typeNumber": 1013,
+ "category": "analog-ic",
+ "classification": {
+  "contractCategory": "integrated-circuits",
+  "group": {
+   "id": "instrumentation-amplifiers",
+   "names": {
+    "tr": "Enstrümantasyon Yükselteçleri",
+    "en": "Instrumentation Amplifiers"
+   }
+  }
+ },
+ "names": {
+  "tr": "AD8221 hassas enstrümantasyon yükselteci",
+  "en": "AD8221 precision instrumentation amplifier"
+ },
+ "description": {
+  "tr": "AD8221 hassas enstrümantasyon yükselteci. Kılıf/yapı: 8 bacaklı yüzey montaj SOIC kılıf, 1,27 mm bacak aralığı, 3,9 mm gövde genişliği. Başlıca değerler: Besleme gerilimi (en az) 4,6 V (toplam besleme); Besleme gerilimi (en çok) 36 V (toplam besleme).",
+  "en": "AD8221 precision instrumentation amplifier. Package: SOIC-8. Key values: Supply voltage (min) 4,6 V; Supply voltage (max) 36 V."
+ },
+ "keywords": [
+  "ad8221",
+  "ad8221arz",
+  "soic-8",
+  "analog devices",
+  "instrumentation amp",
+  "enstrümantasyon yükselteçleri"
+ ],
+ "referenceDesignatorPrefix": "U",
+ "variant": {
+  "package": "SOIC-8",
+  "manufacturer": "Analog Devices",
+  "partNumber": "AD8221ARZ"
+ },
+ "mounting": {
+  "type": "smd",
+  "breadboardCompatible": false,
+  "pinPitchMm": null,
+  "rowSpacingMm": null,
+  "placement": {
+   "hosts": [
+    "pcb"
+   ],
+   "snap": "none",
+   "rotationStepDeg": 90,
+   "straddlesCentreChannel": false,
+   "insertion": "downward-plugs",
+   "notesTr": null
+  }
+ },
+ "physical": {
+  "units": "mm",
+  "frame": "right-handed, +Y up, seating plane Y = 0",
+  "boundingBox": {
+   "min": [
+    -3.0,
+    0.0,
+    -2.45
+   ],
+   "max": [
+    3.0,
+    1.67,
+    2.45
+   ]
+  },
+  "size": {
+   "x": 6.0,
+   "y": 1.67,
+   "z": 4.9
+  },
+  "nominalBody": {
+   "length": 4.9,
+   "width": 3.9,
+   "height": 1.75
+  },
+  "dimensionSource": "nominal değerler; kaynak: JEDEC MS-012 (SOIC, 3.9 mm gövde)",
+  "dimensionVerification": "nominal-generic"
+ },
+ "pins": [
+  {
+   "id": "p1",
+   "number": "1",
+   "name": "-IN",
+   "displayName": {
+    "tr": "-IN",
+    "en": "-IN"
+   },
+   "electricalType": "analog-in",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_000_1",
+     "position": [
+      -2.685,
+      0.0,
+      -1.905
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "smd-pad",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [
+       0.702,
+       0.41
+      ],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p2",
+   "number": "2",
+   "name": "RG_2",
+   "displayName": {
+    "tr": "RG_2",
+    "en": "RG_2"
+   },
+   "electricalType": "passive",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_001_2",
+     "position": [
+      -2.685,
+      0.0,
+      -0.635
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "smd-pad",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [
+       0.702,
+       0.41
+      ],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p3",
+   "number": "3",
+   "name": "RG_3",
+   "displayName": {
+    "tr": "RG_3",
+    "en": "RG_3"
+   },
+   "electricalType": "passive",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_002_3",
+     "position": [
+      -2.685,
+      0.0,
+      0.635
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "smd-pad",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [
+       0.702,
+       0.41
+      ],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p4",
+   "number": "4",
+   "name": "+IN",
+   "displayName": {
+    "tr": "+IN",
+    "en": "+IN"
+   },
+   "electricalType": "analog-in",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_003_4",
+     "position": [
+      -2.685,
+      0.0,
+      1.905
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "smd-pad",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [
+       0.702,
+       0.41
+      ],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p5",
+   "number": "5",
+   "name": "-VS",
+   "displayName": {
+    "tr": "-VS",
+    "en": "-VS"
+   },
+   "electricalType": "power-in",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_007_5",
+     "position": [
+      2.685,
+      0.0,
+      1.905
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "smd-pad",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [
+       0.702,
+       0.41
+      ],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p6",
+   "number": "6",
+   "name": "REF",
+   "displayName": {
+    "tr": "REF",
+    "en": "REF"
+   },
+   "electricalType": "analog-in",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_006_6",
+     "position": [
+      2.685,
+      0.0,
+      0.635
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "smd-pad",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [
+       0.702,
+       0.41
+      ],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p7",
+   "number": "7",
+   "name": "VOUT",
+   "displayName": {
+    "tr": "VOUT",
+    "en": "VOUT"
+   },
+   "electricalType": "analog-out",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_005_7",
+     "position": [
+      2.685,
+      0.0,
+      -0.635
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "smd-pad",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [
+       0.702,
+       0.41
+      ],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p8",
+   "number": "8",
+   "name": "+VS",
+   "displayName": {
+    "tr": "+VS",
+    "en": "+VS"
+   },
+   "electricalType": "power-in",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_004_8",
+     "position": [
+      2.685,
+      0.0,
+      -1.905
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "smd-pad",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [
+       0.702,
+       0.41
+      ],
+      "lengthMm": null
+     }
+    }
+   ]
+  }
+ ],
+ "internalConnections": [],
+ "electrical": {
+  "parameters": [
+   {
+    "id": "vcc_min",
+    "name": {
+     "tr": "Besleme gerilimi (en az)",
+     "en": "Supply voltage (min)"
+    },
+    "unit": "V",
+    "unitSymbol": "V",
+    "valueType": "number",
+    "default": 4.6,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "rating",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": "toplam besleme"
+   },
+   {
+    "id": "vcc_max",
+    "name": {
+     "tr": "Besleme gerilimi (en çok)",
+     "en": "Supply voltage (max)"
+    },
+    "unit": "V",
+    "unitSymbol": "V",
+    "valueType": "number",
+    "default": 36.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "rating",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": "toplam besleme"
+   }
+  ],
+  "simulation": {
+   "modelRef": null,
+   "deviceHint": null,
+   "status": "not-available"
+  }
+ },
+ "schematic": {
+  "symbolRef": null,
+  "status": "generated-block"
+ },
+ "pcb": {
+  "footprintRef": "soic8",
+  "kicadEquivalent": null,
+  "packageName": "SOIC-8",
+  "footprintVerified": true,
+  "status": "available"
+ },
+ "assets": {
+  "model": "models/ntc.ana.ad8221.soic-8.glb",
+  "thumbnail": "thumbnails/ntc.ana.ad8221.soic-8.webp",
+  "metadata": "metadata/ntc.ana.ad8221.soic-8.json",
+  "blendSource": ""
+ },
+ "materials": [
+  "epoxy_black",
+  "pin_tin",
+  "epoxy_mark",
+  "marking"
+ ],
+ "dynamicMaterials": [],
+ "interactiveParts": [],
+ "attachPoints": [],
+ "extensions": {
+  "source": {
+   "package": "notreda-labs-yeni-bilesenler-0.1.0-20261203",
+   "libraryVersion": "0.1.0",
+   "category": "analog_ic",
+   "subcategory": "instrumentation_amp",
+   "family": "AD8221",
+   "geometryId": "gb0df27dea96e1690",
+   "template": "gullwing",
+   "technicalVerification": "pending_review"
+  },
+  "marking": [
+   "AD8221"
+  ]
+ },
+ "modelStats": {
+  "triangles": 347,
+  "vertices": 533,
+  "meshes": 1,
+  "nodes": 9,
+  "instancedNodes": 0,
+  "materials": 4,
+  "textures": 0,
+  "glbBytes": 20160,
+  "generationSeconds": 0,
+  "exportSeconds": 0,
+  "thumbnailSeconds": 0,
+  "usesGpuInstancing": false,
+  "glbDrawCalls": 4
+ },
+ "capabilities": {
+  "visualModel": "available",
+  "physicalMetadata": "validated",
+  "electricalPins": "requires-validation",
+  "simulationModel": "not-applicable",
+  "schematicSymbol": "not-available",
+  "pcbFootprint": "available"
+ },
+ "validation": {
+  "status": "validated",
+  "pinMappingSource": "requires-validation",
+  "checks": {
+   "sourceGeometryValidation": {
+    "ok": true,
+    "detail": "automatic geometry validation of the source package"
+   },
+   "anchorPositions": {
+    "ok": true,
+    "detail": "every pin anchor of the GLB within 0.02 mm of the metadata position"
+   },
+   "glbContainer": {
+    "ok": true
+   },
+   "noTextures": {
+    "ok": true
+   }
+  },
+  "validatedAt": "2026-12-02T23:43:34Z",
+  "validatorVersion": "import_expansion 1.0.0"
+ },
+ "notes": {
+  "tr": [
+   "Teknik veriler (pin adları, anma değerleri, ölçüler) atıf yapılan belgelere dayanılarak derlenmiştir; üretici belgesiyle karşılaştırılarak doğrulanmamıştır."
+  ]
+ },
+ "references": [
+  {
+   "title": "AD8221 data sheet",
+   "publisher": "Analog Devices",
+   "url": "https://www.analog.com/media/en/technical-documentation/data-sheets/AD8221.pdf",
+   "document": null,
+   "usedFor": [
+    "pinout",
+    "ratings",
+    "package"
+   ],
+   "verification": "engineering-knowledge",
+   "accessed": "",
+   "redistributed": false
+  }
+ ],
+ "provenance": {
+  "geometry": "Bu proje için üretilmiş özgün parametrik model (şablon: gullwing)",
+  "data": "Belirtilen üretici belgeleri ve standartlardan yapay zekâ destekli derleme",
+  "authoring": "ai_assisted",
+  "generator": "notreda_gen",
+  "sourcePackage": "notreda-labs-yeni-bilesenler-0.1.0-20261203",
+  "license": {
+   "model_3d": "Özgün geometri; üçüncü taraf CAD verisi kullanılmamıştır. Hak sahibi: proje sahibi.",
+   "metadata": "Olgusal teknik veriler; atıf yapılan belgeler yayıncılarına aittir.",
+   "generator": "GPL-3.0-or-later (Blender bpy betikleri)",
+   "trademarks": "Üretici adları ve parça numaraları yalnızca tanımlama amacıyla kullanılır."
+  },
+  "thirdPartyAssets": []
+ }
+}

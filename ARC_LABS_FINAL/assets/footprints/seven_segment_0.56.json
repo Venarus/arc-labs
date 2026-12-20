@@ -1,0 +1,179 @@
+{
+  "id": "seven_segment_0.56",
+  "name": {
+    "tr": "7 Segment Gösterge 0.56\"",
+    "en": "7-Segment Display 0.56\""
+  },
+  "packageName": "7Segment-0.56in",
+  "mounting": "through_hole",
+  "compatibleComponents": [
+    "seven_segment_cc"
+  ],
+  "pads": [
+    {
+      "number": "1",
+      "type": "through_hole",
+      "shape": "rect",
+      "x": -5.08,
+      "y": 7.62,
+      "width": 1.7,
+      "height": 1.7,
+      "drill": {
+        "diameter": 1
+      }
+    },
+    {
+      "number": "2",
+      "type": "through_hole",
+      "shape": "circle",
+      "x": -2.54,
+      "y": 7.62,
+      "width": 1.7,
+      "height": 1.7,
+      "drill": {
+        "diameter": 1
+      }
+    },
+    {
+      "number": "3",
+      "type": "through_hole",
+      "shape": "circle",
+      "x": 0,
+      "y": 7.62,
+      "width": 1.7,
+      "height": 1.7,
+      "drill": {
+        "diameter": 1
+      }
+    },
+    {
+      "number": "4",
+      "type": "through_hole",
+      "shape": "circle",
+      "x": 2.54,
+      "y": 7.62,
+      "width": 1.7,
+      "height": 1.7,
+      "drill": {
+        "diameter": 1
+      }
+    },
+    {
+      "number": "5",
+      "type": "through_hole",
+      "shape": "circle",
+      "x": 5.08,
+      "y": 7.62,
+      "width": 1.7,
+      "height": 1.7,
+      "drill": {
+        "diameter": 1
+      }
+    },
+    {
+      "number": "10",
+      "type": "through_hole",
+      "shape": "circle",
+      "x": -5.08,
+      "y": -7.62,
+      "width": 1.7,
+      "height": 1.7,
+      "drill": {
+        "diameter": 1
+      }
+    },
+    {
+      "number": "9",
+      "type": "through_hole",
+      "shape": "circle",
+      "x": -2.54,
+      "y": -7.62,
+      "width": 1.7,
+      "height": 1.7,
+      "drill": {
+        "diameter": 1
+      }
+    },
+    {
+      "number": "8",
+      "type": "through_hole",
+      "shape": "circle",
+      "x": 0,
+      "y": -7.62,
+      "width": 1.7,
+      "height": 1.7,
+      "drill": {
+        "diameter": 1
+      }
+    },
+    {
+      "number": "7",
+      "type": "through_hole",
+      "shape": "circle",
+      "x": 2.54,
+      "y": -7.62,
+      "width": 1.7,
+      "height": 1.7,
+      "drill": {
+        "diameter": 1
+      }
+    },
+    {
+      "number": "6",
+      "type": "through_hole",
+      "shape": "circle",
+      "x": 5.08,
+      "y": -7.62,
+      "width": 1.7,
+      "height": 1.7,
+      "drill": {
+        "diameter": 1
+      }
+    }
+  ],
+  "graphics": [
+    {
+      "type": "polygon",
+      "layer": "silk",
+      "points": [
+        -6.35,
+        -9.525,
+        6.35,
+        -9.525,
+        6.35,
+        9.525,
+        -6.35,
+        9.525
+      ],
+      "width": 0.15
+    }
+  ],
+  "courtyard": {
+    "minX": -6.6,
+    "minY": -9.775,
+    "maxX": 6.6,
+    "maxY": 9.775
+  },
+  "origin": "centre",
+  "orientation": "Display seen from the front: pins 1-5 along the lower edge (pin 1 left), pins 10-6 along the upper edge.",
+  "body": {
+    "shape": "box",
+    "width": 12.7,
+    "length": 19.05,
+    "height": 8
+  },
+  "verification": {
+    "status": "verified",
+    "sources": [
+      {
+        "title": "Kingbright SC56-11EWA 14.22 mm (0.56 inch) single digit display, spec. DSAP6671 rev. V.1A: package dimensions, internal circuit and \"Recommended PCB Layout\"",
+        "url": "https://www.kingbrightusa.com/images/catalog/SPEC/SC56-11EWA.pdf"
+      }
+    ],
+    "note": "PDF: Recommended PCB layout: ten 1.0 mm holes, 2.54 mm pitch, 15.24 mm between the rows; body 12.7 x 19.05 x 8 mm, leads 0.5 mm. Pins 1-5 along the lower edge, 10-6 along the upper edge; 3 and 8 are the common pins. The same pattern and pin order are used by the 5161AS / 5161BS displays."
+  },
+  "keywords": [
+    "7 segment",
+    "gösterge"
+  ]
+}

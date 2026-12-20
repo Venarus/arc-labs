@@ -1,0 +1,104 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.notreda.local/components/1.0.0/connection-point.schema.json",
+  "title": "ConnectionPoint",
+  "description": "Physical contact of an electrical pin. Positions are millimetres in the component frame (right-handed, +Y up); direction is the outward unit vector along which the contact mates.",
+  "type": "object",
+  "required": [
+    "id",
+    "node",
+    "position",
+    "direction",
+    "connector",
+    "contact"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9_]*$"
+    },
+    "node": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "glTF anchor node name (CP__<pin>__<id>) or null for GPU-instanced tie points."
+    },
+    "position": {
+      "type": "array",
+      "items": {
+        "type": "number"
+      },
+      "minItems": 3,
+      "maxItems": 3
+    },
+    "direction": {
+      "type": "array",
+      "items": {
+        "type": "number"
+      },
+      "minItems": 3,
+      "maxItems": 3
+    },
+    "connector": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Connector type id from assets/connectors/connector_types.json."
+    },
+    "contact": {
+      "type": "object",
+      "required": [
+        "shape",
+        "sizeMm",
+        "lengthMm"
+      ],
+      "properties": {
+        "shape": {
+          "type": "string"
+        },
+        "sizeMm": {
+          "type": "array",
+          "items": {
+            "type": "number",
+            "minimum": 0
+          },
+          "minItems": 1
+        },
+        "lengthMm": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        }
+      },
+      "additionalProperties": false
+    },
+    "parentNode": {
+      "type": "string",
+      "pattern": "^PART__"
+    },
+    "instanceIndex": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "noteTr": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "anyOf": [
+    {
+      "properties": {
+        "node": {
+          "type": "string"
+        }
+      }
+    },
+    {
+      "required": [
+        "instanceIndex"
+      ]
+    }
+  ]
+}

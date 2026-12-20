@@ -1,0 +1,128 @@
+{
+  "id": "24lc256",
+  "componentDefinitionId": "24lc256",
+  "name": {
+    "tr": "24LC256 I2C EEPROM",
+    "en": "24LC256 I2C EEPROM"
+  },
+  "category": "ic",
+  "referencePrefix": "U",
+  "units": [
+    {
+      "name": "",
+      "graphics": [
+        {
+          "type": "rect",
+          "x": -5,
+          "y": -7.5,
+          "width": 10,
+          "height": 17.5,
+          "fill": "body"
+        }
+      ],
+      "pins": [
+        {
+          "id": "A0",
+          "name": "A0",
+          "number": "1",
+          "x": -10,
+          "y": -2.5,
+          "side": "left",
+          "length": 5,
+          "electricalType": "input",
+          "required": false
+        },
+        {
+          "id": "A1",
+          "name": "A1",
+          "number": "2",
+          "x": -10,
+          "y": 0,
+          "side": "left",
+          "length": 5,
+          "electricalType": "input",
+          "required": false
+        },
+        {
+          "id": "A2",
+          "name": "A2",
+          "number": "3",
+          "x": -10,
+          "y": 2.5,
+          "side": "left",
+          "length": 5,
+          "electricalType": "input",
+          "required": false
+        },
+        {
+          "id": "WP",
+          "name": "WP",
+          "number": "7",
+          "x": -10,
+          "y": 5,
+          "side": "left",
+          "length": 5,
+          "electricalType": "input",
+          "required": false
+        },
+        {
+          "id": "SDA",
+          "name": "SDA",
+          "number": "5",
+          "x": 10,
+          "y": -2.5,
+          "side": "right",
+          "length": 5,
+          "electricalType": "bidirectional"
+        },
+        {
+          "id": "SCL",
+          "name": "SCL",
+          "number": "6",
+          "x": 10,
+          "y": 0,
+          "side": "right",
+          "length": 5,
+          "electricalType": "input"
+        },
+        {
+          "id": "VCC",
+          "name": "VCC",
+          "number": "8",
+          "x": 0,
+          "y": -12.5,
+          "side": "up",
+          "length": 5,
+          "electricalType": "power_in"
+        },
+        {
+          "id": "VSS",
+          "name": "VSS",
+          "number": "4",
+          "x": 0,
+          "y": 15,
+          "side": "down",
+          "length": 5,
+          "electricalType": "power_in"
+        }
+      ]
+    }
+  ],
+  "parameters": [],
+  "defaultValue": "24LC256",
+  "keywords": [
+    "eeprom",
+    "hafıza",
+    "i2c"
+  ],
+  "verification": {
+    "status": "datasheet",
+    "sources": [
+      {
+        "title": "Microchip 24AA256 / 24LC256 / 24FC256 datasheet (DS20001203)",
+        "url": "https://ww1.microchip.com/downloads/en/DeviceDoc/24AA256-24LC256-24FC256-Data-Sheet-20001203W.pdf"
+      }
+    ],
+    "note": "8-pin PDIP / SOIC."
+  }
+}

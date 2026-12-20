@@ -1,0 +1,439 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "ntc.dsc.kbpc35xx",
+ "typeNumber": 2043,
+ "category": "discrete",
+ "classification": {
+  "contractCategory": "diodes",
+  "group": {
+   "id": "bridge-rectifiers",
+   "names": {
+    "tr": "Köprü Doğrultucular",
+    "en": "Bridge Rectifiers"
+   }
+  }
+ },
+ "names": {
+  "tr": "KBPC3505–KBPC3510 metal gövdeli köprü doğrultucu serisi (35 A)",
+  "en": "KBPC3505-KBPC3510 metal-case bridge rectifier series (35 A)"
+ },
+ "description": {
+  "tr": "KBPC3505–KBPC3510 metal gövdeli köprü doğrultucu serisi (35 A). Kılıf/yapı: 28,6 mm kare metal gövde, 6,3 mm faston uçlu; + ve − çapraz köşelerdedir. Başlıca değerler: Ortalama ileri akım IF(AV) 35 A; Tekrarlı tepe ters gerilim VRRM 1000 V (serinin en yüksek değeri); Darbe ileri akımı IFSM 400 A.",
+  "en": "KBPC3505-KBPC3510 metal-case bridge rectifier series (35 A). Package: KBPC. Key values: Average forward current IF(AV) 35 A; Repetitive peak reverse voltage VRRM 1000 V; Surge forward current IFSM 400 A."
+ },
+ "keywords": [
+  "kbpc35xx",
+  "kbpc",
+  "bridge",
+  "köprü doğrultucular",
+  "kbpc35005",
+  "kbpc3501",
+  "kbpc3502",
+  "kbpc3504",
+  "kbpc3506",
+  "kbpc3508",
+  "kbpc3510"
+ ],
+ "referenceDesignatorPrefix": "BR",
+ "variant": {
+  "package": "KBPC"
+ },
+ "mounting": {
+  "type": "panel",
+  "breadboardCompatible": false,
+  "pinPitchMm": null,
+  "rowSpacingMm": null,
+  "placement": {
+   "hosts": [
+    "bench"
+   ],
+   "snap": "none",
+   "rotationStepDeg": 90,
+   "straddlesCentreChannel": false,
+   "insertion": "downward-plugs",
+   "notesTr": null
+  }
+ },
+ "physical": {
+  "units": "mm",
+  "frame": "right-handed, +Y up, seating plane Y = 0",
+  "boundingBox": {
+   "min": [
+    -14.3,
+    0.0,
+    -14.3
+   ],
+   "max": [
+    14.3,
+    20.4,
+    14.3
+   ]
+  },
+  "size": {
+   "x": 28.6,
+   "y": 20.4,
+   "z": 28.6
+  },
+  "nominalBody": {
+   "length": 28.6,
+   "width": 28.6,
+   "height": 11.0
+  },
+  "dimensionSource": "nominal değerler; kaynak: üretici kılıf çizimi",
+  "dimensionVerification": "nominal-generic"
+ },
+ "pins": [
+  {
+   "id": "p1",
+   "number": "1",
+   "name": "+",
+   "displayName": {
+    "tr": "+",
+    "en": "+"
+   },
+   "electricalType": "passive",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_000_1",
+     "position": [
+      -9.0,
+      20.4,
+      -9.0
+     ],
+     "direction": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "connector": "solder-lug",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [],
+      "lengthMm": null
+     }
+    }
+   ],
+   "noteTr": "DC artı çıkış",
+   "polarity": "positive"
+  },
+  {
+   "id": "p2",
+   "number": "2",
+   "name": "AC1",
+   "displayName": {
+    "tr": "AC1",
+    "en": "AC1"
+   },
+   "electricalType": "passive",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_001_2",
+     "position": [
+      9.0,
+      20.4,
+      -9.0
+     ],
+     "direction": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "connector": "solder-lug",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [],
+      "lengthMm": null
+     }
+    }
+   ],
+   "noteTr": "AC giriş"
+  },
+  {
+   "id": "p3",
+   "number": "3",
+   "name": "AC2",
+   "displayName": {
+    "tr": "AC2",
+    "en": "AC2"
+   },
+   "electricalType": "passive",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_003_3",
+     "position": [
+      -9.0,
+      20.4,
+      9.0
+     ],
+     "direction": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "connector": "solder-lug",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [],
+      "lengthMm": null
+     }
+    }
+   ],
+   "noteTr": "AC giriş"
+  },
+  {
+   "id": "p4",
+   "number": "4",
+   "name": "-",
+   "displayName": {
+    "tr": "-",
+    "en": "-"
+   },
+   "electricalType": "passive",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_002_4",
+     "position": [
+      9.0,
+      20.4,
+      9.0
+     ],
+     "direction": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "connector": "solder-lug",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [],
+      "lengthMm": null
+     }
+    }
+   ],
+   "noteTr": "DC eksi çıkış",
+   "polarity": "negative"
+  }
+ ],
+ "internalConnections": [],
+ "electrical": {
+  "parameters": [
+   {
+    "id": "if_avg",
+    "name": {
+     "tr": "Ortalama ileri akım IF(AV)",
+     "en": "Average forward current IF(AV)"
+    },
+    "unit": "A",
+    "unitSymbol": "A",
+    "valueType": "number",
+    "default": 35.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": null
+   },
+   {
+    "id": "vrrm",
+    "name": {
+     "tr": "Tekrarlı tepe ters gerilim VRRM",
+     "en": "Repetitive peak reverse voltage VRRM"
+    },
+    "unit": "V",
+    "unitSymbol": "V",
+    "valueType": "number",
+    "default": 1000.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": "serinin en yüksek değeri"
+   },
+   {
+    "id": "ifsm",
+    "name": {
+     "tr": "Darbe ileri akımı IFSM",
+     "en": "Surge forward current IFSM"
+    },
+    "unit": "A",
+    "unitSymbol": "A",
+    "valueType": "number",
+    "default": 400.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": null
+   }
+  ],
+  "simulation": {
+   "modelRef": null,
+   "deviceHint": "bridge",
+   "status": "not-available"
+  }
+ },
+ "schematic": {
+  "symbolRef": "bridge_rectifier",
+  "status": "available"
+ },
+ "pcb": {
+  "footprintRef": "pinheader_1x04",
+  "kicadEquivalent": null,
+  "packageName": "KBPC",
+  "footprintVerified": false,
+  "status": "available"
+ },
+ "assets": {
+  "model": "models/ntc.dsc.kbpc35xx.glb",
+  "thumbnail": "thumbnails/ntc.dsc.kbpc35xx.webp",
+  "metadata": "metadata/ntc.dsc.kbpc35xx.json",
+  "blendSource": ""
+ },
+ "materials": [
+  "metal_alu",
+  "epoxy_black",
+  "hole_dark",
+  "metal_brass",
+  "marking"
+ ],
+ "dynamicMaterials": [],
+ "interactiveParts": [],
+ "attachPoints": [],
+ "extensions": {
+  "source": {
+   "package": "notreda-labs-yeni-bilesenler-0.1.0-20261203",
+   "libraryVersion": "0.1.0",
+   "category": "discrete",
+   "subcategory": "bridge",
+   "family": "KBPC35xx",
+   "geometryId": "gacc1c002dfa88eca",
+   "template": "assembly",
+   "technicalVerification": "pending_review"
+  },
+  "variants": [
+   {
+    "part_number": "KBPC35005",
+    "voltage_V": 50
+   },
+   {
+    "part_number": "KBPC3501",
+    "voltage_V": 100
+   },
+   {
+    "part_number": "KBPC3502",
+    "voltage_V": 200
+   },
+   {
+    "part_number": "KBPC3504",
+    "voltage_V": 400
+   },
+   {
+    "part_number": "KBPC3506",
+    "voltage_V": 600
+   },
+   {
+    "part_number": "KBPC3508",
+    "voltage_V": 800
+   },
+   {
+    "part_number": "KBPC3510",
+    "voltage_V": 1000
+   }
+  ],
+  "polarity": {
+   "polarized": true,
+   "positive_pin": "1",
+   "negative_pin": "4"
+  }
+ },
+ "modelStats": {
+  "triangles": 94,
+  "vertices": 170,
+  "meshes": 1,
+  "nodes": 5,
+  "instancedNodes": 0,
+  "materials": 5,
+  "textures": 0,
+  "glbBytes": 9748,
+  "generationSeconds": 0,
+  "exportSeconds": 0,
+  "thumbnailSeconds": 0,
+  "usesGpuInstancing": false,
+  "glbDrawCalls": 5
+ },
+ "capabilities": {
+  "visualModel": "available",
+  "physicalMetadata": "validated",
+  "electricalPins": "requires-validation",
+  "simulationModel": "not-applicable",
+  "schematicSymbol": "available",
+  "pcbFootprint": "available"
+ },
+ "validation": {
+  "status": "validated",
+  "pinMappingSource": "requires-validation",
+  "checks": {
+   "sourceGeometryValidation": {
+    "ok": true,
+    "detail": "automatic geometry validation of the source package"
+   },
+   "anchorPositions": {
+    "ok": true,
+    "detail": "every pin anchor of the GLB within 0.02 mm of the metadata position"
+   },
+   "glbContainer": {
+    "ok": true
+   },
+   "noTextures": {
+    "ok": true
+   }
+  },
+  "validatedAt": "2026-12-02T23:43:29Z",
+  "validatorVersion": "import_expansion 1.0.0"
+ },
+ "notes": {
+  "tr": [
+   "Teknik veriler (pin adları, anma değerleri, ölçüler) atıf yapılan belgelere dayanılarak derlenmiştir; üretici belgesiyle karşılaştırılarak doğrulanmamıştır."
+  ]
+ },
+ "references": [
+  {
+   "title": "KBPC35 series data sheet",
+   "publisher": "çok kaynaklı (ör. Vishay, Diodes Inc.)",
+   "url": null,
+   "document": null,
+   "usedFor": [
+    "pinout",
+    "ratings",
+    "package"
+   ],
+   "verification": "engineering-knowledge",
+   "accessed": "",
+   "redistributed": false
+  }
+ ],
+ "provenance": {
+  "geometry": "Bu proje için üretilmiş özgün parametrik model (şablon: assembly)",
+  "data": "Belirtilen üretici belgeleri ve standartlardan yapay zekâ destekli derleme",
+  "authoring": "ai_assisted",
+  "generator": "notreda_gen",
+  "sourcePackage": "notreda-labs-yeni-bilesenler-0.1.0-20261203",
+  "license": {
+   "model_3d": "Özgün geometri; üçüncü taraf CAD verisi kullanılmamıştır. Hak sahibi: proje sahibi.",
+   "metadata": "Olgusal teknik veriler; atıf yapılan belgeler yayıncılarına aittir.",
+   "generator": "GPL-3.0-or-later (Blender bpy betikleri)",
+   "trademarks": "Üretici adları ve parça numaraları yalnızca tanımlama amacıyla kullanılır."
+  },
+  "thirdPartyAssets": []
+ }
+}

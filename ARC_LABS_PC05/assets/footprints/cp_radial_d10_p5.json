@@ -1,0 +1,94 @@
+{
+  "id": "cp_radial_d10_p5",
+  "name": {
+    "tr": "Elektrolitik Kondansatör Ø10 (5 mm)",
+    "en": "Electrolytic Capacitor D10 (5 mm)"
+  },
+  "packageName": "CP-Radial-D10-P5",
+  "mounting": "through_hole",
+  "compatibleComponents": [
+    "capacitor_polarized"
+  ],
+  "pads": [
+    {
+      "number": "1",
+      "type": "through_hole",
+      "shape": "rect",
+      "x": -2.5,
+      "y": 0,
+      "width": 2,
+      "height": 2,
+      "drill": {
+        "diameter": 0.9
+      }
+    },
+    {
+      "number": "2",
+      "type": "through_hole",
+      "shape": "circle",
+      "x": 2.5,
+      "y": 0,
+      "width": 2,
+      "height": 2,
+      "drill": {
+        "diameter": 0.9
+      }
+    }
+  ],
+  "graphics": [
+    {
+      "type": "circle",
+      "layer": "silk",
+      "cx": 0,
+      "cy": 0,
+      "r": 5,
+      "width": 0.15
+    },
+    {
+      "type": "line",
+      "layer": "silk",
+      "x1": -6,
+      "y1": -1.2,
+      "x2": -5.199999999999999,
+      "y2": -1.2,
+      "width": 0.15
+    },
+    {
+      "type": "line",
+      "layer": "silk",
+      "x1": -5.6,
+      "y1": -1.6,
+      "x2": -5.6,
+      "y2": -0.8,
+      "width": 0.15
+    }
+  ],
+  "courtyard": {
+    "minX": -5.25,
+    "minY": -5.25,
+    "maxX": 5.25,
+    "maxY": 5.25
+  },
+  "origin": "centre",
+  "orientation": "Pin 1 at the left (two-pin and in-line parts) or top-left (dual row parts).",
+  "body": {
+    "shape": "cylinder_vertical",
+    "width": 10,
+    "length": 10,
+    "height": 16
+  },
+  "verification": {
+    "status": "verified",
+    "sources": [
+      {
+        "title": "Panasonic aluminium electrolytic capacitors, FR series (lead spacing F and lead diameter d per case size)",
+        "url": "https://media.digikey.com/pdf/Data%20Sheets/Panasonic%20Electronic%20Components/EEU-FR_Series.pdf"
+      }
+    ],
+    "note": "RESEARCH: Case diameter 10 mm: lead spacing 5 mm, lead 0.6 mm -> 0.9 mm hole. Pad 1 (square) = positive. Can height varies."
+  },
+  "keywords": [
+    "elektrolitik",
+    "kondansatör"
+  ]
+}

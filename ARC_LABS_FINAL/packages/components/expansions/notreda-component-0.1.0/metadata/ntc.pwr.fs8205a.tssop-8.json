@@ -1,0 +1,548 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "ntc.pwr.fs8205a.tssop-8",
+ "typeNumber": 2503,
+ "category": "power",
+ "classification": {
+  "contractCategory": "integrated-circuits",
+  "group": {
+   "id": "battery-protection-ics",
+   "names": {
+    "tr": "Pil Koruma Entegreleri",
+    "en": "Battery Protection ICs"
+   }
+  }
+ },
+ "names": {
+  "tr": "FS8205A çift N-kanal MOSFET (pil koruma anahtarı)",
+  "en": "FS8205A dual N-channel MOSFET (battery protection switch)"
+ },
+ "description": {
+  "tr": "FS8205A çift N-kanal MOSFET (pil koruma anahtarı). Kılıf/yapı: 8 bacaklı ince TSSOP kılıf, 0,65 mm bacak aralığı, 4,4 mm gövde genişliği. Başlıca değerler: Savak-kaynak gerilimi VDS 20 V; Savak akımı ID 6 A; İletim direnci RDS(on) 25 mΩ (VGS = 4,5 V).",
+  "en": "FS8205A dual N-channel MOSFET (battery protection switch). Package: TSSOP-8. Key values: Drain-source voltage VDS 20 V; Drain current ID 6 A; On-resistance RDS(on) 25 mΩ."
+ },
+ "keywords": [
+  "fs8205a",
+  "tssop-8",
+  "fortune semiconductor",
+  "battery protection",
+  "pil koruma entegreleri"
+ ],
+ "referenceDesignatorPrefix": "U",
+ "variant": {
+  "package": "TSSOP-8",
+  "manufacturer": "Fortune Semiconductor",
+  "partNumber": "FS8205A"
+ },
+ "mounting": {
+  "type": "smd",
+  "breadboardCompatible": false,
+  "pinPitchMm": null,
+  "rowSpacingMm": null,
+  "placement": {
+   "hosts": [
+    "pcb"
+   ],
+   "snap": "none",
+   "rotationStepDeg": 90,
+   "straddlesCentreChannel": false,
+   "insertion": "downward-plugs",
+   "notesTr": null
+  }
+ },
+ "physical": {
+  "units": "mm",
+  "frame": "right-handed, +Y up, seating plane Y = 0",
+  "boundingBox": {
+   "min": [
+    -3.2,
+    0.0,
+    -1.5
+   ],
+   "max": [
+    3.2,
+    1.12,
+    1.5
+   ]
+  },
+  "size": {
+   "x": 6.4,
+   "y": 1.12,
+   "z": 3.0
+  },
+  "nominalBody": {
+   "length": 3.0,
+   "width": 4.4,
+   "height": 1.2
+  },
+  "dimensionSource": "nominal değerler; kaynak: JEDEC MO-153 (TSSOP, 4.4 mm gövde)",
+  "dimensionVerification": "nominal-generic"
+ },
+ "pins": [
+  {
+   "id": "p1",
+   "number": "1",
+   "name": "D12_1",
+   "displayName": {
+    "tr": "D12_1",
+    "en": "D12_1"
+   },
+   "electricalType": "passive",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_000_1",
+     "position": [
+      -2.9,
+      0.0,
+      -0.975
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "smd-pad",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [
+       0.647,
+       0.25
+      ],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p2",
+   "number": "2",
+   "name": "S1_2",
+   "displayName": {
+    "tr": "S1_2",
+    "en": "S1_2"
+   },
+   "electricalType": "passive",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_001_2",
+     "position": [
+      -2.9,
+      0.0,
+      -0.325
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "smd-pad",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [
+       0.647,
+       0.25
+      ],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p3",
+   "number": "3",
+   "name": "S1_3",
+   "displayName": {
+    "tr": "S1_3",
+    "en": "S1_3"
+   },
+   "electricalType": "passive",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_002_3",
+     "position": [
+      -2.9,
+      0.0,
+      0.325
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "smd-pad",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [
+       0.647,
+       0.25
+      ],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p4",
+   "number": "4",
+   "name": "G1",
+   "displayName": {
+    "tr": "G1",
+    "en": "G1"
+   },
+   "electricalType": "passive",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_003_4",
+     "position": [
+      -2.9,
+      0.0,
+      0.975
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "smd-pad",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [
+       0.647,
+       0.25
+      ],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p5",
+   "number": "5",
+   "name": "G2",
+   "displayName": {
+    "tr": "G2",
+    "en": "G2"
+   },
+   "electricalType": "passive",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_007_5",
+     "position": [
+      2.9,
+      0.0,
+      0.975
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "smd-pad",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [
+       0.647,
+       0.25
+      ],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p6",
+   "number": "6",
+   "name": "S2_6",
+   "displayName": {
+    "tr": "S2_6",
+    "en": "S2_6"
+   },
+   "electricalType": "passive",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_006_6",
+     "position": [
+      2.9,
+      0.0,
+      0.325
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "smd-pad",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [
+       0.647,
+       0.25
+      ],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p7",
+   "number": "7",
+   "name": "S2_7",
+   "displayName": {
+    "tr": "S2_7",
+    "en": "S2_7"
+   },
+   "electricalType": "passive",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_005_7",
+     "position": [
+      2.9,
+      0.0,
+      -0.325
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "smd-pad",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [
+       0.647,
+       0.25
+      ],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p8",
+   "number": "8",
+   "name": "D12_8",
+   "displayName": {
+    "tr": "D12_8",
+    "en": "D12_8"
+   },
+   "electricalType": "passive",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_004_8",
+     "position": [
+      2.9,
+      0.0,
+      -0.975
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "smd-pad",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [
+       0.647,
+       0.25
+      ],
+      "lengthMm": null
+     }
+    }
+   ]
+  }
+ ],
+ "internalConnections": [],
+ "electrical": {
+  "parameters": [
+   {
+    "id": "vds",
+    "name": {
+     "tr": "Savak-kaynak gerilimi VDS",
+     "en": "Drain-source voltage VDS"
+    },
+    "unit": "V",
+    "unitSymbol": "V",
+    "valueType": "number",
+    "default": 20.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": null
+   },
+   {
+    "id": "id_max",
+    "name": {
+     "tr": "Savak akımı ID",
+     "en": "Drain current ID"
+    },
+    "unit": "A",
+    "unitSymbol": "A",
+    "valueType": "number",
+    "default": 6.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": null
+   },
+   {
+    "id": "rds_on",
+    "name": {
+     "tr": "İletim direnci RDS(on)",
+     "en": "On-resistance RDS(on)"
+    },
+    "unit": "ohm",
+    "unitSymbol": "Ω",
+    "valueType": "number",
+    "default": 0.025,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": "tipik değer; VGS = 4,5 V"
+   }
+  ],
+  "simulation": {
+   "modelRef": null,
+   "deviceHint": "regulator",
+   "status": "not-available"
+  }
+ },
+ "schematic": {
+  "symbolRef": null,
+  "status": "generated-block"
+ },
+ "pcb": {
+  "footprintRef": "ntc.fp.tssop-8.003f5507",
+  "kicadEquivalent": null,
+  "packageName": "TSSOP-8",
+  "footprintVerified": false,
+  "status": "available"
+ },
+ "assets": {
+  "model": "models/ntc.pwr.fs8205a.tssop-8.glb",
+  "thumbnail": "thumbnails/ntc.pwr.fs8205a.tssop-8.webp",
+  "metadata": "metadata/ntc.pwr.fs8205a.tssop-8.json",
+  "blendSource": ""
+ },
+ "materials": [
+  "epoxy_black",
+  "pin_tin",
+  "epoxy_mark",
+  "marking"
+ ],
+ "dynamicMaterials": [],
+ "interactiveParts": [],
+ "attachPoints": [],
+ "extensions": {
+  "source": {
+   "package": "notreda-labs-yeni-bilesenler-0.1.0-20261203",
+   "libraryVersion": "0.1.0",
+   "category": "power",
+   "subcategory": "battery_protection",
+   "family": "FS8205A",
+   "geometryId": "gc825727bba991d60",
+   "template": "gullwing",
+   "technicalVerification": "pending_review"
+  },
+  "marking": [
+   "FS8205A"
+  ]
+ },
+ "modelStats": {
+  "triangles": 374,
+  "vertices": 562,
+  "meshes": 1,
+  "nodes": 9,
+  "instancedNodes": 0,
+  "materials": 4,
+  "textures": 0,
+  "glbBytes": 21020,
+  "generationSeconds": 0,
+  "exportSeconds": 0,
+  "thumbnailSeconds": 0,
+  "usesGpuInstancing": false,
+  "glbDrawCalls": 4
+ },
+ "capabilities": {
+  "visualModel": "available",
+  "physicalMetadata": "validated",
+  "electricalPins": "requires-validation",
+  "simulationModel": "not-applicable",
+  "schematicSymbol": "not-available",
+  "pcbFootprint": "available"
+ },
+ "validation": {
+  "status": "validated",
+  "pinMappingSource": "requires-validation",
+  "checks": {
+   "sourceGeometryValidation": {
+    "ok": true,
+    "detail": "automatic geometry validation of the source package"
+   },
+   "anchorPositions": {
+    "ok": true,
+    "detail": "every pin anchor of the GLB within 0.02 mm of the metadata position"
+   },
+   "glbContainer": {
+    "ok": true
+   },
+   "noTextures": {
+    "ok": true
+   }
+  },
+  "validatedAt": "2026-12-02T23:44:12Z",
+  "validatorVersion": "import_expansion 1.0.0"
+ },
+ "notes": {
+  "tr": [
+   "Teknik veriler (pin adları, anma değerleri, ölçüler) atıf yapılan belgelere dayanılarak derlenmiştir; üretici belgesiyle karşılaştırılarak doğrulanmamıştır."
+  ]
+ },
+ "references": [
+  {
+   "title": "FS8205A data sheet",
+   "publisher": "Fortune Semiconductor",
+   "url": null,
+   "document": null,
+   "usedFor": [
+    "pinout",
+    "ratings",
+    "package"
+   ],
+   "verification": "engineering-knowledge",
+   "accessed": "",
+   "redistributed": false
+  }
+ ],
+ "provenance": {
+  "geometry": "Bu proje için üretilmiş özgün parametrik model (şablon: gullwing)",
+  "data": "Belirtilen üretici belgeleri ve standartlardan yapay zekâ destekli derleme",
+  "authoring": "ai_assisted",
+  "generator": "notreda_gen",
+  "sourcePackage": "notreda-labs-yeni-bilesenler-0.1.0-20261203",
+  "license": {
+   "model_3d": "Özgün geometri; üçüncü taraf CAD verisi kullanılmamıştır. Hak sahibi: proje sahibi.",
+   "metadata": "Olgusal teknik veriler; atıf yapılan belgeler yayıncılarına aittir.",
+   "generator": "GPL-3.0-or-later (Blender bpy betikleri)",
+   "trademarks": "Üretici adları ve parça numaraları yalnızca tanımlama amacıyla kullanılır."
+  },
+  "thirdPartyAssets": []
+ }
+}

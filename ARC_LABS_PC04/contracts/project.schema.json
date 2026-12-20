@@ -1,0 +1,149 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://schemas.notreda.invalid/simulation/1.0.0/project.schema.json",
+  "title": "Project (simülasyon motorunun tükettiği anlık görüntü)",
+  "description": "YEREL VARSAYIM: PC 1 nihai paylaşılan şemayı bağımsız geliştirmektedir. Bu şema, @notreda/simulation'ın proje anlık görüntüsünden beklediği en küçük alan kümesini tanımlar; bilinmeyen ek alanlar kabul edilir ve yok sayılır. Bağlantı ASLA geometriden türetilmez.",
+  "type": "object",
+  "required": ["schemaVersion", "id", "name", "components", "nets", "wires"],
+  "properties": {
+    "schemaVersion": { "type": "string", "pattern": "^1\\.[0-9]+\\.[0-9]+$" },
+    "id": { "type": "string", "minLength": 1 },
+    "name": { "type": "string" },
+    "revision": { "type": ["number", "string"], "description": "Yetkili durumun revizyonu; sonuçlara kopyalanır." },
+    "components": { "type": "array", "items": { "$ref": "#/definitions/componentInstance" } },
+    "nets": { "type": "array", "items": { "$ref": "#/definitions/net" } },
+    "wires": { "type": "array", "items": { "$ref": "#/definitions/wire" } },
+    "schematic": { "type": ["object", "null"], "description": "Bu modül için opak." },
+    "pcb": { "type": ["object", "null"], "description": "Bu modül için opak." },
+    "settings": {
+      "type": "object",
+      "properties": {
+        "simulation": {
+          "type": "object",
+          "properties": {
+            "groundNetId": { "type": "string" },
+            "groundPolicy": { "enum": ["auto", "require"] },
+            "ambientTemperatureC": { "type": "number" },
+            "unsupportedComponentPolicy": { "enum": ["warn-open", "error"] }
+          }
+        }
+      }
+    },
+    "definitions": { "type": "array", "items": { "$ref": "#/definitions/componentDefinition" } }
+  },
+  "definitions": {
+    "parameterMap": { "type": "object", "description": "JSON değerleri; sayılar SI birimindedir, mühendislik önekli metinler (\"4.7k\") kabul edilir." },
+    "pinReference": {
+      "type": "object",
+      "required": ["componentId", "pinId"],
+      "properties": {
+        "componentId": { "type": "string", "minLength": 1 },
+        "pinId": { "type": "string", "minLength": 1 }
+      }
+    },
+    "vector3": {
+      "type": "object",
+      "required": ["x", "y", "z"],
+      "properties": { "x": { "type": "number" }, "y": { "type": "number" }, "z": { "type": "number" } }
+    },
+    "transform3D": {
+      "type": "object",
+      "description": "Konum mm, dönüş derece (sağ el, +Y yukarı). Simülasyon tarafından kullanılmaz.",
+      "required": ["position", "rotation"],
+      "properties": {
+        "position": { "$ref": "#/definitions/vector3" },
+        "rotation": { "$ref": "#/definitions/vector3" },
+        "scale": { "$ref": "#/definitions/vector3" }
+      }
+    },
+    "componentInstance": {
+      "type": "object",
+      "required": ["id", "definitionId"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "definitionId": { "type": "string", "minLength": 1 },
+        "reference": { "type": "string" },
+        "parameters": { "$ref": "#/definitions/parameterMap" },
+        "state": { "$ref": "#/definitions/parameterMap" },
+        "transform": { "$ref": "#/definitions/transform3D" }
+      }
+    },
+    "net": {
+      "type": "object",
+      "required": ["id", "pins"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "name": { "type": "string" },
+        "pins": { "type": "array", "items": { "$ref": "#/definitions/pinReference" } },
+        "role": { "enum": ["ground", "power", "signal"] }
+      }
+    },
+    "wire": {
+      "type": "object",
+      "required": ["id", "from", "to"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "from": { "$ref": "#/definitions/pinReference" },
+        "to": { "$ref": "#/definitions/pinReference" },
+        "netId": { "type": "string" }
+      }
+    },
+    "pinDefinition": {
+      "type": "object",
+      "required": ["id"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "name": { "type": "string" },
+        "number": { "type": "string" },
+        "electricalType": {
+          "enum": ["passive", "input", "output", "bidirectional", "power", "ground", "open-collector", "tri-state", "analog", "no-connect"]
+        }
+      }
+    },
+    "componentDefinition": {
+      "type": "object",
+      "required": ["id", "name", "pins"],
+      "properties": {
+        "schemaVersion": { "type": "string" },
+        "id": { "type": "string", "minLength": 1 },
+        "name": { "type": "string" },
+        "category": { "type": "string" },
+        "pins": { "type": "array", "items": { "$ref": "#/definitions/pinDefinition" } },
+        "internalConnections": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["id", "pinIds"],
+            "properties": {
+              "id": { "type": "string" },
+              "pinIds": { "type": "array", "items": { "type": "string" } },
+              "label": { "type": "string" }
+            }
+          }
+        },
+        "simulation": {
+          "type": "object",
+          "required": ["modelId"],
+          "properties": {
+            "modelId": { "type": "string", "minLength": 1 },
+            "parameters": { "$ref": "#/definitions/parameterMap" },
+            "pinMap": { "type": "object", "additionalProperties": { "type": "string" } }
+          }
+        },
+        "ratings": {
+          "type": "object",
+          "description": "Doğrulanmış veya açıkça yapılandırılmış sınırlar. Motor sınır uydurmaz.",
+          "properties": {
+            "maxVoltage": { "type": "number" },
+            "maxCurrent": { "type": "number" },
+            "maxPower": { "type": "number" },
+            "maxReverseVoltage": { "type": "number" },
+            "minSupplyVoltage": { "type": "number" },
+            "maxSupplyVoltage": { "type": "number" },
+            "source": { "type": "string" }
+          }
+        }
+      }
+    }
+  }
+}

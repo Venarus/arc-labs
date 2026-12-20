@@ -1,0 +1,105 @@
+{
+  "name": "@notreda/engine3d",
+  "version": "0.4.0",
+  "description": "Arc Labs - interactive 3D electronics workspace engine (PC 2/5)",
+  "private": true,
+  "license": "UNLICENSED",
+  "type": "module",
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/types/index.d.ts",
+  "notreda": {
+    "moduleId": "@notreda/engine3d",
+    "contractVersion": "1.0.0"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/types/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./react": {
+      "types": "./dist/types/integration/react/index.d.ts",
+      "import": "./dist/react.js"
+    },
+    "./core": {
+      "types": "./dist/types/integration/core/index.d.ts",
+      "import": "./dist/core.js"
+    },
+    "./style.css": "./dist/engine3d.css",
+    "./contracts/*": "./contracts/*",
+    "./assets/*": "./assets/*",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "assets",
+    "contracts",
+    "integration-kit/core",
+    "integration-kit/optional-test-library",
+    "integration-kit/README.md",
+    "scripts/install-into-core.mjs",
+    "*.md"
+  ],
+  "sideEffects": [
+    "**/*.css",
+    "./src/integration/react/index.ts",
+    "./dist/react.js"
+  ],
+  "engines": {
+    "node": ">=20.19.0"
+  },
+  "scripts": {
+    "dev": "vite --config vite.preview.config.ts",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "typecheck:core": "tsc -p tsconfig.core-check.json --noEmit",
+    "assets:generate": "node scripts/run-ts.mjs scripts/generate-test-assets.ts",
+    "contracts:examples": "node scripts/run-ts.mjs scripts/generate-contract-examples.ts",
+    "build:lib": "vite build --config vite.lib.config.ts && tsc -p tsconfig.lib.json",
+    "build:preview": "vite build --config vite.preview.config.ts",
+    "build:corehost": "vite build --config vite.corehost.config.ts",
+    "build": "npm run assets:generate && npm run build:lib && npm run build:preview",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:report": "vitest run --reporter=default --reporter=json --outputFile.json=tests/unit-results.json",
+    "test:e2e": "electron scripts/e2e-main.mjs",
+    "test:e2e:core": "electron scripts/e2e-core-main.mjs",
+    "test:e2e:core-app": "node scripts/e2e-core-app.mjs",
+    "start": "electron src/preview/electron/main.mjs",
+    "screenshots": "electron scripts/screenshots-main.mjs",
+    "benchmark": "electron benchmarks/benchmark-main.mjs",
+    "benchmark:merge": "node benchmarks/merge-runs.mjs",
+    "licenses": "node scripts/collect-licenses.mjs",
+    "core:install": "node scripts/install-into-core.mjs",
+    "core:trial": "node scripts/core-trial.mjs",
+    "verify": "npm run typecheck && npm run test && npm run build && npm run test:e2e",
+    "verify:core": "npm run typecheck:core && npm run build:corehost && npm run test:e2e:core"
+  },
+  "peerDependencies": {
+    "react": ">=19.0.0 <20.0.0",
+    "react-dom": ">=19.0.0 <20.0.0",
+    "three": "~0.187.0"
+  },
+  "peerDependenciesMeta": {
+    "react": {
+      "optional": true
+    },
+    "react-dom": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@types/node": "24.19.4",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "@types/three": "0.187.0",
+    "@vitejs/plugin-react": "6.3.1",
+    "ajv": "8.20.0",
+    "electron": "45.6.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "three": "0.187.0",
+    "typescript": "7.0.2",
+    "vite": "8.4.1",
+    "vitest": "5.1.2"
+  }
+}

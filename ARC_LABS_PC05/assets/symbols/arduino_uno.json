@@ -1,0 +1,343 @@
+{
+  "id": "arduino_uno",
+  "componentDefinitionId": "arduino_uno",
+  "name": {
+    "tr": "Arduino Uno R3",
+    "en": "Arduino Uno R3"
+  },
+  "category": "mcu_board",
+  "referencePrefix": "A",
+  "units": [
+    {
+      "name": "",
+      "graphics": [
+        {
+          "type": "rect",
+          "x": -15,
+          "y": -17.5,
+          "width": 30,
+          "height": 37.5,
+          "fill": "body"
+        },
+        {
+          "type": "text",
+          "x": 0,
+          "y": 1.25,
+          "text": "UNO",
+          "size": 1.8,
+          "anchor": "middle"
+        }
+      ],
+      "pins": [
+        {
+          "id": "IOREF",
+          "name": "IOREF",
+          "number": "IOREF",
+          "x": -20,
+          "y": -15,
+          "side": "left",
+          "length": 5,
+          "electricalType": "power_out",
+          "required": false
+        },
+        {
+          "id": "RESET",
+          "name": "RESET",
+          "number": "RESET",
+          "x": -20,
+          "y": -12.5,
+          "side": "left",
+          "length": 5,
+          "electricalType": "input",
+          "required": false
+        },
+        {
+          "id": "3V3",
+          "name": "3.3V",
+          "number": "3V3",
+          "x": -20,
+          "y": -10,
+          "side": "left",
+          "length": 5,
+          "electricalType": "power_out",
+          "required": false
+        },
+        {
+          "id": "5V",
+          "name": "5V",
+          "number": "5V",
+          "x": -20,
+          "y": -7.5,
+          "side": "left",
+          "length": 5,
+          "electricalType": "power_out",
+          "required": false
+        },
+        {
+          "id": "GND",
+          "name": "GND",
+          "number": "GND",
+          "x": -20,
+          "y": -5,
+          "side": "left",
+          "length": 5,
+          "electricalType": "power_in"
+        },
+        {
+          "id": "VIN",
+          "name": "VIN",
+          "number": "VIN",
+          "x": -20,
+          "y": -2.5,
+          "side": "left",
+          "length": 5,
+          "electricalType": "power_in",
+          "required": false
+        },
+        {
+          "id": "A0",
+          "name": "A0",
+          "number": "A0",
+          "x": -20,
+          "y": 2.5,
+          "side": "left",
+          "length": 5,
+          "electricalType": "bidirectional",
+          "required": false
+        },
+        {
+          "id": "A1",
+          "name": "A1",
+          "number": "A1",
+          "x": -20,
+          "y": 5,
+          "side": "left",
+          "length": 5,
+          "electricalType": "bidirectional",
+          "required": false
+        },
+        {
+          "id": "A2",
+          "name": "A2",
+          "number": "A2",
+          "x": -20,
+          "y": 7.5,
+          "side": "left",
+          "length": 5,
+          "electricalType": "bidirectional",
+          "required": false
+        },
+        {
+          "id": "A3",
+          "name": "A3",
+          "number": "A3",
+          "x": -20,
+          "y": 10,
+          "side": "left",
+          "length": 5,
+          "electricalType": "bidirectional",
+          "required": false
+        },
+        {
+          "id": "A4",
+          "name": "A4/SDA",
+          "number": "A4",
+          "x": -20,
+          "y": 12.5,
+          "side": "left",
+          "length": 5,
+          "electricalType": "bidirectional",
+          "required": false
+        },
+        {
+          "id": "A5",
+          "name": "A5/SCL",
+          "number": "A5",
+          "x": -20,
+          "y": 15,
+          "side": "left",
+          "length": 5,
+          "electricalType": "bidirectional",
+          "required": false
+        },
+        {
+          "id": "AREF",
+          "name": "AREF",
+          "number": "AREF",
+          "x": -20,
+          "y": 17.5,
+          "side": "left",
+          "length": 5,
+          "electricalType": "passive",
+          "required": false
+        },
+        {
+          "id": "D0",
+          "name": "D0/RX",
+          "number": "D0",
+          "x": 20,
+          "y": -15,
+          "side": "right",
+          "length": 5,
+          "electricalType": "bidirectional",
+          "required": false
+        },
+        {
+          "id": "D1",
+          "name": "D1/TX",
+          "number": "D1",
+          "x": 20,
+          "y": -12.5,
+          "side": "right",
+          "length": 5,
+          "electricalType": "bidirectional",
+          "required": false
+        },
+        {
+          "id": "D2",
+          "name": "D2",
+          "number": "D2",
+          "x": 20,
+          "y": -10,
+          "side": "right",
+          "length": 5,
+          "electricalType": "bidirectional",
+          "required": false
+        },
+        {
+          "id": "D3",
+          "name": "D3~",
+          "number": "D3",
+          "x": 20,
+          "y": -7.5,
+          "side": "right",
+          "length": 5,
+          "electricalType": "bidirectional",
+          "required": false
+        },
+        {
+          "id": "D4",
+          "name": "D4",
+          "number": "D4",
+          "x": 20,
+          "y": -5,
+          "side": "right",
+          "length": 5,
+          "electricalType": "bidirectional",
+          "required": false
+        },
+        {
+          "id": "D5",
+          "name": "D5~",
+          "number": "D5",
+          "x": 20,
+          "y": -2.5,
+          "side": "right",
+          "length": 5,
+          "electricalType": "bidirectional",
+          "required": false
+        },
+        {
+          "id": "D6",
+          "name": "D6~",
+          "number": "D6",
+          "x": 20,
+          "y": 0,
+          "side": "right",
+          "length": 5,
+          "electricalType": "bidirectional",
+          "required": false
+        },
+        {
+          "id": "D7",
+          "name": "D7",
+          "number": "D7",
+          "x": 20,
+          "y": 2.5,
+          "side": "right",
+          "length": 5,
+          "electricalType": "bidirectional",
+          "required": false
+        },
+        {
+          "id": "D8",
+          "name": "D8",
+          "number": "D8",
+          "x": 20,
+          "y": 5,
+          "side": "right",
+          "length": 5,
+          "electricalType": "bidirectional",
+          "required": false
+        },
+        {
+          "id": "D9",
+          "name": "D9~",
+          "number": "D9",
+          "x": 20,
+          "y": 7.5,
+          "side": "right",
+          "length": 5,
+          "electricalType": "bidirectional",
+          "required": false
+        },
+        {
+          "id": "D10",
+          "name": "D10~",
+          "number": "D10",
+          "x": 20,
+          "y": 10,
+          "side": "right",
+          "length": 5,
+          "electricalType": "bidirectional",
+          "required": false
+        },
+        {
+          "id": "D11",
+          "name": "D11~",
+          "number": "D11",
+          "x": 20,
+          "y": 12.5,
+          "side": "right",
+          "length": 5,
+          "electricalType": "bidirectional",
+          "required": false
+        },
+        {
+          "id": "D12",
+          "name": "D12",
+          "number": "D12",
+          "x": 20,
+          "y": 15,
+          "side": "right",
+          "length": 5,
+          "electricalType": "bidirectional",
+          "required": false
+        },
+        {
+          "id": "D13",
+          "name": "D13",
+          "number": "D13",
+          "x": 20,
+          "y": 17.5,
+          "side": "right",
+          "length": 5,
+          "electricalType": "bidirectional",
+          "required": false
+        }
+      ]
+    }
+  ],
+  "parameters": [],
+  "defaultValue": "Arduino Uno",
+  "keywords": [
+    "arduino",
+    "uno",
+    "geliştirme kartı"
+  ],
+  "verification": {
+    "status": "unverified",
+    "sources": [],
+    "note": "Header labels follow the board silkscreen. Mechanical header positions of the footprint are listed separately in the footprint catalog."
+  }
+}

@@ -1,0 +1,90 @@
+{
+  "id": "diode_zener",
+  "componentDefinitionId": "diode_zener",
+  "name": {
+    "tr": "Zener Diyot",
+    "en": "Zener Diode"
+  },
+  "category": "diode",
+  "referencePrefix": "D",
+  "units": [
+    {
+      "name": "",
+      "graphics": [
+        {
+          "type": "polyline",
+          "points": [
+            -2.5,
+            -2.5,
+            -2.5,
+            2.5,
+            2.5,
+            0
+          ],
+          "closed": true,
+          "fill": "body"
+        },
+        {
+          "type": "polyline",
+          "points": [
+            3.4,
+            -2.5,
+            2.5,
+            -2.5,
+            2.5,
+            2.5,
+            1.6,
+            2.5
+          ],
+          "closed": false,
+          "fill": "none"
+        }
+      ],
+      "pins": [
+        {
+          "id": "A",
+          "name": "A",
+          "number": "2",
+          "x": -7.5,
+          "y": 0,
+          "side": "left",
+          "length": 5,
+          "electricalType": "passive",
+          "hideName": true
+        },
+        {
+          "id": "K",
+          "name": "K",
+          "number": "1",
+          "x": 7.5,
+          "y": 0,
+          "side": "right",
+          "length": 5,
+          "electricalType": "passive",
+          "hideName": true
+        }
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "id": "voltage",
+      "name": {
+        "tr": "Gerilim",
+        "en": "Voltage"
+      },
+      "type": "number",
+      "unit": "V",
+      "default": 5.1
+    }
+  ],
+  "defaultValue": "5V1",
+  "keywords": [
+    "zener",
+    "diyot"
+  ],
+  "verification": {
+    "status": "generic",
+    "sources": []
+  }
+}

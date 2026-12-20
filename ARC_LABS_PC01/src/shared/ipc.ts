@@ -1,0 +1,232 @@
+/**
+ * The complete, typed IPC surface between the sandboxed renderer and the
+ * main process. The preload script exposes exactly this interface as
+ * `window.notreda`; nothing else from Node.js or Electron reaches the renderer.
+ */
+import type { ValidationIssue } from '../core/validation/projectValidator';
+import type { LocalizedText, Project } from './contract/types';
+import type { Result } from './result';
+import type { AppSettings, SettingsPatch } from './settings';
+
+export const IPC_CHANNELS = {
+  appGetInfo: 'notreda:app:get-info',
+  appGetMetrics: 'notreda:app:get-metrics',
+  appRendererReady: 'notreda:app:renderer-ready',
+  appSetDocumentState: 'notreda:app:set-document-state',
+  appConfirmClose: 'notreda:app:confirm-close',
+  appQuit: 'notreda:app:quit',
+  windowSetFullScreen: 'notreda:window:set-fullscreen',
+  projectOpen: 'notreda:project:open',
+  projectOpenRecent: 'notreda:project:open-recent',
+  projectOpenPending: 'notreda:project:open-pending',
+  projectSave: 'notreda:project:save',
+  projectRelease: 'notreda:project:release',
+  projectImport: 'notreda:project:import',
+  projectExport: 'notreda:project:export',
+  recentList: 'notreda:recent:list',
+  recentRemove: 'notreda:recent:remove',
+  recentClear: 'notreda:recent:clear',
+  recoveryList: 'notreda:recovery:list',
+  recoveryWrite: 'notreda:recovery:write',
+  recoveryRead: 'notreda:recovery:read',
+  recoveryDiscard: 'notreda:recovery:discard',
+  settingsGet: 'notreda:settings:get',
+  settingsUpdate: 'notreda:settings:update',
+  settingsReset: 'notreda:settings:reset',
+  samplesList: 'notreda:samples:list',
+  samplesOpen: 'notreda:samples:open',
+  logWrite: 'notreda:log:write',
+  logOpenFolder: 'notreda:log:open-folder',
+  licensesGet: 'notreda:licenses:get',
+} as const;
+
+/** Events pushed from the main process to the renderer. */
+export const IPC_EVENTS = {
+  closeRequested: 'notreda:event:close-requested',
+  openFileRequested: 'notreda:event:open-file-requested',
+  fullScreenChanged: 'notreda:event:fullscreen-changed',
+} as const;
+
+export interface AppInfo {
+  name: string;
+  version: string;
+  contractVersion: string;
+  isPackaged: boolean;
+  /** True only in builds produced for automated end-to-end tests. */
+  e2e: boolean;
+  platform: string;
+  arch: string;
+  osVersion: string;
+  versions: { electron: string; chrome: string; node: string; v8: string };
+  systemLocale: string;
+  hardwareAcceleration: boolean;
+  userDataPath: string;
+  /** Measured startup milestones in milliseconds since process creation (null = not measured). */
+  startup: { appReadyMs: number | null; windowReadyMs: number | null };
+}
+
+/** Resource usage of all application processes, measured by the operating system. */
+export interface AppMetrics {
+  timestamp: number;
+  /** Sum of the working sets of all application processes, in bytes. */
+  memoryBytes: number;
+  /** Sum of CPU usage of all application processes since the previous sample, in percent of one core. */
+  cpuPercent: number;
+  processCount: number;
+}
+
+export interface OpenedProject {
+  /** Opaque token for later saves. Null for documents without a file (samples, unsaved recoveries). */
+  handle: string | null;
+  document: Project;
+  filePath: string | null;
+  fileName: string | null;
+  /** Non-blocking integrity findings detected while loading. */
+  issues: ValidationIssue[];
+  migratedFrom?: string;
+}
+
+export interface SaveRequest {
+  handle: string | null;
+  document: unknown;
+  /** Always ask for a destination, even when a handle exists. */
+  saveAs: boolean;
+  /** Skip the dialog and fail when no handle exists (used by autosave). */
+  silent?: boolean;
+}
+
+export interface SavedProject {
+  handle: string;
+  filePath: string;
+  fileName: string;
+  savedAt: string;
+  bytes: number;
+}
+
+export interface RecentProject {
+  id: string;
+  name: string;
+  filePath: string;
+  fileName: string;
+  lastOpenedAt: string;
+  exists: boolean;
+}
+
+export interface RecoveryEntry {
+  /** Project id of the recovered document. */
+  id: string;
+  projectName: string;
+  savedAt: string;
+  originalPath: string | null;
+}
+
+export interface RecoveryWriteRequest {
+  handle: string | null;
+  document: unknown;
+}
+
+export interface SampleInfo {
+  id: string;
+  name: LocalizedText;
+  description: LocalizedText;
+  componentCount: number;
+}
+
+export interface ExportRequest {
+  suggestedName: string;
+  extension: string;
+  formatLabel: string;
+  content: string | Uint8Array;
+}
+
+export interface ExportedFile {
+  filePath: string;
+  bytes: number;
+}
+
+export interface ImportedFile {
+  fileName: string;
+  extension: string;
+  text: string;
+}
+
+export const LOG_LEVELS = ['debug', 'info', 'warn', 'error'] as const;
+export type LogLevel = (typeof LOG_LEVELS)[number];
+
+export interface LogEntry {
+  level: LogLevel;
+  scope: string;
+  message: string;
+  data?: string;
+}
+
+export interface RendererReadyReport {
+  /** `performance.now()` of the renderer when the first screen was rendered. */
+  firstRenderMs: number;
+}
+
+export interface DocumentState {
+  dirty: boolean;
+  /** Project name shown in the native window title (empty on the welcome screen). */
+  title: string;
+}
+
+export type Unsubscribe = () => void;
+
+/** The API exposed to the renderer as `window.notreda`. */
+export interface NotredaBridge {
+  app: {
+    getInfo(): Promise<Result<AppInfo>>;
+    getMetrics(): Promise<Result<AppMetrics>>;
+    reportReady(report: RendererReadyReport): void;
+    setDocumentState(state: DocumentState): void;
+    /** Confirms a close request previously announced through `onCloseRequested`. */
+    confirmClose(): void;
+    quit(): void;
+    onCloseRequested(listener: () => void): Unsubscribe;
+    /** A project file was passed to the application (file association, second instance). */
+    onOpenFileRequested(listener: (token: string) => void): Unsubscribe;
+  };
+  window: {
+    setFullScreen(fullScreen: boolean): Promise<Result<boolean>>;
+    onFullScreenChanged(listener: (fullScreen: boolean) => void): Unsubscribe;
+  };
+  project: {
+    /** Shows the open dialog. Resolves with null when the user cancels. */
+    open(): Promise<Result<OpenedProject | null>>;
+    openRecent(recentId: string): Promise<Result<OpenedProject>>;
+    openPending(token: string): Promise<Result<OpenedProject>>;
+    /** Validates and atomically writes the document. Resolves with null when the user cancels. */
+    save(request: SaveRequest): Promise<Result<SavedProject | null>>;
+    release(handle: string): void;
+    importFile(extensions: string[]): Promise<Result<ImportedFile | null>>;
+    exportFile(request: ExportRequest): Promise<Result<ExportedFile | null>>;
+  };
+  recent: {
+    list(): Promise<Result<RecentProject[]>>;
+    remove(recentId: string): Promise<Result<RecentProject[]>>;
+    clear(): Promise<Result<RecentProject[]>>;
+  };
+  recovery: {
+    list(): Promise<Result<RecoveryEntry[]>>;
+    write(request: RecoveryWriteRequest): Promise<Result<RecoveryEntry>>;
+    read(id: string): Promise<Result<OpenedProject>>;
+    discard(id: string): Promise<Result<boolean>>;
+  };
+  settings: {
+    get(): Promise<Result<AppSettings>>;
+    update(patch: SettingsPatch): Promise<Result<AppSettings>>;
+    reset(): Promise<Result<AppSettings>>;
+  };
+  samples: {
+    list(): Promise<Result<SampleInfo[]>>;
+    open(id: string): Promise<Result<OpenedProject>>;
+  };
+  log: {
+    write(entry: LogEntry): void;
+    openFolder(): Promise<Result<boolean>>;
+  };
+  licenses: {
+    get(): Promise<Result<string | null>>;
+  };
+}

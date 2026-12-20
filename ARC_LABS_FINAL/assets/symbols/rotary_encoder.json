@@ -1,0 +1,98 @@
+{
+  "id": "rotary_encoder",
+  "componentDefinitionId": "rotary_encoder",
+  "name": {
+    "tr": "Döner Kodlayıcı (butonlu)",
+    "en": "Rotary Encoder (with push switch)"
+  },
+  "category": "switch",
+  "referencePrefix": "SW",
+  "units": [
+    {
+      "name": "",
+      "graphics": [
+        {
+          "type": "rect",
+          "x": -5,
+          "y": -5,
+          "width": 10,
+          "height": 10,
+          "fill": "body"
+        },
+        {
+          "type": "text",
+          "x": 0,
+          "y": 0,
+          "text": "ENC",
+          "size": 1.8,
+          "anchor": "middle"
+        }
+      ],
+      "pins": [
+        {
+          "id": "A",
+          "name": "A",
+          "number": "A",
+          "x": -10,
+          "y": -2.5,
+          "side": "left",
+          "length": 5,
+          "electricalType": "passive"
+        },
+        {
+          "id": "C",
+          "name": "C",
+          "number": "C",
+          "x": -10,
+          "y": 0,
+          "side": "left",
+          "length": 5,
+          "electricalType": "passive"
+        },
+        {
+          "id": "B",
+          "name": "B",
+          "number": "B",
+          "x": -10,
+          "y": 2.5,
+          "side": "left",
+          "length": 5,
+          "electricalType": "passive"
+        },
+        {
+          "id": "S1",
+          "name": "S1",
+          "number": "1",
+          "x": 10,
+          "y": -2.5,
+          "side": "right",
+          "length": 5,
+          "electricalType": "passive"
+        },
+        {
+          "id": "S2",
+          "name": "S2",
+          "number": "2",
+          "x": 10,
+          "y": 0,
+          "side": "right",
+          "length": 5,
+          "electricalType": "passive"
+        }
+      ]
+    }
+  ],
+  "parameters": [],
+  "defaultValue": "EC11",
+  "keywords": [
+    "kodlayıcı",
+    "enkoder",
+    "encoder",
+    "ec11"
+  ],
+  "verification": {
+    "status": "generic",
+    "sources": [],
+    "note": "Quadrature contacts A and B against the common C, and a separate push switch S1-S2."
+  }
+}

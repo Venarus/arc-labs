@@ -1,0 +1,675 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "ntc.dmr.max7219-dot-matrix-module",
+ "typeNumber": 1732,
+ "category": "display-motor-relay",
+ "classification": {
+  "contractCategory": "displays",
+  "group": {
+   "id": "dot-matrix-displays",
+   "names": {
+    "tr": "Nokta Matris Göstergeler",
+    "en": "Dot-Matrix Displays"
+   }
+  }
+ },
+ "names": {
+  "tr": "MAX7219 8×8 LED nokta matris modülü (FC-16)",
+  "en": "MAX7219 8×8 LED dot-matrix module (FC-16)"
+ },
+ "description": {
+  "tr": "MAX7219 8×8 LED nokta matris modülü (FC-16). Kılıf/yapı: Baskılı devre kartı, 32 × 32 mm. Başlıca değerler: Besleme gerilimi (en az) 4 V; Besleme gerilimi (en çok) 5,5 V; Satır sayısı 8; Sütun sayısı 8; SPI saat frekansı (en çok) 10 MHz. Kart üzerindeki eleman yerleşimi temsilidir; kart ölçüleri ile bağlantı uçlarının konumu ve etiketleri esas alınmıştır. Farklı üreticilerin kartlarında ölçüler ve uç sırası değişebilir; kullanmadan önce kart üzerindeki etiketleri kontrol edin.",
+  "en": "MAX7219 8×8 LED dot-matrix module (FC-16). Package: PCB 32x32 mm. Key values: Supply voltage (min) 4 V; Supply voltage (max) 5,5 V; Rows 8; Columns 8; SPI clock frequency (max) 10 MHz."
+ },
+ "keywords": [
+  "fc-16",
+  "max7219 dot matrix module",
+  "pcb 32x32 mm",
+  "çeşitli üreticiler",
+  "dot matrix",
+  "nokta matris göstergeler"
+ ],
+ "referenceDesignatorPrefix": "DS",
+ "variant": {
+  "package": "PCB 32x32 mm",
+  "manufacturer": "Çeşitli üreticiler",
+  "partNumber": "FC-16"
+ },
+ "mounting": {
+  "type": "module",
+  "breadboardCompatible": false,
+  "pinPitchMm": null,
+  "rowSpacingMm": null,
+  "placement": {
+   "hosts": [
+    "bench"
+   ],
+   "snap": "none",
+   "rotationStepDeg": 90,
+   "straddlesCentreChannel": false,
+   "insertion": "downward-plugs",
+   "notesTr": null
+  }
+ },
+ "physical": {
+  "units": "mm",
+  "frame": "right-handed, +Y up, seating plane Y = 0",
+  "boundingBox": {
+   "min": [
+    -24.34,
+    0.0,
+    -16.0
+   ],
+   "max": [
+    24.34,
+    13.42,
+    16.0
+   ]
+  },
+  "size": {
+   "x": 48.68,
+   "y": 13.42,
+   "z": 32.0
+  },
+  "nominalBody": {
+   "length": 32.0,
+   "width": 32.0,
+   "height": 1.6
+  },
+  "dimensionSource": "nominal değerler; kaynak: üretici belgesi",
+  "dimensionVerification": "nominal-generic"
+ },
+ "pins": [
+  {
+   "id": "p1",
+   "number": "1",
+   "name": "VCC",
+   "displayName": {
+    "tr": "VCC",
+    "en": "VCC"
+   },
+   "electricalType": "power-in",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_000_1",
+     "position": [
+      -24.34,
+      2.87,
+      -5.08
+     ],
+     "direction": [
+      -1.0,
+      0.0,
+      0.0
+     ],
+     "connector": "header-pin-0.64",
+     "contact": {
+      "shape": "square",
+      "sizeMm": [
+       0.64,
+       0.64
+      ],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p2",
+   "number": "2",
+   "name": "GND",
+   "displayName": {
+    "tr": "GND",
+    "en": "GND"
+   },
+   "electricalType": "ground",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_001_2",
+     "position": [
+      -24.34,
+      2.87,
+      -2.54
+     ],
+     "direction": [
+      -1.0,
+      0.0,
+      0.0
+     ],
+     "connector": "header-pin-0.64",
+     "contact": {
+      "shape": "square",
+      "sizeMm": [
+       0.64,
+       0.64
+      ],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p3",
+   "number": "3",
+   "name": "DIN",
+   "displayName": {
+    "tr": "DIN",
+    "en": "DIN"
+   },
+   "electricalType": "input",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_002_3",
+     "position": [
+      -24.34,
+      2.87,
+      0.0
+     ],
+     "direction": [
+      -1.0,
+      0.0,
+      0.0
+     ],
+     "connector": "header-pin-0.64",
+     "contact": {
+      "shape": "square",
+      "sizeMm": [
+       0.64,
+       0.64
+      ],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p4",
+   "number": "4",
+   "name": "CS",
+   "displayName": {
+    "tr": "CS",
+    "en": "CS"
+   },
+   "electricalType": "input",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_003_4",
+     "position": [
+      -24.34,
+      2.87,
+      2.54
+     ],
+     "direction": [
+      -1.0,
+      0.0,
+      0.0
+     ],
+     "connector": "header-pin-0.64",
+     "contact": {
+      "shape": "square",
+      "sizeMm": [
+       0.64,
+       0.64
+      ],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p5",
+   "number": "5",
+   "name": "CLK",
+   "displayName": {
+    "tr": "CLK",
+    "en": "CLK"
+   },
+   "electricalType": "input",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_004_5",
+     "position": [
+      -24.34,
+      2.87,
+      5.08
+     ],
+     "direction": [
+      -1.0,
+      0.0,
+      0.0
+     ],
+     "connector": "header-pin-0.64",
+     "contact": {
+      "shape": "square",
+      "sizeMm": [
+       0.64,
+       0.64
+      ],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p6",
+   "number": "6",
+   "name": "VCC",
+   "displayName": {
+    "tr": "VCC",
+    "en": "VCC"
+   },
+   "electricalType": "power-in",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_009_6",
+     "position": [
+      24.34,
+      2.87,
+      -5.08
+     ],
+     "direction": [
+      1.0,
+      0.0,
+      0.0
+     ],
+     "connector": "header-pin-0.64",
+     "contact": {
+      "shape": "square",
+      "sizeMm": [
+       0.64,
+       0.64
+      ],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p7",
+   "number": "7",
+   "name": "GND",
+   "displayName": {
+    "tr": "GND",
+    "en": "GND"
+   },
+   "electricalType": "ground",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_008_7",
+     "position": [
+      24.34,
+      2.87,
+      -2.54
+     ],
+     "direction": [
+      1.0,
+      0.0,
+      0.0
+     ],
+     "connector": "header-pin-0.64",
+     "contact": {
+      "shape": "square",
+      "sizeMm": [
+       0.64,
+       0.64
+      ],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p8",
+   "number": "8",
+   "name": "DOUT",
+   "displayName": {
+    "tr": "DOUT",
+    "en": "DOUT"
+   },
+   "electricalType": "output",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_007_8",
+     "position": [
+      24.34,
+      2.87,
+      0.0
+     ],
+     "direction": [
+      1.0,
+      0.0,
+      0.0
+     ],
+     "connector": "header-pin-0.64",
+     "contact": {
+      "shape": "square",
+      "sizeMm": [
+       0.64,
+       0.64
+      ],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p9",
+   "number": "9",
+   "name": "CS",
+   "displayName": {
+    "tr": "CS",
+    "en": "CS"
+   },
+   "electricalType": "output",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_006_9",
+     "position": [
+      24.34,
+      2.87,
+      2.54
+     ],
+     "direction": [
+      1.0,
+      0.0,
+      0.0
+     ],
+     "connector": "header-pin-0.64",
+     "contact": {
+      "shape": "square",
+      "sizeMm": [
+       0.64,
+       0.64
+      ],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p10",
+   "number": "10",
+   "name": "CLK",
+   "displayName": {
+    "tr": "CLK",
+    "en": "CLK"
+   },
+   "electricalType": "output",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_005_10",
+     "position": [
+      24.34,
+      2.87,
+      5.08
+     ],
+     "direction": [
+      1.0,
+      0.0,
+      0.0
+     ],
+     "connector": "header-pin-0.64",
+     "contact": {
+      "shape": "square",
+      "sizeMm": [
+       0.64,
+       0.64
+      ],
+      "lengthMm": null
+     }
+    }
+   ]
+  }
+ ],
+ "internalConnections": [
+  [
+   "p1",
+   "p6"
+  ],
+  [
+   "p2",
+   "p7"
+  ],
+  [
+   "p4",
+   "p9"
+  ],
+  [
+   "p5",
+   "p10"
+  ]
+ ],
+ "electrical": {
+  "parameters": [
+   {
+    "id": "vcc_min",
+    "name": {
+     "tr": "Besleme gerilimi (en az)",
+     "en": "Supply voltage (min)"
+    },
+    "unit": "V",
+    "unitSymbol": "V",
+    "valueType": "number",
+    "default": 4.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "rating",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": null
+   },
+   {
+    "id": "vcc_max",
+    "name": {
+     "tr": "Besleme gerilimi (en çok)",
+     "en": "Supply voltage (max)"
+    },
+    "unit": "V",
+    "unitSymbol": "V",
+    "valueType": "number",
+    "default": 5.5,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "rating",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": null
+   },
+   {
+    "id": "rows",
+    "name": {
+     "tr": "Satır sayısı",
+     "en": "Rows"
+    },
+    "unit": null,
+    "unitSymbol": "",
+    "valueType": "number",
+    "default": 8.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": null
+   },
+   {
+    "id": "columns",
+    "name": {
+     "tr": "Sütun sayısı",
+     "en": "Columns"
+    },
+    "unit": null,
+    "unitSymbol": "",
+    "valueType": "number",
+    "default": 8.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": null
+   },
+   {
+    "id": "spi_clock",
+    "name": {
+     "tr": "SPI saat frekansı (en çok)",
+     "en": "SPI clock frequency (max)"
+    },
+    "unit": "Hz",
+    "unitSymbol": "Hz",
+    "valueType": "number",
+    "default": 10000000.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": null
+   }
+  ],
+  "simulation": {
+   "modelRef": null,
+   "deviceHint": null,
+   "status": "not-available"
+  }
+ },
+ "schematic": {
+  "symbolRef": null,
+  "status": "generated-block"
+ },
+ "pcb": {
+  "footprintRef": "pinheader_1x10",
+  "kicadEquivalent": null,
+  "packageName": "PCB 32x32 mm",
+  "footprintVerified": false,
+  "status": "available"
+ },
+ "assets": {
+  "model": "models/ntc.dmr.max7219-dot-matrix-module.glb",
+  "thumbnail": "thumbnails/ntc.dmr.max7219-dot-matrix-module.webp",
+  "metadata": "metadata/ntc.dmr.max7219-dot-matrix-module.json",
+  "blendSource": ""
+ },
+ "materials": [
+  "pcb_green",
+  "plastic_black",
+  "pin_gold",
+  "seg_face",
+  "led_clear",
+  "silk_white"
+ ],
+ "dynamicMaterials": [],
+ "interactiveParts": [],
+ "attachPoints": [],
+ "extensions": {
+  "source": {
+   "package": "notreda-labs-yeni-bilesenler-0.1.0-20261203",
+   "libraryVersion": "0.1.0",
+   "category": "display_motor_relay",
+   "subcategory": "dot_matrix",
+   "family": "MAX7219 dot matrix module",
+   "geometryId": "g1ceaafd454e5376f",
+   "template": "board",
+   "technicalVerification": "pending_review"
+  },
+  "marking": [
+   "MAX7219 dot matrix module"
+  ]
+ },
+ "modelStats": {
+  "triangles": 998,
+  "vertices": 1384,
+  "meshes": 1,
+  "nodes": 11,
+  "instancedNodes": 0,
+  "materials": 6,
+  "textures": 0,
+  "glbBytes": 46724,
+  "generationSeconds": 0,
+  "exportSeconds": 0,
+  "thumbnailSeconds": 0,
+  "usesGpuInstancing": false,
+  "glbDrawCalls": 6
+ },
+ "capabilities": {
+  "visualModel": "available",
+  "physicalMetadata": "validated",
+  "electricalPins": "requires-validation",
+  "simulationModel": "not-applicable",
+  "schematicSymbol": "not-available",
+  "pcbFootprint": "available"
+ },
+ "validation": {
+  "status": "validated",
+  "pinMappingSource": "requires-validation",
+  "checks": {
+   "sourceGeometryValidation": {
+    "ok": true,
+    "detail": "automatic geometry validation of the source package"
+   },
+   "anchorPositions": {
+    "ok": true,
+    "detail": "every pin anchor of the GLB within 0.02 mm of the metadata position"
+   },
+   "glbContainer": {
+    "ok": true
+   },
+   "noTextures": {
+    "ok": true
+   }
+  },
+  "validatedAt": "2026-12-02T23:38:13Z",
+  "validatorVersion": "import_expansion 1.0.0"
+ },
+ "notes": {
+  "tr": [
+   "Şablonda işaretleme alanı yok; işaret yalnızca üst veride tutulur.",
+   "Teknik veriler (pin adları, anma değerleri, ölçüler) atıf yapılan belgelere dayanılarak derlenmiştir; üretici belgesiyle karşılaştırılarak doğrulanmamıştır."
+  ]
+ },
+ "references": [
+  {
+   "title": "MAX7219/MAX7221 data sheet",
+   "publisher": "Analog Devices (Maxim Integrated)",
+   "url": null,
+   "document": null,
+   "usedFor": [
+    "pinout",
+    "ratings",
+    "package"
+   ],
+   "verification": "engineering-knowledge",
+   "accessed": "",
+   "redistributed": false
+  }
+ ],
+ "provenance": {
+  "geometry": "Bu proje için üretilmiş özgün parametrik model (şablon: board)",
+  "data": "Belirtilen üretici belgeleri ve standartlardan yapay zekâ destekli derleme",
+  "authoring": "ai_assisted",
+  "generator": "notreda_gen",
+  "sourcePackage": "notreda-labs-yeni-bilesenler-0.1.0-20261203",
+  "license": {
+   "model_3d": "Özgün geometri; üçüncü taraf CAD verisi kullanılmamıştır. Hak sahibi: proje sahibi.",
+   "metadata": "Olgusal teknik veriler; atıf yapılan belgeler yayıncılarına aittir.",
+   "generator": "GPL-3.0-or-later (Blender bpy betikleri)",
+   "trademarks": "Üretici adları ve parça numaraları yalnızca tanımlama amacıyla kullanılır."
+  },
+  "thirdPartyAssets": []
+ }
+}

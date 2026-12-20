@@ -1,0 +1,883 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "ntc.sen.rfm95w",
+ "typeNumber": 2674,
+ "category": "sensor-module",
+ "classification": {
+  "contractCategory": "sensors",
+  "group": {
+   "id": "wireless-modules",
+   "names": {
+    "tr": "Kablosuz Modüller",
+    "en": "Wireless Modules"
+   }
+  }
+ },
+ "names": {
+  "tr": "RFM95W LoRa alıcı-verici modülü (868/915 MHz)",
+  "en": "RFM95W LoRa transceiver module (868/915 MHz)"
+ },
+ "description": {
+  "tr": "RFM95W LoRa alıcı-verici modülü (868/915 MHz). Kılıf/yapı: Baskılı devre kartı, 16 × 16 mm. Başlıca değerler: Besleme gerilimi (en az) 1,8 V; Besleme gerilimi (en çok) 3,7 V; Frekans 868 MHz (868/915 MHz sürümleri); RF çıkış gücü 20 dBm; Alıcı duyarlılığı -148 dBm. Kart üzerindeki eleman yerleşimi temsilidir; kart ölçüleri ile bağlantı uçlarının konumu ve etiketleri esas alınmıştır. Farklı üreticilerin kartlarında ölçüler ve uç sırası değişebilir; kullanmadan önce kart üzerindeki etiketleri kontrol edin.",
+  "en": "RFM95W LoRa transceiver module (868/915 MHz). Package: PCB 16x16 mm. Key values: Supply voltage (min) 1,8 V; Supply voltage (max) 3,7 V; Frequency 868 MHz; RF output power 20 dBm; Receiver sensitivity -148 dBm."
+ },
+ "keywords": [
+  "rfm95w",
+  "rfm95w-868s2",
+  "pcb 16x16 mm",
+  "hoperf",
+  "wireless",
+  "kablosuz modüller"
+ ],
+ "referenceDesignatorPrefix": "U",
+ "variant": {
+  "package": "PCB 16x16 mm",
+  "manufacturer": "HopeRF",
+  "partNumber": "RFM95W-868S2"
+ },
+ "mounting": {
+  "type": "smd",
+  "breadboardCompatible": false,
+  "pinPitchMm": null,
+  "rowSpacingMm": null,
+  "placement": {
+   "hosts": [
+    "pcb"
+   ],
+   "snap": "none",
+   "rotationStepDeg": 90,
+   "straddlesCentreChannel": false,
+   "insertion": "downward-plugs",
+   "notesTr": null
+  }
+ },
+ "physical": {
+  "units": "mm",
+  "frame": "right-handed, +Y up, seating plane Y = 0",
+  "boundingBox": {
+   "min": [
+    -8.0,
+    -0.01,
+    -8.0
+   ],
+   "max": [
+    8.0,
+    2.4,
+    8.0
+   ]
+  },
+  "size": {
+   "x": 16.0,
+   "y": 2.41,
+   "z": 16.0
+  },
+  "nominalBody": {
+   "length": 16.0,
+   "width": 16.0,
+   "height": 0.8
+  },
+  "dimensionSource": "nominal değerler; kaynak: üretici belgesi",
+  "dimensionVerification": "nominal-generic"
+ },
+ "pins": [
+  {
+   "id": "p1",
+   "number": "1",
+   "name": "GND",
+   "displayName": {
+    "tr": "GND",
+    "en": "GND"
+   },
+   "electricalType": "ground",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_000_1",
+     "position": [
+      -7.4,
+      0.81,
+      -7.0
+     ],
+     "direction": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "connector": "castellated-pad",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [
+       1.2,
+       1.2
+      ],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p2",
+   "number": "2",
+   "name": "MISO",
+   "displayName": {
+    "tr": "MISO",
+    "en": "MISO"
+   },
+   "electricalType": "output",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_001_2",
+     "position": [
+      -7.4,
+      0.81,
+      -5.0
+     ],
+     "direction": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "connector": "castellated-pad",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [
+       1.2,
+       1.2
+      ],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p3",
+   "number": "3",
+   "name": "MOSI",
+   "displayName": {
+    "tr": "MOSI",
+    "en": "MOSI"
+   },
+   "electricalType": "input",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_002_3",
+     "position": [
+      -7.4,
+      0.81,
+      -3.0
+     ],
+     "direction": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "connector": "castellated-pad",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [
+       1.2,
+       1.2
+      ],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p4",
+   "number": "4",
+   "name": "SCK",
+   "displayName": {
+    "tr": "SCK",
+    "en": "SCK"
+   },
+   "electricalType": "input",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_003_4",
+     "position": [
+      -7.4,
+      0.81,
+      -1.0
+     ],
+     "direction": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "connector": "castellated-pad",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [
+       1.2,
+       1.2
+      ],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p5",
+   "number": "5",
+   "name": "NSS",
+   "displayName": {
+    "tr": "NSS",
+    "en": "NSS"
+   },
+   "electricalType": "input",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_004_5",
+     "position": [
+      -7.4,
+      0.81,
+      1.0
+     ],
+     "direction": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "connector": "castellated-pad",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [
+       1.2,
+       1.2
+      ],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p6",
+   "number": "6",
+   "name": "RESET",
+   "displayName": {
+    "tr": "RESET",
+    "en": "RESET"
+   },
+   "electricalType": "input",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_005_6",
+     "position": [
+      -7.4,
+      0.81,
+      3.0
+     ],
+     "direction": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "connector": "castellated-pad",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [
+       1.2,
+       1.2
+      ],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p7",
+   "number": "7",
+   "name": "DIO5",
+   "displayName": {
+    "tr": "DIO5",
+    "en": "DIO5"
+   },
+   "electricalType": "bidirectional",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_006_7",
+     "position": [
+      -7.4,
+      0.81,
+      5.0
+     ],
+     "direction": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "connector": "castellated-pad",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [
+       1.2,
+       1.2
+      ],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p8",
+   "number": "8",
+   "name": "GND",
+   "displayName": {
+    "tr": "GND",
+    "en": "GND"
+   },
+   "electricalType": "ground",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_007_8",
+     "position": [
+      -7.4,
+      0.81,
+      7.0
+     ],
+     "direction": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "connector": "castellated-pad",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [
+       1.2,
+       1.2
+      ],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p9",
+   "number": "9",
+   "name": "ANT",
+   "displayName": {
+    "tr": "ANT",
+    "en": "ANT"
+   },
+   "electricalType": "analog-in",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_008_9",
+     "position": [
+      7.4,
+      0.81,
+      7.0
+     ],
+     "direction": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "connector": "castellated-pad",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [
+       1.2,
+       1.2
+      ],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p10",
+   "number": "10",
+   "name": "GND",
+   "displayName": {
+    "tr": "GND",
+    "en": "GND"
+   },
+   "electricalType": "ground",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_009_10",
+     "position": [
+      7.4,
+      0.81,
+      5.0
+     ],
+     "direction": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "connector": "castellated-pad",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [
+       1.2,
+       1.2
+      ],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p11",
+   "number": "11",
+   "name": "DIO3",
+   "displayName": {
+    "tr": "DIO3",
+    "en": "DIO3"
+   },
+   "electricalType": "bidirectional",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_010_11",
+     "position": [
+      7.4,
+      0.81,
+      3.0
+     ],
+     "direction": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "connector": "castellated-pad",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [
+       1.2,
+       1.2
+      ],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p12",
+   "number": "12",
+   "name": "DIO4",
+   "displayName": {
+    "tr": "DIO4",
+    "en": "DIO4"
+   },
+   "electricalType": "bidirectional",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_011_12",
+     "position": [
+      7.4,
+      0.81,
+      1.0
+     ],
+     "direction": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "connector": "castellated-pad",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [
+       1.2,
+       1.2
+      ],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p13",
+   "number": "13",
+   "name": "3.3V",
+   "displayName": {
+    "tr": "3.3V",
+    "en": "3.3V"
+   },
+   "electricalType": "power-in",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_012_13",
+     "position": [
+      7.4,
+      0.81,
+      -1.0
+     ],
+     "direction": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "connector": "castellated-pad",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [
+       1.2,
+       1.2
+      ],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p14",
+   "number": "14",
+   "name": "DIO0",
+   "displayName": {
+    "tr": "DIO0",
+    "en": "DIO0"
+   },
+   "electricalType": "bidirectional",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_013_14",
+     "position": [
+      7.4,
+      0.81,
+      -3.0
+     ],
+     "direction": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "connector": "castellated-pad",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [
+       1.2,
+       1.2
+      ],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p15",
+   "number": "15",
+   "name": "DIO1",
+   "displayName": {
+    "tr": "DIO1",
+    "en": "DIO1"
+   },
+   "electricalType": "bidirectional",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_014_15",
+     "position": [
+      7.4,
+      0.81,
+      -5.0
+     ],
+     "direction": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "connector": "castellated-pad",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [
+       1.2,
+       1.2
+      ],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p16",
+   "number": "16",
+   "name": "DIO2",
+   "displayName": {
+    "tr": "DIO2",
+    "en": "DIO2"
+   },
+   "electricalType": "bidirectional",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_015_16",
+     "position": [
+      7.4,
+      0.81,
+      -7.0
+     ],
+     "direction": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "connector": "castellated-pad",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [
+       1.2,
+       1.2
+      ],
+      "lengthMm": null
+     }
+    }
+   ]
+  }
+ ],
+ "internalConnections": [],
+ "electrical": {
+  "parameters": [
+   {
+    "id": "vcc_min",
+    "name": {
+     "tr": "Besleme gerilimi (en az)",
+     "en": "Supply voltage (min)"
+    },
+    "unit": "V",
+    "unitSymbol": "V",
+    "valueType": "number",
+    "default": 1.8,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "rating",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": null
+   },
+   {
+    "id": "vcc_max",
+    "name": {
+     "tr": "Besleme gerilimi (en çok)",
+     "en": "Supply voltage (max)"
+    },
+    "unit": "V",
+    "unitSymbol": "V",
+    "valueType": "number",
+    "default": 3.7,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "rating",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": null
+   },
+   {
+    "id": "frequency",
+    "name": {
+     "tr": "Frekans",
+     "en": "Frequency"
+    },
+    "unit": "Hz",
+    "unitSymbol": "Hz",
+    "valueType": "number",
+    "default": 868000000.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": "868/915 MHz sürümleri"
+   },
+   {
+    "id": "rf_power",
+    "name": {
+     "tr": "RF çıkış gücü",
+     "en": "RF output power"
+    },
+    "unit": "dBm",
+    "unitSymbol": "dBm",
+    "valueType": "number",
+    "default": 20.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": null
+   },
+   {
+    "id": "rx_sens",
+    "name": {
+     "tr": "Alıcı duyarlılığı",
+     "en": "Receiver sensitivity"
+    },
+    "unit": "dBm",
+    "unitSymbol": "dBm",
+    "valueType": "number",
+    "default": -148.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": null
+   },
+   {
+    "id": "data_rate",
+    "name": {
+     "tr": "Veri hızı",
+     "en": "Data rate"
+    },
+    "unit": "bit/s",
+    "unitSymbol": "bit/s",
+    "valueType": "number",
+    "default": 300000.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": "FSK, en çok"
+   }
+  ],
+  "simulation": {
+   "modelRef": null,
+   "deviceHint": null,
+   "status": "not-available"
+  }
+ },
+ "schematic": {
+  "symbolRef": null,
+  "status": "generated-block"
+ },
+ "pcb": {
+  "footprintRef": "ntc.fp.pcb-16x16-mm.47fafc47",
+  "kicadEquivalent": null,
+  "packageName": "PCB 16x16 mm",
+  "footprintVerified": false,
+  "status": "available"
+ },
+ "assets": {
+  "model": "models/ntc.sen.rfm95w.glb",
+  "thumbnail": "thumbnails/ntc.sen.rfm95w.webp",
+  "metadata": "metadata/ntc.sen.rfm95w.json",
+  "blendSource": ""
+ },
+ "materials": [
+  "pcb_green",
+  "pad_gold",
+  "metal_shell",
+  "silk_white"
+ ],
+ "dynamicMaterials": [],
+ "interactiveParts": [],
+ "attachPoints": [],
+ "extensions": {
+  "source": {
+   "package": "notreda-labs-yeni-bilesenler-0.1.0-20261203",
+   "libraryVersion": "0.1.0",
+   "category": "sensor_module",
+   "subcategory": "wireless",
+   "family": "RFM95W",
+   "geometryId": "g689ff514d86a813f",
+   "template": "board",
+   "technicalVerification": "pending_review"
+  },
+  "marking": [
+   "RFM95W"
+  ]
+ },
+ "modelStats": {
+  "triangles": 183,
+  "vertices": 279,
+  "meshes": 1,
+  "nodes": 17,
+  "instancedNodes": 0,
+  "materials": 4,
+  "textures": 0,
+  "glbBytes": 15040,
+  "generationSeconds": 0,
+  "exportSeconds": 0,
+  "thumbnailSeconds": 0,
+  "usesGpuInstancing": false,
+  "glbDrawCalls": 4
+ },
+ "capabilities": {
+  "visualModel": "available",
+  "physicalMetadata": "validated",
+  "electricalPins": "requires-validation",
+  "simulationModel": "not-applicable",
+  "schematicSymbol": "not-available",
+  "pcbFootprint": "available"
+ },
+ "validation": {
+  "status": "validated",
+  "pinMappingSource": "requires-validation",
+  "checks": {
+   "sourceGeometryValidation": {
+    "ok": true,
+    "detail": "automatic geometry validation of the source package"
+   },
+   "anchorPositions": {
+    "ok": true,
+    "detail": "every pin anchor of the GLB within 0.02 mm of the metadata position"
+   },
+   "glbContainer": {
+    "ok": true
+   },
+   "noTextures": {
+    "ok": true
+   }
+  },
+  "validatedAt": "2026-12-02T23:40:52Z",
+  "validatorVersion": "import_expansion 1.0.0"
+ },
+ "notes": {
+  "tr": [
+   "Teknik veriler (pin adları, anma değerleri, ölçüler) atıf yapılan belgelere dayanılarak derlenmiştir; üretici belgesiyle karşılaştırılarak doğrulanmamıştır."
+  ]
+ },
+ "references": [
+  {
+   "title": "RFM95/96/97/98(W) data sheet",
+   "publisher": "HopeRF",
+   "url": null,
+   "document": null,
+   "usedFor": [
+    "pinout",
+    "ratings",
+    "package"
+   ],
+   "verification": "engineering-knowledge",
+   "accessed": "",
+   "redistributed": false
+  }
+ ],
+ "provenance": {
+  "geometry": "Bu proje için üretilmiş özgün parametrik model (şablon: board)",
+  "data": "Belirtilen üretici belgeleri ve standartlardan yapay zekâ destekli derleme",
+  "authoring": "ai_assisted",
+  "generator": "notreda_gen",
+  "sourcePackage": "notreda-labs-yeni-bilesenler-0.1.0-20261203",
+  "license": {
+   "model_3d": "Özgün geometri; üçüncü taraf CAD verisi kullanılmamıştır. Hak sahibi: proje sahibi.",
+   "metadata": "Olgusal teknik veriler; atıf yapılan belgeler yayıncılarına aittir.",
+   "generator": "GPL-3.0-or-later (Blender bpy betikleri)",
+   "trademarks": "Üretici adları ve parça numaraları yalnızca tanımlama amacıyla kullanılır."
+  },
+  "thirdPartyAssets": []
+ }
+}

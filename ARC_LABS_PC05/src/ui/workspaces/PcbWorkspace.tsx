@@ -1,0 +1,437 @@
+import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+import type { AutorouteResult } from '../../autorouting/autorouter';
+import type { DrcResult } from '../../drc/drc';
+import type { PcbSchematicModule } from '../../integration/module';
+import { defaultLayerViewState, LAYERS, type LayerViewState } from '../../layers/layers';
+import type { PcbTool } from '../../pcb/controller';
+import { alignFootprints, deletePcbItems, flipFootprints, rotateFootprints, type AlignMode } from '../../pcb/operations';
+import { PcbEditor, type PcbEditorHandle } from '../../pcb/PcbEditor';
+import type { PcbMarker } from '../../pcb/render';
+import type { RouteMode } from '../../routing/routeSession';
+import type { EditCommand } from '../../shared/commands';
+import { isCancelledError } from '../../shared/errors';
+import type { Id, SelectionItem } from '../../shared/types';
+import type { EngineJob } from '../../workers/client';
+import { useModuleHistory, useModuleProject, useModuleSelection, useStatusMessage, type FocusRequest } from '../hooks';
+import { Badge, CheckField, Field, Panel, SelectField, ToolButton, ToolSeparator, useTranslator } from '../kit';
+import { LayerPanel } from '../panels/LayerPanel';
+import { PcbProperties } from '../panels/PcbProperties';
+import { SyncPanel } from '../panels/SyncPanel';
+import { ViolationList, type AnyViolation } from '../panels/ViolationList';
+import { pcbItemsOf, selectionFromPcb } from '../selection';
+
+export interface PcbWorkspaceProps {
+  module: PcbSchematicModule;
+  locale?: string;
+  className?: string;
+  focus?: FocusRequest | null;
+}
+
+const TOOLS: Array<{ tool: PcbTool; icon: string; key: string; shortcut?: string }> = [
+  { tool: 'select', icon: 'select', key: 'ui.tool.select', shortcut: 'S' },
+  { tool: 'route', icon: 'route', key: 'ui.tool.route', shortcut: 'X' },
+  { tool: 'via', icon: 'via', key: 'ui.tool.via', shortcut: 'V' },
+  { tool: 'zone', icon: 'zone', key: 'ui.tool.zone' },
+  { tool: 'outline_rect', icon: 'outline', key: 'ui.tool.outlineRect' },
+  { tool: 'outline_polygon', icon: 'polygon', key: 'ui.tool.outlinePolygon' },
+  { tool: 'cutout', icon: 'cutout', key: 'ui.tool.cutout' },
+  { tool: 'hole', icon: 'hole', key: 'ui.tool.hole' },
+  { tool: 'text', icon: 'text', key: 'ui.tool.silkText' },
+  { tool: 'measure', icon: 'measure', key: 'ui.tool.measure', shortcut: 'M' },
+];
+
+const GRIDS = [0, 0.1, 0.254, 0.5, 1.27, 2.54];
+const ALIGN_MODES: AlignMode[] = ['left', 'centre_x', 'right', 'top', 'centre_y', 'bottom', 'distribute_x', 'distribute_y'];
+
+interface Progress {
+  done: number;
+  total: number;
+}
+
+/** Complete PCB workspace ("PCB Tasarımı"): layout editor, layers, routing, zones, sync and DRC. */
+export function PcbWorkspace(props: PcbWorkspaceProps): ReactNode {
+  const { module } = props;
+  const locale = props.locale ?? module.locale;
+  const t = useTranslator(locale);
+  const project = useModuleProject(module);
+  const selection = useModuleSelection(module);
+  const history = useModuleHistory(module);
+  const editorRef = useRef<PcbEditorHandle | null>(null);
+  const [tool, setTool] = useState<PcbTool>('select');
+  const [layers, setLayers] = useState<LayerViewState>(() => defaultLayerViewState(project.pcb.stackup));
+  const [grid, setGrid] = useState(0.254);
+  const [trackWidth, setTrackWidth] = useState(project.pcb.rules.defaultTrackWidth);
+  const [routeMode, setRouteMode] = useState<RouteMode>('45');
+  const [activeNetId, setActiveNetId] = useState<Id | ''>('');
+  const [showRatsnest, setShowRatsnest] = useState(true);
+  const [flipped, setFlipped] = useState(false);
+  const [silkText, setSilkText] = useState('NOTREDA');
+  const [status, showStatus] = useStatusMessage(9000);
+  const [drc, setDrc] = useState<DrcResult | null>(null);
+  const [drcProject, setDrcProject] = useState<unknown>(null);
+  const [routing, setRouting] = useState<Progress | null>(null);
+  const [lastRoute, setLastRoute] = useState<AutorouteResult | null>(null);
+  const [checking, setChecking] = useState<Progress | null>(null);
+  const [filling, setFilling] = useState(false);
+  const jobs = useRef(new Set<EngineJob<unknown>>());
+  const alive = useRef(true);
+
+  useEffect(() => {
+    alive.current = true;
+    const running = jobs.current;
+    return () => {
+      alive.current = false;
+      for (const job of running) {
+        job.cancel();
+      }
+      running.clear();
+    };
+  }, []);
+
+  // Keep the layer state valid when the stackup changes.
+  const stackupKey = project.pcb.stackup.copperLayers.join('+');
+  useEffect(() => {
+    setLayers((current) => {
+      const next = defaultLayerViewState(project.pcb.stackup);
+      const active = project.pcb.stackup.copperLayers.includes(current.active) ? current.active : next.active;
+      return { visible: { ...next.visible, ...current.visible }, colors: { ...next.colors, ...current.colors }, active };
+    });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [stackupKey]);
+
+  useEffect(() => {
+    if (activeNetId !== '' && !project.nets.some((net) => net.id === activeNetId)) {
+      setActiveNetId('');
+    }
+  }, [project.nets, activeNetId]);
+
+  useEffect(() => {
+    const focus = props.focus;
+    if (!focus) {
+      return;
+    }
+    const timer = setTimeout(() => editorRef.current?.focusOn({ x: focus.x, y: focus.y }), 30);
+    return () => clearTimeout(timer);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [props.focus?.token]);
+
+  const items = useMemo(() => pcbItemsOf(project, selection), [project, selection]);
+  const ratsnest = useMemo(() => {
+    try {
+      return module.getRatsnest();
+    } catch {
+      return [];
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [module, project]);
+  const zonesStale = useMemo(() => {
+    try {
+      return project.pcb.zones.length > 0 && module.zonesAreStale();
+    } catch {
+      return false;
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [module, project]);
+  const drcStale = drc !== null && drcProject !== project;
+  const markers = useMemo<PcbMarker[]>(
+    () =>
+      drcStale
+        ? []
+        : (drc?.violations ?? [])
+            .filter((violation) => violation.location)
+            .map((violation) => ({ x: violation.location?.x ?? 0, y: violation.location?.y ?? 0, severity: violation.severity })),
+    [drc, drcStale],
+  );
+
+  const translateStatus = (text: string): void => showStatus(text.startsWith('pcb.status.') ? t(text) : text);
+  const dispatch = (command: EditCommand): void => {
+    try {
+      module.dispatch(command);
+    } catch (error) {
+      showStatus(error instanceof Error ? error.message : String(error));
+    }
+  };
+  const setItems = (next: SelectionItem[]): void => module.setSelection(selectionFromPcb(module.getProject(), next));
+  const footprintIds = items.filter((item) => item.kind === 'footprint').map((item) => item.id);
+  const track = <T,>(job: EngineJob<T>): EngineJob<T> => {
+    jobs.current.add(job as EngineJob<unknown>);
+    const done = (): void => {
+      jobs.current.delete(job as EngineJob<unknown>);
+    };
+    job.promise.then(done, done);
+    return job;
+  };
+
+  const startAutoroute = (): void => {
+    setRouting({ done: 0, total: 0 });
+    setLastRoute(null);
+    const job = track(
+      module.autoRoute({ trackWidth, netIds: activeNetId === '' ? undefined : [activeNetId], layers: undefined }, (progress) => {
+        if (alive.current) {
+          setRouting({ done: progress.done, total: progress.total });
+        }
+      }),
+    );
+    job.promise.then(
+      (result) => {
+        if (!alive.current) {
+          return;
+        }
+        setRouting(null);
+        setLastRoute(result);
+        if (result.status === 'nothing_to_route') {
+          showStatus(t('ui.autoroute.nothing'));
+          return;
+        }
+        try {
+          module.applyAutoroute(result);
+        } catch (error) {
+          showStatus(error instanceof Error ? error.message : String(error));
+          return;
+        }
+        showStatus(t(`ui.autoroute.${result.status}`, { routed: result.stats.routedCount, total: result.stats.connections, failed: result.stats.failedCount, ms: Math.round(result.stats.elapsedMs) }));
+      },
+      (error: unknown) => {
+        if (!alive.current) {
+          return;
+        }
+        setRouting(null);
+        showStatus(isCancelledError(error) ? t('ui.autoroute.cancelled', { routed: 0, total: 0, failed: 0, ms: 0 }) : error instanceof Error ? error.message : String(error));
+      },
+    );
+  };
+
+  const runDrc = (): void => {
+    setChecking({ done: 0, total: 0 });
+    const source = project;
+    const job = track(
+      module.runDrc({ locale }, (progress) => {
+        if (alive.current) {
+          setChecking({ done: progress.done, total: progress.total });
+        }
+      }),
+    );
+    job.promise.then(
+      (result) => {
+        if (alive.current) {
+          setChecking(null);
+          setDrc(result);
+          setDrcProject(source);
+          showStatus(t('ui.check.drcDone', { errors: result.errorCount, warnings: result.warningCount, unrouted: result.unroutedCount }));
+        }
+      },
+      (error: unknown) => {
+        if (alive.current) {
+          setChecking(null);
+          if (!isCancelledError(error)) {
+            showStatus(error instanceof Error ? error.message : String(error));
+          }
+        }
+      },
+    );
+  };
+
+  const refill = (): void => {
+    setFilling(true);
+    const job = track(module.refillZones());
+    job.promise.then(
+      (outcome) => {
+        if (alive.current) {
+          setFilling(false);
+          const filled = outcome.reports.filter((report) => report.filled).length;
+          const removed = outcome.reports.reduce((sum, report) => sum + report.removedIslands, 0);
+          showStatus(t('ui.zones.refilled', { filled, total: outcome.reports.length, removed }));
+        }
+      },
+      (error: unknown) => {
+        if (alive.current) {
+          setFilling(false);
+          if (!isCancelledError(error)) {
+            showStatus(error instanceof Error ? error.message : String(error));
+          }
+        }
+      },
+    );
+  };
+
+  const navigate = (violation: AnyViolation): void => {
+    if (violation.location) {
+      editorRef.current?.focusOn({ x: violation.location.x, y: violation.location.y });
+    }
+    const kinds = ['footprint', 'track', 'via', 'zone', 'hole', 'pcbText', 'cutout'];
+    const targets = violation.objects
+      .map((object) => (object.kind === 'pad' ? { kind: 'footprint', id: object.id } : object))
+      .filter((object) => kinds.includes(object.kind))
+      .map((object) => ({ kind: object.kind as SelectionItem['kind'], id: object.id }));
+    if (targets.length > 0) {
+      setItems(targets);
+    }
+  };
+
+  const netOptions = [
+    { value: '', label: t('ui.pcb.allNets') },
+    ...project.nets.map((net) => ({ value: net.id, label: net.name })).sort((a, b) => a.label.localeCompare(b.label, locale)),
+  ];
+  const hint = tool === 'route' ? 'ui.hint.route' : `ui.hint.pcb.${tool}`;
+
+  return (
+    <div className={`nl-workspace nl-workspace--pcb ${props.className ?? ''}`} data-testid="pcb-workspace">
+      <div className="nl-toolbar" role="toolbar" aria-label={t('ui.workspace.pcb')}>
+        {TOOLS.map((entry) => (
+          <ToolButton key={entry.tool} icon={entry.icon} title={t(entry.key)} shortcut={entry.shortcut} active={tool === entry.tool} testId={`pcb-tool-${entry.tool}`} onClick={() => setTool(entry.tool)} />
+        ))}
+        <ToolSeparator />
+        <ToolButton icon="rotate" title={t('ui.action.rotate')} shortcut="R" disabled={footprintIds.length === 0} testId="pcb-rotate" onClick={() => dispatch(rotateFootprints(project, module.pcbContext(), { ids: footprintIds, delta: 90 }).command)} />
+        <ToolButton icon="flip" title={t('ui.action.flipSide')} shortcut="F" disabled={footprintIds.length === 0} testId="pcb-flip" onClick={() => dispatch(flipFootprints(project, module.pcbContext(), { ids: footprintIds }).command)} />
+        <select
+          className="nl-input nl-input--compact"
+          aria-label={t('ui.action.align')}
+          title={t('ui.action.align')}
+          value=""
+          disabled={footprintIds.length < 2}
+          data-testid="pcb-align"
+          onChange={(event) => {
+            if (event.target.value !== '') {
+              dispatch(alignFootprints(project, module.pcbContext(), { ids: footprintIds, mode: event.target.value as AlignMode }).command);
+            }
+          }}
+        >
+          <option value="">{t('ui.action.align')}</option>
+          {ALIGN_MODES.map((mode) => (
+            <option key={mode} value={mode}>
+              {t(`ui.align.${mode}`)}
+            </option>
+          ))}
+        </select>
+        <ToolButton
+          icon="delete"
+          title={t('ui.action.delete')}
+          shortcut="Del"
+          disabled={items.length === 0}
+          testId="pcb-delete"
+          onClick={() => {
+            dispatch(deletePcbItems(project, module.pcbContext(), { items }).command);
+            setItems([]);
+          }}
+        />
+        <ToolSeparator />
+        <ToolButton icon="undo" title={t('ui.action.undo')} shortcut="Ctrl+Z" disabled={!history.canUndo} testId="pcb-undo" onClick={() => module.undo()} />
+        <ToolButton icon="redo" title={t('ui.action.redo')} shortcut="Ctrl+Y" disabled={!history.canRedo} testId="pcb-redo" onClick={() => module.redo()} />
+        <ToolSeparator />
+        <ToolButton icon="fit" title={t('ui.action.fit')} testId="pcb-fit" onClick={() => editorRef.current?.zoomToFit()} />
+        <ToolButton icon="mirror" title={t('ui.pcb.bottomView')} active={flipped} testId="pcb-bottom-view" onClick={() => setFlipped(!flipped)} />
+        <ToolSeparator />
+        {routing ? (
+          <ToolButton icon="stop" title={t('ui.autoroute.cancel')} label={t('ui.autoroute.progress', { done: routing.done, total: routing.total })} testId="autoroute-cancel" onClick={() => module.cancelAutoRoute()} />
+        ) : (
+          <ToolButton icon="play" title={`${t('ui.term.autoroute')} – ${t('ui.experimental.short')}`} label={t('ui.term.autoroute')} testId="autoroute-start" onClick={startAutoroute} />
+        )}
+        <ToolButton icon="zone" title={`${t('ui.zones.refill')} – ${t('ui.experimental.short')}`} label={t('ui.zones.refill')} disabled={filling || project.pcb.zones.length === 0} testId="zones-refill" onClick={refill} />
+        <ToolButton icon="check" title={t('ui.term.drc')} label={checking ? t('ui.busy') : t('ui.term.drc')} disabled={checking !== null} testId="drc-run" onClick={runDrc} />
+      </div>
+      <div className="nl-optionbar">
+        <SelectField
+          label={t('ui.props.grid')}
+          value={String(grid)}
+          testId="pcb-grid"
+          options={GRIDS.map((size) => ({ value: String(size), label: size === 0 ? t('ui.pcb.gridOff') : `${size} mm` }))}
+          onChange={(value) => setGrid(Number(value))}
+        />
+        <Field
+          label={t('ui.term.trackWidth')}
+          value={trackWidth}
+          type="number"
+          step={0.05}
+          suffix="mm"
+          testId="pcb-track-width"
+          onCommit={(value) => {
+            const width = Number(value.replace(',', '.'));
+            if (Number.isFinite(width) && width > 0 && width <= 10) {
+              setTrackWidth(width);
+            }
+          }}
+        />
+        <SelectField
+          label={t('ui.pcb.routeMode')}
+          value={routeMode}
+          testId="pcb-route-mode"
+          options={[
+            { value: '45', label: t('ui.pcb.route45') },
+            { value: '90', label: t('ui.pcb.route90') },
+            { value: 'free', label: t('ui.pcb.routeFree') },
+          ]}
+          onChange={(value) => setRouteMode(value as RouteMode)}
+        />
+        <SelectField label={t('ui.pcb.activeNet')} value={activeNetId} options={netOptions} testId="pcb-active-net" onChange={(value) => setActiveNetId(value)} />
+        <CheckField label={t('ui.pcb.showRatsnest')} checked={showRatsnest} testId="pcb-ratsnest" onChange={setShowRatsnest} />
+        {tool === 'text' ? <Field label={t('ui.props.text')} value={silkText} testId="pcb-silk-text" onCommit={(value) => setSilkText(value.trim() || 'NOTREDA')} /> : null}
+      </div>
+      <div className="nl-workspace__body">
+        <main className="nl-workspace__main">
+          <PcbEditor
+            ref={editorRef}
+            project={project}
+            symbols={module.symbols}
+            footprints={module.footprints}
+            idGenerator={module.idGenerator}
+            selection={items}
+            tool={tool}
+            layers={layers}
+            grid={grid}
+            trackWidth={trackWidth}
+            routeMode={routeMode}
+            activeNetId={activeNetId === '' ? null : activeNetId}
+            showRatsnest={showRatsnest}
+            flipped={flipped}
+            markers={markers}
+            ariaLabel={t('ui.pcb.canvas')}
+            onCommand={dispatch}
+            onSelectionChange={setItems}
+            onToolChange={setTool}
+            onActiveLayerChange={(layer) => setLayers((current) => ({ ...current, active: layer, visible: { ...current.visible, [layer]: true } }))}
+            onUndo={() => module.undo()}
+            onRedo={() => module.redo()}
+            onStatus={translateStatus}
+            defaultText={() => silkText}
+          />
+          <footer className="nl-statusbar" data-testid="pcb-status">
+            <span className="nl-statusbar__message">{status !== '' ? status : t(hint)}</span>
+            <span data-testid="unrouted-count">
+              <Badge tone={ratsnest.length === 0 ? 'ok' : 'warn'}>{t('ui.pcb.unrouted', { count: ratsnest.length })}</Badge>
+            </span>
+            <span>{t('ui.pcb.activeLayer', { layer: t(LAYERS[layers.active].nameKey) })}</span>
+            {zonesStale ? (
+              <span data-testid="zones-stale">
+                <Badge tone="warn">{t('ui.zones.stale')}</Badge>
+              </span>
+            ) : null}
+          </footer>
+        </main>
+        <aside className="nl-sidebar nl-sidebar--right" aria-label={t('ui.props.title')}>
+          <LayerPanel stackup={project.pcb.stackup} layers={layers} locale={locale} onChange={setLayers} />
+          <PcbProperties module={module} project={project} items={items} locale={locale} onError={showStatus} />
+          <SyncPanel module={module} project={project} locale={locale} onError={showStatus} onApplied={() => showStatus(t('ui.sync.applied'))} />
+          {lastRoute && lastRoute.failed.length > 0 ? (
+            <Panel title={t('ui.autoroute.failedTitle', { count: lastRoute.failed.length })} testId="autoroute-failed">
+              <ul className="nl-list nl-list--plain">
+                {lastRoute.failed.slice(0, 50).map((entry, index) => (
+                  <li key={`${entry.fromPadId}-${entry.toPadId}-${index}`}>
+                    {project.nets.find((net) => net.id === entry.netId)?.name ?? entry.netId}: {t(`ui.autoroute.reason.${entry.reason}`)}
+                  </li>
+                ))}
+              </ul>
+              <p className="nl-hint">{t('ui.autoroute.disclaimer')}</p>
+            </Panel>
+          ) : null}
+          {drc ? (
+            <Panel title={t('ui.term.drc')} testId="pcb-drc-panel" actions={<Badge tone={drc.errorCount > 0 ? 'error' : drc.warningCount > 0 ? 'warn' : 'ok'}>{t('ui.check.counts', { errors: drc.errorCount, warnings: drc.warningCount })}</Badge>}>
+              {drcStale ? <p className="nl-hint nl-hint--warn">{t('ui.check.stale')}</p> : null}
+              <ViolationList violations={drc.violations} locale={locale} emptyText={t('ui.check.drcClean')} testId="pcb-drc-list" onNavigate={navigate} />
+              <p className="nl-hint">{drc.disclaimer}</p>
+            </Panel>
+          ) : null}
+        </aside>
+      </div>
+    </div>
+  );
+}

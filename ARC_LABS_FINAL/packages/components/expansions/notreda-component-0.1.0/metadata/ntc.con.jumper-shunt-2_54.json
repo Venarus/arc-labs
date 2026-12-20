@@ -1,0 +1,315 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "ntc.con.jumper-shunt-2_54",
+ "typeNumber": 1270,
+ "category": "connector",
+ "classification": {
+  "contractCategory": "wires",
+  "group": {
+   "id": "jumper-shunts",
+   "names": {
+    "tr": "Atlama Kapakları (Jumper)",
+    "en": "Jumper Shunts"
+   }
+  }
+ },
+ "names": {
+  "tr": "2,54 mm kısa devre atlama kapağı (jumper)",
+  "en": "2.54 mm jumper shunt"
+ },
+ "description": {
+  "tr": "2,54 mm kısa devre atlama kapağı (jumper). Kılıf/yapı: İki kontaklı atlama kapağı. Başlıca değerler: Bacak aralığı 2,54 mm; Kontak akımı 3 A (tipik).",
+  "en": "2.54 mm jumper shunt. Package: Jumper shunt 5x2.4x6 mm. Key values: Pitch 2,54 mm; Contact current 3 A."
+ },
+ "keywords": [
+  "2.54 mm shunt",
+  "jumper shunt 2.54",
+  "jumper shunt 5x2.4x6 mm",
+  "çeşitli üreticiler",
+  "jumper",
+  "atlama kapakları (jumper)"
+ ],
+ "referenceDesignatorPrefix": "JP",
+ "variant": {
+  "package": "Jumper shunt 5x2.4x6 mm",
+  "manufacturer": "Çeşitli üreticiler",
+  "partNumber": "2.54 mm shunt"
+ },
+ "mounting": {
+  "type": "free",
+  "breadboardCompatible": false,
+  "pinPitchMm": null,
+  "rowSpacingMm": null,
+  "placement": {
+   "hosts": [
+    "bench"
+   ],
+   "snap": "none",
+   "rotationStepDeg": 90,
+   "straddlesCentreChannel": false,
+   "insertion": "downward-plugs",
+   "notesTr": null
+  }
+ },
+ "physical": {
+  "units": "mm",
+  "frame": "right-handed, +Y up, seating plane Y = 0",
+  "boundingBox": {
+   "min": [
+    -2.5,
+    -0.02,
+    -1.2
+   ],
+   "max": [
+    2.5,
+    6.0,
+    1.2
+   ]
+  },
+  "size": {
+   "x": 5.0,
+   "y": 6.02,
+   "z": 2.4
+  },
+  "nominalBody": {
+   "length": 5.0,
+   "width": 2.4,
+   "height": 6.0
+  },
+  "dimensionSource": "nominal değerler; kaynak: üretici belgesi",
+  "dimensionVerification": "nominal-generic"
+ },
+ "pins": [
+  {
+   "id": "p1",
+   "number": "1",
+   "name": "1",
+   "displayName": {
+    "tr": "1",
+    "en": "1"
+   },
+   "electricalType": "passive",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_000_1",
+     "position": [
+      -1.27,
+      -0.02,
+      0.0
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "header-socket-2.54",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p2",
+   "number": "2",
+   "name": "2",
+   "displayName": {
+    "tr": "2",
+    "en": "2"
+   },
+   "electricalType": "passive",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_001_2",
+     "position": [
+      1.27,
+      -0.02,
+      0.0
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "header-socket-2.54",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [],
+      "lengthMm": null
+     }
+    }
+   ]
+  }
+ ],
+ "internalConnections": [
+  [
+   "p1",
+   "p2"
+  ]
+ ],
+ "electrical": {
+  "parameters": [
+   {
+    "id": "pitch",
+    "name": {
+     "tr": "Bacak aralığı",
+     "en": "Pitch"
+    },
+    "unit": "m",
+    "unitSymbol": "m",
+    "valueType": "number",
+    "default": 0.00254,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": null
+   },
+   {
+    "id": "i_contact",
+    "name": {
+     "tr": "Kontak akımı",
+     "en": "Contact current"
+    },
+    "unit": "A",
+    "unitSymbol": "A",
+    "valueType": "number",
+    "default": 3.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": "tipik"
+   }
+  ],
+  "simulation": {
+   "modelRef": null,
+   "deviceHint": null,
+   "status": "not-available"
+  }
+ },
+ "schematic": {
+  "symbolRef": null,
+  "status": "not-applicable"
+ },
+ "pcb": {
+  "footprintRef": null,
+  "kicadEquivalent": null,
+  "packageName": "Jumper shunt 5x2.4x6 mm",
+  "footprintVerified": false,
+  "status": "not-applicable"
+ },
+ "assets": {
+  "model": "models/ntc.con.jumper-shunt-2_54.glb",
+  "thumbnail": "thumbnails/ntc.con.jumper-shunt-2_54.webp",
+  "metadata": "metadata/ntc.con.jumper-shunt-2_54.json",
+  "blendSource": ""
+ },
+ "materials": [
+  "plastic_black",
+  "pin_gold"
+ ],
+ "dynamicMaterials": [],
+ "interactiveParts": [],
+ "attachPoints": [],
+ "extensions": {
+  "source": {
+   "package": "notreda-labs-yeni-bilesenler-0.1.0-20261203",
+   "libraryVersion": "0.1.0",
+   "category": "connector",
+   "subcategory": "jumper",
+   "family": "Jumper shunt 2.54",
+   "geometryId": "g29e4dbcf0a973f4e",
+   "template": "assembly",
+   "technicalVerification": "pending_review"
+  }
+ },
+ "modelStats": {
+  "triangles": 16,
+  "vertices": 32,
+  "meshes": 1,
+  "nodes": 3,
+  "instancedNodes": 0,
+  "materials": 2,
+  "textures": 0,
+  "glbBytes": 3364,
+  "generationSeconds": 0,
+  "exportSeconds": 0,
+  "thumbnailSeconds": 0,
+  "usesGpuInstancing": false,
+  "glbDrawCalls": 2
+ },
+ "capabilities": {
+  "visualModel": "available",
+  "physicalMetadata": "validated",
+  "electricalPins": "requires-validation",
+  "simulationModel": "not-applicable",
+  "schematicSymbol": "not-available",
+  "pcbFootprint": "not-applicable"
+ },
+ "validation": {
+  "status": "validated",
+  "pinMappingSource": "requires-validation",
+  "checks": {
+   "sourceGeometryValidation": {
+    "ok": true,
+    "detail": "automatic geometry validation of the source package"
+   },
+   "anchorPositions": {
+    "ok": true,
+    "detail": "every pin anchor of the GLB within 0.02 mm of the metadata position"
+   },
+   "glbContainer": {
+    "ok": true
+   },
+   "noTextures": {
+    "ok": true
+   }
+  },
+  "validatedAt": "2026-12-02T23:38:51Z",
+  "validatorVersion": "import_expansion 1.0.0"
+ },
+ "notes": {
+  "tr": [
+   "Teknik veriler (pin adları, anma değerleri, ölçüler) atıf yapılan belgelere dayanılarak derlenmiştir; üretici belgesiyle karşılaştırılarak doğrulanmamıştır."
+  ]
+ },
+ "references": [
+  {
+   "title": "WR-PHD 2.54 mm pin header and socket header specification (613 series)",
+   "publisher": "Würth Elektronik",
+   "url": null,
+   "document": null,
+   "usedFor": [
+    "pinout",
+    "ratings",
+    "package"
+   ],
+   "verification": "engineering-knowledge",
+   "accessed": "",
+   "redistributed": false
+  }
+ ],
+ "provenance": {
+  "geometry": "Bu proje için üretilmiş özgün parametrik model (şablon: assembly)",
+  "data": "Belirtilen üretici belgeleri ve standartlardan yapay zekâ destekli derleme",
+  "authoring": "ai_assisted",
+  "generator": "notreda_gen",
+  "sourcePackage": "notreda-labs-yeni-bilesenler-0.1.0-20261203",
+  "license": {
+   "model_3d": "Özgün geometri; üçüncü taraf CAD verisi kullanılmamıştır. Hak sahibi: proje sahibi.",
+   "metadata": "Olgusal teknik veriler; atıf yapılan belgeler yayıncılarına aittir.",
+   "generator": "GPL-3.0-or-later (Blender bpy betikleri)",
+   "trademarks": "Üretici adları ve parça numaraları yalnızca tanımlama amacıyla kullanılır."
+  },
+  "thirdPartyAssets": []
+ }
+}

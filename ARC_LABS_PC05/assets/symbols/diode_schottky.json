@@ -1,0 +1,84 @@
+{
+  "id": "diode_schottky",
+  "componentDefinitionId": "diode_schottky",
+  "name": {
+    "tr": "Schottky Diyot (1N5819)",
+    "en": "Schottky Diode (1N5819)"
+  },
+  "category": "diode",
+  "referencePrefix": "D",
+  "units": [
+    {
+      "name": "",
+      "graphics": [
+        {
+          "type": "polyline",
+          "points": [
+            -2.5,
+            -2.5,
+            -2.5,
+            2.5,
+            2.5,
+            0
+          ],
+          "closed": true,
+          "fill": "body"
+        },
+        {
+          "type": "polyline",
+          "points": [
+            3.4,
+            -1.6,
+            3.4,
+            -2.5,
+            2.5,
+            -2.5,
+            2.5,
+            2.5,
+            1.6,
+            2.5,
+            1.6,
+            1.6
+          ],
+          "closed": false,
+          "fill": "none"
+        }
+      ],
+      "pins": [
+        {
+          "id": "A",
+          "name": "A",
+          "number": "2",
+          "x": -7.5,
+          "y": 0,
+          "side": "left",
+          "length": 5,
+          "electricalType": "passive",
+          "hideName": true
+        },
+        {
+          "id": "K",
+          "name": "K",
+          "number": "1",
+          "x": 7.5,
+          "y": 0,
+          "side": "right",
+          "length": 5,
+          "electricalType": "passive",
+          "hideName": true
+        }
+      ]
+    }
+  ],
+  "parameters": [],
+  "defaultValue": "1N5819",
+  "keywords": [
+    "schottky",
+    "diyot",
+    "1n5819"
+  ],
+  "verification": {
+    "status": "generic",
+    "sources": []
+  }
+}

@@ -1,0 +1,361 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "capacitor-tantalum-radial",
+ "typeNumber": 9,
+ "category": "passive",
+ "names": {
+  "tr": "Tantal Kondansatör (Damla Tip)",
+  "en": "Tantalum Capacitor (Dipped Radial)"
+ },
+ "description": {
+  "tr": "Epoksi kaplı damla tip kutuplu tantal kondansatör. Gövde yaklaşık 5,5 mm çapında, bacak aralığı 2,54 mm; '+' işareti artı ucun üzerindedir."
+ },
+ "keywords": [
+  "tantal",
+  "kondansatör",
+  "kutuplu",
+  "tantalum",
+  "damla"
+ ],
+ "referenceDesignatorPrefix": "C",
+ "variant": {
+  "manufacturer": "KYOCERA AVX",
+  "partNumber": "TAP106K025SCS",
+  "package": "TAP E kasa, P2.54mm"
+ },
+ "mounting": {
+  "type": "tht",
+  "breadboardCompatible": true,
+  "pinPitchMm": 2.54,
+  "rowSpacingMm": null,
+  "placement": {
+   "hosts": [
+    "breadboard",
+    "pcb"
+   ],
+   "snap": "breadboard-grid",
+   "rotationStepDeg": 90,
+   "straddlesCentreChannel": false,
+   "notesTr": "Kutupludur; ters bağlantı kalıcı hasara yol açar."
+  }
+ },
+ "physical": {
+  "units": "mm",
+  "frame": "right-handed, +Y up, seating plane Y = 0",
+  "boundingBox": {
+   "min": [
+    -2.75,
+    -5.0,
+    -1.98
+   ],
+   "max": [
+    2.75,
+    9.7,
+    2.0087
+   ]
+  },
+  "size": {
+   "x": 5.5,
+   "y": 14.7,
+   "z": 3.9887
+  },
+  "nominalBody": {
+   "diameter": 5.5,
+   "maxHeight": 9.0,
+   "leadPitch": 2.54,
+   "caseSize": "E"
+  },
+  "dimensionSource": "manufacturer-datasheet",
+  "dimensionVerification": "datasheet-read"
+ },
+ "pins": [
+  {
+   "id": "pos",
+   "number": "+",
+   "name": "+",
+   "electricalType": "passive",
+   "displayName": {
+    "tr": "Artı (+)",
+    "en": "Positive (+)"
+   },
+   "polarity": "positive",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "CP__pos__main",
+     "position": [
+      -1.27,
+      0.0,
+      0.0
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "tht-lead",
+     "contact": {
+      "shape": "round",
+      "sizeMm": [
+       0.5
+      ],
+      "lengthMm": 5.0
+     }
+    }
+   ]
+  },
+  {
+   "id": "neg",
+   "number": "-",
+   "name": "-",
+   "electricalType": "passive",
+   "displayName": {
+    "tr": "Eksi (−)",
+    "en": "Negative (−)"
+   },
+   "polarity": "negative",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "CP__neg__main",
+     "position": [
+      1.27,
+      0.0,
+      0.0
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "tht-lead",
+     "contact": {
+      "shape": "round",
+      "sizeMm": [
+       0.5
+      ],
+      "lengthMm": 5.0
+     }
+    }
+   ]
+  }
+ ],
+ "internalConnections": [],
+ "electrical": {
+  "parameters": [
+   {
+    "id": "capacitance",
+    "name": {
+     "tr": "Kapasite",
+     "en": "Capacitance"
+    },
+    "unit": "F",
+    "unitSymbol": "F",
+    "valueType": "number",
+    "default": 1e-05,
+    "min": 1e-07,
+    "max": 0.001,
+    "options": null,
+    "kind": "configurable",
+    "source": "generic-default",
+    "editable": true,
+    "noteTr": null
+   },
+   {
+    "id": "tolerance",
+    "name": {
+     "tr": "Tolerans",
+     "en": "Tolerance"
+    },
+    "unit": "percent",
+    "unitSymbol": "%",
+    "valueType": "number",
+    "default": 10.0,
+    "min": 0.05,
+    "max": 20.0,
+    "options": null,
+    "kind": "configurable",
+    "source": "generic-default",
+    "editable": true,
+    "noteTr": null
+   },
+   {
+    "id": "ratedVoltage",
+    "name": {
+     "tr": "Anma gerilimi",
+     "en": "Rated voltage"
+    },
+    "unit": "V",
+    "unitSymbol": "V",
+    "valueType": "number",
+    "default": 25.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "rating",
+    "source": "manufacturer-spec",
+    "editable": false,
+    "noteTr": null
+   }
+  ],
+  "simulation": {
+   "modelRef": "notreda.sim.capacitor-polarized",
+   "deviceHint": null,
+   "status": "reference-only"
+  }
+ },
+ "schematic": {
+  "symbolRef": "notreda.sym.capacitor-polarized",
+  "status": "reference-only"
+ },
+ "pcb": {
+  "footprintRef": "notreda.fp.CP_Radial_Tantal_D5.5mm_P2.50mm",
+  "kicadEquivalent": "Capacitor_THT:CP_Radial_Tantal_D5.5mm_P2.50mm",
+  "packageName": "TAP E kasa, P2.54mm",
+  "footprintVerified": false,
+  "status": "reference-only"
+ },
+ "assets": {
+  "model": "assets/models/capacitor-tantalum-radial.glb",
+  "thumbnail": "assets/thumbnails/capacitor-tantalum-radial.png",
+  "metadata": "assets/metadata/capacitor-tantalum-radial.json",
+  "blendSource": "blender/source/capacitor-tantalum-radial.blend"
+ },
+ "materials": [
+  "NL_coat_tantalum",
+  "NL_ink_black",
+  "NL_metal_tin"
+ ],
+ "dynamicMaterials": [],
+ "interactiveParts": [],
+ "attachPoints": [],
+ "extensions": {},
+ "modelStats": {
+  "triangles": 261,
+  "vertices": 199,
+  "meshes": 1,
+  "nodes": 4,
+  "instancedNodes": 0,
+  "materials": 3,
+  "textures": 0,
+  "glbBytes": 11964,
+  "generationSeconds": 0.1535,
+  "exportSeconds": 1.577,
+  "thumbnailSeconds": 2.5844,
+  "usesGpuInstancing": false,
+  "glbVertices": 295,
+  "glbDrawCalls": 3,
+  "worstAnchorDistanceMm": 0.2165
+ },
+ "capabilities": {
+  "visualModel": "available",
+  "physicalMetadata": "validated",
+  "electricalPins": "validated",
+  "simulationModel": "reference-only",
+  "schematicSymbol": "reference-only",
+  "pcbFootprint": "reference-only"
+ },
+ "validation": {
+  "status": "validated",
+  "pinMappingSource": "datasheet-read",
+  "checks": {
+   "requiredFields": {
+    "ok": true
+   },
+   "schemaVersion": {
+    "ok": true
+   },
+   "assetPathsPortable": {
+    "ok": true
+   },
+   "assetFilesExist": {
+    "ok": true
+   },
+   "thumbnail": {
+    "ok": true
+   },
+   "thumbnailMetadataFree": {
+    "ok": true
+   },
+   "blendSource": {
+    "ok": true
+   },
+   "pinDefinitions": {
+    "ok": true
+   },
+   "internalConnections": {
+    "ok": true
+   },
+   "electricalParameters": {
+    "ok": true
+   },
+   "materialsKnown": {
+    "ok": true
+   },
+   "glbContainer": {
+    "ok": true
+   },
+   "rootNode": {
+    "ok": true,
+    "detail": "scene roots: ['NL_ROOT__capacitor-tantalum-radial']"
+   },
+   "noTextures": {
+    "ok": true
+   },
+   "materialsMatch": {
+    "ok": true
+   },
+   "triangleCount": {
+    "ok": true
+   },
+   "unitScaleMetres": {
+    "ok": true,
+    "detail": "largest dimension 14.700 mm"
+   },
+   "boundingBox": {
+    "ok": true
+   },
+   "anchorPositions": {
+    "ok": true
+   },
+   "interactiveAndAttachNodes": {
+    "ok": true
+   },
+   "anchorGeometry": {
+    "ok": true
+   }
+  },
+  "validatedAt": "2026-12-10T06:24:15Z",
+  "validatorVersion": "1.0.0"
+ },
+ "notes": {
+  "tr": [
+   "Kutup işareti üretici veri sayfasındaki örnek baskıdan okunmuştur: '+' işareti gövdenin artı bacak tarafına basılır; modelde de artı uç işaretli bacaktır. 10 µF / 25 V değeri E kasadır (en çok Ø5,5 mm; S tel biçiminde en çok 9,0 mm yükseklik)."
+  ]
+ },
+ "references": [
+  {
+   "title": "TAP series dipped radial capacitors (TDS-PTNO-0026 Rev 2)",
+   "publisher": "KYOCERA AVX",
+   "url": "https://datasheets.kyocera-avx.com/tap.pdf",
+   "document": null,
+   "usedFor": [
+    "dimensions",
+    "polarity-marking",
+    "case-size"
+   ],
+   "verification": "datasheet-read",
+   "accessed": "2026-12-02",
+   "redistributed": false
+  }
+ ],
+ "provenance": {
+  "geometry": "original-procedural",
+  "generator": "nlgen 1.0.0",
+  "template": "leaded.cap_tantalum",
+  "blenderVersion": "5.3.0",
+  "generatedAt": "2026-12-02T13:10:41Z",
+  "thirdPartyAssets": [],
+  "license": "unassigned - pending NOTREDA Labs licensing decision"
+ }
+}

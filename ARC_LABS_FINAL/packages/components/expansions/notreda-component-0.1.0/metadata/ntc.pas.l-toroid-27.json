@@ -1,0 +1,359 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "ntc.pas.l-toroid-27",
+ "typeNumber": 2420,
+ "category": "passive",
+ "classification": {
+  "contractCategory": "basic",
+  "group": {
+   "id": "inductors",
+   "names": {
+    "tr": "Bobinler",
+    "en": "Inductors"
+   }
+  }
+ },
+ "names": {
+  "tr": "Toroid güç endüktörü, yatay montaj, dış çap 27 mm",
+  "en": "Toroidal power inductor, horizontal mount, 27 mm OD"
+ },
+ "description": {
+  "tr": "Toroid güç endüktörü, yatay montaj, dış çap 27 mm. Kılıf/yapı: sarımlı toroid nüve, 2 bacak. Başlıca değerler: Endüktans aralığı (en az) 10 µH; Endüktans aralığı (en çok) 1 mH; Doyma akımı 8 A (tipik).",
+  "en": "Toroidal power inductor, horizontal mount, 27 mm OD. Package: Toroid ø27. Key values: Inductance range (min) 10 µH; Inductance range (max) 1 mH; Saturation current 8 A."
+ },
+ "keywords": [
+  "l-toroid-27",
+  "toroid ø27",
+  "inductor",
+  "bobinler"
+ ],
+ "referenceDesignatorPrefix": "L",
+ "variant": {
+  "package": "Toroid ø27"
+ },
+ "mounting": {
+  "type": "tht",
+  "breadboardCompatible": false,
+  "pinPitchMm": 9.72,
+  "rowSpacingMm": null,
+  "placement": {
+   "hosts": [
+    "pcb"
+   ],
+   "snap": "none",
+   "rotationStepDeg": 90,
+   "straddlesCentreChannel": false,
+   "insertion": "downward-plugs",
+   "notesTr": null
+  }
+ },
+ "physical": {
+  "units": "mm",
+  "frame": "right-handed, +Y up, seating plane Y = 0",
+  "boundingBox": {
+   "min": [
+    -14.215,
+    -3.0,
+    -14.211
+   ],
+   "max": [
+    13.5,
+    12.382,
+    14.211
+   ]
+  },
+  "size": {
+   "x": 27.715,
+   "y": 15.382,
+   "z": 28.422
+  },
+  "nominalBody": {
+   "outer_diameter": 27.0,
+   "inner_diameter": 14.0,
+   "height": 11.0
+  },
+  "dimensionSource": "nominal değerler; kaynak: üretici gövde boyutu",
+  "dimensionVerification": "nominal-generic"
+ },
+ "pins": [
+  {
+   "id": "p1",
+   "number": "1",
+   "name": "1",
+   "displayName": {
+    "tr": "1",
+    "en": "1"
+   },
+   "electricalType": "passive",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_000_1",
+     "position": [
+      12.42,
+      0.0,
+      -4.86
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "tht-lead",
+     "contact": {
+      "shape": "round",
+      "sizeMm": [
+       0.8,
+       0.8
+      ],
+      "lengthMm": 3.0
+     },
+     "anchorOffsetMm": [
+      0.0,
+      3.0,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2",
+   "number": "2",
+   "name": "2",
+   "displayName": {
+    "tr": "2",
+    "en": "2"
+   },
+   "electricalType": "passive",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_001_2",
+     "position": [
+      12.42,
+      0.0,
+      4.86
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "tht-lead",
+     "contact": {
+      "shape": "round",
+      "sizeMm": [
+       0.8,
+       0.8
+      ],
+      "lengthMm": 3.0
+     },
+     "anchorOffsetMm": [
+      0.0,
+      3.0,
+      0.0
+     ]
+    }
+   ]
+  }
+ ],
+ "internalConnections": [],
+ "electrical": {
+  "parameters": [
+   {
+    "id": "inductance",
+    "name": {
+     "tr": "Endüktans",
+     "en": "Inductance"
+    },
+    "unit": "H",
+    "unitSymbol": "H",
+    "valueType": "number",
+    "default": 0.0001,
+    "min": 1e-05,
+    "max": 0.001,
+    "options": null,
+    "kind": "configurable",
+    "source": "generic-default",
+    "editable": true,
+    "noteTr": "Tasarımda seçilen değer: şematikte ve malzeme listesinde yazılır."
+   },
+   {
+    "id": "l_range_min",
+    "name": {
+     "tr": "Endüktans aralığı (en az)",
+     "en": "Inductance range (min)"
+    },
+    "unit": "H",
+    "unitSymbol": "H",
+    "valueType": "number",
+    "default": 1e-05,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": null
+   },
+   {
+    "id": "l_range_max",
+    "name": {
+     "tr": "Endüktans aralığı (en çok)",
+     "en": "Inductance range (max)"
+    },
+    "unit": "H",
+    "unitSymbol": "H",
+    "valueType": "number",
+    "default": 0.001,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": null
+   },
+   {
+    "id": "i_sat",
+    "name": {
+     "tr": "Doyma akımı",
+     "en": "Saturation current"
+    },
+    "unit": "A",
+    "unitSymbol": "A",
+    "valueType": "number",
+    "default": 8.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": "tipik"
+   }
+  ],
+  "simulation": {
+   "modelRef": null,
+   "deviceHint": "inductor",
+   "status": "not-available"
+  }
+ },
+ "schematic": {
+  "symbolRef": "inductor",
+  "status": "available"
+ },
+ "pcb": {
+  "footprintRef": "ntc.fp.toroid-d27.8cd09aea",
+  "kicadEquivalent": null,
+  "packageName": "Toroid ø27",
+  "footprintVerified": false,
+  "status": "available"
+ },
+ "assets": {
+  "model": "models/ntc.pas.l-toroid-27.glb",
+  "thumbnail": "thumbnails/ntc.pas.l-toroid-27.webp",
+  "metadata": "metadata/ntc.pas.l-toroid-27.json",
+  "blendSource": ""
+ },
+ "materials": [
+  "ceramic_yellow",
+  "copper_wire",
+  "pin_tin"
+ ],
+ "dynamicMaterials": [],
+ "interactiveParts": [],
+ "attachPoints": [],
+ "extensions": {
+  "source": {
+   "package": "notreda-labs-yeni-bilesenler-0.1.0-20261203",
+   "libraryVersion": "0.1.0",
+   "category": "passive",
+   "subcategory": "inductor",
+   "family": "L-TOROID-27",
+   "geometryId": "gee696033462d79a9",
+   "template": "toroid",
+   "technicalVerification": "pending_review"
+  }
+ },
+ "modelStats": {
+  "triangles": 1176,
+  "vertices": 691,
+  "meshes": 1,
+  "nodes": 3,
+  "instancedNodes": 0,
+  "materials": 3,
+  "textures": 0,
+  "glbBytes": 26964,
+  "generationSeconds": 0,
+  "exportSeconds": 0,
+  "thumbnailSeconds": 0,
+  "usesGpuInstancing": false,
+  "glbDrawCalls": 3
+ },
+ "capabilities": {
+  "visualModel": "available",
+  "physicalMetadata": "validated",
+  "electricalPins": "requires-validation",
+  "simulationModel": "not-applicable",
+  "schematicSymbol": "available",
+  "pcbFootprint": "available"
+ },
+ "validation": {
+  "status": "validated",
+  "pinMappingSource": "requires-validation",
+  "checks": {
+   "sourceGeometryValidation": {
+    "ok": true,
+    "detail": "automatic geometry validation of the source package"
+   },
+   "anchorPositions": {
+    "ok": true,
+    "detail": "every pin anchor of the GLB within 0.02 mm of the metadata position"
+   },
+   "glbContainer": {
+    "ok": true
+   },
+   "noTextures": {
+    "ok": true
+   }
+  },
+  "validatedAt": "2026-12-02T23:45:09Z",
+  "validatorVersion": "import_expansion 1.0.0"
+ },
+ "notes": {
+  "tr": [
+   "Teknik veriler (pin adları, anma değerleri, ölçüler) atıf yapılan belgelere dayanılarak derlenmiştir; üretici belgesiyle karşılaştırılarak doğrulanmamıştır."
+  ]
+ },
+ "references": [
+  {
+   "title": "Endüktör seri veri sayfaları",
+   "publisher": "çok kaynaklı (ör. Sumida, Bourns, Würth, TDK, Murata)",
+   "url": null,
+   "document": null,
+   "usedFor": [
+    "pinout",
+    "ratings",
+    "package"
+   ],
+   "verification": "engineering-knowledge",
+   "accessed": "",
+   "redistributed": false
+  }
+ ],
+ "provenance": {
+  "geometry": "Bu proje için üretilmiş özgün parametrik model (şablon: toroid)",
+  "data": "Belirtilen üretici belgeleri ve standartlardan yapay zekâ destekli derleme",
+  "authoring": "ai_assisted",
+  "generator": "notreda_gen",
+  "sourcePackage": "notreda-labs-yeni-bilesenler-0.1.0-20261203",
+  "license": {
+   "model_3d": "Özgün geometri; üçüncü taraf CAD verisi kullanılmamıştır. Hak sahibi: proje sahibi.",
+   "metadata": "Olgusal teknik veriler; atıf yapılan belgeler yayıncılarına aittir.",
+   "generator": "GPL-3.0-or-later (Blender bpy betikleri)",
+   "trademarks": "Üretici adları ve parça numaraları yalnızca tanımlama amacıyla kullanılır."
+  },
+  "thirdPartyAssets": []
+ }
+}

@@ -1,0 +1,569 @@
+{
+  "schemaVersion": "1.0.0",
+  "format": "notreda-netlist",
+  "purpose": "full",
+  "projectId": "logic_project1",
+  "projectName": "Lojik Devre (NAND SR Mandalı)",
+  "components": [
+    {
+      "id": "logic_cmp9",
+      "reference": "C1",
+      "value": "100n",
+      "definitionId": "capacitor",
+      "category": "passive",
+      "role": "part",
+      "footprintId": "c_disc_p5.08",
+      "parameters": {
+        "capacitance": 1.0000000000000001e-7
+      },
+      "pins": [
+        {
+          "pinId": "1",
+          "name": "1",
+          "number": "1",
+          "electricalType": "passive",
+          "netId": "logic_net8"
+        },
+        {
+          "pinId": "2",
+          "name": "2",
+          "number": "2",
+          "electricalType": "passive",
+          "netId": "logic_net6"
+        }
+      ]
+    },
+    {
+      "id": "logic_cmp8",
+      "reference": "D1",
+      "value": "Kırmızı",
+      "definitionId": "led",
+      "category": "diode",
+      "role": "part",
+      "footprintId": "led_5mm",
+      "parameters": {
+        "color": "red",
+        "forwardVoltage": 2
+      },
+      "pins": [
+        {
+          "pinId": "A",
+          "name": "A",
+          "number": "2",
+          "electricalType": "passive",
+          "netId": "logic_net5"
+        },
+        {
+          "pinId": "K",
+          "name": "K",
+          "number": "1",
+          "electricalType": "passive",
+          "netId": "logic_net6"
+        }
+      ]
+    },
+    {
+      "id": "logic_cmp2",
+      "reference": "J1",
+      "value": "5V GİRİŞ",
+      "definitionId": "screw_terminal_2",
+      "category": "connector",
+      "role": "part",
+      "footprintId": "screw_terminal_1x02_p5.08",
+      "parameters": {},
+      "pins": [
+        {
+          "pinId": "1",
+          "name": "1",
+          "number": "1",
+          "electricalType": "passive",
+          "netId": "logic_net8"
+        },
+        {
+          "pinId": "2",
+          "name": "2",
+          "number": "2",
+          "electricalType": "passive",
+          "netId": "logic_net6"
+        }
+      ]
+    },
+    {
+      "id": "logic_cmp3",
+      "reference": "R1",
+      "value": "10k",
+      "definitionId": "resistor",
+      "category": "passive",
+      "role": "part",
+      "footprintId": "r_axial_p10.16",
+      "parameters": {
+        "resistance": 10000
+      },
+      "pins": [
+        {
+          "pinId": "1",
+          "name": "1",
+          "number": "1",
+          "electricalType": "passive",
+          "netId": "logic_net8"
+        },
+        {
+          "pinId": "2",
+          "name": "2",
+          "number": "2",
+          "electricalType": "passive",
+          "netId": "logic_net1"
+        }
+      ]
+    },
+    {
+      "id": "logic_cmp5",
+      "reference": "R2",
+      "value": "10k",
+      "definitionId": "resistor",
+      "category": "passive",
+      "role": "part",
+      "footprintId": "r_axial_p10.16",
+      "parameters": {
+        "resistance": 10000
+      },
+      "pins": [
+        {
+          "pinId": "1",
+          "name": "1",
+          "number": "1",
+          "electricalType": "passive",
+          "netId": "logic_net8"
+        },
+        {
+          "pinId": "2",
+          "name": "2",
+          "number": "2",
+          "electricalType": "passive",
+          "netId": "logic_net2"
+        }
+      ]
+    },
+    {
+      "id": "logic_cmp7",
+      "reference": "R3",
+      "value": "330",
+      "definitionId": "resistor",
+      "category": "passive",
+      "role": "part",
+      "footprintId": "r_axial_p10.16",
+      "parameters": {
+        "resistance": 330
+      },
+      "pins": [
+        {
+          "pinId": "1",
+          "name": "1",
+          "number": "1",
+          "electricalType": "passive",
+          "netId": "logic_net3"
+        },
+        {
+          "pinId": "2",
+          "name": "2",
+          "number": "2",
+          "electricalType": "passive",
+          "netId": "logic_net5"
+        }
+      ]
+    },
+    {
+      "id": "logic_cmp4",
+      "reference": "SW1",
+      "value": "SET",
+      "definitionId": "push_button",
+      "category": "switch",
+      "role": "part",
+      "footprintId": "tact_6x6",
+      "parameters": {},
+      "pins": [
+        {
+          "pinId": "1",
+          "name": "1",
+          "number": "1",
+          "electricalType": "passive",
+          "netId": "logic_net1"
+        },
+        {
+          "pinId": "2",
+          "name": "2",
+          "number": "2",
+          "electricalType": "passive",
+          "netId": "logic_net6"
+        }
+      ]
+    },
+    {
+      "id": "logic_cmp6",
+      "reference": "SW2",
+      "value": "RESET",
+      "definitionId": "push_button",
+      "category": "switch",
+      "role": "part",
+      "footprintId": "tact_6x6",
+      "parameters": {},
+      "pins": [
+        {
+          "pinId": "1",
+          "name": "1",
+          "number": "1",
+          "electricalType": "passive",
+          "netId": "logic_net2"
+        },
+        {
+          "pinId": "2",
+          "name": "2",
+          "number": "2",
+          "electricalType": "passive",
+          "netId": "logic_net6"
+        }
+      ]
+    },
+    {
+      "id": "logic_cmp1",
+      "reference": "U1",
+      "value": "74HC00",
+      "definitionId": "74hc00",
+      "category": "logic",
+      "role": "part",
+      "footprintId": "dip14",
+      "parameters": {},
+      "pins": [
+        {
+          "pinId": "1A",
+          "name": "1A",
+          "number": "1",
+          "electricalType": "input",
+          "netId": "logic_net1"
+        },
+        {
+          "pinId": "1B",
+          "name": "1B",
+          "number": "2",
+          "electricalType": "input",
+          "netId": "logic_net4"
+        },
+        {
+          "pinId": "1Y",
+          "name": "1Y",
+          "number": "3",
+          "electricalType": "output",
+          "netId": "logic_net3"
+        },
+        {
+          "pinId": "2A",
+          "name": "2A",
+          "number": "4",
+          "electricalType": "input",
+          "netId": "logic_net3"
+        },
+        {
+          "pinId": "2B",
+          "name": "2B",
+          "number": "5",
+          "electricalType": "input",
+          "netId": "logic_net2"
+        },
+        {
+          "pinId": "2Y",
+          "name": "2Y",
+          "number": "6",
+          "electricalType": "output",
+          "netId": "logic_net4"
+        },
+        {
+          "pinId": "3A",
+          "name": "3A",
+          "number": "9",
+          "electricalType": "input",
+          "netId": "logic_net6"
+        },
+        {
+          "pinId": "3B",
+          "name": "3B",
+          "number": "10",
+          "electricalType": "input",
+          "netId": "logic_net6"
+        },
+        {
+          "pinId": "3Y",
+          "name": "3Y",
+          "number": "8",
+          "electricalType": "output",
+          "netId": null
+        },
+        {
+          "pinId": "4A",
+          "name": "4A",
+          "number": "12",
+          "electricalType": "input",
+          "netId": "logic_net6"
+        },
+        {
+          "pinId": "4B",
+          "name": "4B",
+          "number": "13",
+          "electricalType": "input",
+          "netId": "logic_net6"
+        },
+        {
+          "pinId": "4Y",
+          "name": "4Y",
+          "number": "11",
+          "electricalType": "output",
+          "netId": null
+        },
+        {
+          "pinId": "VCC",
+          "name": "VCC",
+          "number": "14",
+          "electricalType": "power_in",
+          "netId": "logic_net8"
+        },
+        {
+          "pinId": "GND",
+          "name": "GND",
+          "number": "7",
+          "electricalType": "power_in",
+          "netId": "logic_net6"
+        }
+      ]
+    }
+  ],
+  "nets": [
+    {
+      "id": "logic_net8",
+      "name": "+5V",
+      "kind": "power",
+      "nodes": [
+        {
+          "componentId": "logic_cmp9",
+          "reference": "C1",
+          "pinId": "1",
+          "pinNumber": "1"
+        },
+        {
+          "componentId": "logic_cmp2",
+          "reference": "J1",
+          "pinId": "1",
+          "pinNumber": "1"
+        },
+        {
+          "componentId": "logic_cmp3",
+          "reference": "R1",
+          "pinId": "1",
+          "pinNumber": "1"
+        },
+        {
+          "componentId": "logic_cmp5",
+          "reference": "R2",
+          "pinId": "1",
+          "pinNumber": "1"
+        },
+        {
+          "componentId": "logic_cmp1",
+          "reference": "U1",
+          "pinId": "VCC",
+          "pinNumber": "14"
+        }
+      ]
+    },
+    {
+      "id": "logic_net6",
+      "name": "GND",
+      "kind": "ground",
+      "nodes": [
+        {
+          "componentId": "logic_cmp9",
+          "reference": "C1",
+          "pinId": "2",
+          "pinNumber": "2"
+        },
+        {
+          "componentId": "logic_cmp8",
+          "reference": "D1",
+          "pinId": "K",
+          "pinNumber": "1"
+        },
+        {
+          "componentId": "logic_cmp2",
+          "reference": "J1",
+          "pinId": "2",
+          "pinNumber": "2"
+        },
+        {
+          "componentId": "logic_cmp4",
+          "reference": "SW1",
+          "pinId": "2",
+          "pinNumber": "2"
+        },
+        {
+          "componentId": "logic_cmp6",
+          "reference": "SW2",
+          "pinId": "2",
+          "pinNumber": "2"
+        },
+        {
+          "componentId": "logic_cmp1",
+          "reference": "U1",
+          "pinId": "3A",
+          "pinNumber": "9"
+        },
+        {
+          "componentId": "logic_cmp1",
+          "reference": "U1",
+          "pinId": "3B",
+          "pinNumber": "10"
+        },
+        {
+          "componentId": "logic_cmp1",
+          "reference": "U1",
+          "pinId": "4A",
+          "pinNumber": "12"
+        },
+        {
+          "componentId": "logic_cmp1",
+          "reference": "U1",
+          "pinId": "4B",
+          "pinNumber": "13"
+        },
+        {
+          "componentId": "logic_cmp1",
+          "reference": "U1",
+          "pinId": "GND",
+          "pinNumber": "7"
+        }
+      ]
+    },
+    {
+      "id": "logic_net4",
+      "name": "N$4",
+      "kind": "signal",
+      "nodes": [
+        {
+          "componentId": "logic_cmp1",
+          "reference": "U1",
+          "pinId": "1B",
+          "pinNumber": "2"
+        },
+        {
+          "componentId": "logic_cmp1",
+          "reference": "U1",
+          "pinId": "2Y",
+          "pinNumber": "6"
+        }
+      ]
+    },
+    {
+      "id": "logic_net5",
+      "name": "N$5",
+      "kind": "signal",
+      "nodes": [
+        {
+          "componentId": "logic_cmp8",
+          "reference": "D1",
+          "pinId": "A",
+          "pinNumber": "2"
+        },
+        {
+          "componentId": "logic_cmp7",
+          "reference": "R3",
+          "pinId": "2",
+          "pinNumber": "2"
+        }
+      ]
+    },
+    {
+      "id": "logic_net3",
+      "name": "Q",
+      "kind": "signal",
+      "nodes": [
+        {
+          "componentId": "logic_cmp7",
+          "reference": "R3",
+          "pinId": "1",
+          "pinNumber": "1"
+        },
+        {
+          "componentId": "logic_cmp1",
+          "reference": "U1",
+          "pinId": "1Y",
+          "pinNumber": "3"
+        },
+        {
+          "componentId": "logic_cmp1",
+          "reference": "U1",
+          "pinId": "2A",
+          "pinNumber": "4"
+        }
+      ]
+    },
+    {
+      "id": "logic_net2",
+      "name": "RESET_N",
+      "kind": "signal",
+      "nodes": [
+        {
+          "componentId": "logic_cmp5",
+          "reference": "R2",
+          "pinId": "2",
+          "pinNumber": "2"
+        },
+        {
+          "componentId": "logic_cmp6",
+          "reference": "SW2",
+          "pinId": "1",
+          "pinNumber": "1"
+        },
+        {
+          "componentId": "logic_cmp1",
+          "reference": "U1",
+          "pinId": "2B",
+          "pinNumber": "5"
+        }
+      ]
+    },
+    {
+      "id": "logic_net1",
+      "name": "SET_N",
+      "kind": "signal",
+      "nodes": [
+        {
+          "componentId": "logic_cmp3",
+          "reference": "R1",
+          "pinId": "2",
+          "pinNumber": "2"
+        },
+        {
+          "componentId": "logic_cmp4",
+          "reference": "SW1",
+          "pinId": "1",
+          "pinNumber": "1"
+        },
+        {
+          "componentId": "logic_cmp1",
+          "reference": "U1",
+          "pinId": "1A",
+          "pinNumber": "1"
+        }
+      ]
+    }
+  ],
+  "unconnectedPins": [
+    {
+      "componentId": "logic_cmp1",
+      "pinId": "3Y"
+    },
+    {
+      "componentId": "logic_cmp1",
+      "pinId": "4Y"
+    }
+  ],
+  "groundNetId": "logic_net6",
+  "excluded": []
+}

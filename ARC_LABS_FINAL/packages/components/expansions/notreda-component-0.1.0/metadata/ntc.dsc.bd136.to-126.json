@@ -1,0 +1,444 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "ntc.dsc.bd136.to-126",
+ "typeNumber": 1890,
+ "category": "discrete",
+ "classification": {
+  "contractCategory": "transistors",
+  "group": {
+   "id": "bipolar-transistors",
+   "names": {
+    "tr": "BJT Transistörler",
+    "en": "Bipolar Transistors"
+   }
+  }
+ },
+ "names": {
+  "tr": "BD136 PNP transistör",
+  "en": "BD136 PNP transistor"
+ },
+ "description": {
+  "tr": "BD136 PNP transistör. Kılıf/yapı: 3 bacaklı TO-126 plastik güç kılıfı. Başlıca değerler: Kollektör-emiter gerilimi VCEO 45 V; Kollektör akımı IC 1,5 A; Toplam güç kaybı 12,5 W; DC akım kazancı hFE (en az) 40 hFE; Geçiş frekansı fT 190 MHz.",
+  "en": "BD136 PNP transistor. Package: TO-126. Key values: Collector-emitter voltage VCEO 45 V; Collector current IC 1,5 A; Total power dissipation 12,5 W; DC current gain hFE (min) 40 hFE; Transition frequency fT 190 MHz."
+ },
+ "keywords": [
+  "bd136",
+  "to-126",
+  "stmicroelectronics",
+  "bjt",
+  "bjt transistörler"
+ ],
+ "referenceDesignatorPrefix": "Q",
+ "variant": {
+  "package": "TO-126",
+  "manufacturer": "STMicroelectronics",
+  "partNumber": "BD136"
+ },
+ "mounting": {
+  "type": "tht",
+  "breadboardCompatible": false,
+  "pinPitchMm": 2.29,
+  "rowSpacingMm": null,
+  "placement": {
+   "hosts": [
+    "pcb"
+   ],
+   "snap": "none",
+   "rotationStepDeg": 90,
+   "straddlesCentreChannel": false,
+   "insertion": "downward-plugs",
+   "notesTr": null
+  }
+ },
+ "physical": {
+  "units": "mm",
+  "frame": "right-handed, +Y up, seating plane Y = 0",
+  "boundingBox": {
+   "min": [
+    -3.9,
+    -3.0,
+    -1.37
+   ],
+   "max": [
+    3.9,
+    14.8,
+    1.37
+   ]
+  },
+  "size": {
+   "x": 7.8,
+   "y": 17.8,
+   "z": 2.74
+  },
+  "nominalBody": {
+   "length": 7.8,
+   "width": 2.7,
+   "height": 10.8
+  },
+  "dimensionSource": "nominal değerler; kaynak: JEDEC TO-225AA (TO-126 / SOT-32)",
+  "dimensionVerification": "nominal-generic"
+ },
+ "pins": [
+  {
+   "id": "p1",
+   "number": "1",
+   "name": "E",
+   "displayName": {
+    "tr": "E",
+    "en": "E"
+   },
+   "electricalType": "passive",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_000_1",
+     "position": [
+      -2.29,
+      0.0,
+      0.0
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "tht-lead",
+     "contact": {
+      "shape": "flat",
+      "sizeMm": [
+       0.75,
+       0.5
+      ],
+      "lengthMm": 3.0
+     },
+     "anchorOffsetMm": [
+      0.0,
+      3.0,
+      0.0
+     ]
+    }
+   ],
+   "noteTr": "Emiter"
+  },
+  {
+   "id": "p2",
+   "number": "2",
+   "name": "C",
+   "displayName": {
+    "tr": "C",
+    "en": "C"
+   },
+   "electricalType": "passive",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_001_2",
+     "position": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "tht-lead",
+     "contact": {
+      "shape": "flat",
+      "sizeMm": [
+       0.75,
+       0.5
+      ],
+      "lengthMm": 3.0
+     },
+     "anchorOffsetMm": [
+      0.0,
+      3.0,
+      0.0
+     ]
+    }
+   ],
+   "noteTr": "Kollektör"
+  },
+  {
+   "id": "p3",
+   "number": "3",
+   "name": "B",
+   "displayName": {
+    "tr": "B",
+    "en": "B"
+   },
+   "electricalType": "passive",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_002_3",
+     "position": [
+      2.29,
+      0.0,
+      0.0
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "tht-lead",
+     "contact": {
+      "shape": "flat",
+      "sizeMm": [
+       0.75,
+       0.5
+      ],
+      "lengthMm": 3.0
+     },
+     "anchorOffsetMm": [
+      0.0,
+      3.0,
+      0.0
+     ]
+    }
+   ],
+   "noteTr": "Baz"
+  }
+ ],
+ "internalConnections": [],
+ "electrical": {
+  "parameters": [
+   {
+    "id": "vceo",
+    "name": {
+     "tr": "Kollektör-emiter gerilimi VCEO",
+     "en": "Collector-emitter voltage VCEO"
+    },
+    "unit": "V",
+    "unitSymbol": "V",
+    "valueType": "number",
+    "default": 45.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": null
+   },
+   {
+    "id": "ic_max",
+    "name": {
+     "tr": "Kollektör akımı IC",
+     "en": "Collector current IC"
+    },
+    "unit": "A",
+    "unitSymbol": "A",
+    "valueType": "number",
+    "default": 1.5,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": null
+   },
+   {
+    "id": "ptot",
+    "name": {
+     "tr": "Toplam güç kaybı",
+     "en": "Total power dissipation"
+    },
+    "unit": "W",
+    "unitSymbol": "W",
+    "valueType": "number",
+    "default": 12.5,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": null
+   },
+   {
+    "id": "hfe_min",
+    "name": {
+     "tr": "DC akım kazancı hFE (en az)",
+     "en": "DC current gain hFE (min)"
+    },
+    "unit": null,
+    "unitSymbol": "",
+    "valueType": "number",
+    "default": 40.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": null
+   },
+   {
+    "id": "ft",
+    "name": {
+     "tr": "Geçiş frekansı fT",
+     "en": "Transition frequency fT"
+    },
+    "unit": "Hz",
+    "unitSymbol": "Hz",
+    "valueType": "number",
+    "default": 190000000.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": "tipik değer"
+   }
+  ],
+  "simulation": {
+   "modelRef": null,
+   "deviceHint": "bjt_pnp",
+   "status": "not-available"
+  }
+ },
+ "schematic": {
+  "symbolRef": "bjt_pnp",
+  "status": "available"
+ },
+ "pcb": {
+  "footprintRef": "ntc.fp.to-126.39a9f228",
+  "kicadEquivalent": null,
+  "packageName": "TO-126",
+  "footprintVerified": false,
+  "status": "available"
+ },
+ "assets": {
+  "model": "models/ntc.dsc.bd136.to-126.glb",
+  "thumbnail": "thumbnails/ntc.dsc.bd136.to-126.webp",
+  "metadata": "metadata/ntc.dsc.bd136.to-126.json",
+  "blendSource": ""
+ },
+ "materials": [
+  "epoxy_black",
+  "hole_dark",
+  "pin_tin",
+  "marking"
+ ],
+ "dynamicMaterials": [],
+ "interactiveParts": [],
+ "attachPoints": [],
+ "extensions": {
+  "source": {
+   "package": "notreda-labs-yeni-bilesenler-0.1.0-20261203",
+   "libraryVersion": "0.1.0",
+   "category": "discrete",
+   "subcategory": "bjt",
+   "family": "BD136",
+   "geometryId": "gfe4e2b808fa6ac5a",
+   "template": "to220",
+   "technicalVerification": "pending_review"
+  },
+  "deviceType": {
+   "class": "bjt",
+   "polarity": "PNP",
+   "darlington": false
+  },
+  "marking": [
+   "BD136"
+  ]
+ },
+ "modelStats": {
+  "triangles": 166,
+  "vertices": 220,
+  "meshes": 1,
+  "nodes": 4,
+  "instancedNodes": 0,
+  "materials": 4,
+  "textures": 0,
+  "glbBytes": 10552,
+  "generationSeconds": 0,
+  "exportSeconds": 0,
+  "thumbnailSeconds": 0,
+  "usesGpuInstancing": false,
+  "glbDrawCalls": 4
+ },
+ "capabilities": {
+  "visualModel": "available",
+  "physicalMetadata": "validated",
+  "electricalPins": "requires-validation",
+  "simulationModel": "not-applicable",
+  "schematicSymbol": "available",
+  "pcbFootprint": "available"
+ },
+ "validation": {
+  "status": "validated",
+  "pinMappingSource": "requires-validation",
+  "checks": {
+   "sourceGeometryValidation": {
+    "ok": true,
+    "detail": "automatic geometry validation of the source package"
+   },
+   "anchorPositions": {
+    "ok": true,
+    "detail": "every pin anchor of the GLB within 0.02 mm of the metadata position"
+   },
+   "glbContainer": {
+    "ok": true
+   },
+   "noTextures": {
+    "ok": true
+   }
+  },
+  "validatedAt": "2026-12-02T23:45:22Z",
+  "validatorVersion": "import_expansion 1.0.0"
+ },
+ "notes": {
+  "tr": [
+   "Teknik veriler (pin adları, anma değerleri, ölçüler) atıf yapılan belgelere dayanılarak derlenmiştir; üretici belgesiyle karşılaştırılarak doğrulanmamıştır."
+  ]
+ },
+ "references": [
+  {
+   "title": "BD136 data sheet",
+   "publisher": "STMicroelectronics",
+   "url": null,
+   "document": null,
+   "usedFor": [
+    "pinout",
+    "ratings",
+    "package"
+   ],
+   "verification": "engineering-knowledge",
+   "accessed": "",
+   "redistributed": false
+  },
+  {
+   "title": "JEDEC TO-225AA",
+   "publisher": "JEDEC",
+   "url": null,
+   "document": "JEDEC TO-225AA",
+   "usedFor": [
+    "package"
+   ],
+   "verification": "engineering-knowledge",
+   "accessed": "",
+   "redistributed": false
+  }
+ ],
+ "provenance": {
+  "geometry": "Bu proje için üretilmiş özgün parametrik model (şablon: to220)",
+  "data": "Belirtilen üretici belgeleri ve standartlardan yapay zekâ destekli derleme",
+  "authoring": "ai_assisted",
+  "generator": "notreda_gen",
+  "sourcePackage": "notreda-labs-yeni-bilesenler-0.1.0-20261203",
+  "license": {
+   "model_3d": "Özgün geometri; üçüncü taraf CAD verisi kullanılmamıştır. Hak sahibi: proje sahibi.",
+   "metadata": "Olgusal teknik veriler; atıf yapılan belgeler yayıncılarına aittir.",
+   "generator": "GPL-3.0-or-later (Blender bpy betikleri)",
+   "trademarks": "Üretici adları ve parça numaraları yalnızca tanımlama amacıyla kullanılır."
+  },
+  "thirdPartyAssets": []
+ }
+}

@@ -1,0 +1,108 @@
+{
+  "id": "gate_and",
+  "componentDefinitionId": "gate_and",
+  "name": {
+    "tr": "VE Kapısı (İdeal)",
+    "en": "AND Gate (Ideal)"
+  },
+  "category": "logic",
+  "referencePrefix": "G",
+  "units": [
+    {
+      "name": "",
+      "graphics": [
+        {
+          "type": "polyline",
+          "points": [
+            0,
+            -5,
+            -5,
+            -5,
+            -5,
+            5,
+            0,
+            5,
+            1.113,
+            4.875,
+            2.169,
+            4.505,
+            3.117,
+            3.909,
+            3.909,
+            3.117,
+            4.505,
+            2.169,
+            4.875,
+            1.113,
+            5,
+            0,
+            4.875,
+            -1.113,
+            4.505,
+            -2.169,
+            3.909,
+            -3.117,
+            3.117,
+            -3.909,
+            2.169,
+            -4.505,
+            1.113,
+            -4.875,
+            0,
+            -5
+          ],
+          "closed": true,
+          "fill": "body"
+        }
+      ],
+      "pins": [
+        {
+          "id": "A",
+          "name": "A",
+          "number": "1",
+          "x": -10,
+          "y": -2.5,
+          "side": "left",
+          "length": 5,
+          "electricalType": "input",
+          "hideName": true
+        },
+        {
+          "id": "B",
+          "name": "B",
+          "number": "2",
+          "x": -10,
+          "y": 2.5,
+          "side": "left",
+          "length": 5,
+          "electricalType": "input",
+          "hideName": true
+        },
+        {
+          "id": "Y",
+          "name": "Y",
+          "number": "3",
+          "x": 10,
+          "y": 0,
+          "side": "right",
+          "length": 5,
+          "electricalType": "output",
+          "hideName": true
+        }
+      ]
+    }
+  ],
+  "parameters": [],
+  "defaultValue": "AND",
+  "keywords": [
+    "lojik",
+    "kapı",
+    "ideal",
+    "and"
+  ],
+  "verification": {
+    "status": "generic",
+    "sources": [],
+    "note": "Ideal simulation gate without a physical package."
+  }
+}

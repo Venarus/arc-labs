@@ -1,0 +1,379 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "ntc.pas.l-axial-0510",
+ "typeNumber": 2391,
+ "category": "passive",
+ "classification": {
+  "contractCategory": "basic",
+  "group": {
+   "id": "inductors",
+   "names": {
+    "tr": "Bobinler",
+    "en": "Inductors"
+   }
+  }
+ },
+ "names": {
+  "tr": "Renk kodlu eksenel endüktör, 0510",
+  "en": "Colour-coded axial inductor, 0510"
+ },
+ "description": {
+  "tr": "Renk kodlu eksenel endüktör, 0510. Kılıf/yapı: eksenel bacaklı gövde, 10,0 × ø5,0 mm, bacak aralığı 15,24 mm. Başlıca değerler: Endüktans aralığı (en az) 1 µH; Endüktans aralığı (en çok) 10 mH; Anma akımı 1 A (düşük değerlerde); Tolerans 10 %. Renk bantları 100 µH örneğini gösterir.",
+  "en": "Colour-coded axial inductor, 0510. Package: Eksenel 10,0x5,0. Key values: Inductance range (min) 1 µH; Inductance range (max) 10 mH; Rated current 1 A; Tolerance 10 %."
+ },
+ "keywords": [
+  "l-axial-0510",
+  "eksenel 10,0x5,0",
+  "inductor",
+  "bobinler"
+ ],
+ "referenceDesignatorPrefix": "L",
+ "variant": {
+  "package": "Eksenel 10,0x5,0"
+ },
+ "mounting": {
+  "type": "tht",
+  "breadboardCompatible": true,
+  "pinPitchMm": 15.24,
+  "rowSpacingMm": null,
+  "placement": {
+   "hosts": [
+    "breadboard",
+    "pcb"
+   ],
+   "snap": "breadboard-grid",
+   "rotationStepDeg": 90,
+   "straddlesCentreChannel": false,
+   "insertion": "downward-plugs",
+   "notesTr": null
+  }
+ },
+ "physical": {
+  "units": "mm",
+  "frame": "right-handed, +Y up, seating plane Y = 0",
+  "boundingBox": {
+   "min": [
+    -7.92,
+    -3.0,
+    -2.53
+   ],
+   "max": [
+    7.92,
+    5.18,
+    2.53
+   ]
+  },
+  "size": {
+   "x": 15.84,
+   "y": 8.18,
+   "z": 5.06
+  },
+  "nominalBody": {
+   "length": 10.0,
+   "diameter": 5.0
+  },
+  "dimensionSource": "nominal değerler; kaynak: üretici gövde boyutu",
+  "dimensionVerification": "nominal-generic"
+ },
+ "pins": [
+  {
+   "id": "p1",
+   "number": "1",
+   "name": "1",
+   "displayName": {
+    "tr": "1",
+    "en": "1"
+   },
+   "electricalType": "passive",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_000_1",
+     "position": [
+      -7.62,
+      0.0,
+      0.0
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "tht-lead",
+     "contact": {
+      "shape": "round",
+      "sizeMm": [
+       0.6,
+       0.6
+      ],
+      "lengthMm": 3.0
+     },
+     "anchorOffsetMm": [
+      0.0,
+      3.0,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2",
+   "number": "2",
+   "name": "2",
+   "displayName": {
+    "tr": "2",
+    "en": "2"
+   },
+   "electricalType": "passive",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_001_2",
+     "position": [
+      7.62,
+      0.0,
+      0.0
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "tht-lead",
+     "contact": {
+      "shape": "round",
+      "sizeMm": [
+       0.6,
+       0.6
+      ],
+      "lengthMm": 3.0
+     },
+     "anchorOffsetMm": [
+      0.0,
+      3.0,
+      0.0
+     ]
+    }
+   ]
+  }
+ ],
+ "internalConnections": [],
+ "electrical": {
+  "parameters": [
+   {
+    "id": "inductance",
+    "name": {
+     "tr": "Endüktans",
+     "en": "Inductance"
+    },
+    "unit": "H",
+    "unitSymbol": "H",
+    "valueType": "number",
+    "default": 0.0001,
+    "min": 1e-06,
+    "max": 0.01,
+    "options": null,
+    "kind": "configurable",
+    "source": "generic-default",
+    "editable": true,
+    "noteTr": "Tasarımda seçilen değer: şematikte ve malzeme listesinde yazılır."
+   },
+   {
+    "id": "l_range_min",
+    "name": {
+     "tr": "Endüktans aralığı (en az)",
+     "en": "Inductance range (min)"
+    },
+    "unit": "H",
+    "unitSymbol": "H",
+    "valueType": "number",
+    "default": 1e-06,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": null
+   },
+   {
+    "id": "l_range_max",
+    "name": {
+     "tr": "Endüktans aralığı (en çok)",
+     "en": "Inductance range (max)"
+    },
+    "unit": "H",
+    "unitSymbol": "H",
+    "valueType": "number",
+    "default": 0.01,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": null
+   },
+   {
+    "id": "i_rated",
+    "name": {
+     "tr": "Anma akımı",
+     "en": "Rated current"
+    },
+    "unit": "A",
+    "unitSymbol": "A",
+    "valueType": "number",
+    "default": 1.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": "düşük değerlerde"
+   },
+   {
+    "id": "tolerance",
+    "name": {
+     "tr": "Tolerans",
+     "en": "Tolerance"
+    },
+    "unit": "%",
+    "unitSymbol": "%",
+    "valueType": "number",
+    "default": 10.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": null
+   }
+  ],
+  "simulation": {
+   "modelRef": null,
+   "deviceHint": "inductor",
+   "status": "not-available"
+  }
+ },
+ "schematic": {
+  "symbolRef": "inductor",
+  "status": "available"
+ },
+ "pcb": {
+  "footprintRef": "ntc.fp.eksenel-10.0x5.0.18660754",
+  "kicadEquivalent": null,
+  "packageName": "Eksenel 10,0x5,0",
+  "footprintVerified": false,
+  "status": "available"
+ },
+ "assets": {
+  "model": "models/ntc.pas.l-axial-0510.glb",
+  "thumbnail": "thumbnails/ntc.pas.l-axial-0510.webp",
+  "metadata": "metadata/ntc.pas.l-axial-0510.json",
+  "blendSource": ""
+ },
+ "materials": [
+  "resistor_green",
+  "band_brown",
+  "band_black",
+  "band_silver",
+  "pin_tin"
+ ],
+ "dynamicMaterials": [],
+ "interactiveParts": [],
+ "attachPoints": [],
+ "extensions": {
+  "source": {
+   "package": "notreda-labs-yeni-bilesenler-0.1.0-20261203",
+   "libraryVersion": "0.1.0",
+   "category": "passive",
+   "subcategory": "inductor",
+   "family": "L-AXIAL-0510",
+   "geometryId": "g6aee10e26920910d",
+   "template": "axial",
+   "technicalVerification": "pending_review"
+  }
+ },
+ "modelStats": {
+  "triangles": 504,
+  "vertices": 354,
+  "meshes": 1,
+  "nodes": 3,
+  "instancedNodes": 0,
+  "materials": 5,
+  "textures": 0,
+  "glbBytes": 16092,
+  "generationSeconds": 0,
+  "exportSeconds": 0,
+  "thumbnailSeconds": 0,
+  "usesGpuInstancing": false,
+  "glbDrawCalls": 5
+ },
+ "capabilities": {
+  "visualModel": "available",
+  "physicalMetadata": "validated",
+  "electricalPins": "requires-validation",
+  "simulationModel": "not-applicable",
+  "schematicSymbol": "available",
+  "pcbFootprint": "available"
+ },
+ "validation": {
+  "status": "validated",
+  "pinMappingSource": "requires-validation",
+  "checks": {
+   "sourceGeometryValidation": {
+    "ok": true,
+    "detail": "automatic geometry validation of the source package"
+   },
+   "anchorPositions": {
+    "ok": true,
+    "detail": "every pin anchor of the GLB within 0.02 mm of the metadata position"
+   },
+   "glbContainer": {
+    "ok": true
+   },
+   "noTextures": {
+    "ok": true
+   }
+  },
+  "validatedAt": "2026-12-02T23:41:07Z",
+  "validatorVersion": "import_expansion 1.0.0"
+ },
+ "notes": {
+  "tr": [
+   "Teknik veriler (pin adları, anma değerleri, ölçüler) atıf yapılan belgelere dayanılarak derlenmiştir; üretici belgesiyle karşılaştırılarak doğrulanmamıştır."
+  ]
+ },
+ "references": [
+  {
+   "title": "Endüktör seri veri sayfaları",
+   "publisher": "çok kaynaklı (ör. Sumida, Bourns, Würth, TDK, Murata)",
+   "url": null,
+   "document": null,
+   "usedFor": [
+    "pinout",
+    "ratings",
+    "package"
+   ],
+   "verification": "engineering-knowledge",
+   "accessed": "",
+   "redistributed": false
+  }
+ ],
+ "provenance": {
+  "geometry": "Bu proje için üretilmiş özgün parametrik model (şablon: axial)",
+  "data": "Belirtilen üretici belgeleri ve standartlardan yapay zekâ destekli derleme",
+  "authoring": "ai_assisted",
+  "generator": "notreda_gen",
+  "sourcePackage": "notreda-labs-yeni-bilesenler-0.1.0-20261203",
+  "license": {
+   "model_3d": "Özgün geometri; üçüncü taraf CAD verisi kullanılmamıştır. Hak sahibi: proje sahibi.",
+   "metadata": "Olgusal teknik veriler; atıf yapılan belgeler yayıncılarına aittir.",
+   "generator": "GPL-3.0-or-later (Blender bpy betikleri)",
+   "trademarks": "Üretici adları ve parça numaraları yalnızca tanımlama amacıyla kullanılır."
+  },
+  "thirdPartyAssets": []
+ }
+}

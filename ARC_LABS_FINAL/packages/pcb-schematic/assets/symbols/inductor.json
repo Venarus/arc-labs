@@ -1,0 +1,96 @@
+{
+  "id": "inductor",
+  "componentDefinitionId": "inductor",
+  "name": {
+    "tr": "Bobin",
+    "en": "Inductor"
+  },
+  "category": "passive",
+  "referencePrefix": "L",
+  "units": [
+    {
+      "name": "",
+      "graphics": [
+        {
+          "type": "arc",
+          "cx": -3.75,
+          "cy": 0,
+          "r": 1.25,
+          "startDeg": 180,
+          "endDeg": 360
+        },
+        {
+          "type": "arc",
+          "cx": -1.25,
+          "cy": 0,
+          "r": 1.25,
+          "startDeg": 180,
+          "endDeg": 360
+        },
+        {
+          "type": "arc",
+          "cx": 1.25,
+          "cy": 0,
+          "r": 1.25,
+          "startDeg": 180,
+          "endDeg": 360
+        },
+        {
+          "type": "arc",
+          "cx": 3.75,
+          "cy": 0,
+          "r": 1.25,
+          "startDeg": 180,
+          "endDeg": 360
+        }
+      ],
+      "pins": [
+        {
+          "id": "1",
+          "name": "1",
+          "number": "1",
+          "x": -7.5,
+          "y": 0,
+          "side": "left",
+          "length": 2.5,
+          "electricalType": "passive",
+          "hideName": true
+        },
+        {
+          "id": "2",
+          "name": "2",
+          "number": "2",
+          "x": 7.5,
+          "y": 0,
+          "side": "right",
+          "length": 2.5,
+          "electricalType": "passive",
+          "hideName": true
+        }
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "id": "inductance",
+      "name": {
+        "tr": "Endüktans",
+        "en": "Inductance"
+      },
+      "type": "number",
+      "unit": "H",
+      "default": 0.0001,
+      "min": 0
+    }
+  ],
+  "defaultValue": "100u",
+  "keywords": [
+    "bobin",
+    "endüktans",
+    "inductor"
+  ],
+  "verification": {
+    "status": "generic",
+    "sources": []
+  }
+}

@@ -1,0 +1,104 @@
+# Arc Labs - Windows packaging (electron-builder).
+#
+#   npm run pack   -> release/win-unpacked/                           unpacked application (runs in place)
+#   npm run dist   -> release/Arc-Labs-Setup-<version>-x64.exe    per-user NSIS installer
+#                     release/Arc-Labs-<version>-x64-portable.zip the unpacked application as an archive
+#
+# Paths are relative to this folder (apps/desktop); the output goes to release/ in the workspace root.
+appId: com.notredalabs.desktop
+productName: Arc Labs
+copyright: Copyright (c) 2026 Arc Labs
+
+directories:
+  output: ../../release
+  buildResources: assets/icons
+
+# Package the Electron runtime that npm already installed instead of downloading it again:
+# packaging then works offline and behind TLS-inspecting security software.
+electronDist: ../../node_modules/electron/dist
+# A locally supplied runtime is copied unchanged; the hook removes Electron's sample
+# application (default_app.asar) and the version marker, as the default download path does.
+afterPack: ./scripts/after-pack.cjs
+
+# Everything the application needs is bundled by Vite into dist/: the shell, the five module
+# packages and their workers. No node_modules are shipped.
+asar: true
+# Texts of the embedded browser engine (context menus, tooltips of native controls) for the two
+# interface languages of the application; the other 53 locale files are not shipped.
+electronLanguages:
+  - tr
+  - en-US
+files:
+  - dist/main/**
+  - dist/preload/**
+  - dist/renderer/**
+  - package.json
+  - "!**/*.map"
+  - "!node_modules/**"
+npmRebuild: false
+
+extraResources:
+  # Example projects shown on the welcome screen (copies of examples/, see scripts/sync-assets.mjs).
+  - from: assets/samples
+    to: samples
+  # The educational circuit library (built by `npm run circuits`, copied by scripts/sync-assets.mjs).
+  - from: assets/circuits
+    to: circuits
+  - from: assets/licenses
+    to: licenses
+  - from: assets/icons/icon.ico
+    to: icons/icon.ico
+  # Runtime assets of the modules: GLB models, thumbnails, component metadata, symbols,
+  # footprints, breadboard connection tables and the example firmware. Served to the renderer
+  # as notreda://app/module-assets/...; loaded on demand, never all at once.
+  - from: ../../assets
+    to: module-assets
+
+win:
+  icon: assets/icons/icon.ico
+  # Name of the archive; the installer has its own name (nsis.artifactName).
+  artifactName: Arc-Labs-${version}-${arch}-portable.${ext}
+  target:
+    - target: nsis
+      arch:
+        - x64
+    - target: zip
+      arch:
+        - x64
+
+nsis:
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  installerLanguages:
+    - tr_TR
+    - en_US
+  shortcutName: Arc Labs
+  artifactName: Arc-Labs-Setup-${version}-${arch}.${ext}
+  # The helper for elevated updates is not needed: the installation is per user and the
+  # application never updates itself.
+  packElevateHelper: false
+
+# .arclabs is the extension projects are saved with; .notreda files of earlier versions open as well.
+fileAssociations:
+  - ext:
+      - arclabs
+      - notreda
+    name: Arc Labs Projesi
+    description: Arc Labs Projesi
+    role: Editor
+    icon: assets/icons/icon.ico
+
+# Hardening of the packaged executable.
+electronFuses:
+  runAsNode: false
+  enableCookieEncryption: false
+  enableNodeOptionsEnvironmentVariable: false
+  enableNodeCliInspectArguments: false
+  enableEmbeddedAsarIntegrityValidation: true
+  onlyLoadAppFromAsar: true
+  loadBrowserProcessSpecificV8Snapshot: false
+  grantFileProtocolExtraPrivileges: false
+
+# No auto-update and no network access: nothing is published or fetched at run time.
+publish: null

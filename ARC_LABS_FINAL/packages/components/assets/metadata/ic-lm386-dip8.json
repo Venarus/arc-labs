@@ -1,0 +1,613 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "ic-lm386-dip8",
+ "typeNumber": 44,
+ "category": "integrated-circuit",
+ "names": {
+  "tr": "LM386 Ses Yükselteci",
+  "en": "LM386 Audio Amplifier"
+ },
+ "description": {
+  "tr": "Düşük gerilimli ses güç yükselteci, 8 bacaklı PDIP. Kazanç 20–200 arasında dış elemanlarla ayarlanır."
+ },
+ "keywords": [
+  "entegre",
+  "ic",
+  "dip",
+  "lm386n-1",
+  "ses",
+  "yükselteç",
+  "audio",
+  "amplifier",
+  "lm386"
+ ],
+ "referenceDesignatorPrefix": "U",
+ "variant": {
+  "manufacturer": "Texas Instruments",
+  "partNumber": "LM386N-1",
+  "package": "PDIP-8 (P)"
+ },
+ "mounting": {
+  "type": "tht",
+  "breadboardCompatible": true,
+  "pinPitchMm": 2.54,
+  "rowSpacingMm": 7.62,
+  "placement": {
+   "hosts": [
+    "breadboard",
+    "pcb"
+   ],
+   "snap": "breadboard-grid",
+   "rotationStepDeg": 90,
+   "straddlesCentreChannel": true,
+   "notesTr": "Orta kanalın üzerine yerleştirilir; ters takılmamalıdır."
+  }
+ },
+ "physical": {
+  "units": "mm",
+  "frame": "right-handed, +Y up, seating plane Y = 0",
+  "boundingBox": {
+   "min": [
+    -4.905,
+    -3.3,
+    -3.935
+   ],
+   "max": [
+    4.905,
+    3.82,
+    3.935
+   ]
+  },
+  "size": {
+   "x": 9.81,
+   "y": 7.12,
+   "z": 7.87
+  },
+  "nominalBody": {
+   "length": 9.81,
+   "width": 6.35,
+   "height": 3.3,
+   "rowSpacing": 7.62,
+   "pitch": 2.54
+  },
+  "dimensionSource": "manufacturer-datasheet",
+  "dimensionVerification": "web-crosscheck"
+ },
+ "pins": [
+  {
+   "id": "p1",
+   "number": "1",
+   "name": "GAIN",
+   "electricalType": "passive",
+   "displayName": {
+    "tr": "Kazanç ayarı 1",
+    "en": "GAIN"
+   },
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "CP__p1__main",
+     "position": [
+      -3.81,
+      0.0,
+      3.81
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "ic-lead",
+     "contact": {
+      "shape": "flat",
+      "sizeMm": [
+       0.46,
+       0.25
+      ],
+      "lengthMm": 3.3
+     }
+    }
+   ]
+  },
+  {
+   "id": "p2",
+   "number": "2",
+   "name": "-INPUT",
+   "electricalType": "analog-in",
+   "displayName": {
+    "tr": "Eviren giriş",
+    "en": "-INPUT"
+   },
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "CP__p2__main",
+     "position": [
+      -1.27,
+      0.0,
+      3.81
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "ic-lead",
+     "contact": {
+      "shape": "flat",
+      "sizeMm": [
+       0.46,
+       0.25
+      ],
+      "lengthMm": 3.3
+     }
+    }
+   ]
+  },
+  {
+   "id": "p3",
+   "number": "3",
+   "name": "+INPUT",
+   "electricalType": "analog-in",
+   "displayName": {
+    "tr": "Evirmeyen giriş",
+    "en": "+INPUT"
+   },
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "CP__p3__main",
+     "position": [
+      1.27,
+      0.0,
+      3.81
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "ic-lead",
+     "contact": {
+      "shape": "flat",
+      "sizeMm": [
+       0.46,
+       0.25
+      ],
+      "lengthMm": 3.3
+     }
+    }
+   ]
+  },
+  {
+   "id": "p4",
+   "number": "4",
+   "name": "GND",
+   "electricalType": "ground",
+   "displayName": {
+    "tr": "Toprak (GND)",
+    "en": "GND"
+   },
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "CP__p4__main",
+     "position": [
+      3.81,
+      0.0,
+      3.81
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "ic-lead",
+     "contact": {
+      "shape": "flat",
+      "sizeMm": [
+       0.46,
+       0.25
+      ],
+      "lengthMm": 3.3
+     }
+    }
+   ]
+  },
+  {
+   "id": "p5",
+   "number": "5",
+   "name": "VOUT",
+   "electricalType": "output",
+   "displayName": {
+    "tr": "Çıkış",
+    "en": "VOUT"
+   },
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "CP__p5__main",
+     "position": [
+      3.81,
+      0.0,
+      -3.81
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "ic-lead",
+     "contact": {
+      "shape": "flat",
+      "sizeMm": [
+       0.46,
+       0.25
+      ],
+      "lengthMm": 3.3
+     }
+    }
+   ]
+  },
+  {
+   "id": "p6",
+   "number": "6",
+   "name": "VS",
+   "electricalType": "power-in",
+   "displayName": {
+    "tr": "Besleme (Vs)",
+    "en": "VS"
+   },
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "CP__p6__main",
+     "position": [
+      1.27,
+      0.0,
+      -3.81
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "ic-lead",
+     "contact": {
+      "shape": "flat",
+      "sizeMm": [
+       0.46,
+       0.25
+      ],
+      "lengthMm": 3.3
+     }
+    }
+   ]
+  },
+  {
+   "id": "p7",
+   "number": "7",
+   "name": "BYPASS",
+   "electricalType": "passive",
+   "displayName": {
+    "tr": "Baypas",
+    "en": "BYPASS"
+   },
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "CP__p7__main",
+     "position": [
+      -1.27,
+      0.0,
+      -3.81
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "ic-lead",
+     "contact": {
+      "shape": "flat",
+      "sizeMm": [
+       0.46,
+       0.25
+      ],
+      "lengthMm": 3.3
+     }
+    }
+   ]
+  },
+  {
+   "id": "p8",
+   "number": "8",
+   "name": "GAIN",
+   "electricalType": "passive",
+   "displayName": {
+    "tr": "Kazanç ayarı 2",
+    "en": "GAIN"
+   },
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "CP__p8__main",
+     "position": [
+      -3.81,
+      0.0,
+      -3.81
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "ic-lead",
+     "contact": {
+      "shape": "flat",
+      "sizeMm": [
+       0.46,
+       0.25
+      ],
+      "lengthMm": 3.3
+     }
+    }
+   ]
+  }
+ ],
+ "internalConnections": [],
+ "electrical": {
+  "parameters": [
+   {
+    "id": "supplyVoltage",
+    "name": {
+     "tr": "Besleme gerilimi",
+     "en": "Supply voltage"
+    },
+    "unit": "V",
+    "unitSymbol": "V",
+    "valueType": "number",
+    "default": 9.0,
+    "min": 4.0,
+    "max": 12.0,
+    "options": null,
+    "kind": "configurable",
+    "source": "generic-default",
+    "editable": true,
+    "noteTr": null
+   },
+   {
+    "id": "supplyVoltageMin",
+    "name": {
+     "tr": "En düşük besleme gerilimi",
+     "en": "Minimum supply voltage"
+    },
+    "unit": "V",
+    "unitSymbol": "V",
+    "valueType": "number",
+    "default": 4.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "rating",
+    "source": "manufacturer-spec",
+    "editable": false,
+    "noteTr": null
+   },
+   {
+    "id": "supplyVoltageMax",
+    "name": {
+     "tr": "En yüksek besleme gerilimi",
+     "en": "Maximum supply voltage"
+    },
+    "unit": "V",
+    "unitSymbol": "V",
+    "valueType": "number",
+    "default": 12.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "rating",
+    "source": "manufacturer-spec",
+    "editable": false,
+    "noteTr": null
+   },
+   {
+    "id": "gain",
+    "name": {
+     "tr": "Gerilim kazancı",
+     "en": "Voltage gain"
+    },
+    "unit": "V/V",
+    "unitSymbol": "V/V",
+    "valueType": "number",
+    "default": 20.0,
+    "min": 20.0,
+    "max": 200.0,
+    "options": null,
+    "kind": "configurable",
+    "source": "generic-default",
+    "editable": true,
+    "noteTr": null
+   },
+   {
+    "id": "outputPower",
+    "name": {
+     "tr": "Çıkış gücü (6 V, 8 Ω, tipik)",
+     "en": "Output power (6 V, 8 Ω, typical)"
+    },
+    "unit": "W",
+    "unitSymbol": "W",
+    "valueType": "number",
+    "default": 0.325,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "generic-default",
+    "editable": false,
+    "noteTr": null
+   }
+  ],
+  "simulation": {
+   "modelRef": "notreda.sim.ic.lm386",
+   "deviceHint": "LM386N-1",
+   "status": "reference-only"
+  }
+ },
+ "schematic": {
+  "symbolRef": "notreda.sym.lm386",
+  "status": "reference-only"
+ },
+ "pcb": {
+  "footprintRef": "notreda.fp.DIP-8_W7.62mm",
+  "kicadEquivalent": "Package_DIP:DIP-8_W7.62mm",
+  "packageName": "PDIP-8 (P)",
+  "footprintVerified": false,
+  "status": "reference-only"
+ },
+ "assets": {
+  "model": "assets/models/ic-lm386-dip8.glb",
+  "thumbnail": "assets/thumbnails/ic-lm386-dip8.png",
+  "metadata": "assets/metadata/ic-lm386-dip8.json",
+  "blendSource": "blender/source/ic-lm386-dip8.blend"
+ },
+ "materials": [
+  "NL_epoxy_black",
+  "NL_ink_laser",
+  "NL_metal_tin",
+  "NL_rubber_black"
+ ],
+ "dynamicMaterials": [],
+ "interactiveParts": [],
+ "attachPoints": [],
+ "extensions": {},
+ "modelStats": {
+  "triangles": 528,
+  "vertices": 718,
+  "meshes": 1,
+  "nodes": 10,
+  "instancedNodes": 0,
+  "materials": 4,
+  "textures": 0,
+  "glbBytes": 28932,
+  "generationSeconds": 0.1578,
+  "exportSeconds": 0.025,
+  "thumbnailSeconds": 2.5864,
+  "usesGpuInstancing": false,
+  "glbVertices": 846,
+  "glbDrawCalls": 4,
+  "worstAnchorDistanceMm": 0.125
+ },
+ "capabilities": {
+  "visualModel": "available",
+  "physicalMetadata": "validated",
+  "electricalPins": "validated",
+  "simulationModel": "reference-only",
+  "schematicSymbol": "reference-only",
+  "pcbFootprint": "reference-only"
+ },
+ "validation": {
+  "status": "validated",
+  "pinMappingSource": "datasheet-read",
+  "checks": {
+   "requiredFields": {
+    "ok": true
+   },
+   "schemaVersion": {
+    "ok": true
+   },
+   "assetPathsPortable": {
+    "ok": true
+   },
+   "assetFilesExist": {
+    "ok": true
+   },
+   "thumbnail": {
+    "ok": true
+   },
+   "thumbnailMetadataFree": {
+    "ok": true
+   },
+   "blendSource": {
+    "ok": true
+   },
+   "pinDefinitions": {
+    "ok": true
+   },
+   "internalConnections": {
+    "ok": true
+   },
+   "electricalParameters": {
+    "ok": true
+   },
+   "materialsKnown": {
+    "ok": true
+   },
+   "glbContainer": {
+    "ok": true
+   },
+   "rootNode": {
+    "ok": true,
+    "detail": "scene roots: ['NL_ROOT__ic-lm386-dip8']"
+   },
+   "noTextures": {
+    "ok": true
+   },
+   "materialsMatch": {
+    "ok": true
+   },
+   "triangleCount": {
+    "ok": true
+   },
+   "unitScaleMetres": {
+    "ok": true,
+    "detail": "largest dimension 9.810 mm"
+   },
+   "boundingBox": {
+    "ok": true
+   },
+   "anchorPositions": {
+    "ok": true
+   },
+   "interactiveAndAttachNodes": {
+    "ok": true
+   },
+   "anchorGeometry": {
+    "ok": true
+   }
+  },
+  "validatedAt": "2026-12-10T06:24:15Z",
+  "validatorVersion": "1.0.0"
+ },
+ "notes": {
+  "tr": [
+   "Pin 1, çentiğin solundaki noktalı köşededir; numaralandırma üstten bakışta saat yönünün tersinedir. Entegre, breadboard'un orta kanalı üzerine iki sıra bacak ayrı taraflarda kalacak şekilde takılır."
+  ]
+ },
+ "references": [
+  {
+   "title": "LM386 Low Voltage Audio Power Amplifier (SNAS545)",
+   "publisher": "Texas Instruments",
+   "url": "https://www.ti.com/lit/ds/symlink/lm386.pdf",
+   "document": null,
+   "usedFor": [
+    "pinout",
+    "ratings",
+    "package"
+   ],
+   "verification": "datasheet-read",
+   "accessed": "2026-12-02",
+   "redistributed": false
+  }
+ ],
+ "provenance": {
+  "geometry": "original-procedural",
+  "generator": "nlgen 1.0.0",
+  "template": "ic_packages.dip",
+  "blenderVersion": "5.3.0",
+  "generatedAt": "2026-12-02T13:13:33Z",
+  "thirdPartyAssets": [],
+  "license": "unassigned - pending NOTREDA Labs licensing decision"
+ }
+}

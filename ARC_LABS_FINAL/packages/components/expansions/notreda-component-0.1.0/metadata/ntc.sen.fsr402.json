@@ -1,0 +1,335 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "ntc.sen.fsr402",
+ "typeNumber": 2617,
+ "category": "sensor-module",
+ "classification": {
+  "contractCategory": "sensors",
+  "group": {
+   "id": "force-sensors",
+   "names": {
+    "tr": "Kuvvet Sensörleri",
+    "en": "Force Sensors"
+   }
+  }
+ },
+ "names": {
+  "tr": "FSR 402 kuvvete duyarlı direnç (12,7 mm algılama alanı)",
+  "en": "FSR 402 force-sensing resistor (12.7 mm active area)"
+ },
+ "description": {
+  "tr": "FSR 402 kuvvete duyarlı direnç (12,7 mm algılama alanı). Kılıf/yapı: Esnek film sensör, lehim uçlu. Başlıca değerler: Kuvvet algılama aralığı (en az) 0,2 N; Kuvvet algılama aralığı (en çok) 20 N; Anma gücü 1 mW (en çok akım 1 mA/cm²).",
+  "en": "FSR 402 force-sensing resistor (12.7 mm active area). Package: FSR 402, solder tabs. Key values: Force sensing range (min) 0,2 N; Force sensing range (max) 20 N; Rated power 1 mW."
+ },
+ "keywords": [
+  "30-81794",
+  "fsr402",
+  "fsr 402, solder tabs",
+  "interlink electronics",
+  "force",
+  "kuvvet sensörleri"
+ ],
+ "referenceDesignatorPrefix": "U",
+ "variant": {
+  "package": "FSR 402, solder tabs",
+  "manufacturer": "Interlink Electronics",
+  "partNumber": "30-81794"
+ },
+ "mounting": {
+  "type": "free",
+  "breadboardCompatible": false,
+  "pinPitchMm": null,
+  "rowSpacingMm": null,
+  "placement": {
+   "hosts": [
+    "bench"
+   ],
+   "snap": "none",
+   "rotationStepDeg": 90,
+   "straddlesCentreChannel": false,
+   "insertion": "downward-plugs",
+   "notesTr": null
+  }
+ },
+ "physical": {
+  "units": "mm",
+  "frame": "right-handed, +Y up, seating plane Y = 0",
+  "boundingBox": {
+   "min": [
+    -9.15,
+    0.0,
+    -9.15
+   ],
+   "max": [
+    9.15,
+    0.48,
+    49.0
+   ]
+  },
+  "size": {
+   "x": 18.3,
+   "y": 0.48,
+   "z": 58.15
+  },
+  "nominalBody": {
+   "diameter": 18.3,
+   "length": 56.3,
+   "height": 0.46
+  },
+  "dimensionSource": "nominal değerler; kaynak: üretici belgesi",
+  "dimensionVerification": "nominal-generic"
+ },
+ "pins": [
+  {
+   "id": "p1",
+   "number": "1",
+   "name": "1",
+   "displayName": {
+    "tr": "1",
+    "en": "1"
+   },
+   "electricalType": "passive",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_000_1",
+     "position": [
+      -1.27,
+      0.0,
+      46.5
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "smd-pad",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [
+       5.0,
+       0.9
+      ],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p2",
+   "number": "2",
+   "name": "2",
+   "displayName": {
+    "tr": "2",
+    "en": "2"
+   },
+   "electricalType": "passive",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_001_2",
+     "position": [
+      1.27,
+      0.0,
+      46.5
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "smd-pad",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [
+       5.0,
+       0.9
+      ],
+      "lengthMm": null
+     }
+    }
+   ]
+  }
+ ],
+ "internalConnections": [],
+ "electrical": {
+  "parameters": [
+   {
+    "id": "force_min",
+    "name": {
+     "tr": "Kuvvet algılama aralığı (en az)",
+     "en": "Force sensing range (min)"
+    },
+    "unit": "N",
+    "unitSymbol": "N",
+    "valueType": "number",
+    "default": 0.2,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "rating",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": null
+   },
+   {
+    "id": "force_max",
+    "name": {
+     "tr": "Kuvvet algılama aralığı (en çok)",
+     "en": "Force sensing range (max)"
+    },
+    "unit": "N",
+    "unitSymbol": "N",
+    "valueType": "number",
+    "default": 20.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "rating",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": null
+   },
+   {
+    "id": "p_rated",
+    "name": {
+     "tr": "Anma gücü",
+     "en": "Rated power"
+    },
+    "unit": "W",
+    "unitSymbol": "W",
+    "valueType": "number",
+    "default": 0.001,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": "en çok akım 1 mA/cm²"
+   }
+  ],
+  "simulation": {
+   "modelRef": null,
+   "deviceHint": null,
+   "status": "not-available"
+  }
+ },
+ "schematic": {
+  "symbolRef": null,
+  "status": "generated-block"
+ },
+ "pcb": {
+  "footprintRef": "ntc.fp.fsr-402.-solder-tabs.4c50527f",
+  "kicadEquivalent": null,
+  "packageName": "FSR 402, solder tabs",
+  "footprintVerified": false,
+  "status": "available"
+ },
+ "assets": {
+  "model": "models/ntc.sen.fsr402.glb",
+  "thumbnail": "thumbnails/ntc.sen.fsr402.webp",
+  "metadata": "metadata/ntc.sen.fsr402.json",
+  "blendSource": ""
+ },
+ "materials": [
+  "plastic_dark",
+  "metal_dark",
+  "pin_tin"
+ ],
+ "dynamicMaterials": [],
+ "interactiveParts": [],
+ "attachPoints": [],
+ "extensions": {
+  "source": {
+   "package": "notreda-labs-yeni-bilesenler-0.1.0-20261203",
+   "libraryVersion": "0.1.0",
+   "category": "sensor_module",
+   "subcategory": "force",
+   "family": "FSR402",
+   "geometryId": "gcb37abdc4b92ac9a",
+   "template": "assembly",
+   "technicalVerification": "pending_review"
+  }
+ },
+ "modelStats": {
+  "triangles": 166,
+  "vertices": 208,
+  "meshes": 1,
+  "nodes": 3,
+  "instancedNodes": 0,
+  "materials": 3,
+  "textures": 0,
+  "glbBytes": 9176,
+  "generationSeconds": 0,
+  "exportSeconds": 0,
+  "thumbnailSeconds": 0,
+  "usesGpuInstancing": false,
+  "glbDrawCalls": 3
+ },
+ "capabilities": {
+  "visualModel": "available",
+  "physicalMetadata": "validated",
+  "electricalPins": "requires-validation",
+  "simulationModel": "not-applicable",
+  "schematicSymbol": "not-available",
+  "pcbFootprint": "available"
+ },
+ "validation": {
+  "status": "validated",
+  "pinMappingSource": "requires-validation",
+  "checks": {
+   "sourceGeometryValidation": {
+    "ok": true,
+    "detail": "automatic geometry validation of the source package"
+   },
+   "anchorPositions": {
+    "ok": true,
+    "detail": "every pin anchor of the GLB within 0.02 mm of the metadata position"
+   },
+   "glbContainer": {
+    "ok": true
+   },
+   "noTextures": {
+    "ok": true
+   }
+  },
+  "validatedAt": "2026-12-02T23:44:20Z",
+  "validatorVersion": "import_expansion 1.0.0"
+ },
+ "notes": {
+  "tr": [
+   "Teknik veriler (pin adları, anma değerleri, ölçüler) atıf yapılan belgelere dayanılarak derlenmiştir; üretici belgesiyle karşılaştırılarak doğrulanmamıştır."
+  ]
+ },
+ "references": [
+  {
+   "title": "FSR 400 Series Data Sheet",
+   "publisher": "Interlink Electronics",
+   "url": null,
+   "document": null,
+   "usedFor": [
+    "pinout",
+    "ratings",
+    "package"
+   ],
+   "verification": "engineering-knowledge",
+   "accessed": "",
+   "redistributed": false
+  }
+ ],
+ "provenance": {
+  "geometry": "Bu proje için üretilmiş özgün parametrik model (şablon: assembly)",
+  "data": "Belirtilen üretici belgeleri ve standartlardan yapay zekâ destekli derleme",
+  "authoring": "ai_assisted",
+  "generator": "notreda_gen",
+  "sourcePackage": "notreda-labs-yeni-bilesenler-0.1.0-20261203",
+  "license": {
+   "model_3d": "Özgün geometri; üçüncü taraf CAD verisi kullanılmamıştır. Hak sahibi: proje sahibi.",
+   "metadata": "Olgusal teknik veriler; atıf yapılan belgeler yayıncılarına aittir.",
+   "generator": "GPL-3.0-or-later (Blender bpy betikleri)",
+   "trademarks": "Üretici adları ve parça numaraları yalnızca tanımlama amacıyla kullanılır."
+  },
+  "thirdPartyAssets": []
+ }
+}

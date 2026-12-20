@@ -1,0 +1,94 @@
+ARC LABS - CALISMA NOTU
+Tarih: 13 Aralik 2026
+Surum: 0.12.0 (Windows x64, imzasiz on surum)
+
+Guncel kurulum ve tasinabilir paket (Git LFS):
+ - ARC_LABS_FINAL/release/Arc-Labs-Setup-0.12.0-x64.exe
+ - ARC_LABS_FINAL/release/Arc-Labs-0.12.0-x64-portable.zip
+ - SHA-256: ARC_LABS_FINAL/release/SHA256SUMS.txt
+
+Bu surumde: 226 egitim devresi, simule edilebilen 1.168 bilesen,
+35 dogrudan kullanilabilen 3D bilesen, Karti Sigdir ve otomatik yonlendirme duzeltmeleri.
+2.376 otomatik test gecti. Kurulumun icerigi dogrulandi; kurucu calistirilmadi.
+Ayrintilar ve kalan sinirlar: ARC_LABS_FINAL/SISTEM_IYILESTIRME_RAPORU.md
+
+ONCEKI SURUM NOTU (0.11.1, arsiv)
+==================================
+ARC LABS - CALISMA NOTU
+Tarih: 11 Aralik 2026
+Konu: "Kablolar birbirine giriyor" hatasi (surum 0.11.1)
+
+1. NE YAPILDI
+-------------
+Hata: 3D tezgahta ayni yone giden iki atlama kablosu neredeyse ayni yolu izliyor, uzun bir
+bolumde ic ice ciziliyor ve bir kablo digerinin banana fisinin icinden gecebiliyordu. Neden:
+kablolar yalnizca bilesen govdelerinden kaciniyor, birbirlerini hic hesaba katmiyordu.
+
+Duzeltme:
+ - Yeni dosya: ARC_LABS_FINAL/packages/engine3d/src/wires/wireSeparation.ts
+   Sonra cekilen kablo, once cekilen kablolara ve butun fis govdelerine (banana fis, atlama
+   kablosu basligi) yol verir: yan yana gidenler yan yana yatar, kesisenlerde sonra cekilen
+   digerinin ustunden asar (tezgaha gomulmez), fislerin cevresinden dolanir.
+ - Degisen dosya: ARC_LABS_FINAL/packages/engine3d/src/wires/WireSceneManager.ts
+   Kablolar cekilme sirasiyla islenir; bir kablo degisince yalnizca ona yol verenler ve ona
+   degenler yeniden cizilir. Hicbir kabloya degmeyen kablonun cizimi eskisiyle birebir aynidir.
+ - Yalnizca cizimdir: kablolarin yolu elektriksel baglantiyi degistirmez (testler aglarin
+   degismedigini de denetler).
+
+Yeni testler:
+ - ARC_LABS_FINAL/packages/engine3d/tests/wires/separation.test.ts (8 test)
+ - ARC_LABS_FINAL/tests/integration/wire-separation.test.ts (3 test, gercek modellerle)
+   Iki multimetre modeli, breadboard'un 10 konumu, 6 uc cifti = 120 kablo cifti:
+   duzeltmeden once 39'u ic iceydi (en kotu 1,39 mm, yani tam kablo kalinligi);
+   duzeltmeden sonra hicbiri ortusmuyor, hicbiri digerinin fisine girmiyor.
+
+Calistirilan testler (hepsi gercekten calistirildi):
+ - Birim + entegrasyon: 1.918 gecti, 0 hata
+ - Uctan uca (gercek uygulama): 120 gecti, 0 hata
+ - Toplam: 2.038 gecti, 0 hata (TEST_REPORT.md); dogruluk karsilastirmasi 200/200
+ - Paket dogrulamasi (npm run verify:release): kurulum programi ve tasinabilir arsiv dogrulandi
+
+Surum 0.11.0 -> 0.11.1 yapildi ve yeni paketler uretildi:
+ - ARC_LABS_FINAL/release/Arc-Labs-Setup-0.11.1-x64.exe
+   SHA-256 aa787278dbe3a72d1822759106a4c977a26ba21af8c9c8077b3b500c38c4ac91
+ - ARC_LABS_FINAL/release/Arc-Labs-0.11.1-x64-portable.zip
+   SHA-256 1e874bdb6390551cfd8688c03175291adfb8ca53f370c8298116c9763bfa754c
+ - Kopya: D:\ArcLabs\arclabs-0.11.1.exe
+
+Belgeler guncellendi: RELEASE_NOTES.md (0.11.1 bolumu), KNOWN_LIMITATIONS.md (bolum 6),
+README.md, ARCHITECTURE.md, docs/KULLANIM_KILAVUZU.md, docs/GELISTIRICI_KILAVUZU.md,
+TEST_REPORT.md, ACCURACY_REPORT.md.
+
+2. BEDELI (olculdu, gizlenmedi)
+-------------------------------
+Kablo yeniden cizimi artik komsu kablolara da bakiyor; cok kablolu sahnelerde yavasladi.
+Motor mantigi olcumu (goruntu olmadan, bu bilgisayarda), 0.11.0 -> 0.11.1:
+    50 bilesen /  59 kablo: ilk kare 23 -> 40 ms, bir kartin tasinmasi 8 -> 40 ms
+   100 bilesen / 118 kablo: ilk kare 14 -> 66 ms, bir kartin tasinmasi 10 -> 58 ms
+   500 bilesen / 572 kablo: ilk kare 130 -> 162 ms, bir kartin tasinmasi 11 -> 56 ms
+Kucuk ve orta sahnelerde fark hissedilmez; yuzlerce kablolu sahnede kart suruklemek
+eskisinden agirdir.
+
+3. NEREDE DURULDU / NELER KALDI
+-------------------------------
+ a) "npm run bench" (goruntulu performans olcumu, FPS) kullanici istegiyle YARIDA KESILDI.
+    PERFORMANCE_REPORT.md icindeki FPS / goruntu olcumleri hala 0.11.0'dan kalmadir; yalnizca
+    yukaridaki mantik olcumu yenidir. Yapilacak: uygulama kapaliyken
+    ARC_LABS_FINAL klasorunde "npm run bench", sonra "npm run reports".
+ b) Kullanicinin ekran goruntusundeki sahne uygulamada elle acilip gozle KONTROL EDILMEDI.
+    Dogrulama olcumle (kablo eksenleri arasi mesafe) ve otomatik testlerle yapildi.
+ c) Bilgisayarda kurulu uygulama hala eski surumdur. Duzeltmeyi gormek icin
+    D:\ArcLabs\arclabs-0.11.1.exe calistirilip kurulmalidir (once acik Arc Labs kapatilir).
+    Kurulum programi calistirilarak denenmedi (icerigi dogrulandi).
+ d) Yuzlerce kablolu sahnelerde hiz iyilestirmesi yapilabilir (bkz. bolum 2).
+ e) Bilinen sinirlar (KNOWN_LIMITATIONS.md bolum 6): fisten cikan ilk ~5 mm sabittir, ayni
+    bacaga takili kablolar orada ust uste gorunebilir; cok sik demetlerde kucuk ortusmeler
+    kalabilir; citcit baslik ve klips uclari engel sayilmaz; oncelik cekilme sirasidir.
+ f) GitHub'daki ESKI commit'lerde yazar adi hala "Vector (yerel calisma)" gorunur. Yeni
+    commit'ler "Arc Labs" adiyla atiliyor. Eskilerin adini degistirmek gecmisi yeniden yazip
+    zorla gondermeyi (force push) gerektirir; onay beklenmektedir.
+
+4. GITHUB
+---------
+Depo: https://github.com/Vladislaus35/Arc-Labs (gizli), dal: main.
+Bu calisma "Arc Labs" yazar adiyla commit edilip gonderildi (kurulum dosyalari Git LFS ile).

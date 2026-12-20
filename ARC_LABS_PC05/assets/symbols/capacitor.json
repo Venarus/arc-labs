@@ -1,0 +1,79 @@
+{
+  "id": "capacitor",
+  "componentDefinitionId": "capacitor",
+  "name": {
+    "tr": "Kondansatör",
+    "en": "Capacitor"
+  },
+  "category": "passive",
+  "referencePrefix": "C",
+  "units": [
+    {
+      "name": "",
+      "graphics": [
+        {
+          "type": "line",
+          "x1": -0.6,
+          "y1": -3,
+          "x2": -0.6,
+          "y2": 3
+        },
+        {
+          "type": "line",
+          "x1": 0.6,
+          "y1": -3,
+          "x2": 0.6,
+          "y2": 3
+        }
+      ],
+      "pins": [
+        {
+          "id": "1",
+          "name": "1",
+          "number": "1",
+          "x": -5,
+          "y": 0,
+          "side": "left",
+          "length": 4.4,
+          "electricalType": "passive",
+          "hideName": true
+        },
+        {
+          "id": "2",
+          "name": "2",
+          "number": "2",
+          "x": 5,
+          "y": 0,
+          "side": "right",
+          "length": 4.4,
+          "electricalType": "passive",
+          "hideName": true
+        }
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "id": "capacitance",
+      "name": {
+        "tr": "Kapasite",
+        "en": "Capacitance"
+      },
+      "type": "number",
+      "unit": "F",
+      "default": 1e-7,
+      "min": 0
+    }
+  ],
+  "defaultValue": "100n",
+  "keywords": [
+    "kondansatör",
+    "kapasitör",
+    "capacitor",
+    "seramik"
+  ],
+  "verification": {
+    "status": "generic",
+    "sources": []
+  }
+}

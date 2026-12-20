@@ -1,0 +1,439 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "ntc.dsc.mj2955.to-3",
+ "typeNumber": 2073,
+ "category": "discrete",
+ "classification": {
+  "contractCategory": "transistors",
+  "group": {
+   "id": "bipolar-transistors",
+   "names": {
+    "tr": "BJT Transistörler",
+    "en": "Bipolar Transistors"
+   }
+  }
+ },
+ "names": {
+  "tr": "MJ2955 PNP güç transistörü",
+  "en": "MJ2955 PNP power transistor"
+ },
+ "description": {
+  "tr": "MJ2955 PNP güç transistörü. Kılıf/yapı: 2 bacak + gövde bağlantılı TO-3 metal güç kılıfı. Başlıca değerler: Kollektör-emiter gerilimi VCEO 60 V; Kollektör akımı IC 15 A; Toplam güç kaybı 115 W; DC akım kazancı hFE (en az) 20 hFE; Geçiş frekansı fT 2,5 MHz.",
+  "en": "MJ2955 PNP power transistor. Package: TO-3. Key values: Collector-emitter voltage VCEO 60 V; Collector current IC 15 A; Total power dissipation 115 W; DC current gain hFE (min) 20 hFE; Transition frequency fT 2,5 MHz."
+ },
+ "keywords": [
+  "mj2955",
+  "to-3",
+  "onsemi",
+  "bjt",
+  "bjt transistörler"
+ ],
+ "referenceDesignatorPrefix": "Q",
+ "variant": {
+  "package": "TO-3",
+  "manufacturer": "onsemi",
+  "partNumber": "MJ2955"
+ },
+ "mounting": {
+  "type": "tht",
+  "breadboardCompatible": false,
+  "pinPitchMm": 10.92,
+  "rowSpacingMm": null,
+  "placement": {
+   "hosts": [
+    "pcb"
+   ],
+   "snap": "none",
+   "rotationStepDeg": 90,
+   "straddlesCentreChannel": false,
+   "insertion": "downward-plugs",
+   "notesTr": null
+  }
+ },
+ "physical": {
+  "units": "mm",
+  "frame": "right-handed, +Y up, seating plane Y = 0",
+  "boundingBox": {
+   "min": [
+    -19.475,
+    -9.0,
+    -13.35
+   ],
+   "max": [
+    19.475,
+    8.72,
+    13.35
+   ]
+  },
+  "size": {
+   "x": 38.95,
+   "y": 17.72,
+   "z": 26.7
+  },
+  "nominalBody": {
+   "length": 39.4,
+   "width": 26.7,
+   "height": 8.7
+  },
+  "dimensionSource": "nominal değerler; kaynak: JEDEC TO-204AA (TO-3)",
+  "dimensionVerification": "nominal-generic"
+ },
+ "pins": [
+  {
+   "id": "p1",
+   "number": "1",
+   "name": "B",
+   "displayName": {
+    "tr": "B",
+    "en": "B"
+   },
+   "electricalType": "passive",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_000_1",
+     "position": [
+      1.8,
+      0.0,
+      -5.46
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "tht-lead",
+     "contact": {
+      "shape": "round",
+      "sizeMm": [
+       1.0,
+       0.952
+      ],
+      "lengthMm": 9.0
+     },
+     "anchorOffsetMm": [
+      0.0,
+      9.0,
+      0.0
+     ]
+    }
+   ],
+   "noteTr": "Baz"
+  },
+  {
+   "id": "p2",
+   "number": "2",
+   "name": "E",
+   "displayName": {
+    "tr": "E",
+    "en": "E"
+   },
+   "electricalType": "passive",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_001_2",
+     "position": [
+      1.8,
+      0.0,
+      5.46
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "tht-lead",
+     "contact": {
+      "shape": "round",
+      "sizeMm": [
+       1.0,
+       0.952
+      ],
+      "lengthMm": 9.0
+     },
+     "anchorOffsetMm": [
+      0.0,
+      9.0,
+      0.0
+     ]
+    }
+   ],
+   "noteTr": "Emiter"
+  },
+  {
+   "id": "pcase",
+   "number": "CASE",
+   "name": "C",
+   "displayName": {
+    "tr": "C",
+    "en": "C"
+   },
+   "electricalType": "passive",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_002_CASE",
+     "position": [
+      -15.075,
+      0.0,
+      0.0
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "mounting-tab",
+     "contact": {
+      "shape": "round",
+      "sizeMm": [
+       4.0,
+       3.9
+      ],
+      "lengthMm": null
+     }
+    }
+   ],
+   "noteTr": "Kollektör (metal gövde)"
+  }
+ ],
+ "internalConnections": [],
+ "electrical": {
+  "parameters": [
+   {
+    "id": "vceo",
+    "name": {
+     "tr": "Kollektör-emiter gerilimi VCEO",
+     "en": "Collector-emitter voltage VCEO"
+    },
+    "unit": "V",
+    "unitSymbol": "V",
+    "valueType": "number",
+    "default": 60.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": null
+   },
+   {
+    "id": "ic_max",
+    "name": {
+     "tr": "Kollektör akımı IC",
+     "en": "Collector current IC"
+    },
+    "unit": "A",
+    "unitSymbol": "A",
+    "valueType": "number",
+    "default": 15.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": null
+   },
+   {
+    "id": "ptot",
+    "name": {
+     "tr": "Toplam güç kaybı",
+     "en": "Total power dissipation"
+    },
+    "unit": "W",
+    "unitSymbol": "W",
+    "valueType": "number",
+    "default": 115.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": null
+   },
+   {
+    "id": "hfe_min",
+    "name": {
+     "tr": "DC akım kazancı hFE (en az)",
+     "en": "DC current gain hFE (min)"
+    },
+    "unit": null,
+    "unitSymbol": "",
+    "valueType": "number",
+    "default": 20.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": null
+   },
+   {
+    "id": "ft",
+    "name": {
+     "tr": "Geçiş frekansı fT",
+     "en": "Transition frequency fT"
+    },
+    "unit": "Hz",
+    "unitSymbol": "Hz",
+    "valueType": "number",
+    "default": 2500000.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "rating",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": null
+   }
+  ],
+  "simulation": {
+   "modelRef": null,
+   "deviceHint": "bjt_pnp",
+   "status": "not-available"
+  }
+ },
+ "schematic": {
+  "symbolRef": "bjt_pnp",
+  "status": "available"
+ },
+ "pcb": {
+  "footprintRef": "ntc.fp.to-3.1aa14579",
+  "kicadEquivalent": null,
+  "packageName": "TO-3",
+  "footprintVerified": false,
+  "status": "available"
+ },
+ "assets": {
+  "model": "models/ntc.dsc.mj2955.to-3.glb",
+  "thumbnail": "thumbnails/ntc.dsc.mj2955.to-3.webp",
+  "metadata": "metadata/ntc.dsc.mj2955.to-3.json",
+  "blendSource": ""
+ },
+ "materials": [
+  "metal_can",
+  "hole_dark",
+  "pin_tin",
+  "marking_dark"
+ ],
+ "dynamicMaterials": [],
+ "interactiveParts": [],
+ "attachPoints": [],
+ "extensions": {
+  "source": {
+   "package": "notreda-labs-yeni-bilesenler-0.1.0-20261203",
+   "libraryVersion": "0.1.0",
+   "category": "discrete",
+   "subcategory": "bjt",
+   "family": "MJ2955",
+   "geometryId": "gaff06e6e20a582f9",
+   "template": "to3",
+   "technicalVerification": "pending_review"
+  },
+  "deviceType": {
+   "class": "bjt",
+   "polarity": "PNP",
+   "darlington": false
+  },
+  "marking": [
+   "MJ2955"
+  ]
+ },
+ "modelStats": {
+  "triangles": 478,
+  "vertices": 573,
+  "meshes": 1,
+  "nodes": 4,
+  "instancedNodes": 0,
+  "materials": 4,
+  "textures": 0,
+  "glbBytes": 20908,
+  "generationSeconds": 0,
+  "exportSeconds": 0,
+  "thumbnailSeconds": 0,
+  "usesGpuInstancing": false,
+  "glbDrawCalls": 4
+ },
+ "capabilities": {
+  "visualModel": "available",
+  "physicalMetadata": "validated",
+  "electricalPins": "requires-validation",
+  "simulationModel": "not-applicable",
+  "schematicSymbol": "available",
+  "pcbFootprint": "available"
+ },
+ "validation": {
+  "status": "validated",
+  "pinMappingSource": "requires-validation",
+  "checks": {
+   "sourceGeometryValidation": {
+    "ok": true,
+    "detail": "automatic geometry validation of the source package"
+   },
+   "anchorPositions": {
+    "ok": true,
+    "detail": "every pin anchor of the GLB within 0.02 mm of the metadata position"
+   },
+   "glbContainer": {
+    "ok": true
+   },
+   "noTextures": {
+    "ok": true
+   }
+  },
+  "validatedAt": "2026-12-02T23:43:31Z",
+  "validatorVersion": "import_expansion 1.0.0"
+ },
+ "notes": {
+  "tr": [
+   "Teknik veriler (pin adları, anma değerleri, ölçüler) atıf yapılan belgelere dayanılarak derlenmiştir; üretici belgesiyle karşılaştırılarak doğrulanmamıştır."
+  ]
+ },
+ "references": [
+  {
+   "title": "MJ2955 data sheet",
+   "publisher": "onsemi",
+   "url": null,
+   "document": null,
+   "usedFor": [
+    "pinout",
+    "ratings",
+    "package"
+   ],
+   "verification": "engineering-knowledge",
+   "accessed": "",
+   "redistributed": false
+  },
+  {
+   "title": "JEDEC TO-204AA",
+   "publisher": "JEDEC",
+   "url": null,
+   "document": "JEDEC TO-204AA",
+   "usedFor": [
+    "package"
+   ],
+   "verification": "engineering-knowledge",
+   "accessed": "",
+   "redistributed": false
+  }
+ ],
+ "provenance": {
+  "geometry": "Bu proje için üretilmiş özgün parametrik model (şablon: to3)",
+  "data": "Belirtilen üretici belgeleri ve standartlardan yapay zekâ destekli derleme",
+  "authoring": "ai_assisted",
+  "generator": "notreda_gen",
+  "sourcePackage": "notreda-labs-yeni-bilesenler-0.1.0-20261203",
+  "license": {
+   "model_3d": "Özgün geometri; üçüncü taraf CAD verisi kullanılmamıştır. Hak sahibi: proje sahibi.",
+   "metadata": "Olgusal teknik veriler; atıf yapılan belgeler yayıncılarına aittir.",
+   "generator": "GPL-3.0-or-later (Blender bpy betikleri)",
+   "trademarks": "Üretici adları ve parça numaraları yalnızca tanımlama amacıyla kullanılır."
+  },
+  "thirdPartyAssets": []
+ }
+}

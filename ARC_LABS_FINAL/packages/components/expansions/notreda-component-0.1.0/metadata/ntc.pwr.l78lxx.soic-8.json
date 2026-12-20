@@ -1,0 +1,595 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "ntc.pwr.l78lxx.soic-8",
+ "typeNumber": 2520,
+ "category": "power",
+ "classification": {
+  "contractCategory": "integrated-circuits",
+  "group": {
+   "id": "linear-regulators",
+   "names": {
+    "tr": "Doğrusal Regülatörler",
+    "en": "Linear Regulators"
+   }
+  }
+ },
+ "names": {
+  "tr": "L78Lxx serisi pozitif sabit gerilim regülatörü (100 mA), SO-8",
+  "en": "L78Lxx series positive fixed voltage regulator (100 mA), SO-8"
+ },
+ "description": {
+  "tr": "L78Lxx serisi pozitif sabit gerilim regülatörü (100 mA), SO-8. Kılıf/yapı: 8 bacaklı yüzey montaj SOIC kılıf, 1,27 mm bacak aralığı, 3,9 mm gövde genişliği. Başlıca değerler: Çıkış akımı (en çok) 100 mA; Giriş gerilimi (en çok) 30 V; Çıkış gerilimi 5 V (L78L05; seri 3,3–24 V).",
+  "en": "L78Lxx series positive fixed voltage regulator (100 mA), SO-8. Package: SOIC-8. Key values: Output current (max) 100 mA; Input voltage (max) 30 V; Output voltage 5 V."
+ },
+ "keywords": [
+  "l78lxx",
+  "soic-8",
+  "stmicroelectronics",
+  "linear regulator",
+  "doğrusal regülatörler",
+  "l78l33",
+  "l78l05",
+  "l78l06",
+  "l78l08",
+  "l78l09",
+  "l78l12",
+  "l78l15",
+  "l78l18",
+  "l78l24"
+ ],
+ "referenceDesignatorPrefix": "U",
+ "variant": {
+  "package": "SOIC-8",
+  "manufacturer": "STMicroelectronics",
+  "partNumber": "L78Lxx"
+ },
+ "mounting": {
+  "type": "smd",
+  "breadboardCompatible": false,
+  "pinPitchMm": null,
+  "rowSpacingMm": null,
+  "placement": {
+   "hosts": [
+    "pcb"
+   ],
+   "snap": "none",
+   "rotationStepDeg": 90,
+   "straddlesCentreChannel": false,
+   "insertion": "downward-plugs",
+   "notesTr": null
+  }
+ },
+ "physical": {
+  "units": "mm",
+  "frame": "right-handed, +Y up, seating plane Y = 0",
+  "boundingBox": {
+   "min": [
+    -3.0,
+    0.0,
+    -2.45
+   ],
+   "max": [
+    3.0,
+    1.67,
+    2.45
+   ]
+  },
+  "size": {
+   "x": 6.0,
+   "y": 1.67,
+   "z": 4.9
+  },
+  "nominalBody": {
+   "length": 4.9,
+   "width": 3.9,
+   "height": 1.75
+  },
+  "dimensionSource": "nominal değerler; kaynak: JEDEC MS-012 (SOIC, 3.9 mm gövde)",
+  "dimensionVerification": "nominal-generic"
+ },
+ "pins": [
+  {
+   "id": "p1",
+   "number": "1",
+   "name": "OUTPUT",
+   "displayName": {
+    "tr": "OUTPUT",
+    "en": "OUTPUT"
+   },
+   "electricalType": "power-out",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_000_1",
+     "position": [
+      -2.685,
+      0.0,
+      -1.905
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "smd-pad",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [
+       0.702,
+       0.41
+      ],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p2",
+   "number": "2",
+   "name": "GND_2",
+   "displayName": {
+    "tr": "GND_2",
+    "en": "GND_2"
+   },
+   "electricalType": "ground",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_001_2",
+     "position": [
+      -2.685,
+      0.0,
+      -0.635
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "smd-pad",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [
+       0.702,
+       0.41
+      ],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p3",
+   "number": "3",
+   "name": "GND_3",
+   "displayName": {
+    "tr": "GND_3",
+    "en": "GND_3"
+   },
+   "electricalType": "ground",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_002_3",
+     "position": [
+      -2.685,
+      0.0,
+      0.635
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "smd-pad",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [
+       0.702,
+       0.41
+      ],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p4",
+   "number": "4",
+   "name": "NC_4",
+   "displayName": {
+    "tr": "NC_4",
+    "en": "NC_4"
+   },
+   "electricalType": "no-connect",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_003_4",
+     "position": [
+      -2.685,
+      0.0,
+      1.905
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "smd-pad",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [
+       0.702,
+       0.41
+      ],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p5",
+   "number": "5",
+   "name": "NC_5",
+   "displayName": {
+    "tr": "NC_5",
+    "en": "NC_5"
+   },
+   "electricalType": "no-connect",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_007_5",
+     "position": [
+      2.685,
+      0.0,
+      1.905
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "smd-pad",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [
+       0.702,
+       0.41
+      ],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p6",
+   "number": "6",
+   "name": "GND_6",
+   "displayName": {
+    "tr": "GND_6",
+    "en": "GND_6"
+   },
+   "electricalType": "ground",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_006_6",
+     "position": [
+      2.685,
+      0.0,
+      0.635
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "smd-pad",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [
+       0.702,
+       0.41
+      ],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p7",
+   "number": "7",
+   "name": "GND_7",
+   "displayName": {
+    "tr": "GND_7",
+    "en": "GND_7"
+   },
+   "electricalType": "ground",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_005_7",
+     "position": [
+      2.685,
+      0.0,
+      -0.635
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "smd-pad",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [
+       0.702,
+       0.41
+      ],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p8",
+   "number": "8",
+   "name": "INPUT",
+   "displayName": {
+    "tr": "INPUT",
+    "en": "INPUT"
+   },
+   "electricalType": "power-in",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_004_8",
+     "position": [
+      2.685,
+      0.0,
+      -1.905
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "smd-pad",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [
+       0.702,
+       0.41
+      ],
+      "lengthMm": null
+     }
+    }
+   ]
+  }
+ ],
+ "internalConnections": [],
+ "electrical": {
+  "parameters": [
+   {
+    "id": "iout_max",
+    "name": {
+     "tr": "Çıkış akımı (en çok)",
+     "en": "Output current (max)"
+    },
+    "unit": "A",
+    "unitSymbol": "A",
+    "valueType": "number",
+    "default": 0.1,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": null
+   },
+   {
+    "id": "vin_max",
+    "name": {
+     "tr": "Giriş gerilimi (en çok)",
+     "en": "Input voltage (max)"
+    },
+    "unit": "V",
+    "unitSymbol": "V",
+    "valueType": "number",
+    "default": 30.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": null
+   },
+   {
+    "id": "vout",
+    "name": {
+     "tr": "Çıkış gerilimi",
+     "en": "Output voltage"
+    },
+    "unit": "V",
+    "unitSymbol": "V",
+    "valueType": "number",
+    "default": 5.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": "L78L05; seri 3,3–24 V"
+   }
+  ],
+  "simulation": {
+   "modelRef": null,
+   "deviceHint": "regulator",
+   "status": "not-available"
+  }
+ },
+ "schematic": {
+  "symbolRef": null,
+  "status": "generated-block"
+ },
+ "pcb": {
+  "footprintRef": "soic8",
+  "kicadEquivalent": null,
+  "packageName": "SOIC-8",
+  "footprintVerified": true,
+  "status": "available"
+ },
+ "assets": {
+  "model": "models/ntc.pwr.l78lxx.soic-8.glb",
+  "thumbnail": "thumbnails/ntc.pwr.l78lxx.soic-8.webp",
+  "metadata": "metadata/ntc.pwr.l78lxx.soic-8.json",
+  "blendSource": ""
+ },
+ "materials": [
+  "epoxy_black",
+  "pin_tin",
+  "epoxy_mark",
+  "marking"
+ ],
+ "dynamicMaterials": [],
+ "interactiveParts": [],
+ "attachPoints": [],
+ "extensions": {
+  "source": {
+   "package": "notreda-labs-yeni-bilesenler-0.1.0-20261203",
+   "libraryVersion": "0.1.0",
+   "category": "power",
+   "subcategory": "linear_regulator",
+   "family": "L78Lxx",
+   "geometryId": "gb0df27dea96e1690",
+   "template": "gullwing",
+   "technicalVerification": "pending_review"
+  },
+  "variants": [
+   {
+    "part_number": "L78L33",
+    "vout_V": 3.3
+   },
+   {
+    "part_number": "L78L05",
+    "vout_V": 5.0
+   },
+   {
+    "part_number": "L78L06",
+    "vout_V": 6.0
+   },
+   {
+    "part_number": "L78L08",
+    "vout_V": 8.0
+   },
+   {
+    "part_number": "L78L09",
+    "vout_V": 9.0
+   },
+   {
+    "part_number": "L78L12",
+    "vout_V": 12.0
+   },
+   {
+    "part_number": "L78L15",
+    "vout_V": 15.0
+   },
+   {
+    "part_number": "L78L18",
+    "vout_V": 18.0
+   },
+   {
+    "part_number": "L78L24",
+    "vout_V": 24.0
+   }
+  ],
+  "marking": [
+   "78L05"
+  ]
+ },
+ "modelStats": {
+  "triangles": 326,
+  "vertices": 512,
+  "meshes": 1,
+  "nodes": 9,
+  "instancedNodes": 0,
+  "materials": 4,
+  "textures": 0,
+  "glbBytes": 19528,
+  "generationSeconds": 0,
+  "exportSeconds": 0,
+  "thumbnailSeconds": 0,
+  "usesGpuInstancing": false,
+  "glbDrawCalls": 4
+ },
+ "capabilities": {
+  "visualModel": "available",
+  "physicalMetadata": "validated",
+  "electricalPins": "requires-validation",
+  "simulationModel": "not-applicable",
+  "schematicSymbol": "not-available",
+  "pcbFootprint": "available"
+ },
+ "validation": {
+  "status": "validated",
+  "pinMappingSource": "requires-validation",
+  "checks": {
+   "sourceGeometryValidation": {
+    "ok": true,
+    "detail": "automatic geometry validation of the source package"
+   },
+   "anchorPositions": {
+    "ok": true,
+    "detail": "every pin anchor of the GLB within 0.02 mm of the metadata position"
+   },
+   "glbContainer": {
+    "ok": true
+   },
+   "noTextures": {
+    "ok": true
+   }
+  },
+  "validatedAt": "2026-12-02T23:43:54Z",
+  "validatorVersion": "import_expansion 1.0.0"
+ },
+ "notes": {
+  "tr": [
+   "Teknik veriler (pin adları, anma değerleri, ölçüler) atıf yapılan belgelere dayanılarak derlenmiştir; üretici belgesiyle karşılaştırılarak doğrulanmamıştır."
+  ]
+ },
+ "references": [
+  {
+   "title": "L78L series",
+   "publisher": "STMicroelectronics",
+   "url": "https://www.st.com/resource/en/datasheet/l78l.pdf",
+   "document": null,
+   "usedFor": [
+    "pinout",
+    "ratings",
+    "package"
+   ],
+   "verification": "engineering-knowledge",
+   "accessed": "2026-12-02",
+   "redistributed": false
+  }
+ ],
+ "provenance": {
+  "geometry": "Bu proje için üretilmiş özgün parametrik model (şablon: gullwing)",
+  "data": "Belirtilen üretici belgeleri ve standartlardan yapay zekâ destekli derleme",
+  "authoring": "ai_assisted",
+  "generator": "notreda_gen",
+  "sourcePackage": "notreda-labs-yeni-bilesenler-0.1.0-20261203",
+  "license": {
+   "model_3d": "Özgün geometri; üçüncü taraf CAD verisi kullanılmamıştır. Hak sahibi: proje sahibi.",
+   "metadata": "Olgusal teknik veriler; atıf yapılan belgeler yayıncılarına aittir.",
+   "generator": "GPL-3.0-or-later (Blender bpy betikleri)",
+   "trademarks": "Üretici adları ve parça numaraları yalnızca tanımlama amacıyla kullanılır."
+  },
+  "thirdPartyAssets": []
+ }
+}

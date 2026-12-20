@@ -1,0 +1,129 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:notreda:contract:1.0.0:pin-definition",
+  "title": "NOTREDA PinDefinition",
+  "$ref": "#/$defs/PinDefinition",
+  "$defs": {
+    "Id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_][A-Za-z0-9_.-]{0,127}$",
+      "description": "Stable identifier."
+    },
+    "Vec3": {
+      "type": "object",
+      "properties": {
+        "x": {
+          "type": "number",
+          "minimum": -1000000,
+          "maximum": 1000000
+        },
+        "y": {
+          "type": "number",
+          "minimum": -1000000,
+          "maximum": 1000000
+        },
+        "z": {
+          "type": "number",
+          "minimum": -1000000,
+          "maximum": 1000000
+        }
+      },
+      "required": [
+        "x",
+        "y",
+        "z"
+      ],
+      "additionalProperties": false
+    },
+    "LocalizedText": {
+      "type": "object",
+      "properties": {
+        "tr": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2000
+        },
+        "en": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 2000
+        }
+      },
+      "required": [
+        "tr"
+      ],
+      "propertyNames": {
+        "type": "string",
+        "pattern": "^[a-z]{2}(-[A-Z]{2})?$"
+      },
+      "additionalProperties": {
+        "type": "string",
+        "minLength": 0,
+        "maxLength": 2000
+      }
+    },
+    "PinDefinition": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/Id"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "number": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 16
+        },
+        "electricalType": {
+          "enum": [
+            "passive",
+            "input",
+            "output",
+            "bidirectional",
+            "power-in",
+            "power-out",
+            "ground",
+            "open-collector",
+            "open-emitter",
+            "tri-state",
+            "analog",
+            "no-connect"
+          ]
+        },
+        "position": {
+          "$ref": "#/$defs/Vec3"
+        },
+        "direction": {
+          "$ref": "#/$defs/Vec3"
+        },
+        "description": {
+          "$ref": "#/$defs/LocalizedText"
+        },
+        "limits": {
+          "type": "object",
+          "properties": {
+            "maxVoltage": {
+              "type": "number"
+            },
+            "maxCurrent": {
+              "type": "number"
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "electricalType",
+        "position"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

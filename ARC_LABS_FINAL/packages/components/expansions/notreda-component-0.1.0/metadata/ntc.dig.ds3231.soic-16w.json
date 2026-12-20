@@ -1,0 +1,847 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "ntc.dig.ds3231.soic-16w",
+ "typeNumber": 1640,
+ "category": "digital-ic",
+ "classification": {
+  "contractCategory": "integrated-circuits",
+  "group": {
+   "id": "real-time-clock-ics",
+   "names": {
+    "tr": "Gerçek Zaman Saati Entegreleri",
+    "en": "Real-Time Clock ICs"
+   }
+  }
+ },
+ "names": {
+  "tr": "DS3231 sıcaklık kompanzasyonlu hassas I2C gerçek zaman saati, SOIC-16W",
+  "en": "DS3231 temperature-compensated precision I2C real-time clock, SOIC-16W"
+ },
+ "description": {
+  "tr": "DS3231 sıcaklık kompanzasyonlu hassas I2C gerçek zaman saati, SOIC-16W. Kılıf/yapı: 16 bacaklı geniş gövdeli SOIC kılıf, 1,27 mm bacak aralığı, 7,5 mm gövde genişliği. Başlıca değerler: Besleme gerilimi (en az) 2,3 V; Besleme gerilimi (en çok) 5,5 V; Doğruluk 2 ppm (0 … +40 °C); I2C saat frekansı (en çok) 400 kHz.",
+  "en": "DS3231 temperature-compensated precision I2C real-time clock, SOIC-16W. Package: SOIC-16W. Key values: Supply voltage (min) 2,3 V; Supply voltage (max) 5,5 V; Accuracy 2 ppm; I2C clock frequency (max) 400 kHz."
+ },
+ "keywords": [
+  "ds3231",
+  "ds3231sn#",
+  "soic-16w",
+  "analog devices (maxim integrated)",
+  "rtc",
+  "gerçek zaman saati entegreleri"
+ ],
+ "referenceDesignatorPrefix": "U",
+ "variant": {
+  "package": "SOIC-16W",
+  "manufacturer": "Analog Devices (Maxim Integrated)",
+  "partNumber": "DS3231SN#"
+ },
+ "mounting": {
+  "type": "smd",
+  "breadboardCompatible": false,
+  "pinPitchMm": null,
+  "rowSpacingMm": null,
+  "placement": {
+   "hosts": [
+    "pcb"
+   ],
+   "snap": "none",
+   "rotationStepDeg": 90,
+   "straddlesCentreChannel": false,
+   "insertion": "downward-plugs",
+   "notesTr": null
+  }
+ },
+ "physical": {
+  "units": "mm",
+  "frame": "right-handed, +Y up, seating plane Y = 0",
+  "boundingBox": {
+   "min": [
+    -5.15,
+    0.0,
+    -5.15
+   ],
+   "max": [
+    5.15,
+    2.57,
+    5.15
+   ]
+  },
+  "size": {
+   "x": 10.3,
+   "y": 2.57,
+   "z": 10.3
+  },
+  "nominalBody": {
+   "length": 10.3,
+   "width": 7.5,
+   "height": 2.65
+  },
+  "dimensionSource": "nominal değerler; kaynak: JEDEC MS-013 (SOIC geniş, 7.5 mm gövde)",
+  "dimensionVerification": "nominal-generic"
+ },
+ "pins": [
+  {
+   "id": "p1",
+   "number": "1",
+   "name": "32kHz",
+   "displayName": {
+    "tr": "32kHz",
+    "en": "32kHz"
+   },
+   "electricalType": "open-drain",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_000_1",
+     "position": [
+      -4.75,
+      0.0,
+      -4.445
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "smd-pad",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [
+       0.892,
+       0.41
+      ],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p2",
+   "number": "2",
+   "name": "VCC",
+   "displayName": {
+    "tr": "VCC",
+    "en": "VCC"
+   },
+   "electricalType": "power-in",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_001_2",
+     "position": [
+      -4.75,
+      0.0,
+      -3.175
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "smd-pad",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [
+       0.892,
+       0.41
+      ],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p3",
+   "number": "3",
+   "name": "INT/SQW",
+   "displayName": {
+    "tr": "INT/SQW",
+    "en": "INT/SQW"
+   },
+   "electricalType": "open-drain",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_002_3",
+     "position": [
+      -4.75,
+      0.0,
+      -1.905
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "smd-pad",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [
+       0.892,
+       0.41
+      ],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p4",
+   "number": "4",
+   "name": "RST",
+   "displayName": {
+    "tr": "RST",
+    "en": "RST"
+   },
+   "electricalType": "bidirectional",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_003_4",
+     "position": [
+      -4.75,
+      0.0,
+      -0.635
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "smd-pad",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [
+       0.892,
+       0.41
+      ],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p5",
+   "number": "5",
+   "name": "NC",
+   "displayName": {
+    "tr": "NC",
+    "en": "NC"
+   },
+   "electricalType": "no-connect",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_004_5",
+     "position": [
+      -4.75,
+      0.0,
+      0.635
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "smd-pad",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [
+       0.892,
+       0.41
+      ],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p6",
+   "number": "6",
+   "name": "NC",
+   "displayName": {
+    "tr": "NC",
+    "en": "NC"
+   },
+   "electricalType": "no-connect",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_005_6",
+     "position": [
+      -4.75,
+      0.0,
+      1.905
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "smd-pad",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [
+       0.892,
+       0.41
+      ],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p7",
+   "number": "7",
+   "name": "NC",
+   "displayName": {
+    "tr": "NC",
+    "en": "NC"
+   },
+   "electricalType": "no-connect",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_006_7",
+     "position": [
+      -4.75,
+      0.0,
+      3.175
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "smd-pad",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [
+       0.892,
+       0.41
+      ],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p8",
+   "number": "8",
+   "name": "NC",
+   "displayName": {
+    "tr": "NC",
+    "en": "NC"
+   },
+   "electricalType": "no-connect",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_007_8",
+     "position": [
+      -4.75,
+      0.0,
+      4.445
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "smd-pad",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [
+       0.892,
+       0.41
+      ],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p9",
+   "number": "9",
+   "name": "NC",
+   "displayName": {
+    "tr": "NC",
+    "en": "NC"
+   },
+   "electricalType": "no-connect",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_015_9",
+     "position": [
+      4.75,
+      0.0,
+      4.445
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "smd-pad",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [
+       0.892,
+       0.41
+      ],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p10",
+   "number": "10",
+   "name": "NC",
+   "displayName": {
+    "tr": "NC",
+    "en": "NC"
+   },
+   "electricalType": "no-connect",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_014_10",
+     "position": [
+      4.75,
+      0.0,
+      3.175
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "smd-pad",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [
+       0.892,
+       0.41
+      ],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p11",
+   "number": "11",
+   "name": "NC",
+   "displayName": {
+    "tr": "NC",
+    "en": "NC"
+   },
+   "electricalType": "no-connect",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_013_11",
+     "position": [
+      4.75,
+      0.0,
+      1.905
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "smd-pad",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [
+       0.892,
+       0.41
+      ],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p12",
+   "number": "12",
+   "name": "NC",
+   "displayName": {
+    "tr": "NC",
+    "en": "NC"
+   },
+   "electricalType": "no-connect",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_012_12",
+     "position": [
+      4.75,
+      0.0,
+      0.635
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "smd-pad",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [
+       0.892,
+       0.41
+      ],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p13",
+   "number": "13",
+   "name": "GND",
+   "displayName": {
+    "tr": "GND",
+    "en": "GND"
+   },
+   "electricalType": "ground",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_011_13",
+     "position": [
+      4.75,
+      0.0,
+      -0.635
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "smd-pad",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [
+       0.892,
+       0.41
+      ],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p14",
+   "number": "14",
+   "name": "VBAT",
+   "displayName": {
+    "tr": "VBAT",
+    "en": "VBAT"
+   },
+   "electricalType": "power-in",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_010_14",
+     "position": [
+      4.75,
+      0.0,
+      -1.905
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "smd-pad",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [
+       0.892,
+       0.41
+      ],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p15",
+   "number": "15",
+   "name": "SDA",
+   "displayName": {
+    "tr": "SDA",
+    "en": "SDA"
+   },
+   "electricalType": "bidirectional",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_009_15",
+     "position": [
+      4.75,
+      0.0,
+      -3.175
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "smd-pad",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [
+       0.892,
+       0.41
+      ],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p16",
+   "number": "16",
+   "name": "SCL",
+   "displayName": {
+    "tr": "SCL",
+    "en": "SCL"
+   },
+   "electricalType": "input",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_008_16",
+     "position": [
+      4.75,
+      0.0,
+      -4.445
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "smd-pad",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [
+       0.892,
+       0.41
+      ],
+      "lengthMm": null
+     }
+    }
+   ]
+  }
+ ],
+ "internalConnections": [],
+ "electrical": {
+  "parameters": [
+   {
+    "id": "vcc_min",
+    "name": {
+     "tr": "Besleme gerilimi (en az)",
+     "en": "Supply voltage (min)"
+    },
+    "unit": "V",
+    "unitSymbol": "V",
+    "valueType": "number",
+    "default": 2.3,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "rating",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": null
+   },
+   {
+    "id": "vcc_max",
+    "name": {
+     "tr": "Besleme gerilimi (en çok)",
+     "en": "Supply voltage (max)"
+    },
+    "unit": "V",
+    "unitSymbol": "V",
+    "valueType": "number",
+    "default": 5.5,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "rating",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": null
+   },
+   {
+    "id": "accuracy",
+    "name": {
+     "tr": "Doğruluk",
+     "en": "Accuracy"
+    },
+    "unit": "ppm",
+    "unitSymbol": "ppm",
+    "valueType": "number",
+    "default": 2.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": "0 … +40 °C"
+   },
+   {
+    "id": "i2c_clock",
+    "name": {
+     "tr": "I2C saat frekansı (en çok)",
+     "en": "I2C clock frequency (max)"
+    },
+    "unit": "Hz",
+    "unitSymbol": "Hz",
+    "valueType": "number",
+    "default": 400000.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": null
+   }
+  ],
+  "simulation": {
+   "modelRef": null,
+   "deviceHint": null,
+   "status": "not-available"
+  }
+ },
+ "schematic": {
+  "symbolRef": null,
+  "status": "generated-block"
+ },
+ "pcb": {
+  "footprintRef": "ntc.fp.soic-16w.a03b57ce",
+  "kicadEquivalent": null,
+  "packageName": "SOIC-16W",
+  "footprintVerified": false,
+  "status": "available"
+ },
+ "assets": {
+  "model": "models/ntc.dig.ds3231.soic-16w.glb",
+  "thumbnail": "thumbnails/ntc.dig.ds3231.soic-16w.webp",
+  "metadata": "metadata/ntc.dig.ds3231.soic-16w.json",
+  "blendSource": ""
+ },
+ "materials": [
+  "epoxy_black",
+  "pin_tin",
+  "epoxy_mark",
+  "marking"
+ ],
+ "dynamicMaterials": [],
+ "interactiveParts": [],
+ "attachPoints": [],
+ "extensions": {
+  "source": {
+   "package": "notreda-labs-yeni-bilesenler-0.1.0-20261203",
+   "libraryVersion": "0.1.0",
+   "category": "digital_ic",
+   "subcategory": "rtc",
+   "family": "DS3231",
+   "geometryId": "gb57e8ff3529064fb",
+   "template": "gullwing",
+   "technicalVerification": "pending_review"
+  },
+  "marking": [
+   "DS3231SN#"
+  ]
+ },
+ "modelStats": {
+  "triangles": 639,
+  "vertices": 995,
+  "meshes": 1,
+  "nodes": 17,
+  "instancedNodes": 0,
+  "materials": 4,
+  "textures": 0,
+  "glbBytes": 34608,
+  "generationSeconds": 0,
+  "exportSeconds": 0,
+  "thumbnailSeconds": 0,
+  "usesGpuInstancing": false,
+  "glbDrawCalls": 4
+ },
+ "capabilities": {
+  "visualModel": "available",
+  "physicalMetadata": "validated",
+  "electricalPins": "requires-validation",
+  "simulationModel": "not-applicable",
+  "schematicSymbol": "not-available",
+  "pcbFootprint": "available"
+ },
+ "validation": {
+  "status": "validated",
+  "pinMappingSource": "requires-validation",
+  "checks": {
+   "sourceGeometryValidation": {
+    "ok": true,
+    "detail": "automatic geometry validation of the source package"
+   },
+   "anchorPositions": {
+    "ok": true,
+    "detail": "every pin anchor of the GLB within 0.02 mm of the metadata position"
+   },
+   "glbContainer": {
+    "ok": true
+   },
+   "noTextures": {
+    "ok": true
+   }
+  },
+  "validatedAt": "2026-12-02T23:43:59Z",
+  "validatorVersion": "import_expansion 1.0.0"
+ },
+ "notes": {
+  "tr": [
+   "Teknik veriler (pin adları, anma değerleri, ölçüler) atıf yapılan belgelere dayanılarak derlenmiştir; üretici belgesiyle karşılaştırılarak doğrulanmamıştır."
+  ]
+ },
+ "references": [
+  {
+   "title": "DS3231 data sheet",
+   "publisher": "Analog Devices (Maxim Integrated)",
+   "url": null,
+   "document": null,
+   "usedFor": [
+    "pinout",
+    "ratings",
+    "package"
+   ],
+   "verification": "engineering-knowledge",
+   "accessed": "",
+   "redistributed": false
+  }
+ ],
+ "provenance": {
+  "geometry": "Bu proje için üretilmiş özgün parametrik model (şablon: gullwing)",
+  "data": "Belirtilen üretici belgeleri ve standartlardan yapay zekâ destekli derleme",
+  "authoring": "ai_assisted",
+  "generator": "notreda_gen",
+  "sourcePackage": "notreda-labs-yeni-bilesenler-0.1.0-20261203",
+  "license": {
+   "model_3d": "Özgün geometri; üçüncü taraf CAD verisi kullanılmamıştır. Hak sahibi: proje sahibi.",
+   "metadata": "Olgusal teknik veriler; atıf yapılan belgeler yayıncılarına aittir.",
+   "generator": "GPL-3.0-or-later (Blender bpy betikleri)",
+   "trademarks": "Üretici adları ve parça numaraları yalnızca tanımlama amacıyla kullanılır."
+  },
+  "thirdPartyAssets": []
+ }
+}

@@ -1,0 +1,153 @@
+{
+  "id": "gate_nor",
+  "componentDefinitionId": "gate_nor",
+  "name": {
+    "tr": "VEYA DEĞİL Kapısı (İdeal)",
+    "en": "NOR Gate (Ideal)"
+  },
+  "category": "logic",
+  "referencePrefix": "G",
+  "units": [
+    {
+      "name": "",
+      "graphics": [
+        {
+          "type": "polyline",
+          "points": [
+            -5,
+            -5,
+            -3.73,
+            -4.95,
+            -2.52,
+            -4.8,
+            -1.37,
+            -4.55,
+            -0.28,
+            -4.2,
+            0.75,
+            -3.75,
+            1.72,
+            -3.2,
+            2.63,
+            -2.55,
+            3.48,
+            -1.8,
+            4.27,
+            -0.95,
+            5,
+            0,
+            4.27,
+            0.95,
+            3.48,
+            1.8,
+            2.63,
+            2.55,
+            1.72,
+            3.2,
+            0.75,
+            3.75,
+            -0.28,
+            4.2,
+            -1.37,
+            4.55,
+            -2.52,
+            4.8,
+            -3.73,
+            4.95,
+            -5,
+            5,
+            -4.46,
+            4,
+            -4.04,
+            3,
+            -3.74,
+            2,
+            -3.56,
+            1,
+            -3.5,
+            0,
+            -3.56,
+            -1,
+            -3.74,
+            -2,
+            -4.04,
+            -3,
+            -4.46,
+            -4
+          ],
+          "closed": true,
+          "fill": "body"
+        },
+        {
+          "type": "circle",
+          "cx": 6,
+          "cy": 0,
+          "r": 1,
+          "fill": "body"
+        },
+        {
+          "type": "line",
+          "x1": -5,
+          "y1": -2.5,
+          "x2": -3.875,
+          "y2": -2.5
+        },
+        {
+          "type": "line",
+          "x1": -5,
+          "y1": 2.5,
+          "x2": -3.875,
+          "y2": 2.5
+        }
+      ],
+      "pins": [
+        {
+          "id": "A",
+          "name": "A",
+          "number": "1",
+          "x": -10,
+          "y": -2.5,
+          "side": "left",
+          "length": 5,
+          "electricalType": "input",
+          "hideName": true
+        },
+        {
+          "id": "B",
+          "name": "B",
+          "number": "2",
+          "x": -10,
+          "y": 2.5,
+          "side": "left",
+          "length": 5,
+          "electricalType": "input",
+          "hideName": true
+        },
+        {
+          "id": "Y",
+          "name": "Y",
+          "number": "3",
+          "x": 10,
+          "y": 0,
+          "side": "right",
+          "length": 3,
+          "electricalType": "output",
+          "hideName": true
+        }
+      ]
+    }
+  ],
+  "parameters": [],
+  "defaultValue": "NOR",
+  "keywords": [
+    "lojik",
+    "kapı",
+    "ideal",
+    "nor"
+  ],
+  "verification": {
+    "status": "generic",
+    "sources": [],
+    "note": "Ideal simulation gate without a physical package."
+  }
+}

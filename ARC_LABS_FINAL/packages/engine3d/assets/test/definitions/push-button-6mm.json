@@ -1,0 +1,243 @@
+{
+  "id": "notreda.test.push-button-6mm",
+  "version": "1.0.0",
+  "name": "Buton 6x6 mm (test)",
+  "names": {
+    "tr": "Buton 6x6 mm (test)",
+    "en": "Push button 6x6 mm (test)"
+  },
+  "category": "switch",
+  "description": "Geçici mühendislik test varlığı. 1-2 ve 3-4 bacakları gövde içinde bağlıdır; butona basılınca iki grup birleşir.",
+  "designatorPrefix": "SW",
+  "asset": {
+    "uri": "test/models/push-button-6mm.glb",
+    "format": "glb",
+    "units": "m",
+    "lodDistances": [
+      350
+    ]
+  },
+  "dimensions": {
+    "x": 6.1,
+    "y": 8.5,
+    "z": 8.32
+  },
+  "bounds": {
+    "min": {
+      "x": -3.05,
+      "y": -3.5,
+      "z": -4.16
+    },
+    "max": {
+      "x": 3.05,
+      "y": 5,
+      "z": 4.16
+    }
+  },
+  "collision": [
+    {
+      "role": "body",
+      "min": {
+        "x": -3.05,
+        "y": 0,
+        "z": -3.05
+      },
+      "max": {
+        "x": 3.05,
+        "y": 5,
+        "z": 3.05
+      },
+      "id": "body"
+    },
+    {
+      "role": "pin",
+      "min": {
+        "x": -2.89,
+        "y": -3.5,
+        "z": 3.05
+      },
+      "max": {
+        "x": -2.19,
+        "y": 1.3,
+        "z": 4.16
+      },
+      "id": "leg-1"
+    },
+    {
+      "role": "pin",
+      "min": {
+        "x": -2.89,
+        "y": -3.5,
+        "z": -4.16
+      },
+      "max": {
+        "x": -2.19,
+        "y": 1.3,
+        "z": -3.05
+      },
+      "id": "leg-2"
+    },
+    {
+      "role": "pin",
+      "min": {
+        "x": 2.19,
+        "y": -3.5,
+        "z": 3.05
+      },
+      "max": {
+        "x": 2.89,
+        "y": 1.3,
+        "z": 4.16
+      },
+      "id": "leg-3"
+    },
+    {
+      "role": "pin",
+      "min": {
+        "x": 2.19,
+        "y": -3.5,
+        "z": -4.16
+      },
+      "max": {
+        "x": 2.89,
+        "y": 1.3,
+        "z": -3.05
+      },
+      "id": "leg-4"
+    }
+  ],
+  "pins": [
+    {
+      "id": "1",
+      "name": "Bacak 1",
+      "label": "1",
+      "contact": "lead",
+      "electricalType": "passive",
+      "position": {
+        "x": -2.54,
+        "y": 0,
+        "z": 3.81
+      },
+      "direction": {
+        "x": 0,
+        "y": -1,
+        "z": 0
+      },
+      "wireAnchor": {
+        "x": -2.54,
+        "y": 0.6,
+        "z": 4.21
+      },
+      "anchorNode": "pin_1"
+    },
+    {
+      "id": "2",
+      "name": "Bacak 2",
+      "label": "2",
+      "contact": "lead",
+      "electricalType": "passive",
+      "position": {
+        "x": -2.54,
+        "y": 0,
+        "z": -3.81
+      },
+      "direction": {
+        "x": 0,
+        "y": -1,
+        "z": 0
+      },
+      "wireAnchor": {
+        "x": -2.54,
+        "y": 0.6,
+        "z": -4.21
+      },
+      "anchorNode": "pin_2"
+    },
+    {
+      "id": "3",
+      "name": "Bacak 3",
+      "label": "3",
+      "contact": "lead",
+      "electricalType": "passive",
+      "position": {
+        "x": 2.54,
+        "y": 0,
+        "z": 3.81
+      },
+      "direction": {
+        "x": 0,
+        "y": -1,
+        "z": 0
+      },
+      "wireAnchor": {
+        "x": 2.54,
+        "y": 0.6,
+        "z": 4.21
+      },
+      "anchorNode": "pin_3"
+    },
+    {
+      "id": "4",
+      "name": "Bacak 4",
+      "label": "4",
+      "contact": "lead",
+      "electricalType": "passive",
+      "position": {
+        "x": 2.54,
+        "y": 0,
+        "z": -3.81
+      },
+      "direction": {
+        "x": 0,
+        "y": -1,
+        "z": 0
+      },
+      "wireAnchor": {
+        "x": 2.54,
+        "y": 0.6,
+        "z": -4.21
+      },
+      "anchorNode": "pin_4"
+    }
+  ],
+  "connectionGroups": [
+    {
+      "id": "A",
+      "name": "Kontak A (1-2)",
+      "pinIds": [
+        "1",
+        "2"
+      ]
+    },
+    {
+      "id": "B",
+      "name": "Kontak B (3-4)",
+      "pinIds": [
+        "3",
+        "4"
+      ]
+    }
+  ],
+  "placement": {
+    "mounting": "through-hole",
+    "rotationStep": 90,
+    "restHeight": 3.5
+  },
+  "visualBindings": [
+    {
+      "id": "press",
+      "kind": "translate",
+      "node": "plunger",
+      "channel": "closed",
+      "axis": {
+        "x": 0,
+        "y": -1,
+        "z": 0
+      },
+      "distance": 0.35
+    }
+  ],
+  "simulationModel": "switch-spst-momentary",
+  "schematicSymbol": "switch-push",
+  "temporaryTestAsset": true
+}

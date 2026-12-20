@@ -1,0 +1,141 @@
+{
+  "id": "notreda.test.capacitor-electrolytic",
+  "version": "1.0.0",
+  "name": "Elektrolitik kondansatör 100 µF (test)",
+  "names": {
+    "tr": "Elektrolitik kondansatör 100 µF (test)",
+    "en": "Electrolytic capacitor 100 µF (test)"
+  },
+  "category": "passive",
+  "description": "Geçici mühendislik test varlığı. Açık renkli şerit eksi (-) bacağı gösterir.",
+  "designatorPrefix": "C",
+  "asset": {
+    "uri": "test/models/capacitor-electrolytic.glb",
+    "format": "glb",
+    "units": "m",
+    "lodDistances": [
+      350
+    ]
+  },
+  "dimensions": {
+    "x": 6.4,
+    "y": 17.35,
+    "z": 6.4
+  },
+  "bounds": {
+    "min": {
+      "x": -3.2,
+      "y": -6,
+      "z": -3.2
+    },
+    "max": {
+      "x": 3.2,
+      "y": 11.35,
+      "z": 3.2
+    }
+  },
+  "collision": [
+    {
+      "role": "body",
+      "min": {
+        "x": -3.2,
+        "y": 0,
+        "z": -3.2
+      },
+      "max": {
+        "x": 3.2,
+        "y": 11.35,
+        "z": 3.2
+      },
+      "id": "body"
+    },
+    {
+      "role": "pin",
+      "min": {
+        "x": -1.57,
+        "y": -6,
+        "z": -0.3
+      },
+      "max": {
+        "x": -0.97,
+        "y": 0,
+        "z": 0.3
+      },
+      "id": "lead-P"
+    },
+    {
+      "role": "pin",
+      "min": {
+        "x": 0.97,
+        "y": -6,
+        "z": -0.3
+      },
+      "max": {
+        "x": 1.57,
+        "y": 0,
+        "z": 0.3
+      },
+      "id": "lead-N"
+    }
+  ],
+  "pins": [
+    {
+      "id": "P",
+      "name": "Artı (+)",
+      "label": "+",
+      "contact": "lead",
+      "electricalType": "passive",
+      "position": {
+        "x": -1.27,
+        "y": 0,
+        "z": 0
+      },
+      "direction": {
+        "x": 0,
+        "y": -1,
+        "z": 0
+      },
+      "wireAnchor": {
+        "x": -1.27,
+        "y": -1.5,
+        "z": 0
+      },
+      "anchorNode": "pin_P"
+    },
+    {
+      "id": "N",
+      "name": "Eksi (-)",
+      "label": "-",
+      "contact": "lead",
+      "electricalType": "passive",
+      "position": {
+        "x": 1.27,
+        "y": 0,
+        "z": 0
+      },
+      "direction": {
+        "x": 0,
+        "y": -1,
+        "z": 0
+      },
+      "wireAnchor": {
+        "x": 1.27,
+        "y": -1.5,
+        "z": 0
+      },
+      "anchorNode": "pin_N"
+    }
+  ],
+  "placement": {
+    "mounting": "through-hole",
+    "rotationStep": 90,
+    "restHeight": 6
+  },
+  "defaultProperties": {
+    "capacitance": 0.0001,
+    "ratedVoltage": 25
+  },
+  "simulationModel": "capacitor-polarized",
+  "schematicSymbol": "capacitor-polarized",
+  "temporaryTestAsset": true
+}

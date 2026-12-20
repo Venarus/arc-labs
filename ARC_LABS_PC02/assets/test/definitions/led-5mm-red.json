@@ -1,0 +1,151 @@
+{
+  "id": "notreda.test.led-5mm-red",
+  "version": "1.0.0",
+  "name": "LED 5 mm Kırmızı (test)",
+  "names": {
+    "tr": "LED 5 mm Kırmızı (test)",
+    "en": "LED 5 mm Red (test)"
+  },
+  "category": "optoelectronic",
+  "description": "Geçici mühendislik test varlığı. Anot (A) ve katot (K) bacakları 2,54 mm aralıklıdır.",
+  "designatorPrefix": "D",
+  "asset": {
+    "uri": "test/models/led-5mm-red.glb",
+    "format": "glb",
+    "units": "m",
+    "lodDistances": [
+      350
+    ]
+  },
+  "dimensions": {
+    "x": 5.8,
+    "y": 15.2,
+    "z": 5.8
+  },
+  "bounds": {
+    "min": {
+      "x": -2.9,
+      "y": -6,
+      "z": -2.9
+    },
+    "max": {
+      "x": 2.9,
+      "y": 9.2,
+      "z": 2.9
+    }
+  },
+  "collision": [
+    {
+      "role": "body",
+      "min": {
+        "x": -2.9,
+        "y": 0.6,
+        "z": -2.9
+      },
+      "max": {
+        "x": 2.9,
+        "y": 9.2,
+        "z": 2.9
+      },
+      "id": "body"
+    },
+    {
+      "role": "pin",
+      "min": {
+        "x": -1.57,
+        "y": -6,
+        "z": -0.3
+      },
+      "max": {
+        "x": -0.97,
+        "y": 0.6,
+        "z": 0.3
+      },
+      "id": "lead-A"
+    },
+    {
+      "role": "pin",
+      "min": {
+        "x": 0.97,
+        "y": -6,
+        "z": -0.3
+      },
+      "max": {
+        "x": 1.57,
+        "y": 0.6,
+        "z": 0.3
+      },
+      "id": "lead-K"
+    }
+  ],
+  "pins": [
+    {
+      "id": "A",
+      "name": "Anot (+)",
+      "label": "A",
+      "contact": "lead",
+      "electricalType": "passive",
+      "position": {
+        "x": -1.27,
+        "y": 0,
+        "z": 0
+      },
+      "direction": {
+        "x": 0,
+        "y": -1,
+        "z": 0
+      },
+      "wireAnchor": {
+        "x": -1.27,
+        "y": 0.3,
+        "z": 0
+      },
+      "anchorNode": "pin_A"
+    },
+    {
+      "id": "K",
+      "name": "Katot (-)",
+      "label": "K",
+      "contact": "lead",
+      "electricalType": "passive",
+      "position": {
+        "x": 1.27,
+        "y": 0,
+        "z": 0
+      },
+      "direction": {
+        "x": 0,
+        "y": -1,
+        "z": 0
+      },
+      "wireAnchor": {
+        "x": 1.27,
+        "y": 0.3,
+        "z": 0
+      },
+      "anchorNode": "pin_K"
+    }
+  ],
+  "placement": {
+    "mounting": "through-hole",
+    "rotationStep": 90,
+    "restHeight": 6
+  },
+  "visualBindings": [
+    {
+      "id": "glow",
+      "kind": "emissive",
+      "node": "lens",
+      "channel": "brightness",
+      "color": "#ff3b2f",
+      "maxIntensity": 2.4
+    }
+  ],
+  "defaultProperties": {
+    "color": "red",
+    "forwardVoltage": 2
+  },
+  "simulationModel": "led",
+  "schematicSymbol": "led",
+  "temporaryTestAsset": true
+}

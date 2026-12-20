@@ -1,0 +1,154 @@
+{
+  "schemaVersion": "1.0.0",
+  "format": "notreda-netlist",
+  "purpose": "full",
+  "projectId": "led_project1",
+  "projectName": "LED ve Direnç Devresi",
+  "components": [
+    {
+      "id": "led_cmp3",
+      "reference": "D1",
+      "value": "Kırmızı",
+      "definitionId": "led",
+      "category": "diode",
+      "role": "part",
+      "footprintId": "led_5mm",
+      "parameters": {
+        "color": "red",
+        "forwardVoltage": 2
+      },
+      "pins": [
+        {
+          "pinId": "A",
+          "name": "A",
+          "number": "2",
+          "electricalType": "passive",
+          "netId": "led_net2"
+        },
+        {
+          "pinId": "K",
+          "name": "K",
+          "number": "1",
+          "electricalType": "passive",
+          "netId": "led_net3"
+        }
+      ]
+    },
+    {
+      "id": "led_cmp1",
+      "reference": "J1",
+      "value": "5V GİRİŞ",
+      "definitionId": "screw_terminal_2",
+      "category": "connector",
+      "role": "part",
+      "footprintId": "screw_terminal_1x02_p5.08",
+      "parameters": {},
+      "pins": [
+        {
+          "pinId": "1",
+          "name": "1",
+          "number": "1",
+          "electricalType": "passive",
+          "netId": "led_net1"
+        },
+        {
+          "pinId": "2",
+          "name": "2",
+          "number": "2",
+          "electricalType": "passive",
+          "netId": "led_net3"
+        }
+      ]
+    },
+    {
+      "id": "led_cmp2",
+      "reference": "R1",
+      "value": "330",
+      "definitionId": "resistor",
+      "category": "passive",
+      "role": "part",
+      "footprintId": "r_axial_p10.16",
+      "parameters": {
+        "resistance": 330
+      },
+      "pins": [
+        {
+          "pinId": "1",
+          "name": "1",
+          "number": "1",
+          "electricalType": "passive",
+          "netId": "led_net1"
+        },
+        {
+          "pinId": "2",
+          "name": "2",
+          "number": "2",
+          "electricalType": "passive",
+          "netId": "led_net2"
+        }
+      ]
+    }
+  ],
+  "nets": [
+    {
+      "id": "led_net1",
+      "name": "+5V",
+      "kind": "power",
+      "nodes": [
+        {
+          "componentId": "led_cmp1",
+          "reference": "J1",
+          "pinId": "1",
+          "pinNumber": "1"
+        },
+        {
+          "componentId": "led_cmp2",
+          "reference": "R1",
+          "pinId": "1",
+          "pinNumber": "1"
+        }
+      ]
+    },
+    {
+      "id": "led_net3",
+      "name": "GND",
+      "kind": "ground",
+      "nodes": [
+        {
+          "componentId": "led_cmp3",
+          "reference": "D1",
+          "pinId": "K",
+          "pinNumber": "1"
+        },
+        {
+          "componentId": "led_cmp1",
+          "reference": "J1",
+          "pinId": "2",
+          "pinNumber": "2"
+        }
+      ]
+    },
+    {
+      "id": "led_net2",
+      "name": "N$2",
+      "kind": "signal",
+      "nodes": [
+        {
+          "componentId": "led_cmp3",
+          "reference": "D1",
+          "pinId": "A",
+          "pinNumber": "2"
+        },
+        {
+          "componentId": "led_cmp2",
+          "reference": "R1",
+          "pinId": "2",
+          "pinNumber": "2"
+        }
+      ]
+    }
+  ],
+  "unconnectedPins": [],
+  "groundNetId": "led_net3",
+  "excluded": []
+}

@@ -1,0 +1,120 @@
+{
+  "id": "ds1307",
+  "componentDefinitionId": "ds1307",
+  "name": {
+    "tr": "DS1307 Gerçek Zaman Saati",
+    "en": "DS1307 Real-Time Clock"
+  },
+  "category": "ic",
+  "referencePrefix": "U",
+  "units": [
+    {
+      "name": "",
+      "graphics": [
+        {
+          "type": "rect",
+          "x": -7.5,
+          "y": -7.5,
+          "width": 15,
+          "height": 15,
+          "fill": "body"
+        }
+      ],
+      "pins": [
+        {
+          "id": "X1",
+          "name": "X1",
+          "number": "1",
+          "x": -12.5,
+          "y": -2.5,
+          "side": "left",
+          "length": 5,
+          "electricalType": "passive"
+        },
+        {
+          "id": "X2",
+          "name": "X2",
+          "number": "2",
+          "x": -12.5,
+          "y": 0,
+          "side": "left",
+          "length": 5,
+          "electricalType": "passive"
+        },
+        {
+          "id": "VBAT",
+          "name": "VBAT",
+          "number": "3",
+          "x": -12.5,
+          "y": 2.5,
+          "side": "left",
+          "length": 5,
+          "electricalType": "power_in"
+        },
+        {
+          "id": "SDA",
+          "name": "SDA",
+          "number": "5",
+          "x": 12.5,
+          "y": -2.5,
+          "side": "right",
+          "length": 5,
+          "electricalType": "bidirectional"
+        },
+        {
+          "id": "SCL",
+          "name": "SCL",
+          "number": "6",
+          "x": 12.5,
+          "y": 0,
+          "side": "right",
+          "length": 5,
+          "electricalType": "input"
+        },
+        {
+          "id": "SQW",
+          "name": "SQW/OUT",
+          "number": "7",
+          "x": 12.5,
+          "y": 2.5,
+          "side": "right",
+          "length": 5,
+          "electricalType": "open_collector",
+          "required": false
+        },
+        {
+          "id": "VCC",
+          "name": "VCC",
+          "number": "8",
+          "x": 0,
+          "y": -12.5,
+          "side": "up",
+          "length": 5,
+          "electricalType": "power_in"
+        },
+        {
+          "id": "GND",
+          "name": "GND",
+          "number": "4",
+          "x": 0,
+          "y": 12.5,
+          "side": "down",
+          "length": 5,
+          "electricalType": "power_in"
+        }
+      ]
+    }
+  ],
+  "parameters": [],
+  "defaultValue": "DS1307",
+  "keywords": [
+    "rtc",
+    "saat",
+    "i2c"
+  ],
+  "verification": {
+    "status": "unverified",
+    "sources": [],
+    "note": "Pin mapping entered from the manufacturer datasheet by memory; not re-checked in this build."
+  }
+}

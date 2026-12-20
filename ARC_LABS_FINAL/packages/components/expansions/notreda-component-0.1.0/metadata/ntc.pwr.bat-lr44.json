@@ -1,0 +1,349 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "ntc.pwr.bat-lr44",
+ "typeNumber": 2500,
+ "category": "power",
+ "classification": {
+  "contractCategory": "power-sources",
+  "group": {
+   "id": "batteries",
+   "names": {
+    "tr": "Piller",
+    "en": "Batteries"
+   }
+  }
+ },
+ "names": {
+  "tr": "LR44 düğme pil",
+  "en": "LR44 coin / button cell"
+ },
+ "description": {
+  "tr": "LR44 düğme pil. Kılıf/yapı: düğme pil, ø11.6 × 5.4 mm; geniş yüz artı kutuptur. Başlıca değerler: Anma gerilimi 1,5 V; Kapasite 120 mAh (tipik).",
+  "en": "LR44 coin / button cell. Package: LR44. Key values: Nominal voltage 1,5 V; Capacity 120 mAh."
+ },
+ "keywords": [
+  "bat-lr44",
+  "lr44",
+  "battery",
+  "piller"
+ ],
+ "referenceDesignatorPrefix": "BT",
+ "variant": {
+  "package": "LR44"
+ },
+ "mounting": {
+  "type": "free",
+  "breadboardCompatible": false,
+  "pinPitchMm": null,
+  "rowSpacingMm": null,
+  "placement": {
+   "hosts": [
+    "bench"
+   ],
+   "snap": "none",
+   "rotationStepDeg": 90,
+   "straddlesCentreChannel": false,
+   "insertion": "downward-plugs",
+   "notesTr": null
+  }
+ },
+ "physical": {
+  "units": "mm",
+  "frame": "right-handed, +Y up, seating plane Y = 0",
+  "boundingBox": {
+   "min": [
+    -5.8,
+    0.0,
+    -5.8
+   ],
+   "max": [
+    5.8,
+    5.42,
+    5.8
+   ]
+  },
+  "size": {
+   "x": 11.6,
+   "y": 5.42,
+   "z": 11.6
+  },
+  "nominalBody": {
+   "diameter": 11.6,
+   "height": 5.4
+  },
+  "dimensionSource": "nominal değerler; kaynak: IEC 60086-2 gösterimi: LR44",
+  "dimensionVerification": "nominal-generic"
+ },
+ "pins": [
+  {
+   "id": "ppos",
+   "number": "+",
+   "name": "POS",
+   "displayName": {
+    "tr": "POS",
+    "en": "POS"
+   },
+   "electricalType": "power-out",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_000__",
+     "position": [
+      0.0,
+      5.4,
+      0.0
+     ],
+     "direction": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "connector": "battery-terminal",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [],
+      "lengthMm": null
+     }
+    }
+   ],
+   "noteTr": "Artı kutup",
+   "polarity": "positive"
+  },
+  {
+   "id": "pneg",
+   "number": "-",
+   "name": "NEG",
+   "displayName": {
+    "tr": "NEG",
+    "en": "NEG"
+   },
+   "electricalType": "ground",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_001__",
+     "position": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "battery-terminal",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [],
+      "lengthMm": null
+     }
+    }
+   ],
+   "noteTr": "Eksi kutup",
+   "polarity": "negative"
+  }
+ ],
+ "internalConnections": [],
+ "electrical": {
+  "parameters": [
+   {
+    "id": "voltage",
+    "name": {
+     "tr": "Anma gerilimi",
+     "en": "Nominal voltage"
+    },
+    "unit": "V",
+    "unitSymbol": "V",
+    "valueType": "number",
+    "default": 1.5,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "configurable",
+    "source": "reference-cited",
+    "editable": true,
+    "noteTr": "Tasarımda seçilen değer: şematikte ve malzeme listesinde yazılır."
+   },
+   {
+    "id": "v_nom",
+    "name": {
+     "tr": "Anma gerilimi",
+     "en": "Nominal voltage"
+    },
+    "unit": "V",
+    "unitSymbol": "V",
+    "valueType": "number",
+    "default": 1.5,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": null
+   },
+   {
+    "id": "capacity",
+    "name": {
+     "tr": "Kapasite",
+     "en": "Capacity"
+    },
+    "unit": "C",
+    "unitSymbol": "C",
+    "valueType": "number",
+    "default": 432.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": "tipik değer; tipik"
+   }
+  ],
+  "simulation": {
+   "modelRef": null,
+   "deviceHint": "battery",
+   "status": "not-available"
+  }
+ },
+ "schematic": {
+  "symbolRef": "battery",
+  "status": "available"
+ },
+ "pcb": {
+  "footprintRef": "ntc.fp.wire-pads-1x02.e215efca",
+  "kicadEquivalent": null,
+  "packageName": "LR44",
+  "footprintVerified": false,
+  "status": "available"
+ },
+ "assets": {
+  "model": "models/ntc.pwr.bat-lr44.glb",
+  "thumbnail": "thumbnails/ntc.pwr.bat-lr44.webp",
+  "metadata": "metadata/ntc.pwr.bat-lr44.json",
+  "blendSource": ""
+ },
+ "materials": [
+  "nickel",
+  "marking_dark"
+ ],
+ "dynamicMaterials": [],
+ "interactiveParts": [],
+ "attachPoints": [],
+ "extensions": {
+  "source": {
+   "package": "notreda-labs-yeni-bilesenler-0.1.0-20261203",
+   "libraryVersion": "0.1.0",
+   "category": "power",
+   "subcategory": "battery",
+   "family": "BAT-LR44",
+   "geometryId": "g15fbd7266aad3a31",
+   "template": "battery",
+   "technicalVerification": "pending_review"
+  },
+  "polarity": {
+   "polarized": true,
+   "positive_pin": "+",
+   "negative_pin": "-"
+  },
+  "chemistry": "alkalin",
+  "marking": [
+   "LR44",
+   "1.5V"
+  ]
+ },
+ "modelStats": {
+  "triangles": 311,
+  "vertices": 323,
+  "meshes": 1,
+  "nodes": 3,
+  "instancedNodes": 0,
+  "materials": 2,
+  "textures": 0,
+  "glbBytes": 12016,
+  "generationSeconds": 0,
+  "exportSeconds": 0,
+  "thumbnailSeconds": 0,
+  "usesGpuInstancing": false,
+  "glbDrawCalls": 2
+ },
+ "capabilities": {
+  "visualModel": "available",
+  "physicalMetadata": "validated",
+  "electricalPins": "requires-validation",
+  "simulationModel": "not-applicable",
+  "schematicSymbol": "available",
+  "pcbFootprint": "available"
+ },
+ "validation": {
+  "status": "validated",
+  "pinMappingSource": "requires-validation",
+  "checks": {
+   "sourceGeometryValidation": {
+    "ok": true,
+    "detail": "automatic geometry validation of the source package"
+   },
+   "anchorPositions": {
+    "ok": true,
+    "detail": "every pin anchor of the GLB within 0.02 mm of the metadata position"
+   },
+   "glbContainer": {
+    "ok": true
+   },
+   "noTextures": {
+    "ok": true
+   }
+  },
+  "validatedAt": "2026-12-02T23:37:25Z",
+  "validatorVersion": "import_expansion 1.0.0"
+ },
+ "notes": {
+  "tr": [
+   "Teknik veriler (pin adları, anma değerleri, ölçüler) atıf yapılan belgelere dayanılarak derlenmiştir; üretici belgesiyle karşılaştırılarak doğrulanmamıştır."
+  ]
+ },
+ "references": [
+  {
+   "title": "Pil teknik bilgi sayfaları",
+   "publisher": "çok kaynaklı (ör. Energizer, Duracell, Panasonic, Samsung SDI, LG)",
+   "url": null,
+   "document": null,
+   "usedFor": [
+    "pinout",
+    "ratings",
+    "package"
+   ],
+   "verification": "engineering-knowledge",
+   "accessed": "",
+   "redistributed": false
+  },
+  {
+   "title": "Primary batteries",
+   "publisher": "IEC",
+   "url": null,
+   "document": "IEC 60086",
+   "usedFor": [
+    "package"
+   ],
+   "verification": "engineering-knowledge",
+   "accessed": "",
+   "redistributed": false
+  }
+ ],
+ "provenance": {
+  "geometry": "Bu proje için üretilmiş özgün parametrik model (şablon: battery)",
+  "data": "Belirtilen üretici belgeleri ve standartlardan yapay zekâ destekli derleme",
+  "authoring": "ai_assisted",
+  "generator": "notreda_gen",
+  "sourcePackage": "notreda-labs-yeni-bilesenler-0.1.0-20261203",
+  "license": {
+   "model_3d": "Özgün geometri; üçüncü taraf CAD verisi kullanılmamıştır. Hak sahibi: proje sahibi.",
+   "metadata": "Olgusal teknik veriler; atıf yapılan belgeler yayıncılarına aittir.",
+   "generator": "GPL-3.0-or-later (Blender bpy betikleri)",
+   "trademarks": "Üretici adları ve parça numaraları yalnızca tanımlama amacıyla kullanılır."
+  },
+  "thirdPartyAssets": []
+ }
+}

@@ -1,0 +1,414 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "ntc.dsc.mpf102.to-92",
+ "typeNumber": 2102,
+ "category": "discrete",
+ "classification": {
+  "contractCategory": "transistors",
+  "group": {
+   "id": "jfets",
+   "names": {
+    "tr": "JFET'ler",
+    "en": "JFETs"
+   }
+  }
+ },
+ "names": {
+  "tr": "MPF102 N-kanal JFET",
+  "en": "MPF102 N-channel JFET"
+ },
+ "description": {
+  "tr": "MPF102 N-kanal JFET. Kılıf/yapı: 3 bacaklı TO-92 plastik kılıf, 1,27 mm bacak aralığı. Başlıca değerler: Kırılma gerilimi 25 V (geçit-kaynak); Doyma savak akımı IDSS 2 mA; Kesim gerilimi VGS(off) -8 V.",
+  "en": "MPF102 N-channel JFET. Package: TO-92. Key values: Breakdown voltage 25 V; Saturation drain current IDSS 2 mA; Cut-off voltage VGS(off) -8 V."
+ },
+ "keywords": [
+  "mpf102",
+  "to-92",
+  "onsemi",
+  "jfet",
+  "jfet'ler"
+ ],
+ "referenceDesignatorPrefix": "Q",
+ "variant": {
+  "package": "TO-92",
+  "manufacturer": "onsemi",
+  "partNumber": "MPF102"
+ },
+ "mounting": {
+  "type": "tht",
+  "breadboardCompatible": false,
+  "pinPitchMm": 1.27,
+  "rowSpacingMm": null,
+  "placement": {
+   "hosts": [
+    "pcb"
+   ],
+   "snap": "none",
+   "rotationStepDeg": 90,
+   "straddlesCentreChannel": false,
+   "insertion": "downward-plugs",
+   "notesTr": null
+  }
+ },
+ "physical": {
+  "units": "mm",
+  "frame": "right-handed, +Y up, seating plane Y = 0",
+  "boundingBox": {
+   "min": [
+    -2.3,
+    -3.0,
+    -2.2
+   ],
+   "max": [
+    2.3,
+    7.6,
+    1.42
+   ]
+  },
+  "size": {
+   "x": 4.6,
+   "y": 10.6,
+   "z": 3.62
+  },
+  "nominalBody": {
+   "length": 4.6,
+   "width": 3.6,
+   "height": 4.6
+  },
+  "dimensionSource": "nominal değerler; kaynak: JEDEC TO-226AA (TO-92)",
+  "dimensionVerification": "nominal-generic"
+ },
+ "pins": [
+  {
+   "id": "p1",
+   "number": "1",
+   "name": "D",
+   "displayName": {
+    "tr": "D",
+    "en": "D"
+   },
+   "electricalType": "passive",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_000_1",
+     "position": [
+      -1.27,
+      0.0,
+      0.0
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "tht-lead",
+     "contact": {
+      "shape": "flat",
+      "sizeMm": [
+       0.45,
+       0.4
+      ],
+      "lengthMm": 3.0
+     },
+     "anchorOffsetMm": [
+      0.0,
+      3.0,
+      0.0
+     ]
+    }
+   ],
+   "noteTr": "Savak (drain)"
+  },
+  {
+   "id": "p2",
+   "number": "2",
+   "name": "S",
+   "displayName": {
+    "tr": "S",
+    "en": "S"
+   },
+   "electricalType": "passive",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_001_2",
+     "position": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "tht-lead",
+     "contact": {
+      "shape": "flat",
+      "sizeMm": [
+       0.45,
+       0.4
+      ],
+      "lengthMm": 3.0
+     },
+     "anchorOffsetMm": [
+      0.0,
+      3.0,
+      0.0
+     ]
+    }
+   ],
+   "noteTr": "Kaynak (source)"
+  },
+  {
+   "id": "p3",
+   "number": "3",
+   "name": "G",
+   "displayName": {
+    "tr": "G",
+    "en": "G"
+   },
+   "electricalType": "passive",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_002_3",
+     "position": [
+      1.27,
+      0.0,
+      0.0
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "tht-lead",
+     "contact": {
+      "shape": "flat",
+      "sizeMm": [
+       0.45,
+       0.4
+      ],
+      "lengthMm": 3.0
+     },
+     "anchorOffsetMm": [
+      0.0,
+      3.0,
+      0.0
+     ]
+    }
+   ],
+   "noteTr": "Geçit (gate)"
+  }
+ ],
+ "internalConnections": [],
+ "electrical": {
+  "parameters": [
+   {
+    "id": "v_breakdown",
+    "name": {
+     "tr": "Kırılma gerilimi",
+     "en": "Breakdown voltage"
+    },
+    "unit": "V",
+    "unitSymbol": "V",
+    "valueType": "number",
+    "default": 25.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": "geçit-kaynak"
+   },
+   {
+    "id": "idss",
+    "name": {
+     "tr": "Doyma savak akımı IDSS",
+     "en": "Saturation drain current IDSS"
+    },
+    "unit": "A",
+    "unitSymbol": "A",
+    "valueType": "number",
+    "default": 0.002,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "rating",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": null
+   },
+   {
+    "id": "vgs_off",
+    "name": {
+     "tr": "Kesim gerilimi VGS(off)",
+     "en": "Cut-off voltage VGS(off)"
+    },
+    "unit": "V",
+    "unitSymbol": "V",
+    "valueType": "number",
+    "default": -8.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "rating",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": null
+   }
+  ],
+  "simulation": {
+   "modelRef": null,
+   "deviceHint": "jfet_n",
+   "status": "not-available"
+  }
+ },
+ "schematic": {
+  "symbolRef": null,
+  "status": "generated-block"
+ },
+ "pcb": {
+  "footprintRef": "ntc.fp.to-92.151e0d42",
+  "kicadEquivalent": null,
+  "packageName": "TO-92",
+  "footprintVerified": false,
+  "status": "available"
+ },
+ "assets": {
+  "model": "models/ntc.dsc.mpf102.to-92.glb",
+  "thumbnail": "thumbnails/ntc.dsc.mpf102.to-92.webp",
+  "metadata": "metadata/ntc.dsc.mpf102.to-92.json",
+  "blendSource": ""
+ },
+ "materials": [
+  "epoxy_black",
+  "pin_tin",
+  "marking"
+ ],
+ "dynamicMaterials": [],
+ "interactiveParts": [],
+ "attachPoints": [],
+ "extensions": {
+  "source": {
+   "package": "notreda-labs-yeni-bilesenler-0.1.0-20261203",
+   "libraryVersion": "0.1.0",
+   "category": "discrete",
+   "subcategory": "jfet",
+   "family": "MPF102",
+   "geometryId": "ga15506063f28278b",
+   "template": "to92",
+   "technicalVerification": "pending_review"
+  },
+  "deviceType": {
+   "class": "jfet",
+   "channel": "N",
+   "idss_mA_range": [
+    2.0,
+    20.0
+   ],
+   "vgs_off_V_range": [
+    null,
+    -8.0
+   ]
+  },
+  "marking": [
+   "MPF102"
+  ]
+ },
+ "modelStats": {
+  "triangles": 164,
+  "vertices": 216,
+  "meshes": 1,
+  "nodes": 4,
+  "instancedNodes": 0,
+  "materials": 3,
+  "textures": 0,
+  "glbBytes": 9640,
+  "generationSeconds": 0,
+  "exportSeconds": 0,
+  "thumbnailSeconds": 0,
+  "usesGpuInstancing": false,
+  "glbDrawCalls": 3
+ },
+ "capabilities": {
+  "visualModel": "available",
+  "physicalMetadata": "validated",
+  "electricalPins": "requires-validation",
+  "simulationModel": "not-applicable",
+  "schematicSymbol": "not-available",
+  "pcbFootprint": "available"
+ },
+ "validation": {
+  "status": "validated",
+  "pinMappingSource": "requires-validation",
+  "checks": {
+   "sourceGeometryValidation": {
+    "ok": true,
+    "detail": "automatic geometry validation of the source package"
+   },
+   "anchorPositions": {
+    "ok": true,
+    "detail": "every pin anchor of the GLB within 0.02 mm of the metadata position"
+   },
+   "glbContainer": {
+    "ok": true
+   },
+   "noTextures": {
+    "ok": true
+   }
+  },
+  "validatedAt": "2026-12-02T23:42:47Z",
+  "validatorVersion": "import_expansion 1.0.0"
+ },
+ "notes": {
+  "tr": [
+   "Teknik veriler (pin adları, anma değerleri, ölçüler) atıf yapılan belgelere dayanılarak derlenmiştir; üretici belgesiyle karşılaştırılarak doğrulanmamıştır."
+  ]
+ },
+ "references": [
+  {
+   "title": "MPF102 data sheet",
+   "publisher": "onsemi",
+   "url": null,
+   "document": null,
+   "usedFor": [
+    "pinout",
+    "ratings",
+    "package"
+   ],
+   "verification": "engineering-knowledge",
+   "accessed": "",
+   "redistributed": false
+  },
+  {
+   "title": "JEDEC TO-226AA",
+   "publisher": "JEDEC",
+   "url": null,
+   "document": "JEDEC TO-226AA",
+   "usedFor": [
+    "package"
+   ],
+   "verification": "engineering-knowledge",
+   "accessed": "",
+   "redistributed": false
+  }
+ ],
+ "provenance": {
+  "geometry": "Bu proje için üretilmiş özgün parametrik model (şablon: to92)",
+  "data": "Belirtilen üretici belgeleri ve standartlardan yapay zekâ destekli derleme",
+  "authoring": "ai_assisted",
+  "generator": "notreda_gen",
+  "sourcePackage": "notreda-labs-yeni-bilesenler-0.1.0-20261203",
+  "license": {
+   "model_3d": "Özgün geometri; üçüncü taraf CAD verisi kullanılmamıştır. Hak sahibi: proje sahibi.",
+   "metadata": "Olgusal teknik veriler; atıf yapılan belgeler yayıncılarına aittir.",
+   "generator": "GPL-3.0-or-later (Blender bpy betikleri)",
+   "trademarks": "Üretici adları ve parça numaraları yalnızca tanımlama amacıyla kullanılır."
+  },
+  "thirdPartyAssets": []
+ }
+}

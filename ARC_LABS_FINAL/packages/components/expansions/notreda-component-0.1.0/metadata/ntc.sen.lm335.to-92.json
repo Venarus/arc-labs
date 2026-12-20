@@ -1,0 +1,406 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "ntc.sen.lm335.to-92",
+ "typeNumber": 2649,
+ "category": "sensor-module",
+ "classification": {
+  "contractCategory": "sensors",
+  "group": {
+   "id": "temperature-sensors",
+   "names": {
+    "tr": "Sıcaklık Sensörleri",
+    "en": "Temperature Sensors"
+   }
+  }
+ },
+ "names": {
+  "tr": "LM335 hassas sıcaklık sensörü (10 mV/K)",
+  "en": "LM335 precision temperature sensor (10 mV/K)"
+ },
+ "description": {
+  "tr": "LM335 hassas sıcaklık sensörü (10 mV/K). Kılıf/yapı: 3 bacaklı TO-92 plastik kılıf, 1,27 mm bacak aralığı. Başlıca değerler: Duyarlılık 10 mV/°C (10 mV/K); Sıcaklık ölçüm aralığı (en az) -40 °C; Sıcaklık ölçüm aralığı (en çok) 100 °C; Anma akımı 1 mA (çalışma akımı 0,4–5 mA).",
+  "en": "LM335 precision temperature sensor (10 mV/K). Package: TO-92. Key values: Sensitivity 10 mV/°C; Temperature range (min) -40 °C; Temperature range (max) 100 °C; Rated current 1 mA."
+ },
+ "keywords": [
+  "lm335",
+  "lm335z",
+  "to-92",
+  "stmicroelectronics",
+  "temperature",
+  "sıcaklık sensörleri"
+ ],
+ "referenceDesignatorPrefix": "U",
+ "variant": {
+  "package": "TO-92",
+  "manufacturer": "STMicroelectronics",
+  "partNumber": "LM335Z"
+ },
+ "mounting": {
+  "type": "tht",
+  "breadboardCompatible": false,
+  "pinPitchMm": 1.27,
+  "rowSpacingMm": null,
+  "placement": {
+   "hosts": [
+    "pcb"
+   ],
+   "snap": "none",
+   "rotationStepDeg": 90,
+   "straddlesCentreChannel": false,
+   "insertion": "downward-plugs",
+   "notesTr": null
+  }
+ },
+ "physical": {
+  "units": "mm",
+  "frame": "right-handed, +Y up, seating plane Y = 0",
+  "boundingBox": {
+   "min": [
+    -2.3,
+    -3.0,
+    -2.2
+   ],
+   "max": [
+    2.3,
+    7.6,
+    1.42
+   ]
+  },
+  "size": {
+   "x": 4.6,
+   "y": 10.6,
+   "z": 3.62
+  },
+  "nominalBody": {
+   "length": 4.6,
+   "width": 3.6,
+   "height": 4.6
+  },
+  "dimensionSource": "nominal değerler; kaynak: JEDEC TO-226AA (TO-92)",
+  "dimensionVerification": "nominal-generic"
+ },
+ "pins": [
+  {
+   "id": "p1",
+   "number": "1",
+   "name": "ADJ",
+   "displayName": {
+    "tr": "ADJ",
+    "en": "ADJ"
+   },
+   "electricalType": "analog-in",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_000_1",
+     "position": [
+      -1.27,
+      0.0,
+      0.0
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "tht-lead",
+     "contact": {
+      "shape": "flat",
+      "sizeMm": [
+       0.45,
+       0.4
+      ],
+      "lengthMm": 3.0
+     },
+     "anchorOffsetMm": [
+      0.0,
+      3.0,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2",
+   "number": "2",
+   "name": "+",
+   "displayName": {
+    "tr": "+",
+    "en": "+"
+   },
+   "electricalType": "passive",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_001_2",
+     "position": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "tht-lead",
+     "contact": {
+      "shape": "flat",
+      "sizeMm": [
+       0.45,
+       0.4
+      ],
+      "lengthMm": 3.0
+     },
+     "anchorOffsetMm": [
+      0.0,
+      3.0,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p3",
+   "number": "3",
+   "name": "-",
+   "displayName": {
+    "tr": "-",
+    "en": "-"
+   },
+   "electricalType": "passive",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_002_3",
+     "position": [
+      1.27,
+      0.0,
+      0.0
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "tht-lead",
+     "contact": {
+      "shape": "flat",
+      "sizeMm": [
+       0.45,
+       0.4
+      ],
+      "lengthMm": 3.0
+     },
+     "anchorOffsetMm": [
+      0.0,
+      3.0,
+      0.0
+     ]
+    }
+   ]
+  }
+ ],
+ "internalConnections": [],
+ "electrical": {
+  "parameters": [
+   {
+    "id": "sensitivity",
+    "name": {
+     "tr": "Duyarlılık",
+     "en": "Sensitivity"
+    },
+    "unit": "V/degC",
+    "unitSymbol": "V/°C",
+    "valueType": "number",
+    "default": 0.01,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": "10 mV/K"
+   },
+   {
+    "id": "temp_min",
+    "name": {
+     "tr": "Sıcaklık ölçüm aralığı (en az)",
+     "en": "Temperature range (min)"
+    },
+    "unit": "degC",
+    "unitSymbol": "°C",
+    "valueType": "number",
+    "default": -40.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "rating",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": null
+   },
+   {
+    "id": "temp_max",
+    "name": {
+     "tr": "Sıcaklık ölçüm aralığı (en çok)",
+     "en": "Temperature range (max)"
+    },
+    "unit": "degC",
+    "unitSymbol": "°C",
+    "valueType": "number",
+    "default": 100.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "rating",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": null
+   },
+   {
+    "id": "i_rated",
+    "name": {
+     "tr": "Anma akımı",
+     "en": "Rated current"
+    },
+    "unit": "A",
+    "unitSymbol": "A",
+    "valueType": "number",
+    "default": 0.001,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": "çalışma akımı 0,4–5 mA"
+   }
+  ],
+  "simulation": {
+   "modelRef": null,
+   "deviceHint": null,
+   "status": "not-available"
+  }
+ },
+ "schematic": {
+  "symbolRef": null,
+  "status": "generated-block"
+ },
+ "pcb": {
+  "footprintRef": "ntc.fp.to-92.151e0d42",
+  "kicadEquivalent": null,
+  "packageName": "TO-92",
+  "footprintVerified": false,
+  "status": "available"
+ },
+ "assets": {
+  "model": "models/ntc.sen.lm335.to-92.glb",
+  "thumbnail": "thumbnails/ntc.sen.lm335.to-92.webp",
+  "metadata": "metadata/ntc.sen.lm335.to-92.json",
+  "blendSource": ""
+ },
+ "materials": [
+  "epoxy_black",
+  "pin_tin",
+  "marking"
+ ],
+ "dynamicMaterials": [],
+ "interactiveParts": [],
+ "attachPoints": [],
+ "extensions": {
+  "source": {
+   "package": "notreda-labs-yeni-bilesenler-0.1.0-20261203",
+   "libraryVersion": "0.1.0",
+   "category": "sensor_module",
+   "subcategory": "temperature",
+   "family": "LM335",
+   "geometryId": "ga15506063f28278b",
+   "template": "to92",
+   "technicalVerification": "pending_review"
+  },
+  "marking": [
+   "LM335"
+  ]
+ },
+ "modelStats": {
+  "triangles": 175,
+  "vertices": 229,
+  "meshes": 1,
+  "nodes": 4,
+  "instancedNodes": 0,
+  "materials": 3,
+  "textures": 0,
+  "glbBytes": 10020,
+  "generationSeconds": 0,
+  "exportSeconds": 0,
+  "thumbnailSeconds": 0,
+  "usesGpuInstancing": false,
+  "glbDrawCalls": 3
+ },
+ "capabilities": {
+  "visualModel": "available",
+  "physicalMetadata": "validated",
+  "electricalPins": "requires-validation",
+  "simulationModel": "not-applicable",
+  "schematicSymbol": "not-available",
+  "pcbFootprint": "available"
+ },
+ "validation": {
+  "status": "validated",
+  "pinMappingSource": "requires-validation",
+  "checks": {
+   "sourceGeometryValidation": {
+    "ok": true,
+    "detail": "automatic geometry validation of the source package"
+   },
+   "anchorPositions": {
+    "ok": true,
+    "detail": "every pin anchor of the GLB within 0.02 mm of the metadata position"
+   },
+   "glbContainer": {
+    "ok": true
+   },
+   "noTextures": {
+    "ok": true
+   }
+  },
+  "validatedAt": "2026-12-02T23:42:52Z",
+  "validatorVersion": "import_expansion 1.0.0"
+ },
+ "notes": {
+  "tr": [
+   "Teknik veriler (pin adları, anma değerleri, ölçüler) atıf yapılan belgelere dayanılarak derlenmiştir; üretici belgesiyle karşılaştırılarak doğrulanmamıştır."
+  ]
+ },
+ "references": [
+  {
+   "title": "LM135, LM235, LM335 precision temperature sensors datasheet",
+   "publisher": "STMicroelectronics",
+   "url": "https://www.st.com/resource/en/datasheet/lm335.pdf",
+   "document": null,
+   "usedFor": [
+    "pinout",
+    "ratings",
+    "package"
+   ],
+   "verification": "engineering-knowledge",
+   "accessed": "2026-12-02",
+   "redistributed": false
+  }
+ ],
+ "provenance": {
+  "geometry": "Bu proje için üretilmiş özgün parametrik model (şablon: to92)",
+  "data": "Belirtilen üretici belgeleri ve standartlardan yapay zekâ destekli derleme",
+  "authoring": "ai_assisted",
+  "generator": "notreda_gen",
+  "sourcePackage": "notreda-labs-yeni-bilesenler-0.1.0-20261203",
+  "license": {
+   "model_3d": "Özgün geometri; üçüncü taraf CAD verisi kullanılmamıştır. Hak sahibi: proje sahibi.",
+   "metadata": "Olgusal teknik veriler; atıf yapılan belgeler yayıncılarına aittir.",
+   "generator": "GPL-3.0-or-later (Blender bpy betikleri)",
+   "trademarks": "Üretici adları ve parça numaraları yalnızca tanımlama amacıyla kullanılır."
+  },
+  "thirdPartyAssets": []
+ }
+}

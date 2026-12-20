@@ -1,0 +1,376 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "diode-zener-1n4733a",
+ "typeNumber": 19,
+ "category": "semiconductor",
+ "names": {
+  "tr": "Zener Diyot (1N4733A, 5,1 V)",
+  "en": "Zener Diode (1N4733A, 5.1 V)"
+ },
+ "description": {
+  "tr": "5,1 V, 1 W zener gerilim regülatör diyodu. Cam DO-41 kılıf; siyah bant katodu gösterir. Ters kutuplamada zener geriliminde iletir."
+ },
+ "keywords": [
+  "diyot",
+  "diode",
+  "zener",
+  "1n4733",
+  "regülatör"
+ ],
+ "referenceDesignatorPrefix": "D",
+ "variant": {
+  "manufacturer": "Vishay",
+  "partNumber": "1N4733A",
+  "package": "DO-41 (cam)"
+ },
+ "mounting": {
+  "type": "tht",
+  "breadboardCompatible": true,
+  "pinPitchMm": 10.16,
+  "rowSpacingMm": null,
+  "placement": {
+   "hosts": [
+    "breadboard",
+    "pcb"
+   ],
+   "snap": "breadboard-grid",
+   "rotationStepDeg": 90,
+   "straddlesCentreChannel": false,
+   "notesTr": "Kutupludur; iki bacak farklı şeritlere takılmalıdır."
+  }
+ },
+ "physical": {
+  "units": "mm",
+  "frame": "right-handed, +Y up, seating plane Y = 0",
+  "boundingBox": {
+   "min": [
+    -5.48,
+    -5.0,
+    -1.32
+   ],
+   "max": [
+    5.48,
+    2.87,
+    1.32
+   ]
+  },
+  "size": {
+   "x": 10.96,
+   "y": 7.87,
+   "z": 2.64
+  },
+  "nominalBody": null,
+  "dimensionSource": "standard-outline",
+  "dimensionVerification": "engineering-knowledge"
+ },
+ "pins": [
+  {
+   "id": "anode",
+   "number": "A",
+   "name": "A",
+   "electricalType": "passive",
+   "displayName": {
+    "tr": "Anot",
+    "en": "Anode"
+   },
+   "polarity": "anode",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "CP__anode__main",
+     "position": [
+      -5.08,
+      0.0,
+      0.0
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "tht-lead",
+     "contact": {
+      "shape": "round",
+      "sizeMm": [
+       0.8
+      ],
+      "lengthMm": 5.0
+     }
+    }
+   ]
+  },
+  {
+   "id": "cathode",
+   "number": "K",
+   "name": "K",
+   "electricalType": "passive",
+   "displayName": {
+    "tr": "Katot",
+    "en": "Cathode"
+   },
+   "polarity": "cathode",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "CP__cathode__main",
+     "position": [
+      5.08,
+      0.0,
+      0.0
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "tht-lead",
+     "contact": {
+      "shape": "round",
+      "sizeMm": [
+       0.8
+      ],
+      "lengthMm": 5.0
+     }
+    }
+   ]
+  }
+ ],
+ "internalConnections": [],
+ "electrical": {
+  "parameters": [
+   {
+    "id": "zenerVoltage",
+    "name": {
+     "tr": "Zener gerilimi",
+     "en": "Zener voltage"
+    },
+    "unit": "V",
+    "unitSymbol": "V",
+    "valueType": "number",
+    "default": 5.1,
+    "min": 2.4,
+    "max": 100.0,
+    "options": null,
+    "kind": "configurable",
+    "source": "generic-default",
+    "editable": true,
+    "noteTr": null
+   },
+   {
+    "id": "forwardVoltage",
+    "name": {
+     "tr": "İleri gerilim (model)",
+     "en": "Forward voltage (model)"
+    },
+    "unit": "V",
+    "unitSymbol": "V",
+    "valueType": "number",
+    "default": 0.9,
+    "min": 0.1,
+    "max": 3.0,
+    "options": null,
+    "kind": "configurable",
+    "source": "generic-default",
+    "editable": true,
+    "noteTr": null
+   },
+   {
+    "id": "powerRating",
+    "name": {
+     "tr": "Güç sınırı",
+     "en": "Power dissipation"
+    },
+    "unit": "W",
+    "unitSymbol": "W",
+    "valueType": "number",
+    "default": 1.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "rating",
+    "source": "manufacturer-spec",
+    "editable": false,
+    "noteTr": null
+   },
+   {
+    "id": "testCurrent",
+    "name": {
+     "tr": "Test akımı (Izt)",
+     "en": "Test current (Izt)"
+    },
+    "unit": "A",
+    "unitSymbol": "A",
+    "valueType": "number",
+    "default": 0.049,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "manufacturer-spec",
+    "editable": false,
+    "noteTr": null
+   }
+  ],
+  "simulation": {
+   "modelRef": "notreda.sim.diode",
+   "deviceHint": "1N4733A",
+   "status": "reference-only"
+  }
+ },
+ "schematic": {
+  "symbolRef": "notreda.sym.diode-zener",
+  "status": "reference-only"
+ },
+ "pcb": {
+  "footprintRef": "notreda.fp.D_DO-41_SOD81_P10.16mm_Horizontal",
+  "kicadEquivalent": "Diode_THT:D_DO-41_SOD81_P10.16mm_Horizontal",
+  "packageName": "DO-41 (cam)",
+  "footprintVerified": false,
+  "status": "reference-only"
+ },
+ "assets": {
+  "model": "assets/models/diode-zener-1n4733a.glb",
+  "thumbnail": "assets/thumbnails/diode-zener-1n4733a.png",
+  "metadata": "assets/metadata/diode-zener-1n4733a.json",
+  "blendSource": "blender/source/diode-zener-1n4733a.blend"
+ },
+ "materials": [
+  "NL_glass_amber",
+  "NL_ink_black",
+  "NL_metal_copper",
+  "NL_metal_dark",
+  "NL_metal_tin"
+ ],
+ "dynamicMaterials": [],
+ "interactiveParts": [],
+ "attachPoints": [],
+ "extensions": {},
+ "modelStats": {
+  "triangles": 340,
+  "vertices": 268,
+  "meshes": 1,
+  "nodes": 4,
+  "instancedNodes": 0,
+  "materials": 5,
+  "textures": 0,
+  "glbBytes": 13368,
+  "generationSeconds": 0.1221,
+  "exportSeconds": 0.0191,
+  "thumbnailSeconds": 2.9882,
+  "usesGpuInstancing": false,
+  "glbVertices": 268,
+  "glbDrawCalls": 5,
+  "worstAnchorDistanceMm": 0.3452
+ },
+ "capabilities": {
+  "visualModel": "available",
+  "physicalMetadata": "validated",
+  "electricalPins": "validated",
+  "simulationModel": "reference-only",
+  "schematicSymbol": "reference-only",
+  "pcbFootprint": "reference-only"
+ },
+ "validation": {
+  "status": "validated",
+  "pinMappingSource": "by-construction",
+  "checks": {
+   "requiredFields": {
+    "ok": true
+   },
+   "schemaVersion": {
+    "ok": true
+   },
+   "assetPathsPortable": {
+    "ok": true
+   },
+   "assetFilesExist": {
+    "ok": true
+   },
+   "thumbnail": {
+    "ok": true
+   },
+   "thumbnailMetadataFree": {
+    "ok": true
+   },
+   "blendSource": {
+    "ok": true
+   },
+   "pinDefinitions": {
+    "ok": true
+   },
+   "internalConnections": {
+    "ok": true
+   },
+   "electricalParameters": {
+    "ok": true
+   },
+   "materialsKnown": {
+    "ok": true
+   },
+   "glbContainer": {
+    "ok": true
+   },
+   "rootNode": {
+    "ok": true,
+    "detail": "scene roots: ['NL_ROOT__diode-zener-1n4733a']"
+   },
+   "noTextures": {
+    "ok": true
+   },
+   "materialsMatch": {
+    "ok": true
+   },
+   "triangleCount": {
+    "ok": true
+   },
+   "unitScaleMetres": {
+    "ok": true,
+    "detail": "largest dimension 10.960 mm"
+   },
+   "boundingBox": {
+    "ok": true
+   },
+   "anchorPositions": {
+    "ok": true
+   },
+   "interactiveAndAttachNodes": {
+    "ok": true
+   },
+   "anchorGeometry": {
+    "ok": true
+   }
+  },
+  "validatedAt": "2026-12-10T06:24:15Z",
+  "validatorVersion": "1.0.0"
+ },
+ "notes": {
+  "tr": [
+   "Gövdedeki bant katot (K) ucunu gösterir; modelde katot +X tarafındadır.",
+   "Bacak çapı 0,8 mm'dir; breadboard üreticisinin önerdiği 0,4–0,7 mm aralığının üzerindedir, takılabilir ancak kontakları zorlayabilir."
+  ]
+ },
+ "references": [
+  {
+   "title": "1N4728A to 1N4764A Zener diodes",
+   "publisher": "Vishay",
+   "url": "https://www.vishay.com",
+   "document": null,
+   "usedFor": [
+    "ratings",
+    "package"
+   ],
+   "verification": "engineering-knowledge",
+   "accessed": "2026-12-02",
+   "redistributed": false
+  }
+ ],
+ "provenance": {
+  "geometry": "original-procedural",
+  "generator": "nlgen 1.0.0",
+  "template": "leaded.axial",
+  "blenderVersion": "5.3.0",
+  "generatedAt": "2026-12-02T13:11:16Z",
+  "thirdPartyAssets": [],
+  "license": "unassigned - pending NOTREDA Labs licensing decision"
+ }
+}

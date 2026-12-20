@@ -1,0 +1,212 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "digital-flip-flop",
+  "title": "Sayısal flip-flop (74HC74 ikiye bölücü)",
+  "description": "74HC74 D flip-flop, Q̄ çıkışı D girişine bağlı: her yükselen saat kenarında Q terslenir (1 MHz → 500 kHz).",
+  "category": "digital",
+  "project": {
+    "schemaVersion": "1.0.0",
+    "id": "ex-digital-flip-flop",
+    "name": "Sayısal flip-flop",
+    "revision": 1,
+    "components": [
+      {
+        "id": "CLK",
+        "definitionId": "clock-source",
+        "reference": "CLK",
+        "parameters": {
+          "frequency": 1000000
+        }
+      },
+      {
+        "id": "HI",
+        "definitionId": "logic-input",
+        "reference": "HI",
+        "parameters": {
+          "level": "H"
+        }
+      },
+      {
+        "id": "U1",
+        "definitionId": "74hc74",
+        "reference": "U1",
+        "parameters": {
+          "propagationDelay": 1.5e-8
+        }
+      }
+    ],
+    "nets": [
+      {
+        "id": "clk",
+        "pins": [
+          {
+            "componentId": "CLK",
+            "pinId": "out"
+          },
+          {
+            "componentId": "U1",
+            "pinId": "1CLK"
+          }
+        ]
+      },
+      {
+        "id": "hi",
+        "pins": [
+          {
+            "componentId": "HI",
+            "pinId": "out"
+          },
+          {
+            "componentId": "U1",
+            "pinId": "1PRE"
+          },
+          {
+            "componentId": "U1",
+            "pinId": "1CLR"
+          }
+        ]
+      },
+      {
+        "id": "qn",
+        "pins": [
+          {
+            "componentId": "U1",
+            "pinId": "1Qn"
+          },
+          {
+            "componentId": "U1",
+            "pinId": "1D"
+          }
+        ]
+      },
+      {
+        "id": "q",
+        "pins": [
+          {
+            "componentId": "U1",
+            "pinId": "1Q"
+          }
+        ]
+      }
+    ],
+    "wires": [],
+    "schematic": null,
+    "pcb": null,
+    "settings": {}
+  },
+  "request": {
+    "schemaVersion": "1.0.0",
+    "analysis": {
+      "type": "digital",
+      "stopTime": 0.00001
+    }
+  },
+  "expected": [
+    {
+      "name": "Q çıkış periyodu",
+      "unit": "s",
+      "value": 0.000002,
+      "source": "2 × saat periyodu",
+      "tolerance": 1e-12,
+      "toleranceKind": "relative"
+    },
+    {
+      "name": "Q görev oranı",
+      "unit": "",
+      "value": 0.5,
+      "source": "ikiye bölücü: %50",
+      "tolerance": 1e-12,
+      "toleranceKind": "relative"
+    },
+    {
+      "name": "Saat kenarından Q değişimine gecikme",
+      "unit": "s",
+      "value": 1.5e-8,
+      "source": "yayılım gecikmesi parametresi (15 ns)",
+      "tolerance": 1e-15,
+      "toleranceKind": "absolute"
+    }
+  ],
+  "actual": {
+    "status": "completed",
+    "analysis": "digital",
+    "simulationTime": 0.00001,
+    "checks": [
+      {
+        "name": "Q çıkış periyodu",
+        "value": 0.000002,
+        "absoluteError": 0,
+        "relativeError": 0,
+        "passed": true
+      },
+      {
+        "name": "Q görev oranı",
+        "value": 0.4999999999999999,
+        "absoluteError": 1.1102230246251565e-16,
+        "relativeError": 2.220446049250313e-16,
+        "passed": true
+      },
+      {
+        "name": "Saat kenarından Q değişimine gecikme",
+        "value": 1.5000000000000068e-8,
+        "absoluteError": 6.948317145445432e-23,
+        "relativeError": 4.632211430296956e-15,
+        "passed": true
+      }
+    ],
+    "convergence": {
+      "converged": true,
+      "method": "none",
+      "solver": "none",
+      "unknowns": 16,
+      "iterations": 66,
+      "acceptedSteps": null,
+      "rejectedSteps": null
+    },
+    "diagnostics": [
+      {
+        "code": "CONN_UNCONNECTED_PIN",
+        "severity": "info",
+        "message": "Bağlanmamış bacak: \"CLK\" bileşeninin 2 bacağı hiçbir yere bağlı değil (vcc, gnd)."
+      },
+      {
+        "code": "CONN_UNCONNECTED_PIN",
+        "severity": "info",
+        "message": "Bağlanmamış bacak: \"HI\" bileşeninin 2 bacağı hiçbir yere bağlı değil (vcc, gnd)."
+      },
+      {
+        "code": "CONN_UNCONNECTED_PIN",
+        "severity": "info",
+        "message": "Bağlanmamış bacak: \"U1\" bileşeninin 9 bacağı hiçbir yere bağlı değil (1Q, 2Qn, 2Q, 2PRE, 2CLK, 2D, 2CLR, VCC, … (+1))."
+      },
+      {
+        "code": "DIG_FLOATING_INPUT",
+        "severity": "warning",
+        "message": "Sayısal giriş boşta: \"U1\" bileşeninin \"2D\" girişi sürülmüyor."
+      },
+      {
+        "code": "DIG_FLOATING_INPUT",
+        "severity": "warning",
+        "message": "Sayısal giriş boşta: \"U1\" bileşeninin \"2CLK\" girişi sürülmüyor."
+      },
+      {
+        "code": "DIG_FLOATING_INPUT",
+        "severity": "warning",
+        "message": "Sayısal giriş boşta: \"U1\" bileşeninin \"2PRE\" girişi sürülmüyor."
+      },
+      {
+        "code": "DIG_FLOATING_INPUT",
+        "severity": "warning",
+        "message": "Sayısal giriş boşta: \"U1\" bileşeninin \"2CLR\" girişi sürülmüyor."
+      }
+    ]
+  },
+  "validation": {
+    "status": "doğrulandı",
+    "passedChecks": 3,
+    "totalChecks": 3
+  },
+  "limitations": [
+    "Kurulum/tutma süresi ihlalleri yalnızca ilgili parametreler verilirse denetlenir; yarı kararlılık (metastability) modellenmez."
+  ]
+}

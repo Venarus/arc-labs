@@ -1,0 +1,1112 @@
+{
+  "measuredAt": "2026-12-12T06:25:23.710Z",
+  "machine": {
+    "cpu": "Intel(R) Core(TM) 7 240H",
+    "logicalCores": 16,
+    "memoryGB": 23.6,
+    "freeMemoryGBAtStart": 5.8,
+    "os": "Windows_NT 10.0.26300 x64",
+    "node": "v24.16.0"
+  },
+  "conditions": {
+    "window": "1440 x 900 CSS pixels at device scale 1, off-screen and unfocused",
+    "builds": "startup: production bundle (apps/desktop/dist); scenes, simulation, workspaces: test bundle (apps/desktop/dist-e2e, the same code plus the test hook); unpackaged",
+    "profile": "an empty data folder for every start",
+    "load": "the computer was in normal desktop use during the run (other applications open)"
+  },
+  "startup": {
+    "runs": [
+      {
+        "appReadyMs": 195,
+        "windowReadyMs": 560,
+        "welcomeVisibleMs": 2342,
+        "modulesActiveMs": 3198,
+        "libraryCompleteMs": 3565,
+        "libraryDefinitions": 1793,
+        "exampleOpenMs": 816,
+        "welcomeMemoryMB": 559.2,
+        "welcomeCpuPercent": 0.2,
+        "workspaceMemoryMB": 648.7,
+        "workspaceRendererMemoryMB": 261.7,
+        "workspaceGpuProcessMemoryMB": 223.9,
+        "workspaceCpuPercent": 0.1,
+        "processes": 4
+      },
+      {
+        "appReadyMs": 91,
+        "windowReadyMs": 283,
+        "welcomeVisibleMs": 392,
+        "modulesActiveMs": 471,
+        "libraryCompleteMs": 783,
+        "libraryDefinitions": 1793,
+        "exampleOpenMs": 788,
+        "welcomeMemoryMB": 562.1,
+        "welcomeCpuPercent": 0,
+        "workspaceMemoryMB": 652.1,
+        "workspaceRendererMemoryMB": 261.9,
+        "workspaceGpuProcessMemoryMB": 224.4,
+        "workspaceCpuPercent": 0,
+        "processes": 4
+      },
+      {
+        "appReadyMs": 96,
+        "windowReadyMs": 303,
+        "welcomeVisibleMs": 423,
+        "modulesActiveMs": 499,
+        "libraryCompleteMs": 864,
+        "libraryDefinitions": 1793,
+        "exampleOpenMs": 781,
+        "welcomeMemoryMB": 560.5,
+        "welcomeCpuPercent": 0,
+        "workspaceMemoryMB": 656.6,
+        "workspaceRendererMemoryMB": 265.2,
+        "workspaceGpuProcessMemoryMB": 224.1,
+        "workspaceCpuPercent": 0.1,
+        "processes": 4
+      },
+      {
+        "appReadyMs": 84,
+        "windowReadyMs": 275,
+        "welcomeVisibleMs": 377,
+        "modulesActiveMs": 464,
+        "libraryCompleteMs": 793,
+        "libraryDefinitions": 1793,
+        "exampleOpenMs": 810,
+        "welcomeMemoryMB": 557,
+        "welcomeCpuPercent": 0,
+        "workspaceMemoryMB": 648.3,
+        "workspaceRendererMemoryMB": 261.3,
+        "workspaceGpuProcessMemoryMB": 223.9,
+        "workspaceCpuPercent": 0,
+        "processes": 4
+      },
+      {
+        "appReadyMs": 85,
+        "windowReadyMs": 287,
+        "welcomeVisibleMs": 391,
+        "modulesActiveMs": 472,
+        "libraryCompleteMs": 808,
+        "libraryDefinitions": 1793,
+        "exampleOpenMs": 789,
+        "welcomeMemoryMB": 557.2,
+        "welcomeCpuPercent": 0,
+        "workspaceMemoryMB": 647,
+        "workspaceRendererMemoryMB": 260.7,
+        "workspaceGpuProcessMemoryMB": 223.5,
+        "workspaceCpuPercent": 0.1,
+        "processes": 4
+      }
+    ],
+    "median": {
+      "appReadyMs": 91,
+      "windowReadyMs": 287,
+      "welcomeVisibleMs": 392,
+      "modulesActiveMs": 472,
+      "libraryCompleteMs": 808,
+      "libraryDefinitions": 1793,
+      "exampleOpenMs": 789,
+      "welcomeMemoryMB": 559.2,
+      "welcomeCpuPercent": 0,
+      "workspaceMemoryMB": 648.7,
+      "workspaceRendererMemoryMB": 261.7,
+      "workspaceGpuProcessMemoryMB": 223.9,
+      "workspaceCpuPercent": 0.1,
+      "processes": 4
+    },
+    "notes": {
+      "appReadyMs": "process creation to app.whenReady(), measured by the main process",
+      "windowReadyMs": "process creation to the ready-to-show event of the window, measured by the main process",
+      "welcomeVisibleMs": "start of the test driver to the welcome screen in the DOM (includes the time the driver needs to attach)",
+      "modulesActiveMs": "start of the test driver to the log line that reports all four modules active (same upper bound)",
+      "libraryCompleteMs": "start of the test driver to the log line that reports the complete component library: the core library and the expansion packages, every definition validated against the contract",
+      "exampleOpenMs": "click on the example \"Buton ile LED\" to the 3D view being ready",
+      "memory": "sum of the working sets of all processes of the application (shared pages are counted in every process)",
+      "cpu": "sum over the processes, in percent of ONE logical core, over 3 s without input"
+    }
+  },
+  "bundle": {
+    "rendererBytes": 4319058,
+    "mainBytes": 186875,
+    "preloadBytes": 4447,
+    "scriptChunks": [
+      {
+        "file": "GLTFLoader.js",
+        "bytes": 656446,
+        "loadedAtStart": false
+      },
+      {
+        "file": "index.js",
+        "bytes": 564726,
+        "loadedAtStart": true
+      },
+      {
+        "file": "pcb-schematic.adapter.js",
+        "bytes": 532877,
+        "loadedAtStart": false
+      },
+      {
+        "file": "instrument.worker.js",
+        "bytes": 459936,
+        "loadedAtStart": false
+      },
+      {
+        "file": "simulation.worker.js",
+        "bytes": 455440,
+        "loadedAtStart": false
+      },
+      {
+        "file": "engine.worker.js",
+        "bytes": 385260,
+        "loadedAtStart": false
+      },
+      {
+        "file": "spiceExport.js",
+        "bytes": 299097,
+        "loadedAtStart": false
+      },
+      {
+        "file": "engine-C3mPcBXY.js",
+        "bytes": 255865,
+        "loadedAtStart": false
+      },
+      {
+        "file": "surface.js",
+        "bytes": 141330,
+        "loadedAtStart": false
+      },
+      {
+        "file": "Workbench.js",
+        "bytes": 71704,
+        "loadedAtStart": false
+      },
+      {
+        "file": "intelHex.js",
+        "bytes": 66828,
+        "loadedAtStart": false
+      },
+      {
+        "file": "simulation.adapter.js",
+        "bytes": 45856,
+        "loadedAtStart": false
+      },
+      {
+        "file": "engine3d.adapter.js",
+        "bytes": 39470,
+        "loadedAtStart": false
+      },
+      {
+        "file": "viewer3d.js",
+        "bytes": 35653,
+        "loadedAtStart": false
+      },
+      {
+        "file": "validation.worker.js",
+        "bytes": 22346,
+        "loadedAtStart": false
+      },
+      {
+        "file": "components.adapter.js",
+        "bytes": 12447,
+        "loadedAtStart": false
+      },
+      {
+        "file": "SettingsDialog.js",
+        "bytes": 4507,
+        "loadedAtStart": false
+      },
+      {
+        "file": "ModelPreview.js",
+        "bytes": 3889,
+        "loadedAtStart": false
+      },
+      {
+        "file": "HelpDialog.js",
+        "bytes": 3485,
+        "loadedAtStart": false
+      },
+      {
+        "file": "AboutDialog.js",
+        "bytes": 3124,
+        "loadedAtStart": false
+      },
+      {
+        "file": "ModuleManagerDialog.js",
+        "bytes": 2226,
+        "loadedAtStart": false
+      }
+    ],
+    "note": "loadedAtStart: referenced by index.html (entry and its static imports); the other chunks are fetched when a module or a dialog is first used"
+  },
+  "durationSeconds": 300,
+  "workspaces": {
+    "example": "Buton ile LED (5 components, 4 footprints, routed board)",
+    "runs": [
+      {
+        "schematicFirstOpenMs": 132,
+        "pcbFirstOpenMs": 49,
+        "pcb3dFirstOpenMs": 372,
+        "simulationFirstOpenMs": 186,
+        "design3dReturnMs": 27,
+        "schematicSecondOpenMs": 66,
+        "memoryAllWorkspacesOpenedMB": 792.6
+      },
+      {
+        "schematicFirstOpenMs": 109,
+        "pcbFirstOpenMs": 54,
+        "pcb3dFirstOpenMs": 347,
+        "simulationFirstOpenMs": 154,
+        "design3dReturnMs": 24,
+        "schematicSecondOpenMs": 63,
+        "memoryAllWorkspacesOpenedMB": 780
+      },
+      {
+        "schematicFirstOpenMs": 112,
+        "pcbFirstOpenMs": 45,
+        "pcb3dFirstOpenMs": 379,
+        "simulationFirstOpenMs": 200,
+        "design3dReturnMs": 26,
+        "schematicSecondOpenMs": 69,
+        "memoryAllWorkspacesOpenedMB": 773.6
+      },
+      {
+        "schematicFirstOpenMs": 100,
+        "pcbFirstOpenMs": 67,
+        "pcb3dFirstOpenMs": 346,
+        "simulationFirstOpenMs": 158,
+        "design3dReturnMs": 25,
+        "schematicSecondOpenMs": 56,
+        "memoryAllWorkspacesOpenedMB": 805.9
+      },
+      {
+        "schematicFirstOpenMs": 127,
+        "pcbFirstOpenMs": 63,
+        "pcb3dFirstOpenMs": 312,
+        "simulationFirstOpenMs": 193,
+        "design3dReturnMs": 33,
+        "schematicSecondOpenMs": 59,
+        "memoryAllWorkspacesOpenedMB": 756.7
+      },
+      {
+        "schematicFirstOpenMs": 102,
+        "pcbFirstOpenMs": 54,
+        "pcb3dFirstOpenMs": 353,
+        "simulationFirstOpenMs": 146,
+        "design3dReturnMs": 29,
+        "schematicSecondOpenMs": 67,
+        "memoryAllWorkspacesOpenedMB": 786.7
+      },
+      {
+        "schematicFirstOpenMs": 113,
+        "pcbFirstOpenMs": 48,
+        "pcb3dFirstOpenMs": 348,
+        "simulationFirstOpenMs": 152,
+        "design3dReturnMs": 23,
+        "schematicSecondOpenMs": 62,
+        "memoryAllWorkspacesOpenedMB": 768.6
+      },
+      {
+        "schematicFirstOpenMs": 113,
+        "pcbFirstOpenMs": 48,
+        "pcb3dFirstOpenMs": 310,
+        "simulationFirstOpenMs": 188,
+        "design3dReturnMs": 23,
+        "schematicSecondOpenMs": 55,
+        "memoryAllWorkspacesOpenedMB": 768.2
+      },
+      {
+        "schematicFirstOpenMs": 127,
+        "pcbFirstOpenMs": 48,
+        "pcb3dFirstOpenMs": 350,
+        "simulationFirstOpenMs": 167,
+        "design3dReturnMs": 26,
+        "schematicSecondOpenMs": 52,
+        "memoryAllWorkspacesOpenedMB": 776.6
+      }
+    ],
+    "median": {
+      "schematicFirstOpenMs": 113,
+      "pcbFirstOpenMs": 49,
+      "pcb3dFirstOpenMs": 348,
+      "simulationFirstOpenMs": 167,
+      "design3dReturnMs": 26,
+      "schematicSecondOpenMs": 62,
+      "memoryAllWorkspacesOpenedMB": 776.6
+    },
+    "note": "time from the click on the workspace tab until its editor is shown; the first opening includes loading the code of the module (lazy chunk) and, for the 3D board view, its GLB models"
+  },
+  "scenes": {
+    "entries": [
+      {
+        "kind": "ladder",
+        "requestedInstances": 50,
+        "components": 50,
+        "differentModels": 3,
+        "wires": 74,
+        "nets": 26,
+        "commandBatchMs": 8.5,
+        "modelsLoadedAfterMs": 398,
+        "scene": {
+          "instances": 50,
+          "instancesWithAsset": 50,
+          "instancingPools": 12,
+          "pooledInstances": 274,
+          "wires": 74,
+          "componentTriangles": 22734,
+          "wireTriangles": 18996
+        },
+        "assets": {
+          "models": 3,
+          "geometries": 12,
+          "materials": 11,
+          "textures": 0,
+          "megabytes": 0.04,
+          "totalLoadTimeMs": 496
+        },
+        "view": {
+          "width": 872,
+          "height": 771,
+          "pixelRatio": 1
+        },
+        "graphicsAdapter": "ANGLE (Intel, Intel(R) Graphics (0x0000A7AB) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "memoryEmptyProjectMB": 681.6,
+        "orbit": {
+          "medium": {
+            "seconds": 4.01,
+            "framesRendered": 579,
+            "framesPerSecond": 144.5,
+            "fpsLastSecondMedian": 145,
+            "frameIntervalMsMedian": 6.93,
+            "frameCpuMsMedian": 0.5,
+            "drawCalls": 90,
+            "triangles": 46580,
+            "pointerMoves": 578,
+            "gpuUtilizationByAdapter": {
+              "0x00000000_0x0001429D": {
+                "meanPercent": 46.3,
+                "maxPercent": 52.3,
+                "samples": 3
+              }
+            },
+            "framesPerSecondRuns": [
+              144.5,
+              144.5,
+              144.5
+            ]
+          }
+        },
+        "memoryMB": 644.5,
+        "memoryByProcessMB": {
+          "main": 109.5,
+          "gpu": 209,
+          "utility": 48.5,
+          "renderer": 277.6
+        },
+        "idleCpuPercentOfOneCore": 0.1,
+        "framesRenderedIn2sWithoutInput": 0,
+        "simulation": {
+          "dcOperatingPointFirstRun": {
+            "wallMs": 106,
+            "status": "completed",
+            "engineSolveMs": 3.2000000029802322,
+            "steps": null,
+            "iterations": 14,
+            "points": 1,
+            "nets": 26,
+            "errors": [],
+            "litLeds": 1
+          },
+          "dcOperatingPoint": {
+            "wallMs": 37,
+            "status": "completed",
+            "engineSolveMs": 0.5,
+            "steps": null,
+            "iterations": 14,
+            "points": 1,
+            "nets": 26,
+            "errors": [],
+            "litLeds": 1,
+            "runs": 3
+          },
+          "transient1000Steps": {
+            "wallMs": 94,
+            "status": "completed",
+            "engineSolveMs": 45.9,
+            "steps": 1008,
+            "iterations": 2030,
+            "points": 1009,
+            "nets": 26,
+            "errors": [],
+            "litLeds": 1,
+            "runs": 3,
+            "request": "10 ms in 10 µs steps"
+          }
+        },
+        "consoleErrors": 0
+      },
+      {
+        "kind": "ladder",
+        "requestedInstances": 100,
+        "components": 100,
+        "differentModels": 3,
+        "wires": 149,
+        "nets": 51,
+        "commandBatchMs": 12.8,
+        "modelsLoadedAfterMs": 382,
+        "scene": {
+          "instances": 100,
+          "instancesWithAsset": 100,
+          "instancingPools": 12,
+          "pooledInstances": 550,
+          "wires": 149,
+          "componentTriangles": 45494,
+          "wireTriangles": 39048
+        },
+        "assets": {
+          "models": 3,
+          "geometries": 12,
+          "materials": 11,
+          "textures": 0,
+          "megabytes": 0.04,
+          "totalLoadTimeMs": 472
+        },
+        "view": {
+          "width": 872,
+          "height": 771,
+          "pixelRatio": 1
+        },
+        "graphicsAdapter": "ANGLE (Intel, Intel(R) Graphics (0x0000A7AB) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "memoryEmptyProjectMB": 684.3,
+        "orbit": {
+          "medium": {
+            "seconds": 4,
+            "framesRendered": 579,
+            "framesPerSecond": 144.6,
+            "fpsLastSecondMedian": 145,
+            "frameIntervalMsMedian": 6.93,
+            "frameCpuMsMedian": 0.61,
+            "drawCalls": 165,
+            "triangles": 92896,
+            "pointerMoves": 578,
+            "gpuUtilizationByAdapter": {
+              "0x00000000_0x0001429D": {
+                "meanPercent": 63.8,
+                "maxPercent": 74.7,
+                "samples": 3
+              }
+            },
+            "framesPerSecondRuns": [
+              144.6,
+              144.5,
+              144.6
+            ]
+          }
+        },
+        "memoryMB": 657.5,
+        "memoryByProcessMB": {
+          "main": 110,
+          "gpu": 219.7,
+          "utility": 48.5,
+          "renderer": 279.2
+        },
+        "idleCpuPercentOfOneCore": 0,
+        "framesRenderedIn2sWithoutInput": 0,
+        "simulation": {
+          "dcOperatingPointFirstRun": {
+            "wallMs": 71,
+            "status": "completed",
+            "engineSolveMs": 3.600000001490116,
+            "steps": null,
+            "iterations": 14,
+            "points": 1,
+            "nets": 51,
+            "errors": [],
+            "litLeds": 1
+          },
+          "dcOperatingPoint": {
+            "wallMs": 42,
+            "status": "completed",
+            "engineSolveMs": 0.9,
+            "steps": null,
+            "iterations": 14,
+            "points": 1,
+            "nets": 51,
+            "errors": [],
+            "litLeds": 1,
+            "runs": 3
+          },
+          "transient1000Steps": {
+            "wallMs": 128,
+            "status": "completed",
+            "engineSolveMs": 84.4,
+            "steps": 1008,
+            "iterations": 2030,
+            "points": 1009,
+            "nets": 51,
+            "errors": [],
+            "litLeds": 1,
+            "runs": 3,
+            "request": "10 ms in 10 µs steps"
+          }
+        },
+        "consoleErrors": 0
+      },
+      {
+        "kind": "ladder",
+        "requestedInstances": 500,
+        "components": 500,
+        "differentModels": 3,
+        "wires": 749,
+        "nets": 251,
+        "commandBatchMs": 141.5,
+        "modelsLoadedAfterMs": 504,
+        "scene": {
+          "instances": 500,
+          "instancesWithAsset": 500,
+          "instancingPools": 12,
+          "pooledInstances": 2750,
+          "wires": 749,
+          "componentTriangles": 227294,
+          "wireTriangles": 202800
+        },
+        "assets": {
+          "models": 3,
+          "geometries": 12,
+          "materials": 11,
+          "textures": 0,
+          "megabytes": 0.04,
+          "totalLoadTimeMs": 692
+        },
+        "view": {
+          "width": 872,
+          "height": 771,
+          "pixelRatio": 1
+        },
+        "graphicsAdapter": "ANGLE (Intel, Intel(R) Graphics (0x0000A7AB) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "memoryEmptyProjectMB": 684,
+        "orbit": {
+          "medium": {
+            "seconds": 4.01,
+            "framesRendered": 579,
+            "framesPerSecond": 144.5,
+            "fpsLastSecondMedian": 144,
+            "frameIntervalMsMedian": 6.93,
+            "frameCpuMsMedian": 2.09,
+            "drawCalls": 765,
+            "triangles": 467048,
+            "pointerMoves": 578,
+            "gpuUtilizationByAdapter": {
+              "0x00000000_0x0001429D": {
+                "meanPercent": 68.1,
+                "maxPercent": 71.7,
+                "samples": 3
+              }
+            },
+            "framesPerSecondRuns": [
+              144.4,
+              144.5,
+              144.5
+            ]
+          }
+        },
+        "memoryMB": 789.6,
+        "memoryByProcessMB": {
+          "main": 109.8,
+          "gpu": 300.4,
+          "utility": 48.4,
+          "renderer": 331
+        },
+        "idleCpuPercentOfOneCore": 0,
+        "framesRenderedIn2sWithoutInput": 0,
+        "simulation": {
+          "dcOperatingPointFirstRun": {
+            "wallMs": 123,
+            "status": "completed",
+            "engineSolveMs": 6.5,
+            "steps": null,
+            "iterations": 14,
+            "points": 1,
+            "nets": 251,
+            "errors": [],
+            "litLeds": 1
+          },
+          "dcOperatingPoint": {
+            "wallMs": 94,
+            "status": "completed",
+            "engineSolveMs": 1.5,
+            "steps": null,
+            "iterations": 14,
+            "points": 1,
+            "nets": 251,
+            "errors": [],
+            "litLeds": 1,
+            "runs": 3
+          },
+          "transient1000Steps": {
+            "wallMs": 551,
+            "status": "completed",
+            "engineSolveMs": 463.6,
+            "steps": 1008,
+            "iterations": 2030,
+            "points": 1009,
+            "nets": 64,
+            "errors": [],
+            "litLeds": 1,
+            "runs": 3,
+            "request": "10 ms in 10 µs steps"
+          }
+        },
+        "consoleErrors": 0
+      },
+      {
+        "kind": "mixed",
+        "requestedInstances": 50,
+        "components": 50,
+        "differentModels": 10,
+        "wires": 0,
+        "nets": 0,
+        "commandBatchMs": 6.6,
+        "modelsLoadedAfterMs": 305,
+        "scene": {
+          "instances": 50,
+          "instancesWithAsset": 50,
+          "instancingPools": 43,
+          "pooledInstances": 215,
+          "wires": 0,
+          "componentTriangles": 21010,
+          "wireTriangles": 0
+        },
+        "assets": {
+          "models": 10,
+          "geometries": 43,
+          "materials": 21,
+          "textures": 0,
+          "megabytes": 0.19,
+          "totalLoadTimeMs": 2578
+        },
+        "view": {
+          "width": 872,
+          "height": 771,
+          "pixelRatio": 1
+        },
+        "graphicsAdapter": "ANGLE (Intel, Intel(R) Graphics (0x0000A7AB) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "memoryEmptyProjectMB": 688.5,
+        "orbit": {
+          "medium": {
+            "seconds": 4.01,
+            "framesRendered": 579,
+            "framesPerSecond": 144.6,
+            "fpsLastSecondMedian": 145,
+            "frameIntervalMsMedian": 6.93,
+            "frameCpuMsMedian": 0.44,
+            "drawCalls": 46,
+            "triangles": 22912,
+            "pointerMoves": 578,
+            "gpuUtilizationByAdapter": {
+              "0x00000000_0x0001429D": {
+                "meanPercent": 58.8,
+                "maxPercent": 62.9,
+                "samples": 3
+              }
+            },
+            "framesPerSecondRuns": [
+              144.6,
+              144.6,
+              144.6
+            ]
+          }
+        },
+        "memoryMB": 645.1,
+        "memoryByProcessMB": {
+          "main": 109.6,
+          "gpu": 207.5,
+          "utility": 48.6,
+          "renderer": 279.4
+        },
+        "idleCpuPercentOfOneCore": 0,
+        "framesRenderedIn2sWithoutInput": 0,
+        "consoleErrors": 0
+      },
+      {
+        "kind": "mixed",
+        "requestedInstances": 100,
+        "components": 100,
+        "differentModels": 10,
+        "wires": 0,
+        "nets": 0,
+        "commandBatchMs": 7.3,
+        "modelsLoadedAfterMs": 313,
+        "scene": {
+          "instances": 100,
+          "instancesWithAsset": 100,
+          "instancingPools": 43,
+          "pooledInstances": 430,
+          "wires": 0,
+          "componentTriangles": 42020,
+          "wireTriangles": 0
+        },
+        "assets": {
+          "models": 10,
+          "geometries": 43,
+          "materials": 21,
+          "textures": 0,
+          "megabytes": 0.19,
+          "totalLoadTimeMs": 811
+        },
+        "view": {
+          "width": 872,
+          "height": 771,
+          "pixelRatio": 1
+        },
+        "graphicsAdapter": "ANGLE (Intel, Intel(R) Graphics (0x0000A7AB) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "memoryEmptyProjectMB": 681.3,
+        "orbit": {
+          "medium": {
+            "seconds": 4,
+            "framesRendered": 579,
+            "framesPerSecond": 144.6,
+            "fpsLastSecondMedian": 145,
+            "frameIntervalMsMedian": 6.93,
+            "frameCpuMsMedian": 0.48,
+            "drawCalls": 46,
+            "triangles": 45822,
+            "pointerMoves": 578,
+            "gpuUtilizationByAdapter": {
+              "0x00000000_0x0001429D": {
+                "meanPercent": 60.2,
+                "maxPercent": 69.9,
+                "samples": 3
+              }
+            },
+            "framesPerSecondRuns": [
+              144.6,
+              144.7,
+              144.5
+            ]
+          }
+        },
+        "memoryMB": 640.9,
+        "memoryByProcessMB": {
+          "main": 109.6,
+          "gpu": 208.5,
+          "utility": 48.5,
+          "renderer": 274.3
+        },
+        "idleCpuPercentOfOneCore": 0.1,
+        "framesRenderedIn2sWithoutInput": 0,
+        "consoleErrors": 0
+      },
+      {
+        "kind": "mixed",
+        "requestedInstances": 500,
+        "components": 500,
+        "differentModels": 10,
+        "wires": 0,
+        "nets": 0,
+        "commandBatchMs": 12.4,
+        "modelsLoadedAfterMs": 326,
+        "scene": {
+          "instances": 500,
+          "instancesWithAsset": 500,
+          "instancingPools": 43,
+          "pooledInstances": 2150,
+          "wires": 0,
+          "componentTriangles": 210100,
+          "wireTriangles": 0
+        },
+        "assets": {
+          "models": 10,
+          "geometries": 43,
+          "materials": 21,
+          "textures": 0,
+          "megabytes": 0.19,
+          "totalLoadTimeMs": 877
+        },
+        "view": {
+          "width": 872,
+          "height": 771,
+          "pixelRatio": 1
+        },
+        "graphicsAdapter": "ANGLE (Intel, Intel(R) Graphics (0x0000A7AB) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "memoryEmptyProjectMB": 686.9,
+        "orbit": {
+          "low": {
+            "seconds": 4.01,
+            "framesRendered": 579,
+            "framesPerSecond": 144.5,
+            "fpsLastSecondMedian": 145,
+            "frameIntervalMsMedian": 6.93,
+            "frameCpuMsMedian": 0.41,
+            "drawCalls": 46,
+            "triangles": 229102,
+            "pointerMoves": 578,
+            "gpuUtilizationByAdapter": {
+              "0x00000000_0x0001429D": {
+                "meanPercent": 54,
+                "maxPercent": 56.6,
+                "samples": 3
+              }
+            },
+            "framesPerSecondRuns": [
+              144.5,
+              144.5,
+              144.6
+            ]
+          },
+          "medium": {
+            "seconds": 4.01,
+            "framesRendered": 579,
+            "framesPerSecond": 144.5,
+            "fpsLastSecondMedian": 145,
+            "frameIntervalMsMedian": 6.93,
+            "frameCpuMsMedian": 0.49,
+            "drawCalls": 46,
+            "triangles": 229102,
+            "pointerMoves": 578,
+            "gpuUtilizationByAdapter": {
+              "0x00000000_0x0001429D": {
+                "meanPercent": 68.3,
+                "maxPercent": 69.2,
+                "samples": 3
+              }
+            },
+            "framesPerSecondRuns": [
+              144.2,
+              144.5,
+              144.5
+            ]
+          },
+          "high": {
+            "seconds": 4.01,
+            "framesRendered": 579,
+            "framesPerSecond": 144.5,
+            "fpsLastSecondMedian": 145,
+            "frameIntervalMsMedian": 6.93,
+            "frameCpuMsMedian": 0.53,
+            "drawCalls": 46,
+            "triangles": 229102,
+            "pointerMoves": 578,
+            "gpuUtilizationByAdapter": {
+              "0x00000000_0x0001429D": {
+                "meanPercent": 56.4,
+                "maxPercent": 62.3,
+                "samples": 3
+              }
+            },
+            "framesPerSecondRuns": [
+              144.6,
+              144.5,
+              144.5
+            ]
+          }
+        },
+        "memoryMB": 627.4,
+        "memoryByProcessMB": {
+          "main": 111.7,
+          "gpu": 248.2,
+          "utility": 48.6,
+          "renderer": 218.9
+        },
+        "idleCpuPercentOfOneCore": 0.1,
+        "framesRenderedIn2sWithoutInput": 0,
+        "consoleErrors": 0
+      },
+      {
+        "kind": "library",
+        "requestedInstances": 500,
+        "components": 500,
+        "differentModels": 103,
+        "wires": 0,
+        "nets": 0,
+        "commandBatchMs": 32,
+        "modelsLoadedAfterMs": 878,
+        "scene": {
+          "instances": 500,
+          "instancesWithAsset": 500,
+          "instancingPools": 709,
+          "pooledInstances": 3400,
+          "wires": 0,
+          "componentTriangles": 607304,
+          "wireTriangles": 0
+        },
+        "assets": {
+          "models": 103,
+          "geometries": 709,
+          "materials": 71,
+          "textures": 0,
+          "megabytes": 4.17,
+          "totalLoadTimeMs": 50762
+        },
+        "view": {
+          "width": 872,
+          "height": 771,
+          "pixelRatio": 1
+        },
+        "graphicsAdapter": "ANGLE (Intel, Intel(R) Graphics (0x0000A7AB) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "memoryEmptyProjectMB": 684.7,
+        "orbit": {
+          "medium": {
+            "seconds": 4.01,
+            "framesRendered": 579,
+            "framesPerSecond": 144.5,
+            "fpsLastSecondMedian": 144,
+            "frameIntervalMsMedian": 6.93,
+            "frameCpuMsMedian": 2.76,
+            "drawCalls": 730,
+            "triangles": 613826,
+            "pointerMoves": 578,
+            "gpuUtilizationByAdapter": {
+              "0x00000000_0x0001429D": {
+                "meanPercent": 67.6,
+                "maxPercent": 72,
+                "samples": 3
+              }
+            },
+            "framesPerSecondRuns": [
+              144.5,
+              144.5,
+              144.6
+            ]
+          }
+        },
+        "memoryMB": 830.2,
+        "memoryByProcessMB": {
+          "main": 134.9,
+          "gpu": 327.9,
+          "utility": 48.5,
+          "renderer": 318.9
+        },
+        "idleCpuPercentOfOneCore": 0,
+        "framesRenderedIn2sWithoutInput": 0,
+        "consoleErrors": 0
+      },
+      {
+        "kind": "expansion",
+        "requestedInstances": 500,
+        "components": 500,
+        "differentModels": 500,
+        "wires": 0,
+        "nets": 0,
+        "commandBatchMs": 83.1,
+        "modelsLoadedAfterMs": 2274,
+        "scene": {
+          "instances": 500,
+          "instancesWithAsset": 500,
+          "instancingPools": 2068,
+          "pooledInstances": 2068,
+          "wires": 0,
+          "componentTriangles": 233087,
+          "wireTriangles": 0
+        },
+        "assets": {
+          "models": 500,
+          "geometries": 2068,
+          "materials": 90,
+          "textures": 0,
+          "megabytes": 12.3,
+          "totalLoadTimeMs": 1042333
+        },
+        "view": {
+          "width": 872,
+          "height": 771,
+          "pixelRatio": 1
+        },
+        "graphicsAdapter": "ANGLE (Intel, Intel(R) Graphics (0x0000A7AB) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "memoryEmptyProjectMB": 681.7,
+        "orbit": {
+          "medium": {
+            "seconds": 4.02,
+            "framesRendered": 479,
+            "framesPerSecond": 119.3,
+            "fpsLastSecondMedian": 119,
+            "frameIntervalMsMedian": 8.28,
+            "frameCpuMsMedian": 7.52,
+            "drawCalls": 2075,
+            "triangles": 233235,
+            "pointerMoves": 478,
+            "gpuUtilizationByAdapter": {
+              "0x00000000_0x0001429D": {
+                "meanPercent": 70.6,
+                "maxPercent": 71.6,
+                "samples": 3
+              }
+            },
+            "framesPerSecondRuns": [
+              115.9,
+              119.3,
+              119.4
+            ]
+          }
+        },
+        "memoryMB": 1171.7,
+        "memoryByProcessMB": {
+          "main": 194.1,
+          "gpu": 506.8,
+          "utility": 48.4,
+          "renderer": 422.3
+        },
+        "idleCpuPercentOfOneCore": 0,
+        "framesRenderedIn2sWithoutInput": 0,
+        "consoleErrors": 0
+      }
+    ],
+    "notes": {
+      "kinds": "ladder: battery, resistor ladder and LEDs with jumper wires (simulated); mixed: ten different parts; library: all 103 definitions of the core library, five instances each; expansion: 500 different parts of the expansion packages, one instance each",
+      "orbit": "the camera is turned with the right mouse button for 4 s, 3 times in a row; reported is the orbit with the median frame rate, framesPerSecondRuns lists the frame rate of every orbit. framesPerSecond = frames the engine rendered / duration. Rendering is on demand: without input no frame is drawn (framesRenderedIn2sWithoutInput).",
+      "frameCpuMs": "CPU time of the engine per frame (scene preparation and draw calls), median of the samples during the orbit",
+      "gpu": "utilisation of the 3D engines by the GPU process of the application, per graphics adapter (LUID), from the Windows performance counters; null when they could not be read",
+      "memory": "sum of the working sets of all processes of the application after the scene was loaded"
+    }
+  },
+  "library": {
+    "definitions": 1793,
+    "rejected": 0,
+    "packages": [
+      {
+        "packageId": "notreda.component-0.1.0",
+        "components": 1690
+      }
+    ],
+    "landPatterns": 389,
+    "searchMs": {
+      "a": {
+        "ms": 177.6,
+        "rowsRendered": 641,
+        "result": "1756 bileşen"
+      },
+      "direnç": {
+        "ms": 16.9,
+        "rowsRendered": 38,
+        "result": "38 bileşen"
+      },
+      "lm358": {
+        "ms": 12.4,
+        "rowsRendered": 4,
+        "result": "4 bileşen"
+      },
+      "işlemsel yükselteç": {
+        "ms": 25.5,
+        "rowsRendered": 60,
+        "result": "122 bileşen"
+      },
+      "stm32": {
+        "ms": 12.5,
+        "rowsRendered": 6,
+        "result": "6 bileşen"
+      }
+    },
+    "openLargestCategoryMs": 11.8,
+    "groupsInLargestCategory": 48,
+    "memoryMB": 959.3,
+    "rendererMemoryMB": 562.9,
+    "rendererJsHeapMB": 45,
+    "schematicFirstOpenMs": 234,
+    "schematicComponentList": "1774 sembol. Seçin, sonra şemaya tıklayın.",
+    "consoleErrors": 0,
+    "notes": {
+      "searchMs": "from the input event of the search field until two animation frames later: filtering all definitions and rendering the first page of rows of every category; median of 5",
+      "openLargestCategoryMs": "click on \"Entegre Devreler\" until two animation frames later; median of 5",
+      "memory": "empty project, 3D view ready, complete library loaded, read after the searches and category openings above: every definition is kept as an object and the pictures of the rows that were shown are loaded; no 3D model is loaded",
+      "schematicFirstOpenMs": "click on the tab \"Şematik\" until the editor is shown; includes loading the code of the module and registering every part of the library with the editors"
+    }
+  }
+}

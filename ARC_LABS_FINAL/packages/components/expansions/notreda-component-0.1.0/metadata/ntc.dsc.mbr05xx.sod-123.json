@@ -1,0 +1,344 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "ntc.dsc.mbr05xx.sod-123",
+ "typeNumber": 2064,
+ "category": "discrete",
+ "classification": {
+  "contractCategory": "diodes",
+  "group": {
+   "id": "schottky-diodes",
+   "names": {
+    "tr": "Schottky Diyotlar",
+    "en": "Schottky Diodes"
+   }
+  }
+ },
+ "names": {
+  "tr": "MBR0520–MBR0540 Schottky diyot serisi (0,5 A, SOD-123)",
+  "en": "MBR0520-MBR0540 Schottky diode series (0.5 A, SOD-123)"
+ },
+ "description": {
+  "tr": "MBR0520–MBR0540 Schottky diyot serisi (0,5 A, SOD-123). Kılıf/yapı: SOD-123 yüzey montaj diyot kılıfı, katot bantlı. Başlıca değerler: Ortalama ileri akım IF(AV) 0,5 A; Tekrarlı tepe ters gerilim VRRM 40 V (serinin en yüksek değeri).",
+  "en": "MBR0520-MBR0540 Schottky diode series (0.5 A, SOD-123). Package: SOD-123. Key values: Average forward current IF(AV) 0,5 A; Repetitive peak reverse voltage VRRM 40 V."
+ },
+ "keywords": [
+  "mbr05xx",
+  "sod-123",
+  "schottky",
+  "schottky diyotlar",
+  "mbr0520",
+  "mbr0530",
+  "mbr0540"
+ ],
+ "referenceDesignatorPrefix": "D",
+ "variant": {
+  "package": "SOD-123"
+ },
+ "mounting": {
+  "type": "smd",
+  "breadboardCompatible": false,
+  "pinPitchMm": null,
+  "rowSpacingMm": null,
+  "placement": {
+   "hosts": [
+    "pcb"
+   ],
+   "snap": "none",
+   "rotationStepDeg": 90,
+   "straddlesCentreChannel": false,
+   "insertion": "downward-plugs",
+   "notesTr": null
+  }
+ },
+ "physical": {
+  "units": "mm",
+  "frame": "right-handed, +Y up, seating plane Y = 0",
+  "boundingBox": {
+   "min": [
+    -1.85,
+    0.0,
+    -0.8
+   ],
+   "max": [
+    1.85,
+    1.17,
+    0.8
+   ]
+  },
+  "size": {
+   "x": 3.7,
+   "y": 1.17,
+   "z": 1.6
+  },
+  "nominalBody": {
+   "length": 2.7,
+   "width": 1.6,
+   "height": 1.1
+  },
+  "dimensionSource": "nominal değerler; kaynak: JEDEC SOD-123",
+  "dimensionVerification": "nominal-generic"
+ },
+ "pins": [
+  {
+   "id": "p1",
+   "number": "1",
+   "name": "K",
+   "displayName": {
+    "tr": "K",
+    "en": "K"
+   },
+   "electricalType": "passive",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_000_1",
+     "position": [
+      -1.7,
+      0.0,
+      0.0
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "smd-pad",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [
+       0.6,
+       0.346
+      ],
+      "lengthMm": null
+     }
+    }
+   ],
+   "noteTr": "Katot",
+   "polarity": "cathode"
+  },
+  {
+   "id": "p2",
+   "number": "2",
+   "name": "A",
+   "displayName": {
+    "tr": "A",
+    "en": "A"
+   },
+   "electricalType": "passive",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_001_2",
+     "position": [
+      1.7,
+      0.0,
+      0.0
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "smd-pad",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [
+       0.6,
+       0.346
+      ],
+      "lengthMm": null
+     }
+    }
+   ],
+   "noteTr": "Anot",
+   "polarity": "anode"
+  }
+ ],
+ "internalConnections": [],
+ "electrical": {
+  "parameters": [
+   {
+    "id": "if_avg",
+    "name": {
+     "tr": "Ortalama ileri akım IF(AV)",
+     "en": "Average forward current IF(AV)"
+    },
+    "unit": "A",
+    "unitSymbol": "A",
+    "valueType": "number",
+    "default": 0.5,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": null
+   },
+   {
+    "id": "vrrm",
+    "name": {
+     "tr": "Tekrarlı tepe ters gerilim VRRM",
+     "en": "Repetitive peak reverse voltage VRRM"
+    },
+    "unit": "V",
+    "unitSymbol": "V",
+    "valueType": "number",
+    "default": 40.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": "serinin en yüksek değeri"
+   }
+  ],
+  "simulation": {
+   "modelRef": null,
+   "deviceHint": "diode",
+   "status": "not-available"
+  }
+ },
+ "schematic": {
+  "symbolRef": "diode_schottky",
+  "status": "available"
+ },
+ "pcb": {
+  "footprintRef": "ntc.fp.sod-123.8092caf4",
+  "kicadEquivalent": null,
+  "packageName": "SOD-123",
+  "footprintVerified": false,
+  "status": "available"
+ },
+ "assets": {
+  "model": "models/ntc.dsc.mbr05xx.sod-123.glb",
+  "thumbnail": "thumbnails/ntc.dsc.mbr05xx.sod-123.webp",
+  "metadata": "metadata/ntc.dsc.mbr05xx.sod-123.json",
+  "blendSource": ""
+ },
+ "materials": [
+  "epoxy_black",
+  "pin_tin",
+  "marking"
+ ],
+ "dynamicMaterials": [],
+ "interactiveParts": [],
+ "attachPoints": [],
+ "extensions": {
+  "source": {
+   "package": "notreda-labs-yeni-bilesenler-0.1.0-20261203",
+   "libraryVersion": "0.1.0",
+   "category": "discrete",
+   "subcategory": "schottky",
+   "family": "MBR05xx",
+   "geometryId": "g52bf9135ee7181d8",
+   "template": "molded2",
+   "technicalVerification": "pending_review"
+  },
+  "variants": [
+   {
+    "part_number": "MBR0520",
+    "voltage_V": 20
+   },
+   {
+    "part_number": "MBR0530",
+    "voltage_V": 30
+   },
+   {
+    "part_number": "MBR0540",
+    "voltage_V": 40
+   }
+  ],
+  "polarity": {
+   "polarized": true,
+   "cathode_pin": "1",
+   "anode_pin": "2",
+   "marking": "Bant katot ucunu gösterir"
+  },
+  "marking": [
+   "MBR0540"
+  ]
+ },
+ "modelStats": {
+  "triangles": 206,
+  "vertices": 273,
+  "meshes": 1,
+  "nodes": 3,
+  "instancedNodes": 0,
+  "materials": 3,
+  "textures": 0,
+  "glbBytes": 11060,
+  "generationSeconds": 0,
+  "exportSeconds": 0,
+  "thumbnailSeconds": 0,
+  "usesGpuInstancing": false,
+  "glbDrawCalls": 3
+ },
+ "capabilities": {
+  "visualModel": "available",
+  "physicalMetadata": "validated",
+  "electricalPins": "requires-validation",
+  "simulationModel": "not-applicable",
+  "schematicSymbol": "available",
+  "pcbFootprint": "available"
+ },
+ "validation": {
+  "status": "validated",
+  "pinMappingSource": "requires-validation",
+  "checks": {
+   "sourceGeometryValidation": {
+    "ok": true,
+    "detail": "automatic geometry validation of the source package"
+   },
+   "anchorPositions": {
+    "ok": true,
+    "detail": "every pin anchor of the GLB within 0.02 mm of the metadata position"
+   },
+   "glbContainer": {
+    "ok": true
+   },
+   "noTextures": {
+    "ok": true
+   }
+  },
+  "validatedAt": "2026-12-02T23:40:32Z",
+  "validatorVersion": "import_expansion 1.0.0"
+ },
+ "notes": {
+  "tr": [
+   "Bant katot ucunu gösterir",
+   "Teknik veriler (pin adları, anma değerleri, ölçüler) atıf yapılan belgelere dayanılarak derlenmiştir; üretici belgesiyle karşılaştırılarak doğrulanmamıştır."
+  ]
+ },
+ "references": [
+  {
+   "title": "MBR05xx data sheet",
+   "publisher": "çok kaynaklı (ör. Vishay, Diodes Inc., onsemi)",
+   "url": null,
+   "document": null,
+   "usedFor": [
+    "pinout",
+    "ratings",
+    "package"
+   ],
+   "verification": "engineering-knowledge",
+   "accessed": "",
+   "redistributed": false
+  }
+ ],
+ "provenance": {
+  "geometry": "Bu proje için üretilmiş özgün parametrik model (şablon: molded2)",
+  "data": "Belirtilen üretici belgeleri ve standartlardan yapay zekâ destekli derleme",
+  "authoring": "ai_assisted",
+  "generator": "notreda_gen",
+  "sourcePackage": "notreda-labs-yeni-bilesenler-0.1.0-20261203",
+  "license": {
+   "model_3d": "Özgün geometri; üçüncü taraf CAD verisi kullanılmamıştır. Hak sahibi: proje sahibi.",
+   "metadata": "Olgusal teknik veriler; atıf yapılan belgeler yayıncılarına aittir.",
+   "generator": "GPL-3.0-or-later (Blender bpy betikleri)",
+   "trademarks": "Üretici adları ve parça numaraları yalnızca tanımlama amacıyla kullanılır."
+  },
+  "thirdPartyAssets": []
+ }
+}

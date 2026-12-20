@@ -1,0 +1,91 @@
+{
+  "id": "dc_source",
+  "componentDefinitionId": "dc_source",
+  "name": {
+    "tr": "DC Gerilim Kaynağı",
+    "en": "DC Voltage Source"
+  },
+  "category": "source",
+  "referencePrefix": "V",
+  "units": [
+    {
+      "name": "",
+      "graphics": [
+        {
+          "type": "circle",
+          "cx": 0,
+          "cy": 0,
+          "r": 5,
+          "fill": "body"
+        },
+        {
+          "type": "line",
+          "x1": -1,
+          "y1": -2.6,
+          "x2": 1,
+          "y2": -2.6
+        },
+        {
+          "type": "line",
+          "x1": 0,
+          "y1": -3.6,
+          "x2": 0,
+          "y2": -1.6
+        },
+        {
+          "type": "line",
+          "x1": -1,
+          "y1": 2.6,
+          "x2": 1,
+          "y2": 2.6
+        }
+      ],
+      "pins": [
+        {
+          "id": "POS",
+          "name": "+",
+          "number": "1",
+          "x": 0,
+          "y": -7.5,
+          "side": "up",
+          "length": 2.5,
+          "electricalType": "power_out",
+          "hideName": true
+        },
+        {
+          "id": "NEG",
+          "name": "-",
+          "number": "2",
+          "x": 0,
+          "y": 7.5,
+          "side": "down",
+          "length": 2.5,
+          "electricalType": "passive",
+          "hideName": true
+        }
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "id": "voltage",
+      "name": {
+        "tr": "Gerilim",
+        "en": "Voltage"
+      },
+      "type": "number",
+      "unit": "V",
+      "default": 5
+    }
+  ],
+  "defaultValue": "5V",
+  "keywords": [
+    "gerilim kaynağı",
+    "dc",
+    "güç"
+  ],
+  "verification": {
+    "status": "generic",
+    "sources": []
+  }
+}

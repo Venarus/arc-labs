@@ -1,0 +1,220 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://schemas.notreda.invalid/simulation/1.0.0/simulation-result.schema.json",
+  "title": "SimulationResult (JSON biçimi)",
+  "description": "serializeResult()/resultToJson() çıktısı. Bellekteki tipli diziler (Float64Array, Uint8Array) JSON'da düz diziye çevrilir; sonlu olmayan sayılar (NaN, ±Infinity) null olarak yazılır. Tüm büyüklükler SI birimindedir.",
+  "type": "object",
+  "required": [
+    "schemaVersion", "simulationId", "analysis", "projectId", "projectRevision", "snapshotId", "status", "simulationTime",
+    "nodeVoltages", "branchCurrents", "components", "sources", "totalPowerDissipated", "totalPowerDelivered",
+    "diagnostics", "convergence", "performance", "executionDurationMs", "startedAt", "finishedAt"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schemaVersion": { "type": "string", "pattern": "^1\\.[0-9]+\\.[0-9]+$" },
+    "simulationId": { "type": "string", "minLength": 1 },
+    "requestId": { "type": "string" },
+    "analysis": { "enum": ["dc", "dc-sweep", "ac", "transient", "digital", "mixed"] },
+    "projectId": { "type": "string" },
+    "projectRevision": { "type": ["number", "string", "null"] },
+    "snapshotId": { "type": "string", "minLength": 1, "description": "Girdi anlık görüntüsünün içerik özeti; eskimiş sonuçların uygulanmasını önler." },
+    "status": { "enum": ["completed", "failed", "cancelled", "partial"] },
+    "simulationTime": { "$ref": "#/definitions/num" },
+    "nodeVoltages": { "$ref": "#/definitions/numberMap", "description": "Düğüm (ağ) kimliği → gerilim (V, toprağa göre)." },
+    "branchCurrents": { "$ref": "#/definitions/numberMap", "description": "Dal kimliği → akım (A)." },
+    "components": { "type": "object", "additionalProperties": { "$ref": "#/definitions/componentResult" } },
+    "sources": { "type": "array", "items": { "$ref": "#/definitions/sourceSummary" } },
+    "totalPowerDissipated": { "$ref": "#/definitions/num" },
+    "totalPowerDelivered": { "$ref": "#/definitions/num" },
+    "digitalNodeLevels": { "type": "object", "additionalProperties": { "$ref": "#/definitions/logicSymbol" } },
+    "waveforms": { "$ref": "#/definitions/waveformSet" },
+    "frequencyResponse": { "$ref": "#/definitions/frequencyResponse" },
+    "sweep": { "$ref": "#/definitions/sweepResult" },
+    "diagnostics": { "type": "array", "items": { "$ref": "diagnostic.schema.json" } },
+    "convergence": { "$ref": "#/definitions/convergence" },
+    "performance": { "$ref": "#/definitions/performance" },
+    "executionDurationMs": { "$ref": "#/definitions/num" },
+    "startedAt": { "type": "string", "description": "ISO 8601." },
+    "finishedAt": { "type": "string", "description": "ISO 8601." }
+  },
+  "definitions": {
+    "num": { "type": ["number", "null"] },
+    "numberArray": { "type": "array", "items": { "$ref": "#/definitions/num" } },
+    "numberMap": { "type": "object", "additionalProperties": { "$ref": "#/definitions/num" } },
+    "logicSymbol": { "enum": ["L", "H", "X", "Z"] },
+    "pinReference": {
+      "type": "object",
+      "required": ["componentId", "pinId"],
+      "additionalProperties": false,
+      "properties": { "componentId": { "type": "string" }, "pinId": { "type": "string" } }
+    },
+    "visualState": {
+      "type": "object",
+      "description": "3B görselleştirme için normalize değerler; türetimleri COMPONENT_COMPATIBILITY.md içinde belgelenmiştir. Fiziksel doğruluk iddiası taşımaz.",
+      "additionalProperties": false,
+      "properties": {
+        "ledIntensity": { "$ref": "#/definitions/num" },
+        "rgb": {
+          "type": "object",
+          "required": ["r", "g", "b"],
+          "additionalProperties": false,
+          "properties": { "r": { "$ref": "#/definitions/num" }, "g": { "$ref": "#/definitions/num" }, "b": { "$ref": "#/definitions/num" } }
+        },
+        "motorSpeed": { "$ref": "#/definitions/num" },
+        "motorDirection": { "enum": [-1, 0, 1] },
+        "relayEnergized": { "type": "boolean" },
+        "switchClosed": { "type": "boolean" },
+        "segments": { "$ref": "#/definitions/numberMap" },
+        "digitalLevels": { "type": "object", "additionalProperties": { "$ref": "#/definitions/logicSymbol" } },
+        "buzzerActive": { "type": "boolean" },
+        "buzzerFrequency": { "$ref": "#/definitions/num" }
+      }
+    },
+    "componentResult": {
+      "type": "object",
+      "required": ["componentId", "modelId", "pinVoltages", "pinCurrents", "power", "quantities", "state"],
+      "additionalProperties": false,
+      "properties": {
+        "componentId": { "type": "string" },
+        "modelId": { "type": ["string", "null"] },
+        "pinVoltages": { "$ref": "#/definitions/numberMap" },
+        "pinCurrents": { "$ref": "#/definitions/numberMap", "description": "Bacaktan bileşenin İÇİNE akan akım (A)." },
+        "power": { "$ref": "#/definitions/num", "description": "Harcanan güç (W); kaynaklar için negatif = güç veriyor." },
+        "quantities": { "$ref": "#/definitions/numberMap" },
+        "state": { "type": "object", "additionalProperties": { "type": ["string", "number", "boolean", "null"] } },
+        "visual": { "$ref": "#/definitions/visualState" }
+      }
+    },
+    "sourceSummary": {
+      "type": "object",
+      "required": ["componentId", "voltage", "current", "powerDelivered", "equivalentResistance"],
+      "additionalProperties": false,
+      "properties": {
+        "componentId": { "type": "string" },
+        "voltage": { "$ref": "#/definitions/num" },
+        "current": { "$ref": "#/definitions/num" },
+        "powerDelivered": { "$ref": "#/definitions/num" },
+        "equivalentResistance": { "$ref": "#/definitions/num" }
+      }
+    },
+    "waveform": {
+      "type": "object",
+      "required": ["id", "label", "quantity", "unit", "values"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string" },
+        "label": { "type": "string" },
+        "quantity": { "enum": ["voltage", "current", "power", "logic", "other"] },
+        "unit": { "type": "string" },
+        "values": { "$ref": "#/definitions/numberArray" }
+      }
+    },
+    "digitalTrace": {
+      "type": "object",
+      "required": ["id", "label", "times", "states"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string" },
+        "label": { "type": "string" },
+        "pin": { "$ref": "#/definitions/pinReference" },
+        "times": { "$ref": "#/definitions/numberArray" },
+        "states": { "type": "array", "items": { "enum": [0, 1, 2, 3] }, "description": "0=L, 1=H, 2=X, 3=Z." }
+      }
+    },
+    "waveformSet": {
+      "type": "object",
+      "required": ["time", "signals", "digital", "decimated", "storedEvery"],
+      "additionalProperties": false,
+      "properties": {
+        "time": { "$ref": "#/definitions/numberArray" },
+        "signals": { "type": "array", "items": { "$ref": "#/definitions/waveform" } },
+        "digital": { "type": "array", "items": { "$ref": "#/definitions/digitalTrace" } },
+        "decimated": { "type": "boolean" },
+        "storedEvery": { "type": "number" }
+      }
+    },
+    "frequencySignal": {
+      "type": "object",
+      "required": ["id", "label", "real", "imag", "magnitude", "magnitudeDb", "phaseDeg"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string" },
+        "label": { "type": "string" },
+        "real": { "$ref": "#/definitions/numberArray" },
+        "imag": { "$ref": "#/definitions/numberArray" },
+        "magnitude": { "$ref": "#/definitions/numberArray" },
+        "magnitudeDb": { "$ref": "#/definitions/numberArray" },
+        "phaseDeg": { "$ref": "#/definitions/numberArray" }
+      }
+    },
+    "frequencyResponse": {
+      "type": "object",
+      "required": ["frequencies", "signals"],
+      "additionalProperties": false,
+      "properties": {
+        "frequencies": { "$ref": "#/definitions/numberArray" },
+        "signals": { "type": "array", "items": { "$ref": "#/definitions/frequencySignal" } },
+        "transfer": { "$ref": "#/definitions/frequencySignal" },
+        "resonance": {
+          "type": "object",
+          "required": ["frequency", "magnitude", "magnitudeDb", "kind"],
+          "additionalProperties": false,
+          "properties": {
+            "frequency": { "$ref": "#/definitions/num" },
+            "magnitude": { "$ref": "#/definitions/num" },
+            "magnitudeDb": { "$ref": "#/definitions/num" },
+            "kind": { "enum": ["peak", "notch"] },
+            "bandwidth": { "$ref": "#/definitions/num" },
+            "qualityFactor": { "$ref": "#/definitions/num" },
+            "lowerCutoff": { "$ref": "#/definitions/num" },
+            "upperCutoff": { "$ref": "#/definitions/num" }
+          }
+        },
+        "cutoffFrequencies": { "$ref": "#/definitions/numberArray" }
+      }
+    },
+    "sweepResult": {
+      "type": "object",
+      "required": ["sourceComponentId", "values", "signals"],
+      "additionalProperties": false,
+      "properties": {
+        "sourceComponentId": { "type": "string" },
+        "values": { "$ref": "#/definitions/numberArray" },
+        "signals": { "type": "array", "items": { "$ref": "#/definitions/waveform" } }
+      }
+    },
+    "convergence": {
+      "type": "object",
+      "required": ["converged", "iterations", "residualNorm", "maxDelta", "method", "solver", "unknowns"],
+      "additionalProperties": false,
+      "properties": {
+        "converged": { "type": "boolean" },
+        "iterations": { "type": "number" },
+        "residualNorm": { "$ref": "#/definitions/num" },
+        "maxDelta": { "$ref": "#/definitions/num" },
+        "method": { "enum": ["linear", "newton", "gmin-stepping", "source-stepping", "none"] },
+        "solver": { "enum": ["dense", "sparse", "none"] },
+        "unknowns": { "type": "number" },
+        "acceptedSteps": { "type": "number" },
+        "rejectedSteps": { "type": "number" },
+        "minStepUsed": { "$ref": "#/definitions/num" },
+        "maxStepUsed": { "$ref": "#/definitions/num" },
+        "factorizations": { "type": "number" }
+      }
+    },
+    "performance": {
+      "type": "object",
+      "required": ["buildMs", "solveMs", "totalMs", "unknowns", "nonzeros", "elementCount", "nodeCount"],
+      "additionalProperties": false,
+      "properties": {
+        "buildMs": { "$ref": "#/definitions/num" },
+        "solveMs": { "$ref": "#/definitions/num" },
+        "totalMs": { "$ref": "#/definitions/num" },
+        "unknowns": { "type": "number" },
+        "nonzeros": { "type": "number" },
+        "elementCount": { "type": "number" },
+        "nodeCount": { "type": "number" }
+      }
+    }
+  }
+}

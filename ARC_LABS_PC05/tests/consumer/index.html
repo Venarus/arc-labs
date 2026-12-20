@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <title>@notreda/pcb-schematic consumer smoke test</title>
+    <style>
+      html, body { margin: 0; height: 100%; background: #131416; }
+      body { display: grid; grid-template-rows: 1fr 1fr 1fr; }
+      section { min-height: 0; position: relative; display: flex; }
+    </style>
+  </head>
+  <body>
+    <section id="schematic"></section>
+    <section id="pcb"></section>
+    <section id="viewer"></section>
+    <script type="module" src="./main.tsx"></script>
+  </body>
+</html>

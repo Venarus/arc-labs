@@ -1,0 +1,79 @@
+{
+  "id": "radial_p5.08",
+  "name": {
+    "tr": "Genel Radyal 2 Bacak (5.08 mm)",
+    "en": "Generic Radial 2-Lead (5.08 mm)"
+  },
+  "packageName": "Radial-2Pin-P5.08",
+  "mounting": "through_hole",
+  "compatibleComponents": [
+    "ldr",
+    "thermistor_ntc",
+    "inductor"
+  ],
+  "pads": [
+    {
+      "number": "1",
+      "type": "through_hole",
+      "shape": "circle",
+      "x": -2.54,
+      "y": 0,
+      "width": 1.8,
+      "height": 1.8,
+      "drill": {
+        "diameter": 0.9
+      }
+    },
+    {
+      "number": "2",
+      "type": "through_hole",
+      "shape": "circle",
+      "x": 2.54,
+      "y": 0,
+      "width": 1.8,
+      "height": 1.8,
+      "drill": {
+        "diameter": 0.9
+      }
+    }
+  ],
+  "graphics": [
+    {
+      "type": "polygon",
+      "layer": "silk",
+      "points": [
+        -3,
+        -2.5,
+        3,
+        -2.5,
+        3,
+        2.5,
+        -3,
+        2.5
+      ],
+      "width": 0.15
+    }
+  ],
+  "courtyard": {
+    "minX": -3.69,
+    "minY": -2.75,
+    "maxX": 3.69,
+    "maxY": 2.75
+  },
+  "origin": "centre",
+  "orientation": "Pin 1 at the left (two-pin and in-line parts) or top-left (dual row parts).",
+  "body": {
+    "shape": "box",
+    "width": 6,
+    "length": 5,
+    "height": 6
+  },
+  "verification": {
+    "status": "unverified",
+    "sources": [],
+    "note": "Generic two-lead pattern. Lead spacing and lead diameter of the actual part must be checked."
+  },
+  "keywords": [
+    "radyal"
+  ]
+}

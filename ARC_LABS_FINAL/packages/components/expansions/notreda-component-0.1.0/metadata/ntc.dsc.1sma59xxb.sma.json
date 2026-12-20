@@ -1,0 +1,509 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "ntc.dsc.1sma59xxb.sma",
+ "typeNumber": 1784,
+ "category": "discrete",
+ "classification": {
+  "contractCategory": "diodes",
+  "group": {
+   "id": "zener-diodes",
+   "names": {
+    "tr": "Zener Diyotlar",
+    "en": "Zener Diodes"
+   }
+  }
+ },
+ "names": {
+  "tr": "1SMA5913B–1SMA5945B Zener diyot serisi (1,5 W, SMA)",
+  "en": "1SMA5913B-1SMA5945B Zener diode series (1.5 W, SMA)"
+ },
+ "description": {
+  "tr": "1SMA5913B–1SMA5945B Zener diyot serisi (1,5 W, SMA). Kılıf/yapı: SMA yüzey montaj diyot kılıfı, katot bantlı. Başlıca değerler: Zener güç kaybı 1,5 W; Zener gerilimi VZ 5,1 V (örnek değer; seri 3,3–68 V); Tolerans 5 %.",
+  "en": "1SMA5913B-1SMA5945B Zener diode series (1.5 W, SMA). Package: SMA. Key values: Zener power dissipation 1,5 W; Zener voltage VZ 5,1 V; Tolerance 5 %."
+ },
+ "keywords": [
+  "1sma59xxb",
+  "sma",
+  "zener",
+  "zener diyotlar",
+  "1sma5913b",
+  "1sma5914b",
+  "1sma5915b",
+  "1sma5916b",
+  "1sma5917b",
+  "1sma5918b",
+  "1sma5919b",
+  "1sma5920b",
+  "1sma5921b",
+  "1sma5922b",
+  "1sma5923b",
+  "1sma5924b",
+  "1sma5925b",
+  "1sma5926b",
+  "1sma5927b",
+  "1sma5928b",
+  "1sma5929b",
+  "1sma5930b",
+  "1sma5931b",
+  "1sma5932b",
+  "1sma5933b",
+  "1sma5934b",
+  "1sma5935b",
+  "1sma5936b",
+  "1sma5937b",
+  "1sma5938b",
+  "1sma5939b",
+  "1sma5940b",
+  "1sma5941b",
+  "1sma5942b",
+  "1sma5943b",
+  "1sma5944b",
+  "1sma5945b"
+ ],
+ "referenceDesignatorPrefix": "D",
+ "variant": {
+  "package": "SMA"
+ },
+ "mounting": {
+  "type": "smd",
+  "breadboardCompatible": false,
+  "pinPitchMm": null,
+  "rowSpacingMm": null,
+  "placement": {
+   "hosts": [
+    "pcb"
+   ],
+   "snap": "none",
+   "rotationStepDeg": 90,
+   "straddlesCentreChannel": false,
+   "insertion": "downward-plugs",
+   "notesTr": null
+  }
+ },
+ "physical": {
+  "units": "mm",
+  "frame": "right-handed, +Y up, seating plane Y = 0",
+  "boundingBox": {
+   "min": [
+    -2.51,
+    0.0,
+    -1.3
+   ],
+   "max": [
+    2.51,
+    2.17,
+    1.3
+   ]
+  },
+  "size": {
+   "x": 5.02,
+   "y": 2.17,
+   "z": 2.6
+  },
+  "nominalBody": {
+   "length": 4.3,
+   "width": 2.6,
+   "height": 2.1
+  },
+  "dimensionSource": "nominal değerler; kaynak: JEDEC DO-214AC (SMA)",
+  "dimensionVerification": "nominal-generic"
+ },
+ "pins": [
+  {
+   "id": "p1",
+   "number": "1",
+   "name": "K",
+   "displayName": {
+    "tr": "K",
+    "en": "K"
+   },
+   "electricalType": "passive",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_000_1",
+     "position": [
+      -1.852,
+      0.0,
+      0.0
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "smd-pad",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [
+       1.5,
+       1.306
+      ],
+      "lengthMm": null
+     }
+    }
+   ],
+   "noteTr": "Katot",
+   "polarity": "cathode"
+  },
+  {
+   "id": "p2",
+   "number": "2",
+   "name": "A",
+   "displayName": {
+    "tr": "A",
+    "en": "A"
+   },
+   "electricalType": "passive",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_001_2",
+     "position": [
+      1.852,
+      0.0,
+      0.0
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "smd-pad",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [
+       1.5,
+       1.306
+      ],
+      "lengthMm": null
+     }
+    }
+   ],
+   "noteTr": "Anot",
+   "polarity": "anode"
+  }
+ ],
+ "internalConnections": [],
+ "electrical": {
+  "parameters": [
+   {
+    "id": "pz",
+    "name": {
+     "tr": "Zener güç kaybı",
+     "en": "Zener power dissipation"
+    },
+    "unit": "W",
+    "unitSymbol": "W",
+    "valueType": "number",
+    "default": 1.5,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": null
+   },
+   {
+    "id": "vz",
+    "name": {
+     "tr": "Zener gerilimi VZ",
+     "en": "Zener voltage VZ"
+    },
+    "unit": "V",
+    "unitSymbol": "V",
+    "valueType": "number",
+    "default": 5.1,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": "anma değeri; örnek değer; seri 3,3–68 V"
+   },
+   {
+    "id": "tolerance",
+    "name": {
+     "tr": "Tolerans",
+     "en": "Tolerance"
+    },
+    "unit": "%",
+    "unitSymbol": "%",
+    "valueType": "number",
+    "default": 5.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": null
+   }
+  ],
+  "simulation": {
+   "modelRef": null,
+   "deviceHint": "zener",
+   "status": "not-available"
+  }
+ },
+ "schematic": {
+  "symbolRef": "diode_zener",
+  "status": "available"
+ },
+ "pcb": {
+  "footprintRef": "ntc.fp.sma.9587c171",
+  "kicadEquivalent": null,
+  "packageName": "SMA",
+  "footprintVerified": false,
+  "status": "available"
+ },
+ "assets": {
+  "model": "models/ntc.dsc.1sma59xxb.sma.glb",
+  "thumbnail": "thumbnails/ntc.dsc.1sma59xxb.sma.webp",
+  "metadata": "metadata/ntc.dsc.1sma59xxb.sma.json",
+  "blendSource": ""
+ },
+ "materials": [
+  "epoxy_black",
+  "pin_tin",
+  "marking"
+ ],
+ "dynamicMaterials": [],
+ "interactiveParts": [],
+ "attachPoints": [],
+ "extensions": {
+  "source": {
+   "package": "notreda-labs-yeni-bilesenler-0.1.0-20261203",
+   "libraryVersion": "0.1.0",
+   "category": "discrete",
+   "subcategory": "zener",
+   "family": "1SMA59xxB",
+   "geometryId": "gd1edca84eb175eee",
+   "template": "molded2",
+   "technicalVerification": "pending_review"
+  },
+  "variants": [
+   {
+    "part_number": "1SMA5913B",
+    "voltage_V": 3.3
+   },
+   {
+    "part_number": "1SMA5914B",
+    "voltage_V": 3.6
+   },
+   {
+    "part_number": "1SMA5915B",
+    "voltage_V": 3.9
+   },
+   {
+    "part_number": "1SMA5916B",
+    "voltage_V": 4.3
+   },
+   {
+    "part_number": "1SMA5917B",
+    "voltage_V": 4.7
+   },
+   {
+    "part_number": "1SMA5918B",
+    "voltage_V": 5.1
+   },
+   {
+    "part_number": "1SMA5919B",
+    "voltage_V": 5.6
+   },
+   {
+    "part_number": "1SMA5920B",
+    "voltage_V": 6.2
+   },
+   {
+    "part_number": "1SMA5921B",
+    "voltage_V": 6.8
+   },
+   {
+    "part_number": "1SMA5922B",
+    "voltage_V": 7.5
+   },
+   {
+    "part_number": "1SMA5923B",
+    "voltage_V": 8.2
+   },
+   {
+    "part_number": "1SMA5924B",
+    "voltage_V": 9.1
+   },
+   {
+    "part_number": "1SMA5925B",
+    "voltage_V": 10
+   },
+   {
+    "part_number": "1SMA5926B",
+    "voltage_V": 11
+   },
+   {
+    "part_number": "1SMA5927B",
+    "voltage_V": 12
+   },
+   {
+    "part_number": "1SMA5928B",
+    "voltage_V": 13
+   },
+   {
+    "part_number": "1SMA5929B",
+    "voltage_V": 15
+   },
+   {
+    "part_number": "1SMA5930B",
+    "voltage_V": 16
+   },
+   {
+    "part_number": "1SMA5931B",
+    "voltage_V": 18
+   },
+   {
+    "part_number": "1SMA5932B",
+    "voltage_V": 20
+   },
+   {
+    "part_number": "1SMA5933B",
+    "voltage_V": 22
+   },
+   {
+    "part_number": "1SMA5934B",
+    "voltage_V": 24
+   },
+   {
+    "part_number": "1SMA5935B",
+    "voltage_V": 27
+   },
+   {
+    "part_number": "1SMA5936B",
+    "voltage_V": 30
+   },
+   {
+    "part_number": "1SMA5937B",
+    "voltage_V": 33
+   },
+   {
+    "part_number": "1SMA5938B",
+    "voltage_V": 36
+   },
+   {
+    "part_number": "1SMA5939B",
+    "voltage_V": 39
+   },
+   {
+    "part_number": "1SMA5940B",
+    "voltage_V": 43
+   },
+   {
+    "part_number": "1SMA5941B",
+    "voltage_V": 47
+   },
+   {
+    "part_number": "1SMA5942B",
+    "voltage_V": 51
+   },
+   {
+    "part_number": "1SMA5943B",
+    "voltage_V": 56
+   },
+   {
+    "part_number": "1SMA5944B",
+    "voltage_V": 62
+   },
+   {
+    "part_number": "1SMA5945B",
+    "voltage_V": 68
+   }
+  ],
+  "polarity": {
+   "polarized": true,
+   "cathode_pin": "1",
+   "anode_pin": "2",
+   "marking": "Bant katot ucunu gösterir"
+  }
+ },
+ "modelStats": {
+  "triangles": 70,
+  "vertices": 140,
+  "meshes": 1,
+  "nodes": 3,
+  "instancedNodes": 0,
+  "materials": 3,
+  "textures": 0,
+  "glbBytes": 7008,
+  "generationSeconds": 0,
+  "exportSeconds": 0,
+  "thumbnailSeconds": 0,
+  "usesGpuInstancing": false,
+  "glbDrawCalls": 3
+ },
+ "capabilities": {
+  "visualModel": "available",
+  "physicalMetadata": "validated",
+  "electricalPins": "requires-validation",
+  "simulationModel": "not-applicable",
+  "schematicSymbol": "available",
+  "pcbFootprint": "available"
+ },
+ "validation": {
+  "status": "validated",
+  "pinMappingSource": "requires-validation",
+  "checks": {
+   "sourceGeometryValidation": {
+    "ok": true,
+    "detail": "automatic geometry validation of the source package"
+   },
+   "anchorPositions": {
+    "ok": true,
+    "detail": "every pin anchor of the GLB within 0.02 mm of the metadata position"
+   },
+   "glbContainer": {
+    "ok": true
+   },
+   "noTextures": {
+    "ok": true
+   }
+  },
+  "validatedAt": "2026-12-02T23:44:26Z",
+  "validatorVersion": "import_expansion 1.0.0"
+ },
+ "notes": {
+  "tr": [
+   "Bant katot ucunu gösterir",
+   "Teknik veriler (pin adları, anma değerleri, ölçüler) atıf yapılan belgelere dayanılarak derlenmiştir; üretici belgesiyle karşılaştırılarak doğrulanmamıştır."
+  ]
+ },
+ "references": [
+  {
+   "title": "1SMA59xxBT3G series data sheet",
+   "publisher": "onsemi",
+   "url": null,
+   "document": null,
+   "usedFor": [
+    "pinout",
+    "ratings",
+    "package"
+   ],
+   "verification": "engineering-knowledge",
+   "accessed": "",
+   "redistributed": false
+  }
+ ],
+ "provenance": {
+  "geometry": "Bu proje için üretilmiş özgün parametrik model (şablon: molded2)",
+  "data": "Belirtilen üretici belgeleri ve standartlardan yapay zekâ destekli derleme",
+  "authoring": "ai_assisted",
+  "generator": "notreda_gen",
+  "sourcePackage": "notreda-labs-yeni-bilesenler-0.1.0-20261203",
+  "license": {
+   "model_3d": "Özgün geometri; üçüncü taraf CAD verisi kullanılmamıştır. Hak sahibi: proje sahibi.",
+   "metadata": "Olgusal teknik veriler; atıf yapılan belgeler yayıncılarına aittir.",
+   "generator": "GPL-3.0-or-later (Blender bpy betikleri)",
+   "trademarks": "Üretici adları ve parça numaraları yalnızca tanımlama amacıyla kullanılır."
+  },
+  "thirdPartyAssets": []
+ }
+}

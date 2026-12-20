@@ -1,0 +1,593 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "ic-lm393-dip8",
+ "typeNumber": 34,
+ "category": "integrated-circuit",
+ "names": {
+  "tr": "LM393 Çift Karşılaştırıcı",
+  "en": "LM393 Dual Comparator"
+ },
+ "description": {
+  "tr": "Açık kolektör çıkışlı çift gerilim karşılaştırıcı, 8 bacaklı PDIP kılıf. Çıkışlara çekme direnci gerekir."
+ },
+ "keywords": [
+  "entegre",
+  "ic",
+  "dip",
+  "lm393p",
+  "karşılaştırıcı",
+  "comparator",
+  "lm393"
+ ],
+ "referenceDesignatorPrefix": "U",
+ "variant": {
+  "manufacturer": "Texas Instruments",
+  "partNumber": "LM393P",
+  "package": "PDIP-8 (P)"
+ },
+ "mounting": {
+  "type": "tht",
+  "breadboardCompatible": true,
+  "pinPitchMm": 2.54,
+  "rowSpacingMm": 7.62,
+  "placement": {
+   "hosts": [
+    "breadboard",
+    "pcb"
+   ],
+   "snap": "breadboard-grid",
+   "rotationStepDeg": 90,
+   "straddlesCentreChannel": true,
+   "notesTr": "Orta kanalın üzerine yerleştirilir; ters takılmamalıdır."
+  }
+ },
+ "physical": {
+  "units": "mm",
+  "frame": "right-handed, +Y up, seating plane Y = 0",
+  "boundingBox": {
+   "min": [
+    -4.905,
+    -3.3,
+    -3.935
+   ],
+   "max": [
+    4.905,
+    3.82,
+    3.935
+   ]
+  },
+  "size": {
+   "x": 9.81,
+   "y": 7.12,
+   "z": 7.87
+  },
+  "nominalBody": {
+   "length": 9.81,
+   "width": 6.35,
+   "height": 3.3,
+   "rowSpacing": 7.62,
+   "pitch": 2.54
+  },
+  "dimensionSource": "manufacturer-datasheet",
+  "dimensionVerification": "web-crosscheck"
+ },
+ "pins": [
+  {
+   "id": "p1",
+   "number": "1",
+   "name": "1OUT",
+   "electricalType": "open-collector",
+   "displayName": {
+    "tr": "1. çıkış (açık kolektör)",
+    "en": "1OUT"
+   },
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "CP__p1__main",
+     "position": [
+      -3.81,
+      0.0,
+      3.81
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "ic-lead",
+     "contact": {
+      "shape": "flat",
+      "sizeMm": [
+       0.46,
+       0.25
+      ],
+      "lengthMm": 3.3
+     }
+    }
+   ]
+  },
+  {
+   "id": "p2",
+   "number": "2",
+   "name": "1IN-",
+   "electricalType": "analog-in",
+   "displayName": {
+    "tr": "1. eviren giriş",
+    "en": "1IN-"
+   },
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "CP__p2__main",
+     "position": [
+      -1.27,
+      0.0,
+      3.81
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "ic-lead",
+     "contact": {
+      "shape": "flat",
+      "sizeMm": [
+       0.46,
+       0.25
+      ],
+      "lengthMm": 3.3
+     }
+    }
+   ]
+  },
+  {
+   "id": "p3",
+   "number": "3",
+   "name": "1IN+",
+   "electricalType": "analog-in",
+   "displayName": {
+    "tr": "1. evirmeyen giriş",
+    "en": "1IN+"
+   },
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "CP__p3__main",
+     "position": [
+      1.27,
+      0.0,
+      3.81
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "ic-lead",
+     "contact": {
+      "shape": "flat",
+      "sizeMm": [
+       0.46,
+       0.25
+      ],
+      "lengthMm": 3.3
+     }
+    }
+   ]
+  },
+  {
+   "id": "p4",
+   "number": "4",
+   "name": "GND",
+   "electricalType": "ground",
+   "displayName": {
+    "tr": "Toprak (GND)",
+    "en": "GND"
+   },
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "CP__p4__main",
+     "position": [
+      3.81,
+      0.0,
+      3.81
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "ic-lead",
+     "contact": {
+      "shape": "flat",
+      "sizeMm": [
+       0.46,
+       0.25
+      ],
+      "lengthMm": 3.3
+     }
+    }
+   ]
+  },
+  {
+   "id": "p5",
+   "number": "5",
+   "name": "2IN+",
+   "electricalType": "analog-in",
+   "displayName": {
+    "tr": "2. evirmeyen giriş",
+    "en": "2IN+"
+   },
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "CP__p5__main",
+     "position": [
+      3.81,
+      0.0,
+      -3.81
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "ic-lead",
+     "contact": {
+      "shape": "flat",
+      "sizeMm": [
+       0.46,
+       0.25
+      ],
+      "lengthMm": 3.3
+     }
+    }
+   ]
+  },
+  {
+   "id": "p6",
+   "number": "6",
+   "name": "2IN-",
+   "electricalType": "analog-in",
+   "displayName": {
+    "tr": "2. eviren giriş",
+    "en": "2IN-"
+   },
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "CP__p6__main",
+     "position": [
+      1.27,
+      0.0,
+      -3.81
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "ic-lead",
+     "contact": {
+      "shape": "flat",
+      "sizeMm": [
+       0.46,
+       0.25
+      ],
+      "lengthMm": 3.3
+     }
+    }
+   ]
+  },
+  {
+   "id": "p7",
+   "number": "7",
+   "name": "2OUT",
+   "electricalType": "open-collector",
+   "displayName": {
+    "tr": "2. çıkış (açık kolektör)",
+    "en": "2OUT"
+   },
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "CP__p7__main",
+     "position": [
+      -1.27,
+      0.0,
+      -3.81
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "ic-lead",
+     "contact": {
+      "shape": "flat",
+      "sizeMm": [
+       0.46,
+       0.25
+      ],
+      "lengthMm": 3.3
+     }
+    }
+   ]
+  },
+  {
+   "id": "p8",
+   "number": "8",
+   "name": "VCC",
+   "electricalType": "power-in",
+   "displayName": {
+    "tr": "Besleme (+)",
+    "en": "VCC"
+   },
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "CP__p8__main",
+     "position": [
+      -3.81,
+      0.0,
+      -3.81
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "ic-lead",
+     "contact": {
+      "shape": "flat",
+      "sizeMm": [
+       0.46,
+       0.25
+      ],
+      "lengthMm": 3.3
+     }
+    }
+   ]
+  }
+ ],
+ "internalConnections": [],
+ "electrical": {
+  "parameters": [
+   {
+    "id": "supplyVoltage",
+    "name": {
+     "tr": "Besleme gerilimi",
+     "en": "Supply voltage"
+    },
+    "unit": "V",
+    "unitSymbol": "V",
+    "valueType": "number",
+    "default": 5.0,
+    "min": 2.0,
+    "max": 36.0,
+    "options": null,
+    "kind": "configurable",
+    "source": "generic-default",
+    "editable": true,
+    "noteTr": null
+   },
+   {
+    "id": "supplyVoltageMin",
+    "name": {
+     "tr": "En düşük besleme gerilimi",
+     "en": "Minimum supply voltage"
+    },
+    "unit": "V",
+    "unitSymbol": "V",
+    "valueType": "number",
+    "default": 2.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "rating",
+    "source": "manufacturer-spec",
+    "editable": false,
+    "noteTr": null
+   },
+   {
+    "id": "supplyVoltageMax",
+    "name": {
+     "tr": "En yüksek besleme gerilimi",
+     "en": "Maximum supply voltage"
+    },
+    "unit": "V",
+    "unitSymbol": "V",
+    "valueType": "number",
+    "default": 36.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "rating",
+    "source": "manufacturer-spec",
+    "editable": false,
+    "noteTr": null
+   },
+   {
+    "id": "responseTime",
+    "name": {
+     "tr": "Tepki süresi (tipik)",
+     "en": "Response time (typical)"
+    },
+    "unit": "s",
+    "unitSymbol": "s",
+    "valueType": "number",
+    "default": 1.3e-06,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "generic-default",
+    "editable": false,
+    "noteTr": null
+   }
+  ],
+  "simulation": {
+   "modelRef": "notreda.sim.ic.comparator-dual",
+   "deviceHint": "LM393P",
+   "status": "reference-only"
+  }
+ },
+ "schematic": {
+  "symbolRef": "notreda.sym.comparator-dual",
+  "status": "reference-only"
+ },
+ "pcb": {
+  "footprintRef": "notreda.fp.DIP-8_W7.62mm",
+  "kicadEquivalent": "Package_DIP:DIP-8_W7.62mm",
+  "packageName": "PDIP-8 (P)",
+  "footprintVerified": false,
+  "status": "reference-only"
+ },
+ "assets": {
+  "model": "assets/models/ic-lm393-dip8.glb",
+  "thumbnail": "assets/thumbnails/ic-lm393-dip8.png",
+  "metadata": "assets/metadata/ic-lm393-dip8.json",
+  "blendSource": "blender/source/ic-lm393-dip8.blend"
+ },
+ "materials": [
+  "NL_epoxy_black",
+  "NL_ink_laser",
+  "NL_metal_tin",
+  "NL_rubber_black"
+ ],
+ "dynamicMaterials": [],
+ "interactiveParts": [],
+ "attachPoints": [],
+ "extensions": {},
+ "modelStats": {
+  "triangles": 525,
+  "vertices": 713,
+  "meshes": 1,
+  "nodes": 10,
+  "instancedNodes": 0,
+  "materials": 4,
+  "textures": 0,
+  "glbBytes": 28792,
+  "generationSeconds": 0.2294,
+  "exportSeconds": 0.0665,
+  "thumbnailSeconds": 3.2784,
+  "usesGpuInstancing": false,
+  "glbVertices": 841,
+  "glbDrawCalls": 4,
+  "worstAnchorDistanceMm": 0.125
+ },
+ "capabilities": {
+  "visualModel": "available",
+  "physicalMetadata": "validated",
+  "electricalPins": "validated",
+  "simulationModel": "reference-only",
+  "schematicSymbol": "reference-only",
+  "pcbFootprint": "reference-only"
+ },
+ "validation": {
+  "status": "validated",
+  "pinMappingSource": "datasheet-read",
+  "checks": {
+   "requiredFields": {
+    "ok": true
+   },
+   "schemaVersion": {
+    "ok": true
+   },
+   "assetPathsPortable": {
+    "ok": true
+   },
+   "assetFilesExist": {
+    "ok": true
+   },
+   "thumbnail": {
+    "ok": true
+   },
+   "thumbnailMetadataFree": {
+    "ok": true
+   },
+   "blendSource": {
+    "ok": true
+   },
+   "pinDefinitions": {
+    "ok": true
+   },
+   "internalConnections": {
+    "ok": true
+   },
+   "electricalParameters": {
+    "ok": true
+   },
+   "materialsKnown": {
+    "ok": true
+   },
+   "glbContainer": {
+    "ok": true
+   },
+   "rootNode": {
+    "ok": true,
+    "detail": "scene roots: ['NL_ROOT__ic-lm393-dip8']"
+   },
+   "noTextures": {
+    "ok": true
+   },
+   "materialsMatch": {
+    "ok": true
+   },
+   "triangleCount": {
+    "ok": true
+   },
+   "unitScaleMetres": {
+    "ok": true,
+    "detail": "largest dimension 9.810 mm"
+   },
+   "boundingBox": {
+    "ok": true
+   },
+   "anchorPositions": {
+    "ok": true
+   },
+   "interactiveAndAttachNodes": {
+    "ok": true
+   },
+   "anchorGeometry": {
+    "ok": true
+   }
+  },
+  "validatedAt": "2026-12-02T13:18:57Z",
+  "validatorVersion": "1.0.0"
+ },
+ "notes": {
+  "tr": [
+   "Pin 1, çentiğin solundaki noktalı köşededir; numaralandırma üstten bakışta saat yönünün tersinedir. Entegre, breadboard'un orta kanalı üzerine iki sıra bacak ayrı taraflarda kalacak şekilde takılır."
+  ]
+ },
+ "references": [
+  {
+   "title": "LM393 Dual Differential Comparators (SLCS005)",
+   "publisher": "Texas Instruments",
+   "url": "https://www.ti.com/lit/ds/symlink/lm393.pdf",
+   "document": null,
+   "usedFor": [
+    "pinout",
+    "ratings",
+    "package"
+   ],
+   "verification": "datasheet-read",
+   "accessed": "2026-12-02",
+   "redistributed": false
+  }
+ ],
+ "provenance": {
+  "geometry": "original-procedural",
+  "generator": "nlgen 1.0.0",
+  "template": "ic_packages.dip",
+  "blenderVersion": "5.3.0",
+  "generatedAt": "2026-12-02T13:12:37Z",
+  "thirdPartyAssets": [],
+  "license": "unassigned - pending NOTREDA Labs licensing decision"
+ }
+}

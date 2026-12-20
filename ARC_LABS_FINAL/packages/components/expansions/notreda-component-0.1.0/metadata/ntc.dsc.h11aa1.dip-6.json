@@ -1,0 +1,491 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "ntc.dsc.h11aa1.dip-6",
+ "typeNumber": 1951,
+ "category": "discrete",
+ "classification": {
+  "contractCategory": "integrated-circuits",
+  "group": {
+   "id": "optocouplers",
+   "names": {
+    "tr": "Optokuplörler",
+    "en": "Optocouplers"
+   }
+  }
+ },
+ "names": {
+  "tr": "H11AA1 AC girişli fototransistör optokuplör",
+  "en": "H11AA1 AC-input phototransistor optocoupler"
+ },
+ "description": {
+  "tr": "H11AA1 AC girişli fototransistör optokuplör. Kılıf/yapı: 6 bacaklı plastik çift sıralı kılıf (DIP), 2,54 mm bacak aralığı, 7,62 mm sıra aralığı. Başlıca değerler: Akım aktarım oranı CTR (en az) 20 %; Kollektör-emiter gerilimi VCEO 30 V.",
+  "en": "H11AA1 AC-input phototransistor optocoupler. Package: DIP-6. Key values: Current transfer ratio (min) 20 %; Collector-emitter voltage VCEO 30 V."
+ },
+ "keywords": [
+  "h11aa1",
+  "dip-6",
+  "vishay",
+  "optocoupler",
+  "optokuplörler"
+ ],
+ "referenceDesignatorPrefix": "D",
+ "variant": {
+  "package": "DIP-6",
+  "manufacturer": "Vishay",
+  "partNumber": "H11AA1"
+ },
+ "mounting": {
+  "type": "tht",
+  "breadboardCompatible": true,
+  "pinPitchMm": 2.54,
+  "rowSpacingMm": 7.62,
+  "placement": {
+   "hosts": [
+    "breadboard",
+    "pcb"
+   ],
+   "snap": "breadboard-grid",
+   "rotationStepDeg": 90,
+   "straddlesCentreChannel": true,
+   "insertion": "downward-plugs",
+   "notesTr": null
+  }
+ },
+ "physical": {
+  "units": "mm",
+  "frame": "right-handed, +Y up, seating plane Y = 0",
+  "boundingBox": {
+   "min": [
+    -3.935,
+    -3.3,
+    -4.25
+   ],
+   "max": [
+    3.935,
+    3.83,
+    4.25
+   ]
+  },
+  "size": {
+   "x": 7.87,
+   "y": 7.13,
+   "z": 8.5
+  },
+  "nominalBody": {
+   "length": 8.5,
+   "width": 6.5,
+   "height": 3.3
+  },
+  "dimensionSource": "nominal değerler; kaynak: JEDEC MS-001 (PDIP, 7.62 mm sıra aralığı)",
+  "dimensionVerification": "nominal-generic"
+ },
+ "pins": [
+  {
+   "id": "p1",
+   "number": "1",
+   "name": "LED_A/K",
+   "displayName": {
+    "tr": "LED_A/K",
+    "en": "LED_A/K"
+   },
+   "electricalType": "passive",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_000_1",
+     "position": [
+      -3.81,
+      0.0,
+      -2.54
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "tht-lead",
+     "contact": {
+      "shape": "flat",
+      "sizeMm": [
+       0.46,
+       0.25
+      ],
+      "lengthMm": 3.3
+     },
+     "anchorOffsetMm": [
+      0.0,
+      3.3,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2",
+   "number": "2",
+   "name": "LED_K/A",
+   "displayName": {
+    "tr": "LED_K/A",
+    "en": "LED_K/A"
+   },
+   "electricalType": "passive",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_001_2",
+     "position": [
+      -3.81,
+      0.0,
+      0.0
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "tht-lead",
+     "contact": {
+      "shape": "flat",
+      "sizeMm": [
+       0.46,
+       0.25
+      ],
+      "lengthMm": 3.3
+     },
+     "anchorOffsetMm": [
+      0.0,
+      3.3,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p3",
+   "number": "3",
+   "name": "NC",
+   "displayName": {
+    "tr": "NC",
+    "en": "NC"
+   },
+   "electricalType": "no-connect",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_002_3",
+     "position": [
+      -3.81,
+      0.0,
+      2.54
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "tht-lead",
+     "contact": {
+      "shape": "flat",
+      "sizeMm": [
+       0.46,
+       0.25
+      ],
+      "lengthMm": 3.3
+     },
+     "anchorOffsetMm": [
+      0.0,
+      3.3,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p4",
+   "number": "4",
+   "name": "EMITTER",
+   "displayName": {
+    "tr": "EMITTER",
+    "en": "EMITTER"
+   },
+   "electricalType": "passive",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_003_4",
+     "position": [
+      3.81,
+      0.0,
+      2.54
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "tht-lead",
+     "contact": {
+      "shape": "flat",
+      "sizeMm": [
+       0.46,
+       0.25
+      ],
+      "lengthMm": 3.3
+     },
+     "anchorOffsetMm": [
+      0.0,
+      3.3,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p5",
+   "number": "5",
+   "name": "COLLECTOR",
+   "displayName": {
+    "tr": "COLLECTOR",
+    "en": "COLLECTOR"
+   },
+   "electricalType": "passive",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_004_5",
+     "position": [
+      3.81,
+      0.0,
+      0.0
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "tht-lead",
+     "contact": {
+      "shape": "flat",
+      "sizeMm": [
+       0.46,
+       0.25
+      ],
+      "lengthMm": 3.3
+     },
+     "anchorOffsetMm": [
+      0.0,
+      3.3,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p6",
+   "number": "6",
+   "name": "BASE",
+   "displayName": {
+    "tr": "BASE",
+    "en": "BASE"
+   },
+   "electricalType": "passive",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_005_6",
+     "position": [
+      3.81,
+      0.0,
+      -2.54
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "tht-lead",
+     "contact": {
+      "shape": "flat",
+      "sizeMm": [
+       0.46,
+       0.25
+      ],
+      "lengthMm": 3.3
+     },
+     "anchorOffsetMm": [
+      0.0,
+      3.3,
+      0.0
+     ]
+    }
+   ]
+  }
+ ],
+ "internalConnections": [],
+ "electrical": {
+  "parameters": [
+   {
+    "id": "ctr_min",
+    "name": {
+     "tr": "Akım aktarım oranı CTR (en az)",
+     "en": "Current transfer ratio (min)"
+    },
+    "unit": "%",
+    "unitSymbol": "%",
+    "valueType": "number",
+    "default": 20.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": null
+   },
+   {
+    "id": "vceo",
+    "name": {
+     "tr": "Kollektör-emiter gerilimi VCEO",
+     "en": "Collector-emitter voltage VCEO"
+    },
+    "unit": "V",
+    "unitSymbol": "V",
+    "valueType": "number",
+    "default": 30.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": null
+   }
+  ],
+  "simulation": {
+   "modelRef": null,
+   "deviceHint": null,
+   "status": "not-available"
+  }
+ },
+ "schematic": {
+  "symbolRef": null,
+  "status": "generated-block"
+ },
+ "pcb": {
+  "footprintRef": "ntc.fp.dip-6.ee8d4857",
+  "kicadEquivalent": null,
+  "packageName": "DIP-6",
+  "footprintVerified": false,
+  "status": "available"
+ },
+ "assets": {
+  "model": "models/ntc.dsc.h11aa1.dip-6.glb",
+  "thumbnail": "thumbnails/ntc.dsc.h11aa1.dip-6.webp",
+  "metadata": "metadata/ntc.dsc.h11aa1.dip-6.json",
+  "blendSource": ""
+ },
+ "materials": [
+  "epoxy_black",
+  "epoxy_mark",
+  "pin_tin",
+  "marking"
+ ],
+ "dynamicMaterials": [],
+ "interactiveParts": [],
+ "attachPoints": [],
+ "extensions": {
+  "source": {
+   "package": "notreda-labs-yeni-bilesenler-0.1.0-20261203",
+   "libraryVersion": "0.1.0",
+   "category": "discrete",
+   "subcategory": "optocoupler",
+   "family": "H11AA1",
+   "geometryId": "gc7dadcb579678f1f",
+   "template": "dip",
+   "technicalVerification": "pending_review"
+  },
+  "marking": [
+   "H11AA1"
+  ]
+ },
+ "modelStats": {
+  "triangles": 262,
+  "vertices": 460,
+  "meshes": 1,
+  "nodes": 7,
+  "instancedNodes": 0,
+  "materials": 4,
+  "textures": 0,
+  "glbBytes": 17600,
+  "generationSeconds": 0,
+  "exportSeconds": 0,
+  "thumbnailSeconds": 0,
+  "usesGpuInstancing": false,
+  "glbDrawCalls": 4
+ },
+ "capabilities": {
+  "visualModel": "available",
+  "physicalMetadata": "validated",
+  "electricalPins": "requires-validation",
+  "simulationModel": "not-applicable",
+  "schematicSymbol": "not-available",
+  "pcbFootprint": "available"
+ },
+ "validation": {
+  "status": "validated",
+  "pinMappingSource": "requires-validation",
+  "checks": {
+   "sourceGeometryValidation": {
+    "ok": true,
+    "detail": "automatic geometry validation of the source package"
+   },
+   "anchorPositions": {
+    "ok": true,
+    "detail": "every pin anchor of the GLB within 0.02 mm of the metadata position"
+   },
+   "glbContainer": {
+    "ok": true
+   },
+   "noTextures": {
+    "ok": true
+   }
+  },
+  "validatedAt": "2026-12-02T23:44:11Z",
+  "validatorVersion": "import_expansion 1.0.0"
+ },
+ "notes": {
+  "tr": [
+   "Teknik veriler (pin adları, anma değerleri, ölçüler) atıf yapılan belgelere dayanılarak derlenmiştir; üretici belgesiyle karşılaştırılarak doğrulanmamıştır."
+  ]
+ },
+ "references": [
+  {
+   "title": "H11AA1 data sheet",
+   "publisher": "Vishay",
+   "url": null,
+   "document": null,
+   "usedFor": [
+    "pinout",
+    "ratings",
+    "package"
+   ],
+   "verification": "engineering-knowledge",
+   "accessed": "",
+   "redistributed": false
+  }
+ ],
+ "provenance": {
+  "geometry": "Bu proje için üretilmiş özgün parametrik model (şablon: dip)",
+  "data": "Belirtilen üretici belgeleri ve standartlardan yapay zekâ destekli derleme",
+  "authoring": "ai_assisted",
+  "generator": "notreda_gen",
+  "sourcePackage": "notreda-labs-yeni-bilesenler-0.1.0-20261203",
+  "license": {
+   "model_3d": "Özgün geometri; üçüncü taraf CAD verisi kullanılmamıştır. Hak sahibi: proje sahibi.",
+   "metadata": "Olgusal teknik veriler; atıf yapılan belgeler yayıncılarına aittir.",
+   "generator": "GPL-3.0-or-later (Blender bpy betikleri)",
+   "trademarks": "Üretici adları ve parça numaraları yalnızca tanımlama amacıyla kullanılır."
+  },
+  "thirdPartyAssets": []
+ }
+}

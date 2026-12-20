@@ -1,0 +1,64 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "simulation-request.schema.json",
+  "title": "SimulationRequest built by the 3D engine (local assumption of PC 2)",
+  "description": "Output of Engine3D.buildSimulationRequest(): the electrical connectivity of the project by stable identifiers. Contains no electrical results.",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "id",
+    "projectId",
+    "components",
+    "nets"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "type": "string",
+      "pattern": "^1\\.0\\.\\d+$"
+    },
+    "id": {
+      "$ref": "common.schema.json#/$defs/id"
+    },
+    "projectId": {
+      "$ref": "common.schema.json#/$defs/id"
+    },
+    "components": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "definitionId",
+          "properties"
+        ],
+        "properties": {
+          "id": {
+            "$ref": "common.schema.json#/$defs/id"
+          },
+          "definitionId": {
+            "type": "string",
+            "minLength": 1
+          },
+          "simulationModel": {
+            "type": "string"
+          },
+          "properties": {
+            "type": "object"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "nets": {
+      "type": "array",
+      "items": {
+        "$ref": "common.schema.json#/$defs/net"
+      }
+    },
+    "analysis": {
+      "description": "Owned and interpreted by @notreda/simulation.",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false
+}

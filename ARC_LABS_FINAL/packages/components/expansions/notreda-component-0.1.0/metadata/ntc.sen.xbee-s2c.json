@@ -1,0 +1,1025 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "ntc.sen.xbee-s2c",
+ "typeNumber": 2688,
+ "category": "sensor-module",
+ "classification": {
+  "contractCategory": "sensors",
+  "group": {
+   "id": "wireless-modules",
+   "names": {
+    "tr": "Kablosuz Modüller",
+    "en": "Wireless Modules"
+   }
+  }
+ },
+ "names": {
+  "tr": "XBee S2C Zigbee RF modülü (delik içi, PCB anten)",
+  "en": "XBee S2C Zigbee RF module (through-hole, PCB antenna)"
+ },
+ "description": {
+  "tr": "XBee S2C Zigbee RF modülü (delik içi, PCB anten). Kılıf/yapı: Baskılı devre kartı, 24,38 × 27,61 mm. Başlıca değerler: Besleme gerilimi (en az) 2,1 V; Besleme gerilimi (en çok) 3,6 V; Frekans 2,4 GHz (IEEE 802.15.4 / Zigbee); Veri hızı 250 kbps; RF çıkış gücü 5 dBm (normal kip; boost kipinde 8 dBm). Kart üzerindeki eleman yerleşimi temsilidir; kart ölçüleri ile bağlantı uçlarının konumu ve etiketleri esas alınmıştır. Farklı üreticilerin kartlarında ölçüler ve uç sırası değişebilir; kullanmadan önce kart üzerindeki etiketleri kontrol edin.",
+  "en": "XBee S2C Zigbee RF module (through-hole, PCB antenna). Package: PCB 24.38x27.61 mm. Key values: Supply voltage (min) 2,1 V; Supply voltage (max) 3,6 V; Frequency 2,4 GHz; Data rate 250 kbps; RF output power 5 dBm."
+ },
+ "keywords": [
+  "xb24cz7pit-004",
+  "xbee s2c",
+  "pcb 24.38x27.61 mm",
+  "digi international",
+  "wireless",
+  "kablosuz modüller"
+ ],
+ "referenceDesignatorPrefix": "A",
+ "variant": {
+  "package": "PCB 24.38x27.61 mm",
+  "manufacturer": "Digi International",
+  "partNumber": "XB24CZ7PIT-004"
+ },
+ "mounting": {
+  "type": "module",
+  "breadboardCompatible": false,
+  "pinPitchMm": 2.0,
+  "rowSpacingMm": 22.0,
+  "placement": {
+   "hosts": [
+    "pcb"
+   ],
+   "snap": "none",
+   "rotationStepDeg": 90,
+   "straddlesCentreChannel": false,
+   "insertion": "downward-plugs",
+   "notesTr": null
+  }
+ },
+ "physical": {
+  "units": "mm",
+  "frame": "right-handed, +Y up, seating plane Y = 0",
+  "boundingBox": {
+   "min": [
+    -12.19,
+    -4.803,
+    -13.805
+   ],
+   "max": [
+    12.19,
+    5.8,
+    13.805
+   ]
+  },
+  "size": {
+   "x": 24.38,
+   "y": 10.603,
+   "z": 27.61
+  },
+  "nominalBody": {
+   "length": 24.38,
+   "width": 27.61,
+   "height": 1.6
+  },
+  "dimensionSource": "nominal değerler; kaynak: üretici belgesi",
+  "dimensionVerification": "nominal-generic"
+ },
+ "pins": [
+  {
+   "id": "p1",
+   "number": "1",
+   "name": "VCC",
+   "displayName": {
+    "tr": "VCC",
+    "en": "VCC"
+   },
+   "electricalType": "power-in",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_000_1",
+     "position": [
+      -11.0,
+      -4.8031,
+      -6.495
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "header-pin-0.50",
+     "contact": {
+      "shape": "flat",
+      "sizeMm": [
+       0.5,
+       0.5
+      ],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p2",
+   "number": "2",
+   "name": "DOUT",
+   "displayName": {
+    "tr": "DOUT",
+    "en": "DOUT"
+   },
+   "electricalType": "output",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_001_2",
+     "position": [
+      -11.0,
+      -4.8031,
+      -4.495
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "header-pin-0.50",
+     "contact": {
+      "shape": "flat",
+      "sizeMm": [
+       0.5,
+       0.5
+      ],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p3",
+   "number": "3",
+   "name": "DIN",
+   "displayName": {
+    "tr": "DIN",
+    "en": "DIN"
+   },
+   "electricalType": "input",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_002_3",
+     "position": [
+      -11.0,
+      -4.8031,
+      -2.495
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "header-pin-0.50",
+     "contact": {
+      "shape": "flat",
+      "sizeMm": [
+       0.5,
+       0.5
+      ],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p4",
+   "number": "4",
+   "name": "DIO12",
+   "displayName": {
+    "tr": "DIO12",
+    "en": "DIO12"
+   },
+   "electricalType": "bidirectional",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_003_4",
+     "position": [
+      -11.0,
+      -4.8031,
+      -0.495
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "header-pin-0.50",
+     "contact": {
+      "shape": "flat",
+      "sizeMm": [
+       0.5,
+       0.5
+      ],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p5",
+   "number": "5",
+   "name": "RESET",
+   "displayName": {
+    "tr": "RESET",
+    "en": "RESET"
+   },
+   "electricalType": "input",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_004_5",
+     "position": [
+      -11.0,
+      -4.8031,
+      1.505
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "header-pin-0.50",
+     "contact": {
+      "shape": "flat",
+      "sizeMm": [
+       0.5,
+       0.5
+      ],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p6",
+   "number": "6",
+   "name": "RSSI/PWM0",
+   "displayName": {
+    "tr": "RSSI/PWM0",
+    "en": "RSSI/PWM0"
+   },
+   "electricalType": "output",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_005_6",
+     "position": [
+      -11.0,
+      -4.8031,
+      3.505
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "header-pin-0.50",
+     "contact": {
+      "shape": "flat",
+      "sizeMm": [
+       0.5,
+       0.5
+      ],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p7",
+   "number": "7",
+   "name": "PWM1/DIO11",
+   "displayName": {
+    "tr": "PWM1/DIO11",
+    "en": "PWM1/DIO11"
+   },
+   "electricalType": "bidirectional",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_006_7",
+     "position": [
+      -11.0,
+      -4.8031,
+      5.505
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "header-pin-0.50",
+     "contact": {
+      "shape": "flat",
+      "sizeMm": [
+       0.5,
+       0.5
+      ],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p8",
+   "number": "8",
+   "name": "RESERVED",
+   "displayName": {
+    "tr": "RESERVED",
+    "en": "RESERVED"
+   },
+   "electricalType": "no-connect",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_007_8",
+     "position": [
+      -11.0,
+      -4.8031,
+      7.505
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "header-pin-0.50",
+     "contact": {
+      "shape": "flat",
+      "sizeMm": [
+       0.5,
+       0.5
+      ],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p9",
+   "number": "9",
+   "name": "DTR/SLEEP_RQ",
+   "displayName": {
+    "tr": "DTR/SLEEP_RQ",
+    "en": "DTR/SLEEP_RQ"
+   },
+   "electricalType": "input",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_008_9",
+     "position": [
+      -11.0,
+      -4.8031,
+      9.505
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "header-pin-0.50",
+     "contact": {
+      "shape": "flat",
+      "sizeMm": [
+       0.5,
+       0.5
+      ],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p10",
+   "number": "10",
+   "name": "GND",
+   "displayName": {
+    "tr": "GND",
+    "en": "GND"
+   },
+   "electricalType": "ground",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_009_10",
+     "position": [
+      -11.0,
+      -4.8031,
+      11.505
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "header-pin-0.50",
+     "contact": {
+      "shape": "flat",
+      "sizeMm": [
+       0.5,
+       0.5
+      ],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p11",
+   "number": "11",
+   "name": "DIO4",
+   "displayName": {
+    "tr": "DIO4",
+    "en": "DIO4"
+   },
+   "electricalType": "bidirectional",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_010_11",
+     "position": [
+      11.0,
+      -4.8031,
+      11.505
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "header-pin-0.50",
+     "contact": {
+      "shape": "flat",
+      "sizeMm": [
+       0.5,
+       0.5
+      ],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p12",
+   "number": "12",
+   "name": "CTS/DIO7",
+   "displayName": {
+    "tr": "CTS/DIO7",
+    "en": "CTS/DIO7"
+   },
+   "electricalType": "output",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_011_12",
+     "position": [
+      11.0,
+      -4.8031,
+      9.505
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "header-pin-0.50",
+     "contact": {
+      "shape": "flat",
+      "sizeMm": [
+       0.5,
+       0.5
+      ],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p13",
+   "number": "13",
+   "name": "ON/SLEEP",
+   "displayName": {
+    "tr": "ON/SLEEP",
+    "en": "ON/SLEEP"
+   },
+   "electricalType": "output",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_012_13",
+     "position": [
+      11.0,
+      -4.8031,
+      7.505
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "header-pin-0.50",
+     "contact": {
+      "shape": "flat",
+      "sizeMm": [
+       0.5,
+       0.5
+      ],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p14",
+   "number": "14",
+   "name": "VREF",
+   "displayName": {
+    "tr": "VREF",
+    "en": "VREF"
+   },
+   "electricalType": "no-connect",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_013_14",
+     "position": [
+      11.0,
+      -4.8031,
+      5.505
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "header-pin-0.50",
+     "contact": {
+      "shape": "flat",
+      "sizeMm": [
+       0.5,
+       0.5
+      ],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p15",
+   "number": "15",
+   "name": "ASSOC/DIO5",
+   "displayName": {
+    "tr": "ASSOC/DIO5",
+    "en": "ASSOC/DIO5"
+   },
+   "electricalType": "bidirectional",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_014_15",
+     "position": [
+      11.0,
+      -4.8031,
+      3.505
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "header-pin-0.50",
+     "contact": {
+      "shape": "flat",
+      "sizeMm": [
+       0.5,
+       0.5
+      ],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p16",
+   "number": "16",
+   "name": "RTS/DIO6",
+   "displayName": {
+    "tr": "RTS/DIO6",
+    "en": "RTS/DIO6"
+   },
+   "electricalType": "input",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_015_16",
+     "position": [
+      11.0,
+      -4.8031,
+      1.505
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "header-pin-0.50",
+     "contact": {
+      "shape": "flat",
+      "sizeMm": [
+       0.5,
+       0.5
+      ],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p17",
+   "number": "17",
+   "name": "AD3/DIO3",
+   "displayName": {
+    "tr": "AD3/DIO3",
+    "en": "AD3/DIO3"
+   },
+   "electricalType": "bidirectional",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_016_17",
+     "position": [
+      11.0,
+      -4.8031,
+      -0.495
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "header-pin-0.50",
+     "contact": {
+      "shape": "flat",
+      "sizeMm": [
+       0.5,
+       0.5
+      ],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p18",
+   "number": "18",
+   "name": "AD2/DIO2",
+   "displayName": {
+    "tr": "AD2/DIO2",
+    "en": "AD2/DIO2"
+   },
+   "electricalType": "bidirectional",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_017_18",
+     "position": [
+      11.0,
+      -4.8031,
+      -2.495
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "header-pin-0.50",
+     "contact": {
+      "shape": "flat",
+      "sizeMm": [
+       0.5,
+       0.5
+      ],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p19",
+   "number": "19",
+   "name": "AD1/DIO1",
+   "displayName": {
+    "tr": "AD1/DIO1",
+    "en": "AD1/DIO1"
+   },
+   "electricalType": "bidirectional",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_018_19",
+     "position": [
+      11.0,
+      -4.8031,
+      -4.495
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "header-pin-0.50",
+     "contact": {
+      "shape": "flat",
+      "sizeMm": [
+       0.5,
+       0.5
+      ],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p20",
+   "number": "20",
+   "name": "AD0/DIO0",
+   "displayName": {
+    "tr": "AD0/DIO0",
+    "en": "AD0/DIO0"
+   },
+   "electricalType": "bidirectional",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_019_20",
+     "position": [
+      11.0,
+      -4.8031,
+      -6.495
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "header-pin-0.50",
+     "contact": {
+      "shape": "flat",
+      "sizeMm": [
+       0.5,
+       0.5
+      ],
+      "lengthMm": null
+     }
+    }
+   ]
+  }
+ ],
+ "internalConnections": [],
+ "electrical": {
+  "parameters": [
+   {
+    "id": "vcc_min",
+    "name": {
+     "tr": "Besleme gerilimi (en az)",
+     "en": "Supply voltage (min)"
+    },
+    "unit": "V",
+    "unitSymbol": "V",
+    "valueType": "number",
+    "default": 2.1,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "rating",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": null
+   },
+   {
+    "id": "vcc_max",
+    "name": {
+     "tr": "Besleme gerilimi (en çok)",
+     "en": "Supply voltage (max)"
+    },
+    "unit": "V",
+    "unitSymbol": "V",
+    "valueType": "number",
+    "default": 3.6,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "rating",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": null
+   },
+   {
+    "id": "frequency",
+    "name": {
+     "tr": "Frekans",
+     "en": "Frequency"
+    },
+    "unit": "Hz",
+    "unitSymbol": "Hz",
+    "valueType": "number",
+    "default": 2400000000.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": "IEEE 802.15.4 / Zigbee"
+   },
+   {
+    "id": "data_rate",
+    "name": {
+     "tr": "Veri hızı",
+     "en": "Data rate"
+    },
+    "unit": "bit/s",
+    "unitSymbol": "bit/s",
+    "valueType": "number",
+    "default": 250000.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": null
+   },
+   {
+    "id": "rf_power",
+    "name": {
+     "tr": "RF çıkış gücü",
+     "en": "RF output power"
+    },
+    "unit": "dBm",
+    "unitSymbol": "dBm",
+    "valueType": "number",
+    "default": 5.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": "normal kip; boost kipinde 8 dBm"
+   },
+   {
+    "id": "rx_sens",
+    "name": {
+     "tr": "Alıcı duyarlılığı",
+     "en": "Receiver sensitivity"
+    },
+    "unit": "dBm",
+    "unitSymbol": "dBm",
+    "valueType": "number",
+    "default": -100.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": "normal kip"
+   }
+  ],
+  "simulation": {
+   "modelRef": null,
+   "deviceHint": null,
+   "status": "not-available"
+  }
+ },
+ "schematic": {
+  "symbolRef": null,
+  "status": "generated-block"
+ },
+ "pcb": {
+  "footprintRef": "ntc.fp.pcb-24.38x27.61-mm.a702c5ec",
+  "kicadEquivalent": null,
+  "packageName": "PCB 24.38x27.61 mm",
+  "footprintVerified": false,
+  "status": "available"
+ },
+ "assets": {
+  "model": "models/ntc.sen.xbee-s2c.glb",
+  "thumbnail": "thumbnails/ntc.sen.xbee-s2c.webp",
+  "metadata": "metadata/ntc.sen.xbee-s2c.json",
+  "blendSource": ""
+ },
+ "materials": [
+  "pcb_blue",
+  "plastic_black",
+  "pin_gold",
+  "metal_shell",
+  "pad_gold"
+ ],
+ "dynamicMaterials": [],
+ "interactiveParts": [],
+ "attachPoints": [],
+ "extensions": {
+  "source": {
+   "package": "notreda-labs-yeni-bilesenler-0.1.0-20261203",
+   "libraryVersion": "0.1.0",
+   "category": "sensor_module",
+   "subcategory": "wireless",
+   "family": "XBee S2C",
+   "geometryId": "gc976027859b247e5",
+   "template": "board",
+   "technicalVerification": "pending_review"
+  },
+  "marking": [
+   "XBee S2C"
+  ]
+ },
+ "modelStats": {
+  "triangles": 314,
+  "vertices": 624,
+  "meshes": 1,
+  "nodes": 21,
+  "instancedNodes": 0,
+  "materials": 5,
+  "textures": 0,
+  "glbBytes": 25868,
+  "generationSeconds": 0,
+  "exportSeconds": 0,
+  "thumbnailSeconds": 0,
+  "usesGpuInstancing": false,
+  "glbDrawCalls": 5
+ },
+ "capabilities": {
+  "visualModel": "available",
+  "physicalMetadata": "validated",
+  "electricalPins": "requires-validation",
+  "simulationModel": "not-applicable",
+  "schematicSymbol": "not-available",
+  "pcbFootprint": "available"
+ },
+ "validation": {
+  "status": "validated",
+  "pinMappingSource": "requires-validation",
+  "checks": {
+   "sourceGeometryValidation": {
+    "ok": true,
+    "detail": "automatic geometry validation of the source package"
+   },
+   "anchorPositions": {
+    "ok": true,
+    "detail": "every pin anchor of the GLB within 0.02 mm of the metadata position"
+   },
+   "glbContainer": {
+    "ok": true
+   },
+   "noTextures": {
+    "ok": true
+   }
+  },
+  "validatedAt": "2026-12-02T23:44:13Z",
+  "validatorVersion": "import_expansion 1.0.0"
+ },
+ "notes": {
+  "tr": [
+   "Şablonda işaretleme alanı yok; işaret yalnızca üst veride tutulur.",
+   "Teknik veriler (pin adları, anma değerleri, ölçüler) atıf yapılan belgelere dayanılarak derlenmiştir; üretici belgesiyle karşılaştırılarak doğrulanmamıştır."
+  ]
+ },
+ "references": [
+  {
+   "title": "XBee/XBee-PRO S2C Zigbee RF Module User Guide",
+   "publisher": "Digi International",
+   "url": null,
+   "document": "90002002",
+   "usedFor": [
+    "pinout",
+    "ratings",
+    "package"
+   ],
+   "verification": "engineering-knowledge",
+   "accessed": "",
+   "redistributed": false
+  }
+ ],
+ "provenance": {
+  "geometry": "Bu proje için üretilmiş özgün parametrik model (şablon: board)",
+  "data": "Belirtilen üretici belgeleri ve standartlardan yapay zekâ destekli derleme",
+  "authoring": "ai_assisted",
+  "generator": "notreda_gen",
+  "sourcePackage": "notreda-labs-yeni-bilesenler-0.1.0-20261203",
+  "license": {
+   "model_3d": "Özgün geometri; üçüncü taraf CAD verisi kullanılmamıştır. Hak sahibi: proje sahibi.",
+   "metadata": "Olgusal teknik veriler; atıf yapılan belgeler yayıncılarına aittir.",
+   "generator": "GPL-3.0-or-later (Blender bpy betikleri)",
+   "trademarks": "Üretici adları ve parça numaraları yalnızca tanımlama amacıyla kullanılır."
+  },
+  "thirdPartyAssets": []
+ }
+}

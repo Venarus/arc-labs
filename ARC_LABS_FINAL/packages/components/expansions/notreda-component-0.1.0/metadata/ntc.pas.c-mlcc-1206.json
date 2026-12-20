@@ -1,0 +1,396 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "ntc.pas.c-mlcc-1206",
+ "typeNumber": 2358,
+ "category": "passive",
+ "classification": {
+  "contractCategory": "capacitors",
+  "group": {
+   "id": "ceramic-capacitors",
+   "names": {
+    "tr": "Seramik Kondansatörler",
+    "en": "Ceramic Capacitors"
+   }
+  }
+ },
+ "names": {
+  "tr": "Çok katmanlı seramik çip kondansatör (MLCC), 1206 (3216 metrik)",
+  "en": "Multilayer ceramic chip capacitor (MLCC), 1206 (3216 metric)"
+ },
+ "description": {
+  "tr": "Çok katmanlı seramik çip kondansatör (MLCC), 1206 (3216 metrik). Kılıf/yapı: 1206 çip gövde, 3.2 × 1.6 × 1.15 mm (kalınlık değere göre değişir). Başlıca değerler: Anma gerilimi 100 V (yaygın en yüksek değer); Tolerans 10 % (X7R; C0G için %5); Çalışma sıcaklığı (en az) -55 °C; Çalışma sıcaklığı (en çok) 125 °C (X7R).",
+  "en": "Multilayer ceramic chip capacitor (MLCC), 1206 (3216 metric). Package: 1206. Key values: Rated voltage 100 V; Tolerance 10 %; Operating temperature (min) -55 °C; Operating temperature (max) 125 °C."
+ },
+ "keywords": [
+  "c-mlcc-1206",
+  "1206",
+  "capacitor ceramic",
+  "seramik kondansatörler",
+  "c0g/np0",
+  "x7r",
+  "x5r",
+  "y5v"
+ ],
+ "referenceDesignatorPrefix": "C",
+ "variant": {
+  "package": "1206"
+ },
+ "mounting": {
+  "type": "smd",
+  "breadboardCompatible": false,
+  "pinPitchMm": null,
+  "rowSpacingMm": null,
+  "placement": {
+   "hosts": [
+    "pcb"
+   ],
+   "snap": "none",
+   "rotationStepDeg": 90,
+   "straddlesCentreChannel": false,
+   "insertion": "downward-plugs",
+   "notesTr": null
+  }
+ },
+ "physical": {
+  "units": "mm",
+  "frame": "right-handed, +Y up, seating plane Y = 0",
+  "boundingBox": {
+   "min": [
+    -1.6,
+    0.0,
+    -0.8
+   ],
+   "max": [
+    1.6,
+    1.15,
+    0.8
+   ]
+  },
+  "size": {
+   "x": 3.2,
+   "y": 1.15,
+   "z": 1.6
+  },
+  "nominalBody": {
+   "length": 3.2,
+   "width": 1.6,
+   "height": 1.15
+  },
+  "dimensionSource": "nominal değerler; kaynak: EIA / IEC 60384-21,-22 boyut kodu 1206",
+  "dimensionVerification": "nominal-generic"
+ },
+ "pins": [
+  {
+   "id": "p1",
+   "number": "1",
+   "name": "1",
+   "displayName": {
+    "tr": "1",
+    "en": "1"
+   },
+   "electricalType": "passive",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_000_1",
+     "position": [
+      -1.35,
+      0.0,
+      0.0
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "smd-pad",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [
+       1.6,
+       0.5
+      ],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p2",
+   "number": "2",
+   "name": "2",
+   "displayName": {
+    "tr": "2",
+    "en": "2"
+   },
+   "electricalType": "passive",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_001_2",
+     "position": [
+      1.35,
+      0.0,
+      0.0
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "smd-pad",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [
+       1.6,
+       0.5
+      ],
+      "lengthMm": null
+     }
+    }
+   ]
+  }
+ ],
+ "internalConnections": [],
+ "electrical": {
+  "parameters": [
+   {
+    "id": "capacitance",
+    "name": {
+     "tr": "Kapasite",
+     "en": "Capacitance"
+    },
+    "unit": "F",
+    "unitSymbol": "F",
+    "valueType": "number",
+    "default": 1e-07,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "configurable",
+    "source": "generic-default",
+    "editable": true,
+    "noteTr": "Tasarımda seçilen değer: şematikte ve malzeme listesinde yazılır."
+   },
+   {
+    "id": "v_rated",
+    "name": {
+     "tr": "Anma gerilimi",
+     "en": "Rated voltage"
+    },
+    "unit": "V",
+    "unitSymbol": "V",
+    "valueType": "number",
+    "default": 100.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": "yaygın en yüksek değer"
+   },
+   {
+    "id": "tolerance",
+    "name": {
+     "tr": "Tolerans",
+     "en": "Tolerance"
+    },
+    "unit": "%",
+    "unitSymbol": "%",
+    "valueType": "number",
+    "default": 10.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": "X7R; C0G için %5"
+   },
+   {
+    "id": "t_op_min",
+    "name": {
+     "tr": "Çalışma sıcaklığı (en az)",
+     "en": "Operating temperature (min)"
+    },
+    "unit": "degC",
+    "unitSymbol": "°C",
+    "valueType": "number",
+    "default": -55.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": null
+   },
+   {
+    "id": "t_op_max",
+    "name": {
+     "tr": "Çalışma sıcaklığı (en çok)",
+     "en": "Operating temperature (max)"
+    },
+    "unit": "degC",
+    "unitSymbol": "°C",
+    "valueType": "number",
+    "default": 125.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": "X7R"
+   }
+  ],
+  "simulation": {
+   "modelRef": null,
+   "deviceHint": "capacitor",
+   "status": "not-available"
+  }
+ },
+ "schematic": {
+  "symbolRef": "capacitor",
+  "status": "available"
+ },
+ "pcb": {
+  "footprintRef": "chip_1206",
+  "kicadEquivalent": null,
+  "packageName": "1206",
+  "footprintVerified": true,
+  "status": "available"
+ },
+ "assets": {
+  "model": "models/ntc.pas.c-mlcc-1206.glb",
+  "thumbnail": "thumbnails/ntc.pas.c-mlcc-1206.webp",
+  "metadata": "metadata/ntc.pas.c-mlcc-1206.json",
+  "blendSource": ""
+ },
+ "materials": [
+  "ceramic_tan",
+  "pin_tin"
+ ],
+ "dynamicMaterials": [],
+ "interactiveParts": [],
+ "attachPoints": [],
+ "extensions": {
+  "source": {
+   "package": "notreda-labs-yeni-bilesenler-0.1.0-20261203",
+   "libraryVersion": "0.1.0",
+   "category": "passive",
+   "subcategory": "capacitor_ceramic",
+   "family": "C-MLCC-1206",
+   "geometryId": "ga738eacfb7c5d853",
+   "template": "chip",
+   "technicalVerification": "pending_review"
+  },
+  "variants": [
+   {
+    "part_number": "C0G/NP0"
+   },
+   {
+    "part_number": "X7R"
+   },
+   {
+    "part_number": "X5R"
+   },
+   {
+    "part_number": "Y5V"
+   }
+  ]
+ },
+ "modelStats": {
+  "triangles": 36,
+  "vertices": 72,
+  "meshes": 1,
+  "nodes": 3,
+  "instancedNodes": 0,
+  "materials": 2,
+  "textures": 0,
+  "glbBytes": 4376,
+  "generationSeconds": 0,
+  "exportSeconds": 0,
+  "thumbnailSeconds": 0,
+  "usesGpuInstancing": false,
+  "glbDrawCalls": 2
+ },
+ "capabilities": {
+  "visualModel": "available",
+  "physicalMetadata": "validated",
+  "electricalPins": "requires-validation",
+  "simulationModel": "not-applicable",
+  "schematicSymbol": "available",
+  "pcbFootprint": "available"
+ },
+ "validation": {
+  "status": "validated",
+  "pinMappingSource": "requires-validation",
+  "checks": {
+   "sourceGeometryValidation": {
+    "ok": true,
+    "detail": "automatic geometry validation of the source package"
+   },
+   "anchorPositions": {
+    "ok": true,
+    "detail": "every pin anchor of the GLB within 0.02 mm of the metadata position"
+   },
+   "glbContainer": {
+    "ok": true
+   },
+   "noTextures": {
+    "ok": true
+   }
+  },
+  "validatedAt": "2026-12-02T23:42:57Z",
+  "validatorVersion": "import_expansion 1.0.0"
+ },
+ "notes": {
+  "tr": [
+   "Teknik veriler (pin adları, anma değerleri, ölçüler) atıf yapılan belgelere dayanılarak derlenmiştir; üretici belgesiyle karşılaştırılarak doğrulanmamıştır."
+  ]
+ },
+ "references": [
+  {
+   "title": "Kondansatör seri veri sayfaları",
+   "publisher": "çok kaynaklı (ör. Murata, Samsung, TDK, Nichicon, Panasonic, WIMA)",
+   "url": null,
+   "document": null,
+   "usedFor": [
+    "pinout",
+    "ratings",
+    "package"
+   ],
+   "verification": "engineering-knowledge",
+   "accessed": "",
+   "redistributed": false
+  },
+  {
+   "title": "Fixed capacitors for use in electronic equipment",
+   "publisher": "IEC",
+   "url": null,
+   "document": "IEC 60384",
+   "usedFor": [
+    "package"
+   ],
+   "verification": "engineering-knowledge",
+   "accessed": "",
+   "redistributed": false
+  }
+ ],
+ "provenance": {
+  "geometry": "Bu proje için üretilmiş özgün parametrik model (şablon: chip)",
+  "data": "Belirtilen üretici belgeleri ve standartlardan yapay zekâ destekli derleme",
+  "authoring": "ai_assisted",
+  "generator": "notreda_gen",
+  "sourcePackage": "notreda-labs-yeni-bilesenler-0.1.0-20261203",
+  "license": {
+   "model_3d": "Özgün geometri; üçüncü taraf CAD verisi kullanılmamıştır. Hak sahibi: proje sahibi.",
+   "metadata": "Olgusal teknik veriler; atıf yapılan belgeler yayıncılarına aittir.",
+   "generator": "GPL-3.0-or-later (Blender bpy betikleri)",
+   "trademarks": "Üretici adları ve parça numaraları yalnızca tanımlama amacıyla kullanılır."
+  },
+  "thirdPartyAssets": []
+ }
+}

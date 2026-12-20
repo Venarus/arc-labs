@@ -1,0 +1,199 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "parallel-resistors",
+  "title": "Paralel direnç devresi",
+  "description": "6 V kaynak ve paralel 100 Ω, 200 Ω, 300 Ω. 1/Reş = 1/R1 + 1/R2 + 1/R3.",
+  "category": "dc",
+  "project": {
+    "schemaVersion": "1.0.0",
+    "id": "ex-parallel-resistors",
+    "name": "Paralel direnç devresi",
+    "revision": 1,
+    "components": [
+      {
+        "id": "V1",
+        "definitionId": "dc-voltage-source",
+        "reference": "V1",
+        "parameters": {
+          "voltage": 6
+        }
+      },
+      {
+        "id": "R1",
+        "definitionId": "resistor",
+        "reference": "R1",
+        "parameters": {
+          "resistance": 100
+        }
+      },
+      {
+        "id": "R2",
+        "definitionId": "resistor",
+        "reference": "R2",
+        "parameters": {
+          "resistance": 200
+        }
+      },
+      {
+        "id": "R3",
+        "definitionId": "resistor",
+        "reference": "R3",
+        "parameters": {
+          "resistance": 300
+        }
+      },
+      {
+        "id": "GND",
+        "definitionId": "ground",
+        "reference": "GND",
+        "parameters": {}
+      }
+    ],
+    "nets": [
+      {
+        "id": "vcc",
+        "pins": [
+          {
+            "componentId": "V1",
+            "pinId": "pos"
+          },
+          {
+            "componentId": "R1",
+            "pinId": "a"
+          },
+          {
+            "componentId": "R2",
+            "pinId": "a"
+          },
+          {
+            "componentId": "R3",
+            "pinId": "a"
+          }
+        ]
+      },
+      {
+        "id": "gnd",
+        "pins": [
+          {
+            "componentId": "GND",
+            "pinId": "gnd"
+          },
+          {
+            "componentId": "V1",
+            "pinId": "neg"
+          },
+          {
+            "componentId": "R1",
+            "pinId": "b"
+          },
+          {
+            "componentId": "R2",
+            "pinId": "b"
+          },
+          {
+            "componentId": "R3",
+            "pinId": "b"
+          }
+        ],
+        "role": "ground"
+      }
+    ],
+    "wires": [],
+    "schematic": null,
+    "pcb": null,
+    "settings": {}
+  },
+  "request": {
+    "schemaVersion": "1.0.0",
+    "analysis": {
+      "type": "dc"
+    }
+  },
+  "expected": [
+    {
+      "name": "Toplam kaynak akımı",
+      "unit": "A",
+      "value": 0.11,
+      "source": "I = V/Reş",
+      "tolerance": 1e-9,
+      "toleranceKind": "relative"
+    },
+    {
+      "name": "R2 kol akımı",
+      "unit": "A",
+      "value": 0.03,
+      "source": "I2 = V/R2",
+      "tolerance": 1e-9,
+      "toleranceKind": "relative"
+    },
+    {
+      "name": "Eşdeğer direnç",
+      "unit": "Ω",
+      "value": 54.54545454545455,
+      "source": "1/(1/R1 + 1/R2 + 1/R3)",
+      "tolerance": 1e-9,
+      "toleranceKind": "relative"
+    },
+    {
+      "name": "Kirchhoff akım yasası artığı (I − I1 − I2 − I3)",
+      "unit": "A",
+      "value": 0,
+      "source": "ΣI = 0",
+      "tolerance": 1e-12,
+      "toleranceKind": "absolute"
+    }
+  ],
+  "actual": {
+    "status": "completed",
+    "analysis": "dc",
+    "simulationTime": 0,
+    "checks": [
+      {
+        "name": "Toplam kaynak akımı",
+        "value": 0.11,
+        "absoluteError": 0,
+        "relativeError": 0,
+        "passed": true
+      },
+      {
+        "name": "R2 kol akımı",
+        "value": 0.03,
+        "absoluteError": 0,
+        "relativeError": 0,
+        "passed": true
+      },
+      {
+        "name": "Eşdeğer direnç",
+        "value": 54.54545454545455,
+        "absoluteError": 0,
+        "relativeError": 0,
+        "passed": true
+      },
+      {
+        "name": "Kirchhoff akım yasası artığı (I − I1 − I2 − I3)",
+        "value": 3.469446951953614e-18,
+        "absoluteError": 3.469446951953614e-18,
+        "relativeError": 3.469446951953614e-18,
+        "passed": true
+      }
+    ],
+    "convergence": {
+      "converged": true,
+      "method": "linear",
+      "solver": "dense",
+      "unknowns": 2,
+      "iterations": 2,
+      "acceptedSteps": null,
+      "rejectedSteps": null
+    },
+    "diagnostics": []
+  },
+  "validation": {
+    "status": "doğrulandı",
+    "passedChecks": 4,
+    "totalChecks": 4
+  },
+  "limitations": [
+    "İdeal kaynak ve dirençler."
+  ]
+}

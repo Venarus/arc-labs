@@ -1,0 +1,33 @@
+// Kopyalayın:  src/integration/adapters/<modul>.adapter.ts
+// <modul> ∈ { components, engine3d, simulation, pcb-schematic }
+//
+// Bu dosya modül paketini içe aktaran TEK yerdir. Modülün dışa aktarımları
+// beklenen arayüzle birebir örtüşmüyorsa dönüşüm burada yapılır.
+
+import type { NotredaModule } from '../moduleTypes';
+import { CONTRACT_VERSION } from '../../shared/contract/version';
+// import * as engine from '@notreda/engine3d';
+
+const adapter: NotredaModule<'@notreda/engine3d'> = {
+  manifest: {
+    id: '@notreda/engine3d',
+    version: '1.0.0', // modül paketinin sürümü
+    contractVersion: CONTRACT_VERSION, // modülün hedeflediği sözleşme sürümü
+    displayName: { tr: '3D Motoru', en: '3D Engine' },
+    capabilities: ['engine3d.viewport', 'engine3d.placement', 'engine3d.wiring', 'engine3d.breadboard'],
+  },
+  async activate(context) {
+    // const instance = await engine.createEngine({ project: context.project, selection: context.selection, ... });
+    return {
+      createViewport(container, options) {
+        // return instance.mount(container, options);
+        throw new Error('Adaptör henüz modüle bağlanmadı');
+      },
+    };
+  },
+  async deactivate() {
+    // await instance.dispose();
+  },
+};
+
+export default adapter;

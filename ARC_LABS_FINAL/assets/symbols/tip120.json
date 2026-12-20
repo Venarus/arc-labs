@@ -1,0 +1,111 @@
+{
+  "id": "tip120",
+  "componentDefinitionId": "tip120",
+  "name": {
+    "tr": "TIP120 Darlington NPN",
+    "en": "TIP120 Darlington NPN"
+  },
+  "category": "transistor",
+  "referencePrefix": "Q",
+  "units": [
+    {
+      "name": "",
+      "graphics": [
+        {
+          "type": "circle",
+          "cx": 0.6,
+          "cy": 0,
+          "r": 5.4,
+          "fill": "body"
+        },
+        {
+          "type": "line",
+          "x1": -2.5,
+          "y1": -3.75,
+          "x2": -2.5,
+          "y2": 3.75
+        },
+        {
+          "type": "line",
+          "x1": -2.5,
+          "y1": -1.25,
+          "x2": 2.5,
+          "y2": -5
+        },
+        {
+          "type": "line",
+          "x1": -2.5,
+          "y1": 1.25,
+          "x2": 2.5,
+          "y2": 5
+        },
+        {
+          "type": "polyline",
+          "points": [
+            2.5,
+            5,
+            0.895,
+            4.64,
+            1.705,
+            3.56
+          ],
+          "closed": true,
+          "fill": "solid"
+        }
+      ],
+      "pins": [
+        {
+          "id": "B",
+          "name": "B",
+          "number": "1",
+          "x": -7.5,
+          "y": 0,
+          "side": "left",
+          "length": 5,
+          "electricalType": "input",
+          "hideName": true
+        },
+        {
+          "id": "C",
+          "name": "C",
+          "number": "2",
+          "x": 2.5,
+          "y": -7.5,
+          "side": "up",
+          "length": 2.5,
+          "electricalType": "passive",
+          "hideName": true
+        },
+        {
+          "id": "E",
+          "name": "E",
+          "number": "3",
+          "x": 2.5,
+          "y": 7.5,
+          "side": "down",
+          "length": 2.5,
+          "electricalType": "passive",
+          "hideName": true
+        }
+      ]
+    }
+  ],
+  "parameters": [],
+  "defaultValue": "TIP120",
+  "keywords": [
+    "transistör",
+    "transistor",
+    "bjt",
+    "npn"
+  ],
+  "verification": {
+    "status": "datasheet",
+    "sources": [
+      {
+        "title": "onsemi TIP120 / TIP121 / TIP122 datasheet",
+        "url": "https://www.onsemi.com/pdf/datasheet/tip120-d.pdf"
+      }
+    ],
+    "note": "TO-220: 1 base, 2 collector, 3 emitter."
+  }
+}

@@ -1,0 +1,276 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "sim_example_divider",
+  "projectId": "prj_example_divider",
+  "createdAt": "2026-12-02T09:00:00.000Z",
+  "analysis": {
+    "type": "dc-operating-point"
+  },
+  "circuit": {
+    "components": [
+      {
+        "id": "cmp_v1",
+        "definitionId": "sample.dc-voltage-source",
+        "definitionVersion": "1.0.0",
+        "reference": "V1",
+        "transform": {
+          "position": {
+            "x": -30.48,
+            "y": 0,
+            "z": 0.0
+          },
+          "rotation": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          }
+        },
+        "parameters": {
+          "voltage": 10
+        }
+      },
+      {
+        "id": "cmp_r1",
+        "definitionId": "sample.resistor",
+        "definitionVersion": "1.0.0",
+        "reference": "R1",
+        "transform": {
+          "position": {
+            "x": 0,
+            "y": 0,
+            "z": 0.0
+          },
+          "rotation": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          }
+        },
+        "parameters": {
+          "resistance": 1000,
+          "powerRating": 0.25
+        }
+      },
+      {
+        "id": "cmp_r2",
+        "definitionId": "sample.resistor",
+        "definitionVersion": "1.0.0",
+        "reference": "R2",
+        "transform": {
+          "position": {
+            "x": 30.48,
+            "y": 0,
+            "z": 0.0
+          },
+          "rotation": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          }
+        },
+        "parameters": {
+          "resistance": 1000,
+          "powerRating": 0.25
+        }
+      }
+    ],
+    "nets": [
+      {
+        "id": "net_in",
+        "name": "GIRIS",
+        "class": "power",
+        "pins": [
+          {
+            "componentId": "cmp_v1",
+            "pinId": "pos"
+          },
+          {
+            "componentId": "cmp_r1",
+            "pinId": "p1"
+          }
+        ]
+      },
+      {
+        "id": "net_mid",
+        "name": "ORTA",
+        "class": "signal",
+        "pins": [
+          {
+            "componentId": "cmp_r1",
+            "pinId": "p2"
+          },
+          {
+            "componentId": "cmp_r2",
+            "pinId": "p1"
+          }
+        ]
+      },
+      {
+        "id": "net_gnd",
+        "name": "GND",
+        "class": "ground",
+        "pins": [
+          {
+            "componentId": "cmp_r2",
+            "pinId": "p2"
+          },
+          {
+            "componentId": "cmp_v1",
+            "pinId": "neg"
+          }
+        ]
+      }
+    ],
+    "definitions": [
+      {
+        "schemaVersion": "1.0.0",
+        "id": "sample.dc-voltage-source",
+        "version": "1.0.0",
+        "name": {
+          "tr": "DC Gerilim Kaynağı",
+          "en": "DC Voltage Source"
+        },
+        "description": {
+          "tr": "İdeal doğru akım gerilim kaynağı (örnek veri tanımı).",
+          "en": "Ideal DC voltage source (sample data definition)."
+        },
+        "category": "power-sources",
+        "referencePrefix": "V",
+        "pins": [
+          {
+            "id": "pos",
+            "name": "+",
+            "number": "1",
+            "electricalType": "power-out",
+            "position": {
+              "x": -6.35,
+              "y": 0,
+              "z": 0
+            }
+          },
+          {
+            "id": "neg",
+            "name": "−",
+            "number": "2",
+            "electricalType": "passive",
+            "position": {
+              "x": 6.35,
+              "y": 0,
+              "z": 0
+            }
+          }
+        ],
+        "parameters": [
+          {
+            "id": "voltage",
+            "name": {
+              "tr": "Gerilim",
+              "en": "Voltage"
+            },
+            "kind": "number",
+            "unit": "V",
+            "default": 9,
+            "min": -1000,
+            "max": 1000
+          }
+        ],
+        "dimensions": {
+          "width": 26.5,
+          "height": 48.5,
+          "depth": 17.5
+        },
+        "assets": {}
+      },
+      {
+        "schemaVersion": "1.0.0",
+        "id": "sample.resistor",
+        "version": "1.0.0",
+        "name": {
+          "tr": "Direnç",
+          "en": "Resistor"
+        },
+        "description": {
+          "tr": "Eksenel bacaklı direnç (örnek veri tanımı).",
+          "en": "Axial resistor (sample data definition)."
+        },
+        "category": "resistors",
+        "referencePrefix": "R",
+        "pins": [
+          {
+            "id": "p1",
+            "name": "1",
+            "number": "1",
+            "electricalType": "passive",
+            "position": {
+              "x": -5.08,
+              "y": 0,
+              "z": 0
+            }
+          },
+          {
+            "id": "p2",
+            "name": "2",
+            "number": "2",
+            "electricalType": "passive",
+            "position": {
+              "x": 5.08,
+              "y": 0,
+              "z": 0
+            }
+          }
+        ],
+        "parameters": [
+          {
+            "id": "resistance",
+            "name": {
+              "tr": "Direnç",
+              "en": "Resistance"
+            },
+            "kind": "number",
+            "unit": "Ω",
+            "default": 1000,
+            "min": 0.001,
+            "max": 1000000000.0
+          },
+          {
+            "id": "powerRating",
+            "name": {
+              "tr": "Güç sınırı",
+              "en": "Power rating"
+            },
+            "kind": "number",
+            "unit": "W",
+            "default": 0.25,
+            "min": 0.01,
+            "max": 100
+          }
+        ],
+        "dimensions": {
+          "width": 10.16,
+          "height": 2.3,
+          "depth": 2.3
+        },
+        "assets": {}
+      }
+    ]
+  },
+  "groundNetId": "net_gnd",
+  "probes": [
+    {
+      "id": "probe_mid",
+      "kind": "voltage",
+      "netId": "net_mid"
+    },
+    {
+      "id": "probe_i",
+      "kind": "current",
+      "pin": {
+        "componentId": "cmp_r1",
+        "pinId": "p1"
+      }
+    }
+  ],
+  "options": {
+    "temperature": 300.15
+  }
+}

@@ -1,0 +1,912 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "display-lcd-1602",
+ "typeNumber": 74,
+ "category": "output",
+ "names": {
+  "tr": "16×2 Karakter LCD (HD44780)",
+  "en": "16x2 Character LCD (HD44780)"
+ },
+ "description": {
+  "tr": "HD44780 uyumlu denetleyicili, arka aydınlatmalı 16 sütun × 2 satır karakter LCD modülü (1602A). Kart 80 × 36 mm; 16 pinli başlık."
+ },
+ "keywords": [
+  "lcd",
+  "1602",
+  "hd44780",
+  "ekran",
+  "karakter"
+ ],
+ "referenceDesignatorPrefix": "DS",
+ "variant": {
+  "manufacturer": "Tinsharp Industrial",
+  "partNumber": "TC1602A-01T (1602A, HD44780 uyumlu)",
+  "package": "80 × 36 mm modül, 1×16 P2.54mm"
+ },
+ "mounting": {
+  "type": "module",
+  "breadboardCompatible": true,
+  "pinPitchMm": 2.54,
+  "rowSpacingMm": null,
+  "placement": {
+   "hosts": [
+    "breadboard",
+    "pcb"
+   ],
+   "snap": "breadboard-grid",
+   "rotationStepDeg": 90,
+   "straddlesCentreChannel": false,
+   "notesTr": "16 pin tek sıra halinde ardışık şeritlere takılır; modül breadboard üzerinde yatay durur."
+  }
+ },
+ "physical": {
+  "units": "mm",
+  "frame": "right-handed, +Y up, seating plane Y = 0",
+  "boundingBox": {
+   "min": [
+    -27.05,
+    -6.1,
+    -2.5
+   ],
+   "max": [
+    52.95,
+    13.04,
+    33.5
+   ]
+  },
+  "size": {
+   "x": 80.0,
+   "y": 19.14,
+   "z": 36.0
+  },
+  "nominalBody": {
+   "pcb": [
+    80.0,
+    36.0,
+    1.6
+   ],
+   "bezel": [
+    71.3,
+    26.8,
+    8.9
+   ],
+   "bezelTopFromBoardTop": 5.8,
+   "viewingArea": [
+    64.5,
+    13.8
+   ],
+   "activeArea": [
+    57.7,
+    9.4
+   ],
+   "displayCentreFromBoardTop": 19.2,
+   "mountingHoles": [
+    75.0,
+    31.0
+   ],
+   "mountingHoleDiameter": 2.5,
+   "pin1FromLeftEdge": 8.0,
+   "headerFromTopEdge": 2.5,
+   "pitch": 2.54
+  },
+  "dimensionSource": "manufacturer-datasheet",
+  "dimensionVerification": "datasheet-read"
+ },
+ "pins": [
+  {
+   "id": "vss",
+   "number": "1",
+   "name": "VSS",
+   "electricalType": "ground",
+   "displayName": {
+    "tr": "Toprak (GND)",
+    "en": "Ground"
+   },
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "CP__vss__main",
+     "position": [
+      -19.05,
+      0.0,
+      0.0
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "header-pin-0.64",
+     "contact": {
+      "shape": "square",
+      "sizeMm": [
+       0.64
+      ],
+      "lengthMm": 6.1
+     }
+    }
+   ]
+  },
+  {
+   "id": "vdd",
+   "number": "2",
+   "name": "VDD",
+   "electricalType": "power-in",
+   "displayName": {
+    "tr": "Besleme (+5 V)",
+    "en": "Supply (+5 V)"
+   },
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "CP__vdd__main",
+     "position": [
+      -16.51,
+      0.0,
+      0.0
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "header-pin-0.64",
+     "contact": {
+      "shape": "square",
+      "sizeMm": [
+       0.64
+      ],
+      "lengthMm": 6.1
+     }
+    }
+   ]
+  },
+  {
+   "id": "v0",
+   "number": "3",
+   "name": "V0",
+   "electricalType": "analog-in",
+   "displayName": {
+    "tr": "Kontrast ayarı",
+    "en": "Contrast adjust"
+   },
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "CP__v0__main",
+     "position": [
+      -13.97,
+      0.0,
+      0.0
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "header-pin-0.64",
+     "contact": {
+      "shape": "square",
+      "sizeMm": [
+       0.64
+      ],
+      "lengthMm": 6.1
+     }
+    }
+   ]
+  },
+  {
+   "id": "rs",
+   "number": "4",
+   "name": "RS",
+   "electricalType": "input",
+   "displayName": {
+    "tr": "Kaydedici seçimi",
+    "en": "Register select"
+   },
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "CP__rs__main",
+     "position": [
+      -11.43,
+      0.0,
+      0.0
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "header-pin-0.64",
+     "contact": {
+      "shape": "square",
+      "sizeMm": [
+       0.64
+      ],
+      "lengthMm": 6.1
+     }
+    }
+   ]
+  },
+  {
+   "id": "rw",
+   "number": "5",
+   "name": "R/W",
+   "electricalType": "input",
+   "displayName": {
+    "tr": "Oku/Yaz",
+    "en": "Read/Write"
+   },
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "CP__rw__main",
+     "position": [
+      -8.89,
+      0.0,
+      0.0
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "header-pin-0.64",
+     "contact": {
+      "shape": "square",
+      "sizeMm": [
+       0.64
+      ],
+      "lengthMm": 6.1
+     }
+    }
+   ]
+  },
+  {
+   "id": "e",
+   "number": "6",
+   "name": "E",
+   "electricalType": "input",
+   "displayName": {
+    "tr": "Etkinleştirme",
+    "en": "Enable"
+   },
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "CP__e__main",
+     "position": [
+      -6.35,
+      0.0,
+      0.0
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "header-pin-0.64",
+     "contact": {
+      "shape": "square",
+      "sizeMm": [
+       0.64
+      ],
+      "lengthMm": 6.1
+     }
+    }
+   ]
+  },
+  {
+   "id": "d0",
+   "number": "7",
+   "name": "DB0",
+   "electricalType": "bidirectional",
+   "displayName": {
+    "tr": "Veri hattı 0",
+    "en": "Data bus 0"
+   },
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "CP__d0__main",
+     "position": [
+      -3.81,
+      0.0,
+      0.0
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "header-pin-0.64",
+     "contact": {
+      "shape": "square",
+      "sizeMm": [
+       0.64
+      ],
+      "lengthMm": 6.1
+     }
+    }
+   ]
+  },
+  {
+   "id": "d1",
+   "number": "8",
+   "name": "DB1",
+   "electricalType": "bidirectional",
+   "displayName": {
+    "tr": "Veri hattı 1",
+    "en": "Data bus 1"
+   },
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "CP__d1__main",
+     "position": [
+      -1.27,
+      0.0,
+      0.0
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "header-pin-0.64",
+     "contact": {
+      "shape": "square",
+      "sizeMm": [
+       0.64
+      ],
+      "lengthMm": 6.1
+     }
+    }
+   ]
+  },
+  {
+   "id": "d2",
+   "number": "9",
+   "name": "DB2",
+   "electricalType": "bidirectional",
+   "displayName": {
+    "tr": "Veri hattı 2",
+    "en": "Data bus 2"
+   },
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "CP__d2__main",
+     "position": [
+      1.27,
+      0.0,
+      0.0
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "header-pin-0.64",
+     "contact": {
+      "shape": "square",
+      "sizeMm": [
+       0.64
+      ],
+      "lengthMm": 6.1
+     }
+    }
+   ]
+  },
+  {
+   "id": "d3",
+   "number": "10",
+   "name": "DB3",
+   "electricalType": "bidirectional",
+   "displayName": {
+    "tr": "Veri hattı 3",
+    "en": "Data bus 3"
+   },
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "CP__d3__main",
+     "position": [
+      3.81,
+      0.0,
+      0.0
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "header-pin-0.64",
+     "contact": {
+      "shape": "square",
+      "sizeMm": [
+       0.64
+      ],
+      "lengthMm": 6.1
+     }
+    }
+   ]
+  },
+  {
+   "id": "d4",
+   "number": "11",
+   "name": "DB4",
+   "electricalType": "bidirectional",
+   "displayName": {
+    "tr": "Veri hattı 4",
+    "en": "Data bus 4"
+   },
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "CP__d4__main",
+     "position": [
+      6.35,
+      0.0,
+      0.0
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "header-pin-0.64",
+     "contact": {
+      "shape": "square",
+      "sizeMm": [
+       0.64
+      ],
+      "lengthMm": 6.1
+     }
+    }
+   ]
+  },
+  {
+   "id": "d5",
+   "number": "12",
+   "name": "DB5",
+   "electricalType": "bidirectional",
+   "displayName": {
+    "tr": "Veri hattı 5",
+    "en": "Data bus 5"
+   },
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "CP__d5__main",
+     "position": [
+      8.89,
+      0.0,
+      0.0
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "header-pin-0.64",
+     "contact": {
+      "shape": "square",
+      "sizeMm": [
+       0.64
+      ],
+      "lengthMm": 6.1
+     }
+    }
+   ]
+  },
+  {
+   "id": "d6",
+   "number": "13",
+   "name": "DB6",
+   "electricalType": "bidirectional",
+   "displayName": {
+    "tr": "Veri hattı 6",
+    "en": "Data bus 6"
+   },
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "CP__d6__main",
+     "position": [
+      11.43,
+      0.0,
+      0.0
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "header-pin-0.64",
+     "contact": {
+      "shape": "square",
+      "sizeMm": [
+       0.64
+      ],
+      "lengthMm": 6.1
+     }
+    }
+   ]
+  },
+  {
+   "id": "d7",
+   "number": "14",
+   "name": "DB7",
+   "electricalType": "bidirectional",
+   "displayName": {
+    "tr": "Veri hattı 7",
+    "en": "Data bus 7"
+   },
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "CP__d7__main",
+     "position": [
+      13.97,
+      0.0,
+      0.0
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "header-pin-0.64",
+     "contact": {
+      "shape": "square",
+      "sizeMm": [
+       0.64
+      ],
+      "lengthMm": 6.1
+     }
+    }
+   ]
+  },
+  {
+   "id": "a",
+   "number": "15",
+   "name": "A",
+   "electricalType": "power-in",
+   "displayName": {
+    "tr": "Arka aydınlatma anodu (+)",
+    "en": "Backlight anode (+)"
+   },
+   "polarity": "anode",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "CP__a__main",
+     "position": [
+      16.51,
+      0.0,
+      0.0
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "header-pin-0.64",
+     "contact": {
+      "shape": "square",
+      "sizeMm": [
+       0.64
+      ],
+      "lengthMm": 6.1
+     }
+    }
+   ]
+  },
+  {
+   "id": "k",
+   "number": "16",
+   "name": "K",
+   "electricalType": "passive",
+   "displayName": {
+    "tr": "Arka aydınlatma katodu (−)",
+    "en": "Backlight cathode (−)"
+   },
+   "polarity": "cathode",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "CP__k__main",
+     "position": [
+      19.05,
+      0.0,
+      0.0
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "header-pin-0.64",
+     "contact": {
+      "shape": "square",
+      "sizeMm": [
+       0.64
+      ],
+      "lengthMm": 6.1
+     }
+    }
+   ]
+  }
+ ],
+ "internalConnections": [],
+ "electrical": {
+  "parameters": [
+   {
+    "id": "supplyVoltage",
+    "name": {
+     "tr": "Besleme gerilimi",
+     "en": "Supply voltage"
+    },
+    "unit": "V",
+    "unitSymbol": "V",
+    "valueType": "number",
+    "default": 5.0,
+    "min": 4.5,
+    "max": 5.5,
+    "options": null,
+    "kind": "configurable",
+    "source": "generic-default",
+    "editable": true,
+    "noteTr": null
+   },
+   {
+    "id": "contrastVoltage",
+    "name": {
+     "tr": "Kontrast gerilimi (V0)",
+     "en": "Contrast voltage (V0)"
+    },
+    "unit": "V",
+    "unitSymbol": "V",
+    "valueType": "number",
+    "default": 0.6,
+    "min": 0.0,
+    "max": 5.0,
+    "options": null,
+    "kind": "configurable",
+    "source": "generic-default",
+    "editable": true,
+    "noteTr": null
+   },
+   {
+    "id": "backlightCurrent",
+    "name": {
+     "tr": "Arka aydınlatma akımı (tipik)",
+     "en": "Backlight current (typical)"
+    },
+    "unit": "A",
+    "unitSymbol": "A",
+    "valueType": "number",
+    "default": 0.02,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "generic-default",
+    "editable": false,
+    "noteTr": "Modüle göre 15–120 mA; seri direnç gerekebilir."
+   }
+  ],
+  "simulation": {
+   "modelRef": "notreda.sim.display.hd44780-16x2",
+   "deviceHint": null,
+   "status": "reference-only"
+  }
+ },
+ "schematic": {
+  "symbolRef": "notreda.sym.lcd-hd44780",
+  "status": "reference-only"
+ },
+ "pcb": {
+  "footprintRef": "notreda.fp.LCD-016N002L_1x16_P2.54mm",
+  "kicadEquivalent": "Display:LCD-016N002L_1x16_P2.54mm",
+  "packageName": "80 × 36 mm modül, 1×16 P2.54mm",
+  "footprintVerified": false,
+  "status": "reference-only"
+ },
+ "assets": {
+  "model": "assets/models/display-lcd-1602.glb",
+  "thumbnail": "assets/thumbnails/display-lcd-1602.png",
+  "metadata": "assets/metadata/display-lcd-1602.json",
+  "blendSource": "blender/source/display-lcd-1602.blend"
+ },
+ "materials": [
+  "NL_bezel_black",
+  "NL_dyn_lcd_backlight",
+  "NL_epoxy_black",
+  "NL_metal_gold",
+  "NL_pcb_fr4_edge",
+  "NL_pcb_green",
+  "NL_pcb_pad_gold",
+  "NL_plastic_black",
+  "NL_plastic_white",
+  "NL_silk_white"
+ ],
+ "dynamicMaterials": [
+  {
+   "material": "NL_dyn_lcd_backlight",
+   "role": "display-surface",
+   "parameter": null
+  }
+ ],
+ "interactiveParts": [],
+ "attachPoints": [],
+ "extensions": {
+  "display": {
+   "node": "PART__screen",
+   "type": "character-lcd",
+   "columns": 16,
+   "rows": 2,
+   "visibleWindowMm": [
+    64.5,
+    13.8
+   ],
+   "activeAreaMm": [
+    57.7,
+    9.4
+   ],
+   "uv": "0..1 across the visible window, +U right, +V up",
+   "characterSizeMm": [
+    2.95,
+    4.35
+   ],
+   "characterPitchMm": [
+    3.65,
+    5.05
+   ],
+   "controller": "HD44780 compatible"
+  }
+ },
+ "modelStats": {
+  "triangles": 775,
+  "vertices": 753,
+  "meshes": 2,
+  "nodes": 19,
+  "instancedNodes": 0,
+  "materials": 10,
+  "textures": 0,
+  "glbBytes": 41524,
+  "generationSeconds": 0.0595,
+  "exportSeconds": 0.0246,
+  "thumbnailSeconds": 2.4619,
+  "usesGpuInstancing": false,
+  "glbVertices": 1041,
+  "glbDrawCalls": 10,
+  "worstAnchorDistanceMm": 0.0
+ },
+ "capabilities": {
+  "visualModel": "available",
+  "physicalMetadata": "validated",
+  "electricalPins": "validated",
+  "simulationModel": "reference-only",
+  "schematicSymbol": "reference-only",
+  "pcbFootprint": "reference-only"
+ },
+ "validation": {
+  "status": "validated",
+  "pinMappingSource": "datasheet-read",
+  "checks": {
+   "requiredFields": {
+    "ok": true
+   },
+   "schemaVersion": {
+    "ok": true
+   },
+   "assetPathsPortable": {
+    "ok": true
+   },
+   "assetFilesExist": {
+    "ok": true
+   },
+   "thumbnail": {
+    "ok": true
+   },
+   "thumbnailMetadataFree": {
+    "ok": true
+   },
+   "blendSource": {
+    "ok": true
+   },
+   "pinDefinitions": {
+    "ok": true
+   },
+   "internalConnections": {
+    "ok": true
+   },
+   "electricalParameters": {
+    "ok": true
+   },
+   "materialsKnown": {
+    "ok": true
+   },
+   "glbContainer": {
+    "ok": true
+   },
+   "rootNode": {
+    "ok": true,
+    "detail": "scene roots: ['NL_ROOT__display-lcd-1602']"
+   },
+   "noTextures": {
+    "ok": true
+   },
+   "materialsMatch": {
+    "ok": true
+   },
+   "triangleCount": {
+    "ok": true
+   },
+   "unitScaleMetres": {
+    "ok": true,
+    "detail": "largest dimension 80.000 mm"
+   },
+   "boundingBox": {
+    "ok": true
+   },
+   "anchorPositions": {
+    "ok": true
+   },
+   "interactiveAndAttachNodes": {
+    "ok": true
+   },
+   "anchorGeometry": {
+    "ok": true
+   }
+  },
+  "validatedAt": "2026-12-02T13:18:49Z",
+  "validatorVersion": "1.0.0"
+ },
+ "notes": {
+  "tr": [
+   "Pin işlevleri (1 VSS … 16 LED−), 1 numaralı pinin önden bakışta solda ve sol kenardan 8,0 mm içeride olması, kart (80 × 36 mm), çerçeve (71,3 × 26,8 mm), görüş alanı (64,5 × 13,8 mm) ve delik (75 × 31 mm, Ø2,5 mm) ölçüleri Tinsharp TC1602A-01T modül çiziminden okunmuştur. Başka üreticilerin 1602 modülleri küçük farklar gösterebilir.",
+   "PART__screen düğümü 0..1 UV koordinatlıdır; karakterler motor tarafından dinamik dokuyla çizilir."
+  ]
+ },
+ "references": [
+  {
+   "title": "HD44780U dot matrix liquid crystal display controller/driver",
+   "publisher": "Hitachi / Renesas",
+   "url": null,
+   "document": null,
+   "usedFor": [
+    "interface"
+   ],
+   "verification": "engineering-knowledge",
+   "accessed": "2026-12-02",
+   "redistributed": false
+  },
+  {
+   "title": "TC1602A-01T LCM module specification (V00, 2009-09-23): module outline drawing, interface pin functions",
+   "publisher": "Tinsharp Industrial",
+   "url": "https://cdn-shop.adafruit.com/datasheets/TC1602A-01T.pdf",
+   "document": null,
+   "usedFor": [
+    "pinout",
+    "dimensions",
+    "mounting-holes"
+   ],
+   "verification": "datasheet-read",
+   "accessed": "2026-12-02",
+   "redistributed": false
+  }
+ ],
+ "provenance": {
+  "geometry": "original-procedural",
+  "generator": "nlgen 1.0.0",
+  "template": "modules.lcd1602",
+  "blenderVersion": "5.3.0",
+  "generatedAt": "2026-12-02T13:14:58Z",
+  "thirdPartyAssets": [],
+  "license": "unassigned - pending NOTREDA Labs licensing decision"
+ }
+}

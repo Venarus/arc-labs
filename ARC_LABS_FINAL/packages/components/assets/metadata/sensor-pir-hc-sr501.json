@@ -1,0 +1,448 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "sensor-pir-hc-sr501",
+ "typeNumber": 65,
+ "category": "sensor",
+ "names": {
+  "tr": "PIR Hareket Sensörü Modülü (HC-SR501)",
+  "en": "PIR Motion Sensor Module (HC-SR501)"
+ },
+ "description": {
+  "tr": "Fresnel mercekli pasif kızılötesi hareket algılama modülü. Kart 32 × 24 mm, mercek çapı 23 mm; 3 pinli başlık: VCC, OUT, GND. Hassasiyet ve gecikme için iki trimpot bulunur."
+ },
+ "keywords": [
+  "pir",
+  "hareket",
+  "motion",
+  "hc-sr501",
+  "kızılötesi"
+ ],
+ "referenceDesignatorPrefix": "A",
+ "variant": {
+  "manufacturer": "generic",
+  "partNumber": "HC-SR501",
+  "package": "32 × 24 mm modül, 1×3 P2.54mm"
+ },
+ "mounting": {
+  "type": "module",
+  "breadboardCompatible": false,
+  "pinPitchMm": 2.54,
+  "rowSpacingMm": null,
+  "placement": {
+   "hosts": [
+    "workbench"
+   ],
+   "snap": "free",
+   "rotationStepDeg": 90,
+   "straddlesCentreChannel": false,
+   "notesTr": "Alt yüzdeki elemanlar nedeniyle breadboard'a oturmaz; dişi atlama kablolarıyla bağlanır."
+  }
+ },
+ "physical": {
+  "units": "mm",
+  "frame": "right-handed, +Y up, seating plane Y = 0",
+  "boundingBox": {
+   "min": [
+    -16.0,
+    0.0,
+    -12.0
+   ],
+   "max": [
+    16.0,
+    25.3,
+    12.0
+   ]
+  },
+  "size": {
+   "x": 32.0,
+   "y": 25.3,
+   "z": 24.0
+  },
+  "nominalBody": {
+   "pcb": [
+    32.0,
+    24.0,
+    1.6
+   ],
+   "lensDiameter": 23.0
+  },
+  "dimensionSource": "reference-design",
+  "dimensionVerification": "web-crosscheck"
+ },
+ "pins": [
+  {
+   "id": "vcc",
+   "number": "1",
+   "name": "VCC",
+   "electricalType": "power-in",
+   "displayName": {
+    "tr": "Besleme (+)",
+    "en": "Supply"
+   },
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "CP__vcc__main",
+     "position": [
+      -2.54,
+      6.46,
+      -9.8
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "header-pin-0.64",
+     "contact": {
+      "shape": "square",
+      "sizeMm": [
+       0.64
+      ],
+      "lengthMm": 6.1
+     }
+    }
+   ]
+  },
+  {
+   "id": "out",
+   "number": "2",
+   "name": "OUT",
+   "electricalType": "output",
+   "displayName": {
+    "tr": "Sayısal çıkış",
+    "en": "Digital output"
+   },
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "CP__out__main",
+     "position": [
+      0.0,
+      6.46,
+      -9.8
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "header-pin-0.64",
+     "contact": {
+      "shape": "square",
+      "sizeMm": [
+       0.64
+      ],
+      "lengthMm": 6.1
+     }
+    }
+   ]
+  },
+  {
+   "id": "gnd",
+   "number": "3",
+   "name": "GND",
+   "electricalType": "ground",
+   "displayName": {
+    "tr": "Toprak (GND)",
+    "en": "Ground"
+   },
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "CP__gnd__main",
+     "position": [
+      2.54,
+      6.46,
+      -9.8
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "header-pin-0.64",
+     "contact": {
+      "shape": "square",
+      "sizeMm": [
+       0.64
+      ],
+      "lengthMm": 6.1
+     }
+    }
+   ]
+  }
+ ],
+ "internalConnections": [],
+ "electrical": {
+  "parameters": [
+   {
+    "id": "supplyVoltage",
+    "name": {
+     "tr": "Besleme gerilimi",
+     "en": "Supply voltage"
+    },
+    "unit": "V",
+    "unitSymbol": "V",
+    "valueType": "number",
+    "default": 5.0,
+    "min": 4.5,
+    "max": 20.0,
+    "options": null,
+    "kind": "configurable",
+    "source": "generic-default",
+    "editable": true,
+    "noteTr": null
+   },
+   {
+    "id": "motionDetected",
+    "name": {
+     "tr": "Hareket var (ortam girdisi)",
+     "en": "Motion present (environment input)"
+    },
+    "unit": null,
+    "unitSymbol": "",
+    "valueType": "boolean",
+    "default": false,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "configurable",
+    "source": "generic-default",
+    "editable": true,
+    "noteTr": null
+   },
+   {
+    "id": "holdTime",
+    "name": {
+     "tr": "Çıkış tutma süresi",
+     "en": "Output hold time"
+    },
+    "unit": "s",
+    "unitSymbol": "s",
+    "valueType": "number",
+    "default": 5.0,
+    "min": 3.0,
+    "max": 300.0,
+    "options": null,
+    "kind": "configurable",
+    "source": "generic-default",
+    "editable": true,
+    "noteTr": null
+   },
+   {
+    "id": "outputHighVoltage",
+    "name": {
+     "tr": "Çıkış lojik 1 gerilimi",
+     "en": "Output high voltage"
+    },
+    "unit": "V",
+    "unitSymbol": "V",
+    "valueType": "number",
+    "default": 3.3,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "generic-default",
+    "editable": false,
+    "noteTr": null
+   }
+  ],
+  "simulation": {
+   "modelRef": "notreda.sim.sensor.pir",
+   "deviceHint": null,
+   "status": "reference-only"
+  }
+ },
+ "schematic": {
+  "symbolRef": "notreda.sym.module-3pin",
+  "status": "reference-only"
+ },
+ "pcb": {
+  "footprintRef": "notreda.fp.HC-SR501_1x03_P2.54mm",
+  "kicadEquivalent": null,
+  "packageName": "32 × 24 mm modül, 1×3 P2.54mm",
+  "footprintVerified": false,
+  "status": "reference-only"
+ },
+ "assets": {
+  "model": "assets/models/sensor-pir-hc-sr501.glb",
+  "thumbnail": "assets/thumbnails/sensor-pir-hc-sr501.png",
+  "metadata": "assets/metadata/sensor-pir-hc-sr501.json",
+  "blendSource": "blender/source/sensor-pir-hc-sr501.blend"
+ },
+ "materials": [
+  "NL_epoxy_black",
+  "NL_lens_fresnel_white",
+  "NL_metal_aluminium",
+  "NL_metal_gold",
+  "NL_pcb_blue",
+  "NL_pcb_fr4_edge",
+  "NL_pcb_pad_gold",
+  "NL_plastic_black",
+  "NL_plastic_orange",
+  "NL_plastic_yellow",
+  "NL_rubber_black",
+  "NL_silk_white"
+ ],
+ "dynamicMaterials": [],
+ "interactiveParts": [],
+ "attachPoints": [],
+ "extensions": {},
+ "modelStats": {
+  "triangles": 743,
+  "vertices": 726,
+  "meshes": 1,
+  "nodes": 5,
+  "instancedNodes": 0,
+  "materials": 12,
+  "textures": 0,
+  "glbBytes": 39052,
+  "generationSeconds": 0.0495,
+  "exportSeconds": 0.0186,
+  "thumbnailSeconds": 1.9286,
+  "usesGpuInstancing": false,
+  "glbVertices": 1045,
+  "glbDrawCalls": 12,
+  "worstAnchorDistanceMm": 0.0
+ },
+ "capabilities": {
+  "visualModel": "available",
+  "physicalMetadata": "validated",
+  "electricalPins": "validated",
+  "simulationModel": "reference-only",
+  "schematicSymbol": "reference-only",
+  "pcbFootprint": "reference-only"
+ },
+ "validation": {
+  "status": "validated",
+  "pinMappingSource": "web-crosscheck",
+  "checks": {
+   "requiredFields": {
+    "ok": true
+   },
+   "schemaVersion": {
+    "ok": true
+   },
+   "assetPathsPortable": {
+    "ok": true
+   },
+   "assetFilesExist": {
+    "ok": true
+   },
+   "thumbnail": {
+    "ok": true
+   },
+   "thumbnailMetadataFree": {
+    "ok": true
+   },
+   "blendSource": {
+    "ok": true
+   },
+   "pinDefinitions": {
+    "ok": true
+   },
+   "internalConnections": {
+    "ok": true
+   },
+   "electricalParameters": {
+    "ok": true
+   },
+   "materialsKnown": {
+    "ok": true
+   },
+   "glbContainer": {
+    "ok": true
+   },
+   "rootNode": {
+    "ok": true,
+    "detail": "scene roots: ['NL_ROOT__sensor-pir-hc-sr501']"
+   },
+   "noTextures": {
+    "ok": true
+   },
+   "materialsMatch": {
+    "ok": true
+   },
+   "triangleCount": {
+    "ok": true
+   },
+   "unitScaleMetres": {
+    "ok": true,
+    "detail": "largest dimension 32.000 mm"
+   },
+   "boundingBox": {
+    "ok": true
+   },
+   "anchorPositions": {
+    "ok": true
+   },
+   "interactiveAndAttachNodes": {
+    "ok": true
+   },
+   "anchorGeometry": {
+    "ok": true
+   }
+  },
+  "validatedAt": "2026-12-10T06:24:15Z",
+  "validatorVersion": "1.0.0"
+ },
+ "notes": {
+  "tr": [
+   "Pin sırası birbirinden bağımsız iki kaynakla doğrulanmıştır: eleman yüzüne bakarken ve başlık kenarı altta iken soldan VCC, OUT, GND; mercek üstte ve başlık kenarı size yakınken sıra soldan GND, OUT, VCC olur. Modülün üretici veri sayfası yoktur ve klon kartlarda sıra farklı olabilir; gerçek kartta baskı kontrol edilmelidir.",
+   "Trimpotlar başlığın karşı kenarındadır: eleman yüzünden bakışta (başlık altta) soldaki çıkış süresini, sağdaki hassasiyeti ayarlar. Diğer elemanların yerleri yaklaşıktır."
+  ]
+ },
+ "references": [
+  {
+   "title": "HC-SR501 PIR motion detector module description",
+   "publisher": "generic module vendor",
+   "url": null,
+   "document": null,
+   "usedFor": [
+    "pinout",
+    "dimensions",
+    "ratings"
+   ],
+   "verification": "web-crosscheck",
+   "accessed": "2026-12-02",
+   "redistributed": false
+  },
+  {
+   "title": "HC-SR501 PIR motion sensor on Arduino (module description)",
+   "publisher": "Pollin Electronic",
+   "url": "https://www.pollin.de/productdownloads/D810590D.PDF",
+   "document": null,
+   "usedFor": [
+    "pin-order",
+    "trimmer-functions"
+   ],
+   "verification": "datasheet-read",
+   "accessed": "2026-12-02",
+   "redistributed": false
+  },
+  {
+   "title": "The complete guide to the HC-SR501 PIR motion sensor",
+   "publisher": "Studiopieters",
+   "url": "https://www.studiopieters.nl/the-complete-guide-to-the-hc-sr501-pir-motion-sensor/",
+   "document": null,
+   "usedFor": [
+    "pin-order",
+    "trimmer-functions"
+   ],
+   "verification": "web-crosscheck",
+   "accessed": "2026-12-02",
+   "redistributed": false
+  }
+ ],
+ "provenance": {
+  "geometry": "original-procedural",
+  "generator": "nlgen 1.0.0",
+  "template": "modules.pir_module",
+  "blenderVersion": "5.3.0",
+  "generatedAt": "2026-12-02T13:14:36Z",
+  "thirdPartyAssets": [],
+  "license": "unassigned - pending NOTREDA Labs licensing decision"
+ }
+}

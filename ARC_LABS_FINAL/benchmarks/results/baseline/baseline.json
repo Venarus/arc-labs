@@ -1,0 +1,36 @@
+{
+  "version": "0.11.1",
+  "commit": "328f2cb43ed414106c248005a52d4744805e7ef4",
+  "tag": "yedek-0.11.1-sistem-iyilestirme-oncesi",
+  "measuredAt": "2026-12-12T06:25:23.710Z",
+  "machine": {
+    "cpu": "Intel(R) Core(TM) 7 240H",
+    "logicalCores": 16,
+    "memoryGB": 23.6,
+    "freeMemoryGBAtStart": 5.8,
+    "os": "Windows_NT 10.0.26300 x64",
+    "node": "v24.16.0"
+  },
+  "method": [
+    "The sources of the commit were written to an empty folder (git archive), the dependencies installed from the lockfile (npm ci), the application built (npm run build, npm run build:e2e -w @notreda/desktop).",
+    "Measured with the scripts of the new version: scripts/run-benchmarks.mjs (without its part \"circuits\": the circuit library does not exist in 0.11.1), scripts/bench-instruments.mjs, npm run bench -w @notreda/simulation, npm run bench -w @notreda/pcb-schematic. The scripts of the two packages and the test harness are unchanged since 0.11.1.",
+    "Same computer, same day, directly before the measurement of the new version; the computer was in normal desktop use."
+  ],
+  "files": {
+    "app-benchmarks.json": "benchmarks/results/app-benchmarks.json of that folder",
+    "instrument-displays.json": "benchmarks/results/instrument-displays.json of that folder",
+    "simulation-benchmarks.json": "packages/simulation/reports/benchmarks.json of that folder",
+    "engine-benchmarks.json": "packages/pcb-schematic/benchmarks/results/engine-benchmarks.json of that folder",
+    "engine-creation.json": "benchmarks/results/engine-creation.json: scripts/bench-engine-creation.mjs --baseline <that folder>, both versions measured in turns"
+  },
+  "notesTr": [
+    "**Bellek:** genişleme paketinin tanım dosyaları 10,6 MB’tan 11,6 MB’a çıktı (1.088 parçaya simülasyon bağlaması ve parametreleri eklendi); devre kütüphanesinin dizini 0,65 MB’tır. İkisi de arayüz sürecinde nesne olarak tutulur (JavaScript yığını satırı).",
+    "**Paket:** simülasyon iş parçacığı ve SPICE dışa aktarımı 89’ar kB büyüdü (bileşen ailelerinin ve lojik ailelerinin modelleri); ikisi de ilk kullanıldığında yüklenir. Başlangıçta yüklenen betikler 6 kB büyüdü (devre kütüphanesinin menü ve karşılama ekranı girişleri, yeni metinler).",
+    "**Şematiğin ve simülasyonun ilk açılışı:** ortancalar 18 ms ve 27 ms uzadı. İlk açılışın CPU profili iki sürümde aynı JavaScript süresini gösterdi (şematik-PCB modülünde ≈ 35 ms); farkın nedeni belirlenemedi. İkinci açılışlar değişmedi.",
+    "**Otomatik yönlendirme:** yol maliyetleri 64 bit saklanır ve kuyrukta eskimiş girdiler atlanır; aynı düğüm yuvarlama gürültüsü yüzünden yeniden genişletilmez (“aranan düğüm” sütunu).",
+    "**Via ve bakır dolgusu:** eşit maliyetli yollarda, delikli pedler arasındaki bağlantılar yüzey montaj pedi az olan yüze (ölçüm kartında alt yüz) konur; via sayısı azaldı. Ölçüm kartının toprak alanı alt yüzdedir: alt yüzde daha çok yol olduğu için dolgu daha uzun sürer. Dolgu algoritması değişmedi.",
+    "**3D sahneler:** genişleme paketi sahnesindeki ek çizim çağrıları, düğme ve kolları ayrı düğüme alınan modellerdendir (sahnedeki 500 parçanın 6’sı: 10’lu DIP anahtar, iki anahtar, üç potansiyometre).",
+    "**Simülasyon motoru:** yukarıdaki tabloda tek tek satırlardaki farklar üç çalıştırmanın ortancasındaki oynaklıktır (`digital-chain` için aynı üç çalıştırma 0.11.1’de 37–52 ms, 0.12.0’da 39–56 ms sürdü). Gerçek fark ayrı, dönüşümlü bir ölçümle ayrıldı (`scripts/bench-engine-creation.mjs`, sonuç `benchmarks/results/engine-creation.json`; sürüm başına 12 süreç, kararlı durum): motorun kurulması 0,20–0,30 ms’den 0,39–0,51 ms’ye çıktı (model kaydı 125 modelden 220 modele büyüdü); projenin yüklenmesi değişmedi (1.000 bileşende 3,27 → 3,28 ms); 1.000 bileşenli merdiven devrenin DC çözümü ortancada 6,6 → 7,2 ms, en iyi değerde 6,2 → 6,4 ms sürdü. Uygulama içindeki simülasyon süreleri (yukarıdaki tablo) bundan etkilenmedi.",
+    "**Ölçüm zamanı ve son derleme:** uygulama ölçümleri iki sürüm için art arda, bilgisayar olağan kullanımdayken ve başka ağır bir iş çalışmıyorken yapıldı. Bundan sonra üç küçük değişiklik yapıldı: yönlendiricide eşit maliyetli yollarda yüz seçimi ve eşit uzunluktaki bağlantıların sırası (şematik-PCB motoru ölçümü bu değişiklikten sonra yinelendi), genişleme paketinin 14 LED’ine ışık bildirimi ve ana sürecin devre dizinini açılışta arka planda okuması (karşılama ekranının zaten istediği okuma). Paket boyutları ve paketlenmiş uygulamanın süreleri son derlemenindir. Son derleme öğlen yeniden ölçüldü; o sırada bilgisayarda başka ağır işler çalışıyordu (iki Blender oturumu, video). Aynı koşullarda 0.11.1’de genişleme sahnesi 40 kare/s’ye düştü, altı dakika sonra 0.12.0’da 108 kare/s ölçüldü: fark sürümden değil yükten. Bu iki ölçüm karşılaştırmada **kullanılmadı**; `benchmarks/results/under-load/` altında saklanır."
+  ]
+}

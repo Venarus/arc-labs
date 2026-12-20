@@ -1,0 +1,140 @@
+{
+  "id": "led",
+  "componentDefinitionId": "led",
+  "name": {
+    "tr": "LED",
+    "en": "LED"
+  },
+  "category": "diode",
+  "referencePrefix": "D",
+  "units": [
+    {
+      "name": "",
+      "graphics": [
+        {
+          "type": "polyline",
+          "points": [
+            -2.5,
+            -2.5,
+            -2.5,
+            2.5,
+            2.5,
+            0
+          ],
+          "closed": true,
+          "fill": "body"
+        },
+        {
+          "type": "line",
+          "x1": 2.5,
+          "y1": -2.5,
+          "x2": 2.5,
+          "y2": 2.5
+        },
+        {
+          "type": "line",
+          "x1": -0.6,
+          "y1": -3.4,
+          "x2": 1,
+          "y2": -5.6
+        },
+        {
+          "type": "polyline",
+          "points": [
+            1,
+            -5.6,
+            0.776,
+            -4.527,
+            0.048,
+            -5.056
+          ],
+          "closed": true,
+          "fill": "solid"
+        },
+        {
+          "type": "line",
+          "x1": 1.2999999999999998,
+          "y1": -3.4,
+          "x2": 2.9,
+          "y2": -5.6
+        },
+        {
+          "type": "polyline",
+          "points": [
+            2.9,
+            -5.6,
+            2.676,
+            -4.527,
+            1.948,
+            -5.056
+          ],
+          "closed": true,
+          "fill": "solid"
+        }
+      ],
+      "pins": [
+        {
+          "id": "A",
+          "name": "A",
+          "number": "2",
+          "x": -7.5,
+          "y": 0,
+          "side": "left",
+          "length": 5,
+          "electricalType": "passive",
+          "hideName": true
+        },
+        {
+          "id": "K",
+          "name": "K",
+          "number": "1",
+          "x": 7.5,
+          "y": 0,
+          "side": "right",
+          "length": 5,
+          "electricalType": "passive",
+          "hideName": true
+        }
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "id": "color",
+      "name": {
+        "tr": "Renk",
+        "en": "Colour"
+      },
+      "type": "enum",
+      "default": "red",
+      "options": [
+        "red",
+        "green",
+        "blue",
+        "yellow",
+        "white",
+        "orange"
+      ]
+    },
+    {
+      "id": "forwardVoltage",
+      "name": {
+        "tr": "İleri gerilim",
+        "en": "Forward voltage"
+      },
+      "type": "number",
+      "unit": "V",
+      "default": 2
+    }
+  ],
+  "defaultValue": "Kırmızı",
+  "keywords": [
+    "led",
+    "ışık",
+    "diyot"
+  ],
+  "verification": {
+    "status": "generic",
+    "sources": []
+  }
+}

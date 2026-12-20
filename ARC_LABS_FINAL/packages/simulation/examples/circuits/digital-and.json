@@ -1,0 +1,280 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "digital-and",
+  "title": "Sayısal VE kapısı (74HC08)",
+  "description": "74HC08 kapısının iki girişi tüm birleşimleri (00, 10, 11, 01) sırayla alır. Y = A·B; yayılım gecikmesi 8 ns.",
+  "category": "digital",
+  "project": {
+    "schemaVersion": "1.0.0",
+    "id": "ex-digital-and",
+    "name": "Sayısal VE kapısı",
+    "revision": 1,
+    "components": [
+      {
+        "id": "A",
+        "definitionId": "logic-input",
+        "reference": "A",
+        "parameters": {
+          "level": "L"
+        }
+      },
+      {
+        "id": "B",
+        "definitionId": "logic-input",
+        "reference": "B",
+        "parameters": {
+          "level": "L"
+        }
+      },
+      {
+        "id": "U1",
+        "definitionId": "74hc08",
+        "reference": "U1",
+        "parameters": {
+          "propagationDelay": 8e-9
+        }
+      }
+    ],
+    "nets": [
+      {
+        "id": "a",
+        "pins": [
+          {
+            "componentId": "A",
+            "pinId": "out"
+          },
+          {
+            "componentId": "U1",
+            "pinId": "1A"
+          }
+        ]
+      },
+      {
+        "id": "b",
+        "pins": [
+          {
+            "componentId": "B",
+            "pinId": "out"
+          },
+          {
+            "componentId": "U1",
+            "pinId": "1B"
+          }
+        ]
+      },
+      {
+        "id": "y",
+        "pins": [
+          {
+            "componentId": "U1",
+            "pinId": "1Y"
+          }
+        ]
+      }
+    ],
+    "wires": [],
+    "schematic": null,
+    "pcb": null,
+    "settings": {}
+  },
+  "request": {
+    "schemaVersion": "1.0.0",
+    "analysis": {
+      "type": "digital",
+      "stopTime": 5e-7,
+      "events": [
+        {
+          "time": 1e-7,
+          "componentId": "A",
+          "state": {
+            "level": "H"
+          }
+        },
+        {
+          "time": 2e-7,
+          "componentId": "B",
+          "state": {
+            "level": "H"
+          }
+        },
+        {
+          "time": 3e-7,
+          "componentId": "A",
+          "state": {
+            "level": "L"
+          }
+        },
+        {
+          "time": 4e-7,
+          "componentId": "B",
+          "state": {
+            "level": "L"
+          }
+        }
+      ]
+    }
+  },
+  "expected": [
+    {
+      "name": "A=0, B=0 → Y (50 ns)",
+      "unit": "mantık",
+      "value": 0,
+      "source": "doğruluk tablosu",
+      "tolerance": 0,
+      "toleranceKind": "absolute"
+    },
+    {
+      "name": "A=1, B=0 → Y (150 ns)",
+      "unit": "mantık",
+      "value": 0,
+      "source": "doğruluk tablosu",
+      "tolerance": 0,
+      "toleranceKind": "absolute"
+    },
+    {
+      "name": "A=1, B=1 → Y (250 ns)",
+      "unit": "mantık",
+      "value": 1,
+      "source": "doğruluk tablosu",
+      "tolerance": 0,
+      "toleranceKind": "absolute"
+    },
+    {
+      "name": "A=0, B=1 → Y (350 ns)",
+      "unit": "mantık",
+      "value": 0,
+      "source": "doğruluk tablosu",
+      "tolerance": 0,
+      "toleranceKind": "absolute"
+    },
+    {
+      "name": "Çıkış yükselen kenarı",
+      "unit": "s",
+      "value": 2.08e-7,
+      "source": "B kenarı (200 ns) + yayılım gecikmesi (8 ns)",
+      "tolerance": 1e-15,
+      "toleranceKind": "absolute"
+    },
+    {
+      "name": "Çıkış düşen kenarı",
+      "unit": "s",
+      "value": 3.08e-7,
+      "source": "A kenarı (300 ns) + yayılım gecikmesi (8 ns)",
+      "tolerance": 1e-15,
+      "toleranceKind": "absolute"
+    }
+  ],
+  "actual": {
+    "status": "completed",
+    "analysis": "digital",
+    "simulationTime": 5e-7,
+    "checks": [
+      {
+        "name": "A=0, B=0 → Y (50 ns)",
+        "value": 0,
+        "absoluteError": 0,
+        "relativeError": 0,
+        "passed": true
+      },
+      {
+        "name": "A=1, B=0 → Y (150 ns)",
+        "value": 0,
+        "absoluteError": 0,
+        "relativeError": 0,
+        "passed": true
+      },
+      {
+        "name": "A=1, B=1 → Y (250 ns)",
+        "value": 1,
+        "absoluteError": 0,
+        "relativeError": 0,
+        "passed": true
+      },
+      {
+        "name": "A=0, B=1 → Y (350 ns)",
+        "value": 0,
+        "absoluteError": 0,
+        "relativeError": 0,
+        "passed": true
+      },
+      {
+        "name": "Çıkış yükselen kenarı",
+        "value": 2.08e-7,
+        "absoluteError": 0,
+        "relativeError": 0,
+        "passed": true
+      },
+      {
+        "name": "Çıkış düşen kenarı",
+        "value": 3.08e-7,
+        "absoluteError": 0,
+        "relativeError": 0,
+        "passed": true
+      }
+    ],
+    "convergence": {
+      "converged": true,
+      "method": "none",
+      "solver": "none",
+      "unknowns": 18,
+      "iterations": 9,
+      "acceptedSteps": null,
+      "rejectedSteps": null
+    },
+    "diagnostics": [
+      {
+        "code": "CONN_UNCONNECTED_PIN",
+        "severity": "info",
+        "message": "Bağlanmamış bacak: \"A\" bileşeninin 2 bacağı hiçbir yere bağlı değil (vcc, gnd)."
+      },
+      {
+        "code": "CONN_UNCONNECTED_PIN",
+        "severity": "info",
+        "message": "Bağlanmamış bacak: \"B\" bileşeninin 2 bacağı hiçbir yere bağlı değil (vcc, gnd)."
+      },
+      {
+        "code": "CONN_UNCONNECTED_PIN",
+        "severity": "info",
+        "message": "Bağlanmamış bacak: \"U1\" bileşeninin 12 bacağı hiçbir yere bağlı değil (1Y, 2A, 2B, 2Y, 3A, 3B, 3Y, 4A, … (+4))."
+      },
+      {
+        "code": "DIG_FLOATING_INPUT",
+        "severity": "warning",
+        "message": "Sayısal giriş boşta: \"U1\" bileşeninin \"2A\" girişi sürülmüyor."
+      },
+      {
+        "code": "DIG_FLOATING_INPUT",
+        "severity": "warning",
+        "message": "Sayısal giriş boşta: \"U1\" bileşeninin \"2B\" girişi sürülmüyor."
+      },
+      {
+        "code": "DIG_FLOATING_INPUT",
+        "severity": "warning",
+        "message": "Sayısal giriş boşta: \"U1\" bileşeninin \"3A\" girişi sürülmüyor."
+      },
+      {
+        "code": "DIG_FLOATING_INPUT",
+        "severity": "warning",
+        "message": "Sayısal giriş boşta: \"U1\" bileşeninin \"3B\" girişi sürülmüyor."
+      },
+      {
+        "code": "DIG_FLOATING_INPUT",
+        "severity": "warning",
+        "message": "Sayısal giriş boşta: \"U1\" bileşeninin \"4A\" girişi sürülmüyor."
+      },
+      {
+        "code": "DIG_FLOATING_INPUT",
+        "severity": "warning",
+        "message": "Sayısal giriş boşta: \"U1\" bileşeninin \"4B\" girişi sürülmüyor."
+      }
+    ]
+  },
+  "validation": {
+    "status": "doğrulandı",
+    "passedChecks": 6,
+    "totalChecks": 6
+  },
+  "limitations": [
+    "Olay güdümlü mantık modeli: tek yayılım gecikmesi (tPLH = tPHL), besleme ve sıcaklık bağımlılığı yok. Gecikme değeri örnek parametresidir, veri sayfası garantisi değildir."
+  ]
+}

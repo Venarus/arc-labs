@@ -1,0 +1,558 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "div_project1",
+  "name": "Gerilim Bölücü",
+  "components": [
+    {
+      "id": "div_cmp1",
+      "definitionId": "conn_01x02",
+      "reference": "J1",
+      "value": "GİRİŞ",
+      "footprintId": "pinheader_1x02"
+    },
+    {
+      "id": "div_cmp2",
+      "definitionId": "resistor",
+      "reference": "R1",
+      "value": "10k",
+      "footprintId": "r_axial_p10.16"
+    },
+    {
+      "id": "div_cmp3",
+      "definitionId": "resistor",
+      "reference": "R2",
+      "value": "10k",
+      "footprintId": "r_axial_p10.16"
+    },
+    {
+      "id": "div_cmp4",
+      "definitionId": "conn_01x02",
+      "reference": "J2",
+      "value": "ÇIKIŞ",
+      "footprintId": "pinheader_1x02"
+    }
+  ],
+  "nets": [
+    {
+      "id": "div_net1",
+      "name": "VIN",
+      "pins": [
+        {
+          "componentId": "div_cmp1",
+          "pinId": "1"
+        },
+        {
+          "componentId": "div_cmp2",
+          "pinId": "1"
+        }
+      ],
+      "kind": "power",
+      "nameSource": "label"
+    },
+    {
+      "id": "div_net2",
+      "name": "VOUT",
+      "pins": [
+        {
+          "componentId": "div_cmp2",
+          "pinId": "2"
+        },
+        {
+          "componentId": "div_cmp3",
+          "pinId": "1"
+        },
+        {
+          "componentId": "div_cmp4",
+          "pinId": "1"
+        }
+      ],
+      "kind": "signal",
+      "nameSource": "label"
+    },
+    {
+      "id": "div_net3",
+      "name": "GND",
+      "pins": [
+        {
+          "componentId": "div_cmp1",
+          "pinId": "2"
+        },
+        {
+          "componentId": "div_cmp3",
+          "pinId": "2"
+        },
+        {
+          "componentId": "div_cmp4",
+          "pinId": "2"
+        }
+      ],
+      "kind": "ground",
+      "nameSource": "power"
+    }
+  ],
+  "wires": [],
+  "schematic": {
+    "schemaVersion": "1.0.0",
+    "id": "div_sch1",
+    "sheets": [
+      {
+        "id": "div_sheet1",
+        "name": "Sayfa 1",
+        "width": 297,
+        "height": 210,
+        "symbols": [
+          {
+            "id": "div_sym1",
+            "componentId": "div_cmp1",
+            "symbolId": "conn_01x02",
+            "unit": 0,
+            "x": 40,
+            "y": 70,
+            "rotation": 0,
+            "mirror": false
+          },
+          {
+            "id": "div_sym2",
+            "componentId": "div_cmp2",
+            "symbolId": "resistor",
+            "unit": 0,
+            "x": 90,
+            "y": 60,
+            "rotation": 270,
+            "mirror": false
+          },
+          {
+            "id": "div_sym3",
+            "componentId": "div_cmp3",
+            "symbolId": "resistor",
+            "unit": 0,
+            "x": 90,
+            "y": 90,
+            "rotation": 270,
+            "mirror": false
+          },
+          {
+            "id": "div_sym4",
+            "componentId": "div_cmp4",
+            "symbolId": "conn_01x02",
+            "unit": 0,
+            "x": 150,
+            "y": 75,
+            "rotation": 0,
+            "mirror": true
+          }
+        ],
+        "wires": [
+          {
+            "id": "div_wire1",
+            "start": {
+              "kind": "pin",
+              "componentId": "div_cmp1",
+              "pinId": "1"
+            },
+            "points": [
+              {
+                "x": 65,
+                "y": 70
+              },
+              {
+                "x": 65,
+                "y": 45
+              }
+            ],
+            "end": {
+              "kind": "junction",
+              "junctionId": "div_junction2"
+            }
+          },
+          {
+            "id": "div_wire2",
+            "start": {
+              "kind": "pin",
+              "componentId": "div_cmp2",
+              "pinId": "2"
+            },
+            "points": [],
+            "end": {
+              "kind": "junction",
+              "junctionId": "div_junction1"
+            }
+          },
+          {
+            "id": "div_wire3",
+            "start": {
+              "kind": "junction",
+              "junctionId": "div_junction1"
+            },
+            "points": [],
+            "end": {
+              "kind": "pin",
+              "componentId": "div_cmp3",
+              "pinId": "1"
+            }
+          },
+          {
+            "id": "div_wire4",
+            "start": {
+              "kind": "junction",
+              "junctionId": "div_junction1"
+            },
+            "points": [],
+            "end": {
+              "kind": "junction",
+              "junctionId": "div_junction3"
+            }
+          },
+          {
+            "id": "div_wire5",
+            "start": {
+              "kind": "pin",
+              "componentId": "div_cmp3",
+              "pinId": "2"
+            },
+            "points": [],
+            "end": {
+              "kind": "port",
+              "portId": "div_port1"
+            }
+          },
+          {
+            "id": "div_wire6",
+            "start": {
+              "kind": "pin",
+              "componentId": "div_cmp1",
+              "pinId": "2"
+            },
+            "points": [
+              {
+                "x": 57.5,
+                "y": 72.5
+              }
+            ],
+            "end": {
+              "kind": "port",
+              "portId": "div_port2"
+            }
+          },
+          {
+            "id": "div_wire7",
+            "start": {
+              "kind": "pin",
+              "componentId": "div_cmp4",
+              "pinId": "2"
+            },
+            "points": [
+              {
+                "x": 132.5,
+                "y": 77.5
+              }
+            ],
+            "end": {
+              "kind": "port",
+              "portId": "div_port3"
+            }
+          },
+          {
+            "id": "div_wire8",
+            "start": {
+              "kind": "junction",
+              "junctionId": "div_junction2"
+            },
+            "points": [
+              {
+                "x": 90,
+                "y": 45
+              }
+            ],
+            "end": {
+              "kind": "pin",
+              "componentId": "div_cmp2",
+              "pinId": "1"
+            }
+          },
+          {
+            "id": "div_wire9",
+            "start": {
+              "kind": "junction",
+              "junctionId": "div_junction2"
+            },
+            "points": [],
+            "end": {
+              "kind": "label",
+              "labelId": "div_label1"
+            }
+          },
+          {
+            "id": "div_wire10",
+            "start": {
+              "kind": "junction",
+              "junctionId": "div_junction3"
+            },
+            "points": [],
+            "end": {
+              "kind": "pin",
+              "componentId": "div_cmp4",
+              "pinId": "1"
+            }
+          },
+          {
+            "id": "div_wire11",
+            "start": {
+              "kind": "junction",
+              "junctionId": "div_junction3"
+            },
+            "points": [],
+            "end": {
+              "kind": "label",
+              "labelId": "div_label2"
+            }
+          }
+        ],
+        "junctions": [
+          {
+            "id": "div_junction1",
+            "x": 90,
+            "y": 75
+          },
+          {
+            "id": "div_junction2",
+            "x": 75,
+            "y": 45
+          },
+          {
+            "id": "div_junction3",
+            "x": 115,
+            "y": 75
+          }
+        ],
+        "labels": [
+          {
+            "id": "div_label1",
+            "name": "VIN",
+            "scope": "local",
+            "x": 75,
+            "y": 40,
+            "rotation": 0
+          },
+          {
+            "id": "div_label2",
+            "name": "VOUT",
+            "scope": "local",
+            "x": 115,
+            "y": 70,
+            "rotation": 0
+          }
+        ],
+        "powerPorts": [
+          {
+            "id": "div_port1",
+            "netName": "GND",
+            "style": "ground",
+            "x": 90,
+            "y": 102.5,
+            "rotation": 0
+          },
+          {
+            "id": "div_port2",
+            "netName": "GND",
+            "style": "ground",
+            "x": 57.5,
+            "y": 80,
+            "rotation": 0
+          },
+          {
+            "id": "div_port3",
+            "netName": "GND",
+            "style": "ground",
+            "x": 132.5,
+            "y": 85,
+            "rotation": 0
+          }
+        ],
+        "texts": [
+          {
+            "id": "div_text1",
+            "text": "VOUT = VIN × R2 / (R1 + R2)",
+            "x": 105,
+            "y": 45,
+            "size": 2.5,
+            "rotation": 0
+          }
+        ],
+        "noConnects": []
+      }
+    ],
+    "settings": {
+      "gridSize": 2.5,
+      "snapToGrid": true,
+      "showGrid": true
+    }
+  },
+  "pcb": {
+    "schemaVersion": "1.0.0",
+    "id": "div_pcb1",
+    "board": {
+      "outline": [
+        {
+          "x": 0,
+          "y": 0
+        },
+        {
+          "x": 34,
+          "y": 0
+        },
+        {
+          "x": 34,
+          "y": 20
+        },
+        {
+          "x": 0,
+          "y": 20
+        }
+      ],
+      "cutouts": [],
+      "thickness": 1.6
+    },
+    "stackup": {
+      "copperLayers": [
+        "top_copper",
+        "bottom_copper"
+      ],
+      "copperThickness": 0.035
+    },
+    "rules": {
+      "minTrackWidth": 0.2,
+      "minClearance": 0.2,
+      "minViaDiameter": 0.6,
+      "minViaDrill": 0.3,
+      "minAnnularRing": 0.13,
+      "minHoleDiameter": 0.3,
+      "minCopperToEdge": 0.3,
+      "minHoleToHole": 0.5,
+      "defaultTrackWidth": 0.4,
+      "defaultViaDiameter": 0.8,
+      "defaultViaDrill": 0.4
+    },
+    "footprints": [
+      {
+        "id": "div_fp1",
+        "componentId": "div_cmp1",
+        "footprintId": "pinheader_1x02",
+        "x": 5.08,
+        "y": 10.16,
+        "rotation": 270,
+        "side": "top"
+      },
+      {
+        "id": "div_fp2",
+        "componentId": "div_cmp2",
+        "footprintId": "r_axial_p10.16",
+        "x": 17.78,
+        "y": 5.08,
+        "rotation": 0,
+        "side": "top"
+      },
+      {
+        "id": "div_fp3",
+        "componentId": "div_cmp3",
+        "footprintId": "r_axial_p10.16",
+        "x": 17.78,
+        "y": 15.24,
+        "rotation": 0,
+        "side": "top"
+      },
+      {
+        "id": "div_fp4",
+        "componentId": "div_cmp4",
+        "footprintId": "pinheader_1x02",
+        "x": 29.21,
+        "y": 10.16,
+        "rotation": 90,
+        "side": "top"
+      }
+    ],
+    "tracks": [
+      {
+        "id": "div_trk1",
+        "netId": "div_net1",
+        "layer": "top_copper",
+        "width": 0.4,
+        "x1": 5.842,
+        "y1": 8.128,
+        "x2": 8.89,
+        "y2": 5.08
+      },
+      {
+        "id": "div_trk2",
+        "netId": "div_net1",
+        "layer": "top_copper",
+        "width": 0.4,
+        "x1": 8.89,
+        "y1": 5.08,
+        "x2": 11.938,
+        "y2": 5.08
+      },
+      {
+        "id": "div_trk3",
+        "netId": "div_net2",
+        "layer": "top_copper",
+        "width": 0.4,
+        "x1": 23.368,
+        "y1": 5.588,
+        "x2": 28.448,
+        "y2": 10.668
+      },
+      {
+        "id": "div_trk4",
+        "netId": "div_net3",
+        "layer": "bottom_copper",
+        "width": 0.4,
+        "x1": 23.368,
+        "y1": 14.732,
+        "x2": 28.702,
+        "y2": 9.398
+      },
+      {
+        "id": "div_trk5",
+        "netId": "div_net2",
+        "layer": "top_copper",
+        "width": 0.4,
+        "x1": 22.352,
+        "y1": 5.588,
+        "x2": 13.208,
+        "y2": 14.732
+      },
+      {
+        "id": "div_trk6",
+        "netId": "div_net3",
+        "layer": "bottom_copper",
+        "width": 0.4,
+        "x1": 5.842,
+        "y1": 11.684,
+        "x2": 18.542,
+        "y2": 11.684
+      },
+      {
+        "id": "div_trk7",
+        "netId": "div_net3",
+        "layer": "bottom_copper",
+        "width": 0.4,
+        "x1": 18.542,
+        "y1": 11.684,
+        "x2": 22.098,
+        "y2": 15.24
+      }
+    ],
+    "vias": [],
+    "zones": [],
+    "holes": [],
+    "texts": [],
+    "graphics": []
+  },
+  "settings": {
+    "language": "tr",
+    "units": "mm"
+  },
+  "revision": 0
+}
+

@@ -1,0 +1,112 @@
+{
+  "id": "capacitor_polarized",
+  "componentDefinitionId": "capacitor_polarized",
+  "name": {
+    "tr": "Elektrolitik Kondansatör",
+    "en": "Electrolytic Capacitor"
+  },
+  "category": "passive",
+  "referencePrefix": "C",
+  "units": [
+    {
+      "name": "",
+      "graphics": [
+        {
+          "type": "rect",
+          "x": -1.1,
+          "y": -3,
+          "width": 0.9,
+          "height": 6,
+          "fill": "none"
+        },
+        {
+          "type": "polyline",
+          "points": [
+            1.893,
+            2.988,
+            1.306,
+            2.374,
+            0.865,
+            1.648,
+            0.592,
+            0.844,
+            0.5,
+            0,
+            0.592,
+            -0.844,
+            0.865,
+            -1.648,
+            1.306,
+            -2.374,
+            1.893,
+            -2.988
+          ],
+          "closed": false,
+          "fill": "none"
+        },
+        {
+          "type": "line",
+          "x1": -3.6,
+          "y1": -2.2,
+          "x2": -2.2,
+          "y2": -2.2
+        },
+        {
+          "type": "line",
+          "x1": -2.9,
+          "y1": -2.9,
+          "x2": -2.9,
+          "y2": -1.5
+        }
+      ],
+      "pins": [
+        {
+          "id": "1",
+          "name": "+",
+          "number": "1",
+          "x": -5,
+          "y": 0,
+          "side": "left",
+          "length": 4.4,
+          "electricalType": "passive",
+          "hideName": true
+        },
+        {
+          "id": "2",
+          "name": "-",
+          "number": "2",
+          "x": 5,
+          "y": 0,
+          "side": "right",
+          "length": 4.4,
+          "electricalType": "passive",
+          "hideName": true
+        }
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "id": "capacitance",
+      "name": {
+        "tr": "Kapasite",
+        "en": "Capacitance"
+      },
+      "type": "number",
+      "unit": "F",
+      "default": 0.0001,
+      "min": 0
+    }
+  ],
+  "defaultValue": "100u",
+  "keywords": [
+    "elektrolitik",
+    "kondansatör",
+    "polarize"
+  ],
+  "verification": {
+    "status": "generic",
+    "sources": [],
+    "note": "Pin 1 is the positive terminal."
+  }
+}

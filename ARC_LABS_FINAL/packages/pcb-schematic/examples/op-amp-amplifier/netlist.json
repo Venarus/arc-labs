@@ -1,0 +1,406 @@
+{
+  "schemaVersion": "1.0.0",
+  "format": "notreda-netlist",
+  "purpose": "full",
+  "projectId": "opamp_project1",
+  "projectName": "İşlemsel Yükselteç (Evirmeyen)",
+  "components": [
+    {
+      "id": "opamp_cmp7",
+      "reference": "C1",
+      "value": "100n",
+      "definitionId": "capacitor",
+      "category": "passive",
+      "role": "part",
+      "footprintId": "c_disc_p5.08",
+      "parameters": {
+        "capacitance": 1.0000000000000001e-7
+      },
+      "pins": [
+        {
+          "pinId": "1",
+          "name": "1",
+          "number": "1",
+          "electricalType": "passive",
+          "netId": "opamp_net6"
+        },
+        {
+          "pinId": "2",
+          "name": "2",
+          "number": "2",
+          "electricalType": "passive",
+          "netId": "opamp_net4"
+        }
+      ]
+    },
+    {
+      "id": "opamp_cmp2",
+      "reference": "J1",
+      "value": "GİRİŞ",
+      "definitionId": "conn_01x02",
+      "category": "connector",
+      "role": "part",
+      "footprintId": "pinheader_1x02",
+      "parameters": {},
+      "pins": [
+        {
+          "pinId": "1",
+          "name": "1",
+          "number": "1",
+          "electricalType": "passive",
+          "netId": "opamp_net1"
+        },
+        {
+          "pinId": "2",
+          "name": "2",
+          "number": "2",
+          "electricalType": "passive",
+          "netId": "opamp_net4"
+        }
+      ]
+    },
+    {
+      "id": "opamp_cmp3",
+      "reference": "J2",
+      "value": "ÇIKIŞ",
+      "definitionId": "conn_01x02",
+      "category": "connector",
+      "role": "part",
+      "footprintId": "pinheader_1x02",
+      "parameters": {},
+      "pins": [
+        {
+          "pinId": "1",
+          "name": "1",
+          "number": "1",
+          "electricalType": "passive",
+          "netId": "opamp_net2"
+        },
+        {
+          "pinId": "2",
+          "name": "2",
+          "number": "2",
+          "electricalType": "passive",
+          "netId": "opamp_net4"
+        }
+      ]
+    },
+    {
+      "id": "opamp_cmp4",
+      "reference": "J3",
+      "value": "9V GİRİŞ",
+      "definitionId": "screw_terminal_2",
+      "category": "connector",
+      "role": "part",
+      "footprintId": "screw_terminal_1x02_p5.08",
+      "parameters": {},
+      "pins": [
+        {
+          "pinId": "1",
+          "name": "1",
+          "number": "1",
+          "electricalType": "passive",
+          "netId": "opamp_net6"
+        },
+        {
+          "pinId": "2",
+          "name": "2",
+          "number": "2",
+          "electricalType": "passive",
+          "netId": "opamp_net4"
+        }
+      ]
+    },
+    {
+      "id": "opamp_cmp5",
+      "reference": "R1",
+      "value": "10k",
+      "definitionId": "resistor",
+      "category": "passive",
+      "role": "part",
+      "footprintId": "r_axial_p10.16",
+      "parameters": {
+        "resistance": 10000
+      },
+      "pins": [
+        {
+          "pinId": "1",
+          "name": "1",
+          "number": "1",
+          "electricalType": "passive",
+          "netId": "opamp_net3"
+        },
+        {
+          "pinId": "2",
+          "name": "2",
+          "number": "2",
+          "electricalType": "passive",
+          "netId": "opamp_net2"
+        }
+      ]
+    },
+    {
+      "id": "opamp_cmp6",
+      "reference": "R2",
+      "value": "1k",
+      "definitionId": "resistor",
+      "category": "passive",
+      "role": "part",
+      "footprintId": "r_axial_p10.16",
+      "parameters": {
+        "resistance": 1000
+      },
+      "pins": [
+        {
+          "pinId": "1",
+          "name": "1",
+          "number": "1",
+          "electricalType": "passive",
+          "netId": "opamp_net3"
+        },
+        {
+          "pinId": "2",
+          "name": "2",
+          "number": "2",
+          "electricalType": "passive",
+          "netId": "opamp_net4"
+        }
+      ]
+    },
+    {
+      "id": "opamp_cmp1",
+      "reference": "U1",
+      "value": "LM358",
+      "definitionId": "lm358",
+      "category": "opamp",
+      "role": "part",
+      "footprintId": "dip8",
+      "parameters": {},
+      "pins": [
+        {
+          "pinId": "INA_P",
+          "name": "+",
+          "number": "3",
+          "electricalType": "input",
+          "netId": "opamp_net1"
+        },
+        {
+          "pinId": "INA_N",
+          "name": "-",
+          "number": "2",
+          "electricalType": "input",
+          "netId": "opamp_net3"
+        },
+        {
+          "pinId": "OUTA",
+          "name": "OUT A",
+          "number": "1",
+          "electricalType": "output",
+          "netId": "opamp_net2"
+        },
+        {
+          "pinId": "INB_P",
+          "name": "+",
+          "number": "5",
+          "electricalType": "input",
+          "netId": "opamp_net4"
+        },
+        {
+          "pinId": "INB_N",
+          "name": "-",
+          "number": "6",
+          "electricalType": "input",
+          "netId": "opamp_net5"
+        },
+        {
+          "pinId": "OUTB",
+          "name": "OUT B",
+          "number": "7",
+          "electricalType": "output",
+          "netId": "opamp_net5"
+        },
+        {
+          "pinId": "VCC",
+          "name": "V+",
+          "number": "8",
+          "electricalType": "power_in",
+          "netId": "opamp_net6"
+        },
+        {
+          "pinId": "VEE",
+          "name": "GND",
+          "number": "4",
+          "electricalType": "power_in",
+          "netId": "opamp_net4"
+        }
+      ]
+    }
+  ],
+  "nets": [
+    {
+      "id": "opamp_net6",
+      "name": "+9V",
+      "kind": "power",
+      "nodes": [
+        {
+          "componentId": "opamp_cmp7",
+          "reference": "C1",
+          "pinId": "1",
+          "pinNumber": "1"
+        },
+        {
+          "componentId": "opamp_cmp4",
+          "reference": "J3",
+          "pinId": "1",
+          "pinNumber": "1"
+        },
+        {
+          "componentId": "opamp_cmp1",
+          "reference": "U1",
+          "pinId": "VCC",
+          "pinNumber": "8"
+        }
+      ]
+    },
+    {
+      "id": "opamp_net4",
+      "name": "GND",
+      "kind": "ground",
+      "nodes": [
+        {
+          "componentId": "opamp_cmp7",
+          "reference": "C1",
+          "pinId": "2",
+          "pinNumber": "2"
+        },
+        {
+          "componentId": "opamp_cmp2",
+          "reference": "J1",
+          "pinId": "2",
+          "pinNumber": "2"
+        },
+        {
+          "componentId": "opamp_cmp3",
+          "reference": "J2",
+          "pinId": "2",
+          "pinNumber": "2"
+        },
+        {
+          "componentId": "opamp_cmp4",
+          "reference": "J3",
+          "pinId": "2",
+          "pinNumber": "2"
+        },
+        {
+          "componentId": "opamp_cmp6",
+          "reference": "R2",
+          "pinId": "2",
+          "pinNumber": "2"
+        },
+        {
+          "componentId": "opamp_cmp1",
+          "reference": "U1",
+          "pinId": "INB_P",
+          "pinNumber": "5"
+        },
+        {
+          "componentId": "opamp_cmp1",
+          "reference": "U1",
+          "pinId": "VEE",
+          "pinNumber": "4"
+        }
+      ]
+    },
+    {
+      "id": "opamp_net1",
+      "name": "IN",
+      "kind": "signal",
+      "nodes": [
+        {
+          "componentId": "opamp_cmp2",
+          "reference": "J1",
+          "pinId": "1",
+          "pinNumber": "1"
+        },
+        {
+          "componentId": "opamp_cmp1",
+          "reference": "U1",
+          "pinId": "INA_P",
+          "pinNumber": "3"
+        }
+      ]
+    },
+    {
+      "id": "opamp_net3",
+      "name": "N$3",
+      "kind": "signal",
+      "nodes": [
+        {
+          "componentId": "opamp_cmp5",
+          "reference": "R1",
+          "pinId": "1",
+          "pinNumber": "1"
+        },
+        {
+          "componentId": "opamp_cmp6",
+          "reference": "R2",
+          "pinId": "1",
+          "pinNumber": "1"
+        },
+        {
+          "componentId": "opamp_cmp1",
+          "reference": "U1",
+          "pinId": "INA_N",
+          "pinNumber": "2"
+        }
+      ]
+    },
+    {
+      "id": "opamp_net5",
+      "name": "N$4",
+      "kind": "signal",
+      "nodes": [
+        {
+          "componentId": "opamp_cmp1",
+          "reference": "U1",
+          "pinId": "INB_N",
+          "pinNumber": "6"
+        },
+        {
+          "componentId": "opamp_cmp1",
+          "reference": "U1",
+          "pinId": "OUTB",
+          "pinNumber": "7"
+        }
+      ]
+    },
+    {
+      "id": "opamp_net2",
+      "name": "OUT",
+      "kind": "signal",
+      "nodes": [
+        {
+          "componentId": "opamp_cmp3",
+          "reference": "J2",
+          "pinId": "1",
+          "pinNumber": "1"
+        },
+        {
+          "componentId": "opamp_cmp5",
+          "reference": "R1",
+          "pinId": "2",
+          "pinNumber": "2"
+        },
+        {
+          "componentId": "opamp_cmp1",
+          "reference": "U1",
+          "pinId": "OUTA",
+          "pinNumber": "1"
+        }
+      ]
+    }
+  ],
+  "unconnectedPins": [],
+  "groundNetId": "opamp_net4",
+  "excluded": []
+}

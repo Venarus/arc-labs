@@ -1,0 +1,326 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "ntc.pas.xtal-smd-3215",
+ "typeNumber": 2481,
+ "category": "passive",
+ "classification": {
+  "contractCategory": "basic",
+  "group": {
+   "id": "crystals",
+   "names": {
+    "tr": "Kristaller",
+    "en": "Crystals"
+   }
+  }
+ },
+ "names": {
+  "tr": "3215 yüzey montaj saat kristali 32,768 kHz",
+  "en": "3215 surface-mount watch crystal 32.768 kHz"
+ },
+ "description": {
+  "tr": "3215 yüzey montaj saat kristali 32,768 kHz. Kılıf/yapı: seramik taban + metal kapak, 3.2 × 1.5 × 0.9 mm. Başlıca değerler: Yük kapasitesi 12,5 pF (yaygın değer); Tolerans 20 ppm. Frekans aralığı: 32.768 kHz.",
+  "en": "3215 surface-mount watch crystal 32.768 kHz. Package: 3215. Key values: Load capacitance 12,5 pF; Tolerance 20 ppm."
+ },
+ "keywords": [
+  "xtal-smd-3215",
+  "3215",
+  "crystal",
+  "kristaller"
+ ],
+ "referenceDesignatorPrefix": "Y",
+ "variant": {
+  "package": "3215"
+ },
+ "mounting": {
+  "type": "smd",
+  "breadboardCompatible": false,
+  "pinPitchMm": null,
+  "rowSpacingMm": null,
+  "placement": {
+   "hosts": [
+    "pcb"
+   ],
+   "snap": "none",
+   "rotationStepDeg": 90,
+   "straddlesCentreChannel": false,
+   "insertion": "downward-plugs",
+   "notesTr": null
+  }
+ },
+ "physical": {
+  "units": "mm",
+  "frame": "right-handed, +Y up, seating plane Y = 0",
+  "boundingBox": {
+   "min": [
+    -1.6,
+    0.0,
+    -0.75
+   ],
+   "max": [
+    1.6,
+    0.94,
+    0.75
+   ]
+  },
+  "size": {
+   "x": 3.2,
+   "y": 0.94,
+   "z": 1.5
+  },
+  "nominalBody": {
+   "length": 3.2,
+   "width": 1.5,
+   "height": 0.9
+  },
+  "dimensionSource": "nominal değerler; kaynak: üretici gövde boyutu",
+  "dimensionVerification": "nominal-generic"
+ },
+ "pins": [
+  {
+   "id": "p1",
+   "number": "1",
+   "name": "X1",
+   "displayName": {
+    "tr": "X1",
+    "en": "X1"
+   },
+   "electricalType": "passive",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_000_1",
+     "position": [
+      -1.152,
+      0.0,
+      0.0
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "smd-pad",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [
+       1.2,
+       0.768
+      ],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p2",
+   "number": "2",
+   "name": "X2",
+   "displayName": {
+    "tr": "X2",
+    "en": "X2"
+   },
+   "electricalType": "passive",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_001_2",
+     "position": [
+      1.152,
+      0.0,
+      0.0
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "smd-pad",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [
+       1.2,
+       0.768
+      ],
+      "lengthMm": null
+     }
+    }
+   ]
+  }
+ ],
+ "internalConnections": [],
+ "electrical": {
+  "parameters": [
+   {
+    "id": "load_cap",
+    "name": {
+     "tr": "Yük kapasitesi",
+     "en": "Load capacitance"
+    },
+    "unit": "F",
+    "unitSymbol": "F",
+    "valueType": "number",
+    "default": 1.25e-11,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": "yaygın değer"
+   },
+   {
+    "id": "tolerance",
+    "name": {
+     "tr": "Tolerans",
+     "en": "Tolerance"
+    },
+    "unit": "ppm",
+    "unitSymbol": "ppm",
+    "valueType": "number",
+    "default": 20.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": "tipik değer"
+   }
+  ],
+  "simulation": {
+   "modelRef": null,
+   "deviceHint": "crystal",
+   "status": "not-available"
+  }
+ },
+ "schematic": {
+  "symbolRef": "crystal",
+  "status": "available"
+ },
+ "pcb": {
+  "footprintRef": "ntc.fp.3215.33e41ca0",
+  "kicadEquivalent": null,
+  "packageName": "3215",
+  "footprintVerified": false,
+  "status": "available"
+ },
+ "assets": {
+  "model": "models/ntc.pas.xtal-smd-3215.glb",
+  "thumbnail": "thumbnails/ntc.pas.xtal-smd-3215.webp",
+  "metadata": "metadata/ntc.pas.xtal-smd-3215.json",
+  "blendSource": ""
+ },
+ "materials": [
+  "ceramic_tan",
+  "pin_tin",
+  "metal_can"
+ ],
+ "dynamicMaterials": [],
+ "interactiveParts": [],
+ "attachPoints": [],
+ "extensions": {
+  "source": {
+   "package": "notreda-labs-yeni-bilesenler-0.1.0-20261203",
+   "libraryVersion": "0.1.0",
+   "category": "passive",
+   "subcategory": "crystal",
+   "family": "XTAL-SMD-3215",
+   "geometryId": "ge6017b416b3ba68c",
+   "template": "padbox",
+   "technicalVerification": "pending_review"
+  },
+  "typicalValues": "32.768 kHz"
+ },
+ "modelStats": {
+  "triangles": 38,
+  "vertices": 76,
+  "meshes": 1,
+  "nodes": 3,
+  "instancedNodes": 0,
+  "materials": 3,
+  "textures": 0,
+  "glbBytes": 5256,
+  "generationSeconds": 0,
+  "exportSeconds": 0,
+  "thumbnailSeconds": 0,
+  "usesGpuInstancing": false,
+  "glbDrawCalls": 3
+ },
+ "capabilities": {
+  "visualModel": "available",
+  "physicalMetadata": "validated",
+  "electricalPins": "requires-validation",
+  "simulationModel": "not-applicable",
+  "schematicSymbol": "available",
+  "pcbFootprint": "available"
+ },
+ "validation": {
+  "status": "validated",
+  "pinMappingSource": "requires-validation",
+  "checks": {
+   "sourceGeometryValidation": {
+    "ok": true,
+    "detail": "automatic geometry validation of the source package"
+   },
+   "anchorPositions": {
+    "ok": true,
+    "detail": "every pin anchor of the GLB within 0.02 mm of the metadata position"
+   },
+   "glbContainer": {
+    "ok": true
+   },
+   "noTextures": {
+    "ok": true
+   }
+  },
+  "validatedAt": "2026-12-02T23:45:01Z",
+  "validatorVersion": "import_expansion 1.0.0"
+ },
+ "notes": {
+  "tr": [
+   "Teknik veriler (pin adları, anma değerleri, ölçüler) atıf yapılan belgelere dayanılarak derlenmiştir; üretici belgesiyle karşılaştırılarak doğrulanmamıştır."
+  ]
+ },
+ "references": [
+  {
+   "title": "Kuvars kristal ve osilatör veri sayfaları",
+   "publisher": "çok kaynaklı (ör. Abracon, ECS, Epson, TXC)",
+   "url": null,
+   "document": null,
+   "usedFor": [
+    "pinout",
+    "ratings",
+    "package"
+   ],
+   "verification": "engineering-knowledge",
+   "accessed": "",
+   "redistributed": false
+  },
+  {
+   "title": "Quartz crystal units of assessed quality",
+   "publisher": "IEC",
+   "url": null,
+   "document": "IEC 60122",
+   "usedFor": [
+    "package"
+   ],
+   "verification": "engineering-knowledge",
+   "accessed": "",
+   "redistributed": false
+  }
+ ],
+ "provenance": {
+  "geometry": "Bu proje için üretilmiş özgün parametrik model (şablon: padbox)",
+  "data": "Belirtilen üretici belgeleri ve standartlardan yapay zekâ destekli derleme",
+  "authoring": "ai_assisted",
+  "generator": "notreda_gen",
+  "sourcePackage": "notreda-labs-yeni-bilesenler-0.1.0-20261203",
+  "license": {
+   "model_3d": "Özgün geometri; üçüncü taraf CAD verisi kullanılmamıştır. Hak sahibi: proje sahibi.",
+   "metadata": "Olgusal teknik veriler; atıf yapılan belgeler yayıncılarına aittir.",
+   "generator": "GPL-3.0-or-later (Blender bpy betikleri)",
+   "trademarks": "Üretici adları ve parça numaraları yalnızca tanımlama amacıyla kullanılır."
+  },
+  "thirdPartyAssets": []
+ }
+}

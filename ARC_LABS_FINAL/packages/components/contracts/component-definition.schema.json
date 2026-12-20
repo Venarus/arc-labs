@@ -1,0 +1,977 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.notreda.local/components/1.0.0/component-definition.schema.json",
+  "title": "ComponentDefinition",
+  "description": "Full description of one component type of @notreda/components (assets/metadata/<id>.json).",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "id",
+    "typeNumber",
+    "category",
+    "names",
+    "description",
+    "keywords",
+    "referenceDesignatorPrefix",
+    "variant",
+    "mounting",
+    "physical",
+    "pins",
+    "internalConnections",
+    "electrical",
+    "schematic",
+    "pcb",
+    "assets",
+    "materials",
+    "modelStats",
+    "capabilities",
+    "validation",
+    "references",
+    "provenance"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": "1.0.0"
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9_-]*$"
+    },
+    "typeNumber": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 100000
+    },
+    "category": {
+      "enum": [
+        "passive",
+        "semiconductor",
+        "integrated-circuit",
+        "development-board",
+        "sensor",
+        "output",
+        "switch-relay",
+        "power",
+        "prototyping",
+        "instrument"
+      ]
+    },
+    "names": {
+      "type": "object",
+      "required": [
+        "tr",
+        "en"
+      ],
+      "properties": {
+        "tr": {
+          "type": "string",
+          "minLength": 1
+        },
+        "en": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "description": {
+      "type": "object",
+      "required": [
+        "tr"
+      ],
+      "properties": {
+        "tr": {
+          "type": "string",
+          "minLength": 1
+        },
+        "en": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "keywords": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "referenceDesignatorPrefix": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4
+    },
+    "variant": {
+      "type": "object",
+      "properties": {
+        "manufacturer": {
+          "type": "string"
+        },
+        "partNumber": {
+          "type": "string"
+        },
+        "package": {
+          "type": "string"
+        },
+        "revision": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "mounting": {
+      "type": "object",
+      "required": [
+        "type",
+        "breadboardCompatible",
+        "placement"
+      ],
+      "properties": {
+        "type": {
+          "enum": [
+            "tht",
+            "smd",
+            "module",
+            "board",
+            "panel",
+            "free",
+            "base"
+          ]
+        },
+        "breadboardCompatible": {
+          "type": "boolean"
+        },
+        "pinPitchMm": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "rowSpacingMm": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "placement": {
+          "type": "object",
+          "required": [
+            "hosts",
+            "snap",
+            "rotationStepDeg",
+            "straddlesCentreChannel"
+          ],
+          "properties": {
+            "hosts": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "minItems": 1
+            },
+            "snap": {
+              "type": "string"
+            },
+            "rotationStepDeg": {
+              "type": "number",
+              "minimum": 0
+            },
+            "straddlesCentreChannel": {
+              "type": "boolean"
+            },
+            "notesTr": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "physical": {
+      "type": "object",
+      "required": [
+        "units",
+        "boundingBox",
+        "size",
+        "dimensionSource",
+        "dimensionVerification"
+      ],
+      "properties": {
+        "units": {
+          "const": "mm"
+        },
+        "frame": {
+          "type": "string"
+        },
+        "boundingBox": {
+          "type": "object",
+          "required": [
+            "min",
+            "max"
+          ],
+          "properties": {
+            "min": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 3,
+              "maxItems": 3
+            },
+            "max": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 3,
+              "maxItems": 3
+            }
+          },
+          "additionalProperties": false
+        },
+        "size": {
+          "type": "object",
+          "required": [
+            "x",
+            "y",
+            "z"
+          ],
+          "properties": {
+            "x": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "y": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "z": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            }
+          }
+        },
+        "nominalBody": {
+          "type": [
+            "object",
+            "null"
+          ]
+        },
+        "dimensionSource": {
+          "enum": [
+            "manufacturer-datasheet",
+            "standard-outline",
+            "reference-design",
+            "generic-nominal"
+          ]
+        },
+        "dimensionVerification": {
+          "enum": [
+            "datasheet-read",
+            "web-crosscheck",
+            "engineering-knowledge",
+            "nominal-generic"
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "pins": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "number",
+          "name",
+          "displayName",
+          "electricalType",
+          "connectionPoints"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9_]*$"
+          },
+          "number": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "displayName": {
+            "type": "object",
+            "required": [
+              "tr"
+            ],
+            "properties": {
+              "tr": {
+                "type": "string",
+                "minLength": 1
+              },
+              "en": {
+                "type": "string"
+              }
+            },
+            "additionalProperties": false
+          },
+          "electricalType": {
+            "enum": [
+              "passive",
+              "input",
+              "output",
+              "bidirectional",
+              "power-in",
+              "power-out",
+              "ground",
+              "open-collector",
+              "open-drain",
+              "analog-in",
+              "analog-out",
+              "no-connect"
+            ]
+          },
+          "polarity": {
+            "enum": [
+              "positive",
+              "negative",
+              "anode",
+              "cathode"
+            ]
+          },
+          "functions": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "noteTr": {
+            "type": "string"
+          },
+          "connectionPoints": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "$ref": "connection-point.schema.json"
+            }
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "internalConnections": {
+      "type": "array",
+      "items": {
+        "type": "array",
+        "minItems": 2,
+        "items": {
+          "type": "string"
+        }
+      }
+    },
+    "electrical": {
+      "type": "object",
+      "required": [
+        "parameters",
+        "simulation"
+      ],
+      "properties": {
+        "parameters": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "id",
+              "name",
+              "unit",
+              "valueType",
+              "default",
+              "kind",
+              "source",
+              "editable"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[A-Za-z][A-Za-z0-9]*$"
+              },
+              "name": {
+                "type": "object",
+                "required": [
+                  "tr"
+                ],
+                "properties": {
+                  "tr": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "en": {
+                    "type": "string"
+                  }
+                },
+                "additionalProperties": false
+              },
+              "unit": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "unitSymbol": {
+                "type": "string"
+              },
+              "valueType": {
+                "enum": [
+                  "number",
+                  "enum",
+                  "color",
+                  "boolean"
+                ]
+              },
+              "default": {
+                "type": [
+                  "number",
+                  "string",
+                  "boolean"
+                ]
+              },
+              "min": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "max": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "options": {
+                "type": [
+                  "array",
+                  "null"
+                ]
+              },
+              "kind": {
+                "enum": [
+                  "configurable",
+                  "rating",
+                  "characteristic"
+                ]
+              },
+              "source": {
+                "enum": [
+                  "generic-default",
+                  "manufacturer-spec"
+                ]
+              },
+              "editable": {
+                "type": "boolean"
+              },
+              "noteTr": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "simulation": {
+          "type": "object",
+          "required": [
+            "modelRef",
+            "status"
+          ],
+          "properties": {
+            "modelRef": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "deviceHint": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "status": {
+              "enum": [
+                "reference-only",
+                "not-applicable",
+                "available"
+              ]
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "schematic": {
+      "type": "object",
+      "required": [
+        "symbolRef",
+        "status"
+      ],
+      "properties": {
+        "symbolRef": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "status": {
+          "enum": [
+            "reference-only",
+            "not-available",
+            "available"
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "pcb": {
+      "type": "object",
+      "required": [
+        "footprintRef",
+        "footprintVerified",
+        "status"
+      ],
+      "properties": {
+        "footprintRef": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "kicadEquivalent": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "packageName": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "footprintVerified": {
+          "type": "boolean"
+        },
+        "status": {
+          "enum": [
+            "reference-only",
+            "not-applicable",
+            "available"
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "assets": {
+      "type": "object",
+      "required": [
+        "model",
+        "thumbnail",
+        "metadata",
+        "blendSource"
+      ],
+      "properties": {
+        "model": {
+          "type": "string",
+          "pattern": "^(?![/\\\\])(?!.*(?:^|/)\\.{1,2}(?:/|$))[^\\\\:]+$",
+          "maxLength": 512
+        },
+        "thumbnail": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^(?![/\\\\])(?!.*(?:^|/)\\.{1,2}(?:/|$))[^\\\\:]+$",
+              "maxLength": 512
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "metadata": {
+          "type": "string",
+          "pattern": "^(?![/\\\\])(?!.*(?:^|/)\\.{1,2}(?:/|$))[^\\\\:]+$",
+          "maxLength": 512
+        },
+        "blendSource": {
+          "type": "string",
+          "pattern": "^(?![/\\\\])(?!.*(?:^|/)\\.{1,2}(?:/|$))[^\\\\:]+$",
+          "maxLength": 512
+        }
+      },
+      "additionalProperties": false
+    },
+    "materials": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^NL_"
+      },
+      "minItems": 1
+    },
+    "dynamicMaterials": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "material",
+          "role"
+        ],
+        "properties": {
+          "material": {
+            "type": "string",
+            "minLength": 1
+          },
+          "role": {
+            "type": "string",
+            "minLength": 1
+          },
+          "parameter": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "colour": {
+            "description": "Colour of the light of a \"light-emitter\" material, for a part without a colour parameter.",
+            "type": "string",
+            "pattern": "^#[0-9a-fA-F]{6}$"
+          }
+        }
+      }
+    },
+    "interactiveParts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "node",
+          "kind",
+          "axis",
+          "pivot",
+          "limits"
+        ],
+        "properties": {
+          "node": {
+            "type": "string",
+            "pattern": "^PART__"
+          },
+          "kind": {
+            "enum": [
+              "rotary",
+              "rotary-continuous",
+              "linear",
+              "push",
+              "free-end"
+            ]
+          },
+          "axis": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "minItems": 3,
+            "maxItems": 3
+          },
+          "pivot": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "minItems": 3,
+            "maxItems": 3
+          },
+          "limits": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            }
+          },
+          "parameter": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "noteTr": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "attachPoints": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "node",
+          "kind",
+          "position",
+          "direction"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "node": {
+            "type": "string",
+            "pattern": "^ATTACH__"
+          },
+          "kind": {
+            "type": "string"
+          },
+          "position": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "minItems": 3,
+            "maxItems": 3
+          },
+          "direction": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "minItems": 3,
+            "maxItems": 3
+          },
+          "parentNode": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "extensions": {
+      "type": "object"
+    },
+    "modelStats": {
+      "type": "object",
+      "required": [
+        "triangles",
+        "vertices",
+        "materials",
+        "textures"
+      ],
+      "properties": {
+        "triangles": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "vertices": {
+          "type": "integer",
+          "minimum": 3
+        },
+        "materials": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "textures": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "glbBytes": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        }
+      }
+    },
+    "capabilities": {
+      "type": "object",
+      "required": [
+        "visualModel",
+        "physicalMetadata",
+        "electricalPins",
+        "simulationModel",
+        "schematicSymbol",
+        "pcbFootprint"
+      ],
+      "properties": {
+        "visualModel": {
+          "enum": [
+            "available",
+            "missing"
+          ]
+        },
+        "physicalMetadata": {
+          "enum": [
+            "validated",
+            "unvalidated",
+            "failed"
+          ]
+        },
+        "electricalPins": {
+          "enum": [
+            "validated",
+            "structure-validated",
+            "requires-validation",
+            "unvalidated",
+            "failed"
+          ]
+        },
+        "simulationModel": {
+          "enum": [
+            "reference-only",
+            "not-applicable",
+            "available"
+          ]
+        },
+        "schematicSymbol": {
+          "enum": [
+            "reference-only",
+            "not-available",
+            "available"
+          ]
+        },
+        "pcbFootprint": {
+          "enum": [
+            "reference-only",
+            "not-applicable",
+            "available"
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "validation": {
+      "type": "object",
+      "required": [
+        "status",
+        "pinMappingSource",
+        "checks"
+      ],
+      "properties": {
+        "status": {
+          "enum": [
+            "generated",
+            "validated",
+            "failed"
+          ]
+        },
+        "pinMappingSource": {
+          "enum": [
+            "datasheet-read",
+            "web-crosscheck",
+            "engineering-knowledge",
+            "requires-validation",
+            "by-construction"
+          ]
+        },
+        "checks": {
+          "type": "object"
+        },
+        "validatedAt": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "validatorVersion": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "notes": {
+      "type": "object",
+      "properties": {
+        "tr": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "references": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "title",
+          "publisher",
+          "usedFor",
+          "verification",
+          "accessed",
+          "redistributed"
+        ],
+        "properties": {
+          "title": {
+            "type": "string"
+          },
+          "publisher": {
+            "type": "string"
+          },
+          "url": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "document": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "usedFor": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "verification": {
+            "enum": [
+              "datasheet-read",
+              "web-crosscheck",
+              "engineering-knowledge"
+            ]
+          },
+          "accessed": {
+            "type": "string"
+          },
+          "redistributed": {
+            "const": false
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "provenance": {
+      "type": "object",
+      "required": [
+        "geometry",
+        "generator",
+        "thirdPartyAssets",
+        "license"
+      ]
+    }
+  },
+  "additionalProperties": false
+}

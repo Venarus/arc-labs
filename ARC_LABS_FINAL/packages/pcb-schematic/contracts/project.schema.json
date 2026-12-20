@@ -1,0 +1,1402 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://notreda.example/schemas/pcb-schematic/1.0.0/project.schema.json",
+  "title": "NOTREDA project (local assumption of the shared contract)",
+  "description": "Project snapshot as consumed and produced by @notreda/pcb-schematic. PC 1 owns the final contract; see SHARED_CONTRACT.md.",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "id",
+    "name",
+    "components",
+    "nets",
+    "wires",
+    "schematic",
+    "pcb",
+    "settings"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schemaVersion": {
+      "const": "1.0.0"
+    },
+    "id": {
+      "$ref": "#/$defs/id"
+    },
+    "name": {
+      "type": "string"
+    },
+    "components": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/componentInstance"
+      }
+    },
+    "nets": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/net"
+      }
+    },
+    "wires": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/wire3D"
+      }
+    },
+    "schematic": {
+      "$ref": "#/$defs/schematicDocument"
+    },
+    "pcb": {
+      "$ref": "#/$defs/pcbDocument"
+    },
+    "settings": {
+      "type": "object",
+      "required": [
+        "language",
+        "units"
+      ],
+      "properties": {
+        "language": {
+          "enum": [
+            "tr",
+            "en"
+          ]
+        },
+        "units": {
+          "const": "mm"
+        }
+      },
+      "additionalProperties": true
+    },
+    "revision": {
+      "type": "number"
+    }
+  },
+  "$defs": {
+    "id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "vec2": {
+      "type": "object",
+      "required": [
+        "x",
+        "y"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "x": {
+          "type": "number"
+        },
+        "y": {
+          "type": "number"
+        }
+      }
+    },
+    "vec3": {
+      "type": "object",
+      "required": [
+        "x",
+        "y",
+        "z"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "x": {
+          "type": "number"
+        },
+        "y": {
+          "type": "number"
+        },
+        "z": {
+          "type": "number"
+        }
+      }
+    },
+    "localizedText": {
+      "type": "object",
+      "required": [
+        "tr",
+        "en"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "tr": {
+          "type": "string"
+        },
+        "en": {
+          "type": "string"
+        }
+      }
+    },
+    "copperLayer": {
+      "enum": [
+        "top_copper",
+        "inner1_copper",
+        "inner2_copper",
+        "bottom_copper"
+      ]
+    },
+    "pcbLayer": {
+      "enum": [
+        "top_copper",
+        "inner1_copper",
+        "inner2_copper",
+        "bottom_copper",
+        "top_mask",
+        "bottom_mask",
+        "top_silk",
+        "bottom_silk",
+        "top_paste",
+        "bottom_paste",
+        "outline",
+        "mechanical",
+        "top_courtyard",
+        "bottom_courtyard"
+      ]
+    },
+    "pinElectricalType": {
+      "enum": [
+        "input",
+        "output",
+        "bidirectional",
+        "tri_state",
+        "passive",
+        "power_in",
+        "power_out",
+        "open_collector",
+        "open_emitter",
+        "no_connect",
+        "unspecified"
+      ]
+    },
+    "wireEnd": {
+      "oneOf": [
+        {
+          "type": "object",
+          "required": [
+            "kind",
+            "componentId",
+            "pinId"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "const": "pin"
+            },
+            "componentId": {
+              "$ref": "#/$defs/id"
+            },
+            "pinId": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "kind",
+            "junctionId"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "const": "junction"
+            },
+            "junctionId": {
+              "$ref": "#/$defs/id"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "kind",
+            "portId"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "const": "port"
+            },
+            "portId": {
+              "$ref": "#/$defs/id"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "kind",
+            "labelId"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "const": "label"
+            },
+            "labelId": {
+              "$ref": "#/$defs/id"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "kind",
+            "x",
+            "y"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "const": "free"
+            },
+            "x": {
+              "type": "number"
+            },
+            "y": {
+              "type": "number"
+            }
+          }
+        }
+      ]
+    },
+    "symbolInstance": {
+      "type": "object",
+      "required": [
+        "id",
+        "componentId",
+        "symbolId",
+        "unit",
+        "x",
+        "y",
+        "rotation",
+        "mirror"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "componentId": {
+          "$ref": "#/$defs/id"
+        },
+        "symbolId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "unit": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "x": {
+          "type": "number"
+        },
+        "y": {
+          "type": "number"
+        },
+        "rotation": {
+          "enum": [
+            0,
+            90,
+            180,
+            270
+          ]
+        },
+        "mirror": {
+          "type": "boolean"
+        }
+      }
+    },
+    "wire": {
+      "type": "object",
+      "required": [
+        "id",
+        "start",
+        "end",
+        "points"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "start": {
+          "$ref": "#/$defs/wireEnd"
+        },
+        "end": {
+          "$ref": "#/$defs/wireEnd"
+        },
+        "points": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/vec2"
+          }
+        }
+      }
+    },
+    "junction": {
+      "type": "object",
+      "required": [
+        "id",
+        "x",
+        "y"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "x": {
+          "type": "number"
+        },
+        "y": {
+          "type": "number"
+        }
+      }
+    },
+    "netLabel": {
+      "type": "object",
+      "required": [
+        "id",
+        "name",
+        "scope",
+        "x",
+        "y",
+        "rotation"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "name": {
+          "type": "string"
+        },
+        "scope": {
+          "enum": [
+            "local",
+            "global"
+          ]
+        },
+        "x": {
+          "type": "number"
+        },
+        "y": {
+          "type": "number"
+        },
+        "rotation": {
+          "enum": [
+            0,
+            90,
+            180,
+            270
+          ]
+        }
+      }
+    },
+    "powerPort": {
+      "type": "object",
+      "required": [
+        "id",
+        "netName",
+        "style",
+        "x",
+        "y",
+        "rotation"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "netName": {
+          "type": "string"
+        },
+        "style": {
+          "enum": [
+            "ground",
+            "supply"
+          ]
+        },
+        "x": {
+          "type": "number"
+        },
+        "y": {
+          "type": "number"
+        },
+        "rotation": {
+          "enum": [
+            0,
+            90,
+            180,
+            270
+          ]
+        }
+      }
+    },
+    "text": {
+      "type": "object",
+      "required": [
+        "id",
+        "text",
+        "x",
+        "y",
+        "size",
+        "rotation"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "text": {
+          "type": "string"
+        },
+        "x": {
+          "type": "number"
+        },
+        "y": {
+          "type": "number"
+        },
+        "size": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "rotation": {
+          "enum": [
+            0,
+            90,
+            180,
+            270
+          ]
+        }
+      }
+    },
+    "noConnect": {
+      "type": "object",
+      "required": [
+        "id",
+        "componentId",
+        "pinId"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "componentId": {
+          "$ref": "#/$defs/id"
+        },
+        "pinId": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "sheet": {
+      "type": "object",
+      "required": [
+        "id",
+        "name",
+        "width",
+        "height",
+        "symbols",
+        "wires",
+        "junctions",
+        "labels",
+        "powerPorts",
+        "texts",
+        "noConnects"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "name": {
+          "type": "string"
+        },
+        "width": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "height": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "symbols": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/symbolInstance"
+          }
+        },
+        "wires": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/wire"
+          }
+        },
+        "junctions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/junction"
+          }
+        },
+        "labels": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/netLabel"
+          }
+        },
+        "powerPorts": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/powerPort"
+          }
+        },
+        "texts": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/text"
+          }
+        },
+        "noConnects": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/noConnect"
+          }
+        }
+      }
+    },
+    "schematicSettings": {
+      "type": "object",
+      "required": [
+        "gridSize",
+        "snapToGrid",
+        "showGrid"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "gridSize": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "snapToGrid": {
+          "type": "boolean"
+        },
+        "showGrid": {
+          "type": "boolean"
+        }
+      }
+    },
+    "schematicDocument": {
+      "type": "object",
+      "required": [
+        "schemaVersion",
+        "id",
+        "sheets",
+        "settings"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "schemaVersion": {
+          "const": "1.0.0"
+        },
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "sheets": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/sheet"
+          }
+        },
+        "settings": {
+          "$ref": "#/$defs/schematicSettings"
+        }
+      }
+    },
+    "designRules": {
+      "type": "object",
+      "required": [
+        "minTrackWidth",
+        "minClearance",
+        "minViaDiameter",
+        "minViaDrill",
+        "minAnnularRing",
+        "minHoleDiameter",
+        "minCopperToEdge",
+        "minHoleToHole",
+        "defaultTrackWidth",
+        "defaultViaDiameter",
+        "defaultViaDrill"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "minTrackWidth": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "minClearance": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "minViaDiameter": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "minViaDrill": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "minAnnularRing": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "minHoleDiameter": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "minCopperToEdge": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "minHoleToHole": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "defaultTrackWidth": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "defaultViaDiameter": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "defaultViaDrill": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        }
+      }
+    },
+    "board": {
+      "type": "object",
+      "required": [
+        "outline",
+        "cutouts",
+        "thickness"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "outline": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/vec2"
+          }
+        },
+        "cutouts": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "id",
+              "points"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "$ref": "#/$defs/id"
+              },
+              "points": {
+                "type": "array",
+                "minItems": 3,
+                "items": {
+                  "$ref": "#/$defs/vec2"
+                }
+              }
+            }
+          }
+        },
+        "thickness": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        }
+      }
+    },
+    "stackup": {
+      "type": "object",
+      "required": [
+        "copperLayers",
+        "copperThickness"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "copperLayers": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 4,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/copperLayer"
+          }
+        },
+        "copperThickness": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        }
+      }
+    },
+    "textStyle": {
+      "type": "object",
+      "required": [
+        "x",
+        "y",
+        "rotation",
+        "size",
+        "visible"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "x": {
+          "type": "number"
+        },
+        "y": {
+          "type": "number"
+        },
+        "rotation": {
+          "type": "number"
+        },
+        "size": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "visible": {
+          "type": "boolean"
+        }
+      }
+    },
+    "footprintInstance": {
+      "type": "object",
+      "required": [
+        "id",
+        "componentId",
+        "footprintId",
+        "x",
+        "y",
+        "rotation",
+        "side"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "componentId": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/id"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "footprintId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "x": {
+          "type": "number"
+        },
+        "y": {
+          "type": "number"
+        },
+        "rotation": {
+          "type": "number"
+        },
+        "side": {
+          "enum": [
+            "top",
+            "bottom"
+          ]
+        },
+        "locked": {
+          "type": "boolean"
+        },
+        "refText": {
+          "$ref": "#/$defs/textStyle"
+        }
+      }
+    },
+    "track": {
+      "type": "object",
+      "required": [
+        "id",
+        "netId",
+        "layer",
+        "width",
+        "x1",
+        "y1",
+        "x2",
+        "y2"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "netId": {
+          "$ref": "#/$defs/id"
+        },
+        "layer": {
+          "$ref": "#/$defs/copperLayer"
+        },
+        "width": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "x1": {
+          "type": "number"
+        },
+        "y1": {
+          "type": "number"
+        },
+        "x2": {
+          "type": "number"
+        },
+        "y2": {
+          "type": "number"
+        }
+      }
+    },
+    "via": {
+      "type": "object",
+      "required": [
+        "id",
+        "netId",
+        "x",
+        "y",
+        "diameter",
+        "drill"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "netId": {
+          "$ref": "#/$defs/id"
+        },
+        "x": {
+          "type": "number"
+        },
+        "y": {
+          "type": "number"
+        },
+        "diameter": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "drill": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        }
+      }
+    },
+    "zoneFill": {
+      "type": "object",
+      "required": [
+        "polygons",
+        "inputHash",
+        "removedIslands"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "polygons": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "outer",
+              "holes"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "outer": {
+                "type": "array",
+                "minItems": 3,
+                "items": {
+                  "$ref": "#/$defs/vec2"
+                }
+              },
+              "holes": {
+                "type": "array",
+                "items": {
+                  "type": "array",
+                  "minItems": 3,
+                  "items": {
+                    "$ref": "#/$defs/vec2"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "inputHash": {
+          "type": "string"
+        },
+        "removedIslands": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "zone": {
+      "type": "object",
+      "required": [
+        "id",
+        "name",
+        "netId",
+        "layer",
+        "outline",
+        "clearance",
+        "minWidth",
+        "thermalRelief",
+        "priority"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "name": {
+          "type": "string"
+        },
+        "netId": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/id"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "layer": {
+          "$ref": "#/$defs/copperLayer"
+        },
+        "outline": {
+          "type": "array",
+          "minItems": 3,
+          "items": {
+            "$ref": "#/$defs/vec2"
+          }
+        },
+        "clearance": {
+          "type": "number",
+          "minimum": 0
+        },
+        "minWidth": {
+          "type": "number",
+          "minimum": 0
+        },
+        "thermalRelief": {
+          "type": "object",
+          "required": [
+            "enabled",
+            "gap",
+            "spokeWidth"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "enabled": {
+              "type": "boolean"
+            },
+            "gap": {
+              "type": "number",
+              "minimum": 0
+            },
+            "spokeWidth": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            }
+          }
+        },
+        "priority": {
+          "type": "integer"
+        },
+        "fill": {
+          "$ref": "#/$defs/zoneFill"
+        }
+      }
+    },
+    "hole": {
+      "type": "object",
+      "required": [
+        "id",
+        "x",
+        "y",
+        "diameter",
+        "plated",
+        "padDiameter"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "x": {
+          "type": "number"
+        },
+        "y": {
+          "type": "number"
+        },
+        "diameter": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "plated": {
+          "type": "boolean"
+        },
+        "padDiameter": {
+          "type": "number",
+          "minimum": 0
+        }
+      }
+    },
+    "pcbText": {
+      "type": "object",
+      "required": [
+        "id",
+        "layer",
+        "text",
+        "x",
+        "y",
+        "size",
+        "rotation"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "layer": {
+          "$ref": "#/$defs/pcbLayer"
+        },
+        "text": {
+          "type": "string"
+        },
+        "x": {
+          "type": "number"
+        },
+        "y": {
+          "type": "number"
+        },
+        "size": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "rotation": {
+          "type": "number"
+        }
+      }
+    },
+    "graphicLine": {
+      "type": "object",
+      "required": [
+        "id",
+        "layer",
+        "x1",
+        "y1",
+        "x2",
+        "y2",
+        "width"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "layer": {
+          "$ref": "#/$defs/pcbLayer"
+        },
+        "x1": {
+          "type": "number"
+        },
+        "y1": {
+          "type": "number"
+        },
+        "x2": {
+          "type": "number"
+        },
+        "y2": {
+          "type": "number"
+        },
+        "width": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        }
+      }
+    },
+    "pcbDocument": {
+      "type": "object",
+      "required": [
+        "schemaVersion",
+        "id",
+        "board",
+        "stackup",
+        "rules",
+        "footprints",
+        "tracks",
+        "vias",
+        "zones",
+        "holes",
+        "texts",
+        "graphics"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "schemaVersion": {
+          "const": "1.0.0"
+        },
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "board": {
+          "$ref": "#/$defs/board"
+        },
+        "stackup": {
+          "$ref": "#/$defs/stackup"
+        },
+        "rules": {
+          "$ref": "#/$defs/designRules"
+        },
+        "footprints": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/footprintInstance"
+          }
+        },
+        "tracks": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/track"
+          }
+        },
+        "vias": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/via"
+          }
+        },
+        "zones": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/zone"
+          }
+        },
+        "holes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/hole"
+          }
+        },
+        "texts": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/pcbText"
+          }
+        },
+        "graphics": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/graphicLine"
+          }
+        },
+        "sync": {
+          "type": "object",
+          "required": [
+            "connectivityHash"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "connectivityHash": {
+              "type": "string"
+            },
+            "projectRevision": {
+              "type": "number"
+            }
+          }
+        }
+      }
+    },
+    "pinReference": {
+      "type": "object",
+      "required": [
+        "componentId",
+        "pinId"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "componentId": {
+          "$ref": "#/$defs/id"
+        },
+        "pinId": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "transform3D": {
+      "type": "object",
+      "required": [
+        "position",
+        "rotation"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "position": {
+          "$ref": "#/$defs/vec3"
+        },
+        "rotation": {
+          "$ref": "#/$defs/vec3"
+        },
+        "scale": {
+          "$ref": "#/$defs/vec3"
+        }
+      }
+    },
+    "componentInstance": {
+      "type": "object",
+      "required": [
+        "id",
+        "definitionId",
+        "reference",
+        "value"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "definitionId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "reference": {
+          "type": "string"
+        },
+        "value": {
+          "type": "string"
+        },
+        "parameters": {
+          "type": "object",
+          "additionalProperties": {
+            "type": [
+              "string",
+              "number",
+              "boolean"
+            ]
+          }
+        },
+        "transform": {
+          "$ref": "#/$defs/transform3D"
+        },
+        "footprintId": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "padMap": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          }
+        },
+        "pcbPolicy": {
+          "enum": [
+            "include",
+            "exclude"
+          ]
+        }
+      }
+    },
+    "net": {
+      "type": "object",
+      "required": [
+        "id",
+        "name",
+        "pins"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "name": {
+          "type": "string"
+        },
+        "pins": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/pinReference"
+          }
+        },
+        "kind": {
+          "enum": [
+            "signal",
+            "power",
+            "ground"
+          ]
+        },
+        "nameSource": {
+          "enum": [
+            "auto",
+            "label",
+            "power",
+            "user"
+          ]
+        }
+      }
+    },
+    "wire3D": {
+      "type": "object",
+      "required": [
+        "id",
+        "from",
+        "to"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "netId": {
+          "$ref": "#/$defs/id"
+        },
+        "from": {
+          "$ref": "#/$defs/pinReference"
+        },
+        "to": {
+          "$ref": "#/$defs/pinReference"
+        },
+        "path": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/vec3"
+          }
+        },
+        "color": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}

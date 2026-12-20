@@ -1,0 +1,1179 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "nano_project1",
+  "name": "Arduino Nano Bağlantı Kartı",
+  "components": [
+    {
+      "id": "nano_cmp1",
+      "definitionId": "arduino_nano",
+      "reference": "A1",
+      "value": "Arduino Nano",
+      "footprintId": "arduino_nano_socket"
+    },
+    {
+      "id": "nano_cmp2",
+      "definitionId": "conn_01x04",
+      "reference": "J2",
+      "value": "I2C",
+      "footprintId": "pinheader_1x04"
+    },
+    {
+      "id": "nano_cmp3",
+      "definitionId": "screw_terminal_2",
+      "reference": "J1",
+      "value": "7-12V GİRİŞ",
+      "footprintId": "screw_terminal_1x02_p5.08"
+    },
+    {
+      "id": "nano_cmp4",
+      "definitionId": "resistor",
+      "reference": "R1",
+      "value": "330",
+      "footprintId": "r_axial_p10.16"
+    },
+    {
+      "id": "nano_cmp5",
+      "definitionId": "led",
+      "reference": "D1",
+      "value": "Durum",
+      "footprintId": "led_5mm"
+    },
+    {
+      "id": "nano_cmp6",
+      "definitionId": "push_button",
+      "reference": "SW1",
+      "value": "BUTON",
+      "footprintId": "tact_6x6"
+    }
+  ],
+  "nets": [
+    {
+      "id": "nano_net1",
+      "name": "+5V",
+      "pins": [
+        {
+          "componentId": "nano_cmp1",
+          "pinId": "5V"
+        },
+        {
+          "componentId": "nano_cmp2",
+          "pinId": "1"
+        }
+      ],
+      "kind": "power",
+      "nameSource": "power"
+    },
+    {
+      "id": "nano_net2",
+      "name": "SDA",
+      "pins": [
+        {
+          "componentId": "nano_cmp1",
+          "pinId": "A4"
+        },
+        {
+          "componentId": "nano_cmp2",
+          "pinId": "2"
+        }
+      ],
+      "kind": "signal",
+      "nameSource": "label"
+    },
+    {
+      "id": "nano_net3",
+      "name": "SCL",
+      "pins": [
+        {
+          "componentId": "nano_cmp1",
+          "pinId": "A5"
+        },
+        {
+          "componentId": "nano_cmp2",
+          "pinId": "3"
+        }
+      ],
+      "kind": "signal",
+      "nameSource": "label"
+    },
+    {
+      "id": "nano_net4",
+      "name": "GND",
+      "pins": [
+        {
+          "componentId": "nano_cmp1",
+          "pinId": "GND"
+        },
+        {
+          "componentId": "nano_cmp2",
+          "pinId": "4"
+        },
+        {
+          "componentId": "nano_cmp3",
+          "pinId": "2"
+        },
+        {
+          "componentId": "nano_cmp5",
+          "pinId": "K"
+        },
+        {
+          "componentId": "nano_cmp6",
+          "pinId": "2"
+        }
+      ],
+      "kind": "ground",
+      "nameSource": "power"
+    },
+    {
+      "id": "nano_net5",
+      "name": "VIN",
+      "pins": [
+        {
+          "componentId": "nano_cmp1",
+          "pinId": "VIN"
+        },
+        {
+          "componentId": "nano_cmp3",
+          "pinId": "1"
+        }
+      ],
+      "kind": "power",
+      "nameSource": "label"
+    },
+    {
+      "id": "nano_net6",
+      "name": "N$4",
+      "pins": [
+        {
+          "componentId": "nano_cmp1",
+          "pinId": "D13"
+        },
+        {
+          "componentId": "nano_cmp4",
+          "pinId": "2"
+        }
+      ],
+      "kind": "signal",
+      "nameSource": "auto"
+    },
+    {
+      "id": "nano_net7",
+      "name": "N$5",
+      "pins": [
+        {
+          "componentId": "nano_cmp4",
+          "pinId": "1"
+        },
+        {
+          "componentId": "nano_cmp5",
+          "pinId": "A"
+        }
+      ],
+      "kind": "signal",
+      "nameSource": "auto"
+    },
+    {
+      "id": "nano_net8",
+      "name": "N$6",
+      "pins": [
+        {
+          "componentId": "nano_cmp1",
+          "pinId": "D2"
+        },
+        {
+          "componentId": "nano_cmp6",
+          "pinId": "1"
+        }
+      ],
+      "kind": "signal",
+      "nameSource": "auto"
+    }
+  ],
+  "wires": [],
+  "schematic": {
+    "schemaVersion": "1.0.0",
+    "id": "nano_sch1",
+    "sheets": [
+      {
+        "id": "nano_sheet1",
+        "name": "Sayfa 1",
+        "width": 297,
+        "height": 210,
+        "symbols": [
+          {
+            "id": "nano_sym1",
+            "componentId": "nano_cmp1",
+            "symbolId": "arduino_nano",
+            "unit": 0,
+            "x": 120,
+            "y": 90,
+            "rotation": 0,
+            "mirror": false
+          },
+          {
+            "id": "nano_sym2",
+            "componentId": "nano_cmp2",
+            "symbolId": "conn_01x04",
+            "unit": 0,
+            "x": 50,
+            "y": 90,
+            "rotation": 0,
+            "mirror": false
+          },
+          {
+            "id": "nano_sym3",
+            "componentId": "nano_cmp3",
+            "symbolId": "screw_terminal_2",
+            "unit": 0,
+            "x": 50,
+            "y": 117.5,
+            "rotation": 0,
+            "mirror": false
+          },
+          {
+            "id": "nano_sym4",
+            "componentId": "nano_cmp4",
+            "symbolId": "resistor",
+            "unit": 0,
+            "x": 80,
+            "y": 72.5,
+            "rotation": 0,
+            "mirror": false
+          },
+          {
+            "id": "nano_sym5",
+            "componentId": "nano_cmp5",
+            "symbolId": "led",
+            "unit": 0,
+            "x": 55,
+            "y": 72.5,
+            "rotation": 0,
+            "mirror": true
+          },
+          {
+            "id": "nano_sym6",
+            "componentId": "nano_cmp6",
+            "symbolId": "push_button",
+            "unit": 0,
+            "x": 165,
+            "y": 97.5,
+            "rotation": 0,
+            "mirror": false
+          }
+        ],
+        "wires": [
+          {
+            "id": "nano_wire1",
+            "start": {
+              "kind": "pin",
+              "componentId": "nano_cmp2",
+              "pinId": "1"
+            },
+            "points": [
+              {
+                "x": 67.5,
+                "y": 87.5
+              }
+            ],
+            "end": {
+              "kind": "port",
+              "portId": "nano_port1"
+            }
+          },
+          {
+            "id": "nano_wire2",
+            "start": {
+              "kind": "pin",
+              "componentId": "nano_cmp2",
+              "pinId": "2"
+            },
+            "points": [],
+            "end": {
+              "kind": "junction",
+              "junctionId": "nano_junction1"
+            }
+          },
+          {
+            "id": "nano_wire3",
+            "start": {
+              "kind": "pin",
+              "componentId": "nano_cmp2",
+              "pinId": "3"
+            },
+            "points": [],
+            "end": {
+              "kind": "junction",
+              "junctionId": "nano_junction2"
+            }
+          },
+          {
+            "id": "nano_wire4",
+            "start": {
+              "kind": "pin",
+              "componentId": "nano_cmp2",
+              "pinId": "4"
+            },
+            "points": [
+              {
+                "x": 67.5,
+                "y": 95
+              }
+            ],
+            "end": {
+              "kind": "port",
+              "portId": "nano_port2"
+            }
+          },
+          {
+            "id": "nano_wire5",
+            "start": {
+              "kind": "pin",
+              "componentId": "nano_cmp1",
+              "pinId": "5V"
+            },
+            "points": [],
+            "end": {
+              "kind": "port",
+              "portId": "nano_port3"
+            }
+          },
+          {
+            "id": "nano_wire6",
+            "start": {
+              "kind": "pin",
+              "componentId": "nano_cmp1",
+              "pinId": "GND"
+            },
+            "points": [
+              {
+                "x": 85,
+                "y": 105
+              }
+            ],
+            "end": {
+              "kind": "port",
+              "portId": "nano_port4"
+            }
+          },
+          {
+            "id": "nano_wire7",
+            "start": {
+              "kind": "pin",
+              "componentId": "nano_cmp1",
+              "pinId": "VIN"
+            },
+            "points": [
+              {
+                "x": 95,
+                "y": 107.5
+              },
+              {
+                "x": 95,
+                "y": 117.5
+              }
+            ],
+            "end": {
+              "kind": "junction",
+              "junctionId": "nano_junction3"
+            }
+          },
+          {
+            "id": "nano_wire8",
+            "start": {
+              "kind": "pin",
+              "componentId": "nano_cmp3",
+              "pinId": "2"
+            },
+            "points": [
+              {
+                "x": 67.5,
+                "y": 120
+              }
+            ],
+            "end": {
+              "kind": "port",
+              "portId": "nano_port5"
+            }
+          },
+          {
+            "id": "nano_wire9",
+            "start": {
+              "kind": "pin",
+              "componentId": "nano_cmp1",
+              "pinId": "D13"
+            },
+            "points": [],
+            "end": {
+              "kind": "pin",
+              "componentId": "nano_cmp4",
+              "pinId": "2"
+            }
+          },
+          {
+            "id": "nano_wire10",
+            "start": {
+              "kind": "pin",
+              "componentId": "nano_cmp4",
+              "pinId": "1"
+            },
+            "points": [],
+            "end": {
+              "kind": "pin",
+              "componentId": "nano_cmp5",
+              "pinId": "A"
+            }
+          },
+          {
+            "id": "nano_wire11",
+            "start": {
+              "kind": "pin",
+              "componentId": "nano_cmp5",
+              "pinId": "K"
+            },
+            "points": [
+              {
+                "x": 40,
+                "y": 72.5
+              }
+            ],
+            "end": {
+              "kind": "port",
+              "portId": "nano_port6"
+            }
+          },
+          {
+            "id": "nano_wire12",
+            "start": {
+              "kind": "pin",
+              "componentId": "nano_cmp1",
+              "pinId": "D2"
+            },
+            "points": [],
+            "end": {
+              "kind": "pin",
+              "componentId": "nano_cmp6",
+              "pinId": "1"
+            }
+          },
+          {
+            "id": "nano_wire13",
+            "start": {
+              "kind": "pin",
+              "componentId": "nano_cmp6",
+              "pinId": "2"
+            },
+            "points": [
+              {
+                "x": 180,
+                "y": 97.5
+              }
+            ],
+            "end": {
+              "kind": "port",
+              "portId": "nano_port7"
+            }
+          },
+          {
+            "id": "nano_wire14",
+            "start": {
+              "kind": "junction",
+              "junctionId": "nano_junction1"
+            },
+            "points": [],
+            "end": {
+              "kind": "pin",
+              "componentId": "nano_cmp1",
+              "pinId": "A4"
+            }
+          },
+          {
+            "id": "nano_wire15",
+            "start": {
+              "kind": "junction",
+              "junctionId": "nano_junction1"
+            },
+            "points": [],
+            "end": {
+              "kind": "label",
+              "labelId": "nano_label1"
+            }
+          },
+          {
+            "id": "nano_wire16",
+            "start": {
+              "kind": "junction",
+              "junctionId": "nano_junction2"
+            },
+            "points": [],
+            "end": {
+              "kind": "pin",
+              "componentId": "nano_cmp1",
+              "pinId": "A5"
+            }
+          },
+          {
+            "id": "nano_wire17",
+            "start": {
+              "kind": "junction",
+              "junctionId": "nano_junction2"
+            },
+            "points": [],
+            "end": {
+              "kind": "label",
+              "labelId": "nano_label2"
+            }
+          },
+          {
+            "id": "nano_wire18",
+            "start": {
+              "kind": "junction",
+              "junctionId": "nano_junction3"
+            },
+            "points": [],
+            "end": {
+              "kind": "pin",
+              "componentId": "nano_cmp3",
+              "pinId": "1"
+            }
+          },
+          {
+            "id": "nano_wire19",
+            "start": {
+              "kind": "junction",
+              "junctionId": "nano_junction3"
+            },
+            "points": [],
+            "end": {
+              "kind": "label",
+              "labelId": "nano_label3"
+            }
+          }
+        ],
+        "junctions": [
+          {
+            "id": "nano_junction1",
+            "x": 80,
+            "y": 90
+          },
+          {
+            "id": "nano_junction2",
+            "x": 75,
+            "y": 92.5
+          },
+          {
+            "id": "nano_junction3",
+            "x": 80,
+            "y": 117.5
+          }
+        ],
+        "labels": [
+          {
+            "id": "nano_label1",
+            "name": "SDA",
+            "scope": "local",
+            "x": 80,
+            "y": 85,
+            "rotation": 0
+          },
+          {
+            "id": "nano_label2",
+            "name": "SCL",
+            "scope": "local",
+            "x": 75,
+            "y": 97.5,
+            "rotation": 0
+          },
+          {
+            "id": "nano_label3",
+            "name": "VIN",
+            "scope": "local",
+            "x": 80,
+            "y": 122.5,
+            "rotation": 0
+          }
+        ],
+        "powerPorts": [
+          {
+            "id": "nano_port1",
+            "netName": "+5V",
+            "style": "supply",
+            "x": 67.5,
+            "y": 82.5,
+            "rotation": 0
+          },
+          {
+            "id": "nano_port2",
+            "netName": "GND",
+            "style": "ground",
+            "x": 67.5,
+            "y": 102.5,
+            "rotation": 0
+          },
+          {
+            "id": "nano_port3",
+            "netName": "+5V",
+            "style": "supply",
+            "x": 90,
+            "y": 100,
+            "rotation": 0
+          },
+          {
+            "id": "nano_port4",
+            "netName": "GND",
+            "style": "ground",
+            "x": 85,
+            "y": 110,
+            "rotation": 0
+          },
+          {
+            "id": "nano_port5",
+            "netName": "GND",
+            "style": "ground",
+            "x": 67.5,
+            "y": 127.5,
+            "rotation": 0
+          },
+          {
+            "id": "nano_port6",
+            "netName": "GND",
+            "style": "ground",
+            "x": 40,
+            "y": 80,
+            "rotation": 0
+          },
+          {
+            "id": "nano_port7",
+            "netName": "GND",
+            "style": "ground",
+            "x": 180,
+            "y": 105,
+            "rotation": 0
+          }
+        ],
+        "texts": [
+          {
+            "id": "nano_text1",
+            "text": "Arduino Nano soket kartı: I2C bağlantısı, durum LED'i ve buton",
+            "x": 90,
+            "y": 55,
+            "size": 2.5,
+            "rotation": 0
+          }
+        ],
+        "noConnects": [
+          {
+            "id": "nano_nc1",
+            "componentId": "nano_cmp1",
+            "pinId": "3V3"
+          },
+          {
+            "id": "nano_nc2",
+            "componentId": "nano_cmp1",
+            "pinId": "AREF"
+          },
+          {
+            "id": "nano_nc3",
+            "componentId": "nano_cmp1",
+            "pinId": "A0"
+          },
+          {
+            "id": "nano_nc4",
+            "componentId": "nano_cmp1",
+            "pinId": "A1"
+          },
+          {
+            "id": "nano_nc5",
+            "componentId": "nano_cmp1",
+            "pinId": "A2"
+          },
+          {
+            "id": "nano_nc6",
+            "componentId": "nano_cmp1",
+            "pinId": "A3"
+          },
+          {
+            "id": "nano_nc7",
+            "componentId": "nano_cmp1",
+            "pinId": "A6"
+          },
+          {
+            "id": "nano_nc8",
+            "componentId": "nano_cmp1",
+            "pinId": "A7"
+          },
+          {
+            "id": "nano_nc9",
+            "componentId": "nano_cmp1",
+            "pinId": "RST"
+          },
+          {
+            "id": "nano_nc10",
+            "componentId": "nano_cmp1",
+            "pinId": "D12"
+          },
+          {
+            "id": "nano_nc11",
+            "componentId": "nano_cmp1",
+            "pinId": "D11"
+          },
+          {
+            "id": "nano_nc12",
+            "componentId": "nano_cmp1",
+            "pinId": "D10"
+          },
+          {
+            "id": "nano_nc13",
+            "componentId": "nano_cmp1",
+            "pinId": "D9"
+          },
+          {
+            "id": "nano_nc14",
+            "componentId": "nano_cmp1",
+            "pinId": "D8"
+          },
+          {
+            "id": "nano_nc15",
+            "componentId": "nano_cmp1",
+            "pinId": "D7"
+          },
+          {
+            "id": "nano_nc16",
+            "componentId": "nano_cmp1",
+            "pinId": "D6"
+          },
+          {
+            "id": "nano_nc17",
+            "componentId": "nano_cmp1",
+            "pinId": "D5"
+          },
+          {
+            "id": "nano_nc18",
+            "componentId": "nano_cmp1",
+            "pinId": "D4"
+          },
+          {
+            "id": "nano_nc19",
+            "componentId": "nano_cmp1",
+            "pinId": "D3"
+          },
+          {
+            "id": "nano_nc20",
+            "componentId": "nano_cmp1",
+            "pinId": "D0"
+          },
+          {
+            "id": "nano_nc21",
+            "componentId": "nano_cmp1",
+            "pinId": "D1"
+          }
+        ]
+      }
+    ],
+    "settings": {
+      "gridSize": 2.5,
+      "snapToGrid": true,
+      "showGrid": true
+    }
+  },
+  "pcb": {
+    "schemaVersion": "1.0.0",
+    "id": "nano_pcb1",
+    "board": {
+      "outline": [
+        {
+          "x": 0,
+          "y": 0
+        },
+        {
+          "x": 48,
+          "y": 0
+        },
+        {
+          "x": 48,
+          "y": 58
+        },
+        {
+          "x": 0,
+          "y": 58
+        }
+      ],
+      "cutouts": [],
+      "thickness": 1.6
+    },
+    "stackup": {
+      "copperLayers": [
+        "top_copper",
+        "bottom_copper"
+      ],
+      "copperThickness": 0.035
+    },
+    "rules": {
+      "minTrackWidth": 0.2,
+      "minClearance": 0.2,
+      "minViaDiameter": 0.6,
+      "minViaDrill": 0.3,
+      "minAnnularRing": 0.13,
+      "minHoleDiameter": 0.3,
+      "minCopperToEdge": 0.3,
+      "minHoleToHole": 0.5,
+      "defaultTrackWidth": 0.4,
+      "defaultViaDiameter": 0.8,
+      "defaultViaDrill": 0.4
+    },
+    "footprints": [
+      {
+        "id": "nano_fp1",
+        "componentId": "nano_cmp1",
+        "footprintId": "arduino_nano_socket",
+        "x": 30.48,
+        "y": 26,
+        "rotation": 0,
+        "side": "top"
+      },
+      {
+        "id": "nano_fp2",
+        "componentId": "nano_cmp3",
+        "footprintId": "screw_terminal_1x02_p5.08",
+        "x": 8.89,
+        "y": 46.99,
+        "rotation": 270,
+        "side": "top"
+      },
+      {
+        "id": "nano_fp3",
+        "componentId": "nano_cmp2",
+        "footprintId": "pinheader_1x04",
+        "x": 8.89,
+        "y": 10.16,
+        "rotation": 270,
+        "side": "top"
+      },
+      {
+        "id": "nano_fp4",
+        "componentId": "nano_cmp4",
+        "footprintId": "r_axial_p10.16",
+        "x": 8.89,
+        "y": 24.13,
+        "rotation": 90,
+        "side": "top"
+      },
+      {
+        "id": "nano_fp5",
+        "componentId": "nano_cmp5",
+        "footprintId": "led_5mm",
+        "x": 8.89,
+        "y": 36.83,
+        "rotation": 0,
+        "side": "top"
+      },
+      {
+        "id": "nano_fp6",
+        "componentId": "nano_cmp6",
+        "footprintId": "tact_6x6",
+        "x": 30.48,
+        "y": 52.5,
+        "rotation": 0,
+        "side": "top"
+      }
+    ],
+    "tracks": [
+      {
+        "id": "nano_trk1",
+        "netId": "nano_net7",
+        "layer": "top_copper",
+        "width": 0.4,
+        "x1": 8.89,
+        "y1": 29.972,
+        "x2": 8.89,
+        "y2": 34.798
+      },
+      {
+        "id": "nano_trk2",
+        "netId": "nano_net7",
+        "layer": "top_copper",
+        "width": 0.4,
+        "x1": 8.89,
+        "y1": 34.798,
+        "x2": 10.16,
+        "y2": 36.068
+      },
+      {
+        "id": "nano_trk3",
+        "netId": "nano_net4",
+        "layer": "top_copper",
+        "width": 0.4,
+        "x1": 7.112,
+        "y1": 37.592,
+        "x2": 7.112,
+        "y2": 46.736
+      },
+      {
+        "id": "nano_trk4",
+        "netId": "nano_net4",
+        "layer": "top_copper",
+        "width": 0.4,
+        "x1": 7.112,
+        "y1": 46.736,
+        "x2": 8.636,
+        "y2": 48.26
+      },
+      {
+        "id": "nano_trk5",
+        "netId": "nano_net5",
+        "layer": "bottom_copper",
+        "width": 0.4,
+        "x1": 22.098,
+        "y1": 43.942,
+        "x2": 10.16,
+        "y2": 43.942
+      },
+      {
+        "id": "nano_trk6",
+        "netId": "nano_net4",
+        "layer": "bottom_copper",
+        "width": 0.4,
+        "x1": 23.368,
+        "y1": 41.91,
+        "x2": 25.654,
+        "y2": 44.196
+      },
+      {
+        "id": "nano_trk7",
+        "netId": "nano_net4",
+        "layer": "bottom_copper",
+        "width": 0.4,
+        "x1": 25.654,
+        "y1": 44.196,
+        "x2": 25.654,
+        "y2": 53.086
+      },
+      {
+        "id": "nano_trk8",
+        "netId": "nano_net4",
+        "layer": "bottom_copper",
+        "width": 0.4,
+        "x1": 25.654,
+        "y1": 53.086,
+        "x2": 26.67,
+        "y2": 54.102
+      },
+      {
+        "id": "nano_trk9",
+        "netId": "nano_net4",
+        "layer": "bottom_copper",
+        "width": 0.4,
+        "x1": 22.098,
+        "y1": 40.894,
+        "x2": 11.684,
+        "y2": 40.894
+      },
+      {
+        "id": "nano_trk10",
+        "netId": "nano_net4",
+        "layer": "bottom_copper",
+        "width": 0.4,
+        "x1": 11.684,
+        "y1": 40.894,
+        "x2": 8.382,
+        "y2": 37.592
+      },
+      {
+        "id": "nano_trk11",
+        "netId": "nano_net8",
+        "layer": "bottom_copper",
+        "width": 0.4,
+        "x1": 37.592,
+        "y1": 34.29,
+        "x2": 34.036,
+        "y2": 37.846
+      },
+      {
+        "id": "nano_trk12",
+        "netId": "nano_net8",
+        "layer": "bottom_copper",
+        "width": 0.4,
+        "x1": 34.036,
+        "y1": 37.846,
+        "x2": 34.036,
+        "y2": 49.53
+      },
+      {
+        "id": "nano_trk13",
+        "netId": "nano_net6",
+        "layer": "top_copper",
+        "width": 0.4,
+        "x1": 22.098,
+        "y1": 8.89,
+        "x2": 11.938,
+        "y2": 19.05
+      },
+      {
+        "id": "nano_trk14",
+        "netId": "nano_net6",
+        "layer": "top_copper",
+        "width": 0.4,
+        "x1": 11.938,
+        "y1": 19.05,
+        "x2": 9.652,
+        "y2": 19.05
+      },
+      {
+        "id": "nano_trk15",
+        "netId": "nano_net2",
+        "layer": "bottom_copper",
+        "width": 0.4,
+        "x1": 22.352,
+        "y1": 25.4,
+        "x2": 10.414,
+        "y2": 13.462
+      },
+      {
+        "id": "nano_trk16",
+        "netId": "nano_net2",
+        "layer": "bottom_copper",
+        "width": 0.4,
+        "x1": 10.414,
+        "y1": 13.462,
+        "x2": 10.414,
+        "y2": 10.922
+      },
+      {
+        "id": "nano_trk17",
+        "netId": "nano_net2",
+        "layer": "bottom_copper",
+        "width": 0.4,
+        "x1": 10.414,
+        "y1": 10.922,
+        "x2": 9.144,
+        "y2": 9.652
+      },
+      {
+        "id": "nano_trk18",
+        "netId": "nano_net3",
+        "layer": "bottom_copper",
+        "width": 0.4,
+        "x1": 22.098,
+        "y1": 28.194,
+        "x2": 9.398,
+        "y2": 15.494
+      },
+      {
+        "id": "nano_trk19",
+        "netId": "nano_net3",
+        "layer": "bottom_copper",
+        "width": 0.4,
+        "x1": 9.398,
+        "y1": 15.494,
+        "x2": 8.382,
+        "y2": 15.494
+      },
+      {
+        "id": "nano_trk20",
+        "netId": "nano_net3",
+        "layer": "bottom_copper",
+        "width": 0.4,
+        "x1": 8.382,
+        "y1": 15.494,
+        "x2": 7.366,
+        "y2": 14.478
+      },
+      {
+        "id": "nano_trk21",
+        "netId": "nano_net3",
+        "layer": "bottom_copper",
+        "width": 0.4,
+        "x1": 7.366,
+        "y1": 14.478,
+        "x2": 7.366,
+        "y2": 13.462
+      },
+      {
+        "id": "nano_trk22",
+        "netId": "nano_net3",
+        "layer": "bottom_copper",
+        "width": 0.4,
+        "x1": 7.366,
+        "y1": 13.462,
+        "x2": 8.636,
+        "y2": 12.192
+      },
+      {
+        "id": "nano_trk23",
+        "netId": "nano_net4",
+        "layer": "top_copper",
+        "width": 0.4,
+        "x1": 7.62,
+        "y1": 36.068,
+        "x2": 7.62,
+        "y2": 15.748
+      },
+      {
+        "id": "nano_trk24",
+        "netId": "nano_net4",
+        "layer": "top_copper",
+        "width": 0.4,
+        "x1": 7.62,
+        "y1": 15.748,
+        "x2": 8.636,
+        "y2": 14.732
+      },
+      {
+        "id": "nano_trk25",
+        "netId": "nano_net1",
+        "layer": "bottom_copper",
+        "width": 0.4,
+        "x1": 22.352,
+        "y1": 35.56,
+        "x2": 6.604,
+        "y2": 19.812
+      },
+      {
+        "id": "nano_trk26",
+        "netId": "nano_net1",
+        "layer": "bottom_copper",
+        "width": 0.4,
+        "x1": 6.604,
+        "y1": 19.812,
+        "x2": 6.604,
+        "y2": 8.636
+      },
+      {
+        "id": "nano_trk27",
+        "netId": "nano_net1",
+        "layer": "bottom_copper",
+        "width": 0.4,
+        "x1": 6.604,
+        "y1": 8.636,
+        "x2": 8.128,
+        "y2": 7.112
+      }
+    ],
+    "vias": [],
+    "zones": [],
+    "holes": [
+      {
+        "id": "nano_hole1",
+        "x": 44,
+        "y": 4,
+        "diameter": 3.2,
+        "plated": false,
+        "padDiameter": 0
+      },
+      {
+        "id": "nano_hole2",
+        "x": 44,
+        "y": 54,
+        "diameter": 3.2,
+        "plated": false,
+        "padDiameter": 0
+      }
+    ],
+    "texts": [],
+    "graphics": []
+  },
+  "settings": {
+    "language": "tr",
+    "units": "mm"
+  },
+  "revision": 0
+}
+

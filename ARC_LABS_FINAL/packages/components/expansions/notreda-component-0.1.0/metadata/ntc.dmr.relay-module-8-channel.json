@@ -1,0 +1,1521 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "ntc.dmr.relay-module-8-channel",
+ "typeNumber": 1747,
+ "category": "display-motor-relay",
+ "classification": {
+  "contractCategory": "basic",
+  "group": {
+   "id": "relay-modules",
+   "names": {
+    "tr": "Röle Modülleri",
+    "en": "Relay Modules"
+   }
+  }
+ },
+ "names": {
+  "tr": "8 kanallı 5 V röle modülü (optokuplörlü)",
+  "en": "8-channel 5 V relay module (opto-isolated)"
+ },
+ "description": {
+  "tr": "8 kanallı 5 V röle modülü (optokuplörlü). Kılıf/yapı: Baskılı devre kartı, 138 × 56 mm. Başlıca değerler: Bobin gerilimi 5 V; Bobin akımı 70 mA (röle başına yaklaşık); Kontak akımı 10 A (250 V AC / 30 V DC); Kanal sayısı 8. Girişler düşük düzeyde etkindir. Klemenslerdeki NO/COM/NC sırası üreticiye göre değişebilir; kart üzerindeki işaretlere göre bağlayın.",
+  "en": "8-channel 5 V relay module (opto-isolated). Package: PCB 138x56 mm. Key values: Coil voltage 5 V; Coil current 70 mA; Contact current 10 A; Channels 8."
+ },
+ "keywords": [
+  "8-channel 5v relay module",
+  "relay module 8-channel",
+  "pcb 138x56 mm",
+  "çeşitli üreticiler",
+  "relay module",
+  "röle modülleri"
+ ],
+ "referenceDesignatorPrefix": "A",
+ "variant": {
+  "package": "PCB 138x56 mm",
+  "manufacturer": "Çeşitli üreticiler",
+  "partNumber": "8-channel 5V relay module"
+ },
+ "mounting": {
+  "type": "module",
+  "breadboardCompatible": false,
+  "pinPitchMm": null,
+  "rowSpacingMm": null,
+  "placement": {
+   "hosts": [
+    "bench"
+   ],
+   "snap": "none",
+   "rotationStepDeg": 90,
+   "straddlesCentreChannel": false,
+   "insertion": "downward-plugs",
+   "notesTr": null
+  }
+ },
+ "physical": {
+  "units": "mm",
+  "frame": "right-handed, +Y up, seating plane Y = 0",
+  "boundingBox": {
+   "min": [
+    -69.0,
+    -1.9,
+    -28.0
+   ],
+   "max": [
+    69.0,
+    16.9,
+    28.0
+   ]
+  },
+  "size": {
+   "x": 138.0,
+   "y": 18.8,
+   "z": 56.0
+  },
+  "nominalBody": {
+   "length": 138.0,
+   "width": 56.0,
+   "height": 1.6
+  },
+  "dimensionSource": "nominal değerler; kaynak: üretici belgesi",
+  "dimensionVerification": "nominal-generic"
+ },
+ "pins": [
+  {
+   "id": "p1",
+   "number": "1",
+   "name": "GND",
+   "displayName": {
+    "tr": "GND",
+    "en": "GND"
+   },
+   "electricalType": "ground",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_000_1",
+     "position": [
+      -22.47,
+      10.24,
+      25.4
+     ],
+     "direction": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "connector": "header-pin-0.64",
+     "contact": {
+      "shape": "square",
+      "sizeMm": [
+       0.64,
+       0.64
+      ],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p2",
+   "number": "2",
+   "name": "IN1",
+   "displayName": {
+    "tr": "IN1",
+    "en": "IN1"
+   },
+   "electricalType": "input",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_001_2",
+     "position": [
+      -19.93,
+      10.24,
+      25.4
+     ],
+     "direction": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "connector": "header-pin-0.64",
+     "contact": {
+      "shape": "square",
+      "sizeMm": [
+       0.64,
+       0.64
+      ],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p3",
+   "number": "3",
+   "name": "IN2",
+   "displayName": {
+    "tr": "IN2",
+    "en": "IN2"
+   },
+   "electricalType": "input",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_002_3",
+     "position": [
+      -17.39,
+      10.24,
+      25.4
+     ],
+     "direction": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "connector": "header-pin-0.64",
+     "contact": {
+      "shape": "square",
+      "sizeMm": [
+       0.64,
+       0.64
+      ],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p4",
+   "number": "4",
+   "name": "IN3",
+   "displayName": {
+    "tr": "IN3",
+    "en": "IN3"
+   },
+   "electricalType": "input",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_003_4",
+     "position": [
+      -14.85,
+      10.24,
+      25.4
+     ],
+     "direction": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "connector": "header-pin-0.64",
+     "contact": {
+      "shape": "square",
+      "sizeMm": [
+       0.64,
+       0.64
+      ],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p5",
+   "number": "5",
+   "name": "IN4",
+   "displayName": {
+    "tr": "IN4",
+    "en": "IN4"
+   },
+   "electricalType": "input",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_004_5",
+     "position": [
+      -12.31,
+      10.24,
+      25.4
+     ],
+     "direction": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "connector": "header-pin-0.64",
+     "contact": {
+      "shape": "square",
+      "sizeMm": [
+       0.64,
+       0.64
+      ],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p6",
+   "number": "6",
+   "name": "IN5",
+   "displayName": {
+    "tr": "IN5",
+    "en": "IN5"
+   },
+   "electricalType": "input",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_005_6",
+     "position": [
+      -9.77,
+      10.24,
+      25.4
+     ],
+     "direction": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "connector": "header-pin-0.64",
+     "contact": {
+      "shape": "square",
+      "sizeMm": [
+       0.64,
+       0.64
+      ],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p7",
+   "number": "7",
+   "name": "IN6",
+   "displayName": {
+    "tr": "IN6",
+    "en": "IN6"
+   },
+   "electricalType": "input",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_006_7",
+     "position": [
+      -7.23,
+      10.24,
+      25.4
+     ],
+     "direction": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "connector": "header-pin-0.64",
+     "contact": {
+      "shape": "square",
+      "sizeMm": [
+       0.64,
+       0.64
+      ],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p8",
+   "number": "8",
+   "name": "IN7",
+   "displayName": {
+    "tr": "IN7",
+    "en": "IN7"
+   },
+   "electricalType": "input",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_007_8",
+     "position": [
+      -4.69,
+      10.24,
+      25.4
+     ],
+     "direction": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "connector": "header-pin-0.64",
+     "contact": {
+      "shape": "square",
+      "sizeMm": [
+       0.64,
+       0.64
+      ],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p9",
+   "number": "9",
+   "name": "IN8",
+   "displayName": {
+    "tr": "IN8",
+    "en": "IN8"
+   },
+   "electricalType": "input",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_008_9",
+     "position": [
+      -2.15,
+      10.24,
+      25.4
+     ],
+     "direction": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "connector": "header-pin-0.64",
+     "contact": {
+      "shape": "square",
+      "sizeMm": [
+       0.64,
+       0.64
+      ],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p10",
+   "number": "10",
+   "name": "VCC",
+   "displayName": {
+    "tr": "VCC",
+    "en": "VCC"
+   },
+   "electricalType": "power-in",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_009_10",
+     "position": [
+      0.39,
+      10.24,
+      25.4
+     ],
+     "direction": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "connector": "header-pin-0.64",
+     "contact": {
+      "shape": "square",
+      "sizeMm": [
+       0.64,
+       0.64
+      ],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p11",
+   "number": "11",
+   "name": "JD-VCC",
+   "displayName": {
+    "tr": "JD-VCC",
+    "en": "JD-VCC"
+   },
+   "electricalType": "power-in",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_010_11",
+     "position": [
+      57.46,
+      10.24,
+      25.4
+     ],
+     "direction": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "connector": "header-pin-0.64",
+     "contact": {
+      "shape": "square",
+      "sizeMm": [
+       0.64,
+       0.64
+      ],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p12",
+   "number": "12",
+   "name": "VCC",
+   "displayName": {
+    "tr": "VCC",
+    "en": "VCC"
+   },
+   "electricalType": "power-in",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_011_12",
+     "position": [
+      60.0,
+      10.24,
+      25.4
+     ],
+     "direction": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "connector": "header-pin-0.64",
+     "contact": {
+      "shape": "square",
+      "sizeMm": [
+       0.64,
+       0.64
+      ],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p13",
+   "number": "13",
+   "name": "GND",
+   "displayName": {
+    "tr": "GND",
+    "en": "GND"
+   },
+   "electricalType": "ground",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_012_13",
+     "position": [
+      62.54,
+      10.24,
+      25.4
+     ],
+     "direction": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "connector": "header-pin-0.64",
+     "contact": {
+      "shape": "square",
+      "sizeMm": [
+       0.64,
+       0.64
+      ],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p14",
+   "number": "14",
+   "name": "NO1",
+   "displayName": {
+    "tr": "NO1",
+    "en": "NO1"
+   },
+   "electricalType": "bidirectional",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_013_14",
+     "position": [
+      -52.92,
+      3.584,
+      -27.92
+     ],
+     "direction": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "connector": "screw-terminal",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p15",
+   "number": "15",
+   "name": "COM1",
+   "displayName": {
+    "tr": "COM1",
+    "en": "COM1"
+   },
+   "electricalType": "bidirectional",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_014_15",
+     "position": [
+      -58.0,
+      3.584,
+      -27.92
+     ],
+     "direction": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "connector": "screw-terminal",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p16",
+   "number": "16",
+   "name": "NC1",
+   "displayName": {
+    "tr": "NC1",
+    "en": "NC1"
+   },
+   "electricalType": "no-connect",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_015_16",
+     "position": [
+      -63.08,
+      3.584,
+      -27.92
+     ],
+     "direction": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "connector": "screw-terminal",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p17",
+   "number": "17",
+   "name": "NO2",
+   "displayName": {
+    "tr": "NO2",
+    "en": "NO2"
+   },
+   "electricalType": "bidirectional",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_016_17",
+     "position": [
+      -36.32,
+      3.584,
+      -27.92
+     ],
+     "direction": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "connector": "screw-terminal",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p18",
+   "number": "18",
+   "name": "COM2",
+   "displayName": {
+    "tr": "COM2",
+    "en": "COM2"
+   },
+   "electricalType": "bidirectional",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_017_18",
+     "position": [
+      -41.4,
+      3.584,
+      -27.92
+     ],
+     "direction": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "connector": "screw-terminal",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p19",
+   "number": "19",
+   "name": "NC2",
+   "displayName": {
+    "tr": "NC2",
+    "en": "NC2"
+   },
+   "electricalType": "no-connect",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_018_19",
+     "position": [
+      -46.48,
+      3.584,
+      -27.92
+     ],
+     "direction": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "connector": "screw-terminal",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p20",
+   "number": "20",
+   "name": "NO3",
+   "displayName": {
+    "tr": "NO3",
+    "en": "NO3"
+   },
+   "electricalType": "bidirectional",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_019_20",
+     "position": [
+      -19.72,
+      3.584,
+      -27.92
+     ],
+     "direction": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "connector": "screw-terminal",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p21",
+   "number": "21",
+   "name": "COM3",
+   "displayName": {
+    "tr": "COM3",
+    "en": "COM3"
+   },
+   "electricalType": "bidirectional",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_020_21",
+     "position": [
+      -24.8,
+      3.584,
+      -27.92
+     ],
+     "direction": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "connector": "screw-terminal",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p22",
+   "number": "22",
+   "name": "NC3",
+   "displayName": {
+    "tr": "NC3",
+    "en": "NC3"
+   },
+   "electricalType": "no-connect",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_021_22",
+     "position": [
+      -29.88,
+      3.584,
+      -27.92
+     ],
+     "direction": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "connector": "screw-terminal",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p23",
+   "number": "23",
+   "name": "NO4",
+   "displayName": {
+    "tr": "NO4",
+    "en": "NO4"
+   },
+   "electricalType": "bidirectional",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_022_23",
+     "position": [
+      -3.12,
+      3.584,
+      -27.92
+     ],
+     "direction": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "connector": "screw-terminal",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p24",
+   "number": "24",
+   "name": "COM4",
+   "displayName": {
+    "tr": "COM4",
+    "en": "COM4"
+   },
+   "electricalType": "bidirectional",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_023_24",
+     "position": [
+      -8.2,
+      3.584,
+      -27.92
+     ],
+     "direction": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "connector": "screw-terminal",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p25",
+   "number": "25",
+   "name": "NC4",
+   "displayName": {
+    "tr": "NC4",
+    "en": "NC4"
+   },
+   "electricalType": "no-connect",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_024_25",
+     "position": [
+      -13.28,
+      3.584,
+      -27.92
+     ],
+     "direction": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "connector": "screw-terminal",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p26",
+   "number": "26",
+   "name": "NO5",
+   "displayName": {
+    "tr": "NO5",
+    "en": "NO5"
+   },
+   "electricalType": "bidirectional",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_025_26",
+     "position": [
+      13.48,
+      3.584,
+      -27.92
+     ],
+     "direction": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "connector": "screw-terminal",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p27",
+   "number": "27",
+   "name": "COM5",
+   "displayName": {
+    "tr": "COM5",
+    "en": "COM5"
+   },
+   "electricalType": "bidirectional",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_026_27",
+     "position": [
+      8.4,
+      3.584,
+      -27.92
+     ],
+     "direction": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "connector": "screw-terminal",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p28",
+   "number": "28",
+   "name": "NC5",
+   "displayName": {
+    "tr": "NC5",
+    "en": "NC5"
+   },
+   "electricalType": "no-connect",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_027_28",
+     "position": [
+      3.32,
+      3.584,
+      -27.92
+     ],
+     "direction": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "connector": "screw-terminal",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p29",
+   "number": "29",
+   "name": "NO6",
+   "displayName": {
+    "tr": "NO6",
+    "en": "NO6"
+   },
+   "electricalType": "bidirectional",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_028_29",
+     "position": [
+      30.08,
+      3.584,
+      -27.92
+     ],
+     "direction": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "connector": "screw-terminal",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p30",
+   "number": "30",
+   "name": "COM6",
+   "displayName": {
+    "tr": "COM6",
+    "en": "COM6"
+   },
+   "electricalType": "bidirectional",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_029_30",
+     "position": [
+      25.0,
+      3.584,
+      -27.92
+     ],
+     "direction": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "connector": "screw-terminal",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p31",
+   "number": "31",
+   "name": "NC6",
+   "displayName": {
+    "tr": "NC6",
+    "en": "NC6"
+   },
+   "electricalType": "no-connect",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_030_31",
+     "position": [
+      19.92,
+      3.584,
+      -27.92
+     ],
+     "direction": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "connector": "screw-terminal",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p32",
+   "number": "32",
+   "name": "NO7",
+   "displayName": {
+    "tr": "NO7",
+    "en": "NO7"
+   },
+   "electricalType": "bidirectional",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_031_32",
+     "position": [
+      46.68,
+      3.584,
+      -27.92
+     ],
+     "direction": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "connector": "screw-terminal",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p33",
+   "number": "33",
+   "name": "COM7",
+   "displayName": {
+    "tr": "COM7",
+    "en": "COM7"
+   },
+   "electricalType": "bidirectional",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_032_33",
+     "position": [
+      41.6,
+      3.584,
+      -27.92
+     ],
+     "direction": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "connector": "screw-terminal",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p34",
+   "number": "34",
+   "name": "NC7",
+   "displayName": {
+    "tr": "NC7",
+    "en": "NC7"
+   },
+   "electricalType": "no-connect",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_033_34",
+     "position": [
+      36.52,
+      3.584,
+      -27.92
+     ],
+     "direction": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "connector": "screw-terminal",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p35",
+   "number": "35",
+   "name": "NO8",
+   "displayName": {
+    "tr": "NO8",
+    "en": "NO8"
+   },
+   "electricalType": "bidirectional",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_034_35",
+     "position": [
+      63.28,
+      3.584,
+      -27.92
+     ],
+     "direction": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "connector": "screw-terminal",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p36",
+   "number": "36",
+   "name": "COM8",
+   "displayName": {
+    "tr": "COM8",
+    "en": "COM8"
+   },
+   "electricalType": "bidirectional",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_035_36",
+     "position": [
+      58.2,
+      3.584,
+      -27.92
+     ],
+     "direction": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "connector": "screw-terminal",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p37",
+   "number": "37",
+   "name": "NC8",
+   "displayName": {
+    "tr": "NC8",
+    "en": "NC8"
+   },
+   "electricalType": "no-connect",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_036_37",
+     "position": [
+      53.12,
+      3.584,
+      -27.92
+     ],
+     "direction": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "connector": "screw-terminal",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [],
+      "lengthMm": null
+     }
+    }
+   ]
+  }
+ ],
+ "internalConnections": [],
+ "electrical": {
+  "parameters": [
+   {
+    "id": "v_coil",
+    "name": {
+     "tr": "Bobin gerilimi",
+     "en": "Coil voltage"
+    },
+    "unit": "V",
+    "unitSymbol": "V",
+    "valueType": "number",
+    "default": 5.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": null
+   },
+   {
+    "id": "i_coil",
+    "name": {
+     "tr": "Bobin akımı",
+     "en": "Coil current"
+    },
+    "unit": "A",
+    "unitSymbol": "A",
+    "valueType": "number",
+    "default": 0.07,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": "röle başına yaklaşık"
+   },
+   {
+    "id": "i_contact",
+    "name": {
+     "tr": "Kontak akımı",
+     "en": "Contact current"
+    },
+    "unit": "A",
+    "unitSymbol": "A",
+    "valueType": "number",
+    "default": 10.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": "250 V AC / 30 V DC"
+   },
+   {
+    "id": "channels",
+    "name": {
+     "tr": "Kanal sayısı",
+     "en": "Channels"
+    },
+    "unit": null,
+    "unitSymbol": "",
+    "valueType": "number",
+    "default": 8.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": null
+   }
+  ],
+  "simulation": {
+   "modelRef": null,
+   "deviceHint": null,
+   "status": "not-available"
+  }
+ },
+ "schematic": {
+  "symbolRef": null,
+  "status": "generated-block"
+ },
+ "pcb": {
+  "footprintRef": "ntc.fp.pcb-138x56-mm.5ce2034f",
+  "kicadEquivalent": null,
+  "packageName": "PCB 138x56 mm",
+  "footprintVerified": false,
+  "status": "available"
+ },
+ "assets": {
+  "model": "models/ntc.dmr.relay-module-8-channel.glb",
+  "thumbnail": "thumbnails/ntc.dmr.relay-module-8-channel.webp",
+  "metadata": "metadata/ntc.dmr.relay-module-8-channel.json",
+  "blendSource": ""
+ },
+ "materials": [
+  "pcb_blue",
+  "pad_gold",
+  "hole_dark",
+  "plastic_black",
+  "pin_gold",
+  "plastic_blue",
+  "metal_steel",
+  "metal_dark",
+  "pin_tin",
+  "relay_blue",
+  "epoxy_black",
+  "epoxy_mark",
+  "led_red",
+  "silk_white"
+ ],
+ "dynamicMaterials": [],
+ "interactiveParts": [],
+ "attachPoints": [],
+ "extensions": {
+  "source": {
+   "package": "notreda-labs-yeni-bilesenler-0.1.0-20261203",
+   "libraryVersion": "0.1.0",
+   "category": "display_motor_relay",
+   "subcategory": "relay_module",
+   "family": "Relay module 8-channel",
+   "geometryId": "g1cafec5812ef0945",
+   "template": "board",
+   "technicalVerification": "pending_review"
+  },
+  "marking": [
+   "Relay module 8-channel"
+  ]
+ },
+ "modelStats": {
+  "triangles": 3962,
+  "vertices": 6368,
+  "meshes": 1,
+  "nodes": 38,
+  "instancedNodes": 0,
+  "materials": 14,
+  "textures": 0,
+  "glbBytes": 195900,
+  "generationSeconds": 0,
+  "exportSeconds": 0,
+  "thumbnailSeconds": 0,
+  "usesGpuInstancing": false,
+  "glbDrawCalls": 14
+ },
+ "capabilities": {
+  "visualModel": "available",
+  "physicalMetadata": "validated",
+  "electricalPins": "requires-validation",
+  "simulationModel": "not-applicable",
+  "schematicSymbol": "not-available",
+  "pcbFootprint": "available"
+ },
+ "validation": {
+  "status": "validated",
+  "pinMappingSource": "requires-validation",
+  "checks": {
+   "sourceGeometryValidation": {
+    "ok": true,
+    "detail": "automatic geometry validation of the source package"
+   },
+   "anchorPositions": {
+    "ok": true,
+    "detail": "every pin anchor of the GLB within 0.02 mm of the metadata position"
+   },
+   "glbContainer": {
+    "ok": true
+   },
+   "noTextures": {
+    "ok": true
+   }
+  },
+  "validatedAt": "2026-12-02T23:37:31Z",
+  "validatorVersion": "import_expansion 1.0.0"
+ },
+ "notes": {
+  "tr": [
+   "Şablonda işaretleme alanı yok; işaret yalnızca üst veride tutulur.",
+   "Teknik veriler (pin adları, anma değerleri, ölçüler) atıf yapılan belgelere dayanılarak derlenmiştir; üretici belgesiyle karşılaştırılarak doğrulanmamıştır."
+  ]
+ },
+ "references": [
+  {
+   "title": "SRD series data sheet",
+   "publisher": "Ningbo Songle Relay",
+   "url": null,
+   "document": null,
+   "usedFor": [
+    "pinout",
+    "ratings",
+    "package"
+   ],
+   "verification": "engineering-knowledge",
+   "accessed": "",
+   "redistributed": false
+  }
+ ],
+ "provenance": {
+  "geometry": "Bu proje için üretilmiş özgün parametrik model (şablon: board)",
+  "data": "Belirtilen üretici belgeleri ve standartlardan yapay zekâ destekli derleme",
+  "authoring": "ai_assisted",
+  "generator": "notreda_gen",
+  "sourcePackage": "notreda-labs-yeni-bilesenler-0.1.0-20261203",
+  "license": {
+   "model_3d": "Özgün geometri; üçüncü taraf CAD verisi kullanılmamıştır. Hak sahibi: proje sahibi.",
+   "metadata": "Olgusal teknik veriler; atıf yapılan belgeler yayıncılarına aittir.",
+   "generator": "GPL-3.0-or-later (Blender bpy betikleri)",
+   "trademarks": "Üretici adları ve parça numaraları yalnızca tanımlama amacıyla kullanılır."
+  },
+  "thirdPartyAssets": []
+ }
+}

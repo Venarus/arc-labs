@@ -1,0 +1,91 @@
+{
+  "id": "scr",
+  "componentDefinitionId": "scr",
+  "name": {
+    "tr": "Tristör (SCR)",
+    "en": "Thyristor (SCR)"
+  },
+  "category": "diode",
+  "referencePrefix": "Q",
+  "units": [
+    {
+      "name": "",
+      "graphics": [
+        {
+          "type": "polyline",
+          "points": [
+            -2.5,
+            -2.5,
+            -2.5,
+            2.5,
+            2.5,
+            0
+          ],
+          "closed": true,
+          "fill": "body"
+        },
+        {
+          "type": "line",
+          "x1": 2.5,
+          "y1": -2.5,
+          "x2": 2.5,
+          "y2": 2.5
+        },
+        {
+          "type": "line",
+          "x1": 2.5,
+          "y1": 1.4,
+          "x2": 5,
+          "y2": 5
+        }
+      ],
+      "pins": [
+        {
+          "id": "A",
+          "name": "A",
+          "number": "2",
+          "x": -7.5,
+          "y": 0,
+          "side": "left",
+          "length": 5,
+          "electricalType": "passive",
+          "hideName": true
+        },
+        {
+          "id": "K",
+          "name": "K",
+          "number": "1",
+          "x": 7.5,
+          "y": 0,
+          "side": "right",
+          "length": 5,
+          "electricalType": "passive",
+          "hideName": true
+        },
+        {
+          "id": "G",
+          "name": "G",
+          "number": "3",
+          "x": 5,
+          "y": 7.5,
+          "side": "down",
+          "length": 2.5,
+          "electricalType": "input",
+          "hideName": true
+        }
+      ]
+    }
+  ],
+  "parameters": [],
+  "defaultValue": "SCR",
+  "keywords": [
+    "tristör",
+    "scr",
+    "thyristor"
+  ],
+  "verification": {
+    "status": "generic",
+    "sources": [],
+    "note": "Generic symbol: pad numbering 1 = cathode, 2 = anode, 3 = gate (the lead order of the BT151 in TO-220); check the part before PCB layout."
+  }
+}

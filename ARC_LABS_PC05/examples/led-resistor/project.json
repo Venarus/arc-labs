@@ -1,0 +1,430 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "led_project1",
+  "name": "LED ve Direnç Devresi",
+  "components": [
+    {
+      "id": "led_cmp1",
+      "definitionId": "screw_terminal_2",
+      "reference": "J1",
+      "value": "5V GİRİŞ",
+      "footprintId": "screw_terminal_1x02_p5.08"
+    },
+    {
+      "id": "led_cmp2",
+      "definitionId": "resistor",
+      "reference": "R1",
+      "value": "330",
+      "footprintId": "r_axial_p10.16"
+    },
+    {
+      "id": "led_cmp3",
+      "definitionId": "led",
+      "reference": "D1",
+      "value": "Kırmızı",
+      "footprintId": "led_5mm"
+    }
+  ],
+  "nets": [
+    {
+      "id": "led_net1",
+      "name": "+5V",
+      "pins": [
+        {
+          "componentId": "led_cmp1",
+          "pinId": "1"
+        },
+        {
+          "componentId": "led_cmp2",
+          "pinId": "1"
+        }
+      ],
+      "kind": "power",
+      "nameSource": "power"
+    },
+    {
+      "id": "led_net2",
+      "name": "N$2",
+      "pins": [
+        {
+          "componentId": "led_cmp2",
+          "pinId": "2"
+        },
+        {
+          "componentId": "led_cmp3",
+          "pinId": "A"
+        }
+      ],
+      "kind": "signal",
+      "nameSource": "auto"
+    },
+    {
+      "id": "led_net3",
+      "name": "GND",
+      "pins": [
+        {
+          "componentId": "led_cmp1",
+          "pinId": "2"
+        },
+        {
+          "componentId": "led_cmp3",
+          "pinId": "K"
+        }
+      ],
+      "kind": "ground",
+      "nameSource": "power"
+    }
+  ],
+  "wires": [],
+  "schematic": {
+    "schemaVersion": "1.0.0",
+    "id": "led_sch1",
+    "sheets": [
+      {
+        "id": "led_sheet1",
+        "name": "Sayfa 1",
+        "width": 297,
+        "height": 210,
+        "symbols": [
+          {
+            "id": "led_sym1",
+            "componentId": "led_cmp1",
+            "symbolId": "screw_terminal_2",
+            "unit": 0,
+            "x": 40,
+            "y": 60,
+            "rotation": 0,
+            "mirror": false
+          },
+          {
+            "id": "led_sym2",
+            "componentId": "led_cmp2",
+            "symbolId": "resistor",
+            "unit": 0,
+            "x": 85,
+            "y": 60,
+            "rotation": 0,
+            "mirror": false
+          },
+          {
+            "id": "led_sym3",
+            "componentId": "led_cmp3",
+            "symbolId": "led",
+            "unit": 0,
+            "x": 115,
+            "y": 60,
+            "rotation": 0,
+            "mirror": false
+          }
+        ],
+        "wires": [
+          {
+            "id": "led_wire1",
+            "start": {
+              "kind": "pin",
+              "componentId": "led_cmp1",
+              "pinId": "1"
+            },
+            "points": [],
+            "end": {
+              "kind": "junction",
+              "junctionId": "led_junction1"
+            }
+          },
+          {
+            "id": "led_wire2",
+            "start": {
+              "kind": "pin",
+              "componentId": "led_cmp2",
+              "pinId": "2"
+            },
+            "points": [],
+            "end": {
+              "kind": "pin",
+              "componentId": "led_cmp3",
+              "pinId": "A"
+            }
+          },
+          {
+            "id": "led_wire3",
+            "start": {
+              "kind": "junction",
+              "junctionId": "led_junction1"
+            },
+            "points": [],
+            "end": {
+              "kind": "pin",
+              "componentId": "led_cmp2",
+              "pinId": "1"
+            }
+          },
+          {
+            "id": "led_wire4",
+            "start": {
+              "kind": "junction",
+              "junctionId": "led_junction1"
+            },
+            "points": [],
+            "end": {
+              "kind": "port",
+              "portId": "led_port1"
+            }
+          },
+          {
+            "id": "led_wire5",
+            "start": {
+              "kind": "pin",
+              "componentId": "led_cmp3",
+              "pinId": "K"
+            },
+            "points": [
+              {
+                "x": 130,
+                "y": 60
+              }
+            ],
+            "end": {
+              "kind": "port",
+              "portId": "led_port2"
+            }
+          },
+          {
+            "id": "led_wire6",
+            "start": {
+              "kind": "pin",
+              "componentId": "led_cmp1",
+              "pinId": "2"
+            },
+            "points": [
+              {
+                "x": 57.5,
+                "y": 62.5
+              }
+            ],
+            "end": {
+              "kind": "port",
+              "portId": "led_port3"
+            }
+          }
+        ],
+        "junctions": [
+          {
+            "id": "led_junction1",
+            "x": 62.5,
+            "y": 60
+          }
+        ],
+        "labels": [],
+        "powerPorts": [
+          {
+            "id": "led_port1",
+            "netName": "+5V",
+            "style": "supply",
+            "x": 62.5,
+            "y": 52.5,
+            "rotation": 0
+          },
+          {
+            "id": "led_port2",
+            "netName": "GND",
+            "style": "ground",
+            "x": 130,
+            "y": 67.5,
+            "rotation": 0
+          },
+          {
+            "id": "led_port3",
+            "netName": "GND",
+            "style": "ground",
+            "x": 57.5,
+            "y": 70,
+            "rotation": 0
+          }
+        ],
+        "texts": [
+          {
+            "id": "led_text1",
+            "text": "I = (5 V - 2 V) / 330 Ω ≈ 9 mA",
+            "x": 75,
+            "y": 40,
+            "size": 2.5,
+            "rotation": 0
+          }
+        ],
+        "noConnects": []
+      }
+    ],
+    "settings": {
+      "gridSize": 2.5,
+      "snapToGrid": true,
+      "showGrid": true
+    }
+  },
+  "pcb": {
+    "schemaVersion": "1.0.0",
+    "id": "led_pcb1",
+    "board": {
+      "outline": [
+        {
+          "x": 0,
+          "y": 0
+        },
+        {
+          "x": 36,
+          "y": 0
+        },
+        {
+          "x": 36,
+          "y": 22
+        },
+        {
+          "x": 0,
+          "y": 22
+        }
+      ],
+      "cutouts": [],
+      "thickness": 1.6
+    },
+    "stackup": {
+      "copperLayers": [
+        "top_copper",
+        "bottom_copper"
+      ],
+      "copperThickness": 0.035
+    },
+    "rules": {
+      "minTrackWidth": 0.2,
+      "minClearance": 0.2,
+      "minViaDiameter": 0.6,
+      "minViaDrill": 0.3,
+      "minAnnularRing": 0.13,
+      "minHoleDiameter": 0.3,
+      "minCopperToEdge": 0.3,
+      "minHoleToHole": 0.5,
+      "defaultTrackWidth": 0.4,
+      "defaultViaDiameter": 0.8,
+      "defaultViaDrill": 0.4
+    },
+    "footprints": [
+      {
+        "id": "led_fp1",
+        "componentId": "led_cmp1",
+        "footprintId": "screw_terminal_1x02_p5.08",
+        "x": 7.62,
+        "y": 11.43,
+        "rotation": 270,
+        "side": "top"
+      },
+      {
+        "id": "led_fp2",
+        "componentId": "led_cmp2",
+        "footprintId": "r_axial_p10.16",
+        "x": 20.32,
+        "y": 6.35,
+        "rotation": 0,
+        "side": "top"
+      },
+      {
+        "id": "led_fp3",
+        "componentId": "led_cmp3",
+        "footprintId": "led_5mm",
+        "x": 29.21,
+        "y": 15.24,
+        "rotation": 0,
+        "side": "top"
+      }
+    ],
+    "tracks": [
+      {
+        "id": "led_trk1",
+        "netId": "led_net1",
+        "layer": "top_copper",
+        "width": 0.4,
+        "x1": 8.89,
+        "y1": 7.62,
+        "x2": 13.208,
+        "y2": 7.62
+      },
+      {
+        "id": "led_trk2",
+        "netId": "led_net1",
+        "layer": "top_copper",
+        "width": 0.4,
+        "x1": 13.208,
+        "y1": 7.62,
+        "x2": 14.478,
+        "y2": 6.35
+      },
+      {
+        "id": "led_trk3",
+        "netId": "led_net2",
+        "layer": "top_copper",
+        "width": 0.4,
+        "x1": 25.4,
+        "y1": 7.112,
+        "x2": 30.48,
+        "y2": 12.192
+      },
+      {
+        "id": "led_trk4",
+        "netId": "led_net2",
+        "layer": "top_copper",
+        "width": 0.4,
+        "x1": 30.48,
+        "y1": 12.192,
+        "x2": 30.48,
+        "y2": 14.478
+      },
+      {
+        "id": "led_trk5",
+        "netId": "led_net3",
+        "layer": "bottom_copper",
+        "width": 0.4,
+        "x1": 8.89,
+        "y1": 14.224,
+        "x2": 26.924,
+        "y2": 14.224
+      },
+      {
+        "id": "led_trk6",
+        "netId": "led_net3",
+        "layer": "bottom_copper",
+        "width": 0.4,
+        "x1": 26.924,
+        "y1": 14.224,
+        "x2": 27.178,
+        "y2": 14.478
+      }
+    ],
+    "vias": [],
+    "zones": [],
+    "holes": [
+      {
+        "id": "led_hole1",
+        "x": 32.5,
+        "y": 3.5,
+        "diameter": 2.2,
+        "plated": false,
+        "padDiameter": 0
+      }
+    ],
+    "texts": [
+      {
+        "id": "led_ptext1",
+        "layer": "top_silk",
+        "text": "LED",
+        "x": 14,
+        "y": 19.5,
+        "size": 1.2,
+        "rotation": 0
+      }
+    ],
+    "graphics": []
+  },
+  "settings": {
+    "language": "tr",
+    "units": "mm"
+  },
+  "revision": 0
+}
+

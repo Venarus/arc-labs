@@ -1,0 +1,402 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:notreda:contract:1.0.0:component-definition",
+  "title": "NOTREDA ComponentDefinition",
+  "$ref": "#/$defs/ComponentDefinition",
+  "$defs": {
+    "Id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_][A-Za-z0-9_.-]{0,127}$",
+      "description": "Stable identifier."
+    },
+    "Vec3": {
+      "type": "object",
+      "properties": {
+        "x": {
+          "type": "number",
+          "minimum": -1000000,
+          "maximum": 1000000
+        },
+        "y": {
+          "type": "number",
+          "minimum": -1000000,
+          "maximum": 1000000
+        },
+        "z": {
+          "type": "number",
+          "minimum": -1000000,
+          "maximum": 1000000
+        }
+      },
+      "required": [
+        "x",
+        "y",
+        "z"
+      ],
+      "additionalProperties": false
+    },
+    "Extensions": {
+      "type": "object",
+      "description": "Module-owned JSON data keyed by owner namespace.",
+      "propertyNames": {
+        "type": "string",
+        "pattern": "^[@A-Za-z0-9_][A-Za-z0-9_./@-]{0,127}$"
+      }
+    },
+    "LocalizedText": {
+      "type": "object",
+      "properties": {
+        "tr": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2000
+        },
+        "en": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 2000
+        }
+      },
+      "required": [
+        "tr"
+      ],
+      "propertyNames": {
+        "type": "string",
+        "pattern": "^[a-z]{2}(-[A-Z]{2})?$"
+      },
+      "additionalProperties": {
+        "type": "string",
+        "minLength": 0,
+        "maxLength": 2000
+      }
+    },
+    "ParameterValue": {
+      "type": [
+        "number",
+        "string",
+        "boolean"
+      ]
+    },
+    "PinDefinition": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/Id"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "number": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 16
+        },
+        "electricalType": {
+          "enum": [
+            "passive",
+            "input",
+            "output",
+            "bidirectional",
+            "power-in",
+            "power-out",
+            "ground",
+            "open-collector",
+            "open-emitter",
+            "tri-state",
+            "analog",
+            "no-connect"
+          ]
+        },
+        "position": {
+          "$ref": "#/$defs/Vec3"
+        },
+        "direction": {
+          "$ref": "#/$defs/Vec3"
+        },
+        "description": {
+          "$ref": "#/$defs/LocalizedText"
+        },
+        "limits": {
+          "type": "object",
+          "properties": {
+            "maxVoltage": {
+              "type": "number"
+            },
+            "maxCurrent": {
+              "type": "number"
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "electricalType",
+        "position"
+      ],
+      "additionalProperties": false
+    },
+    "ParameterDefinition": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/Id"
+        },
+        "name": {
+          "$ref": "#/$defs/LocalizedText"
+        },
+        "kind": {
+          "enum": [
+            "number",
+            "integer",
+            "boolean",
+            "string",
+            "enum"
+          ]
+        },
+        "unit": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 16
+        },
+        "default": {
+          "$ref": "#/$defs/ParameterValue"
+        },
+        "min": {
+          "type": "number"
+        },
+        "max": {
+          "type": "number"
+        },
+        "options": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "value": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 64
+              },
+              "label": {
+                "$ref": "#/$defs/LocalizedText"
+              }
+            },
+            "required": [
+              "value",
+              "label"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 0,
+          "maxItems": 256
+        },
+        "description": {
+          "$ref": "#/$defs/LocalizedText"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "kind",
+        "default"
+      ],
+      "additionalProperties": false
+    },
+    "ComponentAssets": {
+      "type": "object",
+      "description": "Relative, portable asset paths.",
+      "properties": {
+        "model": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_][A-Za-z0-9_.-]*(/[A-Za-z0-9_][A-Za-z0-9_.-]*)*$",
+          "maxLength": 260
+        },
+        "thumbnail": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_][A-Za-z0-9_.-]*(/[A-Za-z0-9_][A-Za-z0-9_.-]*)*$",
+          "maxLength": 260
+        },
+        "symbol": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_][A-Za-z0-9_.-]*(/[A-Za-z0-9_][A-Za-z0-9_.-]*)*$",
+          "maxLength": 260
+        },
+        "footprint": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_][A-Za-z0-9_.-]*(/[A-Za-z0-9_][A-Za-z0-9_.-]*)*$",
+          "maxLength": 260
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "ComponentDefinition": {
+      "type": "object",
+      "properties": {
+        "schemaVersion": {
+          "const": "1.0.0"
+        },
+        "id": {
+          "$ref": "#/$defs/Id"
+        },
+        "version": {
+          "type": "string",
+          "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+(-[0-9A-Za-z.-]+)?(\\+[0-9A-Za-z.-]+)?$"
+        },
+        "name": {
+          "$ref": "#/$defs/LocalizedText"
+        },
+        "description": {
+          "$ref": "#/$defs/LocalizedText"
+        },
+        "category": {
+          "enum": [
+            "basic",
+            "resistors",
+            "capacitors",
+            "diodes",
+            "transistors",
+            "integrated-circuits",
+            "microcontrollers",
+            "sensors",
+            "motors",
+            "displays",
+            "power-sources",
+            "breadboards",
+            "wires",
+            "instruments"
+          ]
+        },
+        "tags": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 48
+          },
+          "minItems": 0,
+          "maxItems": 64
+        },
+        "manufacturer": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 120
+        },
+        "partNumber": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 120
+        },
+        "referencePrefix": {
+          "type": "string",
+          "pattern": "^[A-Z]{1,4}$"
+        },
+        "pins": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/PinDefinition"
+          },
+          "minItems": 0,
+          "maxItems": 8192
+        },
+        "internalConnections": {
+          "type": "array",
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/Id"
+            },
+            "minItems": 2,
+            "maxItems": 8192
+          },
+          "minItems": 0,
+          "maxItems": 8192
+        },
+        "parameters": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ParameterDefinition"
+          },
+          "minItems": 0,
+          "maxItems": 256
+        },
+        "dimensions": {
+          "type": "object",
+          "properties": {
+            "width": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1000000
+            },
+            "height": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1000000
+            },
+            "depth": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1000000
+            }
+          },
+          "required": [
+            "width",
+            "height",
+            "depth"
+          ],
+          "additionalProperties": false
+        },
+        "assets": {
+          "$ref": "#/$defs/ComponentAssets"
+        },
+        "simulation": {
+          "type": "object",
+          "properties": {
+            "model": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 120
+            },
+            "parameterMap": {
+              "type": "object",
+              "propertyNames": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9_][A-Za-z0-9_.-]{0,127}$"
+              },
+              "additionalProperties": {
+                "type": "string",
+                "minLength": 0,
+                "maxLength": 120
+              }
+            }
+          },
+          "required": [
+            "model"
+          ],
+          "additionalProperties": false
+        },
+        "extensions": {
+          "$ref": "#/$defs/Extensions"
+        }
+      },
+      "required": [
+        "schemaVersion",
+        "id",
+        "version",
+        "name",
+        "category",
+        "referencePrefix",
+        "pins",
+        "parameters",
+        "dimensions",
+        "assets"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

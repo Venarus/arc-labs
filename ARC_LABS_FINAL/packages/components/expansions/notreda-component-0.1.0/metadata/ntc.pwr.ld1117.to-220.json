@@ -1,0 +1,431 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "ntc.pwr.ld1117.to-220",
+ "typeNumber": 2531,
+ "category": "power",
+ "classification": {
+  "contractCategory": "integrated-circuits",
+  "group": {
+   "id": "linear-regulators",
+   "names": {
+    "tr": "Doğrusal Regülatörler",
+    "en": "Linear Regulators"
+   }
+  }
+ },
+ "names": {
+  "tr": "LD1117 düşük düşümlü (LDO) gerilim regülatörü, TO-220",
+  "en": "LD1117 low-dropout voltage regulator, TO-220"
+ },
+ "description": {
+  "tr": "LD1117 düşük düşümlü (LDO) gerilim regülatörü, TO-220. Kılıf/yapı: 3 bacaklı TO-220 güç kılıfı, metal soğutma sekmeli. Başlıca değerler: Çıkış akımı (en çok) 0,8 A; Giriş gerilimi (en çok) 15 V; Çıkış gerilimi 3,3 V (LD1117V33).",
+  "en": "LD1117 low-dropout voltage regulator, TO-220. Package: TO-220. Key values: Output current (max) 0,8 A; Input voltage (max) 15 V; Output voltage 3,3 V."
+ },
+ "keywords": [
+  "ld1117",
+  "ld1117v33",
+  "to-220",
+  "stmicroelectronics",
+  "linear regulator",
+  "doğrusal regülatörler",
+  "ld1117v12",
+  "ld1117v18",
+  "ld1117v25",
+  "ld1117v50"
+ ],
+ "referenceDesignatorPrefix": "U",
+ "variant": {
+  "package": "TO-220",
+  "manufacturer": "STMicroelectronics",
+  "partNumber": "LD1117V33"
+ },
+ "mounting": {
+  "type": "tht",
+  "breadboardCompatible": true,
+  "pinPitchMm": 2.54,
+  "rowSpacingMm": null,
+  "placement": {
+   "hosts": [
+    "breadboard",
+    "pcb"
+   ],
+   "snap": "breadboard-grid",
+   "rotationStepDeg": 90,
+   "straddlesCentreChannel": false,
+   "insertion": "downward-plugs",
+   "notesTr": null
+  }
+ },
+ "physical": {
+  "units": "mm",
+  "frame": "right-handed, +Y up, seating plane Y = 0",
+  "boundingBox": {
+   "min": [
+    -5.0,
+    -3.0,
+    -2.62
+   ],
+   "max": [
+    5.0,
+    19.6,
+    1.92
+   ]
+  },
+  "size": {
+   "x": 10.0,
+   "y": 22.6,
+   "z": 4.54
+  },
+  "nominalBody": {
+   "length": 10.0,
+   "width": 4.5,
+   "height": 15.6
+  },
+  "dimensionSource": "nominal değerler; kaynak: JEDEC TO-220AB",
+  "dimensionVerification": "nominal-generic"
+ },
+ "pins": [
+  {
+   "id": "p1",
+   "number": "1",
+   "name": "GND/ADJ",
+   "displayName": {
+    "tr": "GND/ADJ",
+    "en": "GND/ADJ"
+   },
+   "electricalType": "ground",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_000_1",
+     "position": [
+      -2.54,
+      0.0,
+      0.0
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "tht-lead",
+     "contact": {
+      "shape": "flat",
+      "sizeMm": [
+       0.8,
+       0.5
+      ],
+      "lengthMm": 3.0
+     },
+     "anchorOffsetMm": [
+      0.0,
+      3.0,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2",
+   "number": "2",
+   "name": "OUTPUT",
+   "displayName": {
+    "tr": "OUTPUT",
+    "en": "OUTPUT"
+   },
+   "electricalType": "power-out",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_001_2",
+     "position": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "tht-lead",
+     "contact": {
+      "shape": "flat",
+      "sizeMm": [
+       0.8,
+       0.5
+      ],
+      "lengthMm": 3.0
+     },
+     "anchorOffsetMm": [
+      0.0,
+      3.0,
+      0.0
+     ]
+    },
+    {
+     "id": "tab",
+     "node": "ANCHOR_003_TAB",
+     "position": [
+      0.0,
+      16.8,
+      -2.6
+     ],
+     "direction": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "connector": "mounting-tab",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p3",
+   "number": "3",
+   "name": "INPUT",
+   "displayName": {
+    "tr": "INPUT",
+    "en": "INPUT"
+   },
+   "electricalType": "power-in",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_002_3",
+     "position": [
+      2.54,
+      0.0,
+      0.0
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "tht-lead",
+     "contact": {
+      "shape": "flat",
+      "sizeMm": [
+       0.8,
+       0.5
+      ],
+      "lengthMm": 3.0
+     },
+     "anchorOffsetMm": [
+      0.0,
+      3.0,
+      0.0
+     ]
+    }
+   ]
+  }
+ ],
+ "internalConnections": [],
+ "electrical": {
+  "parameters": [
+   {
+    "id": "iout_max",
+    "name": {
+     "tr": "Çıkış akımı (en çok)",
+     "en": "Output current (max)"
+    },
+    "unit": "A",
+    "unitSymbol": "A",
+    "valueType": "number",
+    "default": 0.8,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": null
+   },
+   {
+    "id": "vin_max",
+    "name": {
+     "tr": "Giriş gerilimi (en çok)",
+     "en": "Input voltage (max)"
+    },
+    "unit": "V",
+    "unitSymbol": "V",
+    "valueType": "number",
+    "default": 15.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": null
+   },
+   {
+    "id": "vout",
+    "name": {
+     "tr": "Çıkış gerilimi",
+     "en": "Output voltage"
+    },
+    "unit": "V",
+    "unitSymbol": "V",
+    "valueType": "number",
+    "default": 3.3,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": "LD1117V33"
+   }
+  ],
+  "simulation": {
+   "modelRef": null,
+   "deviceHint": "regulator",
+   "status": "not-available"
+  }
+ },
+ "schematic": {
+  "symbolRef": null,
+  "status": "generated-block"
+ },
+ "pcb": {
+  "footprintRef": "to220_vertical",
+  "kicadEquivalent": null,
+  "packageName": "TO-220",
+  "footprintVerified": true,
+  "status": "available"
+ },
+ "assets": {
+  "model": "models/ntc.pwr.ld1117.to-220.glb",
+  "thumbnail": "thumbnails/ntc.pwr.ld1117.to-220.webp",
+  "metadata": "metadata/ntc.pwr.ld1117.to-220.json",
+  "blendSource": ""
+ },
+ "materials": [
+  "pin_tin",
+  "epoxy_black",
+  "hole_dark",
+  "marking"
+ ],
+ "dynamicMaterials": [],
+ "interactiveParts": [],
+ "attachPoints": [],
+ "extensions": {
+  "source": {
+   "package": "notreda-labs-yeni-bilesenler-0.1.0-20261203",
+   "libraryVersion": "0.1.0",
+   "category": "power",
+   "subcategory": "linear_regulator",
+   "family": "LD1117",
+   "geometryId": "gaab6e78df5f78261",
+   "template": "to220",
+   "technicalVerification": "pending_review"
+  },
+  "variants": [
+   {
+    "part_number": "LD1117V12"
+   },
+   {
+    "part_number": "LD1117V18"
+   },
+   {
+    "part_number": "LD1117V25"
+   },
+   {
+    "part_number": "LD1117V33"
+   },
+   {
+    "part_number": "LD1117V50"
+   }
+  ],
+  "marking": [
+   "LD1117V33"
+  ]
+ },
+ "modelStats": {
+  "triangles": 207,
+  "vertices": 323,
+  "meshes": 1,
+  "nodes": 5,
+  "instancedNodes": 0,
+  "materials": 4,
+  "textures": 0,
+  "glbBytes": 13480,
+  "generationSeconds": 0,
+  "exportSeconds": 0,
+  "thumbnailSeconds": 0,
+  "usesGpuInstancing": false,
+  "glbDrawCalls": 4
+ },
+ "capabilities": {
+  "visualModel": "available",
+  "physicalMetadata": "validated",
+  "electricalPins": "requires-validation",
+  "simulationModel": "not-applicable",
+  "schematicSymbol": "not-available",
+  "pcbFootprint": "available"
+ },
+ "validation": {
+  "status": "validated",
+  "pinMappingSource": "requires-validation",
+  "checks": {
+   "sourceGeometryValidation": {
+    "ok": true,
+    "detail": "automatic geometry validation of the source package"
+   },
+   "anchorPositions": {
+    "ok": true,
+    "detail": "every pin anchor of the GLB within 0.02 mm of the metadata position"
+   },
+   "glbContainer": {
+    "ok": true
+   },
+   "noTextures": {
+    "ok": true
+   }
+  },
+  "validatedAt": "2026-12-02T23:43:25Z",
+  "validatorVersion": "import_expansion 1.0.0"
+ },
+ "notes": {
+  "tr": [
+   "Teknik veriler (pin adları, anma değerleri, ölçüler) atıf yapılan belgelere dayanılarak derlenmiştir; üretici belgesiyle karşılaştırılarak doğrulanmamıştır."
+  ]
+ },
+ "references": [
+  {
+   "title": "LD1117 datasheet",
+   "publisher": "STMicroelectronics",
+   "url": "https://www.st.com/resource/en/datasheet/ld1117.pdf",
+   "document": null,
+   "usedFor": [
+    "pinout",
+    "ratings",
+    "package"
+   ],
+   "verification": "engineering-knowledge",
+   "accessed": "2026-12-02",
+   "redistributed": false
+  }
+ ],
+ "provenance": {
+  "geometry": "Bu proje için üretilmiş özgün parametrik model (şablon: to220)",
+  "data": "Belirtilen üretici belgeleri ve standartlardan yapay zekâ destekli derleme",
+  "authoring": "ai_assisted",
+  "generator": "notreda_gen",
+  "sourcePackage": "notreda-labs-yeni-bilesenler-0.1.0-20261203",
+  "license": {
+   "model_3d": "Özgün geometri; üçüncü taraf CAD verisi kullanılmamıştır. Hak sahibi: proje sahibi.",
+   "metadata": "Olgusal teknik veriler; atıf yapılan belgeler yayıncılarına aittir.",
+   "generator": "GPL-3.0-or-later (Blender bpy betikleri)",
+   "trademarks": "Üretici adları ve parça numaraları yalnızca tanımlama amacıyla kullanılır."
+  },
+  "thirdPartyAssets": []
+ }
+}

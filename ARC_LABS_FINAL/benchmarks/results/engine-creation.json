@@ -1,0 +1,211 @@
+{
+  "measuredAt": "2026-12-12T09:35:42.163Z",
+  "machine": {
+    "cpu": "Intel(R) Core(TM) 7 240H",
+    "logicalCores": 16,
+    "memoryGB": 23.6,
+    "os": "Windows_NT 10.0.26300 x64",
+    "node": "v24.16.0"
+  },
+  "versions": [
+    "0.11.1",
+    "0.12.0"
+  ],
+  "circuit": "resistor ladder (\"dc-ladder\"), DC operating point",
+  "entries": [
+    {
+      "components": 10,
+      "repeatsPerProcess": 600,
+      "processesPerVersion": 12,
+      "versions": {
+        "0.11.1": {
+          "median": {
+            "createMs": 0.198,
+            "loadMs": 0.041,
+            "runMs": 0.102,
+            "totalMs": 0.353
+          },
+          "fastest": {
+            "createMs": 0.189,
+            "loadMs": 0.039,
+            "runMs": 0.096,
+            "totalMs": 0.335
+          },
+          "totalMsOfEveryProcess": [
+            0.354,
+            0.339,
+            0.338,
+            0.335,
+            0.35,
+            0.354,
+            0.371,
+            0.344,
+            0.354,
+            0.352,
+            0.353,
+            0.38
+          ]
+        },
+        "0.12.0": {
+          "median": {
+            "createMs": 0.389,
+            "loadMs": 0.042,
+            "runMs": 0.111,
+            "totalMs": 0.551
+          },
+          "fastest": {
+            "createMs": 0.378,
+            "loadMs": 0.041,
+            "runMs": 0.108,
+            "totalMs": 0.536
+          },
+          "totalMsOfEveryProcess": [
+            0.549,
+            0.558,
+            0.549,
+            0.555,
+            0.543,
+            0.566,
+            0.536,
+            0.543,
+            0.547,
+            0.553,
+            0.571,
+            0.58
+          ]
+        }
+      }
+    },
+    {
+      "components": 100,
+      "repeatsPerProcess": 400,
+      "processesPerVersion": 12,
+      "versions": {
+        "0.11.1": {
+          "median": {
+            "createMs": 0.229,
+            "loadMs": 0.324,
+            "runMs": 0.578,
+            "totalMs": 1.158
+          },
+          "fastest": {
+            "createMs": 0.214,
+            "loadMs": 0.31,
+            "runMs": 0.523,
+            "totalMs": 1.086
+          },
+          "totalMsOfEveryProcess": [
+            1.223,
+            1.102,
+            1.176,
+            1.144,
+            1.171,
+            1.136,
+            1.214,
+            1.188,
+            1.188,
+            1.086,
+            1.126,
+            1.111
+          ]
+        },
+        "0.12.0": {
+          "median": {
+            "createMs": 0.414,
+            "loadMs": 0.318,
+            "runMs": 0.59,
+            "totalMs": 1.355
+          },
+          "fastest": {
+            "createMs": 0.401,
+            "loadMs": 0.308,
+            "runMs": 0.537,
+            "totalMs": 1.28
+          },
+          "totalMsOfEveryProcess": [
+            1.31,
+            1.28,
+            1.377,
+            1.397,
+            1.334,
+            1.423,
+            1.366,
+            1.344,
+            1.366,
+            1.414,
+            1.292,
+            1.313
+          ]
+        }
+      }
+    },
+    {
+      "components": 1000,
+      "repeatsPerProcess": 60,
+      "processesPerVersion": 12,
+      "versions": {
+        "0.11.1": {
+          "median": {
+            "createMs": 0.299,
+            "loadMs": 3.27,
+            "runMs": 6.562,
+            "totalMs": 10.147
+          },
+          "fastest": {
+            "createMs": 0.277,
+            "loadMs": 3.176,
+            "runMs": 6.181,
+            "totalMs": 9.777
+          },
+          "totalMsOfEveryProcess": [
+            9.962,
+            9.909,
+            10.151,
+            10.466,
+            9.934,
+            9.777,
+            10.398,
+            9.982,
+            11.89,
+            10.335,
+            10.142,
+            10.533
+          ]
+        },
+        "0.12.0": {
+          "median": {
+            "createMs": 0.511,
+            "loadMs": 3.276,
+            "runMs": 7.154,
+            "totalMs": 11.002
+          },
+          "fastest": {
+            "createMs": 0.484,
+            "loadMs": 3.173,
+            "runMs": 6.41,
+            "totalMs": 10.195
+          },
+          "totalMsOfEveryProcess": [
+            11.056,
+            10.247,
+            11.17,
+            10.788,
+            10.555,
+            10.949,
+            11.496,
+            11.529,
+            10.195,
+            11.301,
+            10.779,
+            11.506
+          ]
+        }
+      }
+    }
+  ],
+  "notes": {
+    "phases": "createMs: createSimulationEngine(); loadMs: engine.loadProject(); runMs: engine.run(); totalMs: the three together",
+    "steadyState": "every process repeats the measurement repeatsPerProcess times and reports the median of the second half; \"median\" and \"fastest\" are taken over the processes",
+    "order": "the versions are measured in turns (one process each per round, the order changes from round to round), so that other work on the computer affects them alike"
+  }
+}

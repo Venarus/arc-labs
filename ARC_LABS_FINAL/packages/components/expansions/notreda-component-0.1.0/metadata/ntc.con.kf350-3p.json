@@ -1,0 +1,482 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "ntc.con.kf350-3p",
+ "typeNumber": 1274,
+ "category": "connector",
+ "classification": {
+  "contractCategory": "wires",
+  "group": {
+   "id": "terminal-blocks",
+   "names": {
+    "tr": "Klemensler",
+    "en": "Terminal Blocks"
+   }
+  }
+ },
+ "names": {
+  "tr": "KF350-3P vidalı kart klemensi (3,5 mm, 3 uçlu)",
+  "en": "KF350-3P PCB screw terminal block (3.5 mm, 3-way)"
+ },
+ "description": {
+  "tr": "KF350-3P vidalı kart klemensi (3,5 mm, 3 uçlu). Kılıf/yapı: Vidalı kart klemensi. Başlıca değerler: Bacak aralığı 3,5 mm; Kontak sayısı 3; Kontak akımı 8 A; Kontak gerilimi 300 V; Kablo kesiti (en çok) 1,5 mm².",
+  "en": "KF350-3P PCB screw terminal block (3.5 mm, 3-way). Package: Screw terminal 3.5 mm, 3-way. Key values: Pitch 3,5 mm; Contacts 3; Contact current 8 A; Contact voltage 300 V; Wire size (max) 1,5 mm²."
+ },
+ "keywords": [
+  "kf350-3p",
+  "screw terminal 3.5 mm, 3-way",
+  "çeşitli üreticiler",
+  "terminal block",
+  "klemensler"
+ ],
+ "referenceDesignatorPrefix": "J",
+ "variant": {
+  "package": "Screw terminal 3.5 mm, 3-way",
+  "manufacturer": "Çeşitli üreticiler",
+  "partNumber": "KF350-3P"
+ },
+ "mounting": {
+  "type": "tht",
+  "breadboardCompatible": false,
+  "pinPitchMm": 3.5,
+  "rowSpacingMm": null,
+  "placement": {
+   "hosts": [
+    "pcb"
+   ],
+   "snap": "none",
+   "rotationStepDeg": 90,
+   "straddlesCentreChannel": false,
+   "insertion": "downward-plugs",
+   "notesTr": null
+  }
+ },
+ "physical": {
+  "units": "mm",
+  "frame": "right-handed, +Y up, seating plane Y = 0",
+  "boundingBox": {
+   "min": [
+    -5.25,
+    -3.5,
+    -3.4
+   ],
+   "max": [
+    5.25,
+    8.57,
+    3.42
+   ]
+  },
+  "size": {
+   "x": 10.5,
+   "y": 12.07,
+   "z": 6.82
+  },
+  "nominalBody": {
+   "length": 10.5,
+   "width": 6.8,
+   "height": 8.5
+  },
+  "dimensionSource": "nominal değerler; kaynak: üretici belgesi",
+  "dimensionVerification": "nominal-generic"
+ },
+ "pins": [
+  {
+   "id": "p1",
+   "number": "1",
+   "name": "1",
+   "displayName": {
+    "tr": "1",
+    "en": "1"
+   },
+   "electricalType": "passive",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_000_1",
+     "position": [
+      -3.5,
+      0.0,
+      0.0
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "tht-lead",
+     "contact": {
+      "shape": "flat",
+      "sizeMm": [
+       0.8,
+       0.6
+      ],
+      "lengthMm": 3.5
+     },
+     "anchorOffsetMm": [
+      0.0,
+      3.5,
+      0.0
+     ]
+    },
+    {
+     "id": "mate",
+     "node": "MATE_001_1",
+     "position": [
+      -3.5,
+      1.6864,
+      3.42
+     ],
+     "direction": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "connector": "screw-terminal",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p2",
+   "number": "2",
+   "name": "2",
+   "displayName": {
+    "tr": "2",
+    "en": "2"
+   },
+   "electricalType": "passive",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_002_2",
+     "position": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "tht-lead",
+     "contact": {
+      "shape": "flat",
+      "sizeMm": [
+       0.8,
+       0.6
+      ],
+      "lengthMm": 3.5
+     },
+     "anchorOffsetMm": [
+      0.0,
+      3.5,
+      0.0
+     ]
+    },
+    {
+     "id": "mate",
+     "node": "MATE_003_2",
+     "position": [
+      0.0,
+      1.6864,
+      3.42
+     ],
+     "direction": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "connector": "screw-terminal",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p3",
+   "number": "3",
+   "name": "3",
+   "displayName": {
+    "tr": "3",
+    "en": "3"
+   },
+   "electricalType": "passive",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_004_3",
+     "position": [
+      3.5,
+      0.0,
+      0.0
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "tht-lead",
+     "contact": {
+      "shape": "flat",
+      "sizeMm": [
+       0.8,
+       0.6
+      ],
+      "lengthMm": 3.5
+     },
+     "anchorOffsetMm": [
+      0.0,
+      3.5,
+      0.0
+     ]
+    },
+    {
+     "id": "mate",
+     "node": "MATE_005_3",
+     "position": [
+      3.5,
+      1.6864,
+      3.42
+     ],
+     "direction": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "connector": "screw-terminal",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [],
+      "lengthMm": null
+     }
+    }
+   ]
+  }
+ ],
+ "internalConnections": [],
+ "electrical": {
+  "parameters": [
+   {
+    "id": "pitch",
+    "name": {
+     "tr": "Bacak aralığı",
+     "en": "Pitch"
+    },
+    "unit": "m",
+    "unitSymbol": "m",
+    "valueType": "number",
+    "default": 0.0035,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": null
+   },
+   {
+    "id": "contacts",
+    "name": {
+     "tr": "Kontak sayısı",
+     "en": "Contacts"
+    },
+    "unit": null,
+    "unitSymbol": "",
+    "valueType": "number",
+    "default": 3.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": null
+   },
+   {
+    "id": "i_contact",
+    "name": {
+     "tr": "Kontak akımı",
+     "en": "Contact current"
+    },
+    "unit": "A",
+    "unitSymbol": "A",
+    "valueType": "number",
+    "default": 8.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": null
+   },
+   {
+    "id": "v_contact",
+    "name": {
+     "tr": "Kontak gerilimi",
+     "en": "Contact voltage"
+    },
+    "unit": "V",
+    "unitSymbol": "V",
+    "valueType": "number",
+    "default": 300.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": null
+   },
+   {
+    "id": "wire_max",
+    "name": {
+     "tr": "Kablo kesiti (en çok)",
+     "en": "Wire size (max)"
+    },
+    "unit": "m^2",
+    "unitSymbol": "m²",
+    "valueType": "number",
+    "default": 1.5e-06,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": null
+   }
+  ],
+  "simulation": {
+   "modelRef": null,
+   "deviceHint": null,
+   "status": "not-available"
+  }
+ },
+ "schematic": {
+  "symbolRef": "conn_01x03",
+  "status": "available"
+ },
+ "pcb": {
+  "footprintRef": "ntc.fp.screw-terminal-3.5-mm.-3-way.d6be50ef",
+  "kicadEquivalent": null,
+  "packageName": "Screw terminal 3.5 mm, 3-way",
+  "footprintVerified": false,
+  "status": "available"
+ },
+ "assets": {
+  "model": "models/ntc.con.kf350-3p.glb",
+  "thumbnail": "thumbnails/ntc.con.kf350-3p.webp",
+  "metadata": "metadata/ntc.con.kf350-3p.json",
+  "blendSource": ""
+ },
+ "materials": [
+  "plastic_blue",
+  "metal_steel",
+  "metal_dark",
+  "hole_dark",
+  "pin_tin"
+ ],
+ "dynamicMaterials": [],
+ "interactiveParts": [],
+ "attachPoints": [],
+ "extensions": {
+  "source": {
+   "package": "notreda-labs-yeni-bilesenler-0.1.0-20261203",
+   "libraryVersion": "0.1.0",
+   "category": "connector",
+   "subcategory": "terminal_block",
+   "family": "KF350-3P",
+   "geometryId": "g6e0b1e7d34e046ea",
+   "template": "screw_terminal",
+   "technicalVerification": "pending_review"
+  }
+ },
+ "modelStats": {
+  "triangles": 198,
+  "vertices": 282,
+  "meshes": 1,
+  "nodes": 7,
+  "instancedNodes": 0,
+  "materials": 5,
+  "textures": 0,
+  "glbBytes": 13444,
+  "generationSeconds": 0,
+  "exportSeconds": 0,
+  "thumbnailSeconds": 0,
+  "usesGpuInstancing": false,
+  "glbDrawCalls": 5
+ },
+ "capabilities": {
+  "visualModel": "available",
+  "physicalMetadata": "validated",
+  "electricalPins": "requires-validation",
+  "simulationModel": "not-applicable",
+  "schematicSymbol": "available",
+  "pcbFootprint": "available"
+ },
+ "validation": {
+  "status": "validated",
+  "pinMappingSource": "requires-validation",
+  "checks": {
+   "sourceGeometryValidation": {
+    "ok": true,
+    "detail": "automatic geometry validation of the source package"
+   },
+   "anchorPositions": {
+    "ok": true,
+    "detail": "every pin anchor of the GLB within 0.02 mm of the metadata position"
+   },
+   "glbContainer": {
+    "ok": true
+   },
+   "noTextures": {
+    "ok": true
+   }
+  },
+  "validatedAt": "2026-12-02T23:41:12Z",
+  "validatorVersion": "import_expansion 1.0.0"
+ },
+ "notes": {
+  "tr": [
+   "Teknik veriler (pin adları, anma değerleri, ölçüler) atıf yapılan belgelere dayanılarak derlenmiştir; üretici belgesiyle karşılaştırılarak doğrulanmamıştır."
+  ]
+ },
+ "references": [
+  {
+   "title": "KF350 series PCB terminal block data sheet",
+   "publisher": "Çeşitli üreticiler",
+   "url": null,
+   "document": null,
+   "usedFor": [
+    "pinout",
+    "ratings",
+    "package"
+   ],
+   "verification": "engineering-knowledge",
+   "accessed": "",
+   "redistributed": false
+  }
+ ],
+ "provenance": {
+  "geometry": "Bu proje için üretilmiş özgün parametrik model (şablon: screw_terminal)",
+  "data": "Belirtilen üretici belgeleri ve standartlardan yapay zekâ destekli derleme",
+  "authoring": "ai_assisted",
+  "generator": "notreda_gen",
+  "sourcePackage": "notreda-labs-yeni-bilesenler-0.1.0-20261203",
+  "license": {
+   "model_3d": "Özgün geometri; üçüncü taraf CAD verisi kullanılmamıştır. Hak sahibi: proje sahibi.",
+   "metadata": "Olgusal teknik veriler; atıf yapılan belgeler yayıncılarına aittir.",
+   "generator": "GPL-3.0-or-later (Blender bpy betikleri)",
+   "trademarks": "Üretici adları ve parça numaraları yalnızca tanımlama amacıyla kullanılır."
+  },
+  "thirdPartyAssets": []
+ }
+}

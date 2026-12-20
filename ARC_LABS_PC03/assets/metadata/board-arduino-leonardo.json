@@ -1,0 +1,1866 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "board-arduino-leonardo",
+ "typeNumber": 49,
+ "category": "development-board",
+ "names": {
+  "tr": "Arduino Leonardo",
+  "en": "Arduino Leonardo"
+ },
+ "description": {
+  "tr": "Dahili USB'li ATmega32U4 tabanlı geliştirme kartı; Uno ile aynı kart ölçüsü ve başlık düzeni, Micro-B USB. I2C hatları D2 (SDA) ve D3 (SCL) üzerindedir; SPI yalnızca ICSP başlığındadır."
+ },
+ "keywords": [
+  "geliştirme kartı",
+  "mikrodenetleyici",
+  "board",
+  "arduino",
+  "leonardo",
+  "atmega32u4"
+ ],
+ "referenceDesignatorPrefix": "A",
+ "variant": {
+  "manufacturer": "Arduino",
+  "partNumber": "A000057",
+  "package": "Geliştirme kartı",
+  "revision": "Rev3 (kart dosyası Leonardo_Rev3d, başlıklı)"
+ },
+ "mounting": {
+  "type": "board",
+  "breadboardCompatible": false,
+  "pinPitchMm": null,
+  "rowSpacingMm": null,
+  "placement": {
+   "hosts": [
+    "workbench"
+   ],
+   "snap": "free",
+   "rotationStepDeg": 90,
+   "straddlesCentreChannel": false,
+   "notesTr": "Çalışma yüzeyine serbestçe yerleştirilir; dişi başlıklara erkek atlama kabloları takılır."
+  }
+ },
+ "physical": {
+  "units": "mm",
+  "frame": "right-handed, +Y up, seating plane Y = 0",
+  "boundingBox": {
+   "min": [
+    -36.09,
+    0.2,
+    -26.67
+   ],
+   "max": [
+    34.29,
+    15.2,
+    26.67
+   ]
+  },
+  "size": {
+   "x": 70.38,
+   "y": 15.0,
+   "z": 53.34
+  },
+  "nominalBody": {
+   "pcb": [
+    68.58,
+    53.34,
+    1.6
+   ],
+   "officialSize": [
+    68.6,
+    53.3
+   ],
+   "mountingHoleDiameter": 3.2,
+   "mountingHoles": [
+    [
+     13.97,
+     2.54
+    ],
+    [
+     15.24,
+     50.8
+    ],
+    [
+     66.04,
+     7.62
+    ],
+    [
+     66.04,
+     35.56
+    ]
+   ],
+   "headerHeight": 8.5,
+   "usbOverhang": 0.84,
+   "dcJackOverhang": 1.8
+  },
+  "dimensionSource": "reference-design",
+  "dimensionVerification": "datasheet-read"
+ },
+ "pins": [
+  {
+   "id": "d0",
+   "number": "D0",
+   "name": "D0",
+   "electricalType": "bidirectional",
+   "displayName": {
+    "tr": "D0 (RX)",
+    "en": "D0 (RX)"
+   },
+   "functions": [
+    "RX"
+   ],
+   "connectionPoints": [
+    {
+     "id": "header",
+     "node": "CP__d0__header",
+     "position": [
+      29.21,
+      11.7,
+      -24.13
+     ],
+     "direction": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "connector": "header-socket-2.54",
+     "contact": {
+      "shape": "square",
+      "sizeMm": [
+       1.0
+      ],
+      "lengthMm": 6.0
+     }
+    }
+   ]
+  },
+  {
+   "id": "d1",
+   "number": "D1",
+   "name": "D1",
+   "electricalType": "bidirectional",
+   "displayName": {
+    "tr": "D1 (TX)",
+    "en": "D1 (TX)"
+   },
+   "functions": [
+    "TX"
+   ],
+   "connectionPoints": [
+    {
+     "id": "header",
+     "node": "CP__d1__header",
+     "position": [
+      26.67,
+      11.7,
+      -24.13
+     ],
+     "direction": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "connector": "header-socket-2.54",
+     "contact": {
+      "shape": "square",
+      "sizeMm": [
+       1.0
+      ],
+      "lengthMm": 6.0
+     }
+    }
+   ]
+  },
+  {
+   "id": "d2",
+   "number": "D2",
+   "name": "D2",
+   "electricalType": "bidirectional",
+   "displayName": {
+    "tr": "D2 (SDA)",
+    "en": "D2 (SDA)"
+   },
+   "functions": [
+    "SDA"
+   ],
+   "connectionPoints": [
+    {
+     "id": "sda",
+     "node": "CP__d2__sda",
+     "position": [
+      -12.954,
+      11.7,
+      -24.13
+     ],
+     "direction": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "connector": "header-socket-2.54",
+     "contact": {
+      "shape": "square",
+      "sizeMm": [
+       1.0
+      ],
+      "lengthMm": 6.0
+     }
+    },
+    {
+     "id": "header",
+     "node": "CP__d2__header",
+     "position": [
+      24.13,
+      11.7,
+      -24.13
+     ],
+     "direction": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "connector": "header-socket-2.54",
+     "contact": {
+      "shape": "square",
+      "sizeMm": [
+       1.0
+      ],
+      "lengthMm": 6.0
+     }
+    }
+   ]
+  },
+  {
+   "id": "d3",
+   "number": "D3",
+   "name": "D3",
+   "electricalType": "bidirectional",
+   "displayName": {
+    "tr": "D3 (SCL, PWM)",
+    "en": "D3 (SCL, PWM)"
+   },
+   "functions": [
+    "SCL",
+    "PWM"
+   ],
+   "connectionPoints": [
+    {
+     "id": "scl",
+     "node": "CP__d3__scl",
+     "position": [
+      -15.494,
+      11.7,
+      -24.13
+     ],
+     "direction": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "connector": "header-socket-2.54",
+     "contact": {
+      "shape": "square",
+      "sizeMm": [
+       1.0
+      ],
+      "lengthMm": 6.0
+     }
+    },
+    {
+     "id": "header",
+     "node": "CP__d3__header",
+     "position": [
+      21.59,
+      11.7,
+      -24.13
+     ],
+     "direction": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "connector": "header-socket-2.54",
+     "contact": {
+      "shape": "square",
+      "sizeMm": [
+       1.0
+      ],
+      "lengthMm": 6.0
+     }
+    }
+   ]
+  },
+  {
+   "id": "d4",
+   "number": "D4",
+   "name": "D4",
+   "electricalType": "bidirectional",
+   "displayName": {
+    "tr": "D4 (A6)",
+    "en": "D4 (A6)"
+   },
+   "functions": [
+    "A6"
+   ],
+   "connectionPoints": [
+    {
+     "id": "header",
+     "node": "CP__d4__header",
+     "position": [
+      19.05,
+      11.7,
+      -24.13
+     ],
+     "direction": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "connector": "header-socket-2.54",
+     "contact": {
+      "shape": "square",
+      "sizeMm": [
+       1.0
+      ],
+      "lengthMm": 6.0
+     }
+    }
+   ]
+  },
+  {
+   "id": "d5",
+   "number": "D5",
+   "name": "D5",
+   "electricalType": "bidirectional",
+   "displayName": {
+    "tr": "D5 (PWM)",
+    "en": "D5 (PWM)"
+   },
+   "functions": [
+    "PWM"
+   ],
+   "connectionPoints": [
+    {
+     "id": "header",
+     "node": "CP__d5__header",
+     "position": [
+      16.51,
+      11.7,
+      -24.13
+     ],
+     "direction": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "connector": "header-socket-2.54",
+     "contact": {
+      "shape": "square",
+      "sizeMm": [
+       1.0
+      ],
+      "lengthMm": 6.0
+     }
+    }
+   ]
+  },
+  {
+   "id": "d6",
+   "number": "D6",
+   "name": "D6",
+   "electricalType": "bidirectional",
+   "displayName": {
+    "tr": "D6 (PWM, A7)",
+    "en": "D6 (PWM, A7)"
+   },
+   "functions": [
+    "PWM",
+    "A7"
+   ],
+   "connectionPoints": [
+    {
+     "id": "header",
+     "node": "CP__d6__header",
+     "position": [
+      13.97,
+      11.7,
+      -24.13
+     ],
+     "direction": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "connector": "header-socket-2.54",
+     "contact": {
+      "shape": "square",
+      "sizeMm": [
+       1.0
+      ],
+      "lengthMm": 6.0
+     }
+    }
+   ]
+  },
+  {
+   "id": "d7",
+   "number": "D7",
+   "name": "D7",
+   "electricalType": "bidirectional",
+   "displayName": {
+    "tr": "D7",
+    "en": "D7"
+   },
+   "connectionPoints": [
+    {
+     "id": "header",
+     "node": "CP__d7__header",
+     "position": [
+      11.43,
+      11.7,
+      -24.13
+     ],
+     "direction": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "connector": "header-socket-2.54",
+     "contact": {
+      "shape": "square",
+      "sizeMm": [
+       1.0
+      ],
+      "lengthMm": 6.0
+     }
+    }
+   ]
+  },
+  {
+   "id": "d8",
+   "number": "D8",
+   "name": "D8",
+   "electricalType": "bidirectional",
+   "displayName": {
+    "tr": "D8 (A8)",
+    "en": "D8 (A8)"
+   },
+   "functions": [
+    "A8"
+   ],
+   "connectionPoints": [
+    {
+     "id": "header",
+     "node": "CP__d8__header",
+     "position": [
+      7.366,
+      11.7,
+      -24.13
+     ],
+     "direction": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "connector": "header-socket-2.54",
+     "contact": {
+      "shape": "square",
+      "sizeMm": [
+       1.0
+      ],
+      "lengthMm": 6.0
+     }
+    }
+   ]
+  },
+  {
+   "id": "d9",
+   "number": "D9",
+   "name": "D9",
+   "electricalType": "bidirectional",
+   "displayName": {
+    "tr": "D9 (PWM, A9)",
+    "en": "D9 (PWM, A9)"
+   },
+   "functions": [
+    "PWM",
+    "A9"
+   ],
+   "connectionPoints": [
+    {
+     "id": "header",
+     "node": "CP__d9__header",
+     "position": [
+      4.826,
+      11.7,
+      -24.13
+     ],
+     "direction": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "connector": "header-socket-2.54",
+     "contact": {
+      "shape": "square",
+      "sizeMm": [
+       1.0
+      ],
+      "lengthMm": 6.0
+     }
+    }
+   ]
+  },
+  {
+   "id": "d10",
+   "number": "D10",
+   "name": "D10",
+   "electricalType": "bidirectional",
+   "displayName": {
+    "tr": "D10 (PWM, A10)",
+    "en": "D10 (PWM, A10)"
+   },
+   "functions": [
+    "PWM",
+    "A10"
+   ],
+   "connectionPoints": [
+    {
+     "id": "header",
+     "node": "CP__d10__header",
+     "position": [
+      2.286,
+      11.7,
+      -24.13
+     ],
+     "direction": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "connector": "header-socket-2.54",
+     "contact": {
+      "shape": "square",
+      "sizeMm": [
+       1.0
+      ],
+      "lengthMm": 6.0
+     }
+    }
+   ]
+  },
+  {
+   "id": "d11",
+   "number": "D11",
+   "name": "D11",
+   "electricalType": "bidirectional",
+   "displayName": {
+    "tr": "D11 (PWM)",
+    "en": "D11 (PWM)"
+   },
+   "functions": [
+    "PWM"
+   ],
+   "connectionPoints": [
+    {
+     "id": "header",
+     "node": "CP__d11__header",
+     "position": [
+      -0.254,
+      11.7,
+      -24.13
+     ],
+     "direction": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "connector": "header-socket-2.54",
+     "contact": {
+      "shape": "square",
+      "sizeMm": [
+       1.0
+      ],
+      "lengthMm": 6.0
+     }
+    }
+   ]
+  },
+  {
+   "id": "d12",
+   "number": "D12",
+   "name": "D12",
+   "electricalType": "bidirectional",
+   "displayName": {
+    "tr": "D12 (A11)",
+    "en": "D12 (A11)"
+   },
+   "functions": [
+    "A11"
+   ],
+   "connectionPoints": [
+    {
+     "id": "header",
+     "node": "CP__d12__header",
+     "position": [
+      -2.794,
+      11.7,
+      -24.13
+     ],
+     "direction": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "connector": "header-socket-2.54",
+     "contact": {
+      "shape": "square",
+      "sizeMm": [
+       1.0
+      ],
+      "lengthMm": 6.0
+     }
+    }
+   ]
+  },
+  {
+   "id": "d13",
+   "number": "D13",
+   "name": "D13",
+   "electricalType": "bidirectional",
+   "displayName": {
+    "tr": "D13 (PWM, LED)",
+    "en": "D13 (PWM, LED)"
+   },
+   "functions": [
+    "PWM",
+    "LED"
+   ],
+   "connectionPoints": [
+    {
+     "id": "header",
+     "node": "CP__d13__header",
+     "position": [
+      -5.334,
+      11.7,
+      -24.13
+     ],
+     "direction": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "connector": "header-socket-2.54",
+     "contact": {
+      "shape": "square",
+      "sizeMm": [
+       1.0
+      ],
+      "lengthMm": 6.0
+     }
+    }
+   ]
+  },
+  {
+   "id": "a0",
+   "number": "A0",
+   "name": "A0",
+   "electricalType": "bidirectional",
+   "displayName": {
+    "tr": "A0 (ADC7)",
+    "en": "A0 (ADC7)"
+   },
+   "functions": [
+    "ADC7"
+   ],
+   "connectionPoints": [
+    {
+     "id": "header",
+     "node": "CP__a0__header",
+     "position": [
+      16.51,
+      11.7,
+      24.13
+     ],
+     "direction": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "connector": "header-socket-2.54",
+     "contact": {
+      "shape": "square",
+      "sizeMm": [
+       1.0
+      ],
+      "lengthMm": 6.0
+     }
+    }
+   ]
+  },
+  {
+   "id": "a1",
+   "number": "A1",
+   "name": "A1",
+   "electricalType": "bidirectional",
+   "displayName": {
+    "tr": "A1 (ADC6)",
+    "en": "A1 (ADC6)"
+   },
+   "functions": [
+    "ADC6"
+   ],
+   "connectionPoints": [
+    {
+     "id": "header",
+     "node": "CP__a1__header",
+     "position": [
+      19.05,
+      11.7,
+      24.13
+     ],
+     "direction": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "connector": "header-socket-2.54",
+     "contact": {
+      "shape": "square",
+      "sizeMm": [
+       1.0
+      ],
+      "lengthMm": 6.0
+     }
+    }
+   ]
+  },
+  {
+   "id": "a2",
+   "number": "A2",
+   "name": "A2",
+   "electricalType": "bidirectional",
+   "displayName": {
+    "tr": "A2 (ADC5)",
+    "en": "A2 (ADC5)"
+   },
+   "functions": [
+    "ADC5"
+   ],
+   "connectionPoints": [
+    {
+     "id": "header",
+     "node": "CP__a2__header",
+     "position": [
+      21.59,
+      11.7,
+      24.13
+     ],
+     "direction": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "connector": "header-socket-2.54",
+     "contact": {
+      "shape": "square",
+      "sizeMm": [
+       1.0
+      ],
+      "lengthMm": 6.0
+     }
+    }
+   ]
+  },
+  {
+   "id": "a3",
+   "number": "A3",
+   "name": "A3",
+   "electricalType": "bidirectional",
+   "displayName": {
+    "tr": "A3 (ADC4)",
+    "en": "A3 (ADC4)"
+   },
+   "functions": [
+    "ADC4"
+   ],
+   "connectionPoints": [
+    {
+     "id": "header",
+     "node": "CP__a3__header",
+     "position": [
+      24.13,
+      11.7,
+      24.13
+     ],
+     "direction": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "connector": "header-socket-2.54",
+     "contact": {
+      "shape": "square",
+      "sizeMm": [
+       1.0
+      ],
+      "lengthMm": 6.0
+     }
+    }
+   ]
+  },
+  {
+   "id": "a4",
+   "number": "A4",
+   "name": "A4",
+   "electricalType": "bidirectional",
+   "displayName": {
+    "tr": "A4 (ADC1)",
+    "en": "A4 (ADC1)"
+   },
+   "functions": [
+    "ADC1"
+   ],
+   "connectionPoints": [
+    {
+     "id": "header",
+     "node": "CP__a4__header",
+     "position": [
+      26.67,
+      11.7,
+      24.13
+     ],
+     "direction": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "connector": "header-socket-2.54",
+     "contact": {
+      "shape": "square",
+      "sizeMm": [
+       1.0
+      ],
+      "lengthMm": 6.0
+     }
+    }
+   ]
+  },
+  {
+   "id": "a5",
+   "number": "A5",
+   "name": "A5",
+   "electricalType": "bidirectional",
+   "displayName": {
+    "tr": "A5 (ADC0)",
+    "en": "A5 (ADC0)"
+   },
+   "functions": [
+    "ADC0"
+   ],
+   "connectionPoints": [
+    {
+     "id": "header",
+     "node": "CP__a5__header",
+     "position": [
+      29.21,
+      11.7,
+      24.13
+     ],
+     "direction": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "connector": "header-socket-2.54",
+     "contact": {
+      "shape": "square",
+      "sizeMm": [
+       1.0
+      ],
+      "lengthMm": 6.0
+     }
+    }
+   ]
+  },
+  {
+   "id": "miso",
+   "number": "MISO",
+   "name": "MISO",
+   "electricalType": "bidirectional",
+   "displayName": {
+    "tr": "MISO (yalnızca ICSP başlığında)",
+    "en": "MISO (CIPO, PB3)"
+   },
+   "functions": [
+    "CIPO",
+    "PB3"
+   ],
+   "connectionPoints": [
+    {
+     "id": "icsp_1",
+     "node": "CP__miso__icsp_1",
+     "position": [
+      29.337,
+      5.74,
+      -3.81
+     ],
+     "direction": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "connector": "header-pin-0.64",
+     "contact": {
+      "shape": "square",
+      "sizeMm": [
+       0.64
+      ],
+      "lengthMm": 6.1
+     }
+    }
+   ]
+  },
+  {
+   "id": "sck",
+   "number": "SCK",
+   "name": "SCK",
+   "electricalType": "bidirectional",
+   "displayName": {
+    "tr": "SCK (yalnızca ICSP başlığında)",
+    "en": "SCK (PB1)"
+   },
+   "functions": [
+    "PB1"
+   ],
+   "connectionPoints": [
+    {
+     "id": "icsp_3",
+     "node": "CP__sck__icsp_3",
+     "position": [
+      29.337,
+      5.74,
+      -1.27
+     ],
+     "direction": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "connector": "header-pin-0.64",
+     "contact": {
+      "shape": "square",
+      "sizeMm": [
+       0.64
+      ],
+      "lengthMm": 6.1
+     }
+    }
+   ]
+  },
+  {
+   "id": "mosi",
+   "number": "MOSI",
+   "name": "MOSI",
+   "electricalType": "bidirectional",
+   "displayName": {
+    "tr": "MOSI (yalnızca ICSP başlığında)",
+    "en": "MOSI (COPI, PB2)"
+   },
+   "functions": [
+    "COPI",
+    "PB2"
+   ],
+   "connectionPoints": [
+    {
+     "id": "icsp_4",
+     "node": "CP__mosi__icsp_4",
+     "position": [
+      31.877,
+      5.74,
+      -1.27
+     ],
+     "direction": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "connector": "header-pin-0.64",
+     "contact": {
+      "shape": "square",
+      "sizeMm": [
+       0.64
+      ],
+      "lengthMm": 6.1
+     }
+    }
+   ]
+  },
+  {
+   "id": "vin",
+   "number": "VIN",
+   "name": "VIN",
+   "electricalType": "power-in",
+   "displayName": {
+    "tr": "Harici giriş gerilimi (VIN)",
+    "en": "External input voltage (VIN)"
+   },
+   "connectionPoints": [
+    {
+     "id": "header",
+     "node": "CP__vin__header",
+     "position": [
+      11.43,
+      11.7,
+      24.13
+     ],
+     "direction": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "connector": "header-socket-2.54",
+     "contact": {
+      "shape": "square",
+      "sizeMm": [
+       1.0
+      ],
+      "lengthMm": 6.0
+     }
+    }
+   ]
+  },
+  {
+   "id": "5v",
+   "number": "5V",
+   "name": "5V",
+   "electricalType": "power-out",
+   "displayName": {
+    "tr": "5 V hattı",
+    "en": "5 V rail"
+   },
+   "connectionPoints": [
+    {
+     "id": "header",
+     "node": "CP__5v__header",
+     "position": [
+      3.81,
+      11.7,
+      24.13
+     ],
+     "direction": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "connector": "header-socket-2.54",
+     "contact": {
+      "shape": "square",
+      "sizeMm": [
+       1.0
+      ],
+      "lengthMm": 6.0
+     }
+    },
+    {
+     "id": "icsp_2",
+     "node": "CP__5v__icsp_2",
+     "position": [
+      31.877,
+      5.74,
+      -3.81
+     ],
+     "direction": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "connector": "header-pin-0.64",
+     "contact": {
+      "shape": "square",
+      "sizeMm": [
+       0.64
+      ],
+      "lengthMm": 6.1
+     }
+    }
+   ]
+  },
+  {
+   "id": "3v3",
+   "number": "3V3",
+   "name": "3.3V",
+   "electricalType": "power-out",
+   "displayName": {
+    "tr": "3,3 V hattı",
+    "en": "3.3 V rail"
+   },
+   "connectionPoints": [
+    {
+     "id": "header",
+     "node": "CP__3v3__header",
+     "position": [
+      1.27,
+      11.7,
+      24.13
+     ],
+     "direction": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "connector": "header-socket-2.54",
+     "contact": {
+      "shape": "square",
+      "sizeMm": [
+       1.0
+      ],
+      "lengthMm": 6.0
+     }
+    }
+   ]
+  },
+  {
+   "id": "gnd",
+   "number": "GND",
+   "name": "GND",
+   "electricalType": "ground",
+   "displayName": {
+    "tr": "Toprak (GND)",
+    "en": "Ground"
+   },
+   "connectionPoints": [
+    {
+     "id": "digital",
+     "node": "CP__gnd__digital",
+     "position": [
+      -7.874,
+      11.7,
+      -24.13
+     ],
+     "direction": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "connector": "header-socket-2.54",
+     "contact": {
+      "shape": "square",
+      "sizeMm": [
+       1.0
+      ],
+      "lengthMm": 6.0
+     }
+    },
+    {
+     "id": "power1",
+     "node": "CP__gnd__power1",
+     "position": [
+      6.35,
+      11.7,
+      24.13
+     ],
+     "direction": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "connector": "header-socket-2.54",
+     "contact": {
+      "shape": "square",
+      "sizeMm": [
+       1.0
+      ],
+      "lengthMm": 6.0
+     }
+    },
+    {
+     "id": "power2",
+     "node": "CP__gnd__power2",
+     "position": [
+      8.89,
+      11.7,
+      24.13
+     ],
+     "direction": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "connector": "header-socket-2.54",
+     "contact": {
+      "shape": "square",
+      "sizeMm": [
+       1.0
+      ],
+      "lengthMm": 6.0
+     }
+    },
+    {
+     "id": "icsp_6",
+     "node": "CP__gnd__icsp_6",
+     "position": [
+      31.877,
+      5.74,
+      1.27
+     ],
+     "direction": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "connector": "header-pin-0.64",
+     "contact": {
+      "shape": "square",
+      "sizeMm": [
+       0.64
+      ],
+      "lengthMm": 6.1
+     }
+    }
+   ]
+  },
+  {
+   "id": "reset",
+   "number": "RESET",
+   "name": "RESET",
+   "electricalType": "input",
+   "displayName": {
+    "tr": "Sıfırlama (aktif düşük)",
+    "en": "Reset (active low)"
+   },
+   "connectionPoints": [
+    {
+     "id": "header",
+     "node": "CP__reset__header",
+     "position": [
+      -1.27,
+      11.7,
+      24.13
+     ],
+     "direction": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "connector": "header-socket-2.54",
+     "contact": {
+      "shape": "square",
+      "sizeMm": [
+       1.0
+      ],
+      "lengthMm": 6.0
+     }
+    },
+    {
+     "id": "icsp_5",
+     "node": "CP__reset__icsp_5",
+     "position": [
+      29.337,
+      5.74,
+      1.27
+     ],
+     "direction": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "connector": "header-pin-0.64",
+     "contact": {
+      "shape": "square",
+      "sizeMm": [
+       0.64
+      ],
+      "lengthMm": 6.1
+     }
+    }
+   ]
+  },
+  {
+   "id": "aref",
+   "number": "AREF",
+   "name": "AREF",
+   "electricalType": "analog-in",
+   "displayName": {
+    "tr": "Analog referans",
+    "en": "Analog reference"
+   },
+   "connectionPoints": [
+    {
+     "id": "header",
+     "node": "CP__aref__header",
+     "position": [
+      -10.414,
+      11.7,
+      -24.13
+     ],
+     "direction": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "connector": "header-socket-2.54",
+     "contact": {
+      "shape": "square",
+      "sizeMm": [
+       1.0
+      ],
+      "lengthMm": 6.0
+     }
+    }
+   ]
+  },
+  {
+   "id": "ioref",
+   "number": "IOREF",
+   "name": "IOREF",
+   "electricalType": "power-out",
+   "displayName": {
+    "tr": "G/Ç referans gerilimi",
+    "en": "I/O reference voltage"
+   },
+   "connectionPoints": [
+    {
+     "id": "header",
+     "node": "CP__ioref__header",
+     "position": [
+      -3.81,
+      11.7,
+      24.13
+     ],
+     "direction": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "connector": "header-socket-2.54",
+     "contact": {
+      "shape": "square",
+      "sizeMm": [
+       1.0
+      ],
+      "lengthMm": 6.0
+     }
+    }
+   ]
+  },
+  {
+   "id": "nc",
+   "number": "NC",
+   "name": "NC",
+   "electricalType": "no-connect",
+   "displayName": {
+    "tr": "Bağlantısız başlık pini",
+    "en": "Unconnected header pin"
+   },
+   "connectionPoints": [
+    {
+     "id": "header",
+     "node": "CP__nc__header",
+     "position": [
+      -6.35,
+      11.7,
+      24.13
+     ],
+     "direction": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "connector": "header-socket-2.54",
+     "contact": {
+      "shape": "square",
+      "sizeMm": [
+       1.0
+      ],
+      "lengthMm": 6.0
+     }
+    }
+   ]
+  }
+ ],
+ "internalConnections": [
+  [
+   "ioref",
+   "5v"
+  ]
+ ],
+ "electrical": {
+  "parameters": [
+   {
+    "id": "usbPowered",
+    "name": {
+     "tr": "USB'den besleniyor",
+     "en": "Powered from USB"
+    },
+    "unit": null,
+    "unitSymbol": "",
+    "valueType": "boolean",
+    "default": true,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "configurable",
+    "source": "generic-default",
+    "editable": true,
+    "noteTr": null
+   },
+   {
+    "id": "inputVoltage",
+    "name": {
+     "tr": "VIN giriş gerilimi",
+     "en": "VIN input voltage"
+    },
+    "unit": "V",
+    "unitSymbol": "V",
+    "valueType": "number",
+    "default": 9.0,
+    "min": 6.0,
+    "max": 20.0,
+    "options": null,
+    "kind": "configurable",
+    "source": "generic-default",
+    "editable": true,
+    "noteTr": null
+   },
+   {
+    "id": "inputVoltageRecommendedMin",
+    "name": {
+     "tr": "Önerilen en düşük VIN",
+     "en": "Recommended minimum VIN"
+    },
+    "unit": "V",
+    "unitSymbol": "V",
+    "valueType": "number",
+    "default": 7.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "rating",
+    "source": "manufacturer-spec",
+    "editable": false,
+    "noteTr": null
+   },
+   {
+    "id": "inputVoltageRecommendedMax",
+    "name": {
+     "tr": "Önerilen en yüksek VIN",
+     "en": "Recommended maximum VIN"
+    },
+    "unit": "V",
+    "unitSymbol": "V",
+    "valueType": "number",
+    "default": 12.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "rating",
+    "source": "manufacturer-spec",
+    "editable": false,
+    "noteTr": null
+   },
+   {
+    "id": "logicLevel",
+    "name": {
+     "tr": "Lojik seviye",
+     "en": "Logic level"
+    },
+    "unit": "V",
+    "unitSymbol": "V",
+    "valueType": "number",
+    "default": 5.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "manufacturer-spec",
+    "editable": false,
+    "noteTr": null
+   },
+   {
+    "id": "clockFrequency",
+    "name": {
+     "tr": "Saat frekansı",
+     "en": "Clock frequency"
+    },
+    "unit": "Hz",
+    "unitSymbol": "Hz",
+    "valueType": "number",
+    "default": 16000000.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "manufacturer-spec",
+    "editable": false,
+    "noteTr": null
+   },
+   {
+    "id": "flashSize",
+    "name": {
+     "tr": "Program belleği (bayt)",
+     "en": "Flash memory (bytes)"
+    },
+    "unit": "count",
+    "unitSymbol": "",
+    "valueType": "number",
+    "default": 32768,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "manufacturer-spec",
+    "editable": false,
+    "noteTr": null
+   },
+   {
+    "id": "ioPinCurrent",
+    "name": {
+     "tr": "G/Ç pini başına önerilen akım",
+     "en": "Recommended current per I/O pin"
+    },
+    "unit": "A",
+    "unitSymbol": "A",
+    "valueType": "number",
+    "default": 0.02,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "rating",
+    "source": "manufacturer-spec",
+    "editable": false,
+    "noteTr": null
+   }
+  ],
+  "simulation": {
+   "modelRef": "notreda.sim.mcu.atmega32u4",
+   "deviceHint": "A000057",
+   "status": "reference-only"
+  }
+ },
+ "schematic": {
+  "symbolRef": "notreda.sym.board.arduino-leonardo",
+  "status": "reference-only"
+ },
+ "pcb": {
+  "footprintRef": null,
+  "kicadEquivalent": null,
+  "packageName": "Geliştirme kartı",
+  "footprintVerified": false,
+  "status": "not-applicable"
+ },
+ "assets": {
+  "model": "assets/models/board-arduino-leonardo.glb",
+  "thumbnail": "assets/thumbnails/board-arduino-leonardo.png",
+  "metadata": "assets/metadata/board-arduino-leonardo.json",
+  "blendSource": "blender/source/board-arduino-leonardo.blend"
+ },
+ "materials": [
+  "NL_ceramic_mlcc",
+  "NL_coat_tantalum",
+  "NL_dyn_led_power",
+  "NL_dyn_led_user",
+  "NL_epoxy_black",
+  "NL_ferrite",
+  "NL_ink_black",
+  "NL_ink_laser",
+  "NL_metal_gold",
+  "NL_metal_steel",
+  "NL_metal_tin",
+  "NL_pcb_fr4_edge",
+  "NL_pcb_pad_gold",
+  "NL_pcb_teal",
+  "NL_plastic_black",
+  "NL_plastic_dark_grey",
+  "NL_plastic_red",
+  "NL_rubber_black",
+  "NL_silk_white",
+  "NL_solder"
+ ],
+ "dynamicMaterials": [
+  {
+   "material": "NL_dyn_led_power",
+   "role": "indicator-led",
+   "parameter": null
+  },
+  {
+   "material": "NL_dyn_led_user",
+   "role": "indicator-led",
+   "parameter": null
+  }
+ ],
+ "interactiveParts": [
+  {
+   "node": "PART__button_reset",
+   "kind": "push",
+   "axis": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "pivot": [
+    -27.94,
+    4.8,
+    -22.73
+   ],
+   "limits": [
+    0.0,
+    0.2
+   ],
+   "parameter": "resetPressed",
+   "noteTr": "Mikrodenetleyiciyi sıfırlar (RESET hattını toprağa çeker)."
+  }
+ ],
+ "attachPoints": [
+  {
+   "id": "usb",
+   "node": "ATTACH__usb",
+   "kind": "usb-micro-b-receptacle",
+   "position": [
+    -35.13,
+    4.55,
+    -11.43
+   ],
+   "direction": [
+    -1.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "dc_jack",
+   "node": "ATTACH__dc_jack",
+   "kind": "dc-barrel-5.5x2.1-receptacle",
+   "position": [
+    -36.09,
+    9.7,
+    18.87
+   ],
+   "direction": [
+    -1.0,
+    0.0,
+    0.0
+   ]
+  }
+ ],
+ "extensions": {
+  "indicators": [
+   {
+    "node": "PART__led_on",
+    "name": "on",
+    "role": "power",
+    "pin": "5v",
+    "colour": "green",
+    "activeLow": false,
+    "driver": null,
+    "activityOf": null
+   },
+   {
+    "node": "PART__led_l",
+    "name": "l",
+    "role": "pin-state",
+    "pin": "d13",
+    "colour": "amber",
+    "activeLow": false,
+    "driver": null,
+    "activityOf": null
+   },
+   {
+    "node": "PART__led_tx",
+    "name": "tx",
+    "role": "serial-tx",
+    "pin": null,
+    "colour": "amber",
+    "activeLow": true,
+    "driver": "mcu",
+    "activityOf": null
+   },
+   {
+    "node": "PART__led_rx",
+    "name": "rx",
+    "role": "serial-rx",
+    "pin": null,
+    "colour": "amber",
+    "activeLow": true,
+    "driver": "mcu",
+    "activityOf": null
+   }
+  ],
+  "board": {
+   "mcu": "ATmega32U4 (TQFP-44)",
+   "usbBridge": "native USB",
+   "pcbMm": [
+    68.58,
+    53.34,
+    1.6
+   ],
+   "boardFile": "Leonardo_Rev3d",
+   "icspHeader": "ICSP header exposed as connection points icsp_1..icsp_6 (1 MISO/CIPO, 2 +5V, 3 SCK, 4 MOSI/COPI, 5 RESET, 6 GND); numbering and orientation read from the official pinout document"
+  }
+ },
+ "modelStats": {
+  "triangles": 4888,
+  "vertices": 4534,
+  "meshes": 6,
+  "nodes": 47,
+  "instancedNodes": 0,
+  "materials": 20,
+  "textures": 0,
+  "glbBytes": 239220,
+  "generationSeconds": 0.5368,
+  "exportSeconds": 0.1174,
+  "thumbnailSeconds": 2.9244,
+  "usesGpuInstancing": false,
+  "glbVertices": 7508,
+  "glbDrawCalls": 26,
+  "worstAnchorDistanceMm": 0.522
+ },
+ "capabilities": {
+  "visualModel": "available",
+  "physicalMetadata": "validated",
+  "electricalPins": "validated",
+  "simulationModel": "reference-only",
+  "schematicSymbol": "reference-only",
+  "pcbFootprint": "not-applicable"
+ },
+ "validation": {
+  "status": "validated",
+  "pinMappingSource": "datasheet-read",
+  "checks": {
+   "requiredFields": {
+    "ok": true
+   },
+   "schemaVersion": {
+    "ok": true
+   },
+   "assetPathsPortable": {
+    "ok": true
+   },
+   "assetFilesExist": {
+    "ok": true
+   },
+   "thumbnail": {
+    "ok": true
+   },
+   "thumbnailMetadataFree": {
+    "ok": true
+   },
+   "blendSource": {
+    "ok": true
+   },
+   "pinDefinitions": {
+    "ok": true
+   },
+   "internalConnections": {
+    "ok": true
+   },
+   "electricalParameters": {
+    "ok": true
+   },
+   "materialsKnown": {
+    "ok": true
+   },
+   "glbContainer": {
+    "ok": true
+   },
+   "rootNode": {
+    "ok": true,
+    "detail": "scene roots: ['NL_ROOT__board-arduino-leonardo']"
+   },
+   "noTextures": {
+    "ok": true
+   },
+   "materialsMatch": {
+    "ok": true
+   },
+   "triangleCount": {
+    "ok": true
+   },
+   "unitScaleMetres": {
+    "ok": true,
+    "detail": "largest dimension 70.380 mm"
+   },
+   "boundingBox": {
+    "ok": true
+   },
+   "anchorPositions": {
+    "ok": true
+   },
+   "interactiveAndAttachNodes": {
+    "ok": true
+   },
+   "anchorGeometry": {
+    "ok": true
+   }
+  },
+  "validatedAt": "2026-12-02T13:18:27Z",
+  "validatorVersion": "1.0.0"
+ },
+ "notes": {
+  "tr": [
+   "Başlıklardaki fiziksel pin sırası ve pin işlevleri (PWM, I2C, LED) resmi pinout belgesinden; kart çevresi, montaj delikleri, her başlık pedinin konumu ve bağlı olduğu ağ (IOREF–5V bağlantısı dahil) resmi kart dosyasından okunarak doğrulanmıştır.",
+   "ICSP başlığının altı pini (1 MISO, 2 +5V, 3 SCK, 4 MOSI, 5 RESET, 6 GND) ilgili ağların icsp_1…icsp_6 bağlantı noktalarıdır; numaralandırma, yön ve ped konumları resmi pinout belgesinden ve resmi kart dosyasından okunmuştur.",
+   "SDA ve SCL başlık pinleri D2 ve D3 ile aynı ağdadır.",
+   "SPI hatları (MISO, SCK, MOSI) kart başlıklarına çıkarılmamıştır; yalnızca ICSP başlığının 1, 3 ve 4 numaralı pinlerinden erişilir.",
+   "TX ve RX LED'leri +5 V ile mikrodenetleyicinin TXLED/RXLED uçları arasındadır (uç LOW iken yanar) ve USB veri trafiğinde aygıt yazılımı tarafından yakılır; bu uçlar başlıklara çıkarılmamıştır.",
+   "Kart çevresi, montaj delikleri, başlık pedleri, konnektörler ve çizilen bütün parçaların konumları Arduino'nun ürün sayfasında yayımladığı resmi kart dosyasından (EAGLE .brd) okunmuştur; parça gövdeleri kılıf ölçülerine göre sadeleştirilmiş özgün geometridir."
+  ]
+ },
+ "references": [
+  {
+   "title": "Arduino Leonardo pinout (Pinout-Leonardo_latest.pdf, 30/06/2021)",
+   "publisher": "Arduino",
+   "url": "https://content.arduino.cc/assets/Pinout-Leonardo_latest.pdf",
+   "document": null,
+   "usedFor": [
+    "header-order",
+    "pin-functions",
+    "icsp-numbering"
+   ],
+   "verification": "datasheet-read",
+   "accessed": "2026-12-02",
+   "redistributed": false
+  },
+  {
+   "title": "Arduino Leonardo documentation and tech specs (A000057)",
+   "publisher": "Arduino",
+   "url": "https://docs.arduino.cc/hardware/leonardo/",
+   "document": null,
+   "usedFor": [
+    "dimensions",
+    "connector-type",
+    "header-layout"
+   ],
+   "verification": "web-crosscheck",
+   "accessed": "2026-12-02",
+   "redistributed": false
+  },
+  {
+   "title": "Arduino Leonardo board file Leonardo_Rev3d.brd (A000057 CAD files)",
+   "publisher": "Arduino",
+   "url": "https://docs.arduino.cc/hardware/leonardo/",
+   "document": null,
+   "usedFor": [
+    "dimensions",
+    "outline",
+    "mounting-holes",
+    "header-positions",
+    "connector-positions",
+    "part-placement",
+    "pin-nets"
+   ],
+   "verification": "datasheet-read",
+   "accessed": "2026-12-02",
+   "redistributed": false
+  }
+ ],
+ "provenance": {
+  "geometry": "original-procedural",
+  "generator": "nlgen 1.0.0",
+  "template": "dev_boards.arduino_leonardo",
+  "blenderVersion": "5.3.0",
+  "generatedAt": "2026-12-02T13:13:49Z",
+  "thirdPartyAssets": [],
+  "license": "unassigned - pending NOTREDA Labs licensing decision"
+ }
+}

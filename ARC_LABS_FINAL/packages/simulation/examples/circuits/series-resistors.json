@@ -1,0 +1,209 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "series-resistors",
+  "title": "Seri direnç devresi",
+  "description": "12 V kaynak ve seri 1 kΩ + 2 kΩ + 3 kΩ. Eşdeğer direnç R1 + R2 + R3.",
+  "category": "dc",
+  "project": {
+    "schemaVersion": "1.0.0",
+    "id": "ex-series-resistors",
+    "name": "Seri direnç devresi",
+    "revision": 1,
+    "components": [
+      {
+        "id": "V1",
+        "definitionId": "dc-voltage-source",
+        "reference": "V1",
+        "parameters": {
+          "voltage": 12
+        }
+      },
+      {
+        "id": "R1",
+        "definitionId": "resistor",
+        "reference": "R1",
+        "parameters": {
+          "resistance": 1000
+        }
+      },
+      {
+        "id": "R2",
+        "definitionId": "resistor",
+        "reference": "R2",
+        "parameters": {
+          "resistance": 2000
+        }
+      },
+      {
+        "id": "R3",
+        "definitionId": "resistor",
+        "reference": "R3",
+        "parameters": {
+          "resistance": 3000
+        }
+      },
+      {
+        "id": "GND",
+        "definitionId": "ground",
+        "reference": "GND",
+        "parameters": {}
+      }
+    ],
+    "nets": [
+      {
+        "id": "n1",
+        "pins": [
+          {
+            "componentId": "V1",
+            "pinId": "pos"
+          },
+          {
+            "componentId": "R1",
+            "pinId": "a"
+          }
+        ]
+      },
+      {
+        "id": "n2",
+        "pins": [
+          {
+            "componentId": "R1",
+            "pinId": "b"
+          },
+          {
+            "componentId": "R2",
+            "pinId": "a"
+          }
+        ]
+      },
+      {
+        "id": "n3",
+        "pins": [
+          {
+            "componentId": "R2",
+            "pinId": "b"
+          },
+          {
+            "componentId": "R3",
+            "pinId": "a"
+          }
+        ]
+      },
+      {
+        "id": "gnd",
+        "pins": [
+          {
+            "componentId": "GND",
+            "pinId": "gnd"
+          },
+          {
+            "componentId": "V1",
+            "pinId": "neg"
+          },
+          {
+            "componentId": "R3",
+            "pinId": "b"
+          }
+        ],
+        "role": "ground"
+      }
+    ],
+    "wires": [],
+    "schematic": null,
+    "pcb": null,
+    "settings": {}
+  },
+  "request": {
+    "schemaVersion": "1.0.0",
+    "analysis": {
+      "type": "dc"
+    }
+  },
+  "expected": [
+    {
+      "name": "Devre akımı",
+      "unit": "A",
+      "value": 0.002,
+      "source": "I = V/(R1+R2+R3)",
+      "tolerance": 1e-9,
+      "toleranceKind": "relative"
+    },
+    {
+      "name": "n2 düğüm gerilimi",
+      "unit": "V",
+      "value": 10,
+      "source": "V·(R2+R3)/(R1+R2+R3)",
+      "tolerance": 1e-9,
+      "toleranceKind": "relative"
+    },
+    {
+      "name": "n3 düğüm gerilimi",
+      "unit": "V",
+      "value": 6,
+      "source": "V·R3/(R1+R2+R3)",
+      "tolerance": 1e-9,
+      "toleranceKind": "relative"
+    },
+    {
+      "name": "Kaynağın gördüğü eşdeğer direnç",
+      "unit": "Ω",
+      "value": 6000,
+      "source": "R1 + R2 + R3",
+      "tolerance": 1e-9,
+      "toleranceKind": "relative"
+    }
+  ],
+  "actual": {
+    "status": "completed",
+    "analysis": "dc",
+    "simulationTime": 0,
+    "checks": [
+      {
+        "name": "Devre akımı",
+        "value": 0.002,
+        "absoluteError": 0,
+        "relativeError": 0,
+        "passed": true
+      },
+      {
+        "name": "n2 düğüm gerilimi",
+        "value": 10,
+        "absoluteError": 0,
+        "relativeError": 0,
+        "passed": true
+      },
+      {
+        "name": "n3 düğüm gerilimi",
+        "value": 6,
+        "absoluteError": 0,
+        "relativeError": 0,
+        "passed": true
+      },
+      {
+        "name": "Kaynağın gördüğü eşdeğer direnç",
+        "value": 6000,
+        "absoluteError": 0,
+        "relativeError": 0,
+        "passed": true
+      }
+    ],
+    "convergence": {
+      "converged": true,
+      "method": "linear",
+      "solver": "dense",
+      "unknowns": 4,
+      "iterations": 2,
+      "acceptedSteps": null,
+      "rejectedSteps": null
+    },
+    "diagnostics": []
+  },
+  "validation": {
+    "status": "doğrulandı",
+    "passedChecks": 4,
+    "totalChecks": 4
+  },
+  "limitations": [
+    "İdeal kaynak ve dirençler."
+  ]
+}

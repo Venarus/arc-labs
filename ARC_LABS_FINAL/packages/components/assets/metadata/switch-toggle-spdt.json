@@ -1,0 +1,420 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "switch-toggle-spdt",
+ "typeNumber": 82,
+ "category": "switch-relay",
+ "names": {
+  "tr": "SPDT Mandallı Anahtar (Toggle)",
+  "en": "SPDT Toggle Switch"
+ },
+ "description": {
+  "tr": "Tek kutuplu çift konumlu minyatür mandallı anahtar. Gövde 13,2 × 7,9 mm, uç aralığı 4,7 mm, M6 dişli burç; orta uç ortak uçtur."
+ },
+ "keywords": [
+  "anahtar",
+  "toggle",
+  "mandallı",
+  "spdt",
+  "şalter"
+ ],
+ "referenceDesignatorPrefix": "SW",
+ "variant": {
+  "manufacturer": "generic",
+  "partNumber": "MTS-102",
+  "package": "Minyatür toggle, lehim kulaklı"
+ },
+ "mounting": {
+  "type": "panel",
+  "breadboardCompatible": false,
+  "pinPitchMm": null,
+  "rowSpacingMm": null,
+  "placement": {
+   "hosts": [
+    "panel",
+    "workbench"
+   ],
+   "snap": "free",
+   "rotationStepDeg": 0,
+   "straddlesCentreChannel": false,
+   "notesTr": "6 mm panel deliğine burç somunuyla bağlanır; uçlara kablo lehimlenir."
+  }
+ },
+ "physical": {
+  "units": "mm",
+  "frame": "right-handed, +Y up, seating plane Y = 0",
+  "boundingBox": {
+   "min": [
+    -6.65,
+    -4.0,
+    -4.0
+   ],
+   "max": [
+    6.65,
+    27.7577,
+    4.0
+   ]
+  },
+  "size": {
+   "x": 13.3,
+   "y": 31.7577,
+   "z": 8.0
+  },
+  "nominalBody": {
+   "length": 13.2,
+   "width": 7.9,
+   "height": 9.4,
+   "terminalPitch": 4.7,
+   "bushing": "M6 x 0.75"
+  },
+  "dimensionSource": "manufacturer-datasheet",
+  "dimensionVerification": "web-crosscheck"
+ },
+ "pins": [
+  {
+   "id": "p1",
+   "number": "1",
+   "name": "1",
+   "electricalType": "passive",
+   "displayName": {
+    "tr": "Uç 1",
+    "en": "Throw 1"
+   },
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "CP__p1__main",
+     "position": [
+      -4.7,
+      -2.5,
+      0.0
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "solder-lug",
+     "contact": {
+      "shape": "flat",
+      "sizeMm": [
+       2.0,
+       0.8
+      ],
+      "lengthMm": 4.0
+     }
+    }
+   ]
+  },
+  {
+   "id": "p2",
+   "number": "2",
+   "name": "COM",
+   "electricalType": "passive",
+   "displayName": {
+    "tr": "Ortak uç",
+    "en": "Common"
+   },
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "CP__p2__main",
+     "position": [
+      0.0,
+      -2.5,
+      0.0
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "solder-lug",
+     "contact": {
+      "shape": "flat",
+      "sizeMm": [
+       2.0,
+       0.8
+      ],
+      "lengthMm": 4.0
+     }
+    }
+   ]
+  },
+  {
+   "id": "p3",
+   "number": "3",
+   "name": "3",
+   "electricalType": "passive",
+   "displayName": {
+    "tr": "Uç 3",
+    "en": "Throw 3"
+   },
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "CP__p3__main",
+     "position": [
+      4.7,
+      -2.5,
+      0.0
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "solder-lug",
+     "contact": {
+      "shape": "flat",
+      "sizeMm": [
+       2.0,
+       0.8
+      ],
+      "lengthMm": 4.0
+     }
+    }
+   ]
+  }
+ ],
+ "internalConnections": [],
+ "electrical": {
+  "parameters": [
+   {
+    "id": "position",
+    "name": {
+     "tr": "Kol konumu",
+     "en": "Lever position"
+    },
+    "unit": null,
+    "unitSymbol": "",
+    "valueType": "enum",
+    "default": "1",
+    "min": null,
+    "max": null,
+    "options": [
+     "1",
+     "3"
+    ],
+    "kind": "configurable",
+    "source": "generic-default",
+    "editable": true,
+    "noteTr": "Ortak ucun bağlı olduğu uç numarası."
+   },
+   {
+    "id": "maxCurrent",
+    "name": {
+     "tr": "Azami akım (125 VAC)",
+     "en": "Maximum current (125 VAC)"
+    },
+    "unit": "A",
+    "unitSymbol": "A",
+    "valueType": "number",
+    "default": 6.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "rating",
+    "source": "generic-default",
+    "editable": false,
+    "noteTr": null
+   },
+   {
+    "id": "maxVoltage",
+    "name": {
+     "tr": "Azami gerilim (AC)",
+     "en": "Maximum voltage (AC)"
+    },
+    "unit": "V",
+    "unitSymbol": "V",
+    "valueType": "number",
+    "default": 250.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "rating",
+    "source": "generic-default",
+    "editable": false,
+    "noteTr": null
+   }
+  ],
+  "simulation": {
+   "modelRef": "notreda.sim.switch-spdt",
+   "deviceHint": null,
+   "status": "reference-only"
+  }
+ },
+ "schematic": {
+  "symbolRef": "notreda.sym.switch-spdt",
+  "status": "reference-only"
+ },
+ "pcb": {
+  "footprintRef": null,
+  "kicadEquivalent": null,
+  "packageName": "Minyatür toggle, lehim kulaklı",
+  "footprintVerified": false,
+  "status": "not-applicable"
+ },
+ "assets": {
+  "model": "assets/models/switch-toggle-spdt.glb",
+  "thumbnail": "assets/thumbnails/switch-toggle-spdt.png",
+  "metadata": "assets/metadata/switch-toggle-spdt.json",
+  "blendSource": "blender/source/switch-toggle-spdt.blend"
+ },
+ "materials": [
+  "NL_metal_steel",
+  "NL_metal_tin",
+  "NL_plastic_blue"
+ ],
+ "dynamicMaterials": [],
+ "interactiveParts": [
+  {
+   "node": "PART__lever",
+   "kind": "rotary",
+   "axis": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "pivot": [
+    0.0,
+    17.3,
+    0.0
+   ],
+   "limits": [
+    0.0,
+    24.0
+   ],
+   "parameter": "position",
+   "noteTr": "Kol iki kararlı konum arasında 24° devrilir; model 1 numaralı uca doğru yatıktır."
+  }
+ ],
+ "attachPoints": [],
+ "extensions": {},
+ "modelStats": {
+  "triangles": 270,
+  "vertices": 247,
+  "meshes": 2,
+  "nodes": 6,
+  "instancedNodes": 0,
+  "materials": 3,
+  "textures": 0,
+  "glbBytes": 13704,
+  "generationSeconds": 0.1233,
+  "exportSeconds": 0.0557,
+  "thumbnailSeconds": 2.0241,
+  "usesGpuInstancing": false,
+  "glbVertices": 327,
+  "glbDrawCalls": 4,
+  "worstAnchorDistanceMm": 0.4
+ },
+ "capabilities": {
+  "visualModel": "available",
+  "physicalMetadata": "validated",
+  "electricalPins": "validated",
+  "simulationModel": "reference-only",
+  "schematicSymbol": "reference-only",
+  "pcbFootprint": "not-applicable"
+ },
+ "validation": {
+  "status": "validated",
+  "pinMappingSource": "by-construction",
+  "checks": {
+   "requiredFields": {
+    "ok": true
+   },
+   "schemaVersion": {
+    "ok": true
+   },
+   "assetPathsPortable": {
+    "ok": true
+   },
+   "assetFilesExist": {
+    "ok": true
+   },
+   "thumbnail": {
+    "ok": true
+   },
+   "thumbnailMetadataFree": {
+    "ok": true
+   },
+   "blendSource": {
+    "ok": true
+   },
+   "pinDefinitions": {
+    "ok": true
+   },
+   "internalConnections": {
+    "ok": true
+   },
+   "electricalParameters": {
+    "ok": true
+   },
+   "materialsKnown": {
+    "ok": true
+   },
+   "glbContainer": {
+    "ok": true
+   },
+   "rootNode": {
+    "ok": true,
+    "detail": "scene roots: ['NL_ROOT__switch-toggle-spdt']"
+   },
+   "noTextures": {
+    "ok": true
+   },
+   "materialsMatch": {
+    "ok": true
+   },
+   "triangleCount": {
+    "ok": true
+   },
+   "unitScaleMetres": {
+    "ok": true,
+    "detail": "largest dimension 31.758 mm"
+   },
+   "boundingBox": {
+    "ok": true
+   },
+   "anchorPositions": {
+    "ok": true
+   },
+   "interactiveAndAttachNodes": {
+    "ok": true
+   },
+   "anchorGeometry": {
+    "ok": true
+   }
+  },
+  "validatedAt": "2026-12-10T06:24:15Z",
+  "validatorVersion": "1.0.0"
+ },
+ "notes": {
+  "tr": [
+   "Mekanik yapı gereği kol, bağlı olan ucun tersi yöne yatıktır; modelde kol yönü yalnızca görseldir ve 'position' parametresi elektriksel durumu belirler."
+  ]
+ },
+ "references": [
+  {
+   "title": "MTS-102 miniature toggle switch specification",
+   "publisher": "generic",
+   "url": null,
+   "document": null,
+   "usedFor": [
+    "dimensions",
+    "pinout"
+   ],
+   "verification": "web-crosscheck",
+   "accessed": "2026-12-02",
+   "redistributed": false
+  }
+ ],
+ "provenance": {
+  "geometry": "original-procedural",
+  "generator": "nlgen 1.0.0",
+  "template": "electromech.toggle_switch",
+  "blenderVersion": "5.3.0",
+  "generatedAt": "2026-12-02T13:15:30Z",
+  "thirdPartyAssets": [],
+  "license": "unassigned - pending NOTREDA Labs licensing decision"
+ }
+}

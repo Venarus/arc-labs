@@ -1,0 +1,413 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://notreda.example/schemas/pcb-schematic/1.0.0/routing.schema.json",
+  "title": "NOTREDA routing data",
+  "description": "Request options and result of the automatic router, and the plain track / via records shared with manual routing. Millimetres.",
+  "oneOf": [
+    {
+      "$ref": "#/$defs/autorouteOptions"
+    },
+    {
+      "$ref": "#/$defs/autorouteResult"
+    }
+  ],
+  "$defs": {
+    "id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "vec2": {
+      "type": "object",
+      "required": [
+        "x",
+        "y"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "x": {
+          "type": "number"
+        },
+        "y": {
+          "type": "number"
+        }
+      }
+    },
+    "vec3": {
+      "type": "object",
+      "required": [
+        "x",
+        "y",
+        "z"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "x": {
+          "type": "number"
+        },
+        "y": {
+          "type": "number"
+        },
+        "z": {
+          "type": "number"
+        }
+      }
+    },
+    "localizedText": {
+      "type": "object",
+      "required": [
+        "tr",
+        "en"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "tr": {
+          "type": "string"
+        },
+        "en": {
+          "type": "string"
+        }
+      }
+    },
+    "copperLayer": {
+      "enum": [
+        "top_copper",
+        "inner1_copper",
+        "inner2_copper",
+        "bottom_copper"
+      ]
+    },
+    "pcbLayer": {
+      "enum": [
+        "top_copper",
+        "inner1_copper",
+        "inner2_copper",
+        "bottom_copper",
+        "top_mask",
+        "bottom_mask",
+        "top_silk",
+        "bottom_silk",
+        "top_paste",
+        "bottom_paste",
+        "outline",
+        "mechanical",
+        "top_courtyard",
+        "bottom_courtyard"
+      ]
+    },
+    "pinElectricalType": {
+      "enum": [
+        "input",
+        "output",
+        "bidirectional",
+        "tri_state",
+        "passive",
+        "power_in",
+        "power_out",
+        "open_collector",
+        "open_emitter",
+        "no_connect",
+        "unspecified"
+      ]
+    },
+    "newTrack": {
+      "type": "object",
+      "required": [
+        "netId",
+        "layer",
+        "width",
+        "x1",
+        "y1",
+        "x2",
+        "y2"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "netId": {
+          "$ref": "#/$defs/id"
+        },
+        "layer": {
+          "$ref": "#/$defs/copperLayer"
+        },
+        "width": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "x1": {
+          "type": "number"
+        },
+        "y1": {
+          "type": "number"
+        },
+        "x2": {
+          "type": "number"
+        },
+        "y2": {
+          "type": "number"
+        }
+      }
+    },
+    "newVia": {
+      "type": "object",
+      "required": [
+        "netId",
+        "x",
+        "y",
+        "diameter",
+        "drill"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "netId": {
+          "$ref": "#/$defs/id"
+        },
+        "x": {
+          "type": "number"
+        },
+        "y": {
+          "type": "number"
+        },
+        "diameter": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "drill": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        }
+      }
+    },
+    "autorouteOptions": {
+      "type": "object",
+      "required": [],
+      "additionalProperties": false,
+      "properties": {
+        "netIds": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/id"
+          }
+        },
+        "gridMm": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "trackWidth": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "viaDiameter": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "viaDrill": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "allowVias": {
+          "type": "boolean"
+        },
+        "layers": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/copperLayer"
+          }
+        },
+        "viaCost": {
+          "type": "number",
+          "minimum": 0
+        },
+        "maxExpansionsPerConnection": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "passes": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 3
+        }
+      }
+    },
+    "routedConnection": {
+      "type": "object",
+      "required": [
+        "netId",
+        "fromPadId",
+        "toPadId",
+        "tracks",
+        "vias",
+        "lengthMm",
+        "cost"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "netId": {
+          "$ref": "#/$defs/id"
+        },
+        "fromPadId": {
+          "type": "string"
+        },
+        "toPadId": {
+          "type": "string"
+        },
+        "tracks": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/newTrack"
+          }
+        },
+        "vias": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/newVia"
+          }
+        },
+        "lengthMm": {
+          "type": "number",
+          "minimum": 0
+        },
+        "cost": {
+          "type": "number",
+          "minimum": 0
+        }
+      }
+    },
+    "failedConnection": {
+      "type": "object",
+      "required": [
+        "netId",
+        "fromPadId",
+        "toPadId",
+        "reason"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "netId": {
+          "$ref": "#/$defs/id"
+        },
+        "fromPadId": {
+          "type": "string"
+        },
+        "toPadId": {
+          "type": "string"
+        },
+        "reason": {
+          "enum": [
+            "no_path",
+            "start_blocked",
+            "target_blocked",
+            "expansion_limit",
+            "validation_failed",
+            "cancelled",
+            "no_routing_layer"
+          ]
+        }
+      }
+    },
+    "autorouteResult": {
+      "type": "object",
+      "required": [
+        "status",
+        "routed",
+        "failed",
+        "tracks",
+        "vias",
+        "stats"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "status": {
+          "enum": [
+            "complete",
+            "partial",
+            "failed",
+            "cancelled",
+            "nothing_to_route"
+          ]
+        },
+        "routed": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/routedConnection"
+          }
+        },
+        "failed": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/failedConnection"
+          }
+        },
+        "tracks": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/newTrack"
+          }
+        },
+        "vias": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/newVia"
+          }
+        },
+        "stats": {
+          "type": "object",
+          "required": [
+            "connections",
+            "routedCount",
+            "failedCount",
+            "totalLengthMm",
+            "viaCount",
+            "expansions",
+            "elapsedMs",
+            "gridMm",
+            "cells",
+            "passes"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "connections": {
+              "type": "number",
+              "minimum": 0
+            },
+            "routedCount": {
+              "type": "number",
+              "minimum": 0
+            },
+            "failedCount": {
+              "type": "number",
+              "minimum": 0
+            },
+            "totalLengthMm": {
+              "type": "number",
+              "minimum": 0
+            },
+            "viaCount": {
+              "type": "number",
+              "minimum": 0
+            },
+            "expansions": {
+              "type": "number",
+              "minimum": 0
+            },
+            "elapsedMs": {
+              "type": "number",
+              "minimum": 0
+            },
+            "gridMm": {
+              "type": "number",
+              "minimum": 0
+            },
+            "cells": {
+              "type": "number",
+              "minimum": 0
+            },
+            "passes": {
+              "type": "number",
+              "minimum": 0
+            }
+          }
+        }
+      }
+    }
+  }
+}

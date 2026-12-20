@@ -1,0 +1,523 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "ntc.dsc.bzv55c.minimelf",
+ "typeNumber": 1925,
+ "category": "discrete",
+ "classification": {
+  "contractCategory": "diodes",
+  "group": {
+   "id": "zener-diodes",
+   "names": {
+    "tr": "Zener Diyotlar",
+    "en": "Zener Diodes"
+   }
+  }
+ },
+ "names": {
+  "tr": "BZV55C2V4–BZV55C75 Zener diyot serisi (500 mW, MiniMELF)",
+  "en": "BZV55C2V4-BZV55C75 Zener diode series (500 mW, MiniMELF)"
+ },
+ "description": {
+  "tr": "BZV55C2V4–BZV55C75 Zener diyot serisi (500 mW, MiniMELF). Kılıf/yapı: MiniMELF (SOD-80) silindirik cam yüzey montaj kılıf. Başlıca değerler: Zener güç kaybı 500 mW; Zener gerilimi VZ 5,1 V (örnek değer; seri 2,4–75,0 V); Tolerans 5 %.",
+  "en": "BZV55C2V4-BZV55C75 Zener diode series (500 mW, MiniMELF). Package: MiniMELF. Key values: Zener power dissipation 500 mW; Zener voltage VZ 5,1 V; Tolerance 5 %."
+ },
+ "keywords": [
+  "bzv55c",
+  "minimelf",
+  "zener",
+  "zener diyotlar",
+  "bzv55c2v4",
+  "bzv55c2v7",
+  "bzv55c3v0",
+  "bzv55c3v3",
+  "bzv55c3v6",
+  "bzv55c3v9",
+  "bzv55c4v3",
+  "bzv55c4v7",
+  "bzv55c5v1",
+  "bzv55c5v6",
+  "bzv55c6v2",
+  "bzv55c6v8",
+  "bzv55c7v5",
+  "bzv55c8v2",
+  "bzv55c9v1",
+  "bzv55c10",
+  "bzv55c11",
+  "bzv55c12",
+  "bzv55c13",
+  "bzv55c15",
+  "bzv55c16",
+  "bzv55c18",
+  "bzv55c20",
+  "bzv55c22",
+  "bzv55c24",
+  "bzv55c27",
+  "bzv55c30",
+  "bzv55c33",
+  "bzv55c36",
+  "bzv55c39",
+  "bzv55c43",
+  "bzv55c47",
+  "bzv55c51",
+  "bzv55c56",
+  "bzv55c62",
+  "bzv55c68",
+  "bzv55c75"
+ ],
+ "referenceDesignatorPrefix": "D",
+ "variant": {
+  "package": "MiniMELF"
+ },
+ "mounting": {
+  "type": "smd",
+  "breadboardCompatible": false,
+  "pinPitchMm": null,
+  "rowSpacingMm": null,
+  "placement": {
+   "hosts": [
+    "pcb"
+   ],
+   "snap": "none",
+   "rotationStepDeg": 90,
+   "straddlesCentreChannel": false,
+   "insertion": "downward-plugs",
+   "notesTr": null
+  }
+ },
+ "physical": {
+  "units": "mm",
+  "frame": "right-handed, +Y up, seating plane Y = 0",
+  "boundingBox": {
+   "min": [
+    -1.75,
+    0.0,
+    -0.731
+   ],
+   "max": [
+    1.75,
+    1.5,
+    0.731
+   ]
+  },
+  "size": {
+   "x": 3.5,
+   "y": 1.5,
+   "z": 1.462
+  },
+  "nominalBody": {
+   "length": 3.5,
+   "width": 1.5,
+   "height": 1.5
+  },
+  "dimensionSource": "nominal değerler; kaynak: JEDEC SOD-80 (MiniMELF / LL-34)",
+  "dimensionVerification": "nominal-generic"
+ },
+ "pins": [
+  {
+   "id": "p1",
+   "number": "1",
+   "name": "K",
+   "displayName": {
+    "tr": "K",
+    "en": "K"
+   },
+   "electricalType": "passive",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_000_1",
+     "position": [
+      -1.47,
+      0.0,
+      0.0
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "smd-pad",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [],
+      "lengthMm": null
+     }
+    }
+   ],
+   "noteTr": "Katot",
+   "polarity": "cathode"
+  },
+  {
+   "id": "p2",
+   "number": "2",
+   "name": "A",
+   "displayName": {
+    "tr": "A",
+    "en": "A"
+   },
+   "electricalType": "passive",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_001_2",
+     "position": [
+      1.47,
+      0.0,
+      0.0
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "smd-pad",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [],
+      "lengthMm": null
+     }
+    }
+   ],
+   "noteTr": "Anot",
+   "polarity": "anode"
+  }
+ ],
+ "internalConnections": [],
+ "electrical": {
+  "parameters": [
+   {
+    "id": "pz",
+    "name": {
+     "tr": "Zener güç kaybı",
+     "en": "Zener power dissipation"
+    },
+    "unit": "W",
+    "unitSymbol": "W",
+    "valueType": "number",
+    "default": 0.5,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": null
+   },
+   {
+    "id": "vz",
+    "name": {
+     "tr": "Zener gerilimi VZ",
+     "en": "Zener voltage VZ"
+    },
+    "unit": "V",
+    "unitSymbol": "V",
+    "valueType": "number",
+    "default": 5.1,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": "anma değeri; örnek değer; seri 2,4–75,0 V"
+   },
+   {
+    "id": "tolerance",
+    "name": {
+     "tr": "Tolerans",
+     "en": "Tolerance"
+    },
+    "unit": "%",
+    "unitSymbol": "%",
+    "valueType": "number",
+    "default": 5.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": null
+   }
+  ],
+  "simulation": {
+   "modelRef": null,
+   "deviceHint": "zener",
+   "status": "not-available"
+  }
+ },
+ "schematic": {
+  "symbolRef": "diode_zener",
+  "status": "available"
+ },
+ "pcb": {
+  "footprintRef": "ntc.fp.minimelf.3fb4b980",
+  "kicadEquivalent": null,
+  "packageName": "MiniMELF",
+  "footprintVerified": false,
+  "status": "available"
+ },
+ "assets": {
+  "model": "models/ntc.dsc.bzv55c.minimelf.glb",
+  "thumbnail": "thumbnails/ntc.dsc.bzv55c.minimelf.webp",
+  "metadata": "metadata/ntc.dsc.bzv55c.minimelf.json",
+  "blendSource": ""
+ },
+ "materials": [
+  "glass_orange",
+  "pin_tin",
+  "band_black"
+ ],
+ "dynamicMaterials": [],
+ "interactiveParts": [],
+ "attachPoints": [],
+ "extensions": {
+  "source": {
+   "package": "notreda-labs-yeni-bilesenler-0.1.0-20261203",
+   "libraryVersion": "0.1.0",
+   "category": "discrete",
+   "subcategory": "zener",
+   "family": "BZV55C",
+   "geometryId": "g69095033193694cb",
+   "template": "melf",
+   "technicalVerification": "pending_review"
+  },
+  "variants": [
+   {
+    "part_number": "BZV55C2V4",
+    "voltage_V": 2.4
+   },
+   {
+    "part_number": "BZV55C2V7",
+    "voltage_V": 2.7
+   },
+   {
+    "part_number": "BZV55C3V0",
+    "voltage_V": 3.0
+   },
+   {
+    "part_number": "BZV55C3V3",
+    "voltage_V": 3.3
+   },
+   {
+    "part_number": "BZV55C3V6",
+    "voltage_V": 3.6
+   },
+   {
+    "part_number": "BZV55C3V9",
+    "voltage_V": 3.9
+   },
+   {
+    "part_number": "BZV55C4V3",
+    "voltage_V": 4.3
+   },
+   {
+    "part_number": "BZV55C4V7",
+    "voltage_V": 4.7
+   },
+   {
+    "part_number": "BZV55C5V1",
+    "voltage_V": 5.1
+   },
+   {
+    "part_number": "BZV55C5V6",
+    "voltage_V": 5.6
+   },
+   {
+    "part_number": "BZV55C6V2",
+    "voltage_V": 6.2
+   },
+   {
+    "part_number": "BZV55C6V8",
+    "voltage_V": 6.8
+   },
+   {
+    "part_number": "BZV55C7V5",
+    "voltage_V": 7.5
+   },
+   {
+    "part_number": "BZV55C8V2",
+    "voltage_V": 8.2
+   },
+   {
+    "part_number": "BZV55C9V1",
+    "voltage_V": 9.1
+   },
+   {
+    "part_number": "BZV55C10",
+    "voltage_V": 10.0
+   },
+   {
+    "part_number": "BZV55C11",
+    "voltage_V": 11.0
+   },
+   {
+    "part_number": "BZV55C12",
+    "voltage_V": 12.0
+   },
+   {
+    "part_number": "BZV55C13",
+    "voltage_V": 13.0
+   },
+   {
+    "part_number": "BZV55C15",
+    "voltage_V": 15.0
+   },
+   {
+    "part_number": "BZV55C16",
+    "voltage_V": 16.0
+   },
+   {
+    "part_number": "BZV55C18",
+    "voltage_V": 18.0
+   },
+   {
+    "part_number": "BZV55C20",
+    "voltage_V": 20.0
+   },
+   {
+    "part_number": "BZV55C22",
+    "voltage_V": 22.0
+   },
+   {
+    "part_number": "BZV55C24",
+    "voltage_V": 24.0
+   },
+   {
+    "part_number": "BZV55C27",
+    "voltage_V": 27.0
+   },
+   {
+    "part_number": "BZV55C30",
+    "voltage_V": 30.0
+   },
+   {
+    "part_number": "BZV55C33",
+    "voltage_V": 33.0
+   },
+   {
+    "part_number": "BZV55C36",
+    "voltage_V": 36.0
+   },
+   {
+    "part_number": "BZV55C39",
+    "voltage_V": 39.0
+   },
+   {
+    "part_number": "BZV55C43",
+    "voltage_V": 43.0
+   },
+   {
+    "part_number": "BZV55C47",
+    "voltage_V": 47.0
+   },
+   {
+    "part_number": "BZV55C51",
+    "voltage_V": 51.0
+   },
+   {
+    "part_number": "BZV55C56",
+    "voltage_V": 56.0
+   },
+   {
+    "part_number": "BZV55C62",
+    "voltage_V": 62.0
+   },
+   {
+    "part_number": "BZV55C68",
+    "voltage_V": 68.0
+   },
+   {
+    "part_number": "BZV55C75",
+    "voltage_V": 75.0
+   }
+  ],
+  "polarity": {
+   "polarized": true,
+   "cathode_pin": "1",
+   "anode_pin": "2",
+   "marking": "Bant katot ucunu gösterir"
+  }
+ },
+ "modelStats": {
+  "triangles": 160,
+  "vertices": 168,
+  "meshes": 1,
+  "nodes": 3,
+  "instancedNodes": 0,
+  "materials": 3,
+  "textures": 0,
+  "glbBytes": 7932,
+  "generationSeconds": 0,
+  "exportSeconds": 0,
+  "thumbnailSeconds": 0,
+  "usesGpuInstancing": false,
+  "glbDrawCalls": 3
+ },
+ "capabilities": {
+  "visualModel": "available",
+  "physicalMetadata": "validated",
+  "electricalPins": "requires-validation",
+  "simulationModel": "not-applicable",
+  "schematicSymbol": "available",
+  "pcbFootprint": "available"
+ },
+ "validation": {
+  "status": "validated",
+  "pinMappingSource": "requires-validation",
+  "checks": {
+   "sourceGeometryValidation": {
+    "ok": true,
+    "detail": "automatic geometry validation of the source package"
+   },
+   "anchorPositions": {
+    "ok": true,
+    "detail": "every pin anchor of the GLB within 0.02 mm of the metadata position"
+   },
+   "glbContainer": {
+    "ok": true
+   },
+   "noTextures": {
+    "ok": true
+   }
+  },
+  "validatedAt": "2026-12-02T23:40:53Z",
+  "validatorVersion": "import_expansion 1.0.0"
+ },
+ "notes": {
+  "tr": [
+   "Bant katot ucunu gösterir",
+   "Teknik veriler (pin adları, anma değerleri, ölçüler) atıf yapılan belgelere dayanılarak derlenmiştir; üretici belgesiyle karşılaştırılarak doğrulanmamıştır."
+  ]
+ },
+ "references": [
+  {
+   "title": "BZV55 series data sheet",
+   "publisher": "Nexperia",
+   "url": null,
+   "document": null,
+   "usedFor": [
+    "pinout",
+    "ratings",
+    "package"
+   ],
+   "verification": "engineering-knowledge",
+   "accessed": "",
+   "redistributed": false
+  }
+ ],
+ "provenance": {
+  "geometry": "Bu proje için üretilmiş özgün parametrik model (şablon: melf)",
+  "data": "Belirtilen üretici belgeleri ve standartlardan yapay zekâ destekli derleme",
+  "authoring": "ai_assisted",
+  "generator": "notreda_gen",
+  "sourcePackage": "notreda-labs-yeni-bilesenler-0.1.0-20261203",
+  "license": {
+   "model_3d": "Özgün geometri; üçüncü taraf CAD verisi kullanılmamıştır. Hak sahibi: proje sahibi.",
+   "metadata": "Olgusal teknik veriler; atıf yapılan belgeler yayıncılarına aittir.",
+   "generator": "GPL-3.0-or-later (Blender bpy betikleri)",
+   "trademarks": "Üretici adları ve parça numaraları yalnızca tanımlama amacıyla kullanılır."
+  },
+  "thirdPartyAssets": []
+ }
+}

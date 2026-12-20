@@ -1,0 +1,361 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "engine-commands.schema.json",
+  "title": "NOTREDA Labs engine3d command batch (local assumption of PC 2)",
+  "description": "Every user edit in the 3D workspace is emitted as one command batch. The owner of the project (the core application) validates the batch, applies it atomically to the authoritative project and hands the new snapshot back to the engine. One undoable batch is one undo step. The reference semantics are implemented in src/integration/projectReducer.ts.",
+  "type": "object",
+  "required": [
+    "id",
+    "origin",
+    "action",
+    "label",
+    "commands",
+    "undoable",
+    "timestamp"
+  ],
+  "properties": {
+    "id": {
+      "$ref": "common.schema.json#/$defs/id"
+    },
+    "origin": {
+      "description": "Module that produced the batch.",
+      "const": "@notreda/engine3d"
+    },
+    "action": {
+      "description": "Machine readable user action.",
+      "enum": [
+        "addComponent",
+        "removeSelection",
+        "moveComponents",
+        "rotateComponents",
+        "duplicateSelection",
+        "transformComponent",
+        "updateComponent",
+        "addWire",
+        "removeWire",
+        "editWireRoute",
+        "recolorWire",
+        "reconnectWire",
+        "disconnectWire",
+        "renameNet",
+        "updateSettings"
+      ]
+    },
+    "label": {
+      "description": "Description of the action in the current interface language, for undo menus.",
+      "type": "string"
+    },
+    "commands": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/command"
+      }
+    },
+    "undoable": {
+      "description": "False for view-only changes (camera, grid) that must not create an undo step.",
+      "type": "boolean"
+    },
+    "timestamp": {
+      "description": "Milliseconds since the Unix epoch.",
+      "type": "number"
+    }
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "command": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/componentAdd"
+        },
+        {
+          "$ref": "#/$defs/componentRemove"
+        },
+        {
+          "$ref": "#/$defs/componentTransform"
+        },
+        {
+          "$ref": "#/$defs/componentUpdate"
+        },
+        {
+          "$ref": "#/$defs/pinConnect"
+        },
+        {
+          "$ref": "#/$defs/pinDisconnect"
+        },
+        {
+          "$ref": "#/$defs/wireAdd"
+        },
+        {
+          "$ref": "#/$defs/wireRemove"
+        },
+        {
+          "$ref": "#/$defs/wireUpdate"
+        },
+        {
+          "$ref": "#/$defs/netRename"
+        },
+        {
+          "$ref": "#/$defs/settingsUpdate"
+        }
+      ]
+    },
+    "componentAdd": {
+      "description": "Adds a component instance. Its `contacts` are verified geometrically by the reducer.",
+      "type": "object",
+      "required": [
+        "type",
+        "component"
+      ],
+      "properties": {
+        "type": {
+          "const": "component.add"
+        },
+        "component": {
+          "$ref": "common.schema.json#/$defs/componentInstance"
+        }
+      },
+      "additionalProperties": false
+    },
+    "componentRemove": {
+      "description": "Removes a component together with the wires attached to it and the contacts that reference it.",
+      "type": "object",
+      "required": [
+        "type",
+        "componentId"
+      ],
+      "properties": {
+        "type": {
+          "const": "component.remove"
+        },
+        "componentId": {
+          "$ref": "common.schema.json#/$defs/id"
+        }
+      },
+      "additionalProperties": false
+    },
+    "componentTransform": {
+      "description": "Sets the world-space transform of a component.",
+      "type": "object",
+      "required": [
+        "type",
+        "componentId",
+        "transform"
+      ],
+      "properties": {
+        "type": {
+          "const": "component.transform"
+        },
+        "componentId": {
+          "$ref": "common.schema.json#/$defs/id"
+        },
+        "transform": {
+          "$ref": "common.schema.json#/$defs/transform3d"
+        }
+      },
+      "additionalProperties": false
+    },
+    "componentUpdate": {
+      "description": "Updates name, parameters, configurable links or the lock of a component.",
+      "type": "object",
+      "required": [
+        "type",
+        "componentId",
+        "patch"
+      ],
+      "properties": {
+        "type": {
+          "const": "component.update"
+        },
+        "componentId": {
+          "$ref": "common.schema.json#/$defs/id"
+        },
+        "patch": {
+          "type": "object",
+          "properties": {
+            "name": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 64
+            },
+            "properties": {
+              "type": "object"
+            },
+            "links": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "boolean"
+              }
+            },
+            "locked": {
+              "type": "boolean"
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "pinConnect": {
+      "description": "Seats pin `pin` (plug side) in pin `target` (socket side).",
+      "type": "object",
+      "required": [
+        "type",
+        "pin",
+        "target"
+      ],
+      "properties": {
+        "type": {
+          "const": "pin.connect"
+        },
+        "pin": {
+          "$ref": "common.schema.json#/$defs/pinReference"
+        },
+        "target": {
+          "$ref": "common.schema.json#/$defs/pinReference"
+        }
+      },
+      "additionalProperties": false
+    },
+    "pinDisconnect": {
+      "description": "Removes the seat of pin `pin` in pin `target`.",
+      "type": "object",
+      "required": [
+        "type",
+        "pin",
+        "target"
+      ],
+      "properties": {
+        "type": {
+          "const": "pin.disconnect"
+        },
+        "pin": {
+          "$ref": "common.schema.json#/$defs/pinReference"
+        },
+        "target": {
+          "$ref": "common.schema.json#/$defs/pinReference"
+        }
+      },
+      "additionalProperties": false
+    },
+    "wireAdd": {
+      "description": "Adds a wire. `netId` is assigned by the reducer.",
+      "type": "object",
+      "required": [
+        "type",
+        "wire"
+      ],
+      "properties": {
+        "type": {
+          "const": "wire.add"
+        },
+        "wire": {
+          "$ref": "common.schema.json#/$defs/wire"
+        }
+      },
+      "additionalProperties": false
+    },
+    "wireRemove": {
+      "description": "Removes a wire.",
+      "type": "object",
+      "required": [
+        "type",
+        "wireId"
+      ],
+      "properties": {
+        "type": {
+          "const": "wire.remove"
+        },
+        "wireId": {
+          "$ref": "common.schema.json#/$defs/id"
+        }
+      },
+      "additionalProperties": false
+    },
+    "wireUpdate": {
+      "description": "Changes ends, colour, route, diameter or name of a wire.",
+      "type": "object",
+      "required": [
+        "type",
+        "wireId",
+        "patch"
+      ],
+      "properties": {
+        "type": {
+          "const": "wire.update"
+        },
+        "wireId": {
+          "$ref": "common.schema.json#/$defs/id"
+        },
+        "patch": {
+          "type": "object",
+          "properties": {
+            "start": {
+              "$ref": "common.schema.json#/$defs/wireEndpoint"
+            },
+            "end": {
+              "$ref": "common.schema.json#/$defs/wireEndpoint"
+            },
+            "color": {
+              "$ref": "common.schema.json#/$defs/color"
+            },
+            "route": {
+              "$ref": "common.schema.json#/$defs/wireRoute"
+            },
+            "diameter": {
+              "type": "number",
+              "minimum": 0.2,
+              "maximum": 10
+            },
+            "name": {
+              "type": "string",
+              "maxLength": 64
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "netRename": {
+      "description": "Gives a net a user defined name.",
+      "type": "object",
+      "required": [
+        "type",
+        "netId",
+        "name"
+      ],
+      "properties": {
+        "type": {
+          "const": "net.rename"
+        },
+        "netId": {
+          "$ref": "common.schema.json#/$defs/id"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        }
+      },
+      "additionalProperties": false
+    },
+    "settingsUpdate": {
+      "description": "Updates the settings of the 3D workspace (camera, grid). Usually sent in a non-undoable batch.",
+      "type": "object",
+      "required": [
+        "type",
+        "patch"
+      ],
+      "properties": {
+        "type": {
+          "const": "settings.update"
+        },
+        "patch": {
+          "$ref": "common.schema.json#/$defs/engine3dSettings"
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

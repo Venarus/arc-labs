@@ -1,0 +1,527 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "relay-spdt-5v",
+ "typeNumber": 87,
+ "category": "switch-relay",
+ "names": {
+  "tr": "SPDT Elektromanyetik Röle (5 V)",
+  "en": "SPDT Electromagnetic Relay (5 V)"
+ },
+ "description": {
+  "tr": "5 V bobinli, tek kutuplu çift konumlu güç rölesi. Gövde 19,0 × 15,5 × 15,3 mm; beş bacak: iki bobin ucu, ortak (COM), normalde açık (NO) ve normalde kapalı (NC)."
+ },
+ "keywords": [
+  "röle",
+  "relay",
+  "spdt",
+  "bobin",
+  "anahtarlama"
+ ],
+ "referenceDesignatorPrefix": "K",
+ "variant": {
+  "manufacturer": "Songle",
+  "partNumber": "SRD-05VDC-SL-C",
+  "package": "SRD (T73), 5 pin THT"
+ },
+ "mounting": {
+  "type": "tht",
+  "breadboardCompatible": false,
+  "pinPitchMm": null,
+  "rowSpacingMm": null,
+  "placement": {
+   "hosts": [
+    "pcb"
+   ],
+   "snap": "free",
+   "rotationStepDeg": 90,
+   "straddlesCentreChannel": false,
+   "notesTr": "Bacak dizilimi 2,54 mm ızgaraya uymaz; baskı devre kartında veya röle modülünde kullanılır."
+  }
+ },
+ "physical": {
+  "units": "mm",
+  "frame": "right-handed, +Y up, seating plane Y = 0",
+  "boundingBox": {
+   "min": [
+    -8.5,
+    -3.5,
+    -7.75
+   ],
+   "max": [
+    10.5,
+    15.32,
+    7.75
+   ]
+  },
+  "size": {
+   "x": 19.0,
+   "y": 18.82,
+   "z": 15.5
+  },
+  "nominalBody": {
+   "length": 19.0,
+   "width": 15.5,
+   "height": 15.3,
+   "maximumSize": [
+    19.2,
+    15.5,
+    15.8
+   ],
+   "holeDiameter": 1.3,
+   "pinLayout": "COM orta eksende; bobin uçları 2,0 mm içeride, aralarında 12,0 mm; NO/NC bobin uçlarından 12,2 mm ötede, aralarında 12,0 mm ve o uçtaki gövde yüzünden 3,4 mm içeride"
+  },
+  "dimensionSource": "manufacturer-datasheet",
+  "dimensionVerification": "datasheet-read"
+ },
+ "pins": [
+  {
+   "id": "com",
+   "number": "COM",
+   "name": "COM",
+   "electricalType": "passive",
+   "displayName": {
+    "tr": "Ortak kontak",
+    "en": "Common contact"
+   },
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "CP__com__main",
+     "position": [
+      -7.1,
+      0.0,
+      0.0
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "tht-lead",
+     "contact": {
+      "shape": "flat",
+      "sizeMm": [
+       1.0,
+       0.5
+      ],
+      "lengthMm": 3.5
+     }
+    }
+   ]
+  },
+  {
+   "id": "coil1",
+   "number": "A1",
+   "name": "A1",
+   "electricalType": "passive",
+   "displayName": {
+    "tr": "Bobin ucu 1",
+    "en": "Coil terminal 1"
+   },
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "CP__coil1__main",
+     "position": [
+      -5.1,
+      0.0,
+      6.0
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "tht-lead",
+     "contact": {
+      "shape": "flat",
+      "sizeMm": [
+       0.6,
+       0.5
+      ],
+      "lengthMm": 3.5
+     }
+    }
+   ]
+  },
+  {
+   "id": "coil2",
+   "number": "A2",
+   "name": "A2",
+   "electricalType": "passive",
+   "displayName": {
+    "tr": "Bobin ucu 2",
+    "en": "Coil terminal 2"
+   },
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "CP__coil2__main",
+     "position": [
+      -5.1,
+      0.0,
+      -6.0
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "tht-lead",
+     "contact": {
+      "shape": "flat",
+      "sizeMm": [
+       0.6,
+       0.5
+      ],
+      "lengthMm": 3.5
+     }
+    }
+   ]
+  },
+  {
+   "id": "no",
+   "number": "NO",
+   "name": "NO",
+   "electricalType": "passive",
+   "displayName": {
+    "tr": "Normalde açık kontak",
+    "en": "Normally open contact"
+   },
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "CP__no__main",
+     "position": [
+      7.1,
+      0.0,
+      6.0
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "tht-lead",
+     "contact": {
+      "shape": "flat",
+      "sizeMm": [
+       1.0,
+       0.5
+      ],
+      "lengthMm": 3.5
+     }
+    }
+   ]
+  },
+  {
+   "id": "nc",
+   "number": "NC",
+   "name": "NC",
+   "electricalType": "passive",
+   "displayName": {
+    "tr": "Normalde kapalı kontak",
+    "en": "Normally closed contact"
+   },
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "CP__nc__main",
+     "position": [
+      7.1,
+      0.0,
+      -6.0
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "tht-lead",
+     "contact": {
+      "shape": "flat",
+      "sizeMm": [
+       1.0,
+       0.5
+      ],
+      "lengthMm": 3.5
+     }
+    }
+   ]
+  }
+ ],
+ "internalConnections": [],
+ "electrical": {
+  "parameters": [
+   {
+    "id": "coilVoltage",
+    "name": {
+     "tr": "Bobin gerilimi",
+     "en": "Coil voltage"
+    },
+    "unit": "V",
+    "unitSymbol": "V",
+    "valueType": "number",
+    "default": 5.0,
+    "min": 0.0,
+    "max": 6.5,
+    "options": null,
+    "kind": "configurable",
+    "source": "generic-default",
+    "editable": true,
+    "noteTr": null
+   },
+   {
+    "id": "coilResistance",
+    "name": {
+     "tr": "Bobin direnci",
+     "en": "Coil resistance"
+    },
+    "unit": "ohm",
+    "unitSymbol": "Ω",
+    "valueType": "number",
+    "default": 69.4,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "manufacturer-spec",
+    "editable": false,
+    "noteTr": "0,36 W (L) bobin, 5 V: 69,4 Ω ± %10."
+   },
+   {
+    "id": "pickupVoltage",
+    "name": {
+     "tr": "Çekme gerilimi (model)",
+     "en": "Pick-up voltage (model)"
+    },
+    "unit": "V",
+    "unitSymbol": "V",
+    "valueType": "number",
+    "default": 3.75,
+    "min": 1.0,
+    "max": 5.0,
+    "options": null,
+    "kind": "configurable",
+    "source": "generic-default",
+    "editable": true,
+    "noteTr": null
+   },
+   {
+    "id": "dropoutVoltage",
+    "name": {
+     "tr": "Bırakma gerilimi (model)",
+     "en": "Drop-out voltage (model)"
+    },
+    "unit": "V",
+    "unitSymbol": "V",
+    "valueType": "number",
+    "default": 0.5,
+    "min": 0.1,
+    "max": 3.0,
+    "options": null,
+    "kind": "configurable",
+    "source": "generic-default",
+    "editable": true,
+    "noteTr": null
+   },
+   {
+    "id": "contactCurrent",
+    "name": {
+     "tr": "Kontak akımı",
+     "en": "Contact current"
+    },
+    "unit": "A",
+    "unitSymbol": "A",
+    "valueType": "number",
+    "default": 10.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "rating",
+    "source": "manufacturer-spec",
+    "editable": false,
+    "noteTr": null
+   },
+   {
+    "id": "contactVoltageAc",
+    "name": {
+     "tr": "Kontak gerilimi (AC)",
+     "en": "Contact voltage (AC)"
+    },
+    "unit": "V",
+    "unitSymbol": "V",
+    "valueType": "number",
+    "default": 250.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "rating",
+    "source": "manufacturer-spec",
+    "editable": false,
+    "noteTr": null
+   }
+  ],
+  "simulation": {
+   "modelRef": "notreda.sim.relay-spdt",
+   "deviceHint": null,
+   "status": "reference-only"
+  }
+ },
+ "schematic": {
+  "symbolRef": "notreda.sym.relay-spdt",
+  "status": "reference-only"
+ },
+ "pcb": {
+  "footprintRef": "notreda.fp.Relay_SPDT_SANYOU_SRD_Series_Form_C",
+  "kicadEquivalent": "Relay_THT:Relay_SPDT_SANYOU_SRD_Series_Form_C",
+  "packageName": "SRD (T73), 5 pin THT",
+  "footprintVerified": false,
+  "status": "reference-only"
+ },
+ "assets": {
+  "model": "assets/models/relay-spdt-5v.glb",
+  "thumbnail": "assets/thumbnails/relay-spdt-5v.png",
+  "metadata": "assets/metadata/relay-spdt-5v.json",
+  "blendSource": "blender/source/relay-spdt-5v.blend"
+ },
+ "materials": [
+  "NL_ink_white",
+  "NL_metal_tin",
+  "NL_plastic_blue"
+ ],
+ "dynamicMaterials": [],
+ "interactiveParts": [],
+ "attachPoints": [],
+ "extensions": {},
+ "modelStats": {
+  "triangles": 554,
+  "vertices": 560,
+  "meshes": 1,
+  "nodes": 7,
+  "instancedNodes": 0,
+  "materials": 3,
+  "textures": 0,
+  "glbBytes": 24196,
+  "generationSeconds": 0.2037,
+  "exportSeconds": 0.0368,
+  "thumbnailSeconds": 2.1052,
+  "usesGpuInstancing": false,
+  "glbVertices": 704,
+  "glbDrawCalls": 3,
+  "worstAnchorDistanceMm": 0.25
+ },
+ "capabilities": {
+  "visualModel": "available",
+  "physicalMetadata": "validated",
+  "electricalPins": "validated",
+  "simulationModel": "reference-only",
+  "schematicSymbol": "reference-only",
+  "pcbFootprint": "reference-only"
+ },
+ "validation": {
+  "status": "validated",
+  "pinMappingSource": "datasheet-read",
+  "checks": {
+   "requiredFields": {
+    "ok": true
+   },
+   "schemaVersion": {
+    "ok": true
+   },
+   "assetPathsPortable": {
+    "ok": true
+   },
+   "assetFilesExist": {
+    "ok": true
+   },
+   "thumbnail": {
+    "ok": true
+   },
+   "thumbnailMetadataFree": {
+    "ok": true
+   },
+   "blendSource": {
+    "ok": true
+   },
+   "pinDefinitions": {
+    "ok": true
+   },
+   "internalConnections": {
+    "ok": true
+   },
+   "electricalParameters": {
+    "ok": true
+   },
+   "materialsKnown": {
+    "ok": true
+   },
+   "glbContainer": {
+    "ok": true
+   },
+   "rootNode": {
+    "ok": true,
+    "detail": "scene roots: ['NL_ROOT__relay-spdt-5v']"
+   },
+   "noTextures": {
+    "ok": true
+   },
+   "materialsMatch": {
+    "ok": true
+   },
+   "triangleCount": {
+    "ok": true
+   },
+   "unitScaleMetres": {
+    "ok": true,
+    "detail": "largest dimension 19.000 mm"
+   },
+   "boundingBox": {
+    "ok": true
+   },
+   "anchorPositions": {
+    "ok": true
+   },
+   "interactiveAndAttachNodes": {
+    "ok": true
+   },
+   "anchorGeometry": {
+    "ok": true
+   }
+  },
+  "validatedAt": "2026-12-10T06:24:15Z",
+  "validatorVersion": "1.0.0"
+ },
+ "notes": {
+  "tr": [
+   "Bacak yerleşimi ve kontak işlevleri üretici veri sayfasındaki alttan görünüş çizimlerinden okunmuştur. Üstten bakışta COM solda iken uzak uçtaki iki bacaktan size yakın olanı NO, uzak olanı NC'dir (alttan görünüşün ayna görüntüsü).",
+   "Üretici bacakları numaralandırmaz; A1/A2 bobin adları bu kütüphanenin adlandırmasıdır ve bobin kutupsuzdur."
+  ]
+ },
+ "references": [
+  {
+   "title": "SRD (T73) series subminiature high power relay",
+   "publisher": "Songle Relay",
+   "url": "https://www.songlerelay.com/upload/8670/srd-t73-relay-290486.pdf",
+   "document": null,
+   "usedFor": [
+    "dimensions",
+    "terminal-layout",
+    "contact-functions",
+    "ratings"
+   ],
+   "verification": "datasheet-read",
+   "accessed": "2026-12-02",
+   "redistributed": false
+  }
+ ],
+ "provenance": {
+  "geometry": "original-procedural",
+  "generator": "nlgen 1.0.0",
+  "template": "electromech.relay",
+  "blenderVersion": "5.3.0",
+  "generatedAt": "2026-12-02T13:15:51Z",
+  "thirdPartyAssets": [],
+  "license": "unassigned - pending NOTREDA Labs licensing decision"
+ }
+}

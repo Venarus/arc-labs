@@ -1,0 +1,430 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "ntc.pas.l-cmc-uu10_5",
+ "typeNumber": 2408,
+ "category": "passive",
+ "classification": {
+  "contractCategory": "basic",
+  "group": {
+   "id": "common-mode-chokes",
+   "names": {
+    "tr": "Ortak Mod Bobinleri",
+    "en": "Common-Mode Chokes"
+   }
+  }
+ },
+ "names": {
+  "tr": "UU10.5 ortak mod bobini (EMI filtresi), 4 bacak",
+  "en": "UU10.5 common-mode choke (EMI filter), 4 pins"
+ },
+ "description": {
+  "tr": "UU10.5 ortak mod bobini (EMI filtresi), 4 bacak. Kılıf/yapı: UU nüveli iki sargılı bobin, 20.0 × 14.0 × 20.0 mm. Başlıca değerler: Endüktans 10 mH (örnek değer, sargı başına); Anma akımı 1 A (tipik); Anma gerilimi 250 V (AC).",
+  "en": "UU10.5 common-mode choke (EMI filter), 4 pins. Package: UU10.5. Key values: Inductance 10 mH; Rated current 1 A; Rated voltage 250 V."
+ },
+ "keywords": [
+  "l-cmc-uu10.5",
+  "uu10.5",
+  "common mode choke",
+  "ortak mod bobinleri"
+ ],
+ "referenceDesignatorPrefix": "L",
+ "variant": {
+  "package": "UU10.5"
+ },
+ "mounting": {
+  "type": "tht",
+  "breadboardCompatible": false,
+  "pinPitchMm": 8.0,
+  "rowSpacingMm": 13.0,
+  "placement": {
+   "hosts": [
+    "pcb"
+   ],
+   "snap": "none",
+   "rotationStepDeg": 90,
+   "straddlesCentreChannel": false,
+   "insertion": "downward-plugs",
+   "notesTr": null
+  }
+ },
+ "physical": {
+  "units": "mm",
+  "frame": "right-handed, +Y up, seating plane Y = 0",
+  "boundingBox": {
+   "min": [
+    -10.0,
+    -3.3,
+    -7.56
+   ],
+   "max": [
+    10.0,
+    21.0,
+    7.56
+   ]
+  },
+  "size": {
+   "x": 20.0,
+   "y": 24.3,
+   "z": 15.12
+  },
+  "nominalBody": {
+   "length": 20.0,
+   "width": 14.0,
+   "height": 20.0
+  },
+  "dimensionSource": "nominal değerler; kaynak: üretici gövde boyutu",
+  "dimensionVerification": "nominal-generic"
+ },
+ "pins": [
+  {
+   "id": "p1",
+   "number": "1",
+   "name": "L1_IN",
+   "displayName": {
+    "tr": "L1_IN",
+    "en": "L1_IN"
+   },
+   "electricalType": "passive",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_000_1",
+     "position": [
+      -6.5,
+      0.0,
+      -4.0
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "tht-lead",
+     "contact": {
+      "shape": "round",
+      "sizeMm": [
+       0.7,
+       0.7
+      ],
+      "lengthMm": 3.3
+     },
+     "anchorOffsetMm": [
+      0.0,
+      3.3,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2",
+   "number": "2",
+   "name": "L2_IN",
+   "displayName": {
+    "tr": "L2_IN",
+    "en": "L2_IN"
+   },
+   "electricalType": "passive",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_001_2",
+     "position": [
+      -6.5,
+      0.0,
+      4.0
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "tht-lead",
+     "contact": {
+      "shape": "round",
+      "sizeMm": [
+       0.7,
+       0.7
+      ],
+      "lengthMm": 3.3
+     },
+     "anchorOffsetMm": [
+      0.0,
+      3.3,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p3",
+   "number": "3",
+   "name": "L2_OUT",
+   "displayName": {
+    "tr": "L2_OUT",
+    "en": "L2_OUT"
+   },
+   "electricalType": "passive",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_002_3",
+     "position": [
+      6.5,
+      0.0,
+      4.0
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "tht-lead",
+     "contact": {
+      "shape": "round",
+      "sizeMm": [
+       0.7,
+       0.7
+      ],
+      "lengthMm": 3.3
+     },
+     "anchorOffsetMm": [
+      0.0,
+      3.3,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p4",
+   "number": "4",
+   "name": "L1_OUT",
+   "displayName": {
+    "tr": "L1_OUT",
+    "en": "L1_OUT"
+   },
+   "electricalType": "passive",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_003_4",
+     "position": [
+      6.5,
+      0.0,
+      -4.0
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "tht-lead",
+     "contact": {
+      "shape": "round",
+      "sizeMm": [
+       0.7,
+       0.7
+      ],
+      "lengthMm": 3.3
+     },
+     "anchorOffsetMm": [
+      0.0,
+      3.3,
+      0.0
+     ]
+    }
+   ]
+  }
+ ],
+ "internalConnections": [
+  [
+   "p1",
+   "p4"
+  ],
+  [
+   "p2",
+   "p3"
+  ]
+ ],
+ "electrical": {
+  "parameters": [
+   {
+    "id": "inductance",
+    "name": {
+     "tr": "Endüktans",
+     "en": "Inductance"
+    },
+    "unit": "H",
+    "unitSymbol": "H",
+    "valueType": "number",
+    "default": 0.01,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": "örnek değer, sargı başına"
+   },
+   {
+    "id": "i_rated",
+    "name": {
+     "tr": "Anma akımı",
+     "en": "Rated current"
+    },
+    "unit": "A",
+    "unitSymbol": "A",
+    "valueType": "number",
+    "default": 1.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": "tipik"
+   },
+   {
+    "id": "v_rated",
+    "name": {
+     "tr": "Anma gerilimi",
+     "en": "Rated voltage"
+    },
+    "unit": "V",
+    "unitSymbol": "V",
+    "valueType": "number",
+    "default": 250.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": "AC"
+   }
+  ],
+  "simulation": {
+   "modelRef": null,
+   "deviceHint": "coupled_inductor",
+   "status": "not-available"
+  }
+ },
+ "schematic": {
+  "symbolRef": null,
+  "status": "generated-block"
+ },
+ "pcb": {
+  "footprintRef": "ntc.fp.uu10.5.0edb3fee",
+  "kicadEquivalent": null,
+  "packageName": "UU10.5",
+  "footprintVerified": false,
+  "status": "available"
+ },
+ "assets": {
+  "model": "models/ntc.pas.l-cmc-uu10_5.glb",
+  "thumbnail": "thumbnails/ntc.pas.l-cmc-uu10_5.webp",
+  "metadata": "metadata/ntc.pas.l-cmc-uu10_5.json",
+  "blendSource": ""
+ },
+ "materials": [
+  "ferrite",
+  "copper_wire",
+  "pin_tin"
+ ],
+ "dynamicMaterials": [],
+ "interactiveParts": [],
+ "attachPoints": [],
+ "extensions": {
+  "source": {
+   "package": "notreda-labs-yeni-bilesenler-0.1.0-20261203",
+   "libraryVersion": "0.1.0",
+   "category": "passive",
+   "subcategory": "common_mode_choke",
+   "family": "L-CMC-UU10.5",
+   "geometryId": "g29ea7e01f004d445",
+   "template": "box_tht",
+   "technicalVerification": "pending_review"
+  }
+ },
+ "modelStats": {
+  "triangles": 136,
+  "vertices": 176,
+  "meshes": 1,
+  "nodes": 5,
+  "instancedNodes": 0,
+  "materials": 3,
+  "textures": 0,
+  "glbBytes": 8580,
+  "generationSeconds": 0,
+  "exportSeconds": 0,
+  "thumbnailSeconds": 0,
+  "usesGpuInstancing": false,
+  "glbDrawCalls": 3
+ },
+ "capabilities": {
+  "visualModel": "available",
+  "physicalMetadata": "validated",
+  "electricalPins": "requires-validation",
+  "simulationModel": "not-applicable",
+  "schematicSymbol": "not-available",
+  "pcbFootprint": "available"
+ },
+ "validation": {
+  "status": "validated",
+  "pinMappingSource": "requires-validation",
+  "checks": {
+   "sourceGeometryValidation": {
+    "ok": true,
+    "detail": "automatic geometry validation of the source package"
+   },
+   "anchorPositions": {
+    "ok": true,
+    "detail": "every pin anchor of the GLB within 0.02 mm of the metadata position"
+   },
+   "glbContainer": {
+    "ok": true
+   },
+   "noTextures": {
+    "ok": true
+   }
+  },
+  "validatedAt": "2026-12-02T23:38:52Z",
+  "validatorVersion": "import_expansion 1.0.0"
+ },
+ "notes": {
+  "tr": [
+   "Teknik veriler (pin adları, anma değerleri, ölçüler) atıf yapılan belgelere dayanılarak derlenmiştir; üretici belgesiyle karşılaştırılarak doğrulanmamıştır."
+  ]
+ },
+ "references": [
+  {
+   "title": "Endüktör seri veri sayfaları",
+   "publisher": "çok kaynaklı (ör. Sumida, Bourns, Würth, TDK, Murata)",
+   "url": null,
+   "document": null,
+   "usedFor": [
+    "pinout",
+    "ratings",
+    "package"
+   ],
+   "verification": "engineering-knowledge",
+   "accessed": "",
+   "redistributed": false
+  }
+ ],
+ "provenance": {
+  "geometry": "Bu proje için üretilmiş özgün parametrik model (şablon: box_tht)",
+  "data": "Belirtilen üretici belgeleri ve standartlardan yapay zekâ destekli derleme",
+  "authoring": "ai_assisted",
+  "generator": "notreda_gen",
+  "sourcePackage": "notreda-labs-yeni-bilesenler-0.1.0-20261203",
+  "license": {
+   "model_3d": "Özgün geometri; üçüncü taraf CAD verisi kullanılmamıştır. Hak sahibi: proje sahibi.",
+   "metadata": "Olgusal teknik veriler; atıf yapılan belgeler yayıncılarına aittir.",
+   "generator": "GPL-3.0-or-later (Blender bpy betikleri)",
+   "trademarks": "Üretici adları ve parça numaraları yalnızca tanımlama amacıyla kullanılır."
+  },
+  "thirdPartyAssets": []
+ }
+}

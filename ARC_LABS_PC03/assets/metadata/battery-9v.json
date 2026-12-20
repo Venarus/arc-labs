@@ -1,0 +1,416 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "battery-9v",
+ "typeNumber": 90,
+ "category": "power",
+ "names": {
+  "tr": "9 V Pil (6LR61)",
+  "en": "9 V Battery (6LR61)"
+ },
+ "description": {
+  "tr": "Çıtçıt kutuplu 9 V blok pil (PP3). Ölçüler en fazla 26,5 × 17,5 × 48,5 mm; küçük yuvarlak çıtçıt artı, büyük altıgen çıtçıt eksi kutuptur."
+ },
+ "keywords": [
+  "pil",
+  "9v",
+  "batarya",
+  "blok pil",
+  "pp3",
+  "battery"
+ ],
+ "referenceDesignatorPrefix": "BT",
+ "variant": {
+  "manufacturer": "generic",
+  "partNumber": "9 V / IEC 6LR61 alkalin",
+  "package": "PP3 blok"
+ },
+ "mounting": {
+  "type": "free",
+  "breadboardCompatible": false,
+  "pinPitchMm": null,
+  "rowSpacingMm": null,
+  "placement": {
+   "hosts": [
+    "workbench"
+   ],
+   "snap": "free",
+   "rotationStepDeg": 0,
+   "straddlesCentreChannel": false,
+   "notesTr": "9 V pil başlığı (çıtçıt klips) ile bağlanır."
+  }
+ },
+ "physical": {
+  "units": "mm",
+  "frame": "right-handed, +Y up, seating plane Y = 0",
+  "boundingBox": {
+   "min": [
+    -13.25,
+    0.0,
+    -8.75
+   ],
+   "max": [
+    13.25,
+    48.5,
+    8.77
+   ]
+  },
+  "size": {
+   "x": 26.5,
+   "y": 48.5,
+   "z": 17.52
+  },
+  "nominalBody": {
+   "heightMax": 48.5,
+   "widthMax": 26.5,
+   "depthMax": 17.5,
+   "snapSpacing": 12.7,
+   "snapSpacingRange": [
+    12.45,
+    12.95
+   ]
+  },
+  "dimensionSource": "standard-outline",
+  "dimensionVerification": "web-crosscheck"
+ },
+ "pins": [
+  {
+   "id": "pos",
+   "number": "+",
+   "name": "+",
+   "electricalType": "passive",
+   "displayName": {
+    "tr": "Artı (+)",
+    "en": "Positive (+)"
+   },
+   "polarity": "positive",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "CP__pos__main",
+     "position": [
+      -6.35,
+      48.5,
+      0.0
+     ],
+     "direction": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "connector": "battery-snap-9v",
+     "contact": {
+      "shape": "round",
+      "sizeMm": [
+       5.8
+      ],
+      "lengthMm": 2.4
+     },
+     "noteTr": "Küçük silindirik çıtçıt artı kutuptur."
+    }
+   ]
+  },
+  {
+   "id": "neg",
+   "number": "-",
+   "name": "-",
+   "electricalType": "passive",
+   "displayName": {
+    "tr": "Eksi (−)",
+    "en": "Negative (−)"
+   },
+   "polarity": "negative",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "CP__neg__main",
+     "position": [
+      6.35,
+      48.5,
+      0.0
+     ],
+     "direction": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "connector": "battery-snap-9v",
+     "contact": {
+      "shape": "round",
+      "sizeMm": [
+       8.2
+      ],
+      "lengthMm": 2.4
+     },
+     "noteTr": "Büyük altıgen çıtçıt eksi kutuptur."
+    }
+   ]
+  }
+ ],
+ "internalConnections": [],
+ "electrical": {
+  "parameters": [
+   {
+    "id": "voltage",
+    "name": {
+     "tr": "Açık devre gerilimi",
+     "en": "Open-circuit voltage"
+    },
+    "unit": "V",
+    "unitSymbol": "V",
+    "valueType": "number",
+    "default": 9.0,
+    "min": 0.0,
+    "max": 10.35,
+    "options": null,
+    "kind": "configurable",
+    "source": "generic-default",
+    "editable": true,
+    "noteTr": null
+   },
+   {
+    "id": "capacity",
+    "name": {
+     "tr": "Kapasite (model)",
+     "en": "Capacity (model)"
+    },
+    "unit": "Ah",
+    "unitSymbol": "Ah",
+    "valueType": "number",
+    "default": 0.55,
+    "min": 0.001,
+    "max": 2.2,
+    "options": null,
+    "kind": "configurable",
+    "source": "generic-default",
+    "editable": true,
+    "noteTr": "Tipik değer; kimya ve yüke göre değişir."
+   },
+   {
+    "id": "internalResistance",
+    "name": {
+     "tr": "İç direnç (model)",
+     "en": "Internal resistance (model)"
+    },
+    "unit": "ohm",
+    "unitSymbol": "Ω",
+    "valueType": "number",
+    "default": 1.7,
+    "min": 0.0,
+    "max": 50.0,
+    "options": null,
+    "kind": "configurable",
+    "source": "generic-default",
+    "editable": true,
+    "noteTr": null
+   },
+   {
+    "id": "stateOfCharge",
+    "name": {
+     "tr": "Doluluk oranı",
+     "en": "State of charge"
+    },
+    "unit": "ratio",
+    "unitSymbol": "",
+    "valueType": "number",
+    "default": 1.0,
+    "min": 0.0,
+    "max": 1.0,
+    "options": null,
+    "kind": "configurable",
+    "source": "generic-default",
+    "editable": true,
+    "noteTr": null
+   },
+   {
+    "id": "nominalVoltage",
+    "name": {
+     "tr": "Anma gerilimi",
+     "en": "Nominal voltage"
+    },
+    "unit": "V",
+    "unitSymbol": "V",
+    "valueType": "number",
+    "default": 9.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "rating",
+    "source": "manufacturer-spec",
+    "editable": false,
+    "noteTr": null
+   }
+  ],
+  "simulation": {
+   "modelRef": "notreda.sim.battery",
+   "deviceHint": null,
+   "status": "reference-only"
+  }
+ },
+ "schematic": {
+  "symbolRef": "notreda.sym.battery",
+  "status": "reference-only"
+ },
+ "pcb": {
+  "footprintRef": null,
+  "kicadEquivalent": null,
+  "packageName": "PP3 blok",
+  "footprintVerified": false,
+  "status": "not-applicable"
+ },
+ "assets": {
+  "model": "assets/models/battery-9v.glb",
+  "thumbnail": "assets/thumbnails/battery-9v.png",
+  "metadata": "assets/metadata/battery-9v.json",
+  "blendSource": "blender/source/battery-9v.blend"
+ },
+ "materials": [
+  "NL_ink_white",
+  "NL_label_black",
+  "NL_metal_steel",
+  "NL_plastic_black"
+ ],
+ "dynamicMaterials": [],
+ "interactiveParts": [],
+ "attachPoints": [],
+ "extensions": {},
+ "modelStats": {
+  "triangles": 446,
+  "vertices": 470,
+  "meshes": 1,
+  "nodes": 4,
+  "instancedNodes": 0,
+  "materials": 4,
+  "textures": 0,
+  "glbBytes": 18140,
+  "generationSeconds": 0.1646,
+  "exportSeconds": 0.0624,
+  "thumbnailSeconds": 2.1756,
+  "usesGpuInstancing": false,
+  "glbVertices": 494,
+  "glbDrawCalls": 4,
+  "worstAnchorDistanceMm": 1.9
+ },
+ "capabilities": {
+  "visualModel": "available",
+  "physicalMetadata": "validated",
+  "electricalPins": "validated",
+  "simulationModel": "reference-only",
+  "schematicSymbol": "reference-only",
+  "pcbFootprint": "not-applicable"
+ },
+ "validation": {
+  "status": "validated",
+  "pinMappingSource": "web-crosscheck",
+  "checks": {
+   "requiredFields": {
+    "ok": true
+   },
+   "schemaVersion": {
+    "ok": true
+   },
+   "assetPathsPortable": {
+    "ok": true
+   },
+   "assetFilesExist": {
+    "ok": true
+   },
+   "thumbnail": {
+    "ok": true
+   },
+   "thumbnailMetadataFree": {
+    "ok": true
+   },
+   "blendSource": {
+    "ok": true
+   },
+   "pinDefinitions": {
+    "ok": true
+   },
+   "internalConnections": {
+    "ok": true
+   },
+   "electricalParameters": {
+    "ok": true
+   },
+   "materialsKnown": {
+    "ok": true
+   },
+   "glbContainer": {
+    "ok": true
+   },
+   "rootNode": {
+    "ok": true,
+    "detail": "scene roots: ['NL_ROOT__battery-9v']"
+   },
+   "noTextures": {
+    "ok": true
+   },
+   "materialsMatch": {
+    "ok": true
+   },
+   "triangleCount": {
+    "ok": true
+   },
+   "unitScaleMetres": {
+    "ok": true,
+    "detail": "largest dimension 48.500 mm"
+   },
+   "boundingBox": {
+    "ok": true
+   },
+   "anchorPositions": {
+    "ok": true
+   },
+   "interactiveAndAttachNodes": {
+    "ok": true
+   },
+   "anchorGeometry": {
+    "ok": true
+   }
+  },
+  "validatedAt": "2026-12-02T13:18:25Z",
+  "validatorVersion": "1.0.0"
+ },
+ "notes": {
+  "tr": [
+   "Azami ölçüler (48,5 × 26,5 × 17,5 mm), çıtçıt merkez aralığı (12,45–12,95 mm) ve kutup biçimleri (küçük yuvarlak erkek çıtçıt = artı, büyük altıgen/sekizgen dişi çıtçıt = eksi) kaynaklarla çapraz doğrulanmıştır."
+  ]
+ },
+ "references": [
+  {
+   "title": "IEC 60086-2 primary batteries - physical and electrical specifications (6LR61)",
+   "publisher": "IEC",
+   "url": null,
+   "document": null,
+   "usedFor": [
+    "dimensions"
+   ],
+   "verification": "web-crosscheck",
+   "accessed": "2026-12-02",
+   "redistributed": false
+  },
+  {
+   "title": "Energizer 522 (9 V, ANSI 1604A / IEC 6LR61) product datasheet",
+   "publisher": "Energizer",
+   "url": "https://data.energizer.com/pdfs/522.pdf",
+   "document": null,
+   "usedFor": [
+    "dimensions",
+    "terminal-spacing",
+    "polarity"
+   ],
+   "verification": "web-crosscheck",
+   "accessed": "2026-12-02",
+   "redistributed": false
+  }
+ ],
+ "provenance": {
+  "geometry": "original-procedural",
+  "generator": "nlgen 1.0.0",
+  "template": "power.battery_9v",
+  "blenderVersion": "5.3.0",
+  "generatedAt": "2026-12-02T13:15:57Z",
+  "thirdPartyAssets": [],
+  "license": "unassigned - pending NOTREDA Labs licensing decision"
+ }
+}

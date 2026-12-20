@@ -1,0 +1,98 @@
+{
+  "id": "opamp_ideal",
+  "componentDefinitionId": "opamp_ideal",
+  "name": {
+    "tr": "İdeal Op-Amp",
+    "en": "Ideal Op-Amp"
+  },
+  "category": "opamp",
+  "referencePrefix": "U",
+  "units": [
+    {
+      "name": "",
+      "graphics": [
+        {
+          "type": "polyline",
+          "points": [
+            -5,
+            -7.5,
+            -5,
+            7.5,
+            7.5,
+            0
+          ],
+          "closed": true,
+          "fill": "body"
+        },
+        {
+          "type": "line",
+          "x1": -4,
+          "y1": -2.5,
+          "x2": -2.4,
+          "y2": -2.5
+        },
+        {
+          "type": "line",
+          "x1": -3.2,
+          "y1": -3.3,
+          "x2": -3.2,
+          "y2": -1.7
+        },
+        {
+          "type": "line",
+          "x1": -4,
+          "y1": 2.5,
+          "x2": -2.4,
+          "y2": 2.5
+        }
+      ],
+      "pins": [
+        {
+          "id": "IN_P",
+          "name": "+",
+          "number": "1",
+          "x": -10,
+          "y": -2.5,
+          "side": "left",
+          "length": 5,
+          "electricalType": "input",
+          "hideName": true
+        },
+        {
+          "id": "IN_N",
+          "name": "-",
+          "number": "2",
+          "x": -10,
+          "y": 2.5,
+          "side": "left",
+          "length": 5,
+          "electricalType": "input",
+          "hideName": true
+        },
+        {
+          "id": "OUT",
+          "name": "OUT",
+          "number": "3",
+          "x": 12.5,
+          "y": 0,
+          "side": "right",
+          "length": 5,
+          "electricalType": "output",
+          "hideName": true
+        }
+      ]
+    }
+  ],
+  "parameters": [],
+  "defaultValue": "OPAMP",
+  "keywords": [
+    "opamp",
+    "ideal",
+    "işlemsel yükselteç"
+  ],
+  "verification": {
+    "status": "generic",
+    "sources": [],
+    "note": "Ideal simulation element without a physical package."
+  }
+}

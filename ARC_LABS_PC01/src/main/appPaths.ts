@@ -1,0 +1,61 @@
+import { app } from 'electron';
+import path from 'node:path';
+
+export interface AppPaths {
+  /** Folder that contains `main/`, `preload/` and `renderer/` build output. */
+  bundleRoot: string;
+  rendererDir: string;
+  preloadFile: string;
+  userData: string;
+  logs: string;
+  recovery: string;
+  settingsFile: string;
+  recentFile: string;
+  windowStateFile: string;
+  samplesDir: string;
+  licensesFile: string;
+  /** Root for assets contributed by modules (GLB models, thumbnails, ...). */
+  moduleAssetsDir: string;
+  iconFile: string;
+}
+
+/**
+ * Resolves every location used by the main process.
+ *
+ * User data:
+ * - `NOTREDA_USER_DATA_DIR` (absolute path) when set — portable mode and tests,
+ * - `<project>/.userdata/dev` for unpackaged development runs, so development
+ *   never touches the real profile,
+ * - the standard per-user application data folder for the installed product.
+ *
+ * Electron creates the standard folder as soon as `app.getPath('userData')` is
+ * called, so it is only asked for when that folder is really going to be used.
+ */
+export function resolveAppPaths(): AppPaths {
+  const bundleRoot = path.resolve(__dirname, '..');
+  const projectRoot = path.resolve(bundleRoot, '..');
+  const override = process.env.NOTREDA_USER_DATA_DIR;
+  let userData: string;
+  if (override && path.isAbsolute(override)) userData = path.normalize(override);
+  else if (!app.isPackaged) userData = path.join(projectRoot, '.userdata', 'dev');
+  else userData = app.getPath('userData');
+
+  const resources = app.isPackaged ? process.resourcesPath : projectRoot;
+  return {
+    bundleRoot,
+    rendererDir: path.join(bundleRoot, 'renderer'),
+    preloadFile: path.join(bundleRoot, 'preload', 'preload.cjs'),
+    userData,
+    logs: path.join(userData, 'logs'),
+    recovery: path.join(userData, 'recovery'),
+    settingsFile: path.join(userData, 'settings.json'),
+    recentFile: path.join(userData, 'recent-projects.json'),
+    windowStateFile: path.join(userData, 'window-state.json'),
+    samplesDir: app.isPackaged ? path.join(resources, 'samples') : path.join(projectRoot, 'assets', 'samples'),
+    licensesFile: app.isPackaged
+      ? path.join(resources, 'licenses', 'THIRD_PARTY_NOTICES.txt')
+      : path.join(projectRoot, 'assets', 'licenses', 'THIRD_PARTY_NOTICES.txt'),
+    moduleAssetsDir: path.join(resources, 'module-assets'),
+    iconFile: app.isPackaged ? path.join(resources, 'icons', 'icon.ico') : path.join(projectRoot, 'assets', 'icons', 'icon.ico'),
+  };
+}

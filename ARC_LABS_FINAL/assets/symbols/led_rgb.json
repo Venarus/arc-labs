@@ -1,0 +1,86 @@
+{
+  "id": "led_rgb",
+  "componentDefinitionId": "led_rgb",
+  "name": {
+    "tr": "RGB LED (Ortak Katot)",
+    "en": "RGB LED (Common Cathode)"
+  },
+  "category": "diode",
+  "referencePrefix": "D",
+  "units": [
+    {
+      "name": "",
+      "graphics": [
+        {
+          "type": "rect",
+          "x": -5,
+          "y": -5,
+          "width": 10,
+          "height": 10,
+          "fill": "body"
+        },
+        {
+          "type": "text",
+          "x": 0,
+          "y": 0,
+          "text": "RGB",
+          "size": 1.8,
+          "anchor": "middle"
+        }
+      ],
+      "pins": [
+        {
+          "id": "R",
+          "name": "R",
+          "number": "1",
+          "x": -10,
+          "y": -2.5,
+          "side": "left",
+          "length": 5,
+          "electricalType": "passive"
+        },
+        {
+          "id": "G",
+          "name": "G",
+          "number": "3",
+          "x": -10,
+          "y": 0,
+          "side": "left",
+          "length": 5,
+          "electricalType": "passive"
+        },
+        {
+          "id": "B",
+          "name": "B",
+          "number": "4",
+          "x": -10,
+          "y": 2.5,
+          "side": "left",
+          "length": 5,
+          "electricalType": "passive"
+        },
+        {
+          "id": "K",
+          "name": "K",
+          "number": "2",
+          "x": 10,
+          "y": 0,
+          "side": "right",
+          "length": 5,
+          "electricalType": "passive"
+        }
+      ]
+    }
+  ],
+  "parameters": [],
+  "defaultValue": "RGB",
+  "keywords": [
+    "rgb",
+    "led"
+  ],
+  "verification": {
+    "status": "unverified",
+    "sources": [],
+    "note": "Lead order (R, K, G, B) is common for 5 mm RGB LEDs but differs between manufacturers."
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "name": "@notreda/desktop",
+  "productName": "Arc Labs",
+  "version": "0.12.0",
+  "description": "Arc Labs - birlesik masaustu uygulamasi: Electron kabugu, Turkce arayuz ve bes modulun entegrasyon katmani.",
+  "private": true,
+  "license": "UNLICENSED",
+  "author": "Arc Labs",
+  "type": "module",
+  "main": "dist/main/main.cjs",
+  "engines": {
+    "node": ">=22.18.0"
+  },
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "start": "node scripts/start.mjs",
+    "typecheck": "tsc -p tsconfig.node.json && tsc -p tsconfig.web.json && tsc -p tsconfig.test.json",
+    "build": "node scripts/build.mjs",
+    "build:e2e": "node scripts/build.mjs --e2e",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "pack": "node scripts/check-release-unlocked.mjs && electron-builder --dir --config electron-builder.yml",
+    "dist": "node scripts/check-release-unlocked.mjs && electron-builder --config electron-builder.yml"
+  },
+  "devDependencies": {
+    "@notreda/shared": "1.0.0",
+    "@notreda/core": "0.2.1",
+    "@notreda/engine3d": "0.4.0",
+    "@notreda/components": "1.2.0",
+    "@notreda/simulation": "0.1.1",
+    "@notreda/pcb-schematic": "0.3.0",
+    "@fontsource-variable/inter": "5.3.0",
+    "@fontsource-variable/jetbrains-mono": "5.3.0",
+    "lucide-react": "1.86.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "three": "0.187.0",
+    "@types/node": "24.19.4",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "@types/three": "0.187.0",
+    "@vitejs/plugin-react": "6.3.1",
+    "ajv": "8.20.0",
+    "electron": "45.6.0",
+    "electron-builder": "26.18.0",
+    "playwright-core": "1.65.2",
+    "typescript": "7.0.2",
+    "vite": "8.4.1",
+    "vitest": "5.1.2"
+  }
+}

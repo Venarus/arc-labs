@@ -1,0 +1,458 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "ntc.lab.fluke-87v",
+ "typeNumber": 2208,
+ "category": "lab-instrument",
+ "classification": {
+  "contractCategory": "instruments",
+  "group": {
+   "id": "multimeters",
+   "names": {
+    "tr": "Multimetreler",
+    "en": "Multimeters"
+   }
+  }
+ },
+ "names": {
+  "tr": "Fluke 87V endüstriyel gerçek RMS dijital multimetre",
+  "en": "Fluke 87V industrial true-RMS digital multimeter"
+ },
+ "description": {
+  "tr": "Fluke 87V endüstriyel gerçek RMS dijital multimetre. Kılıf/yapı: El tipi ölçü aleti, 100 × 201 × 52 mm. Başlıca değerler: Sayım 20000 (yüksek çözünürlük kipi); DC gerilim ölçüm aralığı (en çok) 1000 V; AC gerilim ölçüm aralığı (en çok) 1000 V; DC akım ölçüm aralığı (en çok) 10 A; Direnç ölçüm aralığı (en çok) 50 MΩ. Ölçüm uçları 4 mm banana girişleridir; ön panel yerleşimi temsilidir. Sigorta ve CAT değerleri için üretici kılavuzuna bakınız.",
+  "en": "Fluke 87V industrial true-RMS digital multimeter. Package: Hand-held instrument 100x201x52 mm. Key values: Counts 20000; DC voltage range (max) 1000 V; AC voltage range (max) 1000 V; DC current range (max) 10 A; Resistance range (max) 50 MΩ."
+ },
+ "keywords": [
+  "fluke-87-5",
+  "fluke 87v",
+  "hand-held instrument 100x201x52 mm",
+  "fluke corporation",
+  "multimeter",
+  "multimetreler"
+ ],
+ "referenceDesignatorPrefix": "MM",
+ "variant": {
+  "package": "Hand-held instrument 100x201x52 mm",
+  "manufacturer": "Fluke Corporation",
+  "partNumber": "FLUKE-87-5"
+ },
+ "mounting": {
+  "type": "free",
+  "breadboardCompatible": false,
+  "pinPitchMm": null,
+  "rowSpacingMm": null,
+  "placement": {
+   "hosts": [
+    "bench"
+   ],
+   "snap": "none",
+   "rotationStepDeg": 90,
+   "straddlesCentreChannel": false,
+   "insertion": "downward-plugs",
+   "notesTr": null
+  }
+ },
+ "physical": {
+  "units": "mm",
+  "frame": "right-handed, +Y up, seating plane Y = 0",
+  "boundingBox": {
+   "min": [
+    -53.0,
+    0.0,
+    -103.5
+   ],
+   "max": [
+    53.0,
+    60.02,
+    103.5
+   ]
+  },
+  "size": {
+   "x": 106.0,
+   "y": 60.02,
+   "z": 207.0
+  },
+  "nominalBody": {
+   "length": 201.0,
+   "width": 100.0,
+   "height": 52.0
+  },
+  "dimensionSource": "nominal değerler; kaynak: üretici belgesi",
+  "dimensionVerification": "nominal-generic"
+ },
+ "pins": [
+  {
+   "id": "p1",
+   "number": "1",
+   "name": "A",
+   "displayName": {
+    "tr": "A",
+    "en": "A"
+   },
+   "electricalType": "passive",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_000_1",
+     "position": [
+      -37.5,
+      53.21,
+      79.395
+     ],
+     "direction": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "connector": "binding-post-4mm",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p2",
+   "number": "2",
+   "name": "mAµA",
+   "displayName": {
+    "tr": "mAµA",
+    "en": "mAµA"
+   },
+   "electricalType": "passive",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_001_2",
+     "position": [
+      -12.5,
+      53.21,
+      79.395
+     ],
+     "direction": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "connector": "binding-post-4mm",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p3",
+   "number": "3",
+   "name": "COM",
+   "displayName": {
+    "tr": "COM",
+    "en": "COM"
+   },
+   "electricalType": "passive",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_002_3",
+     "position": [
+      12.5,
+      53.21,
+      79.395
+     ],
+     "direction": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "connector": "binding-post-4mm",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p4",
+   "number": "4",
+   "name": "VΩ",
+   "displayName": {
+    "tr": "VΩ",
+    "en": "VΩ"
+   },
+   "electricalType": "passive",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_003_4",
+     "position": [
+      37.5,
+      53.21,
+      79.395
+     ],
+     "direction": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "connector": "binding-post-4mm",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [],
+      "lengthMm": null
+     }
+    }
+   ]
+  }
+ ],
+ "internalConnections": [],
+ "electrical": {
+  "parameters": [
+   {
+    "id": "counts",
+    "name": {
+     "tr": "Sayım",
+     "en": "Counts"
+    },
+    "unit": null,
+    "unitSymbol": "",
+    "valueType": "number",
+    "default": 20000.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": "yüksek çözünürlük kipi"
+   },
+   {
+    "id": "dc_v_max",
+    "name": {
+     "tr": "DC gerilim ölçüm aralığı (en çok)",
+     "en": "DC voltage range (max)"
+    },
+    "unit": "V",
+    "unitSymbol": "V",
+    "valueType": "number",
+    "default": 1000.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": null
+   },
+   {
+    "id": "ac_v_max",
+    "name": {
+     "tr": "AC gerilim ölçüm aralığı (en çok)",
+     "en": "AC voltage range (max)"
+    },
+    "unit": "V",
+    "unitSymbol": "V",
+    "valueType": "number",
+    "default": 1000.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": null
+   },
+   {
+    "id": "dc_i_max",
+    "name": {
+     "tr": "DC akım ölçüm aralığı (en çok)",
+     "en": "DC current range (max)"
+    },
+    "unit": "A",
+    "unitSymbol": "A",
+    "valueType": "number",
+    "default": 10.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": null
+   },
+   {
+    "id": "r_max",
+    "name": {
+     "tr": "Direnç ölçüm aralığı (en çok)",
+     "en": "Resistance range (max)"
+    },
+    "unit": "ohm",
+    "unitSymbol": "Ω",
+    "valueType": "number",
+    "default": 50000000.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": null
+   },
+   {
+    "id": "bandwidth",
+    "name": {
+     "tr": "Bant genişliği",
+     "en": "Bandwidth"
+    },
+    "unit": "Hz",
+    "unitSymbol": "Hz",
+    "valueType": "number",
+    "default": 20000.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": "AC gerilim"
+   }
+  ],
+  "simulation": {
+   "modelRef": null,
+   "deviceHint": null,
+   "status": "not-available"
+  }
+ },
+ "schematic": {
+  "symbolRef": null,
+  "status": "generated-block"
+ },
+ "pcb": {
+  "footprintRef": "pinheader_1x04",
+  "kicadEquivalent": null,
+  "packageName": "Hand-held instrument 100x201x52 mm",
+  "footprintVerified": false,
+  "status": "available"
+ },
+ "assets": {
+  "model": "models/ntc.lab.fluke-87v.glb",
+  "thumbnail": "thumbnails/ntc.lab.fluke-87v.webp",
+  "metadata": "metadata/ntc.lab.fluke-87v.json",
+  "blendSource": ""
+ },
+ "materials": [
+  "instrument_yellow",
+  "instrument_dark",
+  "plastic_black",
+  "lcd_grey",
+  "plastic_dark",
+  "marking",
+  "plastic_grey",
+  "plastic_red",
+  "metal_brass",
+  "hole_dark",
+  "marking_dark"
+ ],
+ "dynamicMaterials": [],
+ "interactiveParts": [],
+ "attachPoints": [],
+ "extensions": {
+  "source": {
+   "package": "notreda-labs-yeni-bilesenler-0.1.0-20261203",
+   "libraryVersion": "0.1.0",
+   "category": "lab_instrument",
+   "subcategory": "multimeter",
+   "family": "Fluke 87V",
+   "geometryId": "g2015a00939b89ee3",
+   "template": "instrument",
+   "technicalVerification": "pending_review"
+  },
+  "marking": [
+   "FLUKE 87V"
+  ]
+ },
+ "modelStats": {
+  "triangles": 906,
+  "vertices": 1096,
+  "meshes": 1,
+  "nodes": 5,
+  "instancedNodes": 0,
+  "materials": 11,
+  "textures": 0,
+  "glbBytes": 41320,
+  "generationSeconds": 0,
+  "exportSeconds": 0,
+  "thumbnailSeconds": 0,
+  "usesGpuInstancing": false,
+  "glbDrawCalls": 11
+ },
+ "capabilities": {
+  "visualModel": "available",
+  "physicalMetadata": "validated",
+  "electricalPins": "requires-validation",
+  "simulationModel": "not-applicable",
+  "schematicSymbol": "not-available",
+  "pcbFootprint": "available"
+ },
+ "validation": {
+  "status": "validated",
+  "pinMappingSource": "requires-validation",
+  "checks": {
+   "sourceGeometryValidation": {
+    "ok": true,
+    "detail": "automatic geometry validation of the source package"
+   },
+   "anchorPositions": {
+    "ok": true,
+    "detail": "every pin anchor of the GLB within 0.02 mm of the metadata position"
+   },
+   "glbContainer": {
+    "ok": true
+   },
+   "noTextures": {
+    "ok": true
+   }
+  },
+  "validatedAt": "2026-12-02T23:38:16Z",
+  "validatorVersion": "import_expansion 1.0.0"
+ },
+ "notes": {
+  "tr": [
+   "Teknik veriler (pin adları, anma değerleri, ölçüler) atıf yapılan belgelere dayanılarak derlenmiştir; üretici belgesiyle karşılaştırılarak doğrulanmamıştır."
+  ]
+ },
+ "references": [
+  {
+   "title": "Fluke 80 Series V Digital Multimeters Users Manual",
+   "publisher": "Fluke Corporation",
+   "url": null,
+   "document": null,
+   "usedFor": [
+    "pinout",
+    "ratings",
+    "package"
+   ],
+   "verification": "engineering-knowledge",
+   "accessed": "",
+   "redistributed": false
+  }
+ ],
+ "provenance": {
+  "geometry": "Bu proje için üretilmiş özgün parametrik model (şablon: instrument)",
+  "data": "Belirtilen üretici belgeleri ve standartlardan yapay zekâ destekli derleme",
+  "authoring": "ai_assisted",
+  "generator": "notreda_gen",
+  "sourcePackage": "notreda-labs-yeni-bilesenler-0.1.0-20261203",
+  "license": {
+   "model_3d": "Özgün geometri; üçüncü taraf CAD verisi kullanılmamıştır. Hak sahibi: proje sahibi.",
+   "metadata": "Olgusal teknik veriler; atıf yapılan belgeler yayıncılarına aittir.",
+   "generator": "GPL-3.0-or-later (Blender bpy betikleri)",
+   "trademarks": "Üretici adları ve parça numaraları yalnızca tanımlama amacıyla kullanılır."
+  },
+  "thirdPartyAssets": []
+ }
+}

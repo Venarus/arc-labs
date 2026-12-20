@@ -1,0 +1,90 @@
+{
+ "_comment": "Nominal package dimensions used as independent reference values (mm). Sources: JEDEC MS-001 (PDIP: 2.54 mm pitch, 7.62 mm row spacing), JEDEC MS-012 (SOIC narrow body: 1.27 mm pitch), JEDEC TO-236 (SOT-23: 0.95 mm lead pitch, 1.9 mm between the outer leads), JEDEC TO-92 / TO-220 lead pitch 2.54 mm when formed to a 0.1 inch grid, 2.54 mm pin headers, 5.08 mm terminal blocks, Vishay document 20035 (chip resistor land patterns for reflow soldering).",
+ "dip": {
+  "pitch": 2.54,
+  "rowSpacing": 7.62,
+  "footprints": {
+   "dip4": 4,
+   "dip8": 8,
+   "dip14": 14,
+   "dip16": 16,
+   "dip28_narrow": 28
+  }
+ },
+ "soic": {
+  "pitch": 1.27,
+  "footprints": {
+   "soic8": 8,
+   "soic14": 14,
+   "soic16": 16
+  },
+  "rowSpacingRange": [
+   4.9,
+   5.8
+  ]
+ },
+ "headers": {
+  "pitch": 2.54,
+  "footprints": {
+   "pinheader_1x02": 2,
+   "pinheader_1x03": 3,
+   "pinheader_1x04": 4,
+   "pinheader_1x05": 5,
+   "pinheader_1x06": 6,
+   "pinheader_1x08": 8,
+   "pinheader_1x10": 10,
+   "pinheader_1x16": 16
+  }
+ },
+ "screwTerminals": {
+  "pitch": 5.08,
+  "footprints": {
+   "screw_terminal_1x02_p5.08": 2,
+   "screw_terminal_1x03_p5.08": 3
+  }
+ },
+ "axial": {
+  "r_axial_p10.16": 10.16,
+  "d_do35_p7.62": 7.62,
+  "d_do41_p10.16": 10.16
+ },
+ "radial": {
+  "cp_radial_d5_p2": 2.0,
+  "cp_radial_d6.3_p2.5": 2.5,
+  "cp_radial_d8_p3.5": 3.5,
+  "cp_radial_d10_p5": 5.0,
+  "c_disc_p2.54": 2.54,
+  "c_disc_p5.08": 5.08
+ },
+ "to": {
+  "to92_wide_p2.54": 2.54,
+  "to220_vertical": 2.54
+ },
+ "sot23": {
+  "outerLeadSpan": 1.9,
+  "rowDistance": 2.0,
+  "rowDistanceTolerance": 0.3
+ },
+ "chip": {
+  "_definition": "Vishay 20035 reflow land pattern: G = gap between the pads, Y = pad length (along the part), X = pad width. Pad centre distance = G + Y.",
+  "chip_0603": {
+   "G": 0.75,
+   "Y": 0.75,
+   "X": 1.0
+  },
+  "chip_0805": {
+   "G": 1.0,
+   "Y": 0.95,
+   "X": 1.45
+  },
+  "chip_1206": {
+   "G": 1.5,
+   "Y": 1.05,
+   "X": 1.8
+  }
+ },
+ "tact_6x6": {
+  "spanX": 6.5,
+  "spanY": 4.5
+ }
+}

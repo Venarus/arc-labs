@@ -1,0 +1,366 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "ntc.dmr.n20-gear-motor",
+ "typeNumber": 1739,
+ "category": "display-motor-relay",
+ "classification": {
+  "contractCategory": "motors",
+  "group": {
+   "id": "gear-motors",
+   "names": {
+    "tr": "Redüktörlü Motorlar",
+    "en": "Gear Motors"
+   }
+  }
+ },
+ "names": {
+  "tr": "N20 mikro redüktörlü DC motor (6 V)",
+  "en": "N20 micro metal gear motor (6 V)"
+ },
+ "description": {
+  "tr": "N20 mikro redüktörlü DC motor (6 V). Kılıf/yapı: Redüktörlü DC motor. Başlıca değerler: Anma gerilimi 6 V; Besleme gerilimi (en az) 3 V; Besleme gerilimi (en çok) 12 V. Uç polaritesi dönüş yönünü belirler; devir ve tork dişli oranına göre değişir.",
+  "en": "N20 micro metal gear motor (6 V). Package: Gear motor N20 gear motor. Key values: Nominal voltage 6 V; Supply voltage (min) 3 V; Supply voltage (max) 12 V."
+ },
+ "keywords": [
+  "n20 gear motor",
+  "gear motor n20 gear motor",
+  "çeşitli üreticiler",
+  "gear motor",
+  "redüktörlü motorlar",
+  "ga12-n20 30 rpm",
+  "ga12-n20 60 rpm",
+  "ga12-n20 100 rpm",
+  "ga12-n20 200 rpm",
+  "ga12-n20 300 rpm",
+  "ga12-n20 500 rpm",
+  "ga12-n20 1000 rpm"
+ ],
+ "referenceDesignatorPrefix": "M",
+ "variant": {
+  "package": "Gear motor N20 gear motor",
+  "manufacturer": "Çeşitli üreticiler",
+  "partNumber": "N20 gear motor"
+ },
+ "mounting": {
+  "type": "free",
+  "breadboardCompatible": false,
+  "pinPitchMm": null,
+  "rowSpacingMm": null,
+  "placement": {
+   "hosts": [
+    "bench"
+   ],
+   "snap": "none",
+   "rotationStepDeg": 90,
+   "straddlesCentreChannel": false,
+   "insertion": "downward-plugs",
+   "notesTr": null
+  }
+ },
+ "physical": {
+  "units": "mm",
+  "frame": "right-handed, +Y up, seating plane Y = 0",
+  "boundingBox": {
+   "min": [
+    -6.0,
+    0.0,
+    -14.5
+   ],
+   "max": [
+    6.0,
+    10.0,
+    22.0
+   ]
+  },
+  "size": {
+   "x": 12.0,
+   "y": 10.0,
+   "z": 36.5
+  },
+  "nominalBody": {
+   "length": 24.0,
+   "width": 12.0,
+   "height": 10.0
+  },
+  "dimensionSource": "nominal değerler; kaynak: üretici belgesi",
+  "dimensionVerification": "nominal-generic"
+ },
+ "pins": [
+  {
+   "id": "p1",
+   "number": "1",
+   "name": "+",
+   "displayName": {
+    "tr": "+",
+    "en": "+"
+   },
+   "electricalType": "passive",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_000_1",
+     "position": [
+      -4.2,
+      5.0,
+      -14.5
+     ],
+     "direction": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "connector": "solder-lug",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p2",
+   "number": "2",
+   "name": "-",
+   "displayName": {
+    "tr": "-",
+    "en": "-"
+   },
+   "electricalType": "passive",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_001_2",
+     "position": [
+      4.2,
+      5.0,
+      -14.5
+     ],
+     "direction": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "connector": "solder-lug",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [],
+      "lengthMm": null
+     }
+    }
+   ]
+  }
+ ],
+ "internalConnections": [],
+ "electrical": {
+  "parameters": [
+   {
+    "id": "v_nom",
+    "name": {
+     "tr": "Anma gerilimi",
+     "en": "Nominal voltage"
+    },
+    "unit": "V",
+    "unitSymbol": "V",
+    "valueType": "number",
+    "default": 6.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": null
+   },
+   {
+    "id": "vcc_min",
+    "name": {
+     "tr": "Besleme gerilimi (en az)",
+     "en": "Supply voltage (min)"
+    },
+    "unit": "V",
+    "unitSymbol": "V",
+    "valueType": "number",
+    "default": 3.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "rating",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": null
+   },
+   {
+    "id": "vcc_max",
+    "name": {
+     "tr": "Besleme gerilimi (en çok)",
+     "en": "Supply voltage (max)"
+    },
+    "unit": "V",
+    "unitSymbol": "V",
+    "valueType": "number",
+    "default": 12.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "rating",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": null
+   }
+  ],
+  "simulation": {
+   "modelRef": null,
+   "deviceHint": null,
+   "status": "not-available"
+  }
+ },
+ "schematic": {
+  "symbolRef": null,
+  "status": "generated-block"
+ },
+ "pcb": {
+  "footprintRef": "pinheader_1x02",
+  "kicadEquivalent": null,
+  "packageName": "Gear motor N20 gear motor",
+  "footprintVerified": false,
+  "status": "available"
+ },
+ "assets": {
+  "model": "models/ntc.dmr.n20-gear-motor.glb",
+  "thumbnail": "thumbnails/ntc.dmr.n20-gear-motor.webp",
+  "metadata": "metadata/ntc.dmr.n20-gear-motor.json",
+  "blendSource": ""
+ },
+ "materials": [
+  "metal_steel",
+  "plastic_white",
+  "metal_can",
+  "metal_brass"
+ ],
+ "dynamicMaterials": [],
+ "interactiveParts": [],
+ "attachPoints": [],
+ "extensions": {
+  "source": {
+   "package": "notreda-labs-yeni-bilesenler-0.1.0-20261203",
+   "libraryVersion": "0.1.0",
+   "category": "display_motor_relay",
+   "subcategory": "gear_motor",
+   "family": "N20 gear motor",
+   "geometryId": "g4144c9821d830bac",
+   "template": "assembly",
+   "technicalVerification": "pending_review"
+  },
+  "variants": [
+   {
+    "part_number": "GA12-N20 30 rpm",
+    "no_load_speed_rpm": 30.0
+   },
+   {
+    "part_number": "GA12-N20 60 rpm",
+    "no_load_speed_rpm": 60.0
+   },
+   {
+    "part_number": "GA12-N20 100 rpm",
+    "no_load_speed_rpm": 100.0
+   },
+   {
+    "part_number": "GA12-N20 200 rpm",
+    "no_load_speed_rpm": 200.0
+   },
+   {
+    "part_number": "GA12-N20 300 rpm",
+    "no_load_speed_rpm": 300.0
+   },
+   {
+    "part_number": "GA12-N20 500 rpm",
+    "no_load_speed_rpm": 500.0
+   },
+   {
+    "part_number": "GA12-N20 1000 rpm",
+    "no_load_speed_rpm": 1000.0
+   }
+  ]
+ },
+ "modelStats": {
+  "triangles": 364,
+  "vertices": 416,
+  "meshes": 1,
+  "nodes": 3,
+  "instancedNodes": 0,
+  "materials": 4,
+  "textures": 0,
+  "glbBytes": 16220,
+  "generationSeconds": 0,
+  "exportSeconds": 0,
+  "thumbnailSeconds": 0,
+  "usesGpuInstancing": false,
+  "glbDrawCalls": 4
+ },
+ "capabilities": {
+  "visualModel": "available",
+  "physicalMetadata": "validated",
+  "electricalPins": "requires-validation",
+  "simulationModel": "not-applicable",
+  "schematicSymbol": "not-available",
+  "pcbFootprint": "available"
+ },
+ "validation": {
+  "status": "validated",
+  "pinMappingSource": "requires-validation",
+  "checks": {
+   "sourceGeometryValidation": {
+    "ok": true,
+    "detail": "automatic geometry validation of the source package"
+   },
+   "anchorPositions": {
+    "ok": true,
+    "detail": "every pin anchor of the GLB within 0.02 mm of the metadata position"
+   },
+   "glbContainer": {
+    "ok": true
+   },
+   "noTextures": {
+    "ok": true
+   }
+  },
+  "validatedAt": "2026-12-02T23:39:55Z",
+  "validatorVersion": "import_expansion 1.0.0"
+ },
+ "notes": {
+  "tr": [
+   "Teknik veriler (pin adları, anma değerleri, ölçüler) atıf yapılan belgelere dayanılarak derlenmiştir; üretici belgesiyle karşılaştırılarak doğrulanmamıştır."
+  ]
+ },
+ "references": [
+  {
+   "title": "GA12-N20 micro gear motor data sheet",
+   "publisher": "Çeşitli üreticiler",
+   "url": null,
+   "document": null,
+   "usedFor": [
+    "pinout",
+    "ratings",
+    "package"
+   ],
+   "verification": "engineering-knowledge",
+   "accessed": "",
+   "redistributed": false
+  }
+ ],
+ "provenance": {
+  "geometry": "Bu proje için üretilmiş özgün parametrik model (şablon: assembly)",
+  "data": "Belirtilen üretici belgeleri ve standartlardan yapay zekâ destekli derleme",
+  "authoring": "ai_assisted",
+  "generator": "notreda_gen",
+  "sourcePackage": "notreda-labs-yeni-bilesenler-0.1.0-20261203",
+  "license": {
+   "model_3d": "Özgün geometri; üçüncü taraf CAD verisi kullanılmamıştır. Hak sahibi: proje sahibi.",
+   "metadata": "Olgusal teknik veriler; atıf yapılan belgeler yayıncılarına aittir.",
+   "generator": "GPL-3.0-or-later (Blender bpy betikleri)",
+   "trademarks": "Üretici adları ve parça numaraları yalnızca tanımlama amacıyla kullanılır."
+  },
+  "thirdPartyAssets": []
+ }
+}

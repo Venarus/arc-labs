@@ -1,0 +1,3038 @@
+{
+  "generatedAt": "2026-12-02T11:22:08.478Z",
+  "generator": "benchmarks/benchmark-main.mjs",
+  "parameters": {
+    "sizes": [
+      50,
+      100,
+      500
+    ],
+    "qualities": [
+      "low",
+      "medium",
+      "high"
+    ],
+    "instancing": [
+      "on",
+      "off"
+    ],
+    "displayDurationMs": 2500,
+    "maxDisplayPasses": 3,
+    "frameCostFrames": 100,
+    "frameCostBatches": 3,
+    "editIterations": 20,
+    "window": {
+      "width": 1600,
+      "height": 900
+    },
+    "occlusionThrottling": "disabled (CalculateNativeWinOcclusion)"
+  },
+  "hardware": {
+    "cpu": "12th Gen Intel(R) Core(TM) i5-12400",
+    "logicalCores": 12,
+    "totalMemoryGb": 7.33,
+    "freeMemoryGbAtStart": 1.23,
+    "os": "Windows_NT 10.0.19045",
+    "osVersion": "Windows 10 Pro",
+    "arch": "x64",
+    "onBattery": false,
+    "display": {
+      "width": 1920,
+      "height": 1080,
+      "scaleFactor": 1,
+      "refreshRateHz": 75
+    },
+    "gpu": {
+      "devices": [
+        {
+          "vendorId": "0x8086",
+          "deviceId": "0x4692",
+          "active": true,
+          "driverVendor": "Intel",
+          "driverVersion": "32.0.101.7088"
+        },
+        {
+          "vendorId": "0x1414",
+          "deviceId": "0x008c",
+          "active": false,
+          "driverVendor": null,
+          "driverVersion": "10.0.19041.5794"
+        }
+      ],
+      "glRenderer": "ANGLE (Intel, Intel(R) UHD Graphics 730 (0x00004692) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.101.7088)",
+      "glVendor": "Google Inc. (Intel)",
+      "glVersion": "OpenGL ES 3.0 (ANGLE 2.1.29000 git hash: 5b633e5a058c)"
+    },
+    "runtime": {
+      "electron": "45.6.0",
+      "chromium": "156.0.8078.114",
+      "node": "24.23.0",
+      "v8": "15.6.75.63-electron.46fec525e2404bf6"
+    }
+  },
+  "configurations": [
+    {
+      "quality": "low",
+      "instancing": true,
+      "startupMs": 263,
+      "firstSceneLoadMs": 35.2,
+      "webgl": {
+        "vendor": "Google Inc. (Intel)",
+        "renderer": "ANGLE (Intel, Intel(R) UHD Graphics 730 (0x00004692) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+        "antialias": false,
+        "maxTextureSize": 16384
+      },
+      "versions": {
+        "three": "187",
+        "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.8078.114 Electron/45.6.0 Safari/537.36",
+        "devicePixelRatio": 1
+      },
+      "assetLoad": {
+        "wallMs": 26.4,
+        "perAsset": [
+          {
+            "definitionId": "notreda.test.breadboard-830",
+            "ok": true,
+            "loadTimeMs": 26.2
+          },
+          {
+            "definitionId": "notreda.test.breadboard-400",
+            "ok": true,
+            "loadTimeMs": 16.1
+          },
+          {
+            "definitionId": "notreda.test.breadboard-170",
+            "ok": true,
+            "loadTimeMs": 14.1
+          },
+          {
+            "definitionId": "notreda.test.arduino-compatible-uno",
+            "ok": true,
+            "loadTimeMs": 25
+          },
+          {
+            "definitionId": "notreda.test.resistor-axial",
+            "ok": true,
+            "loadTimeMs": 12.4
+          },
+          {
+            "definitionId": "notreda.test.led-5mm-red",
+            "ok": true,
+            "loadTimeMs": 18.6
+          },
+          {
+            "definitionId": "notreda.test.led-5mm-green",
+            "ok": true,
+            "loadTimeMs": 17.4
+          },
+          {
+            "definitionId": "notreda.test.capacitor-electrolytic",
+            "ok": true,
+            "loadTimeMs": 22.9
+          },
+          {
+            "definitionId": "notreda.test.push-button-6mm",
+            "ok": true,
+            "loadTimeMs": 23.9
+          }
+        ]
+      },
+      "scenes": [
+        {
+          "requestedComponents": 50,
+          "components": 50,
+          "wires": 59,
+          "nets": 38,
+          "instancesPerDefinition": {
+            "notreda.test.breadboard-830": 2,
+            "notreda.test.resistor-axial": 16,
+            "notreda.test.led-5mm-green": 4,
+            "notreda.test.capacitor-electrolytic": 15,
+            "notreda.test.push-button-6mm": 8,
+            "notreda.test.led-5mm-red": 4,
+            "notreda.test.arduino-compatible-uno": 1
+          },
+          "loadMs": {
+            "generate": 1.1,
+            "hostLoad": 2.9,
+            "engineLoadAndFirstFrame": 11.6
+          },
+          "views": {
+            "overview": {
+              "presented": {
+                "fps": 74.6,
+                "frames": 187,
+                "frameIntervalMs": {
+                  "mean": 13.4,
+                  "p50": 13.3,
+                  "p95": 13.4,
+                  "p99": 16.4,
+                  "max": 26.9
+                },
+                "passesFps": [
+                  74.6
+                ],
+                "repeatedBecauseWindowWasHidden": 0
+              },
+              "frameCost": {
+                "frames": 100,
+                "cpuMeanMs": 0.614,
+                "meanMs": 4.52,
+                "p50Ms": 4.6,
+                "p95Ms": 5.2,
+                "maxMs": 8.1,
+                "framesPerSecondUncapped": 217.4,
+                "batchMediansMs": [
+                  4.9,
+                  4.7,
+                  4.6
+                ]
+              },
+              "drawCalls": 77,
+              "triangles": 24778,
+              "shadowFrame": null,
+              "canvas": {
+                "width": 892,
+                "height": 667,
+                "pixelRatio": 0.8
+              }
+            },
+            "closeup": {
+              "presented": {
+                "fps": 75,
+                "frames": 188,
+                "frameIntervalMs": {
+                  "mean": 13.33,
+                  "p50": 13.3,
+                  "p95": 13.4,
+                  "p99": 13.5,
+                  "max": 13.5
+                },
+                "passesFps": [
+                  75
+                ],
+                "repeatedBecauseWindowWasHidden": 0
+              },
+              "frameCost": {
+                "frames": 100,
+                "cpuMeanMs": 0.297,
+                "meanMs": 3.197,
+                "p50Ms": 2.4,
+                "p95Ms": 6,
+                "maxMs": 10.6,
+                "framesPerSecondUncapped": 416.7,
+                "batchMediansMs": [
+                  3.7,
+                  2.4,
+                  3.5
+                ]
+              },
+              "drawCalls": 77,
+              "triangles": 24778,
+              "shadowFrame": null,
+              "canvas": {
+                "width": 892,
+                "height": 667,
+                "pixelRatio": 0.8
+              }
+            }
+          },
+          "edit": {
+            "iterations": 20,
+            "applied": 20,
+            "movedComponents": 31,
+            "movedWires": 40,
+            "meanMs": 7.16,
+            "p50Ms": 7.3,
+            "p95Ms": 8.4,
+            "maxMs": 12.4
+          },
+          "idle": {
+            "durationMs": 1201,
+            "framesRendered": 0
+          },
+          "gpuResources": {
+            "geometries": 92,
+            "textures": 2,
+            "programs": 4
+          },
+          "scene": {
+            "instances": 50,
+            "instancesWithAsset": 50,
+            "instancingPools": 30,
+            "pooledInstances": 122,
+            "wires": 59,
+            "componentTriangles": 17290,
+            "wireTriangles": 6070
+          },
+          "memory": {
+            "usedJsHeapMb": 11.9,
+            "totalJsHeapMb": 22.4,
+            "rendererWorkingSetMb": 111,
+            "gpuProcessWorkingSetMb": 240,
+            "browserWorkingSetMb": 98.2
+          },
+          "systemIdleSeconds": 10,
+          "processorsBusyPercent": 13.6
+        },
+        {
+          "requestedComponents": 100,
+          "components": 100,
+          "wires": 118,
+          "nets": 75,
+          "instancesPerDefinition": {
+            "notreda.test.breadboard-830": 4,
+            "notreda.test.resistor-axial": 32,
+            "notreda.test.led-5mm-green": 8,
+            "notreda.test.capacitor-electrolytic": 31,
+            "notreda.test.push-button-6mm": 15,
+            "notreda.test.led-5mm-red": 8,
+            "notreda.test.arduino-compatible-uno": 2
+          },
+          "loadMs": {
+            "generate": 2.2,
+            "hostLoad": 3.1,
+            "engineLoadAndFirstFrame": 12.2
+          },
+          "views": {
+            "overview": {
+              "presented": {
+                "fps": 75,
+                "frames": 188,
+                "frameIntervalMs": {
+                  "mean": 13.33,
+                  "p50": 13.3,
+                  "p95": 13.4,
+                  "p99": 13.5,
+                  "max": 13.5
+                },
+                "passesFps": [
+                  75
+                ],
+                "repeatedBecauseWindowWasHidden": 0
+              },
+              "frameCost": {
+                "frames": 100,
+                "cpuMeanMs": 0.708,
+                "meanMs": 4.282,
+                "p50Ms": 3.9,
+                "p95Ms": 6.7,
+                "maxMs": 8.4,
+                "framesPerSecondUncapped": 256.4,
+                "batchMediansMs": [
+                  5.3,
+                  5.1,
+                  3.9
+                ]
+              },
+              "drawCalls": 136,
+              "triangles": 49620,
+              "shadowFrame": null,
+              "canvas": {
+                "width": 892,
+                "height": 667,
+                "pixelRatio": 0.8
+              }
+            },
+            "closeup": {
+              "presented": {
+                "fps": 75,
+                "frames": 188,
+                "frameIntervalMs": {
+                  "mean": 13.33,
+                  "p50": 13.3,
+                  "p95": 13.4,
+                  "p99": 13.5,
+                  "max": 13.5
+                },
+                "passesFps": [
+                  75
+                ],
+                "repeatedBecauseWindowWasHidden": 0
+              },
+              "frameCost": {
+                "frames": 100,
+                "cpuMeanMs": 0.275,
+                "meanMs": 3.229,
+                "p50Ms": 3.2,
+                "p95Ms": 3.7,
+                "maxMs": 6.4,
+                "framesPerSecondUncapped": 312.5,
+                "batchMediansMs": [
+                  3.2,
+                  5.9,
+                  6
+                ]
+              },
+              "drawCalls": 136,
+              "triangles": 49620,
+              "shadowFrame": null,
+              "canvas": {
+                "width": 892,
+                "height": 667,
+                "pixelRatio": 0.8
+              }
+            }
+          },
+          "edit": {
+            "iterations": 20,
+            "applied": 20,
+            "movedComponents": 31,
+            "movedWires": 40,
+            "meanMs": 9.15,
+            "p50Ms": 8.7,
+            "p95Ms": 10.9,
+            "maxMs": 13.6
+          },
+          "idle": {
+            "durationMs": 1202,
+            "framesRendered": 0
+          },
+          "gpuResources": {
+            "geometries": 151,
+            "textures": 2,
+            "programs": 4
+          },
+          "scene": {
+            "instances": 100,
+            "instancesWithAsset": 100,
+            "instancingPools": 30,
+            "pooledInstances": 244,
+            "wires": 118,
+            "componentTriangles": 34546,
+            "wireTriangles": 12240
+          },
+          "memory": {
+            "usedJsHeapMb": 11.2,
+            "totalJsHeapMb": 28.8,
+            "rendererWorkingSetMb": 124.1,
+            "gpuProcessWorkingSetMb": 251,
+            "browserWorkingSetMb": 98.6
+          },
+          "systemIdleSeconds": 0,
+          "processorsBusyPercent": 14.2
+        },
+        {
+          "requestedComponents": 500,
+          "components": 500,
+          "wires": 572,
+          "nets": 365,
+          "instancesPerDefinition": {
+            "notreda.test.breadboard-830": 16,
+            "notreda.test.resistor-axial": 159,
+            "notreda.test.led-5mm-green": 40,
+            "notreda.test.capacitor-electrolytic": 158,
+            "notreda.test.push-button-6mm": 79,
+            "notreda.test.led-5mm-red": 40,
+            "notreda.test.arduino-compatible-uno": 8
+          },
+          "loadMs": {
+            "generate": 6,
+            "hostLoad": 10.6,
+            "engineLoadAndFirstFrame": 22.5
+          },
+          "views": {
+            "overview": {
+              "presented": {
+                "fps": 66.6,
+                "frames": 167,
+                "frameIntervalMs": {
+                  "mean": 15.01,
+                  "p50": 13.3,
+                  "p95": 26.7,
+                  "p99": 39.4,
+                  "max": 53.3
+                },
+                "passesFps": [
+                  65.9,
+                  65.5,
+                  66.6
+                ],
+                "repeatedBecauseWindowWasHidden": 0
+              },
+              "frameCost": {
+                "frames": 100,
+                "cpuMeanMs": 4.168,
+                "meanMs": 10.684,
+                "p50Ms": 8,
+                "p95Ms": 23.5,
+                "maxMs": 30.3,
+                "framesPerSecondUncapped": 125,
+                "batchMediansMs": [
+                  11.9,
+                  8,
+                  12.3
+                ]
+              },
+              "drawCalls": 590,
+              "triangles": 233912,
+              "shadowFrame": null,
+              "canvas": {
+                "width": 892,
+                "height": 667,
+                "pixelRatio": 0.8
+              }
+            },
+            "closeup": {
+              "presented": {
+                "fps": 73,
+                "frames": 183,
+                "frameIntervalMs": {
+                  "mean": 13.7,
+                  "p50": 13.3,
+                  "p95": 13.5,
+                  "p99": 27.1,
+                  "max": 27.2
+                },
+                "passesFps": [
+                  67.8,
+                  73
+                ],
+                "repeatedBecauseWindowWasHidden": 0
+              },
+              "frameCost": {
+                "frames": 100,
+                "cpuMeanMs": 0.938,
+                "meanMs": 6.664,
+                "p50Ms": 5.9,
+                "p95Ms": 8.4,
+                "maxMs": 37.8,
+                "framesPerSecondUncapped": 169.5,
+                "batchMediansMs": [
+                  10.5,
+                  5.9,
+                  6.2
+                ]
+              },
+              "drawCalls": 486,
+              "triangles": 228712,
+              "shadowFrame": null,
+              "canvas": {
+                "width": 892,
+                "height": 667,
+                "pixelRatio": 0.8
+              }
+            }
+          },
+          "edit": {
+            "iterations": 20,
+            "applied": 20,
+            "movedComponents": 31,
+            "movedWires": 40,
+            "meanMs": 11.5,
+            "p50Ms": 11.1,
+            "p95Ms": 12.9,
+            "maxMs": 16
+          },
+          "idle": {
+            "durationMs": 1204,
+            "framesRendered": 0
+          },
+          "gpuResources": {
+            "geometries": 605,
+            "textures": 2,
+            "programs": 4
+          },
+          "scene": {
+            "instances": 500,
+            "instancesWithAsset": 500,
+            "instancingPools": 30,
+            "pooledInstances": 1229,
+            "wires": 572,
+            "componentTriangles": 165632,
+            "wireTriangles": 54550
+          },
+          "memory": {
+            "usedJsHeapMb": 17.4,
+            "totalJsHeapMb": 34.9,
+            "rendererWorkingSetMb": 133.7,
+            "gpuProcessWorkingSetMb": 287.1,
+            "browserWorkingSetMb": 90.4
+          },
+          "systemIdleSeconds": 0,
+          "processorsBusyPercent": 56.5
+        }
+      ]
+    },
+    {
+      "quality": "low",
+      "instancing": false,
+      "startupMs": 256,
+      "firstSceneLoadMs": 39.9,
+      "webgl": {
+        "vendor": "Google Inc. (Intel)",
+        "renderer": "ANGLE (Intel, Intel(R) UHD Graphics 730 (0x00004692) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+        "antialias": false,
+        "maxTextureSize": 16384
+      },
+      "versions": {
+        "three": "187",
+        "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.8078.114 Electron/45.6.0 Safari/537.36",
+        "devicePixelRatio": 1
+      },
+      "assetLoad": {
+        "wallMs": 19.4,
+        "perAsset": [
+          {
+            "definitionId": "notreda.test.breadboard-830",
+            "ok": true,
+            "loadTimeMs": 15.4
+          },
+          {
+            "definitionId": "notreda.test.breadboard-400",
+            "ok": true,
+            "loadTimeMs": 14
+          },
+          {
+            "definitionId": "notreda.test.breadboard-170",
+            "ok": true,
+            "loadTimeMs": 9.8
+          },
+          {
+            "definitionId": "notreda.test.arduino-compatible-uno",
+            "ok": true,
+            "loadTimeMs": 16.6
+          },
+          {
+            "definitionId": "notreda.test.resistor-axial",
+            "ok": true,
+            "loadTimeMs": 11.2
+          },
+          {
+            "definitionId": "notreda.test.led-5mm-red",
+            "ok": true,
+            "loadTimeMs": 17.8
+          },
+          {
+            "definitionId": "notreda.test.led-5mm-green",
+            "ok": true,
+            "loadTimeMs": 18.3
+          },
+          {
+            "definitionId": "notreda.test.capacitor-electrolytic",
+            "ok": true,
+            "loadTimeMs": 17.3
+          },
+          {
+            "definitionId": "notreda.test.push-button-6mm",
+            "ok": true,
+            "loadTimeMs": 18.8
+          }
+        ]
+      },
+      "scenes": [
+        {
+          "requestedComponents": 50,
+          "components": 50,
+          "wires": 59,
+          "nets": 38,
+          "instancesPerDefinition": {
+            "notreda.test.breadboard-830": 2,
+            "notreda.test.resistor-axial": 16,
+            "notreda.test.led-5mm-green": 4,
+            "notreda.test.capacitor-electrolytic": 15,
+            "notreda.test.push-button-6mm": 8,
+            "notreda.test.led-5mm-red": 4,
+            "notreda.test.arduino-compatible-uno": 1
+          },
+          "loadMs": {
+            "generate": 1.6,
+            "hostLoad": 3.4,
+            "engineLoadAndFirstFrame": 15.5
+          },
+          "views": {
+            "overview": {
+              "presented": {
+                "fps": 75,
+                "frames": 188,
+                "frameIntervalMs": {
+                  "mean": 13.33,
+                  "p50": 13.3,
+                  "p95": 13.4,
+                  "p99": 13.5,
+                  "max": 13.5
+                },
+                "passesFps": [
+                  75
+                ],
+                "repeatedBecauseWindowWasHidden": 0
+              },
+              "frameCost": {
+                "frames": 100,
+                "cpuMeanMs": 0.482,
+                "meanMs": 3.719,
+                "p50Ms": 2.7,
+                "p95Ms": 5.7,
+                "maxMs": 9.9,
+                "framesPerSecondUncapped": 370.4,
+                "batchMediansMs": [
+                  5.1,
+                  2.7,
+                  3.5
+                ]
+              },
+              "drawCalls": 183,
+              "triangles": 24778,
+              "shadowFrame": null,
+              "canvas": {
+                "width": 892,
+                "height": 667,
+                "pixelRatio": 0.8
+              }
+            },
+            "closeup": {
+              "presented": {
+                "fps": 75,
+                "frames": 188,
+                "frameIntervalMs": {
+                  "mean": 13.33,
+                  "p50": 13.3,
+                  "p95": 13.4,
+                  "p99": 13.6,
+                  "max": 13.7
+                },
+                "passesFps": [
+                  75
+                ],
+                "repeatedBecauseWindowWasHidden": 0
+              },
+              "frameCost": {
+                "frames": 100,
+                "cpuMeanMs": 0.397,
+                "meanMs": 3.744,
+                "p50Ms": 3.7,
+                "p95Ms": 4.2,
+                "maxMs": 7.3,
+                "framesPerSecondUncapped": 270.3,
+                "batchMediansMs": [
+                  3.7,
+                  3.8,
+                  4.7
+                ]
+              },
+              "drawCalls": 183,
+              "triangles": 24778,
+              "shadowFrame": null,
+              "canvas": {
+                "width": 892,
+                "height": 667,
+                "pixelRatio": 0.8
+              }
+            }
+          },
+          "edit": {
+            "iterations": 20,
+            "applied": 20,
+            "movedComponents": 31,
+            "movedWires": 40,
+            "meanMs": 7.91,
+            "p50Ms": 7.3,
+            "p95Ms": 9.1,
+            "maxMs": 11.9
+          },
+          "idle": {
+            "durationMs": 1201,
+            "framesRendered": 0
+          },
+          "gpuResources": {
+            "geometries": 78,
+            "textures": 2,
+            "programs": 4
+          },
+          "scene": {
+            "instances": 50,
+            "instancesWithAsset": 50,
+            "instancingPools": 0,
+            "pooledInstances": 0,
+            "wires": 59,
+            "componentTriangles": 17290,
+            "wireTriangles": 6070
+          },
+          "memory": {
+            "usedJsHeapMb": 11.6,
+            "totalJsHeapMb": 21.2,
+            "rendererWorkingSetMb": 124.7,
+            "gpuProcessWorkingSetMb": 248.1,
+            "browserWorkingSetMb": 100.6
+          },
+          "systemIdleSeconds": 0,
+          "processorsBusyPercent": 19.1
+        },
+        {
+          "requestedComponents": 100,
+          "components": 100,
+          "wires": 118,
+          "nets": 75,
+          "instancesPerDefinition": {
+            "notreda.test.breadboard-830": 4,
+            "notreda.test.resistor-axial": 32,
+            "notreda.test.led-5mm-green": 8,
+            "notreda.test.capacitor-electrolytic": 31,
+            "notreda.test.push-button-6mm": 15,
+            "notreda.test.led-5mm-red": 8,
+            "notreda.test.arduino-compatible-uno": 2
+          },
+          "loadMs": {
+            "generate": 1.5,
+            "hostLoad": 3.7,
+            "engineLoadAndFirstFrame": 15.1
+          },
+          "views": {
+            "overview": {
+              "presented": {
+                "fps": 75,
+                "frames": 188,
+                "frameIntervalMs": {
+                  "mean": 13.33,
+                  "p50": 13.3,
+                  "p95": 13.4,
+                  "p99": 13.5,
+                  "max": 13.6
+                },
+                "passesFps": [
+                  75
+                ],
+                "repeatedBecauseWindowWasHidden": 0
+              },
+              "frameCost": {
+                "frames": 100,
+                "cpuMeanMs": 0.858,
+                "meanMs": 4.327,
+                "p50Ms": 3.8,
+                "p95Ms": 7.5,
+                "maxMs": 9.5,
+                "framesPerSecondUncapped": 263.2,
+                "batchMediansMs": [
+                  4.3,
+                  3.8,
+                  3.8
+                ]
+              },
+              "drawCalls": 364,
+              "triangles": 49620,
+              "shadowFrame": null,
+              "canvas": {
+                "width": 892,
+                "height": 667,
+                "pixelRatio": 0.8
+              }
+            },
+            "closeup": {
+              "presented": {
+                "fps": 75,
+                "frames": 188,
+                "frameIntervalMs": {
+                  "mean": 13.33,
+                  "p50": 13.3,
+                  "p95": 13.4,
+                  "p99": 13.5,
+                  "max": 13.5
+                },
+                "passesFps": [
+                  75
+                ],
+                "repeatedBecauseWindowWasHidden": 0
+              },
+              "frameCost": {
+                "frames": 100,
+                "cpuMeanMs": 0.627,
+                "meanMs": 4.584,
+                "p50Ms": 4.4,
+                "p95Ms": 5.8,
+                "maxMs": 11,
+                "framesPerSecondUncapped": 227.3,
+                "batchMediansMs": [
+                  4.4,
+                  5.8,
+                  6.5
+                ]
+              },
+              "drawCalls": 364,
+              "triangles": 49620,
+              "shadowFrame": null,
+              "canvas": {
+                "width": 892,
+                "height": 667,
+                "pixelRatio": 0.8
+              }
+            }
+          },
+          "edit": {
+            "iterations": 20,
+            "applied": 20,
+            "movedComponents": 31,
+            "movedWires": 40,
+            "meanMs": 10.81,
+            "p50Ms": 10.1,
+            "p95Ms": 14.4,
+            "maxMs": 16.1
+          },
+          "idle": {
+            "durationMs": 1208,
+            "framesRendered": 0
+          },
+          "gpuResources": {
+            "geometries": 137,
+            "textures": 2,
+            "programs": 4
+          },
+          "scene": {
+            "instances": 100,
+            "instancesWithAsset": 100,
+            "instancingPools": 0,
+            "pooledInstances": 0,
+            "wires": 118,
+            "componentTriangles": 34546,
+            "wireTriangles": 12240
+          },
+          "memory": {
+            "usedJsHeapMb": 11.3,
+            "totalJsHeapMb": 29.5,
+            "rendererWorkingSetMb": 136.5,
+            "gpuProcessWorkingSetMb": 264.3,
+            "browserWorkingSetMb": 99.1
+          },
+          "systemIdleSeconds": 0,
+          "processorsBusyPercent": 21.8
+        },
+        {
+          "requestedComponents": 500,
+          "components": 500,
+          "wires": 572,
+          "nets": 365,
+          "instancesPerDefinition": {
+            "notreda.test.breadboard-830": 16,
+            "notreda.test.resistor-axial": 159,
+            "notreda.test.led-5mm-green": 40,
+            "notreda.test.capacitor-electrolytic": 158,
+            "notreda.test.push-button-6mm": 79,
+            "notreda.test.led-5mm-red": 40,
+            "notreda.test.arduino-compatible-uno": 8
+          },
+          "loadMs": {
+            "generate": 5,
+            "hostLoad": 16.1,
+            "engineLoadAndFirstFrame": 35
+          },
+          "views": {
+            "overview": {
+              "presented": {
+                "fps": 74.2,
+                "frames": 186,
+                "frameIntervalMs": {
+                  "mean": 13.47,
+                  "p50": 13.3,
+                  "p95": 13.5,
+                  "p99": 26.5,
+                  "max": 26.9
+                },
+                "passesFps": [
+                  74.2
+                ],
+                "repeatedBecauseWindowWasHidden": 0
+              },
+              "frameCost": {
+                "frames": 100,
+                "cpuMeanMs": 3.501,
+                "meanMs": 8.86,
+                "p50Ms": 8.4,
+                "p95Ms": 12.3,
+                "maxMs": 15.2,
+                "framesPerSecondUncapped": 119,
+                "batchMediansMs": [
+                  14.4,
+                  8.4,
+                  8.5
+                ]
+              },
+              "drawCalls": 1803,
+              "triangles": 233912,
+              "shadowFrame": null,
+              "canvas": {
+                "width": 892,
+                "height": 667,
+                "pixelRatio": 0.8
+              }
+            },
+            "closeup": {
+              "presented": {
+                "fps": 73,
+                "frames": 183,
+                "frameIntervalMs": {
+                  "mean": 13.7,
+                  "p50": 13.3,
+                  "p95": 13.6,
+                  "p99": 26.8,
+                  "max": 26.8
+                },
+                "passesFps": [
+                  73
+                ],
+                "repeatedBecauseWindowWasHidden": 0
+              },
+              "frameCost": {
+                "frames": 100,
+                "cpuMeanMs": 2.15,
+                "meanMs": 7.179,
+                "p50Ms": 6.6,
+                "p95Ms": 9.8,
+                "maxMs": 14.1,
+                "framesPerSecondUncapped": 151.5,
+                "batchMediansMs": [
+                  6.6,
+                  6.9,
+                  7.7
+                ]
+              },
+              "drawCalls": 1133,
+              "triangles": 169318,
+              "shadowFrame": null,
+              "canvas": {
+                "width": 892,
+                "height": 667,
+                "pixelRatio": 0.8
+              }
+            }
+          },
+          "edit": {
+            "iterations": 20,
+            "applied": 20,
+            "movedComponents": 31,
+            "movedWires": 40,
+            "meanMs": 11.36,
+            "p50Ms": 11.4,
+            "p95Ms": 13.3,
+            "maxMs": 14.4
+          },
+          "idle": {
+            "durationMs": 1204,
+            "framesRendered": 0
+          },
+          "gpuResources": {
+            "geometries": 594,
+            "textures": 2,
+            "programs": 4
+          },
+          "scene": {
+            "instances": 500,
+            "instancesWithAsset": 500,
+            "instancingPools": 0,
+            "pooledInstances": 0,
+            "wires": 572,
+            "componentTriangles": 169592,
+            "wireTriangles": 54550
+          },
+          "memory": {
+            "usedJsHeapMb": 18.5,
+            "totalJsHeapMb": 53.2,
+            "rendererWorkingSetMb": 164.8,
+            "gpuProcessWorkingSetMb": 303.5,
+            "browserWorkingSetMb": 99.1
+          },
+          "systemIdleSeconds": 0,
+          "processorsBusyPercent": 31
+        }
+      ]
+    },
+    {
+      "quality": "medium",
+      "instancing": true,
+      "startupMs": 256,
+      "firstSceneLoadMs": 54.6,
+      "webgl": {
+        "vendor": "Google Inc. (Intel)",
+        "renderer": "ANGLE (Intel, Intel(R) UHD Graphics 730 (0x00004692) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+        "antialias": true,
+        "maxTextureSize": 16384
+      },
+      "versions": {
+        "three": "187",
+        "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.8078.114 Electron/45.6.0 Safari/537.36",
+        "devicePixelRatio": 1
+      },
+      "assetLoad": {
+        "wallMs": 20,
+        "perAsset": [
+          {
+            "definitionId": "notreda.test.breadboard-830",
+            "ok": true,
+            "loadTimeMs": 16.2
+          },
+          {
+            "definitionId": "notreda.test.breadboard-400",
+            "ok": true,
+            "loadTimeMs": 12.9
+          },
+          {
+            "definitionId": "notreda.test.breadboard-170",
+            "ok": true,
+            "loadTimeMs": 11.4
+          },
+          {
+            "definitionId": "notreda.test.arduino-compatible-uno",
+            "ok": true,
+            "loadTimeMs": 14.3
+          },
+          {
+            "definitionId": "notreda.test.resistor-axial",
+            "ok": true,
+            "loadTimeMs": 17.6
+          },
+          {
+            "definitionId": "notreda.test.led-5mm-red",
+            "ok": true,
+            "loadTimeMs": 15
+          },
+          {
+            "definitionId": "notreda.test.led-5mm-green",
+            "ok": true,
+            "loadTimeMs": 18.2
+          },
+          {
+            "definitionId": "notreda.test.capacitor-electrolytic",
+            "ok": true,
+            "loadTimeMs": 18.8
+          },
+          {
+            "definitionId": "notreda.test.push-button-6mm",
+            "ok": true,
+            "loadTimeMs": 19.3
+          }
+        ]
+      },
+      "scenes": [
+        {
+          "requestedComponents": 50,
+          "components": 50,
+          "wires": 59,
+          "nets": 38,
+          "instancesPerDefinition": {
+            "notreda.test.breadboard-830": 2,
+            "notreda.test.resistor-axial": 16,
+            "notreda.test.led-5mm-green": 4,
+            "notreda.test.capacitor-electrolytic": 15,
+            "notreda.test.push-button-6mm": 8,
+            "notreda.test.led-5mm-red": 4,
+            "notreda.test.arduino-compatible-uno": 1
+          },
+          "loadMs": {
+            "generate": 2.4,
+            "hostLoad": 2.3,
+            "engineLoadAndFirstFrame": 16.3
+          },
+          "views": {
+            "overview": {
+              "presented": {
+                "fps": 70.6,
+                "frames": 177,
+                "frameIntervalMs": {
+                  "mean": 14.16,
+                  "p50": 13.3,
+                  "p95": 26.6,
+                  "p99": 39.8,
+                  "max": 40.2
+                },
+                "passesFps": [
+                  70.6
+                ],
+                "repeatedBecauseWindowWasHidden": 0
+              },
+              "frameCost": {
+                "frames": 100,
+                "cpuMeanMs": 0.659,
+                "meanMs": 6.777,
+                "p50Ms": 6.5,
+                "p95Ms": 7.9,
+                "maxMs": 14.4,
+                "framesPerSecondUncapped": 153.8,
+                "batchMediansMs": [
+                  6.5,
+                  8.2,
+                  7.2
+                ]
+              },
+              "drawCalls": 78,
+              "triangles": 36524,
+              "shadowFrame": {
+                "drawCalls": 155,
+                "triangles": 73046
+              },
+              "canvas": {
+                "width": 1116,
+                "height": 834,
+                "pixelRatio": 1
+              }
+            },
+            "closeup": {
+              "presented": {
+                "fps": 75,
+                "frames": 188,
+                "frameIntervalMs": {
+                  "mean": 13.33,
+                  "p50": 13.3,
+                  "p95": 13.4,
+                  "p99": 13.6,
+                  "max": 13.8
+                },
+                "passesFps": [
+                  75
+                ],
+                "repeatedBecauseWindowWasHidden": 0
+              },
+              "frameCost": {
+                "frames": 100,
+                "cpuMeanMs": 0.469,
+                "meanMs": 5.636,
+                "p50Ms": 5.5,
+                "p95Ms": 6.5,
+                "maxMs": 10.3,
+                "framesPerSecondUncapped": 181.8,
+                "batchMediansMs": [
+                  5.5,
+                  8.1,
+                  7.5
+                ]
+              },
+              "drawCalls": 78,
+              "triangles": 36524,
+              "shadowFrame": {
+                "drawCalls": 155,
+                "triangles": 73046
+              },
+              "canvas": {
+                "width": 1116,
+                "height": 834,
+                "pixelRatio": 1
+              }
+            }
+          },
+          "edit": {
+            "iterations": 20,
+            "applied": 20,
+            "movedComponents": 31,
+            "movedWires": 40,
+            "meanMs": 12.16,
+            "p50Ms": 10.9,
+            "p95Ms": 13.3,
+            "maxMs": 30.1
+          },
+          "idle": {
+            "durationMs": 1204,
+            "framesRendered": 0
+          },
+          "gpuResources": {
+            "geometries": 88,
+            "textures": 4,
+            "programs": 8
+          },
+          "scene": {
+            "instances": 50,
+            "instancesWithAsset": 50,
+            "instancingPools": 26,
+            "pooledInstances": 123,
+            "wires": 59,
+            "componentTriangles": 24318,
+            "wireTriangles": 10788
+          },
+          "memory": {
+            "usedJsHeapMb": 11.7,
+            "totalJsHeapMb": 21.7,
+            "rendererWorkingSetMb": 130.6,
+            "gpuProcessWorkingSetMb": 321,
+            "browserWorkingSetMb": 91.5
+          },
+          "systemIdleSeconds": 9,
+          "processorsBusyPercent": 21.6
+        },
+        {
+          "requestedComponents": 100,
+          "components": 100,
+          "wires": 118,
+          "nets": 75,
+          "instancesPerDefinition": {
+            "notreda.test.breadboard-830": 4,
+            "notreda.test.resistor-axial": 32,
+            "notreda.test.led-5mm-green": 8,
+            "notreda.test.capacitor-electrolytic": 31,
+            "notreda.test.push-button-6mm": 15,
+            "notreda.test.led-5mm-red": 8,
+            "notreda.test.arduino-compatible-uno": 2
+          },
+          "loadMs": {
+            "generate": 1.3,
+            "hostLoad": 2.4,
+            "engineLoadAndFirstFrame": 23.7
+          },
+          "views": {
+            "overview": {
+              "presented": {
+                "fps": 75,
+                "frames": 188,
+                "frameIntervalMs": {
+                  "mean": 13.33,
+                  "p50": 13.3,
+                  "p95": 13.5,
+                  "p99": 13.5,
+                  "max": 13.6
+                },
+                "passesFps": [
+                  75
+                ],
+                "repeatedBecauseWindowWasHidden": 0
+              },
+              "frameCost": {
+                "frames": 100,
+                "cpuMeanMs": 0.739,
+                "meanMs": 6.692,
+                "p50Ms": 6.2,
+                "p95Ms": 9.6,
+                "maxMs": 18.6,
+                "framesPerSecondUncapped": 161.3,
+                "batchMediansMs": [
+                  11.5,
+                  6.2,
+                  6.6
+                ]
+              },
+              "drawCalls": 138,
+              "triangles": 66868,
+              "shadowFrame": {
+                "drawCalls": 275,
+                "triangles": 133734
+              },
+              "canvas": {
+                "width": 1116,
+                "height": 834,
+                "pixelRatio": 1
+              }
+            },
+            "closeup": {
+              "presented": {
+                "fps": 75,
+                "frames": 188,
+                "frameIntervalMs": {
+                  "mean": 13.33,
+                  "p50": 13.3,
+                  "p95": 13.5,
+                  "p99": 13.7,
+                  "max": 13.8
+                },
+                "passesFps": [
+                  75
+                ],
+                "repeatedBecauseWindowWasHidden": 0
+              },
+              "frameCost": {
+                "frames": 100,
+                "cpuMeanMs": 1.276,
+                "meanMs": 10.942,
+                "p50Ms": 7,
+                "p95Ms": 23.5,
+                "maxMs": 31.6,
+                "framesPerSecondUncapped": 142.9,
+                "batchMediansMs": [
+                  8,
+                  17.2,
+                  7
+                ]
+              },
+              "drawCalls": 137,
+              "triangles": 74440,
+              "shadowFrame": {
+                "drawCalls": 273,
+                "triangles": 148878
+              },
+              "canvas": {
+                "width": 1116,
+                "height": 834,
+                "pixelRatio": 1
+              }
+            }
+          },
+          "edit": {
+            "iterations": 20,
+            "applied": 20,
+            "movedComponents": 31,
+            "movedWires": 40,
+            "meanMs": 11.6,
+            "p50Ms": 10.7,
+            "p95Ms": 14.4,
+            "maxMs": 24.3
+          },
+          "idle": {
+            "durationMs": 1201,
+            "framesRendered": 0
+          },
+          "gpuResources": {
+            "geometries": 148,
+            "textures": 4,
+            "programs": 8
+          },
+          "scene": {
+            "instances": 100,
+            "instancesWithAsset": 100,
+            "instancingPools": 27,
+            "pooledInstances": 246,
+            "wires": 118,
+            "componentTriangles": 48602,
+            "wireTriangles": 23004
+          },
+          "memory": {
+            "usedJsHeapMb": 11.6,
+            "totalJsHeapMb": 29.1,
+            "rendererWorkingSetMb": 142.1,
+            "gpuProcessWorkingSetMb": 324.7,
+            "browserWorkingSetMb": 91.5
+          },
+          "systemIdleSeconds": 24,
+          "processorsBusyPercent": 18.4
+        },
+        {
+          "requestedComponents": 500,
+          "components": 500,
+          "wires": 572,
+          "nets": 365,
+          "instancesPerDefinition": {
+            "notreda.test.breadboard-830": 16,
+            "notreda.test.resistor-axial": 159,
+            "notreda.test.led-5mm-green": 40,
+            "notreda.test.capacitor-electrolytic": 158,
+            "notreda.test.push-button-6mm": 79,
+            "notreda.test.led-5mm-red": 40,
+            "notreda.test.arduino-compatible-uno": 8
+          },
+          "loadMs": {
+            "generate": 6.3,
+            "hostLoad": 14.5,
+            "engineLoadAndFirstFrame": 40.5
+          },
+          "views": {
+            "overview": {
+              "presented": {
+                "fps": 75,
+                "frames": 188,
+                "frameIntervalMs": {
+                  "mean": 13.33,
+                  "p50": 13.3,
+                  "p95": 13.4,
+                  "p99": 13.5,
+                  "max": 13.5
+                },
+                "passesFps": [
+                  75
+                ],
+                "repeatedBecauseWindowWasHidden": 0
+              },
+              "frameCost": {
+                "frames": 100,
+                "cpuMeanMs": 2.595,
+                "meanMs": 12.275,
+                "p50Ms": 11.5,
+                "p95Ms": 16.1,
+                "maxMs": 49.4,
+                "framesPerSecondUncapped": 87,
+                "batchMediansMs": [
+                  15.9,
+                  11.5,
+                  11.9
+                ]
+              },
+              "drawCalls": 590,
+              "triangles": 283162,
+              "shadowFrame": {
+                "drawCalls": 1179,
+                "triangles": 566322
+              },
+              "canvas": {
+                "width": 1116,
+                "height": 834,
+                "pixelRatio": 1
+              }
+            },
+            "closeup": {
+              "presented": {
+                "fps": 69.8,
+                "frames": 175,
+                "frameIntervalMs": {
+                  "mean": 14.32,
+                  "p50": 13.3,
+                  "p95": 26.7,
+                  "p99": 26.9,
+                  "max": 27
+                },
+                "passesFps": [
+                  69.8
+                ],
+                "repeatedBecauseWindowWasHidden": 0
+              },
+              "frameCost": {
+                "frames": 100,
+                "cpuMeanMs": 1.932,
+                "meanMs": 12.833,
+                "p50Ms": 12.5,
+                "p95Ms": 15,
+                "maxMs": 21.9,
+                "framesPerSecondUncapped": 80,
+                "batchMediansMs": [
+                  12.5,
+                  13.5,
+                  13.3
+                ]
+              },
+              "drawCalls": 394,
+              "triangles": 319286,
+              "shadowFrame": {
+                "drawCalls": 985,
+                "triangles": 651098
+              },
+              "canvas": {
+                "width": 1116,
+                "height": 834,
+                "pixelRatio": 1
+              }
+            }
+          },
+          "edit": {
+            "iterations": 20,
+            "applied": 20,
+            "movedComponents": 31,
+            "movedWires": 40,
+            "meanMs": 24.17,
+            "p50Ms": 22.4,
+            "p95Ms": 26.1,
+            "maxMs": 49.4
+          },
+          "idle": {
+            "durationMs": 1216,
+            "framesRendered": 0
+          },
+          "gpuResources": {
+            "geometries": 605,
+            "textures": 4,
+            "programs": 8
+          },
+          "scene": {
+            "instances": 500,
+            "instancesWithAsset": 500,
+            "instancingPools": 30,
+            "pooledInstances": 1237,
+            "wires": 572,
+            "componentTriangles": 214284,
+            "wireTriangles": 103800
+          },
+          "memory": {
+            "usedJsHeapMb": 19.1,
+            "totalJsHeapMb": 36.5,
+            "rendererWorkingSetMb": 159.2,
+            "gpuProcessWorkingSetMb": 371,
+            "browserWorkingSetMb": 91.9
+          },
+          "systemIdleSeconds": 0,
+          "processorsBusyPercent": 17.6
+        }
+      ]
+    },
+    {
+      "quality": "medium",
+      "instancing": false,
+      "startupMs": 304,
+      "firstSceneLoadMs": 56.5,
+      "webgl": {
+        "vendor": "Google Inc. (Intel)",
+        "renderer": "ANGLE (Intel, Intel(R) UHD Graphics 730 (0x00004692) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+        "antialias": true,
+        "maxTextureSize": 16384
+      },
+      "versions": {
+        "three": "187",
+        "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.8078.114 Electron/45.6.0 Safari/537.36",
+        "devicePixelRatio": 1
+      },
+      "assetLoad": {
+        "wallMs": 22.9,
+        "perAsset": [
+          {
+            "definitionId": "notreda.test.breadboard-830",
+            "ok": true,
+            "loadTimeMs": 22.5
+          },
+          {
+            "definitionId": "notreda.test.breadboard-400",
+            "ok": true,
+            "loadTimeMs": 18.3
+          },
+          {
+            "definitionId": "notreda.test.breadboard-170",
+            "ok": true,
+            "loadTimeMs": 14.6
+          },
+          {
+            "definitionId": "notreda.test.arduino-compatible-uno",
+            "ok": true,
+            "loadTimeMs": 20.8
+          },
+          {
+            "definitionId": "notreda.test.resistor-axial",
+            "ok": true,
+            "loadTimeMs": 11
+          },
+          {
+            "definitionId": "notreda.test.led-5mm-red",
+            "ok": true,
+            "loadTimeMs": 13.1
+          },
+          {
+            "definitionId": "notreda.test.led-5mm-green",
+            "ok": true,
+            "loadTimeMs": 15.2
+          },
+          {
+            "definitionId": "notreda.test.capacitor-electrolytic",
+            "ok": true,
+            "loadTimeMs": 16.2
+          },
+          {
+            "definitionId": "notreda.test.push-button-6mm",
+            "ok": true,
+            "loadTimeMs": 18.6
+          }
+        ]
+      },
+      "scenes": [
+        {
+          "requestedComponents": 50,
+          "components": 50,
+          "wires": 59,
+          "nets": 38,
+          "instancesPerDefinition": {
+            "notreda.test.breadboard-830": 2,
+            "notreda.test.resistor-axial": 16,
+            "notreda.test.led-5mm-green": 4,
+            "notreda.test.capacitor-electrolytic": 15,
+            "notreda.test.push-button-6mm": 8,
+            "notreda.test.led-5mm-red": 4,
+            "notreda.test.arduino-compatible-uno": 1
+          },
+          "loadMs": {
+            "generate": 1,
+            "hostLoad": 2.6,
+            "engineLoadAndFirstFrame": 21.7
+          },
+          "views": {
+            "overview": {
+              "presented": {
+                "fps": 75,
+                "frames": 188,
+                "frameIntervalMs": {
+                  "mean": 13.33,
+                  "p50": 13.3,
+                  "p95": 13.5,
+                  "p99": 13.7,
+                  "max": 13.7
+                },
+                "passesFps": [
+                  75
+                ],
+                "repeatedBecauseWindowWasHidden": 0
+              },
+              "frameCost": {
+                "frames": 100,
+                "cpuMeanMs": 0.948,
+                "meanMs": 7.157,
+                "p50Ms": 6.9,
+                "p95Ms": 8.9,
+                "maxMs": 13,
+                "framesPerSecondUncapped": 144.9,
+                "batchMediansMs": [
+                  6.9,
+                  7,
+                  8.4
+                ]
+              },
+              "drawCalls": 184,
+              "triangles": 36524,
+              "shadowFrame": {
+                "drawCalls": 367,
+                "triangles": 73046
+              },
+              "canvas": {
+                "width": 1116,
+                "height": 834,
+                "pixelRatio": 1
+              }
+            },
+            "closeup": {
+              "presented": {
+                "fps": 74.6,
+                "frames": 187,
+                "frameIntervalMs": {
+                  "mean": 13.4,
+                  "p50": 13.3,
+                  "p95": 13.5,
+                  "p99": 13.8,
+                  "max": 26.6
+                },
+                "passesFps": [
+                  74.6
+                ],
+                "repeatedBecauseWindowWasHidden": 0
+              },
+              "frameCost": {
+                "frames": 100,
+                "cpuMeanMs": 0.665,
+                "meanMs": 6.66,
+                "p50Ms": 6.1,
+                "p95Ms": 9.3,
+                "maxMs": 11.2,
+                "framesPerSecondUncapped": 163.9,
+                "batchMediansMs": [
+                  6.4,
+                  7.8,
+                  6.1
+                ]
+              },
+              "drawCalls": 184,
+              "triangles": 36524,
+              "shadowFrame": {
+                "drawCalls": 367,
+                "triangles": 73046
+              },
+              "canvas": {
+                "width": 1116,
+                "height": 834,
+                "pixelRatio": 1
+              }
+            }
+          },
+          "edit": {
+            "iterations": 20,
+            "applied": 20,
+            "movedComponents": 31,
+            "movedWires": 40,
+            "meanMs": 11.42,
+            "p50Ms": 10.5,
+            "p95Ms": 13.7,
+            "maxMs": 26.9
+          },
+          "idle": {
+            "durationMs": 1206,
+            "framesRendered": 0
+          },
+          "gpuResources": {
+            "geometries": 79,
+            "textures": 4,
+            "programs": 7
+          },
+          "scene": {
+            "instances": 50,
+            "instancesWithAsset": 50,
+            "instancingPools": 0,
+            "pooledInstances": 0,
+            "wires": 59,
+            "componentTriangles": 24318,
+            "wireTriangles": 10788
+          },
+          "memory": {
+            "usedJsHeapMb": 12.4,
+            "totalJsHeapMb": 21.9,
+            "rendererWorkingSetMb": 125.7,
+            "gpuProcessWorkingSetMb": 327.4,
+            "browserWorkingSetMb": 91.9
+          },
+          "systemIdleSeconds": 0,
+          "processorsBusyPercent": 23.6
+        },
+        {
+          "requestedComponents": 100,
+          "components": 100,
+          "wires": 118,
+          "nets": 75,
+          "instancesPerDefinition": {
+            "notreda.test.breadboard-830": 4,
+            "notreda.test.resistor-axial": 32,
+            "notreda.test.led-5mm-green": 8,
+            "notreda.test.capacitor-electrolytic": 31,
+            "notreda.test.push-button-6mm": 15,
+            "notreda.test.led-5mm-red": 8,
+            "notreda.test.arduino-compatible-uno": 2
+          },
+          "loadMs": {
+            "generate": 1.4,
+            "hostLoad": 3.4,
+            "engineLoadAndFirstFrame": 23.7
+          },
+          "views": {
+            "overview": {
+              "presented": {
+                "fps": 75,
+                "frames": 188,
+                "frameIntervalMs": {
+                  "mean": 13.33,
+                  "p50": 13.3,
+                  "p95": 13.5,
+                  "p99": 13.5,
+                  "max": 13.5
+                },
+                "passesFps": [
+                  75
+                ],
+                "repeatedBecauseWindowWasHidden": 0
+              },
+              "frameCost": {
+                "frames": 100,
+                "cpuMeanMs": 1.114,
+                "meanMs": 8.139,
+                "p50Ms": 7.8,
+                "p95Ms": 9.8,
+                "maxMs": 18.8,
+                "framesPerSecondUncapped": 128.2,
+                "batchMediansMs": [
+                  7.8,
+                  7.9,
+                  11.5
+                ]
+              },
+              "drawCalls": 366,
+              "triangles": 66868,
+              "shadowFrame": {
+                "drawCalls": 731,
+                "triangles": 133734
+              },
+              "canvas": {
+                "width": 1116,
+                "height": 834,
+                "pixelRatio": 1
+              }
+            },
+            "closeup": {
+              "presented": {
+                "fps": 75,
+                "frames": 188,
+                "frameIntervalMs": {
+                  "mean": 13.33,
+                  "p50": 13.3,
+                  "p95": 13.5,
+                  "p99": 13.5,
+                  "max": 13.5
+                },
+                "passesFps": [
+                  75
+                ],
+                "repeatedBecauseWindowWasHidden": 0
+              },
+              "frameCost": {
+                "frames": 100,
+                "cpuMeanMs": 1.19,
+                "meanMs": 8.296,
+                "p50Ms": 8,
+                "p95Ms": 9.7,
+                "maxMs": 15.5,
+                "framesPerSecondUncapped": 125,
+                "batchMediansMs": [
+                  8,
+                  8.9,
+                  13.7
+                ]
+              },
+              "drawCalls": 366,
+              "triangles": 74440,
+              "shadowFrame": {
+                "drawCalls": 731,
+                "triangles": 148878
+              },
+              "canvas": {
+                "width": 1116,
+                "height": 834,
+                "pixelRatio": 1
+              }
+            }
+          },
+          "edit": {
+            "iterations": 20,
+            "applied": 20,
+            "movedComponents": 31,
+            "movedWires": 40,
+            "meanMs": 38.29,
+            "p50Ms": 35.3,
+            "p95Ms": 66,
+            "maxMs": 69.6
+          },
+          "idle": {
+            "durationMs": 1203,
+            "framesRendered": 0
+          },
+          "gpuResources": {
+            "geometries": 139,
+            "textures": 4,
+            "programs": 7
+          },
+          "scene": {
+            "instances": 100,
+            "instancesWithAsset": 100,
+            "instancingPools": 0,
+            "pooledInstances": 0,
+            "wires": 118,
+            "componentTriangles": 48602,
+            "wireTriangles": 23004
+          },
+          "memory": {
+            "usedJsHeapMb": 11.8,
+            "totalJsHeapMb": 29.1,
+            "rendererWorkingSetMb": 110.9,
+            "gpuProcessWorkingSetMb": 329.9,
+            "browserWorkingSetMb": 91.9
+          },
+          "systemIdleSeconds": 0,
+          "processorsBusyPercent": 22.3
+        },
+        {
+          "requestedComponents": 500,
+          "components": 500,
+          "wires": 572,
+          "nets": 365,
+          "instancesPerDefinition": {
+            "notreda.test.breadboard-830": 16,
+            "notreda.test.resistor-axial": 159,
+            "notreda.test.led-5mm-green": 40,
+            "notreda.test.capacitor-electrolytic": 158,
+            "notreda.test.push-button-6mm": 79,
+            "notreda.test.led-5mm-red": 40,
+            "notreda.test.arduino-compatible-uno": 8
+          },
+          "loadMs": {
+            "generate": 21.5,
+            "hostLoad": 41.1,
+            "engineLoadAndFirstFrame": 133.7
+          },
+          "views": {
+            "overview": {
+              "presented": {
+                "fps": 54.8,
+                "frames": 138,
+                "frameIntervalMs": {
+                  "mean": 18.26,
+                  "p50": 13.4,
+                  "p95": 39.9,
+                  "p99": 40.3,
+                  "max": 53.3
+                },
+                "passesFps": [
+                  54.8
+                ],
+                "repeatedBecauseWindowWasHidden": 0
+              },
+              "frameCost": {
+                "frames": 100,
+                "cpuMeanMs": 11.75,
+                "meanMs": 24.011,
+                "p50Ms": 20.6,
+                "p95Ms": 38.1,
+                "maxMs": 73,
+                "framesPerSecondUncapped": 48.5,
+                "batchMediansMs": [
+                  20.6,
+                  25.9,
+                  23
+                ]
+              },
+              "drawCalls": 1803,
+              "triangles": 283162,
+              "shadowFrame": {
+                "drawCalls": 3605,
+                "triangles": 566322
+              },
+              "canvas": {
+                "width": 1116,
+                "height": 834,
+                "pixelRatio": 1
+              }
+            },
+            "closeup": {
+              "presented": {
+                "fps": 44.7,
+                "frames": 112,
+                "frameIntervalMs": {
+                  "mean": 22.38,
+                  "p50": 26.6,
+                  "p95": 39.8,
+                  "p99": 40,
+                  "max": 40.1
+                },
+                "passesFps": [
+                  44.7
+                ],
+                "repeatedBecauseWindowWasHidden": 0
+              },
+              "frameCost": {
+                "frames": 100,
+                "cpuMeanMs": 6.295,
+                "meanMs": 22.608,
+                "p50Ms": 20.3,
+                "p95Ms": 32.5,
+                "maxMs": 115.1,
+                "framesPerSecondUncapped": 49.3,
+                "batchMediansMs": [
+                  26,
+                  20.3,
+                  21.5
+                ]
+              },
+              "drawCalls": 888,
+              "triangles": 224036,
+              "shadowFrame": {
+                "drawCalls": 2698,
+                "triangles": 563554
+              },
+              "canvas": {
+                "width": 1116,
+                "height": 834,
+                "pixelRatio": 1
+              }
+            }
+          },
+          "edit": {
+            "iterations": 20,
+            "applied": 20,
+            "movedComponents": 31,
+            "movedWires": 40,
+            "meanMs": 38.37,
+            "p50Ms": 35.5,
+            "p95Ms": 49.1,
+            "maxMs": 62.9
+          },
+          "idle": {
+            "durationMs": 1211,
+            "framesRendered": 0
+          },
+          "gpuResources": {
+            "geometries": 605,
+            "textures": 4,
+            "programs": 7
+          },
+          "scene": {
+            "instances": 500,
+            "instancesWithAsset": 500,
+            "instancingPools": 0,
+            "pooledInstances": 0,
+            "wires": 572,
+            "componentTriangles": 221990,
+            "wireTriangles": 103800
+          },
+          "memory": {
+            "usedJsHeapMb": 20.2,
+            "totalJsHeapMb": 55.5,
+            "rendererWorkingSetMb": 144.3,
+            "gpuProcessWorkingSetMb": 368.5,
+            "browserWorkingSetMb": 91.9
+          },
+          "systemIdleSeconds": 0,
+          "processorsBusyPercent": 28.4
+        }
+      ]
+    },
+    {
+      "quality": "high",
+      "instancing": true,
+      "startupMs": 339,
+      "firstSceneLoadMs": 72.7,
+      "webgl": {
+        "vendor": "Google Inc. (Intel)",
+        "renderer": "ANGLE (Intel, Intel(R) UHD Graphics 730 (0x00004692) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+        "antialias": true,
+        "maxTextureSize": 16384
+      },
+      "versions": {
+        "three": "187",
+        "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.8078.114 Electron/45.6.0 Safari/537.36",
+        "devicePixelRatio": 1
+      },
+      "assetLoad": {
+        "wallMs": 29.9,
+        "perAsset": [
+          {
+            "definitionId": "notreda.test.breadboard-830",
+            "ok": true,
+            "loadTimeMs": 21.9
+          },
+          {
+            "definitionId": "notreda.test.breadboard-400",
+            "ok": true,
+            "loadTimeMs": 15.2
+          },
+          {
+            "definitionId": "notreda.test.breadboard-170",
+            "ok": true,
+            "loadTimeMs": 19
+          },
+          {
+            "definitionId": "notreda.test.arduino-compatible-uno",
+            "ok": true,
+            "loadTimeMs": 28.6
+          },
+          {
+            "definitionId": "notreda.test.resistor-axial",
+            "ok": true,
+            "loadTimeMs": 18.2
+          },
+          {
+            "definitionId": "notreda.test.led-5mm-red",
+            "ok": true,
+            "loadTimeMs": 21.8
+          },
+          {
+            "definitionId": "notreda.test.led-5mm-green",
+            "ok": true,
+            "loadTimeMs": 16.9
+          },
+          {
+            "definitionId": "notreda.test.capacitor-electrolytic",
+            "ok": true,
+            "loadTimeMs": 25.4
+          },
+          {
+            "definitionId": "notreda.test.push-button-6mm",
+            "ok": true,
+            "loadTimeMs": 26.4
+          }
+        ]
+      },
+      "scenes": [
+        {
+          "requestedComponents": 50,
+          "components": 50,
+          "wires": 59,
+          "nets": 38,
+          "instancesPerDefinition": {
+            "notreda.test.breadboard-830": 2,
+            "notreda.test.resistor-axial": 16,
+            "notreda.test.led-5mm-green": 4,
+            "notreda.test.capacitor-electrolytic": 15,
+            "notreda.test.push-button-6mm": 8,
+            "notreda.test.led-5mm-red": 4,
+            "notreda.test.arduino-compatible-uno": 1
+          },
+          "loadMs": {
+            "generate": 3.5,
+            "hostLoad": 10.4,
+            "engineLoadAndFirstFrame": 28.7
+          },
+          "views": {
+            "overview": {
+              "presented": {
+                "fps": 74.2,
+                "frames": 186,
+                "frameIntervalMs": {
+                  "mean": 13.48,
+                  "p50": 13.3,
+                  "p95": 13.6,
+                  "p99": 26.6,
+                  "max": 26.7
+                },
+                "passesFps": [
+                  74.2
+                ],
+                "repeatedBecauseWindowWasHidden": 0
+              },
+              "frameCost": {
+                "frames": 100,
+                "cpuMeanMs": 2.325,
+                "meanMs": 10.946,
+                "p50Ms": 10.9,
+                "p95Ms": 14.6,
+                "maxMs": 29.4,
+                "framesPerSecondUncapped": 91.7,
+                "batchMediansMs": [
+                  11.6,
+                  10.9,
+                  11.1
+                ]
+              },
+              "drawCalls": 78,
+              "triangles": 53506,
+              "shadowFrame": {
+                "drawCalls": 155,
+                "triangles": 107010
+              },
+              "canvas": {
+                "width": 1116,
+                "height": 834,
+                "pixelRatio": 1
+              }
+            },
+            "closeup": {
+              "presented": {
+                "fps": 47.9,
+                "frames": 120,
+                "frameIntervalMs": {
+                  "mean": 20.89,
+                  "p50": 26.4,
+                  "p95": 26.9,
+                  "p99": 40.1,
+                  "max": 40.2
+                },
+                "passesFps": [
+                  47.9,
+                  41.1,
+                  42.3
+                ],
+                "repeatedBecauseWindowWasHidden": 0
+              },
+              "frameCost": {
+                "frames": 100,
+                "cpuMeanMs": 3.097,
+                "meanMs": 12.796,
+                "p50Ms": 12.9,
+                "p95Ms": 15.3,
+                "maxMs": 17.8,
+                "framesPerSecondUncapped": 77.5,
+                "batchMediansMs": [
+                  12.9,
+                  18.6,
+                  21.7
+                ]
+              },
+              "drawCalls": 78,
+              "triangles": 53506,
+              "shadowFrame": {
+                "drawCalls": 155,
+                "triangles": 107010
+              },
+              "canvas": {
+                "width": 1116,
+                "height": 834,
+                "pixelRatio": 1
+              }
+            }
+          },
+          "edit": {
+            "iterations": 20,
+            "applied": 20,
+            "movedComponents": 31,
+            "movedWires": 40,
+            "meanMs": 31.39,
+            "p50Ms": 27.6,
+            "p95Ms": 35.5,
+            "maxMs": 98.9
+          },
+          "idle": {
+            "durationMs": 1214,
+            "framesRendered": 0
+          },
+          "gpuResources": {
+            "geometries": 79,
+            "textures": 4,
+            "programs": 8
+          },
+          "scene": {
+            "instances": 50,
+            "instancesWithAsset": 50,
+            "instancingPools": 17,
+            "pooledInstances": 123,
+            "wires": 59,
+            "componentTriangles": 32664,
+            "wireTriangles": 19424
+          },
+          "memory": {
+            "usedJsHeapMb": 12.1,
+            "totalJsHeapMb": 17.4,
+            "rendererWorkingSetMb": 125.4,
+            "gpuProcessWorkingSetMb": 373.3,
+            "browserWorkingSetMb": 100.1
+          },
+          "systemIdleSeconds": 0,
+          "processorsBusyPercent": 32.1
+        },
+        {
+          "requestedComponents": 100,
+          "components": 100,
+          "wires": 118,
+          "nets": 75,
+          "instancesPerDefinition": {
+            "notreda.test.breadboard-830": 4,
+            "notreda.test.resistor-axial": 32,
+            "notreda.test.led-5mm-green": 8,
+            "notreda.test.capacitor-electrolytic": 31,
+            "notreda.test.push-button-6mm": 15,
+            "notreda.test.led-5mm-red": 8,
+            "notreda.test.arduino-compatible-uno": 2
+          },
+          "loadMs": {
+            "generate": 1.3,
+            "hostLoad": 7.3,
+            "engineLoadAndFirstFrame": 37.4
+          },
+          "views": {
+            "overview": {
+              "presented": {
+                "fps": 75,
+                "frames": 188,
+                "frameIntervalMs": {
+                  "mean": 13.33,
+                  "p50": 13.3,
+                  "p95": 13.6,
+                  "p99": 13.7,
+                  "max": 13.7
+                },
+                "passesFps": [
+                  75
+                ],
+                "repeatedBecauseWindowWasHidden": 0
+              },
+              "frameCost": {
+                "frames": 100,
+                "cpuMeanMs": 2.651,
+                "meanMs": 11.186,
+                "p50Ms": 11.3,
+                "p95Ms": 13.4,
+                "maxMs": 20,
+                "framesPerSecondUncapped": 88.5,
+                "batchMediansMs": [
+                  12.9,
+                  11.3,
+                  11.5
+                ]
+              },
+              "drawCalls": 137,
+              "triangles": 94220,
+              "shadowFrame": {
+                "drawCalls": 273,
+                "triangles": 188438
+              },
+              "canvas": {
+                "width": 1116,
+                "height": 834,
+                "pixelRatio": 1
+              }
+            },
+            "closeup": {
+              "presented": {
+                "fps": 75,
+                "frames": 188,
+                "frameIntervalMs": {
+                  "mean": 13.33,
+                  "p50": 13.3,
+                  "p95": 13.5,
+                  "p99": 13.7,
+                  "max": 13.7
+                },
+                "passesFps": [
+                  75
+                ],
+                "repeatedBecauseWindowWasHidden": 0
+              },
+              "frameCost": {
+                "frames": 100,
+                "cpuMeanMs": 3.656,
+                "meanMs": 13.276,
+                "p50Ms": 13.1,
+                "p95Ms": 14.9,
+                "maxMs": 17.1,
+                "framesPerSecondUncapped": 76.3,
+                "batchMediansMs": [
+                  13.2,
+                  13.2,
+                  13.1
+                ]
+              },
+              "drawCalls": 137,
+              "triangles": 111110,
+              "shadowFrame": {
+                "drawCalls": 273,
+                "triangles": 222218
+              },
+              "canvas": {
+                "width": 1116,
+                "height": 834,
+                "pixelRatio": 1
+              }
+            }
+          },
+          "edit": {
+            "iterations": 20,
+            "applied": 20,
+            "movedComponents": 31,
+            "movedWires": 40,
+            "meanMs": 22.94,
+            "p50Ms": 23.3,
+            "p95Ms": 24.9,
+            "maxMs": 46.2
+          },
+          "idle": {
+            "durationMs": 1204,
+            "framesRendered": 0
+          },
+          "gpuResources": {
+            "geometries": 147,
+            "textures": 4,
+            "programs": 8
+          },
+          "scene": {
+            "instances": 100,
+            "instancesWithAsset": 100,
+            "instancingPools": 26,
+            "pooledInstances": 246,
+            "wires": 118,
+            "componentTriangles": 65492,
+            "wireTriangles": 42784
+          },
+          "memory": {
+            "usedJsHeapMb": 12.4,
+            "totalJsHeapMb": 22.1,
+            "rendererWorkingSetMb": 129.5,
+            "gpuProcessWorkingSetMb": 369.9,
+            "browserWorkingSetMb": 100
+          },
+          "systemIdleSeconds": 0,
+          "processorsBusyPercent": 26.9
+        },
+        {
+          "requestedComponents": 500,
+          "components": 500,
+          "wires": 572,
+          "nets": 365,
+          "instancesPerDefinition": {
+            "notreda.test.breadboard-830": 16,
+            "notreda.test.resistor-axial": 159,
+            "notreda.test.led-5mm-green": 40,
+            "notreda.test.capacitor-electrolytic": 158,
+            "notreda.test.push-button-6mm": 79,
+            "notreda.test.led-5mm-red": 40,
+            "notreda.test.arduino-compatible-uno": 8
+          },
+          "loadMs": {
+            "generate": 5.1,
+            "hostLoad": 18.8,
+            "engineLoadAndFirstFrame": 78.6
+          },
+          "views": {
+            "overview": {
+              "presented": {
+                "fps": 75,
+                "frames": 188,
+                "frameIntervalMs": {
+                  "mean": 13.33,
+                  "p50": 13.3,
+                  "p95": 13.5,
+                  "p99": 13.6,
+                  "max": 13.6
+                },
+                "passesFps": [
+                  75
+                ],
+                "repeatedBecauseWindowWasHidden": 0
+              },
+              "frameCost": {
+                "frames": 100,
+                "cpuMeanMs": 2.672,
+                "meanMs": 11.206,
+                "p50Ms": 10.2,
+                "p95Ms": 18.1,
+                "maxMs": 33,
+                "framesPerSecondUncapped": 98,
+                "batchMediansMs": [
+                  13.5,
+                  10.2,
+                  12.7
+                ]
+              },
+              "drawCalls": 590,
+              "triangles": 374866,
+              "shadowFrame": {
+                "drawCalls": 1179,
+                "triangles": 749730
+              },
+              "canvas": {
+                "width": 1116,
+                "height": 834,
+                "pixelRatio": 1
+              }
+            },
+            "closeup": {
+              "presented": {
+                "fps": 75,
+                "frames": 188,
+                "frameIntervalMs": {
+                  "mean": 13.33,
+                  "p50": 13.3,
+                  "p95": 13.4,
+                  "p99": 13.5,
+                  "max": 13.5
+                },
+                "passesFps": [
+                  75
+                ],
+                "repeatedBecauseWindowWasHidden": 0
+              },
+              "frameCost": {
+                "frames": 100,
+                "cpuMeanMs": 2.183,
+                "meanMs": 14.105,
+                "p50Ms": 14.1,
+                "p95Ms": 15.3,
+                "maxMs": 23.2,
+                "framesPerSecondUncapped": 70.9,
+                "batchMediansMs": [
+                  14.1,
+                  14.2,
+                  15.7
+                ]
+              },
+              "drawCalls": 413,
+              "triangles": 466410,
+              "shadowFrame": {
+                "drawCalls": 1012,
+                "triangles": 951858
+              },
+              "canvas": {
+                "width": 1116,
+                "height": 834,
+                "pixelRatio": 1
+              }
+            }
+          },
+          "edit": {
+            "iterations": 20,
+            "applied": 20,
+            "movedComponents": 31,
+            "movedWires": 40,
+            "meanMs": 28.04,
+            "p50Ms": 27,
+            "p95Ms": 31.1,
+            "maxMs": 51.5
+          },
+          "idle": {
+            "durationMs": 1206,
+            "framesRendered": 0
+          },
+          "gpuResources": {
+            "geometries": 605,
+            "textures": 4,
+            "programs": 8
+          },
+          "scene": {
+            "instances": 500,
+            "instancesWithAsset": 500,
+            "instancingPools": 30,
+            "pooledInstances": 1237,
+            "wires": 572,
+            "componentTriangles": 276216,
+            "wireTriangles": 195504
+          },
+          "memory": {
+            "usedJsHeapMb": 21.4,
+            "totalJsHeapMb": 39.6,
+            "rendererWorkingSetMb": 157.3,
+            "gpuProcessWorkingSetMb": 415.5,
+            "browserWorkingSetMb": 100.1
+          },
+          "systemIdleSeconds": 2,
+          "processorsBusyPercent": 15.9
+        }
+      ]
+    },
+    {
+      "quality": "high",
+      "instancing": false,
+      "startupMs": 251,
+      "firstSceneLoadMs": 44.4,
+      "webgl": {
+        "vendor": "Google Inc. (Intel)",
+        "renderer": "ANGLE (Intel, Intel(R) UHD Graphics 730 (0x00004692) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+        "antialias": true,
+        "maxTextureSize": 16384
+      },
+      "versions": {
+        "three": "187",
+        "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.8078.114 Electron/45.6.0 Safari/537.36",
+        "devicePixelRatio": 1
+      },
+      "assetLoad": {
+        "wallMs": 19.5,
+        "perAsset": [
+          {
+            "definitionId": "notreda.test.breadboard-830",
+            "ok": true,
+            "loadTimeMs": 19.4
+          },
+          {
+            "definitionId": "notreda.test.breadboard-400",
+            "ok": true,
+            "loadTimeMs": 12.2
+          },
+          {
+            "definitionId": "notreda.test.breadboard-170",
+            "ok": true,
+            "loadTimeMs": 10.9
+          },
+          {
+            "definitionId": "notreda.test.arduino-compatible-uno",
+            "ok": true,
+            "loadTimeMs": 16.5
+          },
+          {
+            "definitionId": "notreda.test.resistor-axial",
+            "ok": true,
+            "loadTimeMs": 9.9
+          },
+          {
+            "definitionId": "notreda.test.led-5mm-red",
+            "ok": true,
+            "loadTimeMs": 13
+          },
+          {
+            "definitionId": "notreda.test.led-5mm-green",
+            "ok": true,
+            "loadTimeMs": 13.6
+          },
+          {
+            "definitionId": "notreda.test.capacitor-electrolytic",
+            "ok": true,
+            "loadTimeMs": 14.4
+          },
+          {
+            "definitionId": "notreda.test.push-button-6mm",
+            "ok": true,
+            "loadTimeMs": 17.7
+          }
+        ]
+      },
+      "scenes": [
+        {
+          "requestedComponents": 50,
+          "components": 50,
+          "wires": 59,
+          "nets": 38,
+          "instancesPerDefinition": {
+            "notreda.test.breadboard-830": 2,
+            "notreda.test.resistor-axial": 16,
+            "notreda.test.led-5mm-green": 4,
+            "notreda.test.capacitor-electrolytic": 15,
+            "notreda.test.push-button-6mm": 8,
+            "notreda.test.led-5mm-red": 4,
+            "notreda.test.arduino-compatible-uno": 1
+          },
+          "loadMs": {
+            "generate": 2.4,
+            "hostLoad": 2.8,
+            "engineLoadAndFirstFrame": 16.8
+          },
+          "views": {
+            "overview": {
+              "presented": {
+                "fps": 75,
+                "frames": 188,
+                "frameIntervalMs": {
+                  "mean": 13.33,
+                  "p50": 13.3,
+                  "p95": 13.4,
+                  "p99": 13.5,
+                  "max": 14
+                },
+                "passesFps": [
+                  75
+                ],
+                "repeatedBecauseWindowWasHidden": 0
+              },
+              "frameCost": {
+                "frames": 100,
+                "cpuMeanMs": 0.929,
+                "meanMs": 6.182,
+                "p50Ms": 6.1,
+                "p95Ms": 7.1,
+                "maxMs": 11.4,
+                "framesPerSecondUncapped": 163.9,
+                "batchMediansMs": [
+                  6.1,
+                  8.2,
+                  7.2
+                ]
+              },
+              "drawCalls": 184,
+              "triangles": 53506,
+              "shadowFrame": {
+                "drawCalls": 367,
+                "triangles": 107010
+              },
+              "canvas": {
+                "width": 1116,
+                "height": 834,
+                "pixelRatio": 1
+              }
+            },
+            "closeup": {
+              "presented": {
+                "fps": 75,
+                "frames": 188,
+                "frameIntervalMs": {
+                  "mean": 13.33,
+                  "p50": 13.3,
+                  "p95": 13.4,
+                  "p99": 13.7,
+                  "max": 13.7
+                },
+                "passesFps": [
+                  75
+                ],
+                "repeatedBecauseWindowWasHidden": 0
+              },
+              "frameCost": {
+                "frames": 100,
+                "cpuMeanMs": 0.744,
+                "meanMs": 6.588,
+                "p50Ms": 6.5,
+                "p95Ms": 7.3,
+                "maxMs": 16,
+                "framesPerSecondUncapped": 153.8,
+                "batchMediansMs": [
+                  6.5,
+                  8.9,
+                  11.2
+                ]
+              },
+              "drawCalls": 184,
+              "triangles": 53506,
+              "shadowFrame": {
+                "drawCalls": 367,
+                "triangles": 107010
+              },
+              "canvas": {
+                "width": 1116,
+                "height": 834,
+                "pixelRatio": 1
+              }
+            }
+          },
+          "edit": {
+            "iterations": 20,
+            "applied": 20,
+            "movedComponents": 31,
+            "movedWires": 40,
+            "meanMs": 14.64,
+            "p50Ms": 13.3,
+            "p95Ms": 15.6,
+            "maxMs": 37.4
+          },
+          "idle": {
+            "durationMs": 1208,
+            "framesRendered": 0
+          },
+          "gpuResources": {
+            "geometries": 79,
+            "textures": 4,
+            "programs": 7
+          },
+          "scene": {
+            "instances": 50,
+            "instancesWithAsset": 50,
+            "instancingPools": 0,
+            "pooledInstances": 0,
+            "wires": 59,
+            "componentTriangles": 32664,
+            "wireTriangles": 19424
+          },
+          "memory": {
+            "usedJsHeapMb": 12.2,
+            "totalJsHeapMb": 22.2,
+            "rendererWorkingSetMb": 129.2,
+            "gpuProcessWorkingSetMb": 370.7,
+            "browserWorkingSetMb": 102.8
+          },
+          "systemIdleSeconds": 15,
+          "processorsBusyPercent": 7.8
+        },
+        {
+          "requestedComponents": 100,
+          "components": 100,
+          "wires": 118,
+          "nets": 75,
+          "instancesPerDefinition": {
+            "notreda.test.breadboard-830": 4,
+            "notreda.test.resistor-axial": 32,
+            "notreda.test.led-5mm-green": 8,
+            "notreda.test.capacitor-electrolytic": 31,
+            "notreda.test.push-button-6mm": 15,
+            "notreda.test.led-5mm-red": 8,
+            "notreda.test.arduino-compatible-uno": 2
+          },
+          "loadMs": {
+            "generate": 1.6,
+            "hostLoad": 2.6,
+            "engineLoadAndFirstFrame": 30.5
+          },
+          "views": {
+            "overview": {
+              "presented": {
+                "fps": 75,
+                "frames": 188,
+                "frameIntervalMs": {
+                  "mean": 13.33,
+                  "p50": 13.3,
+                  "p95": 13.4,
+                  "p99": 13.5,
+                  "max": 13.6
+                },
+                "passesFps": [
+                  75
+                ],
+                "repeatedBecauseWindowWasHidden": 0
+              },
+              "frameCost": {
+                "frames": 100,
+                "cpuMeanMs": 1.725,
+                "meanMs": 9.649,
+                "p50Ms": 9.8,
+                "p95Ms": 10.9,
+                "maxMs": 14.8,
+                "framesPerSecondUncapped": 102,
+                "batchMediansMs": [
+                  13.8,
+                  9.8,
+                  10.3
+                ]
+              },
+              "drawCalls": 366,
+              "triangles": 94220,
+              "shadowFrame": {
+                "drawCalls": 731,
+                "triangles": 188438
+              },
+              "canvas": {
+                "width": 1116,
+                "height": 834,
+                "pixelRatio": 1
+              }
+            },
+            "closeup": {
+              "presented": {
+                "fps": 50.4,
+                "frames": 127,
+                "frameIntervalMs": {
+                  "mean": 19.84,
+                  "p50": 13.6,
+                  "p95": 26.8,
+                  "p99": 40.1,
+                  "max": 40.2
+                },
+                "passesFps": [
+                  50.4
+                ],
+                "repeatedBecauseWindowWasHidden": 0
+              },
+              "frameCost": {
+                "frames": 100,
+                "cpuMeanMs": 1.934,
+                "meanMs": 15.595,
+                "p50Ms": 16.6,
+                "p95Ms": 24.9,
+                "maxMs": 79.7,
+                "framesPerSecondUncapped": 60.2,
+                "batchMediansMs": [
+                  18.9,
+                  16.6,
+                  16.8
+                ]
+              },
+              "drawCalls": 366,
+              "triangles": 111110,
+              "shadowFrame": {
+                "drawCalls": 731,
+                "triangles": 222218
+              },
+              "canvas": {
+                "width": 1116,
+                "height": 834,
+                "pixelRatio": 1
+              }
+            }
+          },
+          "edit": {
+            "iterations": 20,
+            "applied": 20,
+            "movedComponents": 31,
+            "movedWires": 40,
+            "meanMs": 32.88,
+            "p50Ms": 32.6,
+            "p95Ms": 35.2,
+            "maxMs": 58
+          },
+          "idle": {
+            "durationMs": 1204,
+            "framesRendered": 0
+          },
+          "gpuResources": {
+            "geometries": 147,
+            "textures": 4,
+            "programs": 7
+          },
+          "scene": {
+            "instances": 100,
+            "instancesWithAsset": 100,
+            "instancingPools": 0,
+            "pooledInstances": 0,
+            "wires": 118,
+            "componentTriangles": 65492,
+            "wireTriangles": 42784
+          },
+          "memory": {
+            "usedJsHeapMb": 12.4,
+            "totalJsHeapMb": 30.1,
+            "rendererWorkingSetMb": 141.8,
+            "gpuProcessWorkingSetMb": 381.6,
+            "browserWorkingSetMb": 102.8
+          },
+          "systemIdleSeconds": 33,
+          "processorsBusyPercent": 14
+        },
+        {
+          "requestedComponents": 500,
+          "components": 500,
+          "wires": 572,
+          "nets": 365,
+          "instancesPerDefinition": {
+            "notreda.test.breadboard-830": 16,
+            "notreda.test.resistor-axial": 159,
+            "notreda.test.led-5mm-green": 40,
+            "notreda.test.capacitor-electrolytic": 158,
+            "notreda.test.push-button-6mm": 79,
+            "notreda.test.led-5mm-red": 40,
+            "notreda.test.arduino-compatible-uno": 8
+          },
+          "loadMs": {
+            "generate": 8.8,
+            "hostLoad": 21,
+            "engineLoadAndFirstFrame": 89.7
+          },
+          "views": {
+            "overview": {
+              "presented": {
+                "fps": 75,
+                "frames": 188,
+                "frameIntervalMs": {
+                  "mean": 13.33,
+                  "p50": 13.3,
+                  "p95": 13.5,
+                  "p99": 13.6,
+                  "max": 13.6
+                },
+                "passesFps": [
+                  75
+                ],
+                "repeatedBecauseWindowWasHidden": 0
+              },
+              "frameCost": {
+                "frames": 100,
+                "cpuMeanMs": 3.813,
+                "meanMs": 12.654,
+                "p50Ms": 12.3,
+                "p95Ms": 14.6,
+                "maxMs": 18.6,
+                "framesPerSecondUncapped": 81.3,
+                "batchMediansMs": [
+                  15.1,
+                  12.3,
+                  14.9
+                ]
+              },
+              "drawCalls": 1803,
+              "triangles": 374866,
+              "shadowFrame": {
+                "drawCalls": 3605,
+                "triangles": 749730
+              },
+              "canvas": {
+                "width": 1116,
+                "height": 834,
+                "pixelRatio": 1
+              }
+            },
+            "closeup": {
+              "presented": {
+                "fps": 75,
+                "frames": 188,
+                "frameIntervalMs": {
+                  "mean": 13.33,
+                  "p50": 13.3,
+                  "p95": 13.5,
+                  "p99": 13.6,
+                  "max": 13.6
+                },
+                "passesFps": [
+                  75
+                ],
+                "repeatedBecauseWindowWasHidden": 0
+              },
+              "frameCost": {
+                "frames": 100,
+                "cpuMeanMs": 3.25,
+                "meanMs": 14.94,
+                "p50Ms": 14.6,
+                "p95Ms": 17.8,
+                "maxMs": 23.5,
+                "framesPerSecondUncapped": 68.5,
+                "batchMediansMs": [
+                  19.6,
+                  14.6,
+                  25.1
+                ]
+              },
+              "drawCalls": 1154,
+              "triangles": 383542,
+              "shadowFrame": {
+                "drawCalls": 2964,
+                "triangles": 868990
+              },
+              "canvas": {
+                "width": 1116,
+                "height": 834,
+                "pixelRatio": 1
+              }
+            }
+          },
+          "edit": {
+            "iterations": 20,
+            "applied": 20,
+            "movedComponents": 31,
+            "movedWires": 40,
+            "meanMs": 47.17,
+            "p50Ms": 44.9,
+            "p95Ms": 58.7,
+            "maxMs": 73.8
+          },
+          "idle": {
+            "durationMs": 1212,
+            "framesRendered": 0
+          },
+          "gpuResources": {
+            "geometries": 605,
+            "textures": 4,
+            "programs": 7
+          },
+          "scene": {
+            "instances": 500,
+            "instancesWithAsset": 500,
+            "instancingPools": 0,
+            "pooledInstances": 0,
+            "wires": 572,
+            "componentTriangles": 276216,
+            "wireTriangles": 195504
+          },
+          "memory": {
+            "usedJsHeapMb": 22.5,
+            "totalJsHeapMb": 67.3,
+            "rendererWorkingSetMb": 187.6,
+            "gpuProcessWorkingSetMb": 416,
+            "browserWorkingSetMb": 102.7
+          },
+          "systemIdleSeconds": 53,
+          "processorsBusyPercent": 18.4
+        }
+      ]
+    }
+  ]
+}

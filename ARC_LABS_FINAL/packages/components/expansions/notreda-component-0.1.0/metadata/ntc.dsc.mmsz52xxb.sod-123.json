@@ -1,0 +1,559 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "ntc.dsc.mmsz52xxb.sod-123",
+ "typeNumber": 2098,
+ "category": "discrete",
+ "classification": {
+  "contractCategory": "diodes",
+  "group": {
+   "id": "zener-diodes",
+   "names": {
+    "tr": "Zener Diyotlar",
+    "en": "Zener Diodes"
+   }
+  }
+ },
+ "names": {
+  "tr": "MMSZ5221B–MMSZ5263B Zener diyot serisi (500 mW, SOD-123)",
+  "en": "MMSZ5221B-MMSZ5263B Zener diode series (500 mW, SOD-123)"
+ },
+ "description": {
+  "tr": "MMSZ5221B–MMSZ5263B Zener diyot serisi (500 mW, SOD-123). Kılıf/yapı: SOD-123 yüzey montaj diyot kılıfı, katot bantlı. Başlıca değerler: Zener güç kaybı 500 mW; Zener gerilimi VZ 5,1 V (örnek değer; seri 2,4–56 V); Tolerans 5 %.",
+  "en": "MMSZ5221B-MMSZ5263B Zener diode series (500 mW, SOD-123). Package: SOD-123. Key values: Zener power dissipation 500 mW; Zener voltage VZ 5,1 V; Tolerance 5 %."
+ },
+ "keywords": [
+  "mmsz52xxb",
+  "sod-123",
+  "zener",
+  "zener diyotlar",
+  "mmsz5221b",
+  "mmsz5222b",
+  "mmsz5223b",
+  "mmsz5224b",
+  "mmsz5225b",
+  "mmsz5226b",
+  "mmsz5227b",
+  "mmsz5228b",
+  "mmsz5229b",
+  "mmsz5230b",
+  "mmsz5231b",
+  "mmsz5232b",
+  "mmsz5233b",
+  "mmsz5234b",
+  "mmsz5235b",
+  "mmsz5236b",
+  "mmsz5237b",
+  "mmsz5238b",
+  "mmsz5239b",
+  "mmsz5240b",
+  "mmsz5241b",
+  "mmsz5242b",
+  "mmsz5243b",
+  "mmsz5244b",
+  "mmsz5245b",
+  "mmsz5246b",
+  "mmsz5247b",
+  "mmsz5248b",
+  "mmsz5249b",
+  "mmsz5250b",
+  "mmsz5251b",
+  "mmsz5252b",
+  "mmsz5253b",
+  "mmsz5254b",
+  "mmsz5255b",
+  "mmsz5256b",
+  "mmsz5257b",
+  "mmsz5258b",
+  "mmsz5259b",
+  "mmsz5260b",
+  "mmsz5261b",
+  "mmsz5262b",
+  "mmsz5263b"
+ ],
+ "referenceDesignatorPrefix": "D",
+ "variant": {
+  "package": "SOD-123"
+ },
+ "mounting": {
+  "type": "smd",
+  "breadboardCompatible": false,
+  "pinPitchMm": null,
+  "rowSpacingMm": null,
+  "placement": {
+   "hosts": [
+    "pcb"
+   ],
+   "snap": "none",
+   "rotationStepDeg": 90,
+   "straddlesCentreChannel": false,
+   "insertion": "downward-plugs",
+   "notesTr": null
+  }
+ },
+ "physical": {
+  "units": "mm",
+  "frame": "right-handed, +Y up, seating plane Y = 0",
+  "boundingBox": {
+   "min": [
+    -1.85,
+    0.0,
+    -0.8
+   ],
+   "max": [
+    1.85,
+    1.17,
+    0.8
+   ]
+  },
+  "size": {
+   "x": 3.7,
+   "y": 1.17,
+   "z": 1.6
+  },
+  "nominalBody": {
+   "length": 2.7,
+   "width": 1.6,
+   "height": 1.1
+  },
+  "dimensionSource": "nominal değerler; kaynak: JEDEC SOD-123",
+  "dimensionVerification": "nominal-generic"
+ },
+ "pins": [
+  {
+   "id": "p1",
+   "number": "1",
+   "name": "K",
+   "displayName": {
+    "tr": "K",
+    "en": "K"
+   },
+   "electricalType": "passive",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_000_1",
+     "position": [
+      -1.7,
+      0.0,
+      0.0
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "smd-pad",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [
+       0.6,
+       0.346
+      ],
+      "lengthMm": null
+     }
+    }
+   ],
+   "noteTr": "Katot",
+   "polarity": "cathode"
+  },
+  {
+   "id": "p2",
+   "number": "2",
+   "name": "A",
+   "displayName": {
+    "tr": "A",
+    "en": "A"
+   },
+   "electricalType": "passive",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_001_2",
+     "position": [
+      1.7,
+      0.0,
+      0.0
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "smd-pad",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [
+       0.6,
+       0.346
+      ],
+      "lengthMm": null
+     }
+    }
+   ],
+   "noteTr": "Anot",
+   "polarity": "anode"
+  }
+ ],
+ "internalConnections": [],
+ "electrical": {
+  "parameters": [
+   {
+    "id": "pz",
+    "name": {
+     "tr": "Zener güç kaybı",
+     "en": "Zener power dissipation"
+    },
+    "unit": "W",
+    "unitSymbol": "W",
+    "valueType": "number",
+    "default": 0.5,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": null
+   },
+   {
+    "id": "vz",
+    "name": {
+     "tr": "Zener gerilimi VZ",
+     "en": "Zener voltage VZ"
+    },
+    "unit": "V",
+    "unitSymbol": "V",
+    "valueType": "number",
+    "default": 5.1,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": "anma değeri; örnek değer; seri 2,4–56 V"
+   },
+   {
+    "id": "tolerance",
+    "name": {
+     "tr": "Tolerans",
+     "en": "Tolerance"
+    },
+    "unit": "%",
+    "unitSymbol": "%",
+    "valueType": "number",
+    "default": 5.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": null
+   }
+  ],
+  "simulation": {
+   "modelRef": null,
+   "deviceHint": "zener",
+   "status": "not-available"
+  }
+ },
+ "schematic": {
+  "symbolRef": "diode_zener",
+  "status": "available"
+ },
+ "pcb": {
+  "footprintRef": "ntc.fp.sod-123.8092caf4",
+  "kicadEquivalent": null,
+  "packageName": "SOD-123",
+  "footprintVerified": false,
+  "status": "available"
+ },
+ "assets": {
+  "model": "models/ntc.dsc.mmsz52xxb.sod-123.glb",
+  "thumbnail": "thumbnails/ntc.dsc.mmsz52xxb.sod-123.webp",
+  "metadata": "metadata/ntc.dsc.mmsz52xxb.sod-123.json",
+  "blendSource": ""
+ },
+ "materials": [
+  "epoxy_black",
+  "pin_tin",
+  "marking"
+ ],
+ "dynamicMaterials": [],
+ "interactiveParts": [],
+ "attachPoints": [],
+ "extensions": {
+  "source": {
+   "package": "notreda-labs-yeni-bilesenler-0.1.0-20261203",
+   "libraryVersion": "0.1.0",
+   "category": "discrete",
+   "subcategory": "zener",
+   "family": "MMSZ52xxB",
+   "geometryId": "g52bf9135ee7181d8",
+   "template": "molded2",
+   "technicalVerification": "pending_review"
+  },
+  "variants": [
+   {
+    "part_number": "MMSZ5221B",
+    "voltage_V": 2.4
+   },
+   {
+    "part_number": "MMSZ5222B",
+    "voltage_V": 2.5
+   },
+   {
+    "part_number": "MMSZ5223B",
+    "voltage_V": 2.7
+   },
+   {
+    "part_number": "MMSZ5224B",
+    "voltage_V": 2.8
+   },
+   {
+    "part_number": "MMSZ5225B",
+    "voltage_V": 3.0
+   },
+   {
+    "part_number": "MMSZ5226B",
+    "voltage_V": 3.3
+   },
+   {
+    "part_number": "MMSZ5227B",
+    "voltage_V": 3.6
+   },
+   {
+    "part_number": "MMSZ5228B",
+    "voltage_V": 3.9
+   },
+   {
+    "part_number": "MMSZ5229B",
+    "voltage_V": 4.3
+   },
+   {
+    "part_number": "MMSZ5230B",
+    "voltage_V": 4.7
+   },
+   {
+    "part_number": "MMSZ5231B",
+    "voltage_V": 5.1
+   },
+   {
+    "part_number": "MMSZ5232B",
+    "voltage_V": 5.6
+   },
+   {
+    "part_number": "MMSZ5233B",
+    "voltage_V": 6.0
+   },
+   {
+    "part_number": "MMSZ5234B",
+    "voltage_V": 6.2
+   },
+   {
+    "part_number": "MMSZ5235B",
+    "voltage_V": 6.8
+   },
+   {
+    "part_number": "MMSZ5236B",
+    "voltage_V": 7.5
+   },
+   {
+    "part_number": "MMSZ5237B",
+    "voltage_V": 8.2
+   },
+   {
+    "part_number": "MMSZ5238B",
+    "voltage_V": 8.7
+   },
+   {
+    "part_number": "MMSZ5239B",
+    "voltage_V": 9.1
+   },
+   {
+    "part_number": "MMSZ5240B",
+    "voltage_V": 10
+   },
+   {
+    "part_number": "MMSZ5241B",
+    "voltage_V": 11
+   },
+   {
+    "part_number": "MMSZ5242B",
+    "voltage_V": 12
+   },
+   {
+    "part_number": "MMSZ5243B",
+    "voltage_V": 13
+   },
+   {
+    "part_number": "MMSZ5244B",
+    "voltage_V": 14
+   },
+   {
+    "part_number": "MMSZ5245B",
+    "voltage_V": 15
+   },
+   {
+    "part_number": "MMSZ5246B",
+    "voltage_V": 16
+   },
+   {
+    "part_number": "MMSZ5247B",
+    "voltage_V": 17
+   },
+   {
+    "part_number": "MMSZ5248B",
+    "voltage_V": 18
+   },
+   {
+    "part_number": "MMSZ5249B",
+    "voltage_V": 19
+   },
+   {
+    "part_number": "MMSZ5250B",
+    "voltage_V": 20
+   },
+   {
+    "part_number": "MMSZ5251B",
+    "voltage_V": 22
+   },
+   {
+    "part_number": "MMSZ5252B",
+    "voltage_V": 24
+   },
+   {
+    "part_number": "MMSZ5253B",
+    "voltage_V": 25
+   },
+   {
+    "part_number": "MMSZ5254B",
+    "voltage_V": 27
+   },
+   {
+    "part_number": "MMSZ5255B",
+    "voltage_V": 28
+   },
+   {
+    "part_number": "MMSZ5256B",
+    "voltage_V": 30
+   },
+   {
+    "part_number": "MMSZ5257B",
+    "voltage_V": 33
+   },
+   {
+    "part_number": "MMSZ5258B",
+    "voltage_V": 36
+   },
+   {
+    "part_number": "MMSZ5259B",
+    "voltage_V": 39
+   },
+   {
+    "part_number": "MMSZ5260B",
+    "voltage_V": 43
+   },
+   {
+    "part_number": "MMSZ5261B",
+    "voltage_V": 47
+   },
+   {
+    "part_number": "MMSZ5262B",
+    "voltage_V": 51
+   },
+   {
+    "part_number": "MMSZ5263B",
+    "voltage_V": 56
+   }
+  ],
+  "polarity": {
+   "polarized": true,
+   "cathode_pin": "1",
+   "anode_pin": "2",
+   "marking": "Bant katot ucunu gösterir"
+  }
+ },
+ "modelStats": {
+  "triangles": 78,
+  "vertices": 140,
+  "meshes": 1,
+  "nodes": 3,
+  "instancedNodes": 0,
+  "materials": 3,
+  "textures": 0,
+  "glbBytes": 7096,
+  "generationSeconds": 0,
+  "exportSeconds": 0,
+  "thumbnailSeconds": 0,
+  "usesGpuInstancing": false,
+  "glbDrawCalls": 3
+ },
+ "capabilities": {
+  "visualModel": "available",
+  "physicalMetadata": "validated",
+  "electricalPins": "requires-validation",
+  "simulationModel": "not-applicable",
+  "schematicSymbol": "available",
+  "pcbFootprint": "available"
+ },
+ "validation": {
+  "status": "validated",
+  "pinMappingSource": "requires-validation",
+  "checks": {
+   "sourceGeometryValidation": {
+    "ok": true,
+    "detail": "automatic geometry validation of the source package"
+   },
+   "anchorPositions": {
+    "ok": true,
+    "detail": "every pin anchor of the GLB within 0.02 mm of the metadata position"
+   },
+   "glbContainer": {
+    "ok": true
+   },
+   "noTextures": {
+    "ok": true
+   }
+  },
+  "validatedAt": "2026-12-02T23:40:32Z",
+  "validatorVersion": "import_expansion 1.0.0"
+ },
+ "notes": {
+  "tr": [
+   "Bant katot ucunu gösterir",
+   "Teknik veriler (pin adları, anma değerleri, ölçüler) atıf yapılan belgelere dayanılarak derlenmiştir; üretici belgesiyle karşılaştırılarak doğrulanmamıştır."
+  ]
+ },
+ "references": [
+  {
+   "title": "MMSZ52xxBT1G series data sheet",
+   "publisher": "onsemi",
+   "url": null,
+   "document": null,
+   "usedFor": [
+    "pinout",
+    "ratings",
+    "package"
+   ],
+   "verification": "engineering-knowledge",
+   "accessed": "",
+   "redistributed": false
+  }
+ ],
+ "provenance": {
+  "geometry": "Bu proje için üretilmiş özgün parametrik model (şablon: molded2)",
+  "data": "Belirtilen üretici belgeleri ve standartlardan yapay zekâ destekli derleme",
+  "authoring": "ai_assisted",
+  "generator": "notreda_gen",
+  "sourcePackage": "notreda-labs-yeni-bilesenler-0.1.0-20261203",
+  "license": {
+   "model_3d": "Özgün geometri; üçüncü taraf CAD verisi kullanılmamıştır. Hak sahibi: proje sahibi.",
+   "metadata": "Olgusal teknik veriler; atıf yapılan belgeler yayıncılarına aittir.",
+   "generator": "GPL-3.0-or-later (Blender bpy betikleri)",
+   "trademarks": "Üretici adları ve parça numaraları yalnızca tanımlama amacıyla kullanılır."
+  },
+  "thirdPartyAssets": []
+ }
+}

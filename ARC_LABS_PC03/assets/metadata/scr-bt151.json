@@ -1,0 +1,441 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "scr-bt151",
+ "typeNumber": 28,
+ "category": "semiconductor",
+ "names": {
+  "tr": "Tristör (SCR, BT151-500R)",
+  "en": "SCR Thyristor (BT151-500R)"
+ },
+ "description": {
+  "tr": "500 V, 12 A tristör (SCR), TO-220AB kılıf. Bacak sırası: K (katot), A (anot), G (kapı)."
+ },
+ "keywords": [
+  "to-220",
+  "tristör",
+  "scr",
+  "thyristor",
+  "bt151"
+ ],
+ "referenceDesignatorPrefix": "Q",
+ "variant": {
+  "manufacturer": "WeEn Semiconductors (NXP)",
+  "partNumber": "BT151-500R",
+  "package": "TO-220AB"
+ },
+ "mounting": {
+  "type": "tht",
+  "breadboardCompatible": true,
+  "pinPitchMm": 2.54,
+  "rowSpacingMm": null,
+  "placement": {
+   "hosts": [
+    "breadboard",
+    "pcb"
+   ],
+   "snap": "breadboard-grid",
+   "rotationStepDeg": 90,
+   "straddlesCentreChannel": false,
+   "notesTr": "Üç bacak ardışık üç ayrı şeride takılır; yüksek akımda soğutucu gerekir."
+  }
+ },
+ "physical": {
+  "units": "mm",
+  "frame": "right-handed, +Y up, seating plane Y = 0",
+  "boundingBox": {
+   "min": [
+    -5.0,
+    -5.0,
+    -2.55
+   ],
+   "max": [
+    5.0,
+    19.2,
+    1.97
+   ]
+  },
+  "size": {
+   "x": 10.0,
+   "y": 24.2,
+   "z": 4.52
+  },
+  "nominalBody": {
+   "width": 10.0,
+   "depth": 4.5,
+   "height": 15.6,
+   "leadPitch": 2.54
+  },
+  "dimensionSource": "standard-outline",
+  "dimensionVerification": "engineering-knowledge"
+ },
+ "pins": [
+  {
+   "id": "k",
+   "number": "1",
+   "name": "K",
+   "electricalType": "passive",
+   "displayName": {
+    "tr": "Katot",
+    "en": "Cathode"
+   },
+   "polarity": "cathode",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "CP__k__main",
+     "position": [
+      -2.54,
+      0.0,
+      0.0
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "tht-lead",
+     "contact": {
+      "shape": "flat",
+      "sizeMm": [
+       0.8,
+       0.5
+      ],
+      "lengthMm": 5.0
+     }
+    }
+   ]
+  },
+  {
+   "id": "a",
+   "number": "2",
+   "name": "A",
+   "electricalType": "passive",
+   "displayName": {
+    "tr": "Anot",
+    "en": "Anode"
+   },
+   "polarity": "anode",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "CP__a__main",
+     "position": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "tht-lead",
+     "contact": {
+      "shape": "flat",
+      "sizeMm": [
+       0.8,
+       0.5
+      ],
+      "lengthMm": 5.0
+     }
+    },
+    {
+     "id": "tab",
+     "node": "CP__a__tab",
+     "position": [
+      0.0,
+      16.4,
+      -2.55
+     ],
+     "direction": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "connector": "mounting-tab",
+     "contact": {
+      "shape": "flat",
+      "sizeMm": [
+       10.0,
+       1.27
+      ],
+      "lengthMm": null
+     },
+     "noteTr": "Metal soğutucu sekmesi orta bacağa elektriksel olarak bağlıdır."
+    }
+   ]
+  },
+  {
+   "id": "g",
+   "number": "3",
+   "name": "G",
+   "electricalType": "input",
+   "displayName": {
+    "tr": "Kapı (Gate)",
+    "en": "Gate"
+   },
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "CP__g__main",
+     "position": [
+      2.54,
+      0.0,
+      0.0
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "tht-lead",
+     "contact": {
+      "shape": "flat",
+      "sizeMm": [
+       0.8,
+       0.5
+      ],
+      "lengthMm": 5.0
+     }
+    }
+   ]
+  }
+ ],
+ "internalConnections": [],
+ "electrical": {
+  "parameters": [
+   {
+    "id": "gateTriggerCurrent",
+    "name": {
+     "tr": "Kapı tetikleme akımı (model)",
+     "en": "Gate trigger current (model)"
+    },
+    "unit": "A",
+    "unitSymbol": "A",
+    "valueType": "number",
+    "default": 0.002,
+    "min": 0.0001,
+    "max": 0.015,
+    "options": null,
+    "kind": "configurable",
+    "source": "generic-default",
+    "editable": true,
+    "noteTr": null
+   },
+   {
+    "id": "holdingCurrent",
+    "name": {
+     "tr": "Tutma akımı (model)",
+     "en": "Holding current (model)"
+    },
+    "unit": "A",
+    "unitSymbol": "A",
+    "valueType": "number",
+    "default": 0.007,
+    "min": 0.001,
+    "max": 0.02,
+    "options": null,
+    "kind": "configurable",
+    "source": "generic-default",
+    "editable": true,
+    "noteTr": null
+   },
+   {
+    "id": "vdrm",
+    "name": {
+     "tr": "Tekrarlı tepe kapama gerilimi",
+     "en": "Repetitive peak off-state voltage"
+    },
+    "unit": "V",
+    "unitSymbol": "V",
+    "valueType": "number",
+    "default": 500.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "rating",
+    "source": "manufacturer-spec",
+    "editable": false,
+    "noteTr": null
+   },
+   {
+    "id": "itRms",
+    "name": {
+     "tr": "Azami etkin akım",
+     "en": "RMS on-state current"
+    },
+    "unit": "A",
+    "unitSymbol": "A",
+    "valueType": "number",
+    "default": 12.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "rating",
+    "source": "manufacturer-spec",
+    "editable": false,
+    "noteTr": null
+   }
+  ],
+  "simulation": {
+   "modelRef": "notreda.sim.scr",
+   "deviceHint": "BT151-500R",
+   "status": "reference-only"
+  }
+ },
+ "schematic": {
+  "symbolRef": "notreda.sym.scr",
+  "status": "reference-only"
+ },
+ "pcb": {
+  "footprintRef": "notreda.fp.TO-220-3_Vertical",
+  "kicadEquivalent": "Package_TO_SOT_THT:TO-220-3_Vertical",
+  "packageName": "TO-220AB",
+  "footprintVerified": false,
+  "status": "reference-only"
+ },
+ "assets": {
+  "model": "assets/models/scr-bt151.glb",
+  "thumbnail": "assets/thumbnails/scr-bt151.png",
+  "metadata": "assets/metadata/scr-bt151.json",
+  "blendSource": "blender/source/scr-bt151.blend"
+ },
+ "materials": [
+  "NL_epoxy_black",
+  "NL_ink_laser",
+  "NL_metal_steel",
+  "NL_metal_tin"
+ ],
+ "dynamicMaterials": [],
+ "interactiveParts": [],
+ "attachPoints": [],
+ "extensions": {},
+ "modelStats": {
+  "triangles": 294,
+  "vertices": 304,
+  "meshes": 1,
+  "nodes": 6,
+  "instancedNodes": 0,
+  "materials": 4,
+  "textures": 0,
+  "glbBytes": 15828,
+  "generationSeconds": 0.0572,
+  "exportSeconds": 0.017,
+  "thumbnailSeconds": 3.2918,
+  "usesGpuInstancing": false,
+  "glbVertices": 400,
+  "glbDrawCalls": 4,
+  "worstAnchorDistanceMm": 1.8036
+ },
+ "capabilities": {
+  "visualModel": "available",
+  "physicalMetadata": "validated",
+  "electricalPins": "validated",
+  "simulationModel": "reference-only",
+  "schematicSymbol": "reference-only",
+  "pcbFootprint": "reference-only"
+ },
+ "validation": {
+  "status": "validated",
+  "pinMappingSource": "web-crosscheck",
+  "checks": {
+   "requiredFields": {
+    "ok": true
+   },
+   "schemaVersion": {
+    "ok": true
+   },
+   "assetPathsPortable": {
+    "ok": true
+   },
+   "assetFilesExist": {
+    "ok": true
+   },
+   "thumbnail": {
+    "ok": true
+   },
+   "thumbnailMetadataFree": {
+    "ok": true
+   },
+   "blendSource": {
+    "ok": true
+   },
+   "pinDefinitions": {
+    "ok": true
+   },
+   "internalConnections": {
+    "ok": true
+   },
+   "electricalParameters": {
+    "ok": true
+   },
+   "materialsKnown": {
+    "ok": true
+   },
+   "glbContainer": {
+    "ok": true
+   },
+   "rootNode": {
+    "ok": true,
+    "detail": "scene roots: ['NL_ROOT__scr-bt151']"
+   },
+   "noTextures": {
+    "ok": true
+   },
+   "materialsMatch": {
+    "ok": true
+   },
+   "triangleCount": {
+    "ok": true
+   },
+   "unitScaleMetres": {
+    "ok": true,
+    "detail": "largest dimension 24.200 mm"
+   },
+   "boundingBox": {
+    "ok": true
+   },
+   "anchorPositions": {
+    "ok": true
+   },
+   "interactiveAndAttachNodes": {
+    "ok": true
+   },
+   "anchorGeometry": {
+    "ok": true
+   }
+  },
+  "validatedAt": "2026-12-02T13:19:08Z",
+  "validatorVersion": "1.0.0"
+ },
+ "notes": {
+  "tr": [
+   "Pin 1, yazılı ön yüz size bakarken soldadır. Metal sekme orta bacağa bağlıdır."
+  ]
+ },
+ "references": [
+  {
+   "title": "BT151-500R datasheet",
+   "publisher": "WeEn Semiconductors (NXP)",
+   "url": "https://www.ween-semi.com",
+   "document": null,
+   "usedFor": [
+    "pinout",
+    "ratings",
+    "package"
+   ],
+   "verification": "web-crosscheck",
+   "accessed": "2026-12-02",
+   "redistributed": false
+  }
+ ],
+ "provenance": {
+  "geometry": "original-procedural",
+  "generator": "nlgen 1.0.0",
+  "template": "leaded.to220",
+  "blenderVersion": "5.3.0",
+  "generatedAt": "2026-12-02T13:11:59Z",
+  "thirdPartyAssets": [],
+  "license": "unassigned - pending NOTREDA Labs licensing decision"
+ }
+}

@@ -1,0 +1,76 @@
+# NOTREDA Labs - Windows packaging (electron-builder).
+#   npm run pack   -> release/win-unpacked/   (unpacked application for testing)
+#   npm run dist   -> release/NOTREDA-Labs-Setup-<version>-x64.exe (per-user NSIS installer)
+appId: com.notredalabs.desktop
+productName: NOTREDA Labs
+copyright: Copyright (c) 2026 NOTREDA Labs
+
+directories:
+  output: release
+  buildResources: assets/icons
+
+# Package the Electron runtime that npm already installed instead of downloading it again:
+# packaging then works offline and behind TLS-inspecting security software.
+electronDist: node_modules/electron/dist
+# A locally supplied runtime is copied unchanged; the hook removes Electron's sample
+# application (default_app.asar) and the version marker, as the default download path does.
+afterPack: ./scripts/after-pack.cjs
+
+# Everything the application needs is bundled by Vite into dist/. No node_modules are shipped.
+asar: true
+files:
+  - dist/main/**
+  - dist/preload/**
+  - dist/renderer/**
+  - package.json
+  - "!**/*.map"
+  - "!node_modules/**"
+npmRebuild: false
+
+extraResources:
+  - from: assets/samples
+    to: samples
+  - from: assets/licenses
+    to: licenses
+  - from: assets/icons/icon.ico
+    to: icons/icon.ico
+  - from: module-assets
+    to: module-assets
+
+win:
+  icon: assets/icons/icon.ico
+  target:
+    - target: nsis
+      arch:
+        - x64
+
+nsis:
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  installerLanguages:
+    - tr_TR
+    - en_US
+  shortcutName: NOTREDA Labs
+  artifactName: NOTREDA-Labs-Setup-${version}-${arch}.${ext}
+
+fileAssociations:
+  - ext: notreda
+    name: NOTREDA Labs Projesi
+    description: NOTREDA Labs Projesi
+    role: Editor
+    icon: assets/icons/icon.ico
+
+# Hardening of the packaged executable.
+electronFuses:
+  runAsNode: false
+  enableCookieEncryption: false
+  enableNodeOptionsEnvironmentVariable: false
+  enableNodeCliInspectArguments: false
+  enableEmbeddedAsarIntegrityValidation: true
+  onlyLoadAppFromAsar: true
+  loadBrowserProcessSpecificV8Snapshot: false
+  grantFileProtocolExtraPrivileges: false
+
+# No auto-update and no network access: nothing is published or fetched at run time.
+publish: null

@@ -1,0 +1,57 @@
+/*
+ * Arc Labs design tokens: matte black and charcoal surfaces, silver and
+ * white type, neutral hairlines and one restrained copper accent.
+ */
+:root {
+  color-scheme: dark;
+
+  /* Surfaces */
+  --nl-bg-0: #0b0b0c; /* window, workspace */
+  --nl-bg-1: #111113; /* panels, bars */
+  --nl-bg-2: #17171a; /* raised controls, hover */
+  --nl-bg-3: #1f1f23; /* pressed, selected */
+  --nl-bg-4: #29292e;
+
+  /* Lines */
+  --nl-line-1: #1d1d20;
+  --nl-line-2: #2a2a2f;
+  --nl-line-3: #3b3b42;
+
+  /* Type */
+  --nl-fg-0: #f3f3f4;
+  --nl-fg-1: #c6c7cc;
+  --nl-fg-2: #8c8e95;
+  --nl-fg-3: #5d5f66;
+
+  /* Accent and states */
+  --nl-accent: #c79a6b;
+  --nl-accent-strong: #dcb48a;
+  --nl-accent-soft: rgba(199, 154, 107, 0.13);
+  --nl-ok: #63aa80;
+  --nl-info: #6f9bc6;
+  --nl-warn: #d1a548;
+  --nl-err: #d9695f;
+
+  /* Technical drawing */
+  --nl-grid-minor: rgba(255, 255, 255, 0.045);
+  --nl-grid-major: rgba(255, 255, 255, 0.105);
+  --nl-axis-x: #b0625b;
+  --nl-axis-y: #5f9f73;
+  --nl-axis-z: #5a86b8;
+
+  /* Typography */
+  --nl-font-ui: 'Inter Variable', 'Segoe UI Variable Text', 'Segoe UI', system-ui, sans-serif;
+  --nl-font-mono: 'JetBrains Mono Variable', 'Cascadia Mono', Consolas, monospace;
+  --nl-text: 12px;
+  --nl-text-small: 11px;
+  --nl-text-caption: 10.5px;
+
+  /* Metrics */
+  --nl-titlebar-height: 36px; /* keep in sync with TITLE_BAR_HEIGHT in src/main/window.ts */
+  --nl-toolbar-height: 40px;
+  --nl-statusbar-height: 24px;
+  --nl-window-controls: 140px;
+  --nl-radius: 4px;
+  --nl-radius-large: 7px;
+  --nl-shadow: 0 18px 48px rgba(0, 0, 0, 0.55), 0 2px 8px rgba(0, 0, 0, 0.4);
+}

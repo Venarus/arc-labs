@@ -1,0 +1,1008 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "ntc.dig.mcp23008.dip-18",
+ "typeNumber": 1657,
+ "category": "digital-ic",
+ "classification": {
+  "contractCategory": "integrated-circuits",
+  "group": {
+   "id": "i-o-expanders",
+   "names": {
+    "tr": "G/Ç Genişleticiler",
+    "en": "I/O Expanders"
+   }
+  }
+ },
+ "names": {
+  "tr": "MCP23008 8 bit I2C G/Ç genişletici, DIP-18",
+  "en": "MCP23008 8-bit I2C I/O expander, DIP-18"
+ },
+ "description": {
+  "tr": "MCP23008 8 bit I2C G/Ç genişletici, DIP-18. Kılıf/yapı: 18 bacaklı plastik çift sıralı kılıf (DIP), 2,54 mm bacak aralığı, 7,62 mm sıra aralığı. Başlıca değerler: Besleme gerilimi (en az) 1,8 V; Besleme gerilimi (en çok) 5,5 V; G/Ç hattı sayısı 8; I2C saat frekansı (en çok) 1,7 MHz.",
+  "en": "MCP23008 8-bit I2C I/O expander, DIP-18. Package: DIP-18. Key values: Supply voltage (min) 1,8 V; Supply voltage (max) 5,5 V; I/O lines 8; I2C clock frequency (max) 1,7 MHz."
+ },
+ "keywords": [
+  "mcp23008",
+  "mcp23008-e/p",
+  "dip-18",
+  "microchip technology",
+  "io expander",
+  "g/ç genişleticiler"
+ ],
+ "referenceDesignatorPrefix": "U",
+ "variant": {
+  "package": "DIP-18",
+  "manufacturer": "Microchip Technology",
+  "partNumber": "MCP23008-E/P"
+ },
+ "mounting": {
+  "type": "tht",
+  "breadboardCompatible": true,
+  "pinPitchMm": 2.54,
+  "rowSpacingMm": 7.62,
+  "placement": {
+   "hosts": [
+    "breadboard",
+    "pcb"
+   ],
+   "snap": "breadboard-grid",
+   "rotationStepDeg": 90,
+   "straddlesCentreChannel": true,
+   "insertion": "downward-plugs",
+   "notesTr": null
+  }
+ },
+ "physical": {
+  "units": "mm",
+  "frame": "right-handed, +Y up, seating plane Y = 0",
+  "boundingBox": {
+   "min": [
+    -3.935,
+    -3.3,
+    -11.43
+   ],
+   "max": [
+    3.935,
+    3.83,
+    11.43
+   ]
+  },
+  "size": {
+   "x": 7.87,
+   "y": 7.13,
+   "z": 22.86
+  },
+  "nominalBody": {
+   "length": 22.86,
+   "width": 6.35,
+   "height": 3.3
+  },
+  "dimensionSource": "nominal değerler; kaynak: JEDEC MS-001 (PDIP, 7.62 mm sıra aralığı)",
+  "dimensionVerification": "nominal-generic"
+ },
+ "pins": [
+  {
+   "id": "p1",
+   "number": "1",
+   "name": "SCL",
+   "displayName": {
+    "tr": "SCL",
+    "en": "SCL"
+   },
+   "electricalType": "input",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_000_1",
+     "position": [
+      -3.81,
+      0.0,
+      -10.16
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "tht-lead",
+     "contact": {
+      "shape": "flat",
+      "sizeMm": [
+       0.46,
+       0.25
+      ],
+      "lengthMm": 3.3
+     },
+     "anchorOffsetMm": [
+      0.0,
+      3.3,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2",
+   "number": "2",
+   "name": "SDA",
+   "displayName": {
+    "tr": "SDA",
+    "en": "SDA"
+   },
+   "electricalType": "bidirectional",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_001_2",
+     "position": [
+      -3.81,
+      0.0,
+      -7.62
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "tht-lead",
+     "contact": {
+      "shape": "flat",
+      "sizeMm": [
+       0.46,
+       0.25
+      ],
+      "lengthMm": 3.3
+     },
+     "anchorOffsetMm": [
+      0.0,
+      3.3,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p3",
+   "number": "3",
+   "name": "A2",
+   "displayName": {
+    "tr": "A2",
+    "en": "A2"
+   },
+   "electricalType": "input",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_002_3",
+     "position": [
+      -3.81,
+      0.0,
+      -5.08
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "tht-lead",
+     "contact": {
+      "shape": "flat",
+      "sizeMm": [
+       0.46,
+       0.25
+      ],
+      "lengthMm": 3.3
+     },
+     "anchorOffsetMm": [
+      0.0,
+      3.3,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p4",
+   "number": "4",
+   "name": "A1",
+   "displayName": {
+    "tr": "A1",
+    "en": "A1"
+   },
+   "electricalType": "input",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_003_4",
+     "position": [
+      -3.81,
+      0.0,
+      -2.54
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "tht-lead",
+     "contact": {
+      "shape": "flat",
+      "sizeMm": [
+       0.46,
+       0.25
+      ],
+      "lengthMm": 3.3
+     },
+     "anchorOffsetMm": [
+      0.0,
+      3.3,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p5",
+   "number": "5",
+   "name": "A0",
+   "displayName": {
+    "tr": "A0",
+    "en": "A0"
+   },
+   "electricalType": "input",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_004_5",
+     "position": [
+      -3.81,
+      0.0,
+      0.0
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "tht-lead",
+     "contact": {
+      "shape": "flat",
+      "sizeMm": [
+       0.46,
+       0.25
+      ],
+      "lengthMm": 3.3
+     },
+     "anchorOffsetMm": [
+      0.0,
+      3.3,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p6",
+   "number": "6",
+   "name": "RESET",
+   "displayName": {
+    "tr": "RESET",
+    "en": "RESET"
+   },
+   "electricalType": "input",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_005_6",
+     "position": [
+      -3.81,
+      0.0,
+      2.54
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "tht-lead",
+     "contact": {
+      "shape": "flat",
+      "sizeMm": [
+       0.46,
+       0.25
+      ],
+      "lengthMm": 3.3
+     },
+     "anchorOffsetMm": [
+      0.0,
+      3.3,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p7",
+   "number": "7",
+   "name": "NC",
+   "displayName": {
+    "tr": "NC",
+    "en": "NC"
+   },
+   "electricalType": "no-connect",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_006_7",
+     "position": [
+      -3.81,
+      0.0,
+      5.08
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "tht-lead",
+     "contact": {
+      "shape": "flat",
+      "sizeMm": [
+       0.46,
+       0.25
+      ],
+      "lengthMm": 3.3
+     },
+     "anchorOffsetMm": [
+      0.0,
+      3.3,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p8",
+   "number": "8",
+   "name": "INT",
+   "displayName": {
+    "tr": "INT",
+    "en": "INT"
+   },
+   "electricalType": "output",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_007_8",
+     "position": [
+      -3.81,
+      0.0,
+      7.62
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "tht-lead",
+     "contact": {
+      "shape": "flat",
+      "sizeMm": [
+       0.46,
+       0.25
+      ],
+      "lengthMm": 3.3
+     },
+     "anchorOffsetMm": [
+      0.0,
+      3.3,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p9",
+   "number": "9",
+   "name": "VSS",
+   "displayName": {
+    "tr": "VSS",
+    "en": "VSS"
+   },
+   "electricalType": "ground",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_008_9",
+     "position": [
+      -3.81,
+      0.0,
+      10.16
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "tht-lead",
+     "contact": {
+      "shape": "flat",
+      "sizeMm": [
+       0.46,
+       0.25
+      ],
+      "lengthMm": 3.3
+     },
+     "anchorOffsetMm": [
+      0.0,
+      3.3,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p10",
+   "number": "10",
+   "name": "GP0",
+   "displayName": {
+    "tr": "GP0",
+    "en": "GP0"
+   },
+   "electricalType": "bidirectional",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_009_10",
+     "position": [
+      3.81,
+      0.0,
+      10.16
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "tht-lead",
+     "contact": {
+      "shape": "flat",
+      "sizeMm": [
+       0.46,
+       0.25
+      ],
+      "lengthMm": 3.3
+     },
+     "anchorOffsetMm": [
+      0.0,
+      3.3,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p11",
+   "number": "11",
+   "name": "GP1",
+   "displayName": {
+    "tr": "GP1",
+    "en": "GP1"
+   },
+   "electricalType": "bidirectional",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_010_11",
+     "position": [
+      3.81,
+      0.0,
+      7.62
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "tht-lead",
+     "contact": {
+      "shape": "flat",
+      "sizeMm": [
+       0.46,
+       0.25
+      ],
+      "lengthMm": 3.3
+     },
+     "anchorOffsetMm": [
+      0.0,
+      3.3,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p12",
+   "number": "12",
+   "name": "GP2",
+   "displayName": {
+    "tr": "GP2",
+    "en": "GP2"
+   },
+   "electricalType": "bidirectional",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_011_12",
+     "position": [
+      3.81,
+      0.0,
+      5.08
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "tht-lead",
+     "contact": {
+      "shape": "flat",
+      "sizeMm": [
+       0.46,
+       0.25
+      ],
+      "lengthMm": 3.3
+     },
+     "anchorOffsetMm": [
+      0.0,
+      3.3,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p13",
+   "number": "13",
+   "name": "GP3",
+   "displayName": {
+    "tr": "GP3",
+    "en": "GP3"
+   },
+   "electricalType": "bidirectional",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_012_13",
+     "position": [
+      3.81,
+      0.0,
+      2.54
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "tht-lead",
+     "contact": {
+      "shape": "flat",
+      "sizeMm": [
+       0.46,
+       0.25
+      ],
+      "lengthMm": 3.3
+     },
+     "anchorOffsetMm": [
+      0.0,
+      3.3,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p14",
+   "number": "14",
+   "name": "GP4",
+   "displayName": {
+    "tr": "GP4",
+    "en": "GP4"
+   },
+   "electricalType": "bidirectional",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_013_14",
+     "position": [
+      3.81,
+      0.0,
+      0.0
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "tht-lead",
+     "contact": {
+      "shape": "flat",
+      "sizeMm": [
+       0.46,
+       0.25
+      ],
+      "lengthMm": 3.3
+     },
+     "anchorOffsetMm": [
+      0.0,
+      3.3,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p15",
+   "number": "15",
+   "name": "GP5",
+   "displayName": {
+    "tr": "GP5",
+    "en": "GP5"
+   },
+   "electricalType": "bidirectional",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_014_15",
+     "position": [
+      3.81,
+      0.0,
+      -2.54
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "tht-lead",
+     "contact": {
+      "shape": "flat",
+      "sizeMm": [
+       0.46,
+       0.25
+      ],
+      "lengthMm": 3.3
+     },
+     "anchorOffsetMm": [
+      0.0,
+      3.3,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p16",
+   "number": "16",
+   "name": "GP6",
+   "displayName": {
+    "tr": "GP6",
+    "en": "GP6"
+   },
+   "electricalType": "bidirectional",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_015_16",
+     "position": [
+      3.81,
+      0.0,
+      -5.08
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "tht-lead",
+     "contact": {
+      "shape": "flat",
+      "sizeMm": [
+       0.46,
+       0.25
+      ],
+      "lengthMm": 3.3
+     },
+     "anchorOffsetMm": [
+      0.0,
+      3.3,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p17",
+   "number": "17",
+   "name": "GP7",
+   "displayName": {
+    "tr": "GP7",
+    "en": "GP7"
+   },
+   "electricalType": "bidirectional",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_016_17",
+     "position": [
+      3.81,
+      0.0,
+      -7.62
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "tht-lead",
+     "contact": {
+      "shape": "flat",
+      "sizeMm": [
+       0.46,
+       0.25
+      ],
+      "lengthMm": 3.3
+     },
+     "anchorOffsetMm": [
+      0.0,
+      3.3,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p18",
+   "number": "18",
+   "name": "VDD",
+   "displayName": {
+    "tr": "VDD",
+    "en": "VDD"
+   },
+   "electricalType": "power-in",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_017_18",
+     "position": [
+      3.81,
+      0.0,
+      -10.16
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "tht-lead",
+     "contact": {
+      "shape": "flat",
+      "sizeMm": [
+       0.46,
+       0.25
+      ],
+      "lengthMm": 3.3
+     },
+     "anchorOffsetMm": [
+      0.0,
+      3.3,
+      0.0
+     ]
+    }
+   ]
+  }
+ ],
+ "internalConnections": [],
+ "electrical": {
+  "parameters": [
+   {
+    "id": "vcc_min",
+    "name": {
+     "tr": "Besleme gerilimi (en az)",
+     "en": "Supply voltage (min)"
+    },
+    "unit": "V",
+    "unitSymbol": "V",
+    "valueType": "number",
+    "default": 1.8,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "rating",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": null
+   },
+   {
+    "id": "vcc_max",
+    "name": {
+     "tr": "Besleme gerilimi (en çok)",
+     "en": "Supply voltage (max)"
+    },
+    "unit": "V",
+    "unitSymbol": "V",
+    "valueType": "number",
+    "default": 5.5,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "rating",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": null
+   },
+   {
+    "id": "io_lines",
+    "name": {
+     "tr": "G/Ç hattı sayısı",
+     "en": "I/O lines"
+    },
+    "unit": null,
+    "unitSymbol": "",
+    "valueType": "number",
+    "default": 8.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": null
+   },
+   {
+    "id": "i2c_clock",
+    "name": {
+     "tr": "I2C saat frekansı (en çok)",
+     "en": "I2C clock frequency (max)"
+    },
+    "unit": "Hz",
+    "unitSymbol": "Hz",
+    "valueType": "number",
+    "default": 1700000.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": null
+   }
+  ],
+  "simulation": {
+   "modelRef": null,
+   "deviceHint": null,
+   "status": "not-available"
+  }
+ },
+ "schematic": {
+  "symbolRef": null,
+  "status": "generated-block"
+ },
+ "pcb": {
+  "footprintRef": "ntc.fp.dip-18.2ad850b4",
+  "kicadEquivalent": null,
+  "packageName": "DIP-18",
+  "footprintVerified": false,
+  "status": "available"
+ },
+ "assets": {
+  "model": "models/ntc.dig.mcp23008.dip-18.glb",
+  "thumbnail": "thumbnails/ntc.dig.mcp23008.dip-18.webp",
+  "metadata": "metadata/ntc.dig.mcp23008.dip-18.json",
+  "blendSource": ""
+ },
+ "materials": [
+  "epoxy_black",
+  "epoxy_mark",
+  "pin_tin",
+  "marking"
+ ],
+ "dynamicMaterials": [],
+ "interactiveParts": [],
+ "attachPoints": [],
+ "extensions": {
+  "source": {
+   "package": "notreda-labs-yeni-bilesenler-0.1.0-20261203",
+   "libraryVersion": "0.1.0",
+   "category": "digital_ic",
+   "subcategory": "io_expander",
+   "family": "MCP23008",
+   "geometryId": "gea1422e18a776b0c",
+   "template": "dip",
+   "technicalVerification": "pending_review"
+  },
+  "marking": [
+   "MCP23008-E/P"
+  ]
+ },
+ "modelStats": {
+  "triangles": 791,
+  "vertices": 1329,
+  "meshes": 1,
+  "nodes": 19,
+  "instancedNodes": 0,
+  "materials": 4,
+  "textures": 0,
+  "glbBytes": 44296,
+  "generationSeconds": 0,
+  "exportSeconds": 0,
+  "thumbnailSeconds": 0,
+  "usesGpuInstancing": false,
+  "glbDrawCalls": 4
+ },
+ "capabilities": {
+  "visualModel": "available",
+  "physicalMetadata": "validated",
+  "electricalPins": "requires-validation",
+  "simulationModel": "not-applicable",
+  "schematicSymbol": "not-available",
+  "pcbFootprint": "available"
+ },
+ "validation": {
+  "status": "validated",
+  "pinMappingSource": "requires-validation",
+  "checks": {
+   "sourceGeometryValidation": {
+    "ok": true,
+    "detail": "automatic geometry validation of the source package"
+   },
+   "anchorPositions": {
+    "ok": true,
+    "detail": "every pin anchor of the GLB within 0.02 mm of the metadata position"
+   },
+   "glbContainer": {
+    "ok": true
+   },
+   "noTextures": {
+    "ok": true
+   }
+  },
+  "validatedAt": "2026-12-02T23:45:05Z",
+  "validatorVersion": "import_expansion 1.0.0"
+ },
+ "notes": {
+  "tr": [
+   "Teknik veriler (pin adları, anma değerleri, ölçüler) atıf yapılan belgelere dayanılarak derlenmiştir; üretici belgesiyle karşılaştırılarak doğrulanmamıştır."
+  ]
+ },
+ "references": [
+  {
+   "title": "MCP23008 product page and data sheet",
+   "publisher": "Microchip Technology",
+   "url": "https://www.microchip.com/en-us/product/MCP23008",
+   "document": null,
+   "usedFor": [
+    "pinout",
+    "ratings",
+    "package"
+   ],
+   "verification": "engineering-knowledge",
+   "accessed": "",
+   "redistributed": false
+  }
+ ],
+ "provenance": {
+  "geometry": "Bu proje için üretilmiş özgün parametrik model (şablon: dip)",
+  "data": "Belirtilen üretici belgeleri ve standartlardan yapay zekâ destekli derleme",
+  "authoring": "ai_assisted",
+  "generator": "notreda_gen",
+  "sourcePackage": "notreda-labs-yeni-bilesenler-0.1.0-20261203",
+  "license": {
+   "model_3d": "Özgün geometri; üçüncü taraf CAD verisi kullanılmamıştır. Hak sahibi: proje sahibi.",
+   "metadata": "Olgusal teknik veriler; atıf yapılan belgeler yayıncılarına aittir.",
+   "generator": "GPL-3.0-or-later (Blender bpy betikleri)",
+   "trademarks": "Üretici adları ve parça numaraları yalnızca tanımlama amacıyla kullanılır."
+  },
+  "thirdPartyAssets": []
+ }
+}

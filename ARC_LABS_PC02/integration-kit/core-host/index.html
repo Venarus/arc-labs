@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>NOTREDA Labs - çekirdek + 3D motoru entegrasyon denemesi</title>
+  </head>
+  <body>
+    <header class="host-bar">
+      <strong>NOTREDA Labs</strong>
+      <span>Entegrasyon denemesi: çekirdeğin (PC 1) gerçek proje oturumu + 3D motoru (PC 2)</span>
+      <span class="host-bar__note">Bu sayfa PC 1'in arayüzü değildir; yalnızca test içindir.</span>
+      <span class="host-bar__state" id="host-state">başlatılıyor…</span>
+    </header>
+    <main class="host-workspace">
+      <div class="nl-viewport">
+        <div class="nl-viewport__engine" id="engine-container"></div>
+      </div>
+    </main>
+    <script type="module" src="./main.ts"></script>
+  </body>
+</html>

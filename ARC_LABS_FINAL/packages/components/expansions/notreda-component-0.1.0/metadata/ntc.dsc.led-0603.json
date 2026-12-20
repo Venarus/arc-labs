@@ -1,0 +1,379 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "ntc.dsc.led-0603",
+ "typeNumber": 2046,
+ "category": "discrete",
+ "classification": {
+  "contractCategory": "diodes",
+  "group": {
+   "id": "leds",
+   "names": {
+    "tr": "LED'ler",
+    "en": "LEDs"
+   }
+  }
+ },
+ "names": {
+  "tr": "0603 yüzey montaj çip LED",
+  "en": "0603 surface-mount chip LED"
+ },
+ "description": {
+  "tr": "0603 yüzey montaj çip LED. Kılıf/yapı: 0603 çip LED (EIA boyut kodu). Başlıca değerler: İleri akım IF (en çok) 20 mA; İleri gerilim düşümü VF 2 V (kırmızı, IF = 20 mA).",
+  "en": "0603 surface-mount chip LED. Package: 0603. Key values: Forward current IF (max) 20 mA; Forward voltage VF 2 V."
+ },
+ "keywords": [
+  "led-0603",
+  "0603",
+  "led",
+  "led'ler",
+  "kırmızı",
+  "yeşil",
+  "sarı",
+  "mavi",
+  "beyaz",
+  "turuncu"
+ ],
+ "referenceDesignatorPrefix": "D",
+ "variant": {
+  "package": "0603"
+ },
+ "mounting": {
+  "type": "smd",
+  "breadboardCompatible": false,
+  "pinPitchMm": null,
+  "rowSpacingMm": null,
+  "placement": {
+   "hosts": [
+    "pcb"
+   ],
+   "snap": "none",
+   "rotationStepDeg": 90,
+   "straddlesCentreChannel": false,
+   "insertion": "downward-plugs",
+   "notesTr": null
+  }
+ },
+ "physical": {
+  "units": "mm",
+  "frame": "right-handed, +Y up, seating plane Y = 0",
+  "boundingBox": {
+   "min": [
+    -0.8,
+    0.0,
+    -0.4
+   ],
+   "max": [
+    0.8,
+    0.62,
+    0.4
+   ]
+  },
+  "size": {
+   "x": 1.6,
+   "y": 0.62,
+   "z": 0.8
+  },
+  "nominalBody": {
+   "length": 1.6,
+   "width": 0.8,
+   "height": 0.6
+  },
+  "dimensionSource": "nominal değerler; kaynak: EIA boyut kodu 0603",
+  "dimensionVerification": "nominal-generic"
+ },
+ "pins": [
+  {
+   "id": "p1",
+   "number": "1",
+   "name": "K",
+   "displayName": {
+    "tr": "K",
+    "en": "K"
+   },
+   "electricalType": "passive",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_000_1",
+     "position": [
+      -0.624,
+      0.0,
+      0.0
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "smd-pad",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [
+       0.8,
+       0.352
+      ],
+      "lengthMm": null
+     }
+    }
+   ],
+   "noteTr": "Katot (kısa bacak, düz kenar)",
+   "polarity": "cathode"
+  },
+  {
+   "id": "p2",
+   "number": "2",
+   "name": "A",
+   "displayName": {
+    "tr": "A",
+    "en": "A"
+   },
+   "electricalType": "passive",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_001_2",
+     "position": [
+      0.624,
+      0.0,
+      0.0
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "smd-pad",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [
+       0.8,
+       0.352
+      ],
+      "lengthMm": null
+     }
+    }
+   ],
+   "noteTr": "Anot (uzun bacak)",
+   "polarity": "anode"
+  }
+ ],
+ "internalConnections": [],
+ "electrical": {
+  "parameters": [
+   {
+    "id": "if_max",
+    "name": {
+     "tr": "İleri akım IF (en çok)",
+     "en": "Forward current IF (max)"
+    },
+    "unit": "A",
+    "unitSymbol": "A",
+    "valueType": "number",
+    "default": 0.02,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": null
+   },
+   {
+    "id": "vf",
+    "name": {
+     "tr": "İleri gerilim düşümü VF",
+     "en": "Forward voltage VF"
+    },
+    "unit": "V",
+    "unitSymbol": "V",
+    "valueType": "number",
+    "default": 2.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": "tipik değer; kırmızı, IF = 20 mA"
+   }
+  ],
+  "simulation": {
+   "modelRef": null,
+   "deviceHint": "led",
+   "status": "not-available"
+  }
+ },
+ "schematic": {
+  "symbolRef": "led",
+  "status": "available"
+ },
+ "pcb": {
+  "footprintRef": "ntc.fp.0603.1b713607",
+  "kicadEquivalent": null,
+  "packageName": "0603",
+  "footprintVerified": false,
+  "status": "available"
+ },
+ "assets": {
+  "model": "models/ntc.dsc.led-0603.glb",
+  "thumbnail": "thumbnails/ntc.dsc.led-0603.webp",
+  "metadata": "metadata/ntc.dsc.led-0603.json",
+  "blendSource": ""
+ },
+ "materials": [
+  "ceramic_white",
+  "pin_tin",
+  "led_red"
+ ],
+ "dynamicMaterials": [],
+ "interactiveParts": [],
+ "attachPoints": [],
+ "extensions": {
+  "source": {
+   "package": "notreda-labs-yeni-bilesenler-0.1.0-20261203",
+   "libraryVersion": "0.1.0",
+   "category": "discrete",
+   "subcategory": "led",
+   "family": "LED-0603",
+   "geometryId": "gea67c2b9fbfe6da7",
+   "template": "padbox",
+   "technicalVerification": "pending_review"
+  },
+  "variants": [
+   {
+    "part_number": "kırmızı",
+    "lens": "led_red",
+    "vf_typ_V": 2.0,
+    "wavelength_nm": 625
+   },
+   {
+    "part_number": "yeşil",
+    "lens": "led_green",
+    "vf_typ_V": 2.2,
+    "wavelength_nm": 570
+   },
+   {
+    "part_number": "sarı",
+    "lens": "led_yellow",
+    "vf_typ_V": 2.1,
+    "wavelength_nm": 590
+   },
+   {
+    "part_number": "mavi",
+    "lens": "led_blue",
+    "vf_typ_V": 3.2,
+    "wavelength_nm": 470
+   },
+   {
+    "part_number": "beyaz",
+    "lens": "led_white",
+    "vf_typ_V": 3.2
+   },
+   {
+    "part_number": "turuncu",
+    "lens": "led_orange",
+    "vf_typ_V": 2.1,
+    "wavelength_nm": 605
+   }
+  ],
+  "polarity": {
+   "polarized": true,
+   "cathode_pin": "1",
+   "anode_pin": "2",
+   "marking": "Bant katot ucunu gösterir"
+  }
+ },
+ "modelStats": {
+  "triangles": 48,
+  "vertices": 96,
+  "meshes": 1,
+  "nodes": 3,
+  "instancedNodes": 0,
+  "materials": 3,
+  "textures": 0,
+  "glbBytes": 5616,
+  "generationSeconds": 0,
+  "exportSeconds": 0,
+  "thumbnailSeconds": 0,
+  "usesGpuInstancing": false,
+  "glbDrawCalls": 3
+ },
+ "capabilities": {
+  "visualModel": "available",
+  "physicalMetadata": "validated",
+  "electricalPins": "requires-validation",
+  "simulationModel": "not-applicable",
+  "schematicSymbol": "available",
+  "pcbFootprint": "available"
+ },
+ "validation": {
+  "status": "validated",
+  "pinMappingSource": "requires-validation",
+  "checks": {
+   "sourceGeometryValidation": {
+    "ok": true,
+    "detail": "automatic geometry validation of the source package"
+   },
+   "anchorPositions": {
+    "ok": true,
+    "detail": "every pin anchor of the GLB within 0.02 mm of the metadata position"
+   },
+   "glbContainer": {
+    "ok": true
+   },
+   "noTextures": {
+    "ok": true
+   }
+  },
+  "validatedAt": "2026-12-02T23:45:06Z",
+  "validatorVersion": "import_expansion 1.0.0"
+ },
+ "notes": {
+  "tr": [
+   "Bant katot ucunu gösterir",
+   "Teknik veriler (pin adları, anma değerleri, ölçüler) atıf yapılan belgelere dayanılarak derlenmiştir; üretici belgesiyle karşılaştırılarak doğrulanmamıştır."
+  ]
+ },
+ "references": [
+  {
+   "title": "Standart T-1 / T-1¾ LED lambaları veri sayfaları",
+   "publisher": "çok kaynaklı (ör. Kingbright, Everlight, Lite-On)",
+   "url": null,
+   "document": null,
+   "usedFor": [
+    "pinout",
+    "ratings",
+    "package"
+   ],
+   "verification": "engineering-knowledge",
+   "accessed": "",
+   "redistributed": false
+  },
+  {
+   "title": "Optoelectronic devices",
+   "publisher": "IEC",
+   "url": null,
+   "document": "IEC 60747-5",
+   "usedFor": [
+    "package"
+   ],
+   "verification": "engineering-knowledge",
+   "accessed": "",
+   "redistributed": false
+  }
+ ],
+ "provenance": {
+  "geometry": "Bu proje için üretilmiş özgün parametrik model (şablon: padbox)",
+  "data": "Belirtilen üretici belgeleri ve standartlardan yapay zekâ destekli derleme",
+  "authoring": "ai_assisted",
+  "generator": "notreda_gen",
+  "sourcePackage": "notreda-labs-yeni-bilesenler-0.1.0-20261203",
+  "license": {
+   "model_3d": "Özgün geometri; üçüncü taraf CAD verisi kullanılmamıştır. Hak sahibi: proje sahibi.",
+   "metadata": "Olgusal teknik veriler; atıf yapılan belgeler yayıncılarına aittir.",
+   "generator": "GPL-3.0-or-later (Blender bpy betikleri)",
+   "trademarks": "Üretici adları ve parça numaraları yalnızca tanımlama amacıyla kullanılır."
+  },
+  "thirdPartyAssets": []
+ }
+}

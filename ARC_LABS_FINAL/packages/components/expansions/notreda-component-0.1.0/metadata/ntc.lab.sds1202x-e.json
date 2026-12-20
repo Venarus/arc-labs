@@ -1,0 +1,388 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "ntc.lab.sds1202x-e",
+ "typeNumber": 2217,
+ "category": "lab-instrument",
+ "classification": {
+  "contractCategory": "instruments",
+  "group": {
+   "id": "oscilloscopes",
+   "names": {
+    "tr": "Osiloskoplar",
+    "en": "Oscilloscopes"
+   }
+  }
+ },
+ "names": {
+  "tr": "Siglent SDS1202X-E 2 kanallı 200 MHz dijital osiloskop",
+  "en": "Siglent SDS1202X-E 2-channel 200 MHz digital oscilloscope"
+ },
+ "description": {
+  "tr": "Siglent SDS1202X-E 2 kanallı 200 MHz dijital osiloskop. Kılıf/yapı: Masa tipi cihaz, 312 × 151 × 132.6 mm (G×Y×D). Başlıca değerler: Analog bant genişliği 200 MHz; Örnekleme hızı 1000 MSPS (tek kanal); Kanal sayısı 2; Bellek derinliği 14 Mpts. Ön panel yerleşimi temsilidir; yalnızca BNC girişleri bağlantı ucudur. BNC dış iletkenleri şasi ve koruma toprağına bağlıdır.",
+  "en": "Siglent SDS1202X-E 2-channel 200 MHz digital oscilloscope. Package: Bench instrument 312x151x132.6 mm (WxHxD). Key values: Analog bandwidth 200 MHz; Sample rate 1000 MSPS; Channels 2; Memory depth 14 Mpts."
+ },
+ "keywords": [
+  "sds1202x-e",
+  "bench instrument 312x151x132.6 mm (wxhxd)",
+  "siglent technologies",
+  "oscilloscope",
+  "osiloskoplar"
+ ],
+ "referenceDesignatorPrefix": "OSC",
+ "variant": {
+  "package": "Bench instrument 312x151x132.6 mm (WxHxD)",
+  "manufacturer": "SIGLENT Technologies",
+  "partNumber": "SDS1202X-E"
+ },
+ "mounting": {
+  "type": "free",
+  "breadboardCompatible": false,
+  "pinPitchMm": null,
+  "rowSpacingMm": null,
+  "placement": {
+   "hosts": [
+    "bench"
+   ],
+   "snap": "none",
+   "rotationStepDeg": 90,
+   "straddlesCentreChannel": false,
+   "insertion": "downward-plugs",
+   "notesTr": null
+  }
+ },
+ "physical": {
+  "units": "mm",
+  "frame": "right-handed, +Y up, seating plane Y = 0",
+  "boundingBox": {
+   "min": [
+    -156.0,
+    0.0,
+    -66.3
+   ],
+   "max": [
+    156.0,
+    157.0,
+    77.34
+   ]
+  },
+  "size": {
+   "x": 312.0,
+   "y": 157.0,
+   "z": 143.64
+  },
+  "nominalBody": {
+   "width": 312.0,
+   "height": 151.0,
+   "depth": 132.6
+  },
+  "dimensionSource": "nominal değerler; kaynak: üretici belgesi",
+  "dimensionVerification": "nominal-generic"
+ },
+ "pins": [
+  {
+   "id": "p1",
+   "number": "1",
+   "name": "CH1",
+   "displayName": {
+    "tr": "CH1",
+    "en": "CH1"
+   },
+   "electricalType": "analog-in",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_000_1",
+     "position": [
+      60.32,
+      21.1,
+      77.34
+     ],
+     "direction": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "connector": "bnc-socket",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p2",
+   "number": "2",
+   "name": "CH2",
+   "displayName": {
+    "tr": "CH2",
+    "en": "CH2"
+   },
+   "electricalType": "analog-in",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_001_2",
+     "position": [
+      93.6,
+      21.1,
+      77.34
+     ],
+     "direction": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "connector": "bnc-socket",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p3",
+   "number": "3",
+   "name": "EXT",
+   "displayName": {
+    "tr": "EXT",
+    "en": "EXT"
+   },
+   "electricalType": "analog-in",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_002_3",
+     "position": [
+      126.88,
+      21.1,
+      77.34
+     ],
+     "direction": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "connector": "bnc-socket",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [],
+      "lengthMm": null
+     }
+    }
+   ]
+  }
+ ],
+ "internalConnections": [],
+ "electrical": {
+  "parameters": [
+   {
+    "id": "bandwidth_scope",
+    "name": {
+     "tr": "Analog bant genişliği",
+     "en": "Analog bandwidth"
+    },
+    "unit": "Hz",
+    "unitSymbol": "Hz",
+    "valueType": "number",
+    "default": 200000000.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": null
+   },
+   {
+    "id": "sample_rate",
+    "name": {
+     "tr": "Örnekleme hızı",
+     "en": "Sample rate"
+    },
+    "unit": "Sa/s",
+    "unitSymbol": "Sa/s",
+    "valueType": "number",
+    "default": 1000000000.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": "tek kanal"
+   },
+   {
+    "id": "channels",
+    "name": {
+     "tr": "Kanal sayısı",
+     "en": "Channels"
+    },
+    "unit": null,
+    "unitSymbol": "",
+    "valueType": "number",
+    "default": 2.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": null
+   },
+   {
+    "id": "memory_depth",
+    "name": {
+     "tr": "Bellek derinliği",
+     "en": "Memory depth"
+    },
+    "unit": "pts",
+    "unitSymbol": "pts",
+    "valueType": "number",
+    "default": 14000000.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": null
+   }
+  ],
+  "simulation": {
+   "modelRef": null,
+   "deviceHint": null,
+   "status": "not-available"
+  }
+ },
+ "schematic": {
+  "symbolRef": null,
+  "status": "generated-block"
+ },
+ "pcb": {
+  "footprintRef": "pinheader_1x03",
+  "kicadEquivalent": null,
+  "packageName": "Bench instrument 312x151x132.6 mm (WxHxD)",
+  "footprintVerified": false,
+  "status": "available"
+ },
+ "assets": {
+  "model": "models/ntc.lab.sds1202x-e.glb",
+  "thumbnail": "thumbnails/ntc.lab.sds1202x-e.webp",
+  "metadata": "metadata/ntc.lab.sds1202x-e.json",
+  "blendSource": ""
+ },
+ "materials": [
+  "rubber_black",
+  "instrument_grey",
+  "plastic_black",
+  "screen_blue",
+  "plastic_dark",
+  "marking",
+  "plastic_grey",
+  "nickel",
+  "plastic_white",
+  "pin_gold"
+ ],
+ "dynamicMaterials": [],
+ "interactiveParts": [],
+ "attachPoints": [],
+ "extensions": {
+  "source": {
+   "package": "notreda-labs-yeni-bilesenler-0.1.0-20261203",
+   "libraryVersion": "0.1.0",
+   "category": "lab_instrument",
+   "subcategory": "oscilloscope",
+   "family": "SDS1202X-E",
+   "geometryId": "g47b8f6dce7cd792d",
+   "template": "instrument",
+   "technicalVerification": "pending_review"
+  },
+  "marking": [
+   "SDS1202X-E"
+  ]
+ },
+ "modelStats": {
+  "triangles": 1153,
+  "vertices": 1483,
+  "meshes": 1,
+  "nodes": 4,
+  "instancedNodes": 0,
+  "materials": 10,
+  "textures": 0,
+  "glbBytes": 51368,
+  "generationSeconds": 0,
+  "exportSeconds": 0,
+  "thumbnailSeconds": 0,
+  "usesGpuInstancing": false,
+  "glbDrawCalls": 10
+ },
+ "capabilities": {
+  "visualModel": "available",
+  "physicalMetadata": "validated",
+  "electricalPins": "requires-validation",
+  "simulationModel": "not-applicable",
+  "schematicSymbol": "not-available",
+  "pcbFootprint": "available"
+ },
+ "validation": {
+  "status": "validated",
+  "pinMappingSource": "requires-validation",
+  "checks": {
+   "sourceGeometryValidation": {
+    "ok": true,
+    "detail": "automatic geometry validation of the source package"
+   },
+   "anchorPositions": {
+    "ok": true,
+    "detail": "every pin anchor of the GLB within 0.02 mm of the metadata position"
+   },
+   "glbContainer": {
+    "ok": true
+   },
+   "noTextures": {
+    "ok": true
+   }
+  },
+  "validatedAt": "2026-12-02T23:40:07Z",
+  "validatorVersion": "import_expansion 1.0.0"
+ },
+ "notes": {
+  "tr": [
+   "Teknik veriler (pin adları, anma değerleri, ölçüler) atıf yapılan belgelere dayanılarak derlenmiştir; üretici belgesiyle karşılaştırılarak doğrulanmamıştır."
+  ]
+ },
+ "references": [
+  {
+   "title": "SDS1000X-E Series Super Phosphor Oscilloscope Data Sheet",
+   "publisher": "SIGLENT Technologies",
+   "url": null,
+   "document": null,
+   "usedFor": [
+    "pinout",
+    "ratings",
+    "package"
+   ],
+   "verification": "engineering-knowledge",
+   "accessed": "",
+   "redistributed": false
+  }
+ ],
+ "provenance": {
+  "geometry": "Bu proje için üretilmiş özgün parametrik model (şablon: instrument)",
+  "data": "Belirtilen üretici belgeleri ve standartlardan yapay zekâ destekli derleme",
+  "authoring": "ai_assisted",
+  "generator": "notreda_gen",
+  "sourcePackage": "notreda-labs-yeni-bilesenler-0.1.0-20261203",
+  "license": {
+   "model_3d": "Özgün geometri; üçüncü taraf CAD verisi kullanılmamıştır. Hak sahibi: proje sahibi.",
+   "metadata": "Olgusal teknik veriler; atıf yapılan belgeler yayıncılarına aittir.",
+   "generator": "GPL-3.0-or-later (Blender bpy betikleri)",
+   "trademarks": "Üretici adları ve parça numaraları yalnızca tanımlama amacıyla kullanılır."
+  },
+  "thirdPartyAssets": []
+ }
+}

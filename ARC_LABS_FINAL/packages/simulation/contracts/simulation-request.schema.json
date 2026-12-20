@@ -1,0 +1,224 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://schemas.notreda.invalid/simulation/1.0.0/simulation-request.schema.json",
+  "title": "SimulationRequest",
+  "description": "@notreda/simulation analiz isteği. Tüm büyüklükler SI birimindedir (V, A, Ω, F, H, W, Hz, s).",
+  "type": "object",
+  "required": ["schemaVersion", "analysis"],
+  "additionalProperties": false,
+  "properties": {
+    "schemaVersion": { "type": "string", "pattern": "^1\\.[0-9]+\\.[0-9]+$" },
+    "requestId": { "type": "string" },
+    "analysis": {
+      "oneOf": [
+        { "$ref": "#/definitions/dcAnalysis" },
+        { "$ref": "#/definitions/dcSweepAnalysis" },
+        { "$ref": "#/definitions/acAnalysis" },
+        { "$ref": "#/definitions/transientAnalysis" },
+        { "$ref": "#/definitions/digitalAnalysis" }
+      ]
+    },
+    "options": { "$ref": "#/definitions/numericalOptions" },
+    "limits": { "$ref": "#/definitions/limits" },
+    "environment": { "$ref": "#/definitions/environment" },
+    "probes": { "type": "array", "items": { "$ref": "#/definitions/probe" } },
+    "progressIntervalMs": { "type": "number", "minimum": 0 }
+  },
+  "definitions": {
+    "pinReference": {
+      "type": "object",
+      "required": ["componentId", "pinId"],
+      "additionalProperties": false,
+      "properties": { "componentId": { "type": "string", "minLength": 1 }, "pinId": { "type": "string", "minLength": 1 } }
+    },
+    "stateChange": {
+      "type": "object",
+      "description": "Zamanlanmış etkileşim (ör. t anında düğmeye basma).",
+      "required": ["time", "componentId", "state"],
+      "additionalProperties": false,
+      "properties": {
+        "time": { "type": "number", "minimum": 0 },
+        "componentId": { "type": "string", "minLength": 1 },
+        "state": { "type": "object" }
+      }
+    },
+    "dcAnalysis": {
+      "type": "object",
+      "required": ["type"],
+      "additionalProperties": false,
+      "properties": { "type": { "const": "dc" } }
+    },
+    "dcSweepAnalysis": {
+      "type": "object",
+      "required": ["type", "sourceComponentId", "start", "stop", "points"],
+      "additionalProperties": false,
+      "properties": {
+        "type": { "const": "dc-sweep" },
+        "sourceComponentId": { "type": "string", "minLength": 1 },
+        "start": { "type": "number" },
+        "stop": { "type": "number" },
+        "points": { "type": "integer", "minimum": 2 }
+      }
+    },
+    "acAnalysis": {
+      "type": "object",
+      "description": "Küçük sinyal (doğrusallaştırılmış) frekans analizi.",
+      "required": ["type", "sweep", "startFrequency", "stopFrequency", "points"],
+      "additionalProperties": false,
+      "properties": {
+        "type": { "const": "ac" },
+        "sweep": { "enum": ["linear", "decade", "octave"] },
+        "startFrequency": { "type": "number", "exclusiveMinimum": 0 },
+        "stopFrequency": { "type": "number", "exclusiveMinimum": 0 },
+        "points": { "type": "integer", "minimum": 1 },
+        "inputSourceComponentId": { "type": "string" },
+        "output": {
+          "type": "object",
+          "required": ["pin"],
+          "additionalProperties": false,
+          "properties": { "pin": { "$ref": "#/definitions/pinReference" }, "reference": { "$ref": "#/definitions/pinReference" } }
+        }
+      }
+    },
+    "transientAnalysis": {
+      "type": "object",
+      "description": "Büyük sinyal zaman alanı analizi. Sayısal bileşen içeren devrelerde sonuç 'mixed' olarak raporlanır.",
+      "required": ["type", "stopTime"],
+      "additionalProperties": false,
+      "properties": {
+        "type": { "enum": ["transient", "mixed"] },
+        "stopTime": { "type": "number", "exclusiveMinimum": 0 },
+        "timeStep": { "type": "number", "exclusiveMinimum": 0 },
+        "maxStep": { "type": "number", "exclusiveMinimum": 0 },
+        "minStep": { "type": "number", "exclusiveMinimum": 0 },
+        "recordStart": { "type": "number", "minimum": 0 },
+        "adaptive": { "type": "boolean" },
+        "method": { "enum": ["trapezoidal", "backward-euler"] },
+        "startMode": { "enum": ["auto", "operating-point", "initial-conditions"] },
+        "events": { "type": "array", "items": { "$ref": "#/definitions/stateChange" } },
+        "maxPoints": { "type": "integer", "minimum": 2 },
+        "storage": { "enum": ["decimate", "ring"] },
+        "realTimeFactor": { "type": "number", "exclusiveMinimum": 0 }
+      }
+    },
+    "digitalAnalysis": {
+      "type": "object",
+      "description": "Olay güdümlü saf sayısal analiz.",
+      "required": ["type", "stopTime"],
+      "additionalProperties": false,
+      "properties": {
+        "type": { "const": "digital" },
+        "stopTime": { "type": "number", "exclusiveMinimum": 0 },
+        "events": { "type": "array", "items": { "$ref": "#/definitions/stateChange" } },
+        "maxPoints": { "type": "integer", "minimum": 2 }
+      }
+    },
+    "numericalOptions": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "reltol": { "type": "number", "exclusiveMinimum": 0 },
+        "vntol": { "type": "number", "exclusiveMinimum": 0 },
+        "abstol": { "type": "number", "exclusiveMinimum": 0 },
+        "gmin": { "type": "number", "minimum": 0 },
+        "floatingNodeConductance": { "type": "number", "minimum": 0 },
+        "maxDcIterations": { "type": "integer", "minimum": 1 },
+        "maxTransientIterations": { "type": "integer", "minimum": 1 },
+        "pivotAbsoluteTolerance": { "type": "number", "minimum": 0 },
+        "pivotRelativeTolerance": { "type": "number", "minimum": 0 },
+        "solver": { "enum": ["auto", "dense", "sparse"] },
+        "denseThreshold": { "type": "integer", "minimum": 0 },
+        "temperatureC": { "type": "number" },
+        "lteReltol": { "type": "number", "exclusiveMinimum": 0 },
+        "lteAbstol": { "type": "number", "exclusiveMinimum": 0 },
+        "gminStepping": { "type": "boolean" },
+        "sourceStepping": { "type": "boolean" }
+      }
+    },
+    "limits": {
+      "type": "object",
+      "description": "Kaynak sınırları; verilmeyenler için motor varsayılanları kullanılır.",
+      "additionalProperties": false,
+      "properties": {
+        "maxComponents": { "type": "integer", "minimum": 1 },
+        "maxUnknowns": { "type": "integer", "minimum": 1 },
+        "maxTimeSteps": { "type": "integer", "minimum": 1 },
+        "maxWallTimeMs": { "type": "number", "exclusiveMinimum": 0 },
+        "maxWaveformPoints": { "type": "integer", "minimum": 2 },
+        "maxWaveformBytes": { "type": "integer", "minimum": 1 },
+        "maxWaveformSignals": { "type": "integer", "minimum": 1 },
+        "maxFrequencyPoints": { "type": "integer", "minimum": 1 },
+        "maxSweepPoints": { "type": "integer", "minimum": 1 },
+        "maxDigitalEvents": { "type": "integer", "minimum": 1 },
+        "maxDeltaCycles": { "type": "integer", "minimum": 1 },
+        "maxMcuCycles": { "type": "integer", "minimum": 1 },
+        "maxFirmwareBytes": { "type": "integer", "minimum": 1 },
+        "maxNetlistBytes": { "type": "integer", "minimum": 1 },
+        "maxDiagnostics": { "type": "integer", "minimum": 1 }
+      }
+    },
+    "componentEnvironment": {
+      "type": "object",
+      "description": "Sensör modelleri için açık çevresel girişler. Verilmeyen giriş uydurulmaz.",
+      "properties": {
+        "temperatureC": { "type": "number" },
+        "illuminanceLux": { "type": "number", "minimum": 0 },
+        "distanceM": { "type": "number", "minimum": 0 },
+        "magneticFieldT": { "type": "number" }
+      },
+      "additionalProperties": { "type": "number" }
+    },
+    "environment": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "ambientTemperatureC": { "type": "number" },
+        "components": { "type": "object", "additionalProperties": { "$ref": "#/definitions/componentEnvironment" } }
+      }
+    },
+    "probe": {
+      "oneOf": [
+        {
+          "type": "object",
+          "required": ["kind", "nodeId"],
+          "additionalProperties": false,
+          "properties": { "kind": { "const": "node-voltage" }, "id": { "type": "string" }, "nodeId": { "type": "string" } }
+        },
+        {
+          "type": "object",
+          "required": ["kind", "pin"],
+          "additionalProperties": false,
+          "properties": {
+            "kind": { "const": "pin-voltage" },
+            "id": { "type": "string" },
+            "pin": { "$ref": "#/definitions/pinReference" },
+            "reference": { "$ref": "#/definitions/pinReference" }
+          }
+        },
+        {
+          "type": "object",
+          "required": ["kind", "componentId"],
+          "additionalProperties": false,
+          "properties": {
+            "kind": { "const": "component-current" },
+            "id": { "type": "string" },
+            "componentId": { "type": "string" },
+            "pinId": { "type": "string" }
+          }
+        },
+        {
+          "type": "object",
+          "required": ["kind", "componentId"],
+          "additionalProperties": false,
+          "properties": { "kind": { "const": "component-power" }, "id": { "type": "string" }, "componentId": { "type": "string" } }
+        },
+        {
+          "type": "object",
+          "required": ["kind", "pin"],
+          "additionalProperties": false,
+          "properties": { "kind": { "const": "digital-pin" }, "id": { "type": "string" }, "pin": { "$ref": "#/definitions/pinReference" } }
+        }
+      ]
+    }
+  }
+}

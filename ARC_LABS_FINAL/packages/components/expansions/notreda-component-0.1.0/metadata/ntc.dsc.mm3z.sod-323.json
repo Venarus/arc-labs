@@ -1,0 +1,529 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "ntc.dsc.mm3z.sod-323",
+ "typeNumber": 2085,
+ "category": "discrete",
+ "classification": {
+  "contractCategory": "diodes",
+  "group": {
+   "id": "zener-diodes",
+   "names": {
+    "tr": "Zener Diyotlar",
+    "en": "Zener Diodes"
+   }
+  }
+ },
+ "names": {
+  "tr": "MM3Z2V4–MM3Z75V Zener diyot serisi (200 mW, SOD-323)",
+  "en": "MM3Z2V4-MM3Z75V Zener diode series (200 mW, SOD-323)"
+ },
+ "description": {
+  "tr": "MM3Z2V4–MM3Z75V Zener diyot serisi (200 mW, SOD-323). Kılıf/yapı: SOD-323 yüzey montaj diyot kılıfı, katot bantlı. Başlıca değerler: Zener güç kaybı 200 mW; Zener gerilimi VZ 5,1 V (örnek değer; seri 2,4–75,0 V); Tolerans 5 %.",
+  "en": "MM3Z2V4-MM3Z75V Zener diode series (200 mW, SOD-323). Package: SOD-323. Key values: Zener power dissipation 200 mW; Zener voltage VZ 5,1 V; Tolerance 5 %."
+ },
+ "keywords": [
+  "mm3z",
+  "sod-323",
+  "zener",
+  "zener diyotlar",
+  "mm3z2v4",
+  "mm3z2v7",
+  "mm3z3v0",
+  "mm3z3v3",
+  "mm3z3v6",
+  "mm3z3v9",
+  "mm3z4v3",
+  "mm3z4v7",
+  "mm3z5v1",
+  "mm3z5v6",
+  "mm3z6v2",
+  "mm3z6v8",
+  "mm3z7v5",
+  "mm3z8v2",
+  "mm3z9v1",
+  "mm3z10",
+  "mm3z11",
+  "mm3z12",
+  "mm3z13",
+  "mm3z15",
+  "mm3z16",
+  "mm3z18",
+  "mm3z20",
+  "mm3z22",
+  "mm3z24",
+  "mm3z27",
+  "mm3z30",
+  "mm3z33",
+  "mm3z36",
+  "mm3z39",
+  "mm3z43",
+  "mm3z47",
+  "mm3z51",
+  "mm3z56",
+  "mm3z62",
+  "mm3z68",
+  "mm3z75"
+ ],
+ "referenceDesignatorPrefix": "D",
+ "variant": {
+  "package": "SOD-323"
+ },
+ "mounting": {
+  "type": "smd",
+  "breadboardCompatible": false,
+  "pinPitchMm": null,
+  "rowSpacingMm": null,
+  "placement": {
+   "hosts": [
+    "pcb"
+   ],
+   "snap": "none",
+   "rotationStepDeg": 90,
+   "straddlesCentreChannel": false,
+   "insertion": "downward-plugs",
+   "notesTr": null
+  }
+ },
+ "physical": {
+  "units": "mm",
+  "frame": "right-handed, +Y up, seating plane Y = 0",
+  "boundingBox": {
+   "min": [
+    -1.25,
+    0.0,
+    -0.625
+   ],
+   "max": [
+    1.25,
+    0.97,
+    0.625
+   ]
+  },
+  "size": {
+   "x": 2.5,
+   "y": 0.97,
+   "z": 1.25
+  },
+  "nominalBody": {
+   "length": 1.7,
+   "width": 1.25,
+   "height": 0.9
+  },
+  "dimensionSource": "nominal değerler; kaynak: JEDEC SOD-323 (SC-76)",
+  "dimensionVerification": "nominal-generic"
+ },
+ "pins": [
+  {
+   "id": "p1",
+   "number": "1",
+   "name": "K",
+   "displayName": {
+    "tr": "K",
+    "en": "K"
+   },
+   "electricalType": "passive",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_000_1",
+     "position": [
+      -1.13,
+      0.0,
+      0.0
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "smd-pad",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [
+       0.3,
+       0.286
+      ],
+      "lengthMm": null
+     }
+    }
+   ],
+   "noteTr": "Katot",
+   "polarity": "cathode"
+  },
+  {
+   "id": "p2",
+   "number": "2",
+   "name": "A",
+   "displayName": {
+    "tr": "A",
+    "en": "A"
+   },
+   "electricalType": "passive",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_001_2",
+     "position": [
+      1.13,
+      0.0,
+      0.0
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "smd-pad",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [
+       0.3,
+       0.286
+      ],
+      "lengthMm": null
+     }
+    }
+   ],
+   "noteTr": "Anot",
+   "polarity": "anode"
+  }
+ ],
+ "internalConnections": [],
+ "electrical": {
+  "parameters": [
+   {
+    "id": "pz",
+    "name": {
+     "tr": "Zener güç kaybı",
+     "en": "Zener power dissipation"
+    },
+    "unit": "W",
+    "unitSymbol": "W",
+    "valueType": "number",
+    "default": 0.2,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": null
+   },
+   {
+    "id": "vz",
+    "name": {
+     "tr": "Zener gerilimi VZ",
+     "en": "Zener voltage VZ"
+    },
+    "unit": "V",
+    "unitSymbol": "V",
+    "valueType": "number",
+    "default": 5.1,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": "anma değeri; örnek değer; seri 2,4–75,0 V"
+   },
+   {
+    "id": "tolerance",
+    "name": {
+     "tr": "Tolerans",
+     "en": "Tolerance"
+    },
+    "unit": "%",
+    "unitSymbol": "%",
+    "valueType": "number",
+    "default": 5.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": null
+   }
+  ],
+  "simulation": {
+   "modelRef": null,
+   "deviceHint": "zener",
+   "status": "not-available"
+  }
+ },
+ "schematic": {
+  "symbolRef": "diode_zener",
+  "status": "available"
+ },
+ "pcb": {
+  "footprintRef": "ntc.fp.sod-323.bc6c66d6",
+  "kicadEquivalent": null,
+  "packageName": "SOD-323",
+  "footprintVerified": false,
+  "status": "available"
+ },
+ "assets": {
+  "model": "models/ntc.dsc.mm3z.sod-323.glb",
+  "thumbnail": "thumbnails/ntc.dsc.mm3z.sod-323.webp",
+  "metadata": "metadata/ntc.dsc.mm3z.sod-323.json",
+  "blendSource": ""
+ },
+ "materials": [
+  "epoxy_black",
+  "pin_tin",
+  "marking"
+ ],
+ "dynamicMaterials": [],
+ "interactiveParts": [],
+ "attachPoints": [],
+ "extensions": {
+  "source": {
+   "package": "notreda-labs-yeni-bilesenler-0.1.0-20261203",
+   "libraryVersion": "0.1.0",
+   "category": "discrete",
+   "subcategory": "zener",
+   "family": "MM3Z",
+   "geometryId": "gc6b4ae9520a6a3bf",
+   "template": "molded2",
+   "technicalVerification": "pending_review"
+  },
+  "variants": [
+   {
+    "part_number": "MM3Z2V4",
+    "voltage_V": 2.4
+   },
+   {
+    "part_number": "MM3Z2V7",
+    "voltage_V": 2.7
+   },
+   {
+    "part_number": "MM3Z3V0",
+    "voltage_V": 3.0
+   },
+   {
+    "part_number": "MM3Z3V3",
+    "voltage_V": 3.3
+   },
+   {
+    "part_number": "MM3Z3V6",
+    "voltage_V": 3.6
+   },
+   {
+    "part_number": "MM3Z3V9",
+    "voltage_V": 3.9
+   },
+   {
+    "part_number": "MM3Z4V3",
+    "voltage_V": 4.3
+   },
+   {
+    "part_number": "MM3Z4V7",
+    "voltage_V": 4.7
+   },
+   {
+    "part_number": "MM3Z5V1",
+    "voltage_V": 5.1
+   },
+   {
+    "part_number": "MM3Z5V6",
+    "voltage_V": 5.6
+   },
+   {
+    "part_number": "MM3Z6V2",
+    "voltage_V": 6.2
+   },
+   {
+    "part_number": "MM3Z6V8",
+    "voltage_V": 6.8
+   },
+   {
+    "part_number": "MM3Z7V5",
+    "voltage_V": 7.5
+   },
+   {
+    "part_number": "MM3Z8V2",
+    "voltage_V": 8.2
+   },
+   {
+    "part_number": "MM3Z9V1",
+    "voltage_V": 9.1
+   },
+   {
+    "part_number": "MM3Z10",
+    "voltage_V": 10.0
+   },
+   {
+    "part_number": "MM3Z11",
+    "voltage_V": 11.0
+   },
+   {
+    "part_number": "MM3Z12",
+    "voltage_V": 12.0
+   },
+   {
+    "part_number": "MM3Z13",
+    "voltage_V": 13.0
+   },
+   {
+    "part_number": "MM3Z15",
+    "voltage_V": 15.0
+   },
+   {
+    "part_number": "MM3Z16",
+    "voltage_V": 16.0
+   },
+   {
+    "part_number": "MM3Z18",
+    "voltage_V": 18.0
+   },
+   {
+    "part_number": "MM3Z20",
+    "voltage_V": 20.0
+   },
+   {
+    "part_number": "MM3Z22",
+    "voltage_V": 22.0
+   },
+   {
+    "part_number": "MM3Z24",
+    "voltage_V": 24.0
+   },
+   {
+    "part_number": "MM3Z27",
+    "voltage_V": 27.0
+   },
+   {
+    "part_number": "MM3Z30",
+    "voltage_V": 30.0
+   },
+   {
+    "part_number": "MM3Z33",
+    "voltage_V": 33.0
+   },
+   {
+    "part_number": "MM3Z36",
+    "voltage_V": 36.0
+   },
+   {
+    "part_number": "MM3Z39",
+    "voltage_V": 39.0
+   },
+   {
+    "part_number": "MM3Z43",
+    "voltage_V": 43.0
+   },
+   {
+    "part_number": "MM3Z47",
+    "voltage_V": 47.0
+   },
+   {
+    "part_number": "MM3Z51",
+    "voltage_V": 51.0
+   },
+   {
+    "part_number": "MM3Z56",
+    "voltage_V": 56.0
+   },
+   {
+    "part_number": "MM3Z62",
+    "voltage_V": 62.0
+   },
+   {
+    "part_number": "MM3Z68",
+    "voltage_V": 68.0
+   },
+   {
+    "part_number": "MM3Z75",
+    "voltage_V": 75.0
+   }
+  ],
+  "polarity": {
+   "polarized": true,
+   "cathode_pin": "1",
+   "anode_pin": "2",
+   "marking": "Bant katot ucunu gösterir"
+  }
+ },
+ "modelStats": {
+  "triangles": 78,
+  "vertices": 140,
+  "meshes": 1,
+  "nodes": 3,
+  "instancedNodes": 0,
+  "materials": 3,
+  "textures": 0,
+  "glbBytes": 7080,
+  "generationSeconds": 0,
+  "exportSeconds": 0,
+  "thumbnailSeconds": 0,
+  "usesGpuInstancing": false,
+  "glbDrawCalls": 3
+ },
+ "capabilities": {
+  "visualModel": "available",
+  "physicalMetadata": "validated",
+  "electricalPins": "requires-validation",
+  "simulationModel": "not-applicable",
+  "schematicSymbol": "available",
+  "pcbFootprint": "available"
+ },
+ "validation": {
+  "status": "validated",
+  "pinMappingSource": "requires-validation",
+  "checks": {
+   "sourceGeometryValidation": {
+    "ok": true,
+    "detail": "automatic geometry validation of the source package"
+   },
+   "anchorPositions": {
+    "ok": true,
+    "detail": "every pin anchor of the GLB within 0.02 mm of the metadata position"
+   },
+   "glbContainer": {
+    "ok": true
+   },
+   "noTextures": {
+    "ok": true
+   }
+  },
+  "validatedAt": "2026-12-02T23:44:08Z",
+  "validatorVersion": "import_expansion 1.0.0"
+ },
+ "notes": {
+  "tr": [
+   "Bant katot ucunu gösterir",
+   "Teknik veriler (pin adları, anma değerleri, ölçüler) atıf yapılan belgelere dayanılarak derlenmiştir; üretici belgesiyle karşılaştırılarak doğrulanmamıştır."
+  ]
+ },
+ "references": [
+  {
+   "title": "MM3Z series data sheet",
+   "publisher": "onsemi",
+   "url": null,
+   "document": null,
+   "usedFor": [
+    "pinout",
+    "ratings",
+    "package"
+   ],
+   "verification": "engineering-knowledge",
+   "accessed": "",
+   "redistributed": false
+  }
+ ],
+ "provenance": {
+  "geometry": "Bu proje için üretilmiş özgün parametrik model (şablon: molded2)",
+  "data": "Belirtilen üretici belgeleri ve standartlardan yapay zekâ destekli derleme",
+  "authoring": "ai_assisted",
+  "generator": "notreda_gen",
+  "sourcePackage": "notreda-labs-yeni-bilesenler-0.1.0-20261203",
+  "license": {
+   "model_3d": "Özgün geometri; üçüncü taraf CAD verisi kullanılmamıştır. Hak sahibi: proje sahibi.",
+   "metadata": "Olgusal teknik veriler; atıf yapılan belgeler yayıncılarına aittir.",
+   "generator": "GPL-3.0-or-later (Blender bpy betikleri)",
+   "trademarks": "Üretici adları ve parça numaraları yalnızca tanımlama amacıyla kullanılır."
+  },
+  "thirdPartyAssets": []
+ }
+}

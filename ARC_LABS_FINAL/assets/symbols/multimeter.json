@@ -1,0 +1,79 @@
+{
+  "id": "multimeter",
+  "componentDefinitionId": "multimeter",
+  "name": {
+    "tr": "Multimetre",
+    "en": "Multimeter"
+  },
+  "category": "source",
+  "referencePrefix": "MM",
+  "units": [
+    {
+      "name": "",
+      "graphics": [
+        {
+          "type": "rect",
+          "x": -7.5,
+          "y": -2.5,
+          "width": 15,
+          "height": 7.5,
+          "fill": "body"
+        },
+        {
+          "type": "text",
+          "x": 0,
+          "y": 1.25,
+          "text": "DMM",
+          "size": 1.8,
+          "anchor": "middle"
+        }
+      ],
+      "pins": [
+        {
+          "id": "V",
+          "name": "VΩ",
+          "number": "1",
+          "x": -12.5,
+          "y": 0,
+          "side": "left",
+          "length": 5,
+          "electricalType": "passive"
+        },
+        {
+          "id": "A",
+          "name": "A",
+          "number": "2",
+          "x": -12.5,
+          "y": 2.5,
+          "side": "left",
+          "length": 5,
+          "electricalType": "passive"
+        },
+        {
+          "id": "COM",
+          "name": "COM",
+          "number": "3",
+          "x": 12.5,
+          "y": 0,
+          "side": "right",
+          "length": 5,
+          "electricalType": "passive"
+        }
+      ]
+    }
+  ],
+  "parameters": [],
+  "defaultValue": "DMM",
+  "keywords": [
+    "multimetre",
+    "ölçü aleti",
+    "voltmetre",
+    "ampermetre",
+    "ohmmetre"
+  ],
+  "verification": {
+    "status": "generic",
+    "sources": [],
+    "note": "A bench instrument: it is part of the circuit while it measures and never goes onto a board."
+  }
+}

@@ -1,0 +1,110 @@
+{
+  "id": "triac",
+  "componentDefinitionId": "triac",
+  "name": {
+    "tr": "Triyak",
+    "en": "Triac"
+  },
+  "category": "diode",
+  "referencePrefix": "Q",
+  "units": [
+    {
+      "name": "",
+      "graphics": [
+        {
+          "type": "line",
+          "x1": -3.5,
+          "y1": -2,
+          "x2": 3.5,
+          "y2": -2
+        },
+        {
+          "type": "line",
+          "x1": -3.5,
+          "y1": 2,
+          "x2": 3.5,
+          "y2": 2
+        },
+        {
+          "type": "polyline",
+          "points": [
+            -3.5,
+            -2,
+            0,
+            -2,
+            -1.75,
+            2
+          ],
+          "closed": true,
+          "fill": "body"
+        },
+        {
+          "type": "polyline",
+          "points": [
+            0,
+            2,
+            3.5,
+            2,
+            1.75,
+            -2
+          ],
+          "closed": true,
+          "fill": "body"
+        },
+        {
+          "type": "line",
+          "x1": -2.5,
+          "y1": 2,
+          "x2": -5,
+          "y2": 5
+        }
+      ],
+      "pins": [
+        {
+          "id": "MT2",
+          "name": "MT2",
+          "number": "2",
+          "x": 0,
+          "y": -7.5,
+          "side": "up",
+          "length": 5.5,
+          "electricalType": "passive",
+          "hideName": true
+        },
+        {
+          "id": "MT1",
+          "name": "MT1",
+          "number": "1",
+          "x": 0,
+          "y": 7.5,
+          "side": "down",
+          "length": 5.5,
+          "electricalType": "passive",
+          "hideName": true
+        },
+        {
+          "id": "G",
+          "name": "G",
+          "number": "3",
+          "x": -7.5,
+          "y": 5,
+          "side": "left",
+          "length": 2.5,
+          "electricalType": "input",
+          "hideName": true
+        }
+      ]
+    }
+  ],
+  "parameters": [],
+  "defaultValue": "TRIAC",
+  "keywords": [
+    "triyak",
+    "triac"
+  ],
+  "verification": {
+    "status": "generic",
+    "sources": [],
+    "note": "Generic symbol: pad numbering 1 = MT1, 2 = MT2, 3 = gate (the lead order of the BT136 in TO-220); check the part before PCB layout."
+  }
+}

@@ -1,0 +1,388 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "ntc.lab.fy6900-60m",
+ "typeNumber": 2210,
+ "category": "lab-instrument",
+ "classification": {
+  "contractCategory": "instruments",
+  "group": {
+   "id": "function-generators",
+   "names": {
+    "tr": "Fonksiyon Üreteçleri",
+    "en": "Function Generators"
+   }
+  }
+ },
+ "names": {
+  "tr": "FeelElec FY6900-60M 2 kanallı 60 MHz DDS fonksiyon üreteci",
+  "en": "FeelElec FY6900-60M 2-channel 60 MHz DDS function generator"
+ },
+ "description": {
+  "tr": "FeelElec FY6900-60M 2 kanallı 60 MHz DDS fonksiyon üreteci. Kılıf/yapı: Masa tipi cihaz, 200 × 90 × 190 mm (G×Y×D). Başlıca değerler: Frekans aralığı (en çok) 60 MHz (sinüs); Örnekleme hızı 250 MSPS; Çözünürlük 14 bit; Kanal sayısı 2. Ön panel yerleşimi temsilidir; yalnızca giriş/çıkış konnektörleri bağlantı ucudur.",
+  "en": "FeelElec FY6900-60M 2-channel 60 MHz DDS function generator. Package: Bench instrument 200x90x190 mm (WxHxD). Key values: Frequency range (max) 60 MHz; Sample rate 250 MSPS; Resolution 14 bit; Channels 2."
+ },
+ "keywords": [
+  "fy6900-60m",
+  "bench instrument 200x90x190 mm (wxhxd)",
+  "feelelec (zhengzhou feeltech)",
+  "function generator",
+  "fonksiyon üreteçleri"
+ ],
+ "referenceDesignatorPrefix": "FG",
+ "variant": {
+  "package": "Bench instrument 200x90x190 mm (WxHxD)",
+  "manufacturer": "FeelElec (Zhengzhou Feeltech)",
+  "partNumber": "FY6900-60M"
+ },
+ "mounting": {
+  "type": "free",
+  "breadboardCompatible": false,
+  "pinPitchMm": null,
+  "rowSpacingMm": null,
+  "placement": {
+   "hosts": [
+    "bench"
+   ],
+   "snap": "none",
+   "rotationStepDeg": 90,
+   "straddlesCentreChannel": false,
+   "insertion": "downward-plugs",
+   "notesTr": null
+  }
+ },
+ "physical": {
+  "units": "mm",
+  "frame": "right-handed, +Y up, seating plane Y = 0",
+  "boundingBox": {
+   "min": [
+    -100.0,
+    0.0,
+    -95.0
+   ],
+   "max": [
+    100.0,
+    96.0,
+    106.04
+   ]
+  },
+  "size": {
+   "x": 200.0,
+   "y": 96.0,
+   "z": 201.04
+  },
+  "nominalBody": {
+   "width": 200.0,
+   "height": 90.0,
+   "depth": 190.0
+  },
+  "dimensionSource": "nominal değerler; kaynak: üretici belgesi",
+  "dimensionVerification": "nominal-generic"
+ },
+ "pins": [
+  {
+   "id": "p1",
+   "number": "1",
+   "name": "CH1",
+   "displayName": {
+    "tr": "CH1",
+    "en": "CH1"
+   },
+   "electricalType": "analog-out",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_000_1",
+     "position": [
+      4.0,
+      20.4,
+      106.04
+     ],
+     "direction": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "connector": "bnc-socket",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p2",
+   "number": "2",
+   "name": "CH2",
+   "displayName": {
+    "tr": "CH2",
+    "en": "CH2"
+   },
+   "electricalType": "analog-out",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_001_2",
+     "position": [
+      36.0,
+      20.4,
+      106.04
+     ],
+     "direction": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "connector": "bnc-socket",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p3",
+   "number": "3",
+   "name": "EXT_IN",
+   "displayName": {
+    "tr": "EXT_IN",
+    "en": "EXT_IN"
+   },
+   "electricalType": "analog-in",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_002_3",
+     "position": [
+      68.0,
+      20.4,
+      106.04
+     ],
+     "direction": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "connector": "bnc-socket",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [],
+      "lengthMm": null
+     }
+    }
+   ]
+  }
+ ],
+ "internalConnections": [],
+ "electrical": {
+  "parameters": [
+   {
+    "id": "f_range_max",
+    "name": {
+     "tr": "Frekans aralığı (en çok)",
+     "en": "Frequency range (max)"
+    },
+    "unit": "Hz",
+    "unitSymbol": "Hz",
+    "valueType": "number",
+    "default": 60000000.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": "sinüs"
+   },
+   {
+    "id": "sample_rate",
+    "name": {
+     "tr": "Örnekleme hızı",
+     "en": "Sample rate"
+    },
+    "unit": "Sa/s",
+    "unitSymbol": "Sa/s",
+    "valueType": "number",
+    "default": 250000000.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": null
+   },
+   {
+    "id": "resolution",
+    "name": {
+     "tr": "Çözünürlük",
+     "en": "Resolution"
+    },
+    "unit": "bit",
+    "unitSymbol": "bit",
+    "valueType": "number",
+    "default": 14.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": null
+   },
+   {
+    "id": "channels",
+    "name": {
+     "tr": "Kanal sayısı",
+     "en": "Channels"
+    },
+    "unit": null,
+    "unitSymbol": "",
+    "valueType": "number",
+    "default": 2.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": null
+   }
+  ],
+  "simulation": {
+   "modelRef": null,
+   "deviceHint": null,
+   "status": "not-available"
+  }
+ },
+ "schematic": {
+  "symbolRef": null,
+  "status": "generated-block"
+ },
+ "pcb": {
+  "footprintRef": "pinheader_1x03",
+  "kicadEquivalent": null,
+  "packageName": "Bench instrument 200x90x190 mm (WxHxD)",
+  "footprintVerified": false,
+  "status": "available"
+ },
+ "assets": {
+  "model": "models/ntc.lab.fy6900-60m.glb",
+  "thumbnail": "thumbnails/ntc.lab.fy6900-60m.webp",
+  "metadata": "metadata/ntc.lab.fy6900-60m.json",
+  "blendSource": ""
+ },
+ "materials": [
+  "rubber_black",
+  "instrument_grey",
+  "plastic_black",
+  "screen_blue",
+  "plastic_dark",
+  "marking",
+  "plastic_grey",
+  "nickel",
+  "plastic_white",
+  "pin_gold"
+ ],
+ "dynamicMaterials": [],
+ "interactiveParts": [],
+ "attachPoints": [],
+ "extensions": {
+  "source": {
+   "package": "notreda-labs-yeni-bilesenler-0.1.0-20261203",
+   "libraryVersion": "0.1.0",
+   "category": "lab_instrument",
+   "subcategory": "function_generator",
+   "family": "FY6900-60M",
+   "geometryId": "gd434948cc9091fe6",
+   "template": "instrument",
+   "technicalVerification": "pending_review"
+  },
+  "marking": [
+   "FY6900-60M"
+  ]
+ },
+ "modelStats": {
+  "triangles": 854,
+  "vertices": 1219,
+  "meshes": 1,
+  "nodes": 4,
+  "instancedNodes": 0,
+  "materials": 10,
+  "textures": 0,
+  "glbBytes": 43240,
+  "generationSeconds": 0,
+  "exportSeconds": 0,
+  "thumbnailSeconds": 0,
+  "usesGpuInstancing": false,
+  "glbDrawCalls": 10
+ },
+ "capabilities": {
+  "visualModel": "available",
+  "physicalMetadata": "validated",
+  "electricalPins": "requires-validation",
+  "simulationModel": "not-applicable",
+  "schematicSymbol": "not-available",
+  "pcbFootprint": "available"
+ },
+ "validation": {
+  "status": "validated",
+  "pinMappingSource": "requires-validation",
+  "checks": {
+   "sourceGeometryValidation": {
+    "ok": true,
+    "detail": "automatic geometry validation of the source package"
+   },
+   "anchorPositions": {
+    "ok": true,
+    "detail": "every pin anchor of the GLB within 0.02 mm of the metadata position"
+   },
+   "glbContainer": {
+    "ok": true
+   },
+   "noTextures": {
+    "ok": true
+   }
+  },
+  "validatedAt": "2026-12-02T23:44:31Z",
+  "validatorVersion": "import_expansion 1.0.0"
+ },
+ "notes": {
+  "tr": [
+   "Teknik veriler (pin adları, anma değerleri, ölçüler) atıf yapılan belgelere dayanılarak derlenmiştir; üretici belgesiyle karşılaştırılarak doğrulanmamıştır."
+  ]
+ },
+ "references": [
+  {
+   "title": "FY6900 Series Dual Channel Function/Arbitrary Waveform Generator User's Manual",
+   "publisher": "FeelElec (Zhengzhou Feeltech)",
+   "url": null,
+   "document": null,
+   "usedFor": [
+    "pinout",
+    "ratings",
+    "package"
+   ],
+   "verification": "engineering-knowledge",
+   "accessed": "",
+   "redistributed": false
+  }
+ ],
+ "provenance": {
+  "geometry": "Bu proje için üretilmiş özgün parametrik model (şablon: instrument)",
+  "data": "Belirtilen üretici belgeleri ve standartlardan yapay zekâ destekli derleme",
+  "authoring": "ai_assisted",
+  "generator": "notreda_gen",
+  "sourcePackage": "notreda-labs-yeni-bilesenler-0.1.0-20261203",
+  "license": {
+   "model_3d": "Özgün geometri; üçüncü taraf CAD verisi kullanılmamıştır. Hak sahibi: proje sahibi.",
+   "metadata": "Olgusal teknik veriler; atıf yapılan belgeler yayıncılarına aittir.",
+   "generator": "GPL-3.0-or-later (Blender bpy betikleri)",
+   "trademarks": "Üretici adları ve parça numaraları yalnızca tanımlama amacıyla kullanılır."
+  },
+  "thirdPartyAssets": []
+ }
+}

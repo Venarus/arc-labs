@@ -1,0 +1,446 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "sensor-tmp36",
+ "typeNumber": 59,
+ "category": "sensor",
+ "names": {
+  "tr": "TMP36 Sıcaklık Sensörü",
+  "en": "TMP36 Temperature Sensor"
+ },
+ "description": {
+  "tr": "Düşük gerilimli analog sıcaklık sensörü. Çıkış 10 mV/°C ölçekli ve 0 °C'de 500 mV'tur. Bacak sırası (düz yüz önde): +Vs, Vout, GND."
+ },
+ "keywords": [
+  "sensör",
+  "sensor",
+  "sıcaklık",
+  "tmp36",
+  "analog"
+ ],
+ "referenceDesignatorPrefix": "U",
+ "variant": {
+  "manufacturer": "Analog Devices",
+  "partNumber": "TMP36GT9Z",
+  "package": "TO-92"
+ },
+ "mounting": {
+  "type": "tht",
+  "breadboardCompatible": true,
+  "pinPitchMm": 2.54,
+  "rowSpacingMm": null,
+  "placement": {
+   "hosts": [
+    "breadboard",
+    "pcb"
+   ],
+   "snap": "breadboard-grid",
+   "rotationStepDeg": 90,
+   "straddlesCentreChannel": false,
+   "notesTr": "Üç bacak ardışık üç ayrı şeride takılır."
+  }
+ },
+ "physical": {
+  "units": "mm",
+  "frame": "right-handed, +Y up, seating plane Y = 0",
+  "boundingBox": {
+   "min": [
+    -2.765,
+    -5.0,
+    -2.1
+   ],
+   "max": [
+    2.765,
+    9.0,
+    1.52
+   ]
+  },
+  "size": {
+   "x": 5.53,
+   "y": 14.0,
+   "z": 3.62
+  },
+  "nominalBody": null,
+  "dimensionSource": "standard-outline",
+  "dimensionVerification": "web-crosscheck"
+ },
+ "pins": [
+  {
+   "id": "vs",
+   "number": "1",
+   "name": "+VS",
+   "electricalType": "power-in",
+   "displayName": {
+    "tr": "Besleme (+)",
+    "en": "Supply"
+   },
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "CP__vs__main",
+     "position": [
+      -2.54,
+      0.0,
+      0.0
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "tht-lead",
+     "contact": {
+      "shape": "flat",
+      "sizeMm": [
+       0.45,
+       0.4
+      ],
+      "lengthMm": 5.0
+     }
+    }
+   ]
+  },
+  {
+   "id": "vout",
+   "number": "2",
+   "name": "VOUT",
+   "electricalType": "analog-out",
+   "displayName": {
+    "tr": "Analog çıkış",
+    "en": "Analog output"
+   },
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "CP__vout__main",
+     "position": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "tht-lead",
+     "contact": {
+      "shape": "flat",
+      "sizeMm": [
+       0.45,
+       0.4
+      ],
+      "lengthMm": 5.0
+     }
+    }
+   ]
+  },
+  {
+   "id": "gnd",
+   "number": "3",
+   "name": "GND",
+   "electricalType": "ground",
+   "displayName": {
+    "tr": "Toprak (GND)",
+    "en": "Ground"
+   },
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "CP__gnd__main",
+     "position": [
+      2.54,
+      0.0,
+      0.0
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "tht-lead",
+     "contact": {
+      "shape": "flat",
+      "sizeMm": [
+       0.45,
+       0.4
+      ],
+      "lengthMm": 5.0
+     }
+    }
+   ]
+  }
+ ],
+ "internalConnections": [],
+ "electrical": {
+  "parameters": [
+   {
+    "id": "supplyVoltage",
+    "name": {
+     "tr": "Besleme gerilimi",
+     "en": "Supply voltage"
+    },
+    "unit": "V",
+    "unitSymbol": "V",
+    "valueType": "number",
+    "default": 5.0,
+    "min": 2.7,
+    "max": 5.5,
+    "options": null,
+    "kind": "configurable",
+    "source": "generic-default",
+    "editable": true,
+    "noteTr": null
+   },
+   {
+    "id": "supplyVoltageMin",
+    "name": {
+     "tr": "En düşük besleme gerilimi",
+     "en": "Minimum supply voltage"
+    },
+    "unit": "V",
+    "unitSymbol": "V",
+    "valueType": "number",
+    "default": 2.7,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "rating",
+    "source": "manufacturer-spec",
+    "editable": false,
+    "noteTr": null
+   },
+   {
+    "id": "supplyVoltageMax",
+    "name": {
+     "tr": "En yüksek besleme gerilimi",
+     "en": "Maximum supply voltage"
+    },
+    "unit": "V",
+    "unitSymbol": "V",
+    "valueType": "number",
+    "default": 5.5,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "rating",
+    "source": "manufacturer-spec",
+    "editable": false,
+    "noteTr": null
+   },
+   {
+    "id": "temperature",
+    "name": {
+     "tr": "Sıcaklık (ortam girdisi)",
+     "en": "Temperature (environment input)"
+    },
+    "unit": "degC",
+    "unitSymbol": "°C",
+    "valueType": "number",
+    "default": 25.0,
+    "min": -40.0,
+    "max": 125.0,
+    "options": null,
+    "kind": "configurable",
+    "source": "generic-default",
+    "editable": true,
+    "noteTr": null
+   },
+   {
+    "id": "scaleFactor",
+    "name": {
+     "tr": "Ölçek katsayısı",
+     "en": "Scale factor"
+    },
+    "unit": "V/degC",
+    "unitSymbol": "V/°C",
+    "valueType": "number",
+    "default": 0.01,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "manufacturer-spec",
+    "editable": false,
+    "noteTr": null
+   },
+   {
+    "id": "offsetVoltage",
+    "name": {
+     "tr": "0 °C çıkış gerilimi",
+     "en": "Output voltage at 0 °C"
+    },
+    "unit": "V",
+    "unitSymbol": "V",
+    "valueType": "number",
+    "default": 0.5,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "manufacturer-spec",
+    "editable": false,
+    "noteTr": null
+   }
+  ],
+  "simulation": {
+   "modelRef": "notreda.sim.sensor.tmp36",
+   "deviceHint": "TMP36GT9Z",
+   "status": "reference-only"
+  }
+ },
+ "schematic": {
+  "symbolRef": "notreda.sym.tmp36",
+  "status": "reference-only"
+ },
+ "pcb": {
+  "footprintRef": "notreda.fp.TO-92_Inline_Wide",
+  "kicadEquivalent": "Package_TO_SOT_THT:TO-92_Inline_Wide",
+  "packageName": "TO-92",
+  "footprintVerified": false,
+  "status": "reference-only"
+ },
+ "assets": {
+  "model": "assets/models/sensor-tmp36.glb",
+  "thumbnail": "assets/thumbnails/sensor-tmp36.png",
+  "metadata": "assets/metadata/sensor-tmp36.json",
+  "blendSource": "blender/source/sensor-tmp36.blend"
+ },
+ "materials": [
+  "NL_epoxy_black",
+  "NL_ink_laser",
+  "NL_metal_tin"
+ ],
+ "dynamicMaterials": [],
+ "interactiveParts": [],
+ "attachPoints": [],
+ "extensions": {},
+ "modelStats": {
+  "triangles": 205,
+  "vertices": 215,
+  "meshes": 1,
+  "nodes": 5,
+  "instancedNodes": 0,
+  "materials": 3,
+  "textures": 0,
+  "glbBytes": 11192,
+  "generationSeconds": 0.0777,
+  "exportSeconds": 0.6656,
+  "thumbnailSeconds": 2.2155,
+  "usesGpuInstancing": false,
+  "glbVertices": 271,
+  "glbDrawCalls": 3,
+  "worstAnchorDistanceMm": 0.2
+ },
+ "capabilities": {
+  "visualModel": "available",
+  "physicalMetadata": "validated",
+  "electricalPins": "validated",
+  "simulationModel": "reference-only",
+  "schematicSymbol": "reference-only",
+  "pcbFootprint": "reference-only"
+ },
+ "validation": {
+  "status": "validated",
+  "pinMappingSource": "datasheet-read",
+  "checks": {
+   "requiredFields": {
+    "ok": true
+   },
+   "schemaVersion": {
+    "ok": true
+   },
+   "assetPathsPortable": {
+    "ok": true
+   },
+   "assetFilesExist": {
+    "ok": true
+   },
+   "thumbnail": {
+    "ok": true
+   },
+   "thumbnailMetadataFree": {
+    "ok": true
+   },
+   "blendSource": {
+    "ok": true
+   },
+   "pinDefinitions": {
+    "ok": true
+   },
+   "internalConnections": {
+    "ok": true
+   },
+   "electricalParameters": {
+    "ok": true
+   },
+   "materialsKnown": {
+    "ok": true
+   },
+   "glbContainer": {
+    "ok": true
+   },
+   "rootNode": {
+    "ok": true,
+    "detail": "scene roots: ['NL_ROOT__sensor-tmp36']"
+   },
+   "noTextures": {
+    "ok": true
+   },
+   "materialsMatch": {
+    "ok": true
+   },
+   "triangleCount": {
+    "ok": true
+   },
+   "unitScaleMetres": {
+    "ok": true,
+    "detail": "largest dimension 14.000 mm"
+   },
+   "boundingBox": {
+    "ok": true
+   },
+   "anchorPositions": {
+    "ok": true
+   },
+   "interactiveAndAttachNodes": {
+    "ok": true
+   },
+   "anchorGeometry": {
+    "ok": true
+   }
+  },
+  "validatedAt": "2026-12-10T06:24:15Z",
+  "validatorVersion": "1.0.0"
+ },
+ "notes": {
+  "tr": [
+   "Bacaklar breadboard için 2,54 mm aralığa açılmış olarak modellenmiştir. Pin 1, düz (yazılı) yüz size bakarken soldadır.",
+   "Pin atamaları (PIN 1 +VS, PIN 2 VOUT, PIN 3 GND) veri sayfasının Şekil 4'ünden okunmuştur (yetkili dağıtıcının barındırdığı kopya)."
+  ]
+ },
+ "references": [
+  {
+   "title": "TMP35/TMP36/TMP37 low voltage temperature sensors (Rev. F), figure 4: T-3 (TO-92) pin configuration",
+   "publisher": "Analog Devices",
+   "url": "https://www.analog.com/media/en/technical-documentation/data-sheets/TMP35_36_37.pdf",
+   "document": null,
+   "usedFor": [
+    "pinout",
+    "ratings",
+    "package"
+   ],
+   "verification": "datasheet-read",
+   "accessed": "2026-12-02",
+   "redistributed": false
+  }
+ ],
+ "provenance": {
+  "geometry": "original-procedural",
+  "generator": "nlgen 1.0.0",
+  "template": "leaded.to92",
+  "blenderVersion": "5.3.0",
+  "generatedAt": "2026-12-02T13:14:23Z",
+  "thirdPartyAssets": [],
+  "license": "unassigned - pending NOTREDA Labs licensing decision"
+ }
+}

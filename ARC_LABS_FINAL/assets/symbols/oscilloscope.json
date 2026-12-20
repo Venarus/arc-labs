@@ -1,0 +1,77 @@
+{
+  "id": "oscilloscope",
+  "componentDefinitionId": "oscilloscope",
+  "name": {
+    "tr": "Osiloskop (2 kanal)",
+    "en": "Oscilloscope (2 channels)"
+  },
+  "category": "source",
+  "referencePrefix": "OSC",
+  "units": [
+    {
+      "name": "",
+      "graphics": [
+        {
+          "type": "rect",
+          "x": -7.5,
+          "y": -2.5,
+          "width": 15,
+          "height": 7.5,
+          "fill": "body"
+        },
+        {
+          "type": "text",
+          "x": 0,
+          "y": 1.25,
+          "text": "OSC",
+          "size": 1.8,
+          "anchor": "middle"
+        }
+      ],
+      "pins": [
+        {
+          "id": "CH1",
+          "name": "CH1",
+          "number": "1",
+          "x": -12.5,
+          "y": 0,
+          "side": "left",
+          "length": 5,
+          "electricalType": "input"
+        },
+        {
+          "id": "CH2",
+          "name": "CH2",
+          "number": "2",
+          "x": -12.5,
+          "y": 2.5,
+          "side": "left",
+          "length": 5,
+          "electricalType": "input"
+        },
+        {
+          "id": "GND",
+          "name": "GND",
+          "number": "3",
+          "x": 12.5,
+          "y": 0,
+          "side": "right",
+          "length": 5,
+          "electricalType": "passive"
+        }
+      ]
+    }
+  ],
+  "parameters": [],
+  "defaultValue": "OSC",
+  "keywords": [
+    "osiloskop",
+    "ölçü aleti",
+    "scope"
+  ],
+  "verification": {
+    "status": "generic",
+    "sources": [],
+    "note": "A bench instrument: both channels share the ground terminal; it never goes onto a board."
+  }
+}

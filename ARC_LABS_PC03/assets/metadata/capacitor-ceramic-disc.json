@@ -1,0 +1,354 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "capacitor-ceramic-disc",
+ "typeNumber": 6,
+ "category": "passive",
+ "names": {
+  "tr": "Seramik Disk Kondansatör",
+  "en": "Ceramic Disc Capacitor"
+ },
+ "description": {
+  "tr": "Kutupsuz seramik disk kondansatör. Disk çapı 5 mm, bacak aralığı 5,08 mm; gövdede üç haneli değer kodu."
+ },
+ "keywords": [
+  "kondansatör",
+  "kapasitör",
+  "seramik",
+  "disk",
+  "capacitor",
+  "mercimek"
+ ],
+ "referenceDesignatorPrefix": "C",
+ "variant": {
+  "manufacturer": "generic",
+  "partNumber": "100 nF 50 V seramik disk",
+  "package": "Disc D5.0mm P5.08mm"
+ },
+ "mounting": {
+  "type": "tht",
+  "breadboardCompatible": true,
+  "pinPitchMm": 5.08,
+  "rowSpacingMm": null,
+  "placement": {
+   "hosts": [
+    "breadboard",
+    "pcb"
+   ],
+   "snap": "breadboard-grid",
+   "rotationStepDeg": 90,
+   "straddlesCentreChannel": false,
+   "notesTr": "Bacaklar 2,54 mm ızgaraya oturur; breadboard'da iki ucu farklı şeritlere gelmelidir."
+  }
+ },
+ "physical": {
+  "units": "mm",
+  "frame": "right-handed, +Y up, seating plane Y = 0",
+  "boundingBox": {
+   "min": [
+    -2.79,
+    -5.0,
+    -1.25
+   ],
+   "max": [
+    2.79,
+    7.5,
+    1.27
+   ]
+  },
+  "size": {
+   "x": 5.58,
+   "y": 12.5,
+   "z": 2.52
+  },
+  "nominalBody": {
+   "diameter": 5.0,
+   "thickness": 2.5
+  },
+  "dimensionSource": "generic-nominal",
+  "dimensionVerification": "nominal-generic"
+ },
+ "pins": [
+  {
+   "id": "1",
+   "number": "1",
+   "name": "1",
+   "electricalType": "passive",
+   "displayName": {
+    "tr": "Uç 1",
+    "en": "Terminal 1"
+   },
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "CP__1__main",
+     "position": [
+      -2.54,
+      0.0,
+      0.0
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "tht-lead",
+     "contact": {
+      "shape": "round",
+      "sizeMm": [
+       0.5
+      ],
+      "lengthMm": 5.0
+     }
+    }
+   ]
+  },
+  {
+   "id": "2",
+   "number": "2",
+   "name": "2",
+   "electricalType": "passive",
+   "displayName": {
+    "tr": "Uç 2",
+    "en": "Terminal 2"
+   },
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "CP__2__main",
+     "position": [
+      2.54,
+      0.0,
+      0.0
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "tht-lead",
+     "contact": {
+      "shape": "round",
+      "sizeMm": [
+       0.5
+      ],
+      "lengthMm": 5.0
+     }
+    }
+   ]
+  }
+ ],
+ "internalConnections": [],
+ "electrical": {
+  "parameters": [
+   {
+    "id": "capacitance",
+    "name": {
+     "tr": "Kapasite",
+     "en": "Capacitance"
+    },
+    "unit": "F",
+    "unitSymbol": "F",
+    "valueType": "number",
+    "default": 1e-07,
+    "min": 1e-12,
+    "max": 0.01,
+    "options": null,
+    "kind": "configurable",
+    "source": "generic-default",
+    "editable": true,
+    "noteTr": null
+   },
+   {
+    "id": "tolerance",
+    "name": {
+     "tr": "Tolerans",
+     "en": "Tolerance"
+    },
+    "unit": "percent",
+    "unitSymbol": "%",
+    "valueType": "number",
+    "default": 20.0,
+    "min": 0.05,
+    "max": 20.0,
+    "options": null,
+    "kind": "configurable",
+    "source": "generic-default",
+    "editable": true,
+    "noteTr": null
+   },
+   {
+    "id": "ratedVoltage",
+    "name": {
+     "tr": "Anma gerilimi",
+     "en": "Rated voltage"
+    },
+    "unit": "V",
+    "unitSymbol": "V",
+    "valueType": "number",
+    "default": 50.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "rating",
+    "source": "generic-default",
+    "editable": false,
+    "noteTr": null
+   }
+  ],
+  "simulation": {
+   "modelRef": "notreda.sim.capacitor",
+   "deviceHint": null,
+   "status": "reference-only"
+  }
+ },
+ "schematic": {
+  "symbolRef": "notreda.sym.capacitor",
+  "status": "reference-only"
+ },
+ "pcb": {
+  "footprintRef": "notreda.fp.C_Disc_D5.0mm_W2.5mm_P5.00mm",
+  "kicadEquivalent": "Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P5.00mm",
+  "packageName": "Disc D5.0mm P5.08mm",
+  "footprintVerified": false,
+  "status": "reference-only"
+ },
+ "assets": {
+  "model": "assets/models/capacitor-ceramic-disc.glb",
+  "thumbnail": "assets/thumbnails/capacitor-ceramic-disc.png",
+  "metadata": "assets/metadata/capacitor-ceramic-disc.json",
+  "blendSource": "blender/source/capacitor-ceramic-disc.blend"
+ },
+ "materials": [
+  "NL_ceramic_tan",
+  "NL_ink_black",
+  "NL_metal_tin"
+ ],
+ "dynamicMaterials": [],
+ "interactiveParts": [],
+ "attachPoints": [],
+ "extensions": {},
+ "modelStats": {
+  "triangles": 257,
+  "vertices": 177,
+  "meshes": 1,
+  "nodes": 4,
+  "instancedNodes": 0,
+  "materials": 3,
+  "textures": 0,
+  "glbBytes": 9100,
+  "generationSeconds": 0.0975,
+  "exportSeconds": 0.0283,
+  "thumbnailSeconds": 2.284,
+  "usesGpuInstancing": false,
+  "glbVertices": 177,
+  "glbDrawCalls": 3,
+  "worstAnchorDistanceMm": 0.2134
+ },
+ "capabilities": {
+  "visualModel": "available",
+  "physicalMetadata": "validated",
+  "electricalPins": "validated",
+  "simulationModel": "reference-only",
+  "schematicSymbol": "reference-only",
+  "pcbFootprint": "reference-only"
+ },
+ "validation": {
+  "status": "validated",
+  "pinMappingSource": "by-construction",
+  "checks": {
+   "requiredFields": {
+    "ok": true
+   },
+   "schemaVersion": {
+    "ok": true
+   },
+   "assetPathsPortable": {
+    "ok": true
+   },
+   "assetFilesExist": {
+    "ok": true
+   },
+   "thumbnail": {
+    "ok": true
+   },
+   "thumbnailMetadataFree": {
+    "ok": true
+   },
+   "blendSource": {
+    "ok": true
+   },
+   "pinDefinitions": {
+    "ok": true
+   },
+   "internalConnections": {
+    "ok": true
+   },
+   "electricalParameters": {
+    "ok": true
+   },
+   "materialsKnown": {
+    "ok": true
+   },
+   "glbContainer": {
+    "ok": true
+   },
+   "rootNode": {
+    "ok": true,
+    "detail": "scene roots: ['NL_ROOT__capacitor-ceramic-disc']"
+   },
+   "noTextures": {
+    "ok": true
+   },
+   "materialsMatch": {
+    "ok": true
+   },
+   "triangleCount": {
+    "ok": true
+   },
+   "unitScaleMetres": {
+    "ok": true,
+    "detail": "largest dimension 12.500 mm"
+   },
+   "boundingBox": {
+    "ok": true
+   },
+   "anchorPositions": {
+    "ok": true
+   },
+   "interactiveAndAttachNodes": {
+    "ok": true
+   },
+   "anchorGeometry": {
+    "ok": true
+   }
+  },
+  "validatedAt": "2026-12-02T13:18:40Z",
+  "validatorVersion": "1.0.0"
+ },
+ "notes": {
+  "tr": []
+ },
+ "references": [
+  {
+   "title": "Ceramic disc capacitor - generic outline",
+   "publisher": "generic",
+   "url": null,
+   "document": null,
+   "usedFor": [
+    "dimensions"
+   ],
+   "verification": "engineering-knowledge",
+   "accessed": "2026-12-02",
+   "redistributed": false
+  }
+ ],
+ "provenance": {
+  "geometry": "original-procedural",
+  "generator": "nlgen 1.0.0",
+  "template": "leaded.cap_disc",
+  "blenderVersion": "5.3.0",
+  "generatedAt": "2026-12-02T13:10:25Z",
+  "thirdPartyAssets": [],
+  "license": "unassigned - pending NOTREDA Labs licensing decision"
+ }
+}

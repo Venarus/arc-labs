@@ -1,0 +1,378 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "photodiode-bpw34",
+ "typeNumber": 21,
+ "category": "semiconductor",
+ "names": {
+  "tr": "Fotodiyot (BPW34)",
+  "en": "Photodiode (BPW34)"
+ },
+ "description": {
+  "tr": "Görünür ve yakın kızılötesi ışığa duyarlı silikon PIN fotodiyot. Şeffaf düz gövde 4,5 × 4,0 × 2,0 mm, bacaklar gövdenin iki kısa kenarından çıkar; bacak aralığı 5,1 mm, duyarlı alan 3 × 3 mm."
+ },
+ "keywords": [
+  "fotodiyot",
+  "photodiode",
+  "ışık",
+  "bpw34",
+  "optik"
+ ],
+ "referenceDesignatorPrefix": "D",
+ "variant": {
+  "manufacturer": "Vishay",
+  "partNumber": "BPW34",
+  "package": "BPW34 düz kılıf"
+ },
+ "mounting": {
+  "type": "tht",
+  "breadboardCompatible": true,
+  "pinPitchMm": 5.08,
+  "rowSpacingMm": null,
+  "placement": {
+   "hosts": [
+    "breadboard",
+    "pcb"
+   ],
+   "snap": "breadboard-grid",
+   "rotationStepDeg": 90,
+   "straddlesCentreChannel": false,
+   "notesTr": "Genellikle ters kutuplamada (fotoiletken kip) kullanılır."
+  }
+ },
+ "physical": {
+  "units": "mm",
+  "frame": "right-handed, +Y up, seating plane Y = 0",
+  "boundingBox": {
+   "min": [
+    -2.69,
+    -3.5,
+    -2.15
+   ],
+   "max": [
+    2.69,
+    2.0,
+    2.15
+   ]
+  },
+  "size": {
+   "x": 5.38,
+   "y": 5.5,
+   "z": 4.3
+  },
+  "nominalBody": {
+   "length": 4.5,
+   "width": 4.0,
+   "height": 2.0,
+   "flange": [
+    4.65,
+    4.3
+   ],
+   "leadSpacing": 5.1,
+   "overallHeight": 5.5,
+   "sensitiveArea": [
+    3.0,
+    3.0
+   ],
+   "catalogueSize": [
+    5.4,
+    4.3,
+    3.2
+   ]
+  },
+  "dimensionSource": "manufacturer-datasheet",
+  "dimensionVerification": "datasheet-read"
+ },
+ "pins": [
+  {
+   "id": "anode",
+   "number": "A",
+   "name": "A",
+   "electricalType": "passive",
+   "displayName": {
+    "tr": "Anot",
+    "en": "Anode"
+   },
+   "polarity": "anode",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "CP__anode__main",
+     "position": [
+      -2.54,
+      0.0,
+      0.0
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "tht-lead",
+     "contact": {
+      "shape": "flat",
+      "sizeMm": [
+       0.7,
+       0.3
+      ],
+      "lengthMm": 3.5
+     }
+    }
+   ]
+  },
+  {
+   "id": "cathode",
+   "number": "K",
+   "name": "K",
+   "electricalType": "passive",
+   "displayName": {
+    "tr": "Katot",
+    "en": "Cathode"
+   },
+   "polarity": "cathode",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "CP__cathode__main",
+     "position": [
+      2.54,
+      0.0,
+      0.0
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "tht-lead",
+     "contact": {
+      "shape": "flat",
+      "sizeMm": [
+       0.7,
+       0.3
+      ],
+      "lengthMm": 3.5
+     }
+    }
+   ]
+  }
+ ],
+ "internalConnections": [],
+ "electrical": {
+  "parameters": [
+   {
+    "id": "illuminance",
+    "name": {
+     "tr": "Aydınlık şiddeti (ortam)",
+     "en": "Illuminance (environment)"
+    },
+    "unit": "lux",
+    "unitSymbol": "lx",
+    "valueType": "number",
+    "default": 500.0,
+    "min": 0.0,
+    "max": 100000.0,
+    "options": null,
+    "kind": "configurable",
+    "source": "generic-default",
+    "editable": true,
+    "noteTr": null
+   },
+   {
+    "id": "sensitivity",
+    "name": {
+     "tr": "Kısa devre akımı (1 klx)",
+     "en": "Short-circuit current at 1 klx"
+    },
+    "unit": "A",
+    "unitSymbol": "A",
+    "valueType": "number",
+    "default": 7e-05,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "manufacturer-spec",
+    "editable": false,
+    "noteTr": null
+   },
+   {
+    "id": "reverseVoltage",
+    "name": {
+     "tr": "Azami ters gerilim",
+     "en": "Reverse voltage"
+    },
+    "unit": "V",
+    "unitSymbol": "V",
+    "valueType": "number",
+    "default": 60.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "rating",
+    "source": "manufacturer-spec",
+    "editable": false,
+    "noteTr": null
+   }
+  ],
+  "simulation": {
+   "modelRef": "notreda.sim.photodiode",
+   "deviceHint": "BPW34",
+   "status": "reference-only"
+  }
+ },
+ "schematic": {
+  "symbolRef": "notreda.sym.photodiode",
+  "status": "reference-only"
+ },
+ "pcb": {
+  "footprintRef": "notreda.fp.BPW34_P5.08mm",
+  "kicadEquivalent": null,
+  "packageName": "BPW34 düz kılıf",
+  "footprintVerified": false,
+  "status": "reference-only"
+ },
+ "assets": {
+  "model": "assets/models/photodiode-bpw34.glb",
+  "thumbnail": "assets/thumbnails/photodiode-bpw34.png",
+  "metadata": "assets/metadata/photodiode-bpw34.json",
+  "blendSource": "blender/source/photodiode-bpw34.blend"
+ },
+ "materials": [
+  "NL_lens_clear",
+  "NL_metal_dark",
+  "NL_metal_tin"
+ ],
+ "dynamicMaterials": [],
+ "interactiveParts": [],
+ "attachPoints": [],
+ "extensions": {},
+ "modelStats": {
+  "triangles": 180,
+  "vertices": 168,
+  "meshes": 1,
+  "nodes": 4,
+  "instancedNodes": 0,
+  "materials": 3,
+  "textures": 0,
+  "glbBytes": 10340,
+  "generationSeconds": 0.0594,
+  "exportSeconds": 0.0098,
+  "thumbnailSeconds": 3.1575,
+  "usesGpuInstancing": false,
+  "glbVertices": 248,
+  "glbDrawCalls": 3,
+  "worstAnchorDistanceMm": 0.15
+ },
+ "capabilities": {
+  "visualModel": "available",
+  "physicalMetadata": "validated",
+  "electricalPins": "validated",
+  "simulationModel": "reference-only",
+  "schematicSymbol": "reference-only",
+  "pcbFootprint": "reference-only"
+ },
+ "validation": {
+  "status": "validated",
+  "pinMappingSource": "datasheet-read",
+  "checks": {
+   "requiredFields": {
+    "ok": true
+   },
+   "schemaVersion": {
+    "ok": true
+   },
+   "assetPathsPortable": {
+    "ok": true
+   },
+   "assetFilesExist": {
+    "ok": true
+   },
+   "thumbnail": {
+    "ok": true
+   },
+   "thumbnailMetadataFree": {
+    "ok": true
+   },
+   "blendSource": {
+    "ok": true
+   },
+   "pinDefinitions": {
+    "ok": true
+   },
+   "internalConnections": {
+    "ok": true
+   },
+   "electricalParameters": {
+    "ok": true
+   },
+   "materialsKnown": {
+    "ok": true
+   },
+   "glbContainer": {
+    "ok": true
+   },
+   "rootNode": {
+    "ok": true,
+    "detail": "scene roots: ['NL_ROOT__photodiode-bpw34']"
+   },
+   "noTextures": {
+    "ok": true
+   },
+   "materialsMatch": {
+    "ok": true
+   },
+   "triangleCount": {
+    "ok": true
+   },
+   "unitScaleMetres": {
+    "ok": true,
+    "detail": "largest dimension 5.500 mm"
+   },
+   "boundingBox": {
+    "ok": true
+   },
+   "anchorPositions": {
+    "ok": true
+   },
+   "interactiveAndAttachNodes": {
+    "ok": true
+   },
+   "anchorGeometry": {
+    "ok": true
+   }
+  },
+  "validatedAt": "2026-12-10T06:24:15Z",
+  "validatorVersion": "1.0.0"
+ },
+ "notes": {
+  "tr": [
+   "Katot, gövdeye yakın yerinde küçük bir çıkıntı bulunan bacaktır (üretici çizimindeki 'cathode marking'); modelde +X tarafındadır. Üstten görünüşte A ve C harfleri karşılıklı iki bacağı gösterir.",
+   "Üretici özetindeki 5,4 × 4,3 × 3,2 mm değeri bacaklar dahil dış ölçüdür; gövde ölçüleri kılıf çiziminden alınmıştır. Gövde oturma düzlemine dayanır, bacaklar 3,5 mm aşağı uzanır."
+  ]
+ },
+ "references": [
+  {
+   "title": "BPW34, BPW34S silicon PIN photodiode (doc. 81521, Rev. 2.1)",
+   "publisher": "Vishay",
+   "url": "https://www.vishay.com/docs/81521/bpw34.pdf",
+   "document": "81521",
+   "usedFor": [
+    "dimensions",
+    "cathode-marking",
+    "ratings"
+   ],
+   "verification": "datasheet-read",
+   "accessed": "2026-12-02",
+   "redistributed": false
+  }
+ ],
+ "provenance": {
+  "geometry": "original-procedural",
+  "generator": "nlgen 1.0.0",
+  "template": "leaded.photodiode",
+  "blenderVersion": "5.3.0",
+  "generatedAt": "2026-12-02T13:11:23Z",
+  "thirdPartyAssets": [],
+  "license": "unassigned - pending NOTREDA Labs licensing decision"
+ }
+}

@@ -1,0 +1,389 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "ntc.dsc.fga25n120antd.to-3p",
+ "typeNumber": 1941,
+ "category": "discrete",
+ "classification": {
+  "contractCategory": "transistors",
+  "group": {
+   "id": "igbts",
+   "names": {
+    "tr": "IGBT'ler",
+    "en": "IGBTs"
+   }
+  }
+ },
+ "names": {
+  "tr": "FGA25N120ANTD IGBT, ters paralel diyotlu",
+  "en": "FGA25N120ANTD IGBT with anti-parallel diode"
+ },
+ "description": {
+  "tr": "FGA25N120ANTD IGBT, ters paralel diyotlu. Kılıf/yapı: 3 bacaklı TO-3P yüksek güç kılıfı. Başlıca değerler: Kollektör-emiter gerilimi VCES 1200 V; Kollektör akımı IC 50 A (TC = 25 °C).",
+  "en": "FGA25N120ANTD IGBT with anti-parallel diode. Package: TO-3P. Key values: Collector-emitter voltage VCES 1200 V; Collector current IC 50 A."
+ },
+ "keywords": [
+  "fga25n120antd",
+  "to-3p",
+  "onsemi",
+  "igbt",
+  "ıgbt'ler"
+ ],
+ "referenceDesignatorPrefix": "Q",
+ "variant": {
+  "package": "TO-3P",
+  "manufacturer": "onsemi",
+  "partNumber": "FGA25N120ANTD"
+ },
+ "mounting": {
+  "type": "tht",
+  "breadboardCompatible": false,
+  "pinPitchMm": 5.45,
+  "rowSpacingMm": null,
+  "placement": {
+   "hosts": [
+    "pcb"
+   ],
+   "snap": "none",
+   "rotationStepDeg": 90,
+   "straddlesCentreChannel": false,
+   "insertion": "downward-plugs",
+   "notesTr": null
+  }
+ },
+ "physical": {
+  "units": "mm",
+  "frame": "right-handed, +Y up, seating plane Y = 0",
+  "boundingBox": {
+   "min": [
+    -7.8,
+    -3.0,
+    -2.42
+   ],
+   "max": [
+    7.8,
+    23.9,
+    2.42
+   ]
+  },
+  "size": {
+   "x": 15.6,
+   "y": 26.9,
+   "z": 4.84
+  },
+  "nominalBody": {
+   "length": 15.6,
+   "width": 4.8,
+   "height": 19.9
+  },
+  "dimensionSource": "nominal değerler; kaynak: EIAJ SC-65 (TO-3P)",
+  "dimensionVerification": "nominal-generic"
+ },
+ "pins": [
+  {
+   "id": "p1",
+   "number": "1",
+   "name": "G",
+   "displayName": {
+    "tr": "G",
+    "en": "G"
+   },
+   "electricalType": "passive",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_000_1",
+     "position": [
+      -5.45,
+      0.0,
+      0.0
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "tht-lead",
+     "contact": {
+      "shape": "flat",
+      "sizeMm": [
+       1.0,
+       0.6
+      ],
+      "lengthMm": 3.0
+     },
+     "anchorOffsetMm": [
+      0.0,
+      3.0,
+      0.0
+     ]
+    }
+   ],
+   "noteTr": "Geçit (gate)"
+  },
+  {
+   "id": "p2",
+   "number": "2",
+   "name": "C",
+   "displayName": {
+    "tr": "C",
+    "en": "C"
+   },
+   "electricalType": "passive",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_001_2",
+     "position": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "tht-lead",
+     "contact": {
+      "shape": "flat",
+      "sizeMm": [
+       1.0,
+       0.6
+      ],
+      "lengthMm": 3.0
+     },
+     "anchorOffsetMm": [
+      0.0,
+      3.0,
+      0.0
+     ]
+    }
+   ],
+   "noteTr": "Kollektör"
+  },
+  {
+   "id": "p3",
+   "number": "3",
+   "name": "E",
+   "displayName": {
+    "tr": "E",
+    "en": "E"
+   },
+   "electricalType": "passive",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_002_3",
+     "position": [
+      5.45,
+      0.0,
+      0.0
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "tht-lead",
+     "contact": {
+      "shape": "flat",
+      "sizeMm": [
+       1.0,
+       0.6
+      ],
+      "lengthMm": 3.0
+     },
+     "anchorOffsetMm": [
+      0.0,
+      3.0,
+      0.0
+     ]
+    }
+   ],
+   "noteTr": "Emiter"
+  }
+ ],
+ "internalConnections": [],
+ "electrical": {
+  "parameters": [
+   {
+    "id": "vces",
+    "name": {
+     "tr": "Kollektör-emiter gerilimi VCES",
+     "en": "Collector-emitter voltage VCES"
+    },
+    "unit": "V",
+    "unitSymbol": "V",
+    "valueType": "number",
+    "default": 1200.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": null
+   },
+   {
+    "id": "ic_max",
+    "name": {
+     "tr": "Kollektör akımı IC",
+     "en": "Collector current IC"
+    },
+    "unit": "A",
+    "unitSymbol": "A",
+    "valueType": "number",
+    "default": 50.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": "TC = 25 °C"
+   }
+  ],
+  "simulation": {
+   "modelRef": null,
+   "deviceHint": "igbt",
+   "status": "not-available"
+  }
+ },
+ "schematic": {
+  "symbolRef": null,
+  "status": "generated-block"
+ },
+ "pcb": {
+  "footprintRef": "ntc.fp.to-3p.70b62009",
+  "kicadEquivalent": null,
+  "packageName": "TO-3P",
+  "footprintVerified": false,
+  "status": "available"
+ },
+ "assets": {
+  "model": "models/ntc.dsc.fga25n120antd.to-3p.glb",
+  "thumbnail": "thumbnails/ntc.dsc.fga25n120antd.to-3p.webp",
+  "metadata": "metadata/ntc.dsc.fga25n120antd.to-3p.json",
+  "blendSource": ""
+ },
+ "materials": [
+  "pin_tin",
+  "epoxy_black",
+  "hole_dark",
+  "marking"
+ ],
+ "dynamicMaterials": [],
+ "interactiveParts": [],
+ "attachPoints": [],
+ "extensions": {
+  "source": {
+   "package": "notreda-labs-yeni-bilesenler-0.1.0-20261203",
+   "libraryVersion": "0.1.0",
+   "category": "discrete",
+   "subcategory": "igbt",
+   "family": "FGA25N120ANTD",
+   "geometryId": "ga48721299b0ca4c7",
+   "template": "to220",
+   "technicalVerification": "pending_review"
+  },
+  "deviceType": {
+   "class": "igbt",
+   "co_pack_diode": true
+  },
+  "marking": [
+   "FGA25N120ANTD"
+  ]
+ },
+ "modelStats": {
+  "triangles": 278,
+  "vertices": 396,
+  "meshes": 1,
+  "nodes": 4,
+  "instancedNodes": 0,
+  "materials": 4,
+  "textures": 0,
+  "glbBytes": 15468,
+  "generationSeconds": 0,
+  "exportSeconds": 0,
+  "thumbnailSeconds": 0,
+  "usesGpuInstancing": false,
+  "glbDrawCalls": 4
+ },
+ "capabilities": {
+  "visualModel": "available",
+  "physicalMetadata": "validated",
+  "electricalPins": "requires-validation",
+  "simulationModel": "not-applicable",
+  "schematicSymbol": "not-available",
+  "pcbFootprint": "available"
+ },
+ "validation": {
+  "status": "validated",
+  "pinMappingSource": "requires-validation",
+  "checks": {
+   "sourceGeometryValidation": {
+    "ok": true,
+    "detail": "automatic geometry validation of the source package"
+   },
+   "anchorPositions": {
+    "ok": true,
+    "detail": "every pin anchor of the GLB within 0.02 mm of the metadata position"
+   },
+   "glbContainer": {
+    "ok": true
+   },
+   "noTextures": {
+    "ok": true
+   }
+  },
+  "validatedAt": "2026-12-02T23:42:55Z",
+  "validatorVersion": "import_expansion 1.0.0"
+ },
+ "notes": {
+  "tr": [
+   "Teknik veriler (pin adları, anma değerleri, ölçüler) atıf yapılan belgelere dayanılarak derlenmiştir; üretici belgesiyle karşılaştırılarak doğrulanmamıştır."
+  ]
+ },
+ "references": [
+  {
+   "title": "FGA25N120ANTD data sheet",
+   "publisher": "onsemi",
+   "url": null,
+   "document": null,
+   "usedFor": [
+    "pinout",
+    "ratings",
+    "package"
+   ],
+   "verification": "engineering-knowledge",
+   "accessed": "",
+   "redistributed": false
+  },
+  {
+   "title": "EIAJ SC-65",
+   "publisher": "JEDEC",
+   "url": null,
+   "document": "EIAJ SC-65",
+   "usedFor": [
+    "package"
+   ],
+   "verification": "engineering-knowledge",
+   "accessed": "",
+   "redistributed": false
+  }
+ ],
+ "provenance": {
+  "geometry": "Bu proje için üretilmiş özgün parametrik model (şablon: to220)",
+  "data": "Belirtilen üretici belgeleri ve standartlardan yapay zekâ destekli derleme",
+  "authoring": "ai_assisted",
+  "generator": "notreda_gen",
+  "sourcePackage": "notreda-labs-yeni-bilesenler-0.1.0-20261203",
+  "license": {
+   "model_3d": "Özgün geometri; üçüncü taraf CAD verisi kullanılmamıştır. Hak sahibi: proje sahibi.",
+   "metadata": "Olgusal teknik veriler; atıf yapılan belgeler yayıncılarına aittir.",
+   "generator": "GPL-3.0-or-later (Blender bpy betikleri)",
+   "trademarks": "Üretici adları ve parça numaraları yalnızca tanımlama amacıyla kullanılır."
+  },
+  "thirdPartyAssets": []
+ }
+}

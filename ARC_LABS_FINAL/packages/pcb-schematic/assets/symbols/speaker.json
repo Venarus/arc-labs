@@ -1,0 +1,74 @@
+{
+  "id": "speaker",
+  "componentDefinitionId": "speaker",
+  "name": {
+    "tr": "Hoparlör",
+    "en": "Speaker"
+  },
+  "category": "transducer",
+  "referencePrefix": "LS",
+  "units": [
+    {
+      "name": "",
+      "graphics": [
+        {
+          "type": "rect",
+          "x": -2.5,
+          "y": -2.5,
+          "width": 2,
+          "height": 5,
+          "fill": "body"
+        },
+        {
+          "type": "polyline",
+          "points": [
+            -0.5,
+            -2.5,
+            2.5,
+            -5,
+            2.5,
+            5,
+            -0.5,
+            2.5
+          ],
+          "closed": true,
+          "fill": "body"
+        }
+      ],
+      "pins": [
+        {
+          "id": "1",
+          "name": "+",
+          "number": "1",
+          "x": -5,
+          "y": -2.5,
+          "side": "left",
+          "length": 2.5,
+          "electricalType": "passive",
+          "hideName": true
+        },
+        {
+          "id": "2",
+          "name": "-",
+          "number": "2",
+          "x": -5,
+          "y": 2.5,
+          "side": "left",
+          "length": 2.5,
+          "electricalType": "passive",
+          "hideName": true
+        }
+      ]
+    }
+  ],
+  "parameters": [],
+  "defaultValue": "8Ω",
+  "keywords": [
+    "hoparlör",
+    "speaker"
+  ],
+  "verification": {
+    "status": "generic",
+    "sources": []
+  }
+}

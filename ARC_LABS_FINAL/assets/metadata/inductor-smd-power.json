@@ -1,0 +1,374 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "inductor-smd-power",
+ "typeNumber": 14,
+ "category": "passive",
+ "names": {
+  "tr": "SMD Güç Bobini (6 × 6 mm)",
+  "en": "SMD Power Inductor (6 × 6 mm)"
+ },
+ "description": {
+  "tr": "Yarı ekranlı SMD güç bobini. Gövde 6,0 × 6,0 × 4,5 mm; üstte üç haneli değer kodu."
+ },
+ "keywords": [
+  "bobin",
+  "smd",
+  "güç bobini",
+  "inductor",
+  "ekranlı"
+ ],
+ "referenceDesignatorPrefix": "L",
+ "variant": {
+  "manufacturer": "Bourns",
+  "partNumber": "SRN6045-100M",
+  "package": "SRN6045"
+ },
+ "mounting": {
+  "type": "smd",
+  "breadboardCompatible": false,
+  "pinPitchMm": null,
+  "rowSpacingMm": null,
+  "placement": {
+   "hosts": [
+    "pcb"
+   ],
+   "snap": "free",
+   "rotationStepDeg": 90,
+   "straddlesCentreChannel": false,
+   "notesTr": "Yüzey montaj bileşenidir; breadboard'a takılamaz, yalnızca PCB lehim adalarına yerleştirilir."
+  }
+ },
+ "physical": {
+  "units": "mm",
+  "frame": "right-handed, +Y up, seating plane Y = 0",
+  "boundingBox": {
+   "min": [
+    -3.02,
+    0.0,
+    -3.0
+   ],
+   "max": [
+    3.02,
+    4.53,
+    3.0
+   ]
+  },
+  "size": {
+   "x": 6.04,
+   "y": 4.53,
+   "z": 6.0
+  },
+  "nominalBody": {
+   "length": 6.0,
+   "width": 6.0,
+   "height": 4.5
+  },
+  "dimensionSource": "manufacturer-datasheet",
+  "dimensionVerification": "engineering-knowledge"
+ },
+ "pins": [
+  {
+   "id": "1",
+   "number": "1",
+   "name": "1",
+   "electricalType": "passive",
+   "displayName": {
+    "tr": "Uç 1",
+    "en": "Terminal 1"
+   },
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "CP__1__main",
+     "position": [
+      -2.35,
+      0.0,
+      0.0
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "smd-pad",
+     "contact": {
+      "shape": "rect",
+      "sizeMm": [
+       1.3,
+       3.5999999999999996
+      ],
+      "lengthMm": 0.0
+     }
+    }
+   ]
+  },
+  {
+   "id": "2",
+   "number": "2",
+   "name": "2",
+   "electricalType": "passive",
+   "displayName": {
+    "tr": "Uç 2",
+    "en": "Terminal 2"
+   },
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "CP__2__main",
+     "position": [
+      2.35,
+      0.0,
+      0.0
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "smd-pad",
+     "contact": {
+      "shape": "rect",
+      "sizeMm": [
+       1.3,
+       3.5999999999999996
+      ],
+      "lengthMm": 0.0
+     }
+    }
+   ]
+  }
+ ],
+ "internalConnections": [],
+ "electrical": {
+  "parameters": [
+   {
+    "id": "inductance",
+    "name": {
+     "tr": "Endüktans",
+     "en": "Inductance"
+    },
+    "unit": "H",
+    "unitSymbol": "H",
+    "valueType": "number",
+    "default": 1e-05,
+    "min": 1e-09,
+    "max": 1.0,
+    "options": null,
+    "kind": "configurable",
+    "source": "generic-default",
+    "editable": true,
+    "noteTr": null
+   },
+   {
+    "id": "tolerance",
+    "name": {
+     "tr": "Tolerans",
+     "en": "Tolerance"
+    },
+    "unit": "percent",
+    "unitSymbol": "%",
+    "valueType": "number",
+    "default": 20.0,
+    "min": 0.05,
+    "max": 20.0,
+    "options": null,
+    "kind": "configurable",
+    "source": "generic-default",
+    "editable": true,
+    "noteTr": null
+   },
+   {
+    "id": "dcResistance",
+    "name": {
+     "tr": "DC direnci (model)",
+     "en": "DC resistance (model)"
+    },
+    "unit": "ohm",
+    "unitSymbol": "Ω",
+    "valueType": "number",
+    "default": 0.05,
+    "min": 0.0,
+    "max": 10.0,
+    "options": null,
+    "kind": "configurable",
+    "source": "generic-default",
+    "editable": true,
+    "noteTr": null
+   },
+   {
+    "id": "ratedCurrent",
+    "name": {
+     "tr": "Anma akımı",
+     "en": "Rated current"
+    },
+    "unit": "A",
+    "unitSymbol": "A",
+    "valueType": "number",
+    "default": 2.5,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "rating",
+    "source": "generic-default",
+    "editable": false,
+    "noteTr": null
+   }
+  ],
+  "simulation": {
+   "modelRef": "notreda.sim.inductor",
+   "deviceHint": null,
+   "status": "reference-only"
+  }
+ },
+ "schematic": {
+  "symbolRef": "notreda.sym.inductor",
+  "status": "reference-only"
+ },
+ "pcb": {
+  "footprintRef": "notreda.fp.L_Bourns_SRN6045TA",
+  "kicadEquivalent": "Inductor_SMD:L_Bourns_SRN6045TA",
+  "packageName": "SRN6045",
+  "footprintVerified": false,
+  "status": "reference-only"
+ },
+ "assets": {
+  "model": "assets/models/inductor-smd-power.glb",
+  "thumbnail": "assets/thumbnails/inductor-smd-power.png",
+  "metadata": "assets/metadata/inductor-smd-power.json",
+  "blendSource": "blender/source/inductor-smd-power.blend"
+ },
+ "materials": [
+  "NL_ferrite",
+  "NL_ink_white",
+  "NL_metal_tin",
+  "NL_plastic_dark_grey"
+ ],
+ "dynamicMaterials": [],
+ "interactiveParts": [],
+ "attachPoints": [],
+ "extensions": {},
+ "modelStats": {
+  "triangles": 104,
+  "vertices": 120,
+  "meshes": 1,
+  "nodes": 4,
+  "instancedNodes": 0,
+  "materials": 4,
+  "textures": 0,
+  "glbBytes": 8324,
+  "generationSeconds": 0.1328,
+  "exportSeconds": 0.0301,
+  "thumbnailSeconds": 2.3818,
+  "usesGpuInstancing": false,
+  "glbVertices": 152,
+  "glbDrawCalls": 4,
+  "worstAnchorDistanceMm": 0.0
+ },
+ "capabilities": {
+  "visualModel": "available",
+  "physicalMetadata": "validated",
+  "electricalPins": "validated",
+  "simulationModel": "reference-only",
+  "schematicSymbol": "reference-only",
+  "pcbFootprint": "reference-only"
+ },
+ "validation": {
+  "status": "validated",
+  "pinMappingSource": "by-construction",
+  "checks": {
+   "requiredFields": {
+    "ok": true
+   },
+   "schemaVersion": {
+    "ok": true
+   },
+   "assetPathsPortable": {
+    "ok": true
+   },
+   "assetFilesExist": {
+    "ok": true
+   },
+   "thumbnail": {
+    "ok": true
+   },
+   "thumbnailMetadataFree": {
+    "ok": true
+   },
+   "blendSource": {
+    "ok": true
+   },
+   "pinDefinitions": {
+    "ok": true
+   },
+   "internalConnections": {
+    "ok": true
+   },
+   "electricalParameters": {
+    "ok": true
+   },
+   "materialsKnown": {
+    "ok": true
+   },
+   "glbContainer": {
+    "ok": true
+   },
+   "rootNode": {
+    "ok": true,
+    "detail": "scene roots: ['NL_ROOT__inductor-smd-power']"
+   },
+   "noTextures": {
+    "ok": true
+   },
+   "materialsMatch": {
+    "ok": true
+   },
+   "triangleCount": {
+    "ok": true
+   },
+   "unitScaleMetres": {
+    "ok": true,
+    "detail": "largest dimension 6.040 mm"
+   },
+   "boundingBox": {
+    "ok": true
+   },
+   "anchorPositions": {
+    "ok": true
+   },
+   "interactiveAndAttachNodes": {
+    "ok": true
+   },
+   "anchorGeometry": {
+    "ok": true
+   }
+  },
+  "validatedAt": "2026-12-10T06:24:15Z",
+  "validatorVersion": "1.0.0"
+ },
+ "notes": {
+  "tr": []
+ },
+ "references": [
+  {
+   "title": "SRN6045 series semi-shielded power inductors",
+   "publisher": "Bourns",
+   "url": "https://www.bourns.com",
+   "document": null,
+   "usedFor": [
+    "dimensions"
+   ],
+   "verification": "engineering-knowledge",
+   "accessed": "2026-12-02",
+   "redistributed": false
+  }
+ ],
+ "provenance": {
+  "geometry": "original-procedural",
+  "generator": "nlgen 1.0.0",
+  "template": "ic_packages.inductor_smd",
+  "blenderVersion": "5.3.0",
+  "generatedAt": "2026-12-02T13:10:55Z",
+  "thirdPartyAssets": [],
+  "license": "unassigned - pending NOTREDA Labs licensing decision"
+ }
+}

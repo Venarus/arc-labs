@@ -1,0 +1,394 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "battery-coin-cr2032",
+ "typeNumber": 91,
+ "category": "power",
+ "names": {
+  "tr": "Düğme Pil (CR2032, 3 V)",
+  "en": "Coin-Cell Battery (CR2032, 3 V)"
+ },
+ "description": {
+  "tr": "20 mm çapında, 3,2 mm kalınlığında 3 V lityum düğme pil. Yazılı düz yüz ve yan kenar artı, karşı yüzdeki küçük kapak eksi kutuptur."
+ },
+ "keywords": [
+  "pil",
+  "düğme pil",
+  "cr2032",
+  "lityum",
+  "coin cell"
+ ],
+ "referenceDesignatorPrefix": "BT",
+ "variant": {
+  "manufacturer": "generic",
+  "partNumber": "CR2032",
+  "package": "Düğme pil 20 × 3,2 mm"
+ },
+ "mounting": {
+  "type": "free",
+  "breadboardCompatible": false,
+  "pinPitchMm": null,
+  "rowSpacingMm": null,
+  "placement": {
+   "hosts": [
+    "workbench",
+    "battery-holder"
+   ],
+   "snap": "free",
+   "rotationStepDeg": 0,
+   "straddlesCentreChannel": false,
+   "notesTr": "Düğme pil yuvasına artı yüz üstte kalacak şekilde takılır."
+  }
+ },
+ "physical": {
+  "units": "mm",
+  "frame": "right-handed, +Y up, seating plane Y = 0",
+  "boundingBox": {
+   "min": [
+    -10.0,
+    0.0,
+    -10.0
+   ],
+   "max": [
+    10.0,
+    3.22,
+    10.0
+   ]
+  },
+  "size": {
+   "x": 20.0,
+   "y": 3.22,
+   "z": 20.0
+  },
+  "nominalBody": {
+   "diameter": 20.0,
+   "height": 3.2
+  },
+  "dimensionSource": "standard-outline",
+  "dimensionVerification": "web-crosscheck"
+ },
+ "pins": [
+  {
+   "id": "pos",
+   "number": "+",
+   "name": "+",
+   "electricalType": "passive",
+   "displayName": {
+    "tr": "Artı (+)",
+    "en": "Positive (+)"
+   },
+   "polarity": "positive",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "CP__pos__main",
+     "position": [
+      0.0,
+      3.2,
+      0.0
+     ],
+     "direction": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "connector": "battery-terminal",
+     "contact": {
+      "shape": "round",
+      "sizeMm": [
+       20.0
+      ],
+      "lengthMm": 0.0
+     },
+     "noteTr": "Üst yüz ve yan kenar artı kutuptur."
+    }
+   ]
+  },
+  {
+   "id": "neg",
+   "number": "-",
+   "name": "-",
+   "electricalType": "passive",
+   "displayName": {
+    "tr": "Eksi (−)",
+    "en": "Negative (−)"
+   },
+   "polarity": "negative",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "CP__neg__main",
+     "position": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "battery-terminal",
+     "contact": {
+      "shape": "round",
+      "sizeMm": [
+       16.0
+      ],
+      "lengthMm": 0.0
+     }
+    }
+   ]
+  }
+ ],
+ "internalConnections": [],
+ "electrical": {
+  "parameters": [
+   {
+    "id": "voltage",
+    "name": {
+     "tr": "Açık devre gerilimi",
+     "en": "Open-circuit voltage"
+    },
+    "unit": "V",
+    "unitSymbol": "V",
+    "valueType": "number",
+    "default": 3.0,
+    "min": 0.0,
+    "max": 3.4499999999999997,
+    "options": null,
+    "kind": "configurable",
+    "source": "generic-default",
+    "editable": true,
+    "noteTr": null
+   },
+   {
+    "id": "capacity",
+    "name": {
+     "tr": "Kapasite (model)",
+     "en": "Capacity (model)"
+    },
+    "unit": "Ah",
+    "unitSymbol": "Ah",
+    "valueType": "number",
+    "default": 0.225,
+    "min": 0.001,
+    "max": 0.9,
+    "options": null,
+    "kind": "configurable",
+    "source": "generic-default",
+    "editable": true,
+    "noteTr": "Tipik değer; kimya ve yüke göre değişir."
+   },
+   {
+    "id": "internalResistance",
+    "name": {
+     "tr": "İç direnç (model)",
+     "en": "Internal resistance (model)"
+    },
+    "unit": "ohm",
+    "unitSymbol": "Ω",
+    "valueType": "number",
+    "default": 15.0,
+    "min": 0.0,
+    "max": 50.0,
+    "options": null,
+    "kind": "configurable",
+    "source": "generic-default",
+    "editable": true,
+    "noteTr": null
+   },
+   {
+    "id": "stateOfCharge",
+    "name": {
+     "tr": "Doluluk oranı",
+     "en": "State of charge"
+    },
+    "unit": "ratio",
+    "unitSymbol": "",
+    "valueType": "number",
+    "default": 1.0,
+    "min": 0.0,
+    "max": 1.0,
+    "options": null,
+    "kind": "configurable",
+    "source": "generic-default",
+    "editable": true,
+    "noteTr": null
+   },
+   {
+    "id": "nominalVoltage",
+    "name": {
+     "tr": "Anma gerilimi",
+     "en": "Nominal voltage"
+    },
+    "unit": "V",
+    "unitSymbol": "V",
+    "valueType": "number",
+    "default": 3.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "rating",
+    "source": "manufacturer-spec",
+    "editable": false,
+    "noteTr": null
+   }
+  ],
+  "simulation": {
+   "modelRef": "notreda.sim.battery",
+   "deviceHint": null,
+   "status": "reference-only"
+  }
+ },
+ "schematic": {
+  "symbolRef": "notreda.sym.battery-cell",
+  "status": "reference-only"
+ },
+ "pcb": {
+  "footprintRef": null,
+  "kicadEquivalent": null,
+  "packageName": "Düğme pil 20 × 3,2 mm",
+  "footprintVerified": false,
+  "status": "not-applicable"
+ },
+ "assets": {
+  "model": "assets/models/battery-coin-cr2032.glb",
+  "thumbnail": "assets/thumbnails/battery-coin-cr2032.png",
+  "metadata": "assets/metadata/battery-coin-cr2032.json",
+  "blendSource": "blender/source/battery-coin-cr2032.blend"
+ },
+ "materials": [
+  "NL_metal_aluminium",
+  "NL_metal_dark",
+  "NL_metal_steel",
+  "NL_plastic_black"
+ ],
+ "dynamicMaterials": [],
+ "interactiveParts": [],
+ "attachPoints": [],
+ "extensions": {},
+ "modelStats": {
+  "triangles": 603,
+  "vertices": 619,
+  "meshes": 1,
+  "nodes": 4,
+  "instancedNodes": 0,
+  "materials": 4,
+  "textures": 0,
+  "glbBytes": 22488,
+  "generationSeconds": 0.2168,
+  "exportSeconds": 1.3392,
+  "thumbnailSeconds": 2.5498,
+  "usesGpuInstancing": false,
+  "glbVertices": 619,
+  "glbDrawCalls": 4,
+  "worstAnchorDistanceMm": 0.0
+ },
+ "capabilities": {
+  "visualModel": "available",
+  "physicalMetadata": "validated",
+  "electricalPins": "validated",
+  "simulationModel": "reference-only",
+  "schematicSymbol": "reference-only",
+  "pcbFootprint": "not-applicable"
+ },
+ "validation": {
+  "status": "validated",
+  "pinMappingSource": "web-crosscheck",
+  "checks": {
+   "requiredFields": {
+    "ok": true
+   },
+   "schemaVersion": {
+    "ok": true
+   },
+   "assetPathsPortable": {
+    "ok": true
+   },
+   "assetFilesExist": {
+    "ok": true
+   },
+   "thumbnail": {
+    "ok": true
+   },
+   "thumbnailMetadataFree": {
+    "ok": true
+   },
+   "blendSource": {
+    "ok": true
+   },
+   "pinDefinitions": {
+    "ok": true
+   },
+   "internalConnections": {
+    "ok": true
+   },
+   "electricalParameters": {
+    "ok": true
+   },
+   "materialsKnown": {
+    "ok": true
+   },
+   "glbContainer": {
+    "ok": true
+   },
+   "rootNode": {
+    "ok": true,
+    "detail": "scene roots: ['NL_ROOT__battery-coin-cr2032']"
+   },
+   "noTextures": {
+    "ok": true
+   },
+   "materialsMatch": {
+    "ok": true
+   },
+   "triangleCount": {
+    "ok": true
+   },
+   "unitScaleMetres": {
+    "ok": true,
+    "detail": "largest dimension 20.000 mm"
+   },
+   "boundingBox": {
+    "ok": true
+   },
+   "anchorPositions": {
+    "ok": true
+   },
+   "interactiveAndAttachNodes": {
+    "ok": true
+   },
+   "anchorGeometry": {
+    "ok": true
+   }
+  },
+  "validatedAt": "2026-12-02T13:18:25Z",
+  "validatorVersion": "1.0.0"
+ },
+ "notes": {
+  "tr": []
+ },
+ "references": [
+  {
+   "title": "IEC 60086-2 primary batteries - physical and electrical specifications (CR2032)",
+   "publisher": "IEC",
+   "url": null,
+   "document": null,
+   "usedFor": [
+    "dimensions",
+    "polarity"
+   ],
+   "verification": "web-crosscheck",
+   "accessed": "2026-12-02",
+   "redistributed": false
+  }
+ ],
+ "provenance": {
+  "geometry": "original-procedural",
+  "generator": "nlgen 1.0.0",
+  "template": "power.coin_cell",
+  "blenderVersion": "5.3.0",
+  "generatedAt": "2026-12-02T13:16:07Z",
+  "thirdPartyAssets": [],
+  "license": "unassigned - pending NOTREDA Labs licensing decision"
+ }
+}

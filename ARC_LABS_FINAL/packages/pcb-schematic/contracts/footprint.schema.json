@@ -1,0 +1,547 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://notreda.example/schemas/pcb-schematic/1.0.0/footprint.schema.json",
+  "title": "NOTREDA PCB footprint definition",
+  "description": "Footprint for TOP-side mounting in a local millimetre frame: origin at the footprint centre, +X right, +Y down seen from the top. Model paths are relative and portable.",
+  "$ref": "#/$defs/footprintDefinition",
+  "$defs": {
+    "id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "vec2": {
+      "type": "object",
+      "required": [
+        "x",
+        "y"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "x": {
+          "type": "number"
+        },
+        "y": {
+          "type": "number"
+        }
+      }
+    },
+    "vec3": {
+      "type": "object",
+      "required": [
+        "x",
+        "y",
+        "z"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "x": {
+          "type": "number"
+        },
+        "y": {
+          "type": "number"
+        },
+        "z": {
+          "type": "number"
+        }
+      }
+    },
+    "localizedText": {
+      "type": "object",
+      "required": [
+        "tr",
+        "en"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "tr": {
+          "type": "string"
+        },
+        "en": {
+          "type": "string"
+        }
+      }
+    },
+    "copperLayer": {
+      "enum": [
+        "top_copper",
+        "inner1_copper",
+        "inner2_copper",
+        "bottom_copper"
+      ]
+    },
+    "pcbLayer": {
+      "enum": [
+        "top_copper",
+        "inner1_copper",
+        "inner2_copper",
+        "bottom_copper",
+        "top_mask",
+        "bottom_mask",
+        "top_silk",
+        "bottom_silk",
+        "top_paste",
+        "bottom_paste",
+        "outline",
+        "mechanical",
+        "top_courtyard",
+        "bottom_courtyard"
+      ]
+    },
+    "pinElectricalType": {
+      "enum": [
+        "input",
+        "output",
+        "bidirectional",
+        "tri_state",
+        "passive",
+        "power_in",
+        "power_out",
+        "open_collector",
+        "open_emitter",
+        "no_connect",
+        "unspecified"
+      ]
+    },
+    "footprintGraphic": {
+      "oneOf": [
+        {
+          "type": "object",
+          "required": [
+            "type",
+            "layer",
+            "x1",
+            "y1",
+            "x2",
+            "y2",
+            "width"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "type": {
+              "const": "line"
+            },
+            "layer": {
+              "enum": [
+                "silk",
+                "fab",
+                "courtyard"
+              ]
+            },
+            "x1": {
+              "type": "number"
+            },
+            "y1": {
+              "type": "number"
+            },
+            "x2": {
+              "type": "number"
+            },
+            "y2": {
+              "type": "number"
+            },
+            "width": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "type",
+            "layer",
+            "cx",
+            "cy",
+            "r",
+            "width"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "type": {
+              "const": "circle"
+            },
+            "layer": {
+              "enum": [
+                "silk",
+                "fab",
+                "courtyard"
+              ]
+            },
+            "cx": {
+              "type": "number"
+            },
+            "cy": {
+              "type": "number"
+            },
+            "r": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "width": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "type",
+            "layer",
+            "points",
+            "width"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "type": {
+              "const": "polygon"
+            },
+            "layer": {
+              "enum": [
+                "silk",
+                "fab",
+                "courtyard"
+              ]
+            },
+            "points": {
+              "type": "array",
+              "minItems": 6,
+              "items": {
+                "type": "number"
+              }
+            },
+            "width": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "type",
+            "layer",
+            "cx",
+            "cy",
+            "r",
+            "startDeg",
+            "endDeg",
+            "width"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "type": {
+              "const": "arc"
+            },
+            "layer": {
+              "enum": [
+                "silk",
+                "fab",
+                "courtyard"
+              ]
+            },
+            "cx": {
+              "type": "number"
+            },
+            "cy": {
+              "type": "number"
+            },
+            "r": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "startDeg": {
+              "type": "number"
+            },
+            "endDeg": {
+              "type": "number"
+            },
+            "width": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            }
+          }
+        }
+      ]
+    },
+    "pad": {
+      "type": "object",
+      "required": [
+        "number",
+        "type",
+        "shape",
+        "x",
+        "y",
+        "width",
+        "height"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "number": {
+          "type": "string"
+        },
+        "type": {
+          "enum": [
+            "through_hole",
+            "smd",
+            "npth"
+          ]
+        },
+        "shape": {
+          "enum": [
+            "circle",
+            "rect",
+            "oval",
+            "roundrect"
+          ]
+        },
+        "x": {
+          "type": "number"
+        },
+        "y": {
+          "type": "number"
+        },
+        "width": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "height": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "rotation": {
+          "type": "number"
+        },
+        "cornerRatio": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 0.5
+        },
+        "drill": {
+          "type": "object",
+          "required": [
+            "diameter"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "diameter": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "slotLength": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            }
+          }
+        },
+        "maskMargin": {
+          "type": "number"
+        },
+        "pasteMargin": {
+          "type": "number"
+        }
+      }
+    },
+    "footprintDefinition": {
+      "type": "object",
+      "required": [
+        "id",
+        "name",
+        "packageName",
+        "mounting",
+        "compatibleComponents",
+        "pads",
+        "graphics",
+        "courtyard",
+        "origin",
+        "orientation",
+        "body",
+        "verification",
+        "keywords"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "name": {
+          "$ref": "#/$defs/localizedText"
+        },
+        "packageName": {
+          "type": "string"
+        },
+        "mounting": {
+          "enum": [
+            "through_hole",
+            "smd",
+            "mixed"
+          ]
+        },
+        "compatibleComponents": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "pads": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/pad"
+          }
+        },
+        "graphics": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/footprintGraphic"
+          }
+        },
+        "courtyard": {
+          "type": "object",
+          "required": [
+            "minX",
+            "minY",
+            "maxX",
+            "maxY"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "minX": {
+              "type": "number"
+            },
+            "minY": {
+              "type": "number"
+            },
+            "maxX": {
+              "type": "number"
+            },
+            "maxY": {
+              "type": "number"
+            }
+          }
+        },
+        "origin": {
+          "const": "centre"
+        },
+        "orientation": {
+          "type": "string"
+        },
+        "body": {
+          "type": "object",
+          "required": [
+            "shape",
+            "width",
+            "length",
+            "height"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "shape": {
+              "enum": [
+                "box",
+                "cylinder_vertical",
+                "cylinder_axial",
+                "led",
+                "header",
+                "terminal_block",
+                "none"
+              ]
+            },
+            "width": {
+              "type": "number",
+              "minimum": 0
+            },
+            "length": {
+              "type": "number",
+              "minimum": 0
+            },
+            "height": {
+              "type": "number",
+              "minimum": 0
+            },
+            "offsetX": {
+              "type": "number"
+            },
+            "offsetY": {
+              "type": "number"
+            },
+            "standoff": {
+              "type": "number"
+            }
+          }
+        },
+        "model": {
+          "type": "object",
+          "required": [
+            "path"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "path": {
+              "type": "string",
+              "pattern": "^(?![A-Za-z]:|/|\\\\)(?!.*\\.\\.)[^\\\\]+\\.(glb|gltf)$"
+            },
+            "offset": {
+              "$ref": "#/$defs/vec3"
+            },
+            "rotation": {
+              "$ref": "#/$defs/vec3"
+            },
+            "scale": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            }
+          }
+        },
+        "internallyConnectedPads": {
+          "type": "boolean"
+        },
+        "verification": {
+          "type": "object",
+          "required": [
+            "status",
+            "sources"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "status": {
+              "enum": [
+                "verified",
+                "unverified"
+              ]
+            },
+            "sources": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "title"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "title": {
+                    "type": "string"
+                  },
+                  "url": {
+                    "type": "string"
+                  }
+                }
+              }
+            },
+            "note": {
+              "type": "string"
+            }
+          }
+        },
+        "keywords": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}

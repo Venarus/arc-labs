@@ -1,0 +1,924 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "ntc.dmr.1588bs",
+ "typeNumber": 1695,
+ "category": "display-motor-relay",
+ "classification": {
+  "contractCategory": "displays",
+  "group": {
+   "id": "dot-matrix-displays",
+   "names": {
+    "tr": "Nokta Matris Göstergeler",
+    "en": "Dot-Matrix Displays"
+   }
+  }
+ },
+ "names": {
+  "tr": "1588BS 8×8 LED nokta matris gösterge (3 mm, kırmızı, satırlar ortak anot)",
+  "en": "1588BS 8×8 LED dot-matrix display (3 mm, red, row common anode)"
+ },
+ "description": {
+  "tr": "1588BS 8×8 LED nokta matris gösterge (3 mm, kırmızı, satırlar ortak anot). Kılıf/yapı: 16 bacaklı LED nokta matris, 32 × 32 mm. Başlıca değerler: Satır sayısı 8; Sütun sayısı 8; İleri gerilim düşümü VF 2 V (LED başına, tipik); İleri akım IF (en çok) 20 mA (LED başına).",
+  "en": "1588BS 8×8 LED dot-matrix display (3 mm, red, row common anode). Package: LED dot matrix 32x32 mm, 16 pins. Key values: Rows 8; Columns 8; Forward voltage VF 2 V; Forward current IF (max) 20 mA."
+ },
+ "keywords": [
+  "1588bs",
+  "led dot matrix 32x32 mm, 16 pins",
+  "çeşitli üreticiler",
+  "dot matrix",
+  "nokta matris göstergeler"
+ ],
+ "referenceDesignatorPrefix": "DS",
+ "variant": {
+  "package": "LED dot matrix 32x32 mm, 16 pins",
+  "manufacturer": "Çeşitli üreticiler",
+  "partNumber": "1588BS"
+ },
+ "mounting": {
+  "type": "tht",
+  "breadboardCompatible": true,
+  "pinPitchMm": 2.54,
+  "rowSpacingMm": 22.86,
+  "placement": {
+   "hosts": [
+    "breadboard",
+    "pcb"
+   ],
+   "snap": "breadboard-grid",
+   "rotationStepDeg": 90,
+   "straddlesCentreChannel": true,
+   "insertion": "downward-plugs",
+   "notesTr": null
+  }
+ },
+ "physical": {
+  "units": "mm",
+  "frame": "right-handed, +Y up, seating plane Y = 0",
+  "boundingBox": {
+   "min": [
+    -16.0,
+    -3.5,
+    -16.0
+   ],
+   "max": [
+    16.0,
+    8.32,
+    16.0
+   ]
+  },
+  "size": {
+   "x": 32.0,
+   "y": 11.82,
+   "z": 32.0
+  },
+  "nominalBody": {
+   "length": 32.0,
+   "width": 32.0,
+   "height": 8.0
+  },
+  "dimensionSource": "nominal değerler; kaynak: üretici belgesi",
+  "dimensionVerification": "nominal-generic"
+ },
+ "pins": [
+  {
+   "id": "p1",
+   "number": "1",
+   "name": "R5",
+   "displayName": {
+    "tr": "R5",
+    "en": "R5"
+   },
+   "electricalType": "passive",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_000_1",
+     "position": [
+      -8.89,
+      0.0,
+      11.43
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "tht-lead",
+     "contact": {
+      "shape": "round",
+      "sizeMm": [
+       0.5,
+       0.5
+      ],
+      "lengthMm": 3.5
+     },
+     "anchorOffsetMm": [
+      0.0,
+      3.5,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2",
+   "number": "2",
+   "name": "R7",
+   "displayName": {
+    "tr": "R7",
+    "en": "R7"
+   },
+   "electricalType": "passive",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_001_2",
+     "position": [
+      -6.35,
+      0.0,
+      11.43
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "tht-lead",
+     "contact": {
+      "shape": "round",
+      "sizeMm": [
+       0.5,
+       0.5
+      ],
+      "lengthMm": 3.5
+     },
+     "anchorOffsetMm": [
+      0.0,
+      3.5,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p3",
+   "number": "3",
+   "name": "C2",
+   "displayName": {
+    "tr": "C2",
+    "en": "C2"
+   },
+   "electricalType": "passive",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_002_3",
+     "position": [
+      -3.81,
+      0.0,
+      11.43
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "tht-lead",
+     "contact": {
+      "shape": "round",
+      "sizeMm": [
+       0.5,
+       0.5
+      ],
+      "lengthMm": 3.5
+     },
+     "anchorOffsetMm": [
+      0.0,
+      3.5,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p4",
+   "number": "4",
+   "name": "C3",
+   "displayName": {
+    "tr": "C3",
+    "en": "C3"
+   },
+   "electricalType": "passive",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_003_4",
+     "position": [
+      -1.27,
+      0.0,
+      11.43
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "tht-lead",
+     "contact": {
+      "shape": "round",
+      "sizeMm": [
+       0.5,
+       0.5
+      ],
+      "lengthMm": 3.5
+     },
+     "anchorOffsetMm": [
+      0.0,
+      3.5,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p5",
+   "number": "5",
+   "name": "R8",
+   "displayName": {
+    "tr": "R8",
+    "en": "R8"
+   },
+   "electricalType": "passive",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_004_5",
+     "position": [
+      1.27,
+      0.0,
+      11.43
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "tht-lead",
+     "contact": {
+      "shape": "round",
+      "sizeMm": [
+       0.5,
+       0.5
+      ],
+      "lengthMm": 3.5
+     },
+     "anchorOffsetMm": [
+      0.0,
+      3.5,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p6",
+   "number": "6",
+   "name": "C5",
+   "displayName": {
+    "tr": "C5",
+    "en": "C5"
+   },
+   "electricalType": "passive",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_005_6",
+     "position": [
+      3.81,
+      0.0,
+      11.43
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "tht-lead",
+     "contact": {
+      "shape": "round",
+      "sizeMm": [
+       0.5,
+       0.5
+      ],
+      "lengthMm": 3.5
+     },
+     "anchorOffsetMm": [
+      0.0,
+      3.5,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p7",
+   "number": "7",
+   "name": "R6",
+   "displayName": {
+    "tr": "R6",
+    "en": "R6"
+   },
+   "electricalType": "passive",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_006_7",
+     "position": [
+      6.35,
+      0.0,
+      11.43
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "tht-lead",
+     "contact": {
+      "shape": "round",
+      "sizeMm": [
+       0.5,
+       0.5
+      ],
+      "lengthMm": 3.5
+     },
+     "anchorOffsetMm": [
+      0.0,
+      3.5,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p8",
+   "number": "8",
+   "name": "R3",
+   "displayName": {
+    "tr": "R3",
+    "en": "R3"
+   },
+   "electricalType": "passive",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_007_8",
+     "position": [
+      8.89,
+      0.0,
+      11.43
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "tht-lead",
+     "contact": {
+      "shape": "round",
+      "sizeMm": [
+       0.5,
+       0.5
+      ],
+      "lengthMm": 3.5
+     },
+     "anchorOffsetMm": [
+      0.0,
+      3.5,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p9",
+   "number": "9",
+   "name": "R1",
+   "displayName": {
+    "tr": "R1",
+    "en": "R1"
+   },
+   "electricalType": "passive",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_008_9",
+     "position": [
+      8.89,
+      0.0,
+      -11.43
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "tht-lead",
+     "contact": {
+      "shape": "round",
+      "sizeMm": [
+       0.5,
+       0.5
+      ],
+      "lengthMm": 3.5
+     },
+     "anchorOffsetMm": [
+      0.0,
+      3.5,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p10",
+   "number": "10",
+   "name": "C4",
+   "displayName": {
+    "tr": "C4",
+    "en": "C4"
+   },
+   "electricalType": "passive",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_009_10",
+     "position": [
+      6.35,
+      0.0,
+      -11.43
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "tht-lead",
+     "contact": {
+      "shape": "round",
+      "sizeMm": [
+       0.5,
+       0.5
+      ],
+      "lengthMm": 3.5
+     },
+     "anchorOffsetMm": [
+      0.0,
+      3.5,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p11",
+   "number": "11",
+   "name": "C6",
+   "displayName": {
+    "tr": "C6",
+    "en": "C6"
+   },
+   "electricalType": "passive",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_010_11",
+     "position": [
+      3.81,
+      0.0,
+      -11.43
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "tht-lead",
+     "contact": {
+      "shape": "round",
+      "sizeMm": [
+       0.5,
+       0.5
+      ],
+      "lengthMm": 3.5
+     },
+     "anchorOffsetMm": [
+      0.0,
+      3.5,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p12",
+   "number": "12",
+   "name": "R4",
+   "displayName": {
+    "tr": "R4",
+    "en": "R4"
+   },
+   "electricalType": "passive",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_011_12",
+     "position": [
+      1.27,
+      0.0,
+      -11.43
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "tht-lead",
+     "contact": {
+      "shape": "round",
+      "sizeMm": [
+       0.5,
+       0.5
+      ],
+      "lengthMm": 3.5
+     },
+     "anchorOffsetMm": [
+      0.0,
+      3.5,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p13",
+   "number": "13",
+   "name": "C1",
+   "displayName": {
+    "tr": "C1",
+    "en": "C1"
+   },
+   "electricalType": "passive",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_012_13",
+     "position": [
+      -1.27,
+      0.0,
+      -11.43
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "tht-lead",
+     "contact": {
+      "shape": "round",
+      "sizeMm": [
+       0.5,
+       0.5
+      ],
+      "lengthMm": 3.5
+     },
+     "anchorOffsetMm": [
+      0.0,
+      3.5,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p14",
+   "number": "14",
+   "name": "R2",
+   "displayName": {
+    "tr": "R2",
+    "en": "R2"
+   },
+   "electricalType": "passive",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_013_14",
+     "position": [
+      -3.81,
+      0.0,
+      -11.43
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "tht-lead",
+     "contact": {
+      "shape": "round",
+      "sizeMm": [
+       0.5,
+       0.5
+      ],
+      "lengthMm": 3.5
+     },
+     "anchorOffsetMm": [
+      0.0,
+      3.5,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p15",
+   "number": "15",
+   "name": "C7",
+   "displayName": {
+    "tr": "C7",
+    "en": "C7"
+   },
+   "electricalType": "passive",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_014_15",
+     "position": [
+      -6.35,
+      0.0,
+      -11.43
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "tht-lead",
+     "contact": {
+      "shape": "round",
+      "sizeMm": [
+       0.5,
+       0.5
+      ],
+      "lengthMm": 3.5
+     },
+     "anchorOffsetMm": [
+      0.0,
+      3.5,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p16",
+   "number": "16",
+   "name": "C8",
+   "displayName": {
+    "tr": "C8",
+    "en": "C8"
+   },
+   "electricalType": "passive",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_015_16",
+     "position": [
+      -8.89,
+      0.0,
+      -11.43
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "tht-lead",
+     "contact": {
+      "shape": "round",
+      "sizeMm": [
+       0.5,
+       0.5
+      ],
+      "lengthMm": 3.5
+     },
+     "anchorOffsetMm": [
+      0.0,
+      3.5,
+      0.0
+     ]
+    }
+   ]
+  }
+ ],
+ "internalConnections": [],
+ "electrical": {
+  "parameters": [
+   {
+    "id": "rows",
+    "name": {
+     "tr": "Satır sayısı",
+     "en": "Rows"
+    },
+    "unit": null,
+    "unitSymbol": "",
+    "valueType": "number",
+    "default": 8.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": null
+   },
+   {
+    "id": "columns",
+    "name": {
+     "tr": "Sütun sayısı",
+     "en": "Columns"
+    },
+    "unit": null,
+    "unitSymbol": "",
+    "valueType": "number",
+    "default": 8.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": null
+   },
+   {
+    "id": "vf",
+    "name": {
+     "tr": "İleri gerilim düşümü VF",
+     "en": "Forward voltage VF"
+    },
+    "unit": "V",
+    "unitSymbol": "V",
+    "valueType": "number",
+    "default": 2.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": "LED başına, tipik"
+   },
+   {
+    "id": "if_max",
+    "name": {
+     "tr": "İleri akım IF (en çok)",
+     "en": "Forward current IF (max)"
+    },
+    "unit": "A",
+    "unitSymbol": "A",
+    "valueType": "number",
+    "default": 0.02,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": "LED başına"
+   }
+  ],
+  "simulation": {
+   "modelRef": null,
+   "deviceHint": null,
+   "status": "not-available"
+  }
+ },
+ "schematic": {
+  "symbolRef": null,
+  "status": "generated-block"
+ },
+ "pcb": {
+  "footprintRef": "ntc.fp.led-dot-matrix-32x32-mm.-16-pins.38985b20",
+  "kicadEquivalent": null,
+  "packageName": "LED dot matrix 32x32 mm, 16 pins",
+  "footprintVerified": false,
+  "status": "available"
+ },
+ "assets": {
+  "model": "models/ntc.dmr.1588bs.glb",
+  "thumbnail": "thumbnails/ntc.dmr.1588bs.webp",
+  "metadata": "metadata/ntc.dmr.1588bs.json",
+  "blendSource": ""
+ },
+ "materials": [
+  "plastic_white",
+  "seg_face",
+  "led_clear",
+  "pin_tin"
+ ],
+ "dynamicMaterials": [],
+ "interactiveParts": [],
+ "attachPoints": [],
+ "extensions": {
+  "source": {
+   "package": "notreda-labs-yeni-bilesenler-0.1.0-20261203",
+   "libraryVersion": "0.1.0",
+   "category": "display_motor_relay",
+   "subcategory": "dot_matrix",
+   "family": "1588BS",
+   "geometryId": "g38813ff631dcac3f",
+   "template": "dot_matrix",
+   "technicalVerification": "pending_review"
+  }
+ },
+ "modelStats": {
+  "triangles": 846,
+  "vertices": 1052,
+  "meshes": 1,
+  "nodes": 17,
+  "instancedNodes": 0,
+  "materials": 4,
+  "textures": 0,
+  "glbBytes": 37492,
+  "generationSeconds": 0,
+  "exportSeconds": 0,
+  "thumbnailSeconds": 0,
+  "usesGpuInstancing": false,
+  "glbDrawCalls": 4
+ },
+ "capabilities": {
+  "visualModel": "available",
+  "physicalMetadata": "validated",
+  "electricalPins": "requires-validation",
+  "simulationModel": "not-applicable",
+  "schematicSymbol": "not-available",
+  "pcbFootprint": "available"
+ },
+ "validation": {
+  "status": "validated",
+  "pinMappingSource": "requires-validation",
+  "checks": {
+   "sourceGeometryValidation": {
+    "ok": true,
+    "detail": "automatic geometry validation of the source package"
+   },
+   "anchorPositions": {
+    "ok": true,
+    "detail": "every pin anchor of the GLB within 0.02 mm of the metadata position"
+   },
+   "glbContainer": {
+    "ok": true
+   },
+   "noTextures": {
+    "ok": true
+   }
+  },
+  "validatedAt": "2026-12-02T23:39:06Z",
+  "validatorVersion": "import_expansion 1.0.0"
+ },
+ "notes": {
+  "tr": [
+   "Teknik veriler (pin adları, anma değerleri, ölçüler) atıf yapılan belgelere dayanılarak derlenmiştir; üretici belgesiyle karşılaştırılarak doğrulanmamıştır."
+  ]
+ },
+ "references": [
+  {
+   "title": "1588BS 8x8 dot matrix LED display data sheet",
+   "publisher": "Çeşitli üreticiler",
+   "url": null,
+   "document": null,
+   "usedFor": [
+    "pinout",
+    "ratings",
+    "package"
+   ],
+   "verification": "engineering-knowledge",
+   "accessed": "",
+   "redistributed": false
+  }
+ ],
+ "provenance": {
+  "geometry": "Bu proje için üretilmiş özgün parametrik model (şablon: dot_matrix)",
+  "data": "Belirtilen üretici belgeleri ve standartlardan yapay zekâ destekli derleme",
+  "authoring": "ai_assisted",
+  "generator": "notreda_gen",
+  "sourcePackage": "notreda-labs-yeni-bilesenler-0.1.0-20261203",
+  "license": {
+   "model_3d": "Özgün geometri; üçüncü taraf CAD verisi kullanılmamıştır. Hak sahibi: proje sahibi.",
+   "metadata": "Olgusal teknik veriler; atıf yapılan belgeler yayıncılarına aittir.",
+   "generator": "GPL-3.0-or-later (Blender bpy betikleri)",
+   "trademarks": "Üretici adları ve parça numaraları yalnızca tanımlama amacıyla kullanılır."
+  },
+  "thirdPartyAssets": []
+ }
+}

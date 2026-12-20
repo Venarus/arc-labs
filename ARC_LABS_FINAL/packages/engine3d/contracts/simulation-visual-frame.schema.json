@@ -1,0 +1,44 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "simulation-visual-frame.schema.json",
+  "title": "Simulation states for display in the 3D workspace (local assumption of PC 2)",
+  "description": "Input of Engine3D.applySimulationState(). Produced by @notreda/simulation (PC 4); the 3D engine only displays these values and never computes them.",
+  "type": "object",
+  "required": [
+    "source",
+    "componentStates"
+  ],
+  "properties": {
+    "source": {
+      "description": "Module that computed the states.",
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 120,
+      "pattern": "\\S"
+    },
+    "time": {
+      "description": "Simulation time in seconds.",
+      "type": "number"
+    },
+    "componentStates": {
+      "description": "Visual state per component instance ID.",
+      "type": "object",
+      "additionalProperties": {
+        "$ref": "common.schema.json#/$defs/componentVisualState"
+      }
+    },
+    "warnings": {
+      "type": "array",
+      "items": {
+        "$ref": "common.schema.json#/$defs/simulationWarning"
+      }
+    },
+    "measurements": {
+      "type": "array",
+      "items": {
+        "$ref": "common.schema.json#/$defs/simulationMeasurement"
+      }
+    }
+  },
+  "additionalProperties": false
+}

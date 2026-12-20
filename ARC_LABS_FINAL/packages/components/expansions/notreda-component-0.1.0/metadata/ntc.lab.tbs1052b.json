@@ -1,0 +1,406 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "ntc.lab.tbs1052b",
+ "typeNumber": 2219,
+ "category": "lab-instrument",
+ "classification": {
+  "contractCategory": "instruments",
+  "group": {
+   "id": "oscilloscopes",
+   "names": {
+    "tr": "Osiloskoplar",
+    "en": "Oscilloscopes"
+   }
+  }
+ },
+ "names": {
+  "tr": "Tektronix TBS1052B 2 kanallı 50 MHz dijital osiloskop",
+  "en": "Tektronix TBS1052B 2-channel 50 MHz digital oscilloscope"
+ },
+ "description": {
+  "tr": "Tektronix TBS1052B 2 kanallı 50 MHz dijital osiloskop. Kılıf/yapı: Masa tipi cihaz, 326.3 × 158 × 124.2 mm (G×Y×D). Başlıca değerler: Analog bant genişliği 50 MHz; Örnekleme hızı 1000 MSPS; Kanal sayısı 2; Bellek derinliği 2,5 kpts; En yüksek giriş gerilimi 300 V (RMS, CAT II). Ön panel yerleşimi temsilidir; yalnızca BNC girişleri bağlantı ucudur. BNC dış iletkenleri şasi ve koruma toprağına bağlıdır.",
+  "en": "Tektronix TBS1052B 2-channel 50 MHz digital oscilloscope. Package: Bench instrument 326.3x158x124.2 mm (WxHxD). Key values: Analog bandwidth 50 MHz; Sample rate 1000 MSPS; Channels 2; Memory depth 2,5 kpts; Maximum input voltage 300 V."
+ },
+ "keywords": [
+  "tbs1052b",
+  "bench instrument 326.3x158x124.2 mm (wxhxd)",
+  "tektronix",
+  "oscilloscope",
+  "osiloskoplar"
+ ],
+ "referenceDesignatorPrefix": "OSC",
+ "variant": {
+  "package": "Bench instrument 326.3x158x124.2 mm (WxHxD)",
+  "manufacturer": "Tektronix",
+  "partNumber": "TBS1052B"
+ },
+ "mounting": {
+  "type": "free",
+  "breadboardCompatible": false,
+  "pinPitchMm": null,
+  "rowSpacingMm": null,
+  "placement": {
+   "hosts": [
+    "bench"
+   ],
+   "snap": "none",
+   "rotationStepDeg": 90,
+   "straddlesCentreChannel": false,
+   "insertion": "downward-plugs",
+   "notesTr": null
+  }
+ },
+ "physical": {
+  "units": "mm",
+  "frame": "right-handed, +Y up, seating plane Y = 0",
+  "boundingBox": {
+   "min": [
+    -163.15,
+    0.0,
+    -62.1
+   ],
+   "max": [
+    163.15,
+    164.0,
+    73.14
+   ]
+  },
+  "size": {
+   "x": 326.3,
+   "y": 164.0,
+   "z": 135.24
+  },
+  "nominalBody": {
+   "width": 326.3,
+   "height": 158.0,
+   "depth": 124.2
+  },
+  "dimensionSource": "nominal değerler; kaynak: üretici belgesi",
+  "dimensionVerification": "nominal-generic"
+ },
+ "pins": [
+  {
+   "id": "p1",
+   "number": "1",
+   "name": "CH1",
+   "displayName": {
+    "tr": "CH1",
+    "en": "CH1"
+   },
+   "electricalType": "analog-in",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_000_1",
+     "position": [
+      63.0847,
+      21.8,
+      73.14
+     ],
+     "direction": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "connector": "bnc-socket",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p2",
+   "number": "2",
+   "name": "CH2",
+   "displayName": {
+    "tr": "CH2",
+    "en": "CH2"
+   },
+   "electricalType": "analog-in",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_001_2",
+     "position": [
+      97.89,
+      21.8,
+      73.14
+     ],
+     "direction": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "connector": "bnc-socket",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p3",
+   "number": "3",
+   "name": "EXT_TRIG",
+   "displayName": {
+    "tr": "EXT_TRIG",
+    "en": "EXT_TRIG"
+   },
+   "electricalType": "analog-in",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_002_3",
+     "position": [
+      132.6953,
+      21.8,
+      73.14
+     ],
+     "direction": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "connector": "bnc-socket",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [],
+      "lengthMm": null
+     }
+    }
+   ]
+  }
+ ],
+ "internalConnections": [],
+ "electrical": {
+  "parameters": [
+   {
+    "id": "bandwidth_scope",
+    "name": {
+     "tr": "Analog bant genişliği",
+     "en": "Analog bandwidth"
+    },
+    "unit": "Hz",
+    "unitSymbol": "Hz",
+    "valueType": "number",
+    "default": 50000000.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": null
+   },
+   {
+    "id": "sample_rate",
+    "name": {
+     "tr": "Örnekleme hızı",
+     "en": "Sample rate"
+    },
+    "unit": "Sa/s",
+    "unitSymbol": "Sa/s",
+    "valueType": "number",
+    "default": 1000000000.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": null
+   },
+   {
+    "id": "channels",
+    "name": {
+     "tr": "Kanal sayısı",
+     "en": "Channels"
+    },
+    "unit": null,
+    "unitSymbol": "",
+    "valueType": "number",
+    "default": 2.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": null
+   },
+   {
+    "id": "memory_depth",
+    "name": {
+     "tr": "Bellek derinliği",
+     "en": "Memory depth"
+    },
+    "unit": "pts",
+    "unitSymbol": "pts",
+    "valueType": "number",
+    "default": 2500.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": null
+   },
+   {
+    "id": "v_in_max",
+    "name": {
+     "tr": "En yüksek giriş gerilimi",
+     "en": "Maximum input voltage"
+    },
+    "unit": "V",
+    "unitSymbol": "V",
+    "valueType": "number",
+    "default": 300.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": "RMS, CAT II"
+   }
+  ],
+  "simulation": {
+   "modelRef": null,
+   "deviceHint": null,
+   "status": "not-available"
+  }
+ },
+ "schematic": {
+  "symbolRef": null,
+  "status": "generated-block"
+ },
+ "pcb": {
+  "footprintRef": "pinheader_1x03",
+  "kicadEquivalent": null,
+  "packageName": "Bench instrument 326.3x158x124.2 mm (WxHxD)",
+  "footprintVerified": false,
+  "status": "available"
+ },
+ "assets": {
+  "model": "models/ntc.lab.tbs1052b.glb",
+  "thumbnail": "thumbnails/ntc.lab.tbs1052b.webp",
+  "metadata": "metadata/ntc.lab.tbs1052b.json",
+  "blendSource": ""
+ },
+ "materials": [
+  "rubber_black",
+  "instrument_grey",
+  "plastic_black",
+  "screen_blue",
+  "plastic_dark",
+  "marking",
+  "plastic_grey",
+  "nickel",
+  "plastic_white",
+  "pin_gold"
+ ],
+ "dynamicMaterials": [],
+ "interactiveParts": [],
+ "attachPoints": [],
+ "extensions": {
+  "source": {
+   "package": "notreda-labs-yeni-bilesenler-0.1.0-20261203",
+   "libraryVersion": "0.1.0",
+   "category": "lab_instrument",
+   "subcategory": "oscilloscope",
+   "family": "TBS1052B",
+   "geometryId": "ga634712ba10935ea",
+   "template": "instrument",
+   "technicalVerification": "pending_review"
+  },
+  "marking": [
+   "TBS1052B"
+  ]
+ },
+ "modelStats": {
+  "triangles": 1210,
+  "vertices": 1536,
+  "meshes": 1,
+  "nodes": 4,
+  "instancedNodes": 0,
+  "materials": 10,
+  "textures": 0,
+  "glbBytes": 52984,
+  "generationSeconds": 0,
+  "exportSeconds": 0,
+  "thumbnailSeconds": 0,
+  "usesGpuInstancing": false,
+  "glbDrawCalls": 10
+ },
+ "capabilities": {
+  "visualModel": "available",
+  "physicalMetadata": "validated",
+  "electricalPins": "requires-validation",
+  "simulationModel": "not-applicable",
+  "schematicSymbol": "not-available",
+  "pcbFootprint": "available"
+ },
+ "validation": {
+  "status": "validated",
+  "pinMappingSource": "requires-validation",
+  "checks": {
+   "sourceGeometryValidation": {
+    "ok": true,
+    "detail": "automatic geometry validation of the source package"
+   },
+   "anchorPositions": {
+    "ok": true,
+    "detail": "every pin anchor of the GLB within 0.02 mm of the metadata position"
+   },
+   "glbContainer": {
+    "ok": true
+   },
+   "noTextures": {
+    "ok": true
+   }
+  },
+  "validatedAt": "2026-12-02T23:42:57Z",
+  "validatorVersion": "import_expansion 1.0.0"
+ },
+ "notes": {
+  "tr": [
+   "Teknik veriler (pin adları, anma değerleri, ölçüler) atıf yapılan belgelere dayanılarak derlenmiştir; üretici belgesiyle karşılaştırılarak doğrulanmamıştır."
+  ]
+ },
+ "references": [
+  {
+   "title": "TBS1000B and TBS1000B-EDU Series Oscilloscopes Datasheet",
+   "publisher": "Tektronix",
+   "url": null,
+   "document": null,
+   "usedFor": [
+    "pinout",
+    "ratings",
+    "package"
+   ],
+   "verification": "engineering-knowledge",
+   "accessed": "",
+   "redistributed": false
+  }
+ ],
+ "provenance": {
+  "geometry": "Bu proje için üretilmiş özgün parametrik model (şablon: instrument)",
+  "data": "Belirtilen üretici belgeleri ve standartlardan yapay zekâ destekli derleme",
+  "authoring": "ai_assisted",
+  "generator": "notreda_gen",
+  "sourcePackage": "notreda-labs-yeni-bilesenler-0.1.0-20261203",
+  "license": {
+   "model_3d": "Özgün geometri; üçüncü taraf CAD verisi kullanılmamıştır. Hak sahibi: proje sahibi.",
+   "metadata": "Olgusal teknik veriler; atıf yapılan belgeler yayıncılarına aittir.",
+   "generator": "GPL-3.0-or-later (Blender bpy betikleri)",
+   "trademarks": "Üretici adları ve parça numaraları yalnızca tanımlama amacıyla kullanılır."
+  },
+  "thirdPartyAssets": []
+ }
+}

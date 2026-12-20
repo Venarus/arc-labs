@@ -1,0 +1,410 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "ntc.dsc.irlr8726.dpak",
+ "typeNumber": 2034,
+ "category": "discrete",
+ "classification": {
+  "contractCategory": "transistors",
+  "group": {
+   "id": "mosfets",
+   "names": {
+    "tr": "MOSFET'ler",
+    "en": "MOSFETs"
+   }
+  }
+ },
+ "names": {
+  "tr": "IRLR8726 N-kanal lojik seviye güç MOSFET'i",
+  "en": "IRLR8726 N-channel logic-level power MOSFET"
+ },
+ "description": {
+  "tr": "IRLR8726 N-kanal lojik seviye güç MOSFET'i. Kılıf/yapı: DPAK (TO-252) yüzey montaj güç kılıfı, 2 bacak + sekme. Başlıca değerler: Savak-kaynak gerilimi VDS 30 V; Savak akımı ID 86 A; İletim direnci RDS(on) 5,8 mΩ (VGS = 10 V); Geçit-kaynak gerilimi (en çok) 16 V.",
+  "en": "IRLR8726 N-channel logic-level power MOSFET. Package: DPAK. Key values: Drain-source voltage VDS 30 V; Drain current ID 86 A; On-resistance RDS(on) 5,8 mΩ; Gate-source voltage (max) 16 V."
+ },
+ "keywords": [
+  "irlr8726",
+  "dpak",
+  "infineon technologies",
+  "mosfet",
+  "mosfet'ler"
+ ],
+ "referenceDesignatorPrefix": "Q",
+ "variant": {
+  "package": "DPAK",
+  "manufacturer": "Infineon Technologies",
+  "partNumber": "IRLR8726"
+ },
+ "mounting": {
+  "type": "smd",
+  "breadboardCompatible": false,
+  "pinPitchMm": null,
+  "rowSpacingMm": null,
+  "placement": {
+   "hosts": [
+    "pcb"
+   ],
+   "snap": "none",
+   "rotationStepDeg": 90,
+   "straddlesCentreChannel": false,
+   "insertion": "downward-plugs",
+   "notesTr": null
+  }
+ },
+ "physical": {
+  "units": "mm",
+  "frame": "right-handed, +Y up, seating plane Y = 0",
+  "boundingBox": {
+   "min": [
+    -4.95,
+    0.0,
+    -3.3
+   ],
+   "max": [
+    4.95,
+    2.32,
+    3.3
+   ]
+  },
+  "size": {
+   "x": 9.9,
+   "y": 2.32,
+   "z": 6.6
+  },
+  "nominalBody": {
+   "length": 6.1,
+   "width": 6.6,
+   "height": 2.3
+  },
+  "dimensionSource": "nominal değerler; kaynak: JEDEC TO-252AA (DPAK)",
+  "dimensionVerification": "nominal-generic"
+ },
+ "pins": [
+  {
+   "id": "p1",
+   "number": "1",
+   "name": "G",
+   "displayName": {
+    "tr": "G",
+    "en": "G"
+   },
+   "electricalType": "passive",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_000_1",
+     "position": [
+      -4.4,
+      0.0,
+      -2.28
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "smd-pad",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [
+       1.174,
+       0.76
+      ],
+      "lengthMm": null
+     }
+    }
+   ],
+   "noteTr": "Geçit (gate)"
+  },
+  {
+   "id": "p2",
+   "number": "2",
+   "name": "D",
+   "displayName": {
+    "tr": "D",
+    "en": "D"
+   },
+   "electricalType": "passive",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_002_2",
+     "position": [
+      1.8575,
+      0.0,
+      0.0
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "smd-pad",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [
+       6.185,
+       5.3
+      ],
+      "lengthMm": null
+     }
+    }
+   ],
+   "noteTr": "Savak (drain)"
+  },
+  {
+   "id": "p3",
+   "number": "3",
+   "name": "S",
+   "displayName": {
+    "tr": "S",
+    "en": "S"
+   },
+   "electricalType": "passive",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_001_3",
+     "position": [
+      -4.4,
+      0.0,
+      2.28
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "smd-pad",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [
+       1.174,
+       0.76
+      ],
+      "lengthMm": null
+     }
+    }
+   ],
+   "noteTr": "Kaynak (source)"
+  }
+ ],
+ "internalConnections": [],
+ "electrical": {
+  "parameters": [
+   {
+    "id": "vds",
+    "name": {
+     "tr": "Savak-kaynak gerilimi VDS",
+     "en": "Drain-source voltage VDS"
+    },
+    "unit": "V",
+    "unitSymbol": "V",
+    "valueType": "number",
+    "default": 30.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": null
+   },
+   {
+    "id": "id_max",
+    "name": {
+     "tr": "Savak akımı ID",
+     "en": "Drain current ID"
+    },
+    "unit": "A",
+    "unitSymbol": "A",
+    "valueType": "number",
+    "default": 86.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": null
+   },
+   {
+    "id": "rds_on",
+    "name": {
+     "tr": "İletim direnci RDS(on)",
+     "en": "On-resistance RDS(on)"
+    },
+    "unit": "ohm",
+    "unitSymbol": "Ω",
+    "valueType": "number",
+    "default": 0.0058,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "rating",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": "VGS = 10 V"
+   },
+   {
+    "id": "vgs_max",
+    "name": {
+     "tr": "Geçit-kaynak gerilimi (en çok)",
+     "en": "Gate-source voltage (max)"
+    },
+    "unit": "V",
+    "unitSymbol": "V",
+    "valueType": "number",
+    "default": 16.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": null
+   }
+  ],
+  "simulation": {
+   "modelRef": null,
+   "deviceHint": "mosfet_n",
+   "status": "not-available"
+  }
+ },
+ "schematic": {
+  "symbolRef": "mosfet_n",
+  "status": "available"
+ },
+ "pcb": {
+  "footprintRef": "ntc.fp.dpak.ba318e43",
+  "kicadEquivalent": null,
+  "packageName": "DPAK",
+  "footprintVerified": false,
+  "status": "available"
+ },
+ "assets": {
+  "model": "models/ntc.dsc.irlr8726.dpak.glb",
+  "thumbnail": "thumbnails/ntc.dsc.irlr8726.dpak.webp",
+  "metadata": "metadata/ntc.dsc.irlr8726.dpak.json",
+  "blendSource": ""
+ },
+ "materials": [
+  "pin_tin",
+  "epoxy_black",
+  "marking"
+ ],
+ "dynamicMaterials": [],
+ "interactiveParts": [],
+ "attachPoints": [],
+ "extensions": {
+  "source": {
+   "package": "notreda-labs-yeni-bilesenler-0.1.0-20261203",
+   "libraryVersion": "0.1.0",
+   "category": "discrete",
+   "subcategory": "mosfet",
+   "family": "IRLR8726",
+   "geometryId": "g95bb30720f00ff7b",
+   "template": "dpak",
+   "technicalVerification": "pending_review"
+  },
+  "deviceType": {
+   "class": "mosfet",
+   "channel": "N",
+   "logic_level": true
+  },
+  "marking": [
+   "IRLR8726"
+  ]
+ },
+ "modelStats": {
+  "triangles": 230,
+  "vertices": 320,
+  "meshes": 1,
+  "nodes": 4,
+  "instancedNodes": 0,
+  "materials": 3,
+  "textures": 0,
+  "glbBytes": 12536,
+  "generationSeconds": 0,
+  "exportSeconds": 0,
+  "thumbnailSeconds": 0,
+  "usesGpuInstancing": false,
+  "glbDrawCalls": 3
+ },
+ "capabilities": {
+  "visualModel": "available",
+  "physicalMetadata": "validated",
+  "electricalPins": "requires-validation",
+  "simulationModel": "not-applicable",
+  "schematicSymbol": "available",
+  "pcbFootprint": "available"
+ },
+ "validation": {
+  "status": "validated",
+  "pinMappingSource": "requires-validation",
+  "checks": {
+   "sourceGeometryValidation": {
+    "ok": true,
+    "detail": "automatic geometry validation of the source package"
+   },
+   "anchorPositions": {
+    "ok": true,
+    "detail": "every pin anchor of the GLB within 0.02 mm of the metadata position"
+   },
+   "glbContainer": {
+    "ok": true
+   },
+   "noTextures": {
+    "ok": true
+   }
+  },
+  "validatedAt": "2026-12-02T23:42:08Z",
+  "validatorVersion": "import_expansion 1.0.0"
+ },
+ "notes": {
+  "tr": [
+   "Teknik veriler (pin adları, anma değerleri, ölçüler) atıf yapılan belgelere dayanılarak derlenmiştir; üretici belgesiyle karşılaştırılarak doğrulanmamıştır."
+  ]
+ },
+ "references": [
+  {
+   "title": "IRLR8726 data sheet",
+   "publisher": "Infineon Technologies",
+   "url": null,
+   "document": null,
+   "usedFor": [
+    "pinout",
+    "ratings",
+    "package"
+   ],
+   "verification": "engineering-knowledge",
+   "accessed": "",
+   "redistributed": false
+  },
+  {
+   "title": "JEDEC TO-252AA",
+   "publisher": "JEDEC",
+   "url": null,
+   "document": "JEDEC TO-252AA",
+   "usedFor": [
+    "package"
+   ],
+   "verification": "engineering-knowledge",
+   "accessed": "",
+   "redistributed": false
+  }
+ ],
+ "provenance": {
+  "geometry": "Bu proje için üretilmiş özgün parametrik model (şablon: dpak)",
+  "data": "Belirtilen üretici belgeleri ve standartlardan yapay zekâ destekli derleme",
+  "authoring": "ai_assisted",
+  "generator": "notreda_gen",
+  "sourcePackage": "notreda-labs-yeni-bilesenler-0.1.0-20261203",
+  "license": {
+   "model_3d": "Özgün geometri; üçüncü taraf CAD verisi kullanılmamıştır. Hak sahibi: proje sahibi.",
+   "metadata": "Olgusal teknik veriler; atıf yapılan belgeler yayıncılarına aittir.",
+   "generator": "GPL-3.0-or-later (Blender bpy betikleri)",
+   "trademarks": "Üretici adları ve parça numaraları yalnızca tanımlama amacıyla kullanılır."
+  },
+  "thirdPartyAssets": []
+ }
+}

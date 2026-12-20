@@ -1,0 +1,86 @@
+{
+  "id": "crystal",
+  "componentDefinitionId": "crystal",
+  "name": {
+    "tr": "Kristal",
+    "en": "Crystal"
+  },
+  "category": "passive",
+  "referencePrefix": "Y",
+  "units": [
+    {
+      "name": "",
+      "graphics": [
+        {
+          "type": "rect",
+          "x": -1,
+          "y": -3,
+          "width": 2,
+          "height": 6,
+          "fill": "body"
+        },
+        {
+          "type": "line",
+          "x1": -2,
+          "y1": -2.2,
+          "x2": -2,
+          "y2": 2.2
+        },
+        {
+          "type": "line",
+          "x1": 2,
+          "y1": -2.2,
+          "x2": 2,
+          "y2": 2.2
+        }
+      ],
+      "pins": [
+        {
+          "id": "1",
+          "name": "1",
+          "number": "1",
+          "x": -5,
+          "y": 0,
+          "side": "left",
+          "length": 3,
+          "electricalType": "passive",
+          "hideName": true
+        },
+        {
+          "id": "2",
+          "name": "2",
+          "number": "2",
+          "x": 5,
+          "y": 0,
+          "side": "right",
+          "length": 3,
+          "electricalType": "passive",
+          "hideName": true
+        }
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "id": "frequency",
+      "name": {
+        "tr": "Frekans",
+        "en": "Frequency"
+      },
+      "type": "number",
+      "unit": "Hz",
+      "default": 16000000,
+      "min": 0
+    }
+  ],
+  "defaultValue": "16MHz",
+  "keywords": [
+    "kristal",
+    "osilatör",
+    "crystal"
+  ],
+  "verification": {
+    "status": "generic",
+    "sources": []
+  }
+}

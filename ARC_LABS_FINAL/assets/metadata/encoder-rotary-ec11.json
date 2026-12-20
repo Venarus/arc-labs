@@ -1,0 +1,549 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "encoder-rotary-ec11",
+ "typeNumber": 85,
+ "category": "switch-relay",
+ "names": {
+  "tr": "Döner Kodlayıcı (Enkoder, Butonlu)",
+  "en": "Rotary Encoder (with Push Switch)"
+ },
+ "description": {
+  "tr": "Mekanik artımlı döner kodlayıcı, mile basılarak çalışan butonlu. Bir yanda A, C (ortak), B uçları; karşı yanda iki buton ucu bulunur. Tur başına 24 kademe; gövde 12,5 × 13,4 × 6,5 mm, mil boyu 15 mm."
+ },
+ "keywords": [
+  "enkoder",
+  "encoder",
+  "döner",
+  "kodlayıcı",
+  "rotary"
+ ],
+ "referenceDesignatorPrefix": "SW",
+ "variant": {
+  "manufacturer": "Bourns",
+  "partNumber": "PEC11R-4215F-S0024",
+  "package": "PEC11R-4xxxF-Sxxxx, dikey THT"
+ },
+ "mounting": {
+  "type": "tht",
+  "breadboardCompatible": false,
+  "pinPitchMm": 2.5,
+  "rowSpacingMm": 14.5,
+  "placement": {
+   "hosts": [
+    "pcb",
+    "panel"
+   ],
+   "snap": "free",
+   "rotationStepDeg": 90,
+   "straddlesCentreChannel": false,
+   "notesTr": "Uç aralığı 2,5 mm ve montaj tırnakları nedeniyle breadboard'a doğrudan oturmaz."
+  }
+ },
+ "physical": {
+  "units": "mm",
+  "frame": "right-handed, +Y up, seating plane Y = 0",
+  "boundingBox": {
+   "min": [
+    -6.8,
+    -3.5,
+    -7.7
+   ],
+   "max": [
+    6.8,
+    21.5,
+    7.7
+   ]
+  },
+  "size": {
+   "x": 13.6,
+   "y": 25.0,
+   "z": 15.4
+  },
+  "nominalBody": {
+   "width": 12.5,
+   "depth": 13.4,
+   "height": 6.5,
+   "shaftDiameter": 6.0,
+   "shaftLength": 15.0,
+   "terminalRowSpacing": 14.5,
+   "encoderRowFromAxis": 7.5,
+   "switchRowFromAxis": 7.0,
+   "lugSpacing": 13.2
+  },
+  "dimensionSource": "manufacturer-datasheet",
+  "dimensionVerification": "datasheet-read"
+ },
+ "pins": [
+  {
+   "id": "a",
+   "number": "A",
+   "name": "A",
+   "electricalType": "passive",
+   "displayName": {
+    "tr": "A kanalı",
+    "en": "Channel A"
+   },
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "CP__a__main",
+     "position": [
+      -2.5,
+      0.0,
+      7.25
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "tht-lead",
+     "contact": {
+      "shape": "flat",
+      "sizeMm": [
+       0.8,
+       0.3
+      ],
+      "lengthMm": 3.5
+     }
+    }
+   ]
+  },
+  {
+   "id": "c",
+   "number": "C",
+   "name": "C",
+   "electricalType": "passive",
+   "displayName": {
+    "tr": "Ortak uç (C)",
+    "en": "Common (C)"
+   },
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "CP__c__main",
+     "position": [
+      0.0,
+      0.0,
+      7.25
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "tht-lead",
+     "contact": {
+      "shape": "flat",
+      "sizeMm": [
+       0.8,
+       0.3
+      ],
+      "lengthMm": 3.5
+     }
+    }
+   ]
+  },
+  {
+   "id": "b",
+   "number": "B",
+   "name": "B",
+   "electricalType": "passive",
+   "displayName": {
+    "tr": "B kanalı",
+    "en": "Channel B"
+   },
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "CP__b__main",
+     "position": [
+      2.5,
+      0.0,
+      7.25
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "tht-lead",
+     "contact": {
+      "shape": "flat",
+      "sizeMm": [
+       0.8,
+       0.3
+      ],
+      "lengthMm": 3.5
+     }
+    }
+   ]
+  },
+  {
+   "id": "s1",
+   "number": "1",
+   "name": "S1",
+   "electricalType": "passive",
+   "displayName": {
+    "tr": "Buton ucu 1",
+    "en": "Switch terminal 1"
+   },
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "CP__s1__main",
+     "position": [
+      -2.5,
+      0.0,
+      -7.25
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "tht-lead",
+     "contact": {
+      "shape": "flat",
+      "sizeMm": [
+       0.8,
+       0.3
+      ],
+      "lengthMm": 3.5
+     }
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "number": "2",
+   "name": "S2",
+   "electricalType": "passive",
+   "displayName": {
+    "tr": "Buton ucu 2",
+    "en": "Switch terminal 2"
+   },
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "CP__s2__main",
+     "position": [
+      2.5,
+      0.0,
+      -7.25
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "tht-lead",
+     "contact": {
+      "shape": "flat",
+      "sizeMm": [
+       0.8,
+       0.3
+      ],
+      "lengthMm": 3.5
+     }
+    }
+   ]
+  }
+ ],
+ "internalConnections": [],
+ "electrical": {
+  "parameters": [
+   {
+    "id": "angle",
+    "name": {
+     "tr": "Mil açısı",
+     "en": "Shaft angle"
+    },
+    "unit": "deg",
+    "unitSymbol": "°",
+    "valueType": "number",
+    "default": 0.0,
+    "min": 0.0,
+    "max": 360.0,
+    "options": null,
+    "kind": "configurable",
+    "source": "generic-default",
+    "editable": true,
+    "noteTr": null
+   },
+   {
+    "id": "pressed",
+    "name": {
+     "tr": "Mile basılı",
+     "en": "Shaft pressed"
+    },
+    "unit": null,
+    "unitSymbol": "",
+    "valueType": "boolean",
+    "default": false,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "configurable",
+    "source": "generic-default",
+    "editable": true,
+    "noteTr": null
+   },
+   {
+    "id": "pulsesPerRevolution",
+    "name": {
+     "tr": "Tur başına darbe",
+     "en": "Pulses per revolution"
+    },
+    "unit": "count",
+    "unitSymbol": "",
+    "valueType": "number",
+    "default": 24,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "manufacturer-spec",
+    "editable": false,
+    "noteTr": null
+   },
+   {
+    "id": "detents",
+    "name": {
+     "tr": "Tur başına kademe",
+     "en": "Detents per revolution"
+    },
+    "unit": "count",
+    "unitSymbol": "",
+    "valueType": "number",
+    "default": 24,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "manufacturer-spec",
+    "editable": false,
+    "noteTr": null
+   },
+   {
+    "id": "maxCurrent",
+    "name": {
+     "tr": "Azami kontak akımı",
+     "en": "Maximum contact current"
+    },
+    "unit": "A",
+    "unitSymbol": "A",
+    "valueType": "number",
+    "default": 0.01,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "rating",
+    "source": "manufacturer-spec",
+    "editable": false,
+    "noteTr": null
+   }
+  ],
+  "simulation": {
+   "modelRef": "notreda.sim.encoder-quadrature-switch",
+   "deviceHint": null,
+   "status": "reference-only"
+  }
+ },
+ "schematic": {
+  "symbolRef": "notreda.sym.rotary-encoder-switch",
+  "status": "reference-only"
+ },
+ "pcb": {
+  "footprintRef": "notreda.fp.RotaryEncoder_Alps_EC11E-Switch_Vertical_H20mm",
+  "kicadEquivalent": "Rotary_Encoder:RotaryEncoder_Alps_EC11E-Switch_Vertical_H20mm",
+  "packageName": "PEC11R-4xxxF-Sxxxx, dikey THT",
+  "footprintVerified": false,
+  "status": "reference-only"
+ },
+ "assets": {
+  "model": "assets/models/encoder-rotary-ec11.glb",
+  "thumbnail": "assets/thumbnails/encoder-rotary-ec11.png",
+  "metadata": "assets/metadata/encoder-rotary-ec11.json",
+  "blendSource": "blender/source/encoder-rotary-ec11.blend"
+ },
+ "materials": [
+  "NL_metal_aluminium",
+  "NL_metal_steel",
+  "NL_metal_tin",
+  "NL_plastic_black"
+ ],
+ "dynamicMaterials": [],
+ "interactiveParts": [
+  {
+   "node": "PART__shaft",
+   "kind": "rotary-continuous",
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "pivot": [
+    0.0,
+    11.5,
+    -0.25
+   ],
+   "limits": [
+    0.0,
+    360.0
+   ],
+   "parameter": "angle",
+   "noteTr": "Sürekli döner; tur başına 24 kademe/24 darbe (varsayılan)."
+  },
+  {
+   "node": "PART__shaft",
+   "kind": "push",
+   "axis": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "pivot": [
+    0.0,
+    11.5,
+    -0.25
+   ],
+   "limits": [
+    0.0,
+    0.5
+   ],
+   "parameter": "pressed",
+   "noteTr": "Mile basıldığında S1-S2 kontağı kapanır."
+  }
+ ],
+ "attachPoints": [],
+ "extensions": {},
+ "modelStats": {
+  "triangles": 336,
+  "vertices": 304,
+  "meshes": 2,
+  "nodes": 8,
+  "instancedNodes": 0,
+  "materials": 4,
+  "textures": 0,
+  "glbBytes": 18420,
+  "generationSeconds": 0.211,
+  "exportSeconds": 0.0551,
+  "thumbnailSeconds": 2.1486,
+  "usesGpuInstancing": false,
+  "glbVertices": 480,
+  "glbDrawCalls": 4,
+  "worstAnchorDistanceMm": 0.15
+ },
+ "capabilities": {
+  "visualModel": "available",
+  "physicalMetadata": "validated",
+  "electricalPins": "validated",
+  "simulationModel": "reference-only",
+  "schematicSymbol": "reference-only",
+  "pcbFootprint": "reference-only"
+ },
+ "validation": {
+  "status": "validated",
+  "pinMappingSource": "datasheet-read",
+  "checks": {
+   "requiredFields": {
+    "ok": true
+   },
+   "schemaVersion": {
+    "ok": true
+   },
+   "assetPathsPortable": {
+    "ok": true
+   },
+   "assetFilesExist": {
+    "ok": true
+   },
+   "thumbnail": {
+    "ok": true
+   },
+   "thumbnailMetadataFree": {
+    "ok": true
+   },
+   "blendSource": {
+    "ok": true
+   },
+   "pinDefinitions": {
+    "ok": true
+   },
+   "internalConnections": {
+    "ok": true
+   },
+   "electricalParameters": {
+    "ok": true
+   },
+   "materialsKnown": {
+    "ok": true
+   },
+   "glbContainer": {
+    "ok": true
+   },
+   "rootNode": {
+    "ok": true,
+    "detail": "scene roots: ['NL_ROOT__encoder-rotary-ec11']"
+   },
+   "noTextures": {
+    "ok": true
+   },
+   "materialsMatch": {
+    "ok": true
+   },
+   "triangleCount": {
+    "ok": true
+   },
+   "unitScaleMetres": {
+    "ok": true,
+    "detail": "largest dimension 25.000 mm"
+   },
+   "boundingBox": {
+    "ok": true
+   },
+   "anchorPositions": {
+    "ok": true
+   },
+   "interactiveAndAttachNodes": {
+    "ok": true
+   },
+   "anchorGeometry": {
+    "ok": true
+   }
+  },
+  "validatedAt": "2026-12-10T06:24:15Z",
+  "validatorVersion": "1.0.0"
+ },
+ "notes": {
+  "tr": [
+   "Uç yerleşimi Bourns çiziminden okunmuştur: mil tarafından bakışta bir kenarda soldan A, C (ortak), B (A–B arası 5,0 mm); karşı kenarda 1 ve 2 numaralı buton uçları (1, A'nın karşısındadır). Kodlayıcı sırası mil ekseninden 7,5 mm, buton sırası 7,0 mm uzaktadır."
+  ]
+ },
+ "references": [
+  {
+   "title": "PEC11R series - 12 mm incremental encoder",
+   "publisher": "Bourns",
+   "url": "https://www.bourns.com/docs/product-datasheets/PEC11R.pdf",
+   "document": null,
+   "usedFor": [
+    "pinout",
+    "dimensions",
+    "ratings"
+   ],
+   "verification": "datasheet-read",
+   "accessed": "2026-12-02",
+   "redistributed": false
+  }
+ ],
+ "provenance": {
+  "geometry": "original-procedural",
+  "generator": "nlgen 1.0.0",
+  "template": "electromech.rotary_encoder",
+  "blenderVersion": "5.3.0",
+  "generatedAt": "2026-12-02T13:15:45Z",
+  "thirdPartyAssets": [],
+  "license": "unassigned - pending NOTREDA Labs licensing decision"
+ }
+}

@@ -1,0 +1,74 @@
+{
+  "id": "gate_not",
+  "componentDefinitionId": "gate_not",
+  "name": {
+    "tr": "DEĞİL Kapısı (İdeal)",
+    "en": "NOT Gate (Ideal)"
+  },
+  "category": "logic",
+  "referencePrefix": "G",
+  "units": [
+    {
+      "name": "",
+      "graphics": [
+        {
+          "type": "polyline",
+          "points": [
+            -5,
+            -5,
+            -5,
+            5,
+            5,
+            0
+          ],
+          "closed": true,
+          "fill": "body"
+        },
+        {
+          "type": "circle",
+          "cx": 6,
+          "cy": 0,
+          "r": 1,
+          "fill": "body"
+        }
+      ],
+      "pins": [
+        {
+          "id": "A",
+          "name": "A",
+          "number": "1",
+          "x": -10,
+          "y": 0,
+          "side": "left",
+          "length": 5,
+          "electricalType": "input",
+          "hideName": true
+        },
+        {
+          "id": "Y",
+          "name": "Y",
+          "number": "2",
+          "x": 10,
+          "y": 0,
+          "side": "right",
+          "length": 3,
+          "electricalType": "output",
+          "hideName": true
+        }
+      ]
+    }
+  ],
+  "parameters": [],
+  "defaultValue": "NOT",
+  "keywords": [
+    "lojik",
+    "kapı",
+    "ideal",
+    "not"
+  ],
+  "verification": {
+    "status": "generic",
+    "sources": [],
+    "note": "Ideal simulation gate without a physical package."
+  }
+}

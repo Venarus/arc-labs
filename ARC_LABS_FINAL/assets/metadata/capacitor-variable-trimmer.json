@@ -1,0 +1,394 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "capacitor-variable-trimmer",
+ "typeNumber": 11,
+ "category": "passive",
+ "names": {
+  "tr": "Ayarlı Kondansatör (Trimer)",
+  "en": "Variable Capacitor (Trimmer)"
+ },
+ "description": {
+  "tr": "6 mm seramik trimer kondansatör. Üstteki yarıklı rotor yarım turda kapasiteyi en küçükten en büyüğe değiştirir; bacak aralığı 5 mm."
+ },
+ "keywords": [
+  "trimer",
+  "varyabl",
+  "ayarlı kondansatör",
+  "variable capacitor"
+ ],
+ "referenceDesignatorPrefix": "C",
+ "variant": {
+  "manufacturer": "generic",
+  "partNumber": "6 mm seramik trimer, 5–30 pF",
+  "package": "Trimmer D6mm P5.0mm"
+ },
+ "mounting": {
+  "type": "tht",
+  "breadboardCompatible": true,
+  "pinPitchMm": 5.0,
+  "rowSpacingMm": null,
+  "placement": {
+   "hosts": [
+    "breadboard",
+    "pcb"
+   ],
+   "snap": "breadboard-grid",
+   "rotationStepDeg": 90,
+   "straddlesCentreChannel": false,
+   "notesTr": "Bacaklar 2,54 mm ızgaraya oturur; breadboard'da iki ucu farklı şeritlere gelmelidir."
+  }
+ },
+ "physical": {
+  "units": "mm",
+  "frame": "right-handed, +Y up, seating plane Y = 0",
+  "boundingBox": {
+   "min": [
+    -3.1,
+    -5.0,
+    -2.9544
+   ],
+   "max": [
+    3.1,
+    4.63,
+    2.9544
+   ]
+  },
+  "size": {
+   "x": 6.2,
+   "y": 9.63,
+   "z": 5.9088
+  },
+  "nominalBody": {
+   "diameter": 6.0,
+   "height": 4.6,
+   "leadPitch": 5.0
+  },
+  "dimensionSource": "generic-nominal",
+  "dimensionVerification": "nominal-generic"
+ },
+ "pins": [
+  {
+   "id": "1",
+   "number": "1",
+   "name": "Stator",
+   "electricalType": "passive",
+   "displayName": {
+    "tr": "Stator ucu",
+    "en": "Stator"
+   },
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "CP__1__main",
+     "position": [
+      -2.5,
+      0.0,
+      0.0
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "tht-lead",
+     "contact": {
+      "shape": "square",
+      "sizeMm": [
+       0.7
+      ],
+      "lengthMm": 5.0
+     }
+    }
+   ]
+  },
+  {
+   "id": "2",
+   "number": "2",
+   "name": "Rotor",
+   "electricalType": "passive",
+   "displayName": {
+    "tr": "Rotor ucu",
+    "en": "Rotor"
+   },
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "CP__2__main",
+     "position": [
+      2.5,
+      0.0,
+      0.0
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "tht-lead",
+     "contact": {
+      "shape": "square",
+      "sizeMm": [
+       0.7
+      ],
+      "lengthMm": 5.0
+     }
+    }
+   ]
+  }
+ ],
+ "internalConnections": [],
+ "electrical": {
+  "parameters": [
+   {
+    "id": "capacitance",
+    "name": {
+     "tr": "Kapasite",
+     "en": "Capacitance"
+    },
+    "unit": "F",
+    "unitSymbol": "F",
+    "valueType": "number",
+    "default": 1.5e-11,
+    "min": 5e-12,
+    "max": 3e-11,
+    "options": null,
+    "kind": "configurable",
+    "source": "generic-default",
+    "editable": true,
+    "noteTr": null
+   },
+   {
+    "id": "capacitanceMin",
+    "name": {
+     "tr": "En küçük kapasite",
+     "en": "Minimum capacitance"
+    },
+    "unit": "F",
+    "unitSymbol": "F",
+    "valueType": "number",
+    "default": 5e-12,
+    "min": 1e-12,
+    "max": 1e-10,
+    "options": null,
+    "kind": "configurable",
+    "source": "generic-default",
+    "editable": true,
+    "noteTr": null
+   },
+   {
+    "id": "capacitanceMax",
+    "name": {
+     "tr": "En büyük kapasite",
+     "en": "Maximum capacitance"
+    },
+    "unit": "F",
+    "unitSymbol": "F",
+    "valueType": "number",
+    "default": 3e-11,
+    "min": 2e-12,
+    "max": 2e-10,
+    "options": null,
+    "kind": "configurable",
+    "source": "generic-default",
+    "editable": true,
+    "noteTr": null
+   },
+   {
+    "id": "ratedVoltage",
+    "name": {
+     "tr": "Anma gerilimi",
+     "en": "Rated voltage"
+    },
+    "unit": "V",
+    "unitSymbol": "V",
+    "valueType": "number",
+    "default": 100.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "rating",
+    "source": "generic-default",
+    "editable": false,
+    "noteTr": null
+   }
+  ],
+  "simulation": {
+   "modelRef": "notreda.sim.capacitor-variable",
+   "deviceHint": null,
+   "status": "reference-only"
+  }
+ },
+ "schematic": {
+  "symbolRef": "notreda.sym.capacitor-variable",
+  "status": "reference-only"
+ },
+ "pcb": {
+  "footprintRef": "notreda.fp.C_Trimmer_D6.0mm_P5.00mm",
+  "kicadEquivalent": null,
+  "packageName": "Trimmer D6mm P5.0mm",
+  "footprintVerified": false,
+  "status": "reference-only"
+ },
+ "assets": {
+  "model": "assets/models/capacitor-variable-trimmer.glb",
+  "thumbnail": "assets/thumbnails/capacitor-variable-trimmer.png",
+  "metadata": "assets/metadata/capacitor-variable-trimmer.json",
+  "blendSource": "blender/source/capacitor-variable-trimmer.blend"
+ },
+ "materials": [
+  "NL_ceramic_white",
+  "NL_metal_brass",
+  "NL_metal_steel",
+  "NL_metal_tin",
+  "NL_rubber_black"
+ ],
+ "dynamicMaterials": [],
+ "interactiveParts": [
+  {
+   "node": "PART__rotor",
+   "kind": "rotary",
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "pivot": [
+    0.0,
+    2.6,
+    0.0
+   ],
+   "limits": [
+    0.0,
+    180.0
+   ],
+   "parameter": "capacitance",
+   "noteTr": "Rotor yarım turda minimumdan maksimum kapasiteye gider."
+  }
+ ],
+ "attachPoints": [],
+ "extensions": {},
+ "modelStats": {
+  "triangles": 230,
+  "vertices": 239,
+  "meshes": 2,
+  "nodes": 5,
+  "instancedNodes": 0,
+  "materials": 5,
+  "textures": 0,
+  "glbBytes": 13628,
+  "generationSeconds": 0.1426,
+  "exportSeconds": 0.0361,
+  "thumbnailSeconds": 2.3967,
+  "usesGpuInstancing": false,
+  "glbVertices": 303,
+  "glbDrawCalls": 5,
+  "worstAnchorDistanceMm": 0.35
+ },
+ "capabilities": {
+  "visualModel": "available",
+  "physicalMetadata": "validated",
+  "electricalPins": "validated",
+  "simulationModel": "reference-only",
+  "schematicSymbol": "reference-only",
+  "pcbFootprint": "reference-only"
+ },
+ "validation": {
+  "status": "validated",
+  "pinMappingSource": "by-construction",
+  "checks": {
+   "requiredFields": {
+    "ok": true
+   },
+   "schemaVersion": {
+    "ok": true
+   },
+   "assetPathsPortable": {
+    "ok": true
+   },
+   "assetFilesExist": {
+    "ok": true
+   },
+   "thumbnail": {
+    "ok": true
+   },
+   "thumbnailMetadataFree": {
+    "ok": true
+   },
+   "blendSource": {
+    "ok": true
+   },
+   "pinDefinitions": {
+    "ok": true
+   },
+   "internalConnections": {
+    "ok": true
+   },
+   "electricalParameters": {
+    "ok": true
+   },
+   "materialsKnown": {
+    "ok": true
+   },
+   "glbContainer": {
+    "ok": true
+   },
+   "rootNode": {
+    "ok": true,
+    "detail": "scene roots: ['NL_ROOT__capacitor-variable-trimmer']"
+   },
+   "noTextures": {
+    "ok": true
+   },
+   "materialsMatch": {
+    "ok": true
+   },
+   "triangleCount": {
+    "ok": true
+   },
+   "unitScaleMetres": {
+    "ok": true,
+    "detail": "largest dimension 9.630 mm"
+   },
+   "boundingBox": {
+    "ok": true
+   },
+   "anchorPositions": {
+    "ok": true
+   },
+   "interactiveAndAttachNodes": {
+    "ok": true
+   },
+   "anchorGeometry": {
+    "ok": true
+   }
+  },
+  "validatedAt": "2026-12-10T06:24:15Z",
+  "validatorVersion": "1.0.0"
+ },
+ "notes": {
+  "tr": []
+ },
+ "references": [
+  {
+   "title": "6 mm ceramic trimmer capacitor - generic outline",
+   "publisher": "generic",
+   "url": null,
+   "document": null,
+   "usedFor": [
+    "dimensions"
+   ],
+   "verification": "engineering-knowledge",
+   "accessed": "2026-12-02",
+   "redistributed": false
+  }
+ ],
+ "provenance": {
+  "geometry": "original-procedural",
+  "generator": "nlgen 1.0.0",
+  "template": "leaded.cap_trimmer",
+  "blenderVersion": "5.3.0",
+  "generatedAt": "2026-12-02T13:10:47Z",
+  "thirdPartyAssets": [],
+  "license": "unassigned - pending NOTREDA Labs licensing decision"
+ }
+}

@@ -1,0 +1,158 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "voltage-divider",
+  "title": "Gerilim bölücü",
+  "description": "10 V kaynak, R1 = 6,8 kΩ, R2 = 3,3 kΩ. Vçıkış = V·R2/(R1+R2).",
+  "category": "dc",
+  "project": {
+    "schemaVersion": "1.0.0",
+    "id": "ex-voltage-divider",
+    "name": "Gerilim bölücü",
+    "revision": 1,
+    "components": [
+      {
+        "id": "V1",
+        "definitionId": "dc-voltage-source",
+        "reference": "V1",
+        "parameters": {
+          "voltage": 10
+        }
+      },
+      {
+        "id": "R1",
+        "definitionId": "resistor",
+        "reference": "R1",
+        "parameters": {
+          "resistance": 6800
+        }
+      },
+      {
+        "id": "R2",
+        "definitionId": "resistor",
+        "reference": "R2",
+        "parameters": {
+          "resistance": 3300
+        }
+      },
+      {
+        "id": "GND",
+        "definitionId": "ground",
+        "reference": "GND",
+        "parameters": {}
+      }
+    ],
+    "nets": [
+      {
+        "id": "in",
+        "pins": [
+          {
+            "componentId": "V1",
+            "pinId": "pos"
+          },
+          {
+            "componentId": "R1",
+            "pinId": "a"
+          }
+        ]
+      },
+      {
+        "id": "out",
+        "pins": [
+          {
+            "componentId": "R1",
+            "pinId": "b"
+          },
+          {
+            "componentId": "R2",
+            "pinId": "a"
+          }
+        ]
+      },
+      {
+        "id": "gnd",
+        "pins": [
+          {
+            "componentId": "GND",
+            "pinId": "gnd"
+          },
+          {
+            "componentId": "V1",
+            "pinId": "neg"
+          },
+          {
+            "componentId": "R2",
+            "pinId": "b"
+          }
+        ],
+        "role": "ground"
+      }
+    ],
+    "wires": [],
+    "schematic": null,
+    "pcb": null,
+    "settings": {}
+  },
+  "request": {
+    "schemaVersion": "1.0.0",
+    "analysis": {
+      "type": "dc"
+    }
+  },
+  "expected": [
+    {
+      "name": "Çıkış gerilimi",
+      "unit": "V",
+      "value": 3.267326732673267,
+      "source": "V·R2/(R1+R2)",
+      "tolerance": 1e-9,
+      "toleranceKind": "relative"
+    },
+    {
+      "name": "Bölücü akımı",
+      "unit": "A",
+      "value": 0.0009900990099009901,
+      "source": "V/(R1+R2)",
+      "tolerance": 1e-9,
+      "toleranceKind": "relative"
+    }
+  ],
+  "actual": {
+    "status": "completed",
+    "analysis": "dc",
+    "simulationTime": 0,
+    "checks": [
+      {
+        "name": "Çıkış gerilimi",
+        "value": 3.2673267326732676,
+        "absoluteError": 4.440892098500626e-16,
+        "relativeError": 1.3591821271168584e-16,
+        "passed": true
+      },
+      {
+        "name": "Bölücü akımı",
+        "value": 0.00099009900990099,
+        "absoluteError": 2.168404344971009e-19,
+        "relativeError": 2.190088388420719e-16,
+        "passed": true
+      }
+    ],
+    "convergence": {
+      "converged": true,
+      "method": "linear",
+      "solver": "dense",
+      "unknowns": 3,
+      "iterations": 2,
+      "acceptedSteps": null,
+      "rejectedSteps": null
+    },
+    "diagnostics": []
+  },
+  "validation": {
+    "status": "doğrulandı",
+    "passedChecks": 2,
+    "totalChecks": 2
+  },
+  "limitations": [
+    "Yüksüz bölücü; çıkışa bağlanan yük (ör. multimetre giriş direnci) sonucu değiştirir."
+  ]
+}

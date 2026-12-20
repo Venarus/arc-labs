@@ -1,0 +1,448 @@
+{
+  "id": "esp32_devkitc",
+  "componentDefinitionId": "esp32_devkitc",
+  "name": {
+    "tr": "ESP32 DevKitC (38 pin)",
+    "en": "ESP32 DevKitC (38 pin)"
+  },
+  "category": "mcu_board",
+  "referencePrefix": "A",
+  "units": [
+    {
+      "name": "",
+      "graphics": [
+        {
+          "type": "rect",
+          "x": -15,
+          "y": -25,
+          "width": 30,
+          "height": 50,
+          "fill": "body"
+        },
+        {
+          "type": "text",
+          "x": 0,
+          "y": 0,
+          "text": "ESP32",
+          "size": 1.8,
+          "anchor": "middle"
+        }
+      ],
+      "pins": [
+        {
+          "id": "3V3",
+          "name": "3V3",
+          "number": "3V3",
+          "x": -20,
+          "y": -22.5,
+          "side": "left",
+          "length": 5,
+          "electricalType": "power_out",
+          "required": false
+        },
+        {
+          "id": "EN",
+          "name": "EN",
+          "number": "EN",
+          "x": -20,
+          "y": -20,
+          "side": "left",
+          "length": 5,
+          "electricalType": "input",
+          "required": false
+        },
+        {
+          "id": "VP",
+          "name": "VP/IO36",
+          "number": "VP",
+          "x": -20,
+          "y": -17.5,
+          "side": "left",
+          "length": 5,
+          "electricalType": "input",
+          "required": false
+        },
+        {
+          "id": "VN",
+          "name": "VN/IO39",
+          "number": "VN",
+          "x": -20,
+          "y": -15,
+          "side": "left",
+          "length": 5,
+          "electricalType": "input",
+          "required": false
+        },
+        {
+          "id": "IO34",
+          "name": "IO34",
+          "number": "IO34",
+          "x": -20,
+          "y": -12.5,
+          "side": "left",
+          "length": 5,
+          "electricalType": "input",
+          "required": false
+        },
+        {
+          "id": "IO35",
+          "name": "IO35",
+          "number": "IO35",
+          "x": -20,
+          "y": -10,
+          "side": "left",
+          "length": 5,
+          "electricalType": "input",
+          "required": false
+        },
+        {
+          "id": "IO32",
+          "name": "IO32",
+          "number": "IO32",
+          "x": -20,
+          "y": -7.5,
+          "side": "left",
+          "length": 5,
+          "electricalType": "bidirectional",
+          "required": false
+        },
+        {
+          "id": "IO33",
+          "name": "IO33",
+          "number": "IO33",
+          "x": -20,
+          "y": -5,
+          "side": "left",
+          "length": 5,
+          "electricalType": "bidirectional",
+          "required": false
+        },
+        {
+          "id": "IO25",
+          "name": "IO25",
+          "number": "IO25",
+          "x": -20,
+          "y": -2.5,
+          "side": "left",
+          "length": 5,
+          "electricalType": "bidirectional",
+          "required": false
+        },
+        {
+          "id": "IO26",
+          "name": "IO26",
+          "number": "IO26",
+          "x": -20,
+          "y": 0,
+          "side": "left",
+          "length": 5,
+          "electricalType": "bidirectional",
+          "required": false
+        },
+        {
+          "id": "IO27",
+          "name": "IO27",
+          "number": "IO27",
+          "x": -20,
+          "y": 2.5,
+          "side": "left",
+          "length": 5,
+          "electricalType": "bidirectional",
+          "required": false
+        },
+        {
+          "id": "IO14",
+          "name": "IO14",
+          "number": "IO14",
+          "x": -20,
+          "y": 5,
+          "side": "left",
+          "length": 5,
+          "electricalType": "bidirectional",
+          "required": false
+        },
+        {
+          "id": "IO12",
+          "name": "IO12",
+          "number": "IO12",
+          "x": -20,
+          "y": 7.5,
+          "side": "left",
+          "length": 5,
+          "electricalType": "bidirectional",
+          "required": false
+        },
+        {
+          "id": "GND",
+          "name": "GND",
+          "number": "GND",
+          "x": -20,
+          "y": 10,
+          "side": "left",
+          "length": 5,
+          "electricalType": "power_in"
+        },
+        {
+          "id": "IO13",
+          "name": "IO13",
+          "number": "IO13",
+          "x": -20,
+          "y": 12.5,
+          "side": "left",
+          "length": 5,
+          "electricalType": "bidirectional",
+          "required": false
+        },
+        {
+          "id": "SD2",
+          "name": "SD2/IO9",
+          "number": "SD2",
+          "x": -20,
+          "y": 15,
+          "side": "left",
+          "length": 5,
+          "electricalType": "bidirectional",
+          "required": false
+        },
+        {
+          "id": "SD3",
+          "name": "SD3/IO10",
+          "number": "SD3",
+          "x": -20,
+          "y": 17.5,
+          "side": "left",
+          "length": 5,
+          "electricalType": "bidirectional",
+          "required": false
+        },
+        {
+          "id": "CMD",
+          "name": "CMD/IO11",
+          "number": "CMD",
+          "x": -20,
+          "y": 20,
+          "side": "left",
+          "length": 5,
+          "electricalType": "bidirectional",
+          "required": false
+        },
+        {
+          "id": "5V",
+          "name": "5V",
+          "number": "5V",
+          "x": -20,
+          "y": 22.5,
+          "side": "left",
+          "length": 5,
+          "electricalType": "power_in",
+          "required": false
+        },
+        {
+          "id": "IO23",
+          "name": "IO23",
+          "number": "IO23",
+          "x": 20,
+          "y": -20,
+          "side": "right",
+          "length": 5,
+          "electricalType": "bidirectional",
+          "required": false
+        },
+        {
+          "id": "IO22",
+          "name": "IO22",
+          "number": "IO22",
+          "x": 20,
+          "y": -17.5,
+          "side": "right",
+          "length": 5,
+          "electricalType": "bidirectional",
+          "required": false
+        },
+        {
+          "id": "TX",
+          "name": "TX/IO1",
+          "number": "TX",
+          "x": 20,
+          "y": -15,
+          "side": "right",
+          "length": 5,
+          "electricalType": "bidirectional",
+          "required": false
+        },
+        {
+          "id": "RX",
+          "name": "RX/IO3",
+          "number": "RX",
+          "x": 20,
+          "y": -12.5,
+          "side": "right",
+          "length": 5,
+          "electricalType": "bidirectional",
+          "required": false
+        },
+        {
+          "id": "IO21",
+          "name": "IO21",
+          "number": "IO21",
+          "x": 20,
+          "y": -10,
+          "side": "right",
+          "length": 5,
+          "electricalType": "bidirectional",
+          "required": false
+        },
+        {
+          "id": "IO19",
+          "name": "IO19",
+          "number": "IO19",
+          "x": 20,
+          "y": -5,
+          "side": "right",
+          "length": 5,
+          "electricalType": "bidirectional",
+          "required": false
+        },
+        {
+          "id": "IO18",
+          "name": "IO18",
+          "number": "IO18",
+          "x": 20,
+          "y": -2.5,
+          "side": "right",
+          "length": 5,
+          "electricalType": "bidirectional",
+          "required": false
+        },
+        {
+          "id": "IO5",
+          "name": "IO5",
+          "number": "IO5",
+          "x": 20,
+          "y": 0,
+          "side": "right",
+          "length": 5,
+          "electricalType": "bidirectional",
+          "required": false
+        },
+        {
+          "id": "IO17",
+          "name": "IO17",
+          "number": "IO17",
+          "x": 20,
+          "y": 2.5,
+          "side": "right",
+          "length": 5,
+          "electricalType": "bidirectional",
+          "required": false
+        },
+        {
+          "id": "IO16",
+          "name": "IO16",
+          "number": "IO16",
+          "x": 20,
+          "y": 5,
+          "side": "right",
+          "length": 5,
+          "electricalType": "bidirectional",
+          "required": false
+        },
+        {
+          "id": "IO4",
+          "name": "IO4",
+          "number": "IO4",
+          "x": 20,
+          "y": 7.5,
+          "side": "right",
+          "length": 5,
+          "electricalType": "bidirectional",
+          "required": false
+        },
+        {
+          "id": "IO0",
+          "name": "IO0",
+          "number": "IO0",
+          "x": 20,
+          "y": 10,
+          "side": "right",
+          "length": 5,
+          "electricalType": "bidirectional",
+          "required": false
+        },
+        {
+          "id": "IO2",
+          "name": "IO2",
+          "number": "IO2",
+          "x": 20,
+          "y": 12.5,
+          "side": "right",
+          "length": 5,
+          "electricalType": "bidirectional",
+          "required": false
+        },
+        {
+          "id": "IO15",
+          "name": "IO15",
+          "number": "IO15",
+          "x": 20,
+          "y": 15,
+          "side": "right",
+          "length": 5,
+          "electricalType": "bidirectional",
+          "required": false
+        },
+        {
+          "id": "SD1",
+          "name": "SD1/IO8",
+          "number": "SD1",
+          "x": 20,
+          "y": 17.5,
+          "side": "right",
+          "length": 5,
+          "electricalType": "bidirectional",
+          "required": false
+        },
+        {
+          "id": "SD0",
+          "name": "SD0/IO7",
+          "number": "SD0",
+          "x": 20,
+          "y": 20,
+          "side": "right",
+          "length": 5,
+          "electricalType": "bidirectional",
+          "required": false
+        },
+        {
+          "id": "CLK",
+          "name": "CLK/IO6",
+          "number": "CLK",
+          "x": 20,
+          "y": 22.5,
+          "side": "right",
+          "length": 5,
+          "electricalType": "bidirectional",
+          "required": false
+        }
+      ]
+    }
+  ],
+  "parameters": [],
+  "defaultValue": "ESP32-DevKitC",
+  "keywords": [
+    "esp32",
+    "wifi",
+    "bluetooth",
+    "geliştirme kartı"
+  ],
+  "verification": {
+    "status": "datasheet",
+    "sources": [
+      {
+        "title": "Espressif ESP32-DevKitC V4 getting started guide",
+        "url": "https://docs.espressif.com/projects/esp-idf/en/latest/esp32/hw-reference/esp32/get-started-devkitc.html"
+      }
+    ],
+    "note": "Header pin names and order (J2 / J3) of the 38-pin ESP32-DevKitC V4. Clone boards differ."
+  }
+}

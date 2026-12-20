@@ -1,0 +1,375 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "ntc.pas.xtal-hc49u",
+ "typeNumber": 2479,
+ "category": "passive",
+ "classification": {
+  "contractCategory": "basic",
+  "group": {
+   "id": "crystals",
+   "names": {
+    "tr": "Kristaller",
+    "en": "Crystals"
+   }
+  }
+ },
+ "names": {
+  "tr": "HC-49/U kuvars kristal (yüksek gövde)",
+  "en": "HC-49/U quartz crystal (full height)"
+ },
+ "description": {
+  "tr": "HC-49/U kuvars kristal (yüksek gövde). Kılıf/yapı: metal kutu, 11,05 × 4,65 mm taban. Başlıca değerler: Frekans aralığı (en az) 3,2 MHz; Frekans aralığı (en çok) 30 MHz (temel mod); Yük kapasitesi 18 pF (yaygın değer); Tolerans 30 ppm.",
+  "en": "HC-49/U quartz crystal (full height). Package: HC49U. Key values: Frequency range (min) 3,2 MHz; Frequency range (max) 30 MHz; Load capacitance 18 pF; Tolerance 30 ppm."
+ },
+ "keywords": [
+  "xtal-hc49u",
+  "hc49u",
+  "crystal",
+  "kristaller"
+ ],
+ "referenceDesignatorPrefix": "Y",
+ "variant": {
+  "package": "HC49U"
+ },
+ "mounting": {
+  "type": "tht",
+  "breadboardCompatible": true,
+  "pinPitchMm": 4.88,
+  "rowSpacingMm": null,
+  "placement": {
+   "hosts": [
+    "breadboard",
+    "pcb"
+   ],
+   "snap": "breadboard-grid",
+   "rotationStepDeg": 90,
+   "straddlesCentreChannel": false,
+   "insertion": "downward-plugs",
+   "notesTr": null
+  }
+ },
+ "physical": {
+  "units": "mm",
+  "frame": "right-handed, +Y up, seating plane Y = 0",
+  "boundingBox": {
+   "min": [
+    -5.775,
+    -3.0,
+    -2.575
+   ],
+   "max": [
+    5.775,
+    13.78,
+    2.575
+   ]
+  },
+  "size": {
+   "x": 11.55,
+   "y": 16.78,
+   "z": 5.15
+  },
+  "nominalBody": {
+   "length": 11.05,
+   "width": 4.65,
+   "height": 13.46
+  },
+  "dimensionSource": "nominal değerler; kaynak: IEC 60122-3 / HC-49 kılıfı",
+  "dimensionVerification": "nominal-generic"
+ },
+ "pins": [
+  {
+   "id": "p1",
+   "number": "1",
+   "name": "X1",
+   "displayName": {
+    "tr": "X1",
+    "en": "X1"
+   },
+   "electricalType": "passive",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_000_1",
+     "position": [
+      -2.44,
+      0.0,
+      0.0
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "tht-lead",
+     "contact": {
+      "shape": "round",
+      "sizeMm": [
+       0.43,
+       0.43
+      ],
+      "lengthMm": 3.0
+     },
+     "anchorOffsetMm": [
+      0.0,
+      3.0,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2",
+   "number": "2",
+   "name": "X2",
+   "displayName": {
+    "tr": "X2",
+    "en": "X2"
+   },
+   "electricalType": "passive",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_001_2",
+     "position": [
+      2.44,
+      0.0,
+      0.0
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "tht-lead",
+     "contact": {
+      "shape": "round",
+      "sizeMm": [
+       0.43,
+       0.43
+      ],
+      "lengthMm": 3.0
+     },
+     "anchorOffsetMm": [
+      0.0,
+      3.0,
+      0.0
+     ]
+    }
+   ]
+  }
+ ],
+ "internalConnections": [],
+ "electrical": {
+  "parameters": [
+   {
+    "id": "f_range_min",
+    "name": {
+     "tr": "Frekans aralığı (en az)",
+     "en": "Frequency range (min)"
+    },
+    "unit": "Hz",
+    "unitSymbol": "Hz",
+    "valueType": "number",
+    "default": 3200000.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": null
+   },
+   {
+    "id": "f_range_max",
+    "name": {
+     "tr": "Frekans aralığı (en çok)",
+     "en": "Frequency range (max)"
+    },
+    "unit": "Hz",
+    "unitSymbol": "Hz",
+    "valueType": "number",
+    "default": 30000000.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": "temel mod"
+   },
+   {
+    "id": "load_cap",
+    "name": {
+     "tr": "Yük kapasitesi",
+     "en": "Load capacitance"
+    },
+    "unit": "F",
+    "unitSymbol": "F",
+    "valueType": "number",
+    "default": 1.8e-11,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": "yaygın değer"
+   },
+   {
+    "id": "tolerance",
+    "name": {
+     "tr": "Tolerans",
+     "en": "Tolerance"
+    },
+    "unit": "ppm",
+    "unitSymbol": "ppm",
+    "valueType": "number",
+    "default": 30.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": "tipik değer"
+   }
+  ],
+  "simulation": {
+   "modelRef": null,
+   "deviceHint": "crystal",
+   "status": "not-available"
+  }
+ },
+ "schematic": {
+  "symbolRef": "crystal",
+  "status": "available"
+ },
+ "pcb": {
+  "footprintRef": "crystal_hc49",
+  "kicadEquivalent": null,
+  "packageName": "HC49U",
+  "footprintVerified": true,
+  "status": "available"
+ },
+ "assets": {
+  "model": "models/ntc.pas.xtal-hc49u.glb",
+  "thumbnail": "thumbnails/ntc.pas.xtal-hc49u.webp",
+  "metadata": "metadata/ntc.pas.xtal-hc49u.json",
+  "blendSource": ""
+ },
+ "materials": [
+  "metal_can",
+  "pin_tin",
+  "marking_dark"
+ ],
+ "dynamicMaterials": [],
+ "interactiveParts": [],
+ "attachPoints": [],
+ "extensions": {
+  "source": {
+   "package": "notreda-labs-yeni-bilesenler-0.1.0-20261203",
+   "libraryVersion": "0.1.0",
+   "category": "passive",
+   "subcategory": "crystal",
+   "family": "XTAL-HC49U",
+   "geometryId": "g5023b64afc28cf33",
+   "template": "crystal_hc49",
+   "technicalVerification": "pending_review"
+  },
+  "marking": [
+   "16.000"
+  ]
+ },
+ "modelStats": {
+  "triangles": 237,
+  "vertices": 261,
+  "meshes": 1,
+  "nodes": 3,
+  "instancedNodes": 0,
+  "materials": 3,
+  "textures": 0,
+  "glbBytes": 10968,
+  "generationSeconds": 0,
+  "exportSeconds": 0,
+  "thumbnailSeconds": 0,
+  "usesGpuInstancing": false,
+  "glbDrawCalls": 3
+ },
+ "capabilities": {
+  "visualModel": "available",
+  "physicalMetadata": "validated",
+  "electricalPins": "requires-validation",
+  "simulationModel": "not-applicable",
+  "schematicSymbol": "available",
+  "pcbFootprint": "available"
+ },
+ "validation": {
+  "status": "validated",
+  "pinMappingSource": "requires-validation",
+  "checks": {
+   "sourceGeometryValidation": {
+    "ok": true,
+    "detail": "automatic geometry validation of the source package"
+   },
+   "anchorPositions": {
+    "ok": true,
+    "detail": "every pin anchor of the GLB within 0.02 mm of the metadata position"
+   },
+   "glbContainer": {
+    "ok": true
+   },
+   "noTextures": {
+    "ok": true
+   }
+  },
+  "validatedAt": "2026-12-02T23:40:22Z",
+  "validatorVersion": "import_expansion 1.0.0"
+ },
+ "notes": {
+  "tr": [
+   "Teknik veriler (pin adları, anma değerleri, ölçüler) atıf yapılan belgelere dayanılarak derlenmiştir; üretici belgesiyle karşılaştırılarak doğrulanmamıştır."
+  ]
+ },
+ "references": [
+  {
+   "title": "Kuvars kristal ve osilatör veri sayfaları",
+   "publisher": "çok kaynaklı (ör. Abracon, ECS, Epson, TXC)",
+   "url": null,
+   "document": null,
+   "usedFor": [
+    "pinout",
+    "ratings",
+    "package"
+   ],
+   "verification": "engineering-knowledge",
+   "accessed": "",
+   "redistributed": false
+  },
+  {
+   "title": "Quartz crystal units of assessed quality",
+   "publisher": "IEC",
+   "url": null,
+   "document": "IEC 60122",
+   "usedFor": [
+    "package"
+   ],
+   "verification": "engineering-knowledge",
+   "accessed": "",
+   "redistributed": false
+  }
+ ],
+ "provenance": {
+  "geometry": "Bu proje için üretilmiş özgün parametrik model (şablon: crystal_hc49)",
+  "data": "Belirtilen üretici belgeleri ve standartlardan yapay zekâ destekli derleme",
+  "authoring": "ai_assisted",
+  "generator": "notreda_gen",
+  "sourcePackage": "notreda-labs-yeni-bilesenler-0.1.0-20261203",
+  "license": {
+   "model_3d": "Özgün geometri; üçüncü taraf CAD verisi kullanılmamıştır. Hak sahibi: proje sahibi.",
+   "metadata": "Olgusal teknik veriler; atıf yapılan belgeler yayıncılarına aittir.",
+   "generator": "GPL-3.0-or-later (Blender bpy betikleri)",
+   "trademarks": "Üretici adları ve parça numaraları yalnızca tanımlama amacıyla kullanılır."
+  },
+  "thirdPartyAssets": []
+ }
+}

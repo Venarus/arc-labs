@@ -1,0 +1,80 @@
+{
+  "id": "led_5mm",
+  "name": {
+    "tr": "LED 5 mm",
+    "en": "LED 5 mm"
+  },
+  "packageName": "LED-D5.0-P2.54",
+  "mounting": "through_hole",
+  "compatibleComponents": [
+    "led",
+    "photodiode"
+  ],
+  "pads": [
+    {
+      "number": "1",
+      "type": "through_hole",
+      "shape": "rect",
+      "x": -1.27,
+      "y": 0,
+      "width": 1.6,
+      "height": 1.6,
+      "drill": {
+        "diameter": 0.9
+      }
+    },
+    {
+      "number": "2",
+      "type": "through_hole",
+      "shape": "circle",
+      "x": 1.27,
+      "y": 0,
+      "width": 1.6,
+      "height": 1.6,
+      "drill": {
+        "diameter": 0.9
+      }
+    }
+  ],
+  "graphics": [
+    {
+      "type": "circle",
+      "layer": "silk",
+      "cx": 0,
+      "cy": 0,
+      "r": 2.9,
+      "width": 0.15
+    },
+    {
+      "type": "line",
+      "layer": "silk",
+      "x1": -3.9,
+      "y1": -1.2,
+      "x2": -3.1,
+      "y2": -1.2,
+      "width": 0.15
+    }
+  ],
+  "courtyard": {
+    "minX": -3.15,
+    "minY": -3.15,
+    "maxX": 3.15,
+    "maxY": 3.15
+  },
+  "origin": "centre",
+  "orientation": "Pin 1 at the left (two-pin and in-line parts) or top-left (dual row parts).",
+  "body": {
+    "shape": "led",
+    "width": 5.8,
+    "length": 5.8,
+    "height": 8.6
+  },
+  "verification": {
+    "status": "unverified",
+    "sources": [],
+    "note": "Lead pitch 2.54 mm was confirmed (RESEARCH). Lead cross-section (0.5 mm square assumed -> 0.9 mm hole) and lens/flange size were not confirmed. Pad 1 (square) = cathode."
+  },
+  "keywords": [
+    "led"
+  ]
+}

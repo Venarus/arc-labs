@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "asset-metadata.schema.json",
+  "title": "NOTREDA metadata inside a glTF / GLB asset: scenes[scene].extras.notreda (local assumption of PC 2)",
+  "description": "See ASSET_FORMAT.md. Node level extras (`notreda_pin_id`, `notreda_lod`) are described there as well.",
+  "type": "object",
+  "required": [
+    "formatVersion",
+    "componentDefinitionId"
+  ],
+  "properties": {
+    "formatVersion": {
+      "type": "string",
+      "pattern": "^1\\.\\d+\\.\\d+$"
+    },
+    "componentDefinitionId": {
+      "$ref": "common.schema.json#/$defs/id"
+    },
+    "definitionVersion": {
+      "type": "string"
+    },
+    "units": {
+      "const": "m"
+    },
+    "temporaryTestAsset": {
+      "type": "boolean"
+    }
+  },
+  "additionalProperties": true
+}

@@ -1,0 +1,82 @@
+{
+  "id": "lm7805",
+  "componentDefinitionId": "lm7805",
+  "name": {
+    "tr": "LM7805 5V Regülatör",
+    "en": "LM7805 5 V Regulator"
+  },
+  "category": "regulator",
+  "referencePrefix": "U",
+  "units": [
+    {
+      "name": "",
+      "graphics": [
+        {
+          "type": "rect",
+          "x": -7.5,
+          "y": -2.5,
+          "width": 15,
+          "height": 7.5,
+          "fill": "body"
+        },
+        {
+          "type": "text",
+          "x": 0,
+          "y": 1.25,
+          "text": "7805",
+          "size": 1.8,
+          "anchor": "middle"
+        }
+      ],
+      "pins": [
+        {
+          "id": "IN",
+          "name": "IN",
+          "number": "1",
+          "x": -12.5,
+          "y": 0,
+          "side": "left",
+          "length": 5,
+          "electricalType": "power_in"
+        },
+        {
+          "id": "OUT",
+          "name": "OUT",
+          "number": "3",
+          "x": 12.5,
+          "y": 0,
+          "side": "right",
+          "length": 5,
+          "electricalType": "power_out"
+        },
+        {
+          "id": "GND",
+          "name": "GND",
+          "number": "2",
+          "x": 0,
+          "y": 10,
+          "side": "down",
+          "length": 5,
+          "electricalType": "power_in"
+        }
+      ]
+    }
+  ],
+  "parameters": [],
+  "defaultValue": "LM7805",
+  "keywords": [
+    "regülatör",
+    "7805",
+    "5v"
+  ],
+  "verification": {
+    "status": "datasheet",
+    "sources": [
+      {
+        "title": "Texas Instruments LM340 / LM7805 datasheet (SNOSBT0)",
+        "url": "https://www.ti.com/lit/ds/symlink/lm340.pdf"
+      }
+    ],
+    "note": "TO-220: 1 input, 2 ground, 3 output."
+  }
+}

@@ -1,0 +1,115 @@
+{
+  "id": "d_do35_p7.62",
+  "name": {
+    "tr": "Diyot DO-35 (7.62 mm)",
+    "en": "Diode DO-35 (7.62 mm)"
+  },
+  "packageName": "DO-35-P7.62",
+  "mounting": "through_hole",
+  "compatibleComponents": [
+    "diode_1n4148",
+    "diode_zener"
+  ],
+  "pads": [
+    {
+      "number": "1",
+      "type": "through_hole",
+      "shape": "rect",
+      "x": -3.81,
+      "y": 0,
+      "width": 1.6,
+      "height": 1.6,
+      "drill": {
+        "diameter": 0.8
+      }
+    },
+    {
+      "number": "2",
+      "type": "through_hole",
+      "shape": "circle",
+      "x": 3.81,
+      "y": 0,
+      "width": 1.6,
+      "height": 1.6,
+      "drill": {
+        "diameter": 0.8
+      }
+    }
+  ],
+  "graphics": [
+    {
+      "type": "polygon",
+      "layer": "silk",
+      "points": [
+        -2,
+        -0.95,
+        2,
+        -0.95,
+        2,
+        0.95,
+        -2,
+        0.95
+      ],
+      "width": 0.15
+    },
+    {
+      "type": "line",
+      "layer": "silk",
+      "x1": -2.81,
+      "y1": 0,
+      "x2": -2,
+      "y2": 0,
+      "width": 0.15
+    },
+    {
+      "type": "line",
+      "layer": "silk",
+      "x1": 2,
+      "y1": 0,
+      "x2": 2.81,
+      "y2": 0,
+      "width": 0.15
+    },
+    {
+      "type": "line",
+      "layer": "silk",
+      "x1": -5.61,
+      "y1": -1.2,
+      "x2": -4.81,
+      "y2": -1.2,
+      "width": 0.15
+    }
+  ],
+  "courtyard": {
+    "minX": -4.86,
+    "minY": -1.2,
+    "maxX": 4.86,
+    "maxY": 1.2
+  },
+  "origin": "centre",
+  "orientation": "Pin 1 at the left (two-pin and in-line parts) or top-left (dual row parts).",
+  "body": {
+    "shape": "cylinder_axial",
+    "width": 4,
+    "length": 1.9,
+    "height": 1.9
+  },
+  "verification": {
+    "status": "verified",
+    "sources": [
+      {
+        "title": "Vishay 1N4148 datasheet (DO-35 outline)",
+        "url": "https://www.vishay.com/docs/81857/1n4148.pdf"
+      },
+      {
+        "title": "JEDEC DO-204 outline family (DO-204AH = DO-35, DO-204AL = DO-41)",
+        "url": "https://en.wikipedia.org/wiki/DO-204"
+      }
+    ],
+    "note": "RESEARCH: DO-35 lead 0.46-0.56 mm -> 0.8 mm hole; body up to 4.57 x 1.91 mm. Pad 1 = cathode."
+  },
+  "keywords": [
+    "diyot",
+    "do-35"
+  ]
+}

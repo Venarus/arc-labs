@@ -1,0 +1,5792 @@
+{
+ "schemaVersion": "1.0.0",
+ "catalogVersion": "1.0.0",
+ "package": "@notreda/components",
+ "packageId": "notreda.core-library",
+ "generator": "nlgen 1.0.0",
+ "generatedAt": "2026-12-10T06:24:16Z",
+ "defaultLocale": "tr",
+ "locales": [
+  "tr",
+  "en"
+ ],
+ "units": {
+  "length": "mm",
+  "assetLength": "m",
+  "rotation": "deg",
+  "electrical": "SI"
+ },
+ "coordinateSystem": "right-handed, +Y up, X/Z working surface",
+ "targetComponentCount": 103,
+ "componentCount": 103,
+ "categories": [
+  {
+   "id": "passive",
+   "order": 1,
+   "names": {
+    "tr": "Pasif Bileşenler",
+    "en": "Passive Components"
+   },
+   "expectedCount": 15,
+   "count": 15
+  },
+  {
+   "id": "semiconductor",
+   "order": 2,
+   "names": {
+    "tr": "Diyotlar ve Transistörler",
+    "en": "Diodes and Transistors"
+   },
+   "expectedCount": 15,
+   "count": 15
+  },
+  {
+   "id": "integrated-circuit",
+   "order": 3,
+   "names": {
+    "tr": "Entegre Devreler",
+    "en": "Integrated Circuits"
+   },
+   "expectedCount": 15,
+   "count": 15
+  },
+  {
+   "id": "development-board",
+   "order": 4,
+   "names": {
+    "tr": "Geliştirme Kartları",
+    "en": "Development Boards"
+   },
+   "expectedCount": 10,
+   "count": 10
+  },
+  {
+   "id": "sensor",
+   "order": 5,
+   "names": {
+    "tr": "Sensörler",
+    "en": "Sensors"
+   },
+   "expectedCount": 15,
+   "count": 15
+  },
+  {
+   "id": "output",
+   "order": 6,
+   "names": {
+    "tr": "Çıkış Bileşenleri",
+    "en": "Output Components"
+   },
+   "expectedCount": 10,
+   "count": 10
+  },
+  {
+   "id": "switch-relay",
+   "order": 7,
+   "names": {
+    "tr": "Anahtarlar ve Röleler",
+    "en": "Switches and Relays"
+   },
+   "expectedCount": 8,
+   "count": 8
+  },
+  {
+   "id": "power",
+   "order": 8,
+   "names": {
+    "tr": "Güç Bileşenleri",
+    "en": "Power Components"
+   },
+   "expectedCount": 5,
+   "count": 5
+  },
+  {
+   "id": "prototyping",
+   "order": 9,
+   "names": {
+    "tr": "Prototipleme ve Bağlantılar",
+    "en": "Prototyping and Connections"
+   },
+   "expectedCount": 7,
+   "count": 7
+  },
+  {
+   "id": "instrument",
+   "order": 10,
+   "names": {
+    "tr": "Ölçü Aletleri",
+    "en": "Measurement Instruments"
+   },
+   "expectedCount": 3,
+   "count": 3
+  }
+ ],
+ "components": [
+  {
+   "id": "resistor-axial",
+   "typeNumber": 1,
+   "category": "passive",
+   "names": {
+    "tr": "Eksenel Direnç (THT, 1/4 W)",
+    "en": "Axial Through-Hole Resistor (1/4 W)"
+   },
+   "summary": {
+    "tr": "Dört renk bantlı 1/4 W eksenel film direnç. Gövde 6,3 × 2,4 mm, bacak çapı 0,55 mm; breadboard'a 10,16 mm (4 delik) aralıkla yerleşir. Renk bantları direnç değerine göre güncellenir."
+   },
+   "keywords": [
+    "direnç",
+    "resistor",
+    "ohm",
+    "rezistans",
+    "tht"
+   ],
+   "referenceDesignatorPrefix": "R",
+   "variant": {
+    "manufacturer": "Yageo",
+    "partNumber": "CFR-25 / MFR-25 serisi",
+    "package": "Axial DIN 0207"
+   },
+   "mountingType": "tht",
+   "breadboardCompatible": true,
+   "pinCount": 2,
+   "connectionPointCount": 2,
+   "sizeMm": {
+    "x": 10.71,
+    "y": 7.65,
+    "z": 2.3398
+   },
+   "assets": {
+    "model": "assets/models/resistor-axial.glb",
+    "thumbnail": "assets/thumbnails/resistor-axial.png",
+    "metadata": "assets/metadata/resistor-axial.json"
+   },
+   "capabilities": {
+    "visualModel": "available",
+    "physicalMetadata": "validated",
+    "electricalPins": "validated",
+    "simulationModel": "reference-only",
+    "schematicSymbol": "reference-only",
+    "pcbFootprint": "reference-only"
+   },
+   "validationStatus": "validated",
+   "stats": {
+    "triangles": 472,
+    "materials": 6,
+    "glbBytes": 15504,
+    "textures": 0
+   }
+  },
+  {
+   "id": "resistor-smd-0805",
+   "typeNumber": 2,
+   "category": "passive",
+   "names": {
+    "tr": "SMD Direnç (0805)",
+    "en": "SMD Chip Resistor (0805)"
+   },
+   "summary": {
+    "tr": "0805 (2012 metrik) kalın film çip direnç. Ölçüler 2,0 × 1,25 × 0,5 mm; üst yüzeyde üç haneli değer kodu."
+   },
+   "keywords": [
+    "direnç",
+    "resistor",
+    "smd",
+    "0805",
+    "çip"
+   ],
+   "referenceDesignatorPrefix": "R",
+   "variant": {
+    "manufacturer": "Yageo",
+    "partNumber": "RC0805 serisi",
+    "package": "0805 (2012 metrik)"
+   },
+   "mountingType": "smd",
+   "breadboardCompatible": false,
+   "pinCount": 2,
+   "connectionPointCount": 2,
+   "sizeMm": {
+    "x": 2.0,
+    "y": 0.525,
+    "z": 1.27
+   },
+   "assets": {
+    "model": "assets/models/resistor-smd-0805.glb",
+    "thumbnail": "assets/thumbnails/resistor-smd-0805.png",
+    "metadata": "assets/metadata/resistor-smd-0805.json"
+   },
+   "capabilities": {
+    "visualModel": "available",
+    "physicalMetadata": "validated",
+    "electricalPins": "validated",
+    "simulationModel": "reference-only",
+    "schematicSymbol": "reference-only",
+    "pcbFootprint": "reference-only"
+   },
+   "validationStatus": "validated",
+   "stats": {
+    "triangles": 83,
+    "materials": 4,
+    "glbBytes": 7604,
+    "textures": 0
+   }
+  },
+  {
+   "id": "resistor-network-sip9",
+   "typeNumber": 3,
+   "category": "passive",
+   "names": {
+    "tr": "Direnç Ağı (SIP-9, Ortak Uçlu)",
+    "en": "Resistor Network (SIP-9, Bussed)"
+   },
+   "summary": {
+    "tr": "Tek sıra 9 pinli, sekiz dirençli ortak uçlu direnç ağı. Pin 1 ortak uçtur ve gövdede nokta ile işaretlidir. Gövde 22,81 × 2,49 × 5,08 mm, pin aralığı 2,54 mm."
+   },
+   "keywords": [
+    "direnç ağı",
+    "resistor network",
+    "sip",
+    "pull-up",
+    "dizi direnç"
+   ],
+   "referenceDesignatorPrefix": "RN",
+   "variant": {
+    "manufacturer": "Bourns",
+    "partNumber": "4609X-101-103LF",
+    "package": "SIP-9"
+   },
+   "mountingType": "tht",
+   "breadboardCompatible": true,
+   "pinCount": 9,
+   "connectionPointCount": 9,
+   "sizeMm": {
+    "x": 22.81,
+    "y": 8.38,
+    "z": 2.51
+   },
+   "assets": {
+    "model": "assets/models/resistor-network-sip9.glb",
+    "thumbnail": "assets/thumbnails/resistor-network-sip9.png",
+    "metadata": "assets/metadata/resistor-network-sip9.json"
+   },
+   "capabilities": {
+    "visualModel": "available",
+    "physicalMetadata": "validated",
+    "electricalPins": "validated",
+    "simulationModel": "reference-only",
+    "schematicSymbol": "reference-only",
+    "pcbFootprint": "reference-only"
+   },
+   "validationStatus": "validated",
+   "stats": {
+    "triangles": 226,
+    "materials": 3,
+    "glbBytes": 14888,
+    "textures": 0
+   }
+  },
+  {
+   "id": "trimmer-pot-3362p",
+   "typeNumber": 4,
+   "category": "passive",
+   "names": {
+    "tr": "Trimpot (Üstten Ayarlı, 3362P)",
+    "en": "Trimmer Potentiometer (Top-Adjust, 3362P)"
+   },
+   "summary": {
+    "tr": "Tek turlu, üstten ayarlı kare trimpot. Gövde 6,60 × 6,99 × 4,88 mm; pinler üçgen dizilimde, orta pin (2) süpürgedir."
+   },
+   "keywords": [
+    "trimpot",
+    "trimmer",
+    "potansiyometre",
+    "ayarlı direnç"
+   ],
+   "referenceDesignatorPrefix": "RV",
+   "variant": {
+    "manufacturer": "Bourns",
+    "partNumber": "3362P-1-103LF",
+    "package": "3362P"
+   },
+   "mountingType": "tht",
+   "breadboardCompatible": true,
+   "pinCount": 3,
+   "connectionPointCount": 3,
+   "sizeMm": {
+    "x": 6.6,
+    "y": 10.64,
+    "z": 7.01
+   },
+   "assets": {
+    "model": "assets/models/trimmer-pot-3362p.glb",
+    "thumbnail": "assets/thumbnails/trimmer-pot-3362p.png",
+    "metadata": "assets/metadata/trimmer-pot-3362p.json"
+   },
+   "capabilities": {
+    "visualModel": "available",
+    "physicalMetadata": "validated",
+    "electricalPins": "validated",
+    "simulationModel": "reference-only",
+    "schematicSymbol": "reference-only",
+    "pcbFootprint": "reference-only"
+   },
+   "validationStatus": "validated",
+   "stats": {
+    "triangles": 382,
+    "materials": 5,
+    "glbBytes": 18076,
+    "textures": 0
+   }
+  },
+  {
+   "id": "potentiometer-rotary-9mm",
+   "typeNumber": 5,
+   "category": "passive",
+   "names": {
+    "tr": "Döner Potansiyometre (9 mm, Milli)",
+    "en": "Rotary Potentiometer (9 mm, Shafted)"
+   },
+   "summary": {
+    "tr": "Kart üstü montajlı 9 mm karbon döner potansiyometre; 6 mm mil, üç uç ve iki montaj tırnağı. Orta uç süpürgedir."
+   },
+   "keywords": [
+    "potansiyometre",
+    "pot",
+    "potentiometer",
+    "ayar",
+    "döner"
+   ],
+   "referenceDesignatorPrefix": "RV",
+   "variant": {
+    "manufacturer": "Bourns",
+    "partNumber": "PTV09A-4020F-B103",
+    "package": "PTV09A-4 (9 mm)"
+   },
+   "mountingType": "tht",
+   "breadboardCompatible": false,
+   "pinCount": 3,
+   "connectionPointCount": 3,
+   "sizeMm": {
+    "x": 11.0,
+    "y": 23.8,
+    "z": 13.45
+   },
+   "assets": {
+    "model": "assets/models/potentiometer-rotary-9mm.glb",
+    "thumbnail": "assets/thumbnails/potentiometer-rotary-9mm.png",
+    "metadata": "assets/metadata/potentiometer-rotary-9mm.json"
+   },
+   "capabilities": {
+    "visualModel": "available",
+    "physicalMetadata": "validated",
+    "electricalPins": "validated",
+    "simulationModel": "reference-only",
+    "schematicSymbol": "reference-only",
+    "pcbFootprint": "reference-only"
+   },
+   "validationStatus": "validated",
+   "stats": {
+    "triangles": 300,
+    "materials": 4,
+    "glbBytes": 16044,
+    "textures": 0
+   }
+  },
+  {
+   "id": "capacitor-ceramic-disc",
+   "typeNumber": 6,
+   "category": "passive",
+   "names": {
+    "tr": "Seramik Disk Kondansatör",
+    "en": "Ceramic Disc Capacitor"
+   },
+   "summary": {
+    "tr": "Kutupsuz seramik disk kondansatör. Disk çapı 5 mm, bacak aralığı 5,08 mm; gövdede üç haneli değer kodu."
+   },
+   "keywords": [
+    "kondansatör",
+    "kapasitör",
+    "seramik",
+    "disk",
+    "capacitor",
+    "mercimek"
+   ],
+   "referenceDesignatorPrefix": "C",
+   "variant": {
+    "manufacturer": "generic",
+    "partNumber": "100 nF 50 V seramik disk",
+    "package": "Disc D5.0mm P5.08mm"
+   },
+   "mountingType": "tht",
+   "breadboardCompatible": true,
+   "pinCount": 2,
+   "connectionPointCount": 2,
+   "sizeMm": {
+    "x": 5.58,
+    "y": 12.5,
+    "z": 2.52
+   },
+   "assets": {
+    "model": "assets/models/capacitor-ceramic-disc.glb",
+    "thumbnail": "assets/thumbnails/capacitor-ceramic-disc.png",
+    "metadata": "assets/metadata/capacitor-ceramic-disc.json"
+   },
+   "capabilities": {
+    "visualModel": "available",
+    "physicalMetadata": "validated",
+    "electricalPins": "validated",
+    "simulationModel": "reference-only",
+    "schematicSymbol": "reference-only",
+    "pcbFootprint": "reference-only"
+   },
+   "validationStatus": "validated",
+   "stats": {
+    "triangles": 257,
+    "materials": 3,
+    "glbBytes": 9100,
+    "textures": 0
+   }
+  },
+  {
+   "id": "capacitor-mlcc-0805",
+   "typeNumber": 7,
+   "category": "passive",
+   "names": {
+    "tr": "Çok Katmanlı Seramik SMD Kondansatör (0805)",
+    "en": "Multilayer Ceramic SMD Capacitor (0805)"
+   },
+   "summary": {
+    "tr": "0805 (2012 metrik) çok katmanlı seramik çip kondansatör. Ölçüler 2,0 × 1,25 × 0,85 mm; işaretsiz gövde."
+   },
+   "keywords": [
+    "kondansatör",
+    "mlcc",
+    "smd",
+    "0805",
+    "seramik"
+   ],
+   "referenceDesignatorPrefix": "C",
+   "variant": {
+    "manufacturer": "Murata",
+    "partNumber": "GRM21 serisi",
+    "package": "0805 (2012 metrik)"
+   },
+   "mountingType": "smd",
+   "breadboardCompatible": false,
+   "pinCount": 2,
+   "connectionPointCount": 2,
+   "sizeMm": {
+    "x": 2.0,
+    "y": 0.85,
+    "z": 1.27
+   },
+   "assets": {
+    "model": "assets/models/capacitor-mlcc-0805.glb",
+    "thumbnail": "assets/thumbnails/capacitor-mlcc-0805.png",
+    "metadata": "assets/metadata/capacitor-mlcc-0805.json"
+   },
+   "capabilities": {
+    "visualModel": "available",
+    "physicalMetadata": "validated",
+    "electricalPins": "validated",
+    "simulationModel": "reference-only",
+    "schematicSymbol": "reference-only",
+    "pcbFootprint": "reference-only"
+   },
+   "validationStatus": "validated",
+   "stats": {
+    "triangles": 36,
+    "materials": 2,
+    "glbBytes": 4436,
+    "textures": 0
+   }
+  },
+  {
+   "id": "capacitor-electrolytic-radial",
+   "typeNumber": 8,
+   "category": "passive",
+   "names": {
+    "tr": "Radyal Elektrolitik Kondansatör",
+    "en": "Radial Electrolytic Capacitor"
+   },
+   "summary": {
+    "tr": "Kutuplu alüminyum elektrolitik kondansatör, 6,3 × 11 mm kılıf, bacak aralığı 2,5 mm. Gövdedeki açık renkli şerit eksi (−) ucu gösterir."
+   },
+   "keywords": [
+    "kondansatör",
+    "elektrolitik",
+    "kutuplu",
+    "capacitor",
+    "elko"
+   ],
+   "referenceDesignatorPrefix": "C",
+   "variant": {
+    "manufacturer": "generic",
+    "partNumber": "100 µF 25 V, 6.3×11 mm",
+    "package": "CP Radial D6.3mm P2.50mm"
+   },
+   "mountingType": "tht",
+   "breadboardCompatible": true,
+   "pinCount": 2,
+   "connectionPointCount": 2,
+   "sizeMm": {
+    "x": 6.3335,
+    "y": 16.17,
+    "z": 6.32
+   },
+   "assets": {
+    "model": "assets/models/capacitor-electrolytic-radial.glb",
+    "thumbnail": "assets/thumbnails/capacitor-electrolytic-radial.png",
+    "metadata": "assets/metadata/capacitor-electrolytic-radial.json"
+   },
+   "capabilities": {
+    "visualModel": "available",
+    "physicalMetadata": "validated",
+    "electricalPins": "validated",
+    "simulationModel": "reference-only",
+    "schematicSymbol": "reference-only",
+    "pcbFootprint": "reference-only"
+   },
+   "validationStatus": "validated",
+   "stats": {
+    "triangles": 628,
+    "materials": 8,
+    "glbBytes": 31172,
+    "textures": 0
+   }
+  },
+  {
+   "id": "capacitor-tantalum-radial",
+   "typeNumber": 9,
+   "category": "passive",
+   "names": {
+    "tr": "Tantal Kondansatör (Damla Tip)",
+    "en": "Tantalum Capacitor (Dipped Radial)"
+   },
+   "summary": {
+    "tr": "Epoksi kaplı damla tip kutuplu tantal kondansatör. Gövde yaklaşık 5,5 mm çapında, bacak aralığı 2,54 mm; '+' işareti artı ucun üzerindedir."
+   },
+   "keywords": [
+    "tantal",
+    "kondansatör",
+    "kutuplu",
+    "tantalum",
+    "damla"
+   ],
+   "referenceDesignatorPrefix": "C",
+   "variant": {
+    "manufacturer": "KYOCERA AVX",
+    "partNumber": "TAP106K025SCS",
+    "package": "TAP E kasa, P2.54mm"
+   },
+   "mountingType": "tht",
+   "breadboardCompatible": true,
+   "pinCount": 2,
+   "connectionPointCount": 2,
+   "sizeMm": {
+    "x": 5.5,
+    "y": 14.7,
+    "z": 3.9887
+   },
+   "assets": {
+    "model": "assets/models/capacitor-tantalum-radial.glb",
+    "thumbnail": "assets/thumbnails/capacitor-tantalum-radial.png",
+    "metadata": "assets/metadata/capacitor-tantalum-radial.json"
+   },
+   "capabilities": {
+    "visualModel": "available",
+    "physicalMetadata": "validated",
+    "electricalPins": "validated",
+    "simulationModel": "reference-only",
+    "schematicSymbol": "reference-only",
+    "pcbFootprint": "reference-only"
+   },
+   "validationStatus": "validated",
+   "stats": {
+    "triangles": 261,
+    "materials": 3,
+    "glbBytes": 11964,
+    "textures": 0
+   }
+  },
+  {
+   "id": "capacitor-film-box",
+   "typeNumber": 10,
+   "category": "passive",
+   "names": {
+    "tr": "Film Kondansatör (Kutu Tip)",
+    "en": "Film Capacitor (Boxed)"
+   },
+   "summary": {
+    "tr": "Kutupsuz polyester film kondansatör, kutu gövde 7,2 × 2,5 × 6,5 mm, bacak aralığı 5 mm."
+   },
+   "keywords": [
+    "film",
+    "kondansatör",
+    "polyester",
+    "mks",
+    "capacitor"
+   ],
+   "referenceDesignatorPrefix": "C",
+   "variant": {
+    "manufacturer": "WIMA",
+    "partNumber": "MKS2 0.1 µF 63 VDC",
+    "package": "MKS2 PCM 5"
+   },
+   "mountingType": "tht",
+   "breadboardCompatible": true,
+   "pinCount": 2,
+   "connectionPointCount": 2,
+   "sizeMm": {
+    "x": 7.2,
+    "y": 11.8,
+    "z": 2.52
+   },
+   "assets": {
+    "model": "assets/models/capacitor-film-box.glb",
+    "thumbnail": "assets/thumbnails/capacitor-film-box.png",
+    "metadata": "assets/metadata/capacitor-film-box.json"
+   },
+   "capabilities": {
+    "visualModel": "available",
+    "physicalMetadata": "validated",
+    "electricalPins": "validated",
+    "simulationModel": "reference-only",
+    "schematicSymbol": "reference-only",
+    "pcbFootprint": "reference-only"
+   },
+   "validationStatus": "validated",
+   "stats": {
+    "triangles": 172,
+    "materials": 3,
+    "glbBytes": 8920,
+    "textures": 0
+   }
+  },
+  {
+   "id": "capacitor-variable-trimmer",
+   "typeNumber": 11,
+   "category": "passive",
+   "names": {
+    "tr": "Ayarlı Kondansatör (Trimer)",
+    "en": "Variable Capacitor (Trimmer)"
+   },
+   "summary": {
+    "tr": "6 mm seramik trimer kondansatör. Üstteki yarıklı rotor yarım turda kapasiteyi en küçükten en büyüğe değiştirir; bacak aralığı 5 mm."
+   },
+   "keywords": [
+    "trimer",
+    "varyabl",
+    "ayarlı kondansatör",
+    "variable capacitor"
+   ],
+   "referenceDesignatorPrefix": "C",
+   "variant": {
+    "manufacturer": "generic",
+    "partNumber": "6 mm seramik trimer, 5–30 pF",
+    "package": "Trimmer D6mm P5.0mm"
+   },
+   "mountingType": "tht",
+   "breadboardCompatible": true,
+   "pinCount": 2,
+   "connectionPointCount": 2,
+   "sizeMm": {
+    "x": 6.2,
+    "y": 9.63,
+    "z": 5.9088
+   },
+   "assets": {
+    "model": "assets/models/capacitor-variable-trimmer.glb",
+    "thumbnail": "assets/thumbnails/capacitor-variable-trimmer.png",
+    "metadata": "assets/metadata/capacitor-variable-trimmer.json"
+   },
+   "capabilities": {
+    "visualModel": "available",
+    "physicalMetadata": "validated",
+    "electricalPins": "validated",
+    "simulationModel": "reference-only",
+    "schematicSymbol": "reference-only",
+    "pcbFootprint": "reference-only"
+   },
+   "validationStatus": "validated",
+   "stats": {
+    "triangles": 230,
+    "materials": 5,
+    "glbBytes": 13628,
+    "textures": 0
+   }
+  },
+  {
+   "id": "inductor-axial",
+   "typeNumber": 12,
+   "category": "passive",
+   "names": {
+    "tr": "Eksenel Bobin",
+    "en": "Axial Inductor"
+   },
+   "summary": {
+    "tr": "Renk bantlı kalıplı eksenel RF şok bobini. Gövde yaklaşık 9,2 × 4,0 mm, bacak aralığı 12,7 mm."
+   },
+   "keywords": [
+    "bobin",
+    "endüktör",
+    "inductor",
+    "şok",
+    "eksenel"
+   ],
+   "referenceDesignatorPrefix": "L",
+   "variant": {
+    "manufacturer": "generic",
+    "partNumber": "1 mH eksenel şok bobini",
+    "package": "L Axial L9.2mm D4.0mm"
+   },
+   "mountingType": "tht",
+   "breadboardCompatible": true,
+   "pinCount": 2,
+   "connectionPointCount": 2,
+   "sizeMm": {
+    "x": 13.3,
+    "y": 9.25,
+    "z": 3.8997
+   },
+   "assets": {
+    "model": "assets/models/inductor-axial.glb",
+    "thumbnail": "assets/thumbnails/inductor-axial.png",
+    "metadata": "assets/metadata/inductor-axial.json"
+   },
+   "capabilities": {
+    "visualModel": "available",
+    "physicalMetadata": "validated",
+    "electricalPins": "validated",
+    "simulationModel": "reference-only",
+    "schematicSymbol": "reference-only",
+    "pcbFootprint": "reference-only"
+   },
+   "validationStatus": "validated",
+   "stats": {
+    "triangles": 472,
+    "materials": 6,
+    "glbBytes": 15496,
+    "textures": 0
+   }
+  },
+  {
+   "id": "inductor-radial",
+   "typeNumber": 13,
+   "category": "passive",
+   "names": {
+    "tr": "Radyal Bobin (Tambur Çekirdek)",
+    "en": "Radial Inductor (Drum Core)"
+   },
+   "summary": {
+    "tr": "Ferrit tambur çekirdekli, siyah makaronlu radyal güç bobini. Çap yaklaşık 9 mm, bacak aralığı 5 mm."
+   },
+   "keywords": [
+    "bobin",
+    "endüktör",
+    "inductor",
+    "radyal",
+    "ferrit"
+   ],
+   "referenceDesignatorPrefix": "L",
+   "variant": {
+    "manufacturer": "Bourns",
+    "partNumber": "RLB0914 serisi",
+    "package": "L Radial D9.0mm P5.00mm"
+   },
+   "mountingType": "tht",
+   "breadboardCompatible": true,
+   "pinCount": 2,
+   "connectionPointCount": 2,
+   "sizeMm": {
+    "x": 9.0,
+    "y": 17.82,
+    "z": 9.0
+   },
+   "assets": {
+    "model": "assets/models/inductor-radial.glb",
+    "thumbnail": "assets/thumbnails/inductor-radial.png",
+    "metadata": "assets/metadata/inductor-radial.json"
+   },
+   "capabilities": {
+    "visualModel": "available",
+    "physicalMetadata": "validated",
+    "electricalPins": "validated",
+    "simulationModel": "reference-only",
+    "schematicSymbol": "reference-only",
+    "pcbFootprint": "reference-only"
+   },
+   "validationStatus": "validated",
+   "stats": {
+    "triangles": 315,
+    "materials": 4,
+    "glbBytes": 13860,
+    "textures": 0
+   }
+  },
+  {
+   "id": "inductor-smd-power",
+   "typeNumber": 14,
+   "category": "passive",
+   "names": {
+    "tr": "SMD Güç Bobini (6 × 6 mm)",
+    "en": "SMD Power Inductor (6 × 6 mm)"
+   },
+   "summary": {
+    "tr": "Yarı ekranlı SMD güç bobini. Gövde 6,0 × 6,0 × 4,5 mm; üstte üç haneli değer kodu."
+   },
+   "keywords": [
+    "bobin",
+    "smd",
+    "güç bobini",
+    "inductor",
+    "ekranlı"
+   ],
+   "referenceDesignatorPrefix": "L",
+   "variant": {
+    "manufacturer": "Bourns",
+    "partNumber": "SRN6045-100M",
+    "package": "SRN6045"
+   },
+   "mountingType": "smd",
+   "breadboardCompatible": false,
+   "pinCount": 2,
+   "connectionPointCount": 2,
+   "sizeMm": {
+    "x": 6.04,
+    "y": 4.53,
+    "z": 6.0
+   },
+   "assets": {
+    "model": "assets/models/inductor-smd-power.glb",
+    "thumbnail": "assets/thumbnails/inductor-smd-power.png",
+    "metadata": "assets/metadata/inductor-smd-power.json"
+   },
+   "capabilities": {
+    "visualModel": "available",
+    "physicalMetadata": "validated",
+    "electricalPins": "validated",
+    "simulationModel": "reference-only",
+    "schematicSymbol": "reference-only",
+    "pcbFootprint": "reference-only"
+   },
+   "validationStatus": "validated",
+   "stats": {
+    "triangles": 104,
+    "materials": 4,
+    "glbBytes": 8324,
+    "textures": 0
+   }
+  },
+  {
+   "id": "choke-common-mode",
+   "typeNumber": 15,
+   "category": "passive",
+   "names": {
+    "tr": "Ortak Mod Şok Bobini",
+    "en": "Common-Mode Choke"
+   },
+   "summary": {
+    "tr": "Toroid çekirdek üzerine iki simetrik sargılı, dört bacaklı ortak mod şok bobini. Bacaklar 10,16 × 7,62 mm ızgaradadır."
+   },
+   "keywords": [
+    "ortak mod",
+    "şok",
+    "common mode",
+    "choke",
+    "emi",
+    "filtre"
+   ],
+   "referenceDesignatorPrefix": "L",
+   "variant": {
+    "manufacturer": "generic",
+    "partNumber": "2 × 1 mH toroid ortak mod şok",
+    "package": "CMC THT 4 pin"
+   },
+   "mountingType": "tht",
+   "breadboardCompatible": true,
+   "pinCount": 4,
+   "connectionPointCount": 4,
+   "sizeMm": {
+    "x": 13.0,
+    "y": 17.1112,
+    "z": 9.6
+   },
+   "assets": {
+    "model": "assets/models/choke-common-mode.glb",
+    "thumbnail": "assets/thumbnails/choke-common-mode.png",
+    "metadata": "assets/metadata/choke-common-mode.json"
+   },
+   "capabilities": {
+    "visualModel": "available",
+    "physicalMetadata": "validated",
+    "electricalPins": "validated",
+    "simulationModel": "reference-only",
+    "schematicSymbol": "reference-only",
+    "pcbFootprint": "reference-only"
+   },
+   "validationStatus": "validated",
+   "stats": {
+    "triangles": 620,
+    "materials": 4,
+    "glbBytes": 24424,
+    "textures": 0
+   }
+  },
+  {
+   "id": "diode-rectifier-1n4007",
+   "typeNumber": 16,
+   "category": "semiconductor",
+   "names": {
+    "tr": "Doğrultucu Diyot (1N4007)",
+    "en": "Rectifier Diode (1N4007)"
+   },
+   "summary": {
+    "tr": "1 A, 1000 V genel amaçlı silikon doğrultucu diyot. DO-41 kılıf; gümüş renkli bant katodu gösterir."
+   },
+   "keywords": [
+    "diyot",
+    "diode",
+    "doğrultucu",
+    "rectifier",
+    "1n4007"
+   ],
+   "referenceDesignatorPrefix": "D",
+   "variant": {
+    "manufacturer": "onsemi",
+    "partNumber": "1N4007",
+    "package": "DO-41"
+   },
+   "mountingType": "tht",
+   "breadboardCompatible": true,
+   "pinCount": 2,
+   "connectionPointCount": 2,
+   "sizeMm": {
+    "x": 10.96,
+    "y": 7.97,
+    "z": 2.6713
+   },
+   "assets": {
+    "model": "assets/models/diode-rectifier-1n4007.glb",
+    "thumbnail": "assets/thumbnails/diode-rectifier-1n4007.png",
+    "metadata": "assets/metadata/diode-rectifier-1n4007.json"
+   },
+   "capabilities": {
+    "visualModel": "available",
+    "physicalMetadata": "validated",
+    "electricalPins": "validated",
+    "simulationModel": "reference-only",
+    "schematicSymbol": "reference-only",
+    "pcbFootprint": "reference-only"
+   },
+   "validationStatus": "validated",
+   "stats": {
+    "triangles": 276,
+    "materials": 3,
+    "glbBytes": 10728,
+    "textures": 0
+   }
+  },
+  {
+   "id": "diode-signal-1n4148",
+   "typeNumber": 17,
+   "category": "semiconductor",
+   "names": {
+    "tr": "Küçük Sinyal Diyodu (1N4148)",
+    "en": "Small-Signal Diode (1N4148)"
+   },
+   "summary": {
+    "tr": "Hızlı anahtarlama yapan küçük sinyal diyodu. Cam DO-35 kılıf; siyah bant katodu gösterir."
+   },
+   "keywords": [
+    "diyot",
+    "diode",
+    "sinyal",
+    "1n4148",
+    "anahtarlama"
+   ],
+   "referenceDesignatorPrefix": "D",
+   "variant": {
+    "manufacturer": "Vishay",
+    "partNumber": "1N4148",
+    "package": "DO-35"
+   },
+   "mountingType": "tht",
+   "breadboardCompatible": true,
+   "pinCount": 2,
+   "connectionPointCount": 2,
+   "sizeMm": {
+    "x": 8.12,
+    "y": 7.12,
+    "z": 1.89
+   },
+   "assets": {
+    "model": "assets/models/diode-signal-1n4148.glb",
+    "thumbnail": "assets/thumbnails/diode-signal-1n4148.png",
+    "metadata": "assets/metadata/diode-signal-1n4148.json"
+   },
+   "capabilities": {
+    "visualModel": "available",
+    "physicalMetadata": "validated",
+    "electricalPins": "validated",
+    "simulationModel": "reference-only",
+    "schematicSymbol": "reference-only",
+    "pcbFootprint": "reference-only"
+   },
+   "validationStatus": "validated",
+   "stats": {
+    "triangles": 340,
+    "materials": 5,
+    "glbBytes": 13376,
+    "textures": 0
+   }
+  },
+  {
+   "id": "diode-schottky-1n5819",
+   "typeNumber": 18,
+   "category": "semiconductor",
+   "names": {
+    "tr": "Schottky Diyot (1N5819)",
+    "en": "Schottky Diode (1N5819)"
+   },
+   "summary": {
+    "tr": "1 A, 40 V düşük ileri gerilimli Schottky bariyer diyodu. DO-41 kılıf; bant katodu gösterir."
+   },
+   "keywords": [
+    "diyot",
+    "diode",
+    "schottky",
+    "1n5819",
+    "şotki"
+   ],
+   "referenceDesignatorPrefix": "D",
+   "variant": {
+    "manufacturer": "onsemi",
+    "partNumber": "1N5819",
+    "package": "DO-41"
+   },
+   "mountingType": "tht",
+   "breadboardCompatible": true,
+   "pinCount": 2,
+   "connectionPointCount": 2,
+   "sizeMm": {
+    "x": 10.96,
+    "y": 7.97,
+    "z": 2.6713
+   },
+   "assets": {
+    "model": "assets/models/diode-schottky-1n5819.glb",
+    "thumbnail": "assets/thumbnails/diode-schottky-1n5819.png",
+    "metadata": "assets/metadata/diode-schottky-1n5819.json"
+   },
+   "capabilities": {
+    "visualModel": "available",
+    "physicalMetadata": "validated",
+    "electricalPins": "validated",
+    "simulationModel": "reference-only",
+    "schematicSymbol": "reference-only",
+    "pcbFootprint": "reference-only"
+   },
+   "validationStatus": "validated",
+   "stats": {
+    "triangles": 276,
+    "materials": 3,
+    "glbBytes": 10744,
+    "textures": 0
+   }
+  },
+  {
+   "id": "diode-zener-1n4733a",
+   "typeNumber": 19,
+   "category": "semiconductor",
+   "names": {
+    "tr": "Zener Diyot (1N4733A, 5,1 V)",
+    "en": "Zener Diode (1N4733A, 5.1 V)"
+   },
+   "summary": {
+    "tr": "5,1 V, 1 W zener gerilim regülatör diyodu. Cam DO-41 kılıf; siyah bant katodu gösterir. Ters kutuplamada zener geriliminde iletir."
+   },
+   "keywords": [
+    "diyot",
+    "diode",
+    "zener",
+    "1n4733",
+    "regülatör"
+   ],
+   "referenceDesignatorPrefix": "D",
+   "variant": {
+    "manufacturer": "Vishay",
+    "partNumber": "1N4733A",
+    "package": "DO-41 (cam)"
+   },
+   "mountingType": "tht",
+   "breadboardCompatible": true,
+   "pinCount": 2,
+   "connectionPointCount": 2,
+   "sizeMm": {
+    "x": 10.96,
+    "y": 7.87,
+    "z": 2.64
+   },
+   "assets": {
+    "model": "assets/models/diode-zener-1n4733a.glb",
+    "thumbnail": "assets/thumbnails/diode-zener-1n4733a.png",
+    "metadata": "assets/metadata/diode-zener-1n4733a.json"
+   },
+   "capabilities": {
+    "visualModel": "available",
+    "physicalMetadata": "validated",
+    "electricalPins": "validated",
+    "simulationModel": "reference-only",
+    "schematicSymbol": "reference-only",
+    "pcbFootprint": "reference-only"
+   },
+   "validationStatus": "validated",
+   "stats": {
+    "triangles": 340,
+    "materials": 5,
+    "glbBytes": 13368,
+    "textures": 0
+   }
+  },
+  {
+   "id": "diode-tvs-p6ke6v8a",
+   "typeNumber": 20,
+   "category": "semiconductor",
+   "names": {
+    "tr": "TVS Diyot (P6KE6.8A)",
+    "en": "TVS Diode (P6KE6.8A)"
+   },
+   "summary": {
+    "tr": "600 W tepe güçlü tek yönlü geçici gerilim bastırıcı diyot. DO-15 kılıf; bant katodu gösterir."
+   },
+   "keywords": [
+    "diyot",
+    "diode",
+    "tvs",
+    "transil",
+    "koruma",
+    "p6ke"
+   ],
+   "referenceDesignatorPrefix": "D",
+   "variant": {
+    "manufacturer": "Vishay",
+    "partNumber": "P6KE6.8A",
+    "package": "DO-15 (DO-204AC)"
+   },
+   "mountingType": "tht",
+   "breadboardCompatible": true,
+   "pinCount": 2,
+   "connectionPointCount": 2,
+   "sizeMm": {
+    "x": 13.5,
+    "y": 8.57,
+    "z": 3.2563
+   },
+   "assets": {
+    "model": "assets/models/diode-tvs-p6ke6v8a.glb",
+    "thumbnail": "assets/thumbnails/diode-tvs-p6ke6v8a.png",
+    "metadata": "assets/metadata/diode-tvs-p6ke6v8a.json"
+   },
+   "capabilities": {
+    "visualModel": "available",
+    "physicalMetadata": "validated",
+    "electricalPins": "validated",
+    "simulationModel": "reference-only",
+    "schematicSymbol": "reference-only",
+    "pcbFootprint": "reference-only"
+   },
+   "validationStatus": "validated",
+   "stats": {
+    "triangles": 276,
+    "materials": 3,
+    "glbBytes": 10716,
+    "textures": 0
+   }
+  },
+  {
+   "id": "photodiode-bpw34",
+   "typeNumber": 21,
+   "category": "semiconductor",
+   "names": {
+    "tr": "Fotodiyot (BPW34)",
+    "en": "Photodiode (BPW34)"
+   },
+   "summary": {
+    "tr": "Görünür ve yakın kızılötesi ışığa duyarlı silikon PIN fotodiyot. Şeffaf düz gövde 4,5 × 4,0 × 2,0 mm, bacaklar gövdenin iki kısa kenarından çıkar; bacak aralığı 5,1 mm, duyarlı alan 3 × 3 mm."
+   },
+   "keywords": [
+    "fotodiyot",
+    "photodiode",
+    "ışık",
+    "bpw34",
+    "optik"
+   ],
+   "referenceDesignatorPrefix": "D",
+   "variant": {
+    "manufacturer": "Vishay",
+    "partNumber": "BPW34",
+    "package": "BPW34 düz kılıf"
+   },
+   "mountingType": "tht",
+   "breadboardCompatible": true,
+   "pinCount": 2,
+   "connectionPointCount": 2,
+   "sizeMm": {
+    "x": 5.38,
+    "y": 5.5,
+    "z": 4.3
+   },
+   "assets": {
+    "model": "assets/models/photodiode-bpw34.glb",
+    "thumbnail": "assets/thumbnails/photodiode-bpw34.png",
+    "metadata": "assets/metadata/photodiode-bpw34.json"
+   },
+   "capabilities": {
+    "visualModel": "available",
+    "physicalMetadata": "validated",
+    "electricalPins": "validated",
+    "simulationModel": "reference-only",
+    "schematicSymbol": "reference-only",
+    "pcbFootprint": "reference-only"
+   },
+   "validationStatus": "validated",
+   "stats": {
+    "triangles": 180,
+    "materials": 3,
+    "glbBytes": 10340,
+    "textures": 0
+   }
+  },
+  {
+   "id": "bridge-rectifier-db107",
+   "typeNumber": 22,
+   "category": "semiconductor",
+   "names": {
+    "tr": "Köprü Doğrultucu (DB107)",
+    "en": "Bridge Rectifier (DB107)"
+   },
+   "summary": {
+    "tr": "1 A, 1000 V tek fazlı köprü doğrultucu, DIP-4 (DB-1) kılıf. İki AC girişi ve +/− DC çıkışı vardır."
+   },
+   "keywords": [
+    "köprü",
+    "doğrultucu",
+    "bridge",
+    "rectifier",
+    "db107"
+   ],
+   "referenceDesignatorPrefix": "BR",
+   "variant": {
+    "manufacturer": "Diodes Incorporated (ve eşdeğerleri)",
+    "partNumber": "DB107",
+    "package": "DB-1 (DIP-4)"
+   },
+   "mountingType": "tht",
+   "breadboardCompatible": false,
+   "pinCount": 4,
+   "connectionPointCount": 4,
+   "sizeMm": {
+    "x": 8.3,
+    "y": 7.12,
+    "z": 7.87
+   },
+   "assets": {
+    "model": "assets/models/bridge-rectifier-db107.glb",
+    "thumbnail": "assets/thumbnails/bridge-rectifier-db107.png",
+    "metadata": "assets/metadata/bridge-rectifier-db107.json"
+   },
+   "capabilities": {
+    "visualModel": "available",
+    "physicalMetadata": "validated",
+    "electricalPins": "validated",
+    "simulationModel": "reference-only",
+    "schematicSymbol": "reference-only",
+    "pcbFootprint": "reference-only"
+   },
+   "validationStatus": "validated",
+   "stats": {
+    "triangles": 320,
+    "materials": 3,
+    "glbBytes": 17488,
+    "textures": 0
+   }
+  },
+  {
+   "id": "transistor-npn-2n3904",
+   "typeNumber": 23,
+   "category": "semiconductor",
+   "names": {
+    "tr": "NPN Transistör (2N3904)",
+    "en": "NPN Bipolar Transistor (2N3904)"
+   },
+   "summary": {
+    "tr": "Genel amaçlı NPN küçük sinyal transistörü, TO-92 kılıf. Bacak sırası (düz yüz önde): E, B, C."
+   },
+   "keywords": [
+    "transistör",
+    "transistor",
+    "to-92",
+    "npn",
+    "bjt",
+    "2n3904"
+   ],
+   "referenceDesignatorPrefix": "Q",
+   "variant": {
+    "manufacturer": "onsemi",
+    "partNumber": "2N3904",
+    "package": "TO-92 (TO-226AA)"
+   },
+   "mountingType": "tht",
+   "breadboardCompatible": true,
+   "pinCount": 3,
+   "connectionPointCount": 3,
+   "sizeMm": {
+    "x": 5.53,
+    "y": 14.0,
+    "z": 3.62
+   },
+   "assets": {
+    "model": "assets/models/transistor-npn-2n3904.glb",
+    "thumbnail": "assets/thumbnails/transistor-npn-2n3904.png",
+    "metadata": "assets/metadata/transistor-npn-2n3904.json"
+   },
+   "capabilities": {
+    "visualModel": "available",
+    "physicalMetadata": "validated",
+    "electricalPins": "validated",
+    "simulationModel": "reference-only",
+    "schematicSymbol": "reference-only",
+    "pcbFootprint": "reference-only"
+   },
+   "validationStatus": "validated",
+   "stats": {
+    "triangles": 228,
+    "materials": 3,
+    "glbBytes": 11896,
+    "textures": 0
+   }
+  },
+  {
+   "id": "transistor-pnp-2n3906",
+   "typeNumber": 24,
+   "category": "semiconductor",
+   "names": {
+    "tr": "PNP Transistör (2N3906)",
+    "en": "PNP Bipolar Transistor (2N3906)"
+   },
+   "summary": {
+    "tr": "Genel amaçlı PNP küçük sinyal transistörü, TO-92 kılıf. Bacak sırası (düz yüz önde): E, B, C."
+   },
+   "keywords": [
+    "transistör",
+    "transistor",
+    "to-92",
+    "pnp",
+    "bjt",
+    "2n3906"
+   ],
+   "referenceDesignatorPrefix": "Q",
+   "variant": {
+    "manufacturer": "onsemi",
+    "partNumber": "2N3906",
+    "package": "TO-92 (TO-226AA)"
+   },
+   "mountingType": "tht",
+   "breadboardCompatible": true,
+   "pinCount": 3,
+   "connectionPointCount": 3,
+   "sizeMm": {
+    "x": 5.53,
+    "y": 14.0,
+    "z": 3.62
+   },
+   "assets": {
+    "model": "assets/models/transistor-pnp-2n3906.glb",
+    "thumbnail": "assets/thumbnails/transistor-pnp-2n3906.png",
+    "metadata": "assets/metadata/transistor-pnp-2n3906.json"
+   },
+   "capabilities": {
+    "visualModel": "available",
+    "physicalMetadata": "validated",
+    "electricalPins": "validated",
+    "simulationModel": "reference-only",
+    "schematicSymbol": "reference-only",
+    "pcbFootprint": "reference-only"
+   },
+   "validationStatus": "validated",
+   "stats": {
+    "triangles": 234,
+    "materials": 3,
+    "glbBytes": 12076,
+    "textures": 0
+   }
+  },
+  {
+   "id": "mosfet-n-irlz44n",
+   "typeNumber": 25,
+   "category": "semiconductor",
+   "names": {
+    "tr": "N-Kanal MOSFET (IRLZ44N)",
+    "en": "N-Channel MOSFET (IRLZ44N)"
+   },
+   "summary": {
+    "tr": "Mantık seviyesinde sürülebilen 55 V N-kanal güç MOSFET'i, TO-220AB kılıf. Bacak sırası: G, D, S."
+   },
+   "keywords": [
+    "to-220",
+    "mosfet",
+    "n-kanal",
+    "irlz44n",
+    "transistör"
+   ],
+   "referenceDesignatorPrefix": "Q",
+   "variant": {
+    "manufacturer": "Infineon (International Rectifier)",
+    "partNumber": "IRLZ44N",
+    "package": "TO-220AB"
+   },
+   "mountingType": "tht",
+   "breadboardCompatible": true,
+   "pinCount": 3,
+   "connectionPointCount": 4,
+   "sizeMm": {
+    "x": 10.0,
+    "y": 24.2,
+    "z": 4.52
+   },
+   "assets": {
+    "model": "assets/models/mosfet-n-irlz44n.glb",
+    "thumbnail": "assets/thumbnails/mosfet-n-irlz44n.png",
+    "metadata": "assets/metadata/mosfet-n-irlz44n.json"
+   },
+   "capabilities": {
+    "visualModel": "available",
+    "physicalMetadata": "validated",
+    "electricalPins": "validated",
+    "simulationModel": "reference-only",
+    "schematicSymbol": "reference-only",
+    "pcbFootprint": "reference-only"
+   },
+   "validationStatus": "validated",
+   "stats": {
+    "triangles": 242,
+    "materials": 4,
+    "glbBytes": 14284,
+    "textures": 0
+   }
+  },
+  {
+   "id": "mosfet-p-irf9540n",
+   "typeNumber": 26,
+   "category": "semiconductor",
+   "names": {
+    "tr": "P-Kanal MOSFET (IRF9540N)",
+    "en": "P-Channel MOSFET (IRF9540N)"
+   },
+   "summary": {
+    "tr": "−100 V P-kanal güç MOSFET'i, TO-220AB kılıf. Bacak sırası: G, D, S."
+   },
+   "keywords": [
+    "to-220",
+    "mosfet",
+    "p-kanal",
+    "irf9540n",
+    "transistör"
+   ],
+   "referenceDesignatorPrefix": "Q",
+   "variant": {
+    "manufacturer": "Infineon (International Rectifier)",
+    "partNumber": "IRF9540N",
+    "package": "TO-220AB"
+   },
+   "mountingType": "tht",
+   "breadboardCompatible": true,
+   "pinCount": 3,
+   "connectionPointCount": 4,
+   "sizeMm": {
+    "x": 10.0,
+    "y": 24.2,
+    "z": 4.52
+   },
+   "assets": {
+    "model": "assets/models/mosfet-p-irf9540n.glb",
+    "thumbnail": "assets/thumbnails/mosfet-p-irf9540n.png",
+    "metadata": "assets/metadata/mosfet-p-irf9540n.json"
+   },
+   "capabilities": {
+    "visualModel": "available",
+    "physicalMetadata": "validated",
+    "electricalPins": "validated",
+    "simulationModel": "reference-only",
+    "schematicSymbol": "reference-only",
+    "pcbFootprint": "reference-only"
+   },
+   "validationStatus": "validated",
+   "stats": {
+    "triangles": 280,
+    "materials": 4,
+    "glbBytes": 15432,
+    "textures": 0
+   }
+  },
+  {
+   "id": "jfet-n-2n5457",
+   "typeNumber": 27,
+   "category": "semiconductor",
+   "names": {
+    "tr": "N-Kanal JFET (2N5457)",
+    "en": "N-Channel JFET (2N5457)"
+   },
+   "summary": {
+    "tr": "Genel amaçlı N-kanal eklem alan etkili transistör, TO-92 kılıf. Bacak sırası (düz yüz önde): D, S, G."
+   },
+   "keywords": [
+    "transistör",
+    "transistor",
+    "to-92",
+    "jfet",
+    "fet",
+    "2n5457"
+   ],
+   "referenceDesignatorPrefix": "Q",
+   "variant": {
+    "manufacturer": "onsemi",
+    "partNumber": "2N5457",
+    "package": "TO-92 (TO-226AA)"
+   },
+   "mountingType": "tht",
+   "breadboardCompatible": true,
+   "pinCount": 3,
+   "connectionPointCount": 3,
+   "sizeMm": {
+    "x": 5.53,
+    "y": 14.0,
+    "z": 3.62
+   },
+   "assets": {
+    "model": "assets/models/jfet-n-2n5457.glb",
+    "thumbnail": "assets/thumbnails/jfet-n-2n5457.png",
+    "metadata": "assets/metadata/jfet-n-2n5457.json"
+   },
+   "capabilities": {
+    "visualModel": "available",
+    "physicalMetadata": "validated",
+    "electricalPins": "validated",
+    "simulationModel": "reference-only",
+    "schematicSymbol": "reference-only",
+    "pcbFootprint": "reference-only"
+   },
+   "validationStatus": "validated",
+   "stats": {
+    "triangles": 200,
+    "materials": 3,
+    "glbBytes": 11128,
+    "textures": 0
+   }
+  },
+  {
+   "id": "scr-bt151",
+   "typeNumber": 28,
+   "category": "semiconductor",
+   "names": {
+    "tr": "Tristör (SCR, BT151-500R)",
+    "en": "SCR Thyristor (BT151-500R)"
+   },
+   "summary": {
+    "tr": "500 V, 12 A tristör (SCR), TO-220AB kılıf. Bacak sırası: K (katot), A (anot), G (kapı)."
+   },
+   "keywords": [
+    "to-220",
+    "tristör",
+    "scr",
+    "thyristor",
+    "bt151"
+   ],
+   "referenceDesignatorPrefix": "Q",
+   "variant": {
+    "manufacturer": "WeEn Semiconductors (NXP)",
+    "partNumber": "BT151-500R",
+    "package": "TO-220AB"
+   },
+   "mountingType": "tht",
+   "breadboardCompatible": true,
+   "pinCount": 3,
+   "connectionPointCount": 4,
+   "sizeMm": {
+    "x": 10.0,
+    "y": 24.2,
+    "z": 4.52
+   },
+   "assets": {
+    "model": "assets/models/scr-bt151.glb",
+    "thumbnail": "assets/thumbnails/scr-bt151.png",
+    "metadata": "assets/metadata/scr-bt151.json"
+   },
+   "capabilities": {
+    "visualModel": "available",
+    "physicalMetadata": "validated",
+    "electricalPins": "validated",
+    "simulationModel": "reference-only",
+    "schematicSymbol": "reference-only",
+    "pcbFootprint": "reference-only"
+   },
+   "validationStatus": "validated",
+   "stats": {
+    "triangles": 294,
+    "materials": 4,
+    "glbBytes": 15828,
+    "textures": 0
+   }
+  },
+  {
+   "id": "triac-bt136",
+   "typeNumber": 29,
+   "category": "semiconductor",
+   "names": {
+    "tr": "Triyak (BT136-600E)",
+    "en": "TRIAC (BT136-600E)"
+   },
+   "summary": {
+    "tr": "600 V, 4 A hassas kapılı triyak, TO-220AB kılıf. Bacak sırası: MT1, MT2, G."
+   },
+   "keywords": [
+    "to-220",
+    "triyak",
+    "triac",
+    "ac anahtar",
+    "bt136"
+   ],
+   "referenceDesignatorPrefix": "Q",
+   "variant": {
+    "manufacturer": "WeEn Semiconductors (NXP)",
+    "partNumber": "BT136-600E",
+    "package": "TO-220AB"
+   },
+   "mountingType": "tht",
+   "breadboardCompatible": true,
+   "pinCount": 3,
+   "connectionPointCount": 4,
+   "sizeMm": {
+    "x": 10.0,
+    "y": 24.2,
+    "z": 4.52
+   },
+   "assets": {
+    "model": "assets/models/triac-bt136.glb",
+    "thumbnail": "assets/thumbnails/triac-bt136.png",
+    "metadata": "assets/metadata/triac-bt136.json"
+   },
+   "capabilities": {
+    "visualModel": "available",
+    "physicalMetadata": "validated",
+    "electricalPins": "validated",
+    "simulationModel": "reference-only",
+    "schematicSymbol": "reference-only",
+    "pcbFootprint": "reference-only"
+   },
+   "validationStatus": "validated",
+   "stats": {
+    "triangles": 313,
+    "materials": 4,
+    "glbBytes": 16368,
+    "textures": 0
+   }
+  },
+  {
+   "id": "optocoupler-pc817",
+   "typeNumber": 30,
+   "category": "semiconductor",
+   "names": {
+    "tr": "Optokuplör (PC817)",
+    "en": "Optocoupler (PC817)"
+   },
+   "summary": {
+    "tr": "Kızılötesi LED ve fototransistörden oluşan tek kanallı optik yalıtıcı, DIP-4 kılıf. Pinler: 1 anot, 2 katot, 3 emiter, 4 kolektör."
+   },
+   "keywords": [
+    "optokuplör",
+    "optocoupler",
+    "yalıtım",
+    "pc817",
+    "optik"
+   ],
+   "referenceDesignatorPrefix": "U",
+   "variant": {
+    "manufacturer": "Sharp",
+    "partNumber": "PC817X",
+    "package": "DIP-4"
+   },
+   "mountingType": "tht",
+   "breadboardCompatible": true,
+   "pinCount": 4,
+   "connectionPointCount": 4,
+   "sizeMm": {
+    "x": 4.58,
+    "y": 7.32,
+    "z": 7.87
+   },
+   "assets": {
+    "model": "assets/models/optocoupler-pc817.glb",
+    "thumbnail": "assets/thumbnails/optocoupler-pc817.png",
+    "metadata": "assets/metadata/optocoupler-pc817.json"
+   },
+   "capabilities": {
+    "visualModel": "available",
+    "physicalMetadata": "validated",
+    "electricalPins": "validated",
+    "simulationModel": "reference-only",
+    "schematicSymbol": "reference-only",
+    "pcbFootprint": "reference-only"
+   },
+   "validationStatus": "validated",
+   "stats": {
+    "triangles": 294,
+    "materials": 4,
+    "glbBytes": 17376,
+    "textures": 0
+   }
+  },
+  {
+   "id": "ic-ne555-dip8",
+   "typeNumber": 31,
+   "category": "integrated-circuit",
+   "names": {
+    "tr": "NE555 Zamanlayıcı",
+    "en": "NE555 Timer"
+   },
+   "summary": {
+    "tr": "Tek kararlı ve kararsız çalışma için hassas zamanlayıcı entegresi, 8 bacaklı PDIP kılıf."
+   },
+   "keywords": [
+    "entegre",
+    "ic",
+    "dip",
+    "ne555p",
+    "555",
+    "zamanlayıcı",
+    "timer",
+    "osilatör"
+   ],
+   "referenceDesignatorPrefix": "U",
+   "variant": {
+    "manufacturer": "Texas Instruments",
+    "partNumber": "NE555P",
+    "package": "PDIP-8 (P)"
+   },
+   "mountingType": "tht",
+   "breadboardCompatible": true,
+   "pinCount": 8,
+   "connectionPointCount": 8,
+   "sizeMm": {
+    "x": 9.81,
+    "y": 7.12,
+    "z": 7.87
+   },
+   "assets": {
+    "model": "assets/models/ic-ne555-dip8.glb",
+    "thumbnail": "assets/thumbnails/ic-ne555-dip8.png",
+    "metadata": "assets/metadata/ic-ne555-dip8.json"
+   },
+   "capabilities": {
+    "visualModel": "available",
+    "physicalMetadata": "validated",
+    "electricalPins": "validated",
+    "simulationModel": "reference-only",
+    "schematicSymbol": "reference-only",
+    "pcbFootprint": "reference-only"
+   },
+   "validationStatus": "validated",
+   "stats": {
+    "triangles": 501,
+    "materials": 4,
+    "glbBytes": 28120,
+    "textures": 0
+   }
+  },
+  {
+   "id": "ic-lm358-dip8",
+   "typeNumber": 32,
+   "category": "integrated-circuit",
+   "names": {
+    "tr": "LM358 Çift İşlemsel Yükselteç",
+    "en": "LM358 Dual Operational Amplifier"
+   },
+   "summary": {
+    "tr": "Tek beslemeyle çalışabilen çift işlemsel yükselteç, 8 bacaklı PDIP kılıf."
+   },
+   "keywords": [
+    "entegre",
+    "ic",
+    "dip",
+    "lm358p",
+    "opamp",
+    "işlemsel yükselteç",
+    "lm358"
+   ],
+   "referenceDesignatorPrefix": "U",
+   "variant": {
+    "manufacturer": "Texas Instruments",
+    "partNumber": "LM358P",
+    "package": "PDIP-8 (P)"
+   },
+   "mountingType": "tht",
+   "breadboardCompatible": true,
+   "pinCount": 8,
+   "connectionPointCount": 8,
+   "sizeMm": {
+    "x": 9.81,
+    "y": 7.12,
+    "z": 7.87
+   },
+   "assets": {
+    "model": "assets/models/ic-lm358-dip8.glb",
+    "thumbnail": "assets/thumbnails/ic-lm358-dip8.png",
+    "metadata": "assets/metadata/ic-lm358-dip8.json"
+   },
+   "capabilities": {
+    "visualModel": "available",
+    "physicalMetadata": "validated",
+    "electricalPins": "validated",
+    "simulationModel": "reference-only",
+    "schematicSymbol": "reference-only",
+    "pcbFootprint": "reference-only"
+   },
+   "validationStatus": "validated",
+   "stats": {
+    "triangles": 527,
+    "materials": 4,
+    "glbBytes": 28804,
+    "textures": 0
+   }
+  },
+  {
+   "id": "ic-lm324-dip14",
+   "typeNumber": 33,
+   "category": "integrated-circuit",
+   "names": {
+    "tr": "LM324 Dörtlü İşlemsel Yükselteç",
+    "en": "LM324 Quad Operational Amplifier"
+   },
+   "summary": {
+    "tr": "Tek beslemeyle çalışabilen dörtlü işlemsel yükselteç, 14 bacaklı PDIP kılıf."
+   },
+   "keywords": [
+    "entegre",
+    "ic",
+    "dip",
+    "lm324n",
+    "opamp",
+    "işlemsel yükselteç",
+    "lm324"
+   ],
+   "referenceDesignatorPrefix": "U",
+   "variant": {
+    "manufacturer": "Texas Instruments",
+    "partNumber": "LM324N",
+    "package": "PDIP-14 (N)"
+   },
+   "mountingType": "tht",
+   "breadboardCompatible": true,
+   "pinCount": 14,
+   "connectionPointCount": 14,
+   "sizeMm": {
+    "x": 19.3,
+    "y": 7.12,
+    "z": 7.87
+   },
+   "assets": {
+    "model": "assets/models/ic-lm324-dip14.glb",
+    "thumbnail": "assets/thumbnails/ic-lm324-dip14.png",
+    "metadata": "assets/metadata/ic-lm324-dip14.json"
+   },
+   "capabilities": {
+    "visualModel": "available",
+    "physicalMetadata": "validated",
+    "electricalPins": "validated",
+    "simulationModel": "reference-only",
+    "schematicSymbol": "reference-only",
+    "pcbFootprint": "reference-only"
+   },
+   "validationStatus": "validated",
+   "stats": {
+    "triangles": 789,
+    "materials": 4,
+    "glbBytes": 43272,
+    "textures": 0
+   }
+  },
+  {
+   "id": "ic-lm393-dip8",
+   "typeNumber": 34,
+   "category": "integrated-circuit",
+   "names": {
+    "tr": "LM393 Çift Karşılaştırıcı",
+    "en": "LM393 Dual Comparator"
+   },
+   "summary": {
+    "tr": "Açık kolektör çıkışlı çift gerilim karşılaştırıcı, 8 bacaklı PDIP kılıf. Çıkışlara çekme direnci gerekir."
+   },
+   "keywords": [
+    "entegre",
+    "ic",
+    "dip",
+    "lm393p",
+    "karşılaştırıcı",
+    "comparator",
+    "lm393"
+   ],
+   "referenceDesignatorPrefix": "U",
+   "variant": {
+    "manufacturer": "Texas Instruments",
+    "partNumber": "LM393P",
+    "package": "PDIP-8 (P)"
+   },
+   "mountingType": "tht",
+   "breadboardCompatible": true,
+   "pinCount": 8,
+   "connectionPointCount": 8,
+   "sizeMm": {
+    "x": 9.81,
+    "y": 7.12,
+    "z": 7.87
+   },
+   "assets": {
+    "model": "assets/models/ic-lm393-dip8.glb",
+    "thumbnail": "assets/thumbnails/ic-lm393-dip8.png",
+    "metadata": "assets/metadata/ic-lm393-dip8.json"
+   },
+   "capabilities": {
+    "visualModel": "available",
+    "physicalMetadata": "validated",
+    "electricalPins": "validated",
+    "simulationModel": "reference-only",
+    "schematicSymbol": "reference-only",
+    "pcbFootprint": "reference-only"
+   },
+   "validationStatus": "validated",
+   "stats": {
+    "triangles": 525,
+    "materials": 4,
+    "glbBytes": 28792,
+    "textures": 0
+   }
+  },
+  {
+   "id": "ic-lm741-dip8",
+   "typeNumber": 35,
+   "category": "integrated-circuit",
+   "names": {
+    "tr": "LM741 İşlemsel Yükselteç",
+    "en": "LM741 Operational Amplifier"
+   },
+   "summary": {
+    "tr": "Klasik genel amaçlı tekli işlemsel yükselteç, 8 bacaklı PDIP kılıf. Simetrik besleme ile çalışır."
+   },
+   "keywords": [
+    "entegre",
+    "ic",
+    "dip",
+    "lm741cn",
+    "opamp",
+    "741",
+    "işlemsel yükselteç"
+   ],
+   "referenceDesignatorPrefix": "U",
+   "variant": {
+    "manufacturer": "Texas Instruments",
+    "partNumber": "LM741CN",
+    "package": "PDIP-8 (P)"
+   },
+   "mountingType": "tht",
+   "breadboardCompatible": true,
+   "pinCount": 8,
+   "connectionPointCount": 8,
+   "sizeMm": {
+    "x": 9.81,
+    "y": 7.12,
+    "z": 7.87
+   },
+   "assets": {
+    "model": "assets/models/ic-lm741-dip8.glb",
+    "thumbnail": "assets/thumbnails/ic-lm741-dip8.png",
+    "metadata": "assets/metadata/ic-lm741-dip8.json"
+   },
+   "capabilities": {
+    "visualModel": "available",
+    "physicalMetadata": "validated",
+    "electricalPins": "validated",
+    "simulationModel": "reference-only",
+    "schematicSymbol": "reference-only",
+    "pcbFootprint": "reference-only"
+   },
+   "validationStatus": "validated",
+   "stats": {
+    "triangles": 481,
+    "materials": 4,
+    "glbBytes": 27564,
+    "textures": 0
+   }
+  },
+  {
+   "id": "ic-74hc00-dip14",
+   "typeNumber": 36,
+   "category": "integrated-circuit",
+   "names": {
+    "tr": "74HC00 Dörtlü VE DEĞİL (NAND) Kapısı",
+    "en": "74HC00 Quad NAND Gate"
+   },
+   "summary": {
+    "tr": "Dört adet iki girişli VE DEĞİL kapısı içeren yüksek hızlı CMOS entegre, 14 bacaklı PDIP."
+   },
+   "keywords": [
+    "entegre",
+    "ic",
+    "dip",
+    "sn74hc00n",
+    "nand",
+    "ve değil",
+    "lojik",
+    "kapı",
+    "74hc00"
+   ],
+   "referenceDesignatorPrefix": "U",
+   "variant": {
+    "manufacturer": "Texas Instruments",
+    "partNumber": "SN74HC00N",
+    "package": "PDIP-14 (N)"
+   },
+   "mountingType": "tht",
+   "breadboardCompatible": true,
+   "pinCount": 14,
+   "connectionPointCount": 14,
+   "sizeMm": {
+    "x": 19.3,
+    "y": 7.12,
+    "z": 7.87
+   },
+   "assets": {
+    "model": "assets/models/ic-74hc00-dip14.glb",
+    "thumbnail": "assets/thumbnails/ic-74hc00-dip14.png",
+    "metadata": "assets/metadata/ic-74hc00-dip14.json"
+   },
+   "capabilities": {
+    "visualModel": "available",
+    "physicalMetadata": "validated",
+    "electricalPins": "validated",
+    "simulationModel": "reference-only",
+    "schematicSymbol": "reference-only",
+    "pcbFootprint": "reference-only"
+   },
+   "validationStatus": "validated",
+   "stats": {
+    "triangles": 820,
+    "materials": 4,
+    "glbBytes": 44256,
+    "textures": 0
+   }
+  },
+  {
+   "id": "ic-74hc04-dip14",
+   "typeNumber": 37,
+   "category": "integrated-circuit",
+   "names": {
+    "tr": "74HC04 Altılı DEĞİL (Evirici) Kapısı",
+    "en": "74HC04 Hex Inverter"
+   },
+   "summary": {
+    "tr": "Altı adet evirici (DEĞİL) kapısı içeren yüksek hızlı CMOS entegre, 14 bacaklı PDIP."
+   },
+   "keywords": [
+    "entegre",
+    "ic",
+    "dip",
+    "sn74hc04n",
+    "değil",
+    "evirici",
+    "inverter",
+    "not",
+    "74hc04"
+   ],
+   "referenceDesignatorPrefix": "U",
+   "variant": {
+    "manufacturer": "Texas Instruments",
+    "partNumber": "SN74HC04N",
+    "package": "PDIP-14 (N)"
+   },
+   "mountingType": "tht",
+   "breadboardCompatible": true,
+   "pinCount": 14,
+   "connectionPointCount": 14,
+   "sizeMm": {
+    "x": 19.3,
+    "y": 7.12,
+    "z": 7.87
+   },
+   "assets": {
+    "model": "assets/models/ic-74hc04-dip14.glb",
+    "thumbnail": "assets/thumbnails/ic-74hc04-dip14.png",
+    "metadata": "assets/metadata/ic-74hc04-dip14.json"
+   },
+   "capabilities": {
+    "visualModel": "available",
+    "physicalMetadata": "validated",
+    "electricalPins": "validated",
+    "simulationModel": "reference-only",
+    "schematicSymbol": "reference-only",
+    "pcbFootprint": "reference-only"
+   },
+   "validationStatus": "validated",
+   "stats": {
+    "triangles": 819,
+    "materials": 4,
+    "glbBytes": 44224,
+    "textures": 0
+   }
+  },
+  {
+   "id": "ic-74hc08-dip14",
+   "typeNumber": 38,
+   "category": "integrated-circuit",
+   "names": {
+    "tr": "74HC08 Dörtlü VE (AND) Kapısı",
+    "en": "74HC08 Quad AND Gate"
+   },
+   "summary": {
+    "tr": "Dört adet iki girişli VE kapısı içeren yüksek hızlı CMOS entegre, 14 bacaklı PDIP."
+   },
+   "keywords": [
+    "entegre",
+    "ic",
+    "dip",
+    "sn74hc08n",
+    "and",
+    "ve",
+    "lojik",
+    "kapı",
+    "74hc08"
+   ],
+   "referenceDesignatorPrefix": "U",
+   "variant": {
+    "manufacturer": "Texas Instruments",
+    "partNumber": "SN74HC08N",
+    "package": "PDIP-14 (N)"
+   },
+   "mountingType": "tht",
+   "breadboardCompatible": true,
+   "pinCount": 14,
+   "connectionPointCount": 14,
+   "sizeMm": {
+    "x": 19.3,
+    "y": 7.12,
+    "z": 7.87
+   },
+   "assets": {
+    "model": "assets/models/ic-74hc08-dip14.glb",
+    "thumbnail": "assets/thumbnails/ic-74hc08-dip14.png",
+    "metadata": "assets/metadata/ic-74hc08-dip14.json"
+   },
+   "capabilities": {
+    "visualModel": "available",
+    "physicalMetadata": "validated",
+    "electricalPins": "validated",
+    "simulationModel": "reference-only",
+    "schematicSymbol": "reference-only",
+    "pcbFootprint": "reference-only"
+   },
+   "validationStatus": "validated",
+   "stats": {
+    "triangles": 838,
+    "materials": 4,
+    "glbBytes": 44748,
+    "textures": 0
+   }
+  },
+  {
+   "id": "ic-74hc32-dip14",
+   "typeNumber": 39,
+   "category": "integrated-circuit",
+   "names": {
+    "tr": "74HC32 Dörtlü VEYA (OR) Kapısı",
+    "en": "74HC32 Quad OR Gate"
+   },
+   "summary": {
+    "tr": "Dört adet iki girişli VEYA kapısı içeren yüksek hızlı CMOS entegre, 14 bacaklı PDIP."
+   },
+   "keywords": [
+    "entegre",
+    "ic",
+    "dip",
+    "sn74hc32n",
+    "or",
+    "veya",
+    "lojik",
+    "kapı",
+    "74hc32"
+   ],
+   "referenceDesignatorPrefix": "U",
+   "variant": {
+    "manufacturer": "Texas Instruments",
+    "partNumber": "SN74HC32N",
+    "package": "PDIP-14 (N)"
+   },
+   "mountingType": "tht",
+   "breadboardCompatible": true,
+   "pinCount": 14,
+   "connectionPointCount": 14,
+   "sizeMm": {
+    "x": 19.3,
+    "y": 7.12,
+    "z": 7.87
+   },
+   "assets": {
+    "model": "assets/models/ic-74hc32-dip14.glb",
+    "thumbnail": "assets/thumbnails/ic-74hc32-dip14.png",
+    "metadata": "assets/metadata/ic-74hc32-dip14.json"
+   },
+   "capabilities": {
+    "visualModel": "available",
+    "physicalMetadata": "validated",
+    "electricalPins": "validated",
+    "simulationModel": "reference-only",
+    "schematicSymbol": "reference-only",
+    "pcbFootprint": "reference-only"
+   },
+   "validationStatus": "validated",
+   "stats": {
+    "triangles": 830,
+    "materials": 4,
+    "glbBytes": 44652,
+    "textures": 0
+   }
+  },
+  {
+   "id": "ic-74hc86-dip14",
+   "typeNumber": 40,
+   "category": "integrated-circuit",
+   "names": {
+    "tr": "74HC86 Dörtlü ÖZEL VEYA (XOR) Kapısı",
+    "en": "74HC86 Quad XOR Gate"
+   },
+   "summary": {
+    "tr": "Dört adet iki girişli ÖZEL VEYA kapısı içeren yüksek hızlı CMOS entegre, 14 bacaklı PDIP."
+   },
+   "keywords": [
+    "entegre",
+    "ic",
+    "dip",
+    "sn74hc86n",
+    "xor",
+    "özel veya",
+    "lojik",
+    "kapı",
+    "74hc86"
+   ],
+   "referenceDesignatorPrefix": "U",
+   "variant": {
+    "manufacturer": "Texas Instruments",
+    "partNumber": "SN74HC86N",
+    "package": "PDIP-14 (N)"
+   },
+   "mountingType": "tht",
+   "breadboardCompatible": true,
+   "pinCount": 14,
+   "connectionPointCount": 14,
+   "sizeMm": {
+    "x": 19.3,
+    "y": 7.12,
+    "z": 7.87
+   },
+   "assets": {
+    "model": "assets/models/ic-74hc86-dip14.glb",
+    "thumbnail": "assets/thumbnails/ic-74hc86-dip14.png",
+    "metadata": "assets/metadata/ic-74hc86-dip14.json"
+   },
+   "capabilities": {
+    "visualModel": "available",
+    "physicalMetadata": "validated",
+    "electricalPins": "validated",
+    "simulationModel": "reference-only",
+    "schematicSymbol": "reference-only",
+    "pcbFootprint": "reference-only"
+   },
+   "validationStatus": "validated",
+   "stats": {
+    "triangles": 843,
+    "materials": 4,
+    "glbBytes": 44896,
+    "textures": 0
+   }
+  },
+  {
+   "id": "ic-74hc74-dip14",
+   "typeNumber": 41,
+   "category": "integrated-circuit",
+   "names": {
+    "tr": "74HC74 Çift D Tipi Flip-Flop",
+    "en": "74HC74 Dual D-Type Flip-Flop"
+   },
+   "summary": {
+    "tr": "Kurma ve silme girişli, yükselen kenar tetiklemeli iki D tipi flip-flop; 14 bacaklı PDIP."
+   },
+   "keywords": [
+    "entegre",
+    "ic",
+    "dip",
+    "sn74hc74n",
+    "flip-flop",
+    "d tipi",
+    "bellek",
+    "74hc74"
+   ],
+   "referenceDesignatorPrefix": "U",
+   "variant": {
+    "manufacturer": "Texas Instruments",
+    "partNumber": "SN74HC74N",
+    "package": "PDIP-14 (N)"
+   },
+   "mountingType": "tht",
+   "breadboardCompatible": true,
+   "pinCount": 14,
+   "connectionPointCount": 14,
+   "sizeMm": {
+    "x": 19.3,
+    "y": 7.12,
+    "z": 7.87
+   },
+   "assets": {
+    "model": "assets/models/ic-74hc74-dip14.glb",
+    "thumbnail": "assets/thumbnails/ic-74hc74-dip14.png",
+    "metadata": "assets/metadata/ic-74hc74-dip14.json"
+   },
+   "capabilities": {
+    "visualModel": "available",
+    "physicalMetadata": "validated",
+    "electricalPins": "validated",
+    "simulationModel": "reference-only",
+    "schematicSymbol": "reference-only",
+    "pcbFootprint": "reference-only"
+   },
+   "validationStatus": "validated",
+   "stats": {
+    "triangles": 807,
+    "materials": 4,
+    "glbBytes": 43912,
+    "textures": 0
+   }
+  },
+  {
+   "id": "ic-74hc595-dip16",
+   "typeNumber": 42,
+   "category": "integrated-circuit",
+   "names": {
+    "tr": "74HC595 Kaydırmalı Kaydedici",
+    "en": "74HC595 Shift Register"
+   },
+   "summary": {
+    "tr": "Çıkış tutuculu 8 bit seri giriş-paralel çıkış kaydırmalı kaydedici, 16 bacaklı PDIP. Az pinle çok çıkış sürmek için kullanılır."
+   },
+   "keywords": [
+    "entegre",
+    "ic",
+    "dip",
+    "sn74hc595n",
+    "shift register",
+    "kaydırmalı kaydedici",
+    "595"
+   ],
+   "referenceDesignatorPrefix": "U",
+   "variant": {
+    "manufacturer": "Texas Instruments",
+    "partNumber": "SN74HC595N",
+    "package": "PDIP-16 (N)"
+   },
+   "mountingType": "tht",
+   "breadboardCompatible": true,
+   "pinCount": 16,
+   "connectionPointCount": 16,
+   "sizeMm": {
+    "x": 19.3,
+    "y": 7.12,
+    "z": 7.87
+   },
+   "assets": {
+    "model": "assets/models/ic-74hc595-dip16.glb",
+    "thumbnail": "assets/thumbnails/ic-74hc595-dip16.png",
+    "metadata": "assets/metadata/ic-74hc595-dip16.json"
+   },
+   "capabilities": {
+    "visualModel": "available",
+    "physicalMetadata": "validated",
+    "electricalPins": "validated",
+    "simulationModel": "reference-only",
+    "schematicSymbol": "reference-only",
+    "pcbFootprint": "reference-only"
+   },
+   "validationStatus": "validated",
+   "stats": {
+    "triangles": 939,
+    "materials": 4,
+    "glbBytes": 50144,
+    "textures": 0
+   }
+  },
+  {
+   "id": "ic-cd4017-dip16",
+   "typeNumber": 43,
+   "category": "integrated-circuit",
+   "names": {
+    "tr": "CD4017 Onlu Sayıcı",
+    "en": "CD4017 Decade Counter"
+   },
+   "summary": {
+    "tr": "On adet kodu çözülmüş çıkışı olan CMOS onlu (Johnson) sayıcı, 16 bacaklı PDIP."
+   },
+   "keywords": [
+    "entegre",
+    "ic",
+    "dip",
+    "cd4017be",
+    "sayıcı",
+    "counter",
+    "4017",
+    "johnson"
+   ],
+   "referenceDesignatorPrefix": "U",
+   "variant": {
+    "manufacturer": "Texas Instruments",
+    "partNumber": "CD4017BE",
+    "package": "PDIP-16 (N)"
+   },
+   "mountingType": "tht",
+   "breadboardCompatible": true,
+   "pinCount": 16,
+   "connectionPointCount": 16,
+   "sizeMm": {
+    "x": 19.3,
+    "y": 7.12,
+    "z": 7.87
+   },
+   "assets": {
+    "model": "assets/models/ic-cd4017-dip16.glb",
+    "thumbnail": "assets/thumbnails/ic-cd4017-dip16.png",
+    "metadata": "assets/metadata/ic-cd4017-dip16.json"
+   },
+   "capabilities": {
+    "visualModel": "available",
+    "physicalMetadata": "validated",
+    "electricalPins": "validated",
+    "simulationModel": "reference-only",
+    "schematicSymbol": "reference-only",
+    "pcbFootprint": "reference-only"
+   },
+   "validationStatus": "validated",
+   "stats": {
+    "triangles": 908,
+    "materials": 4,
+    "glbBytes": 48972,
+    "textures": 0
+   }
+  },
+  {
+   "id": "ic-lm386-dip8",
+   "typeNumber": 44,
+   "category": "integrated-circuit",
+   "names": {
+    "tr": "LM386 Ses Yükselteci",
+    "en": "LM386 Audio Amplifier"
+   },
+   "summary": {
+    "tr": "Düşük gerilimli ses güç yükselteci, 8 bacaklı PDIP. Kazanç 20–200 arasında dış elemanlarla ayarlanır."
+   },
+   "keywords": [
+    "entegre",
+    "ic",
+    "dip",
+    "lm386n-1",
+    "ses",
+    "yükselteç",
+    "audio",
+    "amplifier",
+    "lm386"
+   ],
+   "referenceDesignatorPrefix": "U",
+   "variant": {
+    "manufacturer": "Texas Instruments",
+    "partNumber": "LM386N-1",
+    "package": "PDIP-8 (P)"
+   },
+   "mountingType": "tht",
+   "breadboardCompatible": true,
+   "pinCount": 8,
+   "connectionPointCount": 8,
+   "sizeMm": {
+    "x": 9.81,
+    "y": 7.12,
+    "z": 7.87
+   },
+   "assets": {
+    "model": "assets/models/ic-lm386-dip8.glb",
+    "thumbnail": "assets/thumbnails/ic-lm386-dip8.png",
+    "metadata": "assets/metadata/ic-lm386-dip8.json"
+   },
+   "capabilities": {
+    "visualModel": "available",
+    "physicalMetadata": "validated",
+    "electricalPins": "validated",
+    "simulationModel": "reference-only",
+    "schematicSymbol": "reference-only",
+    "pcbFootprint": "reference-only"
+   },
+   "validationStatus": "validated",
+   "stats": {
+    "triangles": 528,
+    "materials": 4,
+    "glbBytes": 28932,
+    "textures": 0
+   }
+  },
+  {
+   "id": "ic-uln2003a-dip16",
+   "typeNumber": 45,
+   "category": "integrated-circuit",
+   "names": {
+    "tr": "ULN2003A Darlington Transistör Dizisi",
+    "en": "ULN2003A Darlington Transistor Array"
+   },
+   "summary": {
+    "tr": "Yedi kanallı, serbest geçiş diyotlu yüksek gerilim Darlington sürücü dizisi; 16 bacaklı PDIP. Röle ve adım motoru sürmek için kullanılır."
+   },
+   "keywords": [
+    "entegre",
+    "ic",
+    "dip",
+    "uln2003an",
+    "darlington",
+    "sürücü",
+    "driver",
+    "uln2003",
+    "röle sürücü"
+   ],
+   "referenceDesignatorPrefix": "U",
+   "variant": {
+    "manufacturer": "Texas Instruments",
+    "partNumber": "ULN2003AN",
+    "package": "PDIP-16 (N)"
+   },
+   "mountingType": "tht",
+   "breadboardCompatible": true,
+   "pinCount": 16,
+   "connectionPointCount": 16,
+   "sizeMm": {
+    "x": 19.3,
+    "y": 7.12,
+    "z": 7.87
+   },
+   "assets": {
+    "model": "assets/models/ic-uln2003a-dip16.glb",
+    "thumbnail": "assets/thumbnails/ic-uln2003a-dip16.png",
+    "metadata": "assets/metadata/ic-uln2003a-dip16.json"
+   },
+   "capabilities": {
+    "visualModel": "available",
+    "physicalMetadata": "validated",
+    "electricalPins": "validated",
+    "simulationModel": "reference-only",
+    "schematicSymbol": "reference-only",
+    "pcbFootprint": "reference-only"
+   },
+   "validationStatus": "validated",
+   "stats": {
+    "triangles": 924,
+    "materials": 4,
+    "glbBytes": 49604,
+    "textures": 0
+   }
+  },
+  {
+   "id": "board-arduino-uno-r3",
+   "typeNumber": 46,
+   "category": "development-board",
+   "names": {
+    "tr": "Arduino Uno R3",
+    "en": "Arduino Uno R3"
+   },
+   "summary": {
+    "tr": "ATmega328P tabanlı 8 bit geliştirme kartı. 14 sayısal G/Ç (6'sı PWM), 6 analog giriş, USB-B ve 5,5 × 2,1 mm DC giriş. Kart 68,58 × 53,34 mm; dişi başlıklar Arduino kalkan (shield) düzenindedir."
+   },
+   "keywords": [
+    "geliştirme kartı",
+    "mikrodenetleyici",
+    "board",
+    "arduino",
+    "uno",
+    "atmega328p"
+   ],
+   "referenceDesignatorPrefix": "A",
+   "variant": {
+    "manufacturer": "Arduino",
+    "partNumber": "A000066",
+    "package": "Geliştirme kartı"
+   },
+   "mountingType": "board",
+   "breadboardCompatible": false,
+   "pinCount": 28,
+   "connectionPointCount": 38,
+   "sizeMm": {
+    "x": 74.92,
+    "y": 15.0,
+    "z": 53.34
+   },
+   "assets": {
+    "model": "assets/models/board-arduino-uno-r3.glb",
+    "thumbnail": "assets/thumbnails/board-arduino-uno-r3.png",
+    "metadata": "assets/metadata/board-arduino-uno-r3.json"
+   },
+   "capabilities": {
+    "visualModel": "available",
+    "physicalMetadata": "validated",
+    "electricalPins": "validated",
+    "simulationModel": "reference-only",
+    "schematicSymbol": "reference-only",
+    "pcbFootprint": "not-applicable"
+   },
+   "validationStatus": "validated",
+   "stats": {
+    "triangles": 5593,
+    "materials": 21,
+    "glbBytes": 270592,
+    "textures": 0
+   }
+  },
+  {
+   "id": "board-arduino-nano",
+   "typeNumber": 47,
+   "category": "development-board",
+   "names": {
+    "tr": "Arduino Nano (Klasik)",
+    "en": "Arduino Nano (Classic)"
+   },
+   "summary": {
+    "tr": "ATmega328P tabanlı, breadboard'a takılabilen küçük geliştirme kartı. Kart 43,18 × 17,78 mm; iki sıra 15'er pin, sıra aralığı 15,24 mm; Mini-B USB."
+   },
+   "keywords": [
+    "geliştirme kartı",
+    "mikrodenetleyici",
+    "board",
+    "arduino",
+    "nano",
+    "atmega328p"
+   ],
+   "referenceDesignatorPrefix": "A",
+   "variant": {
+    "manufacturer": "Arduino",
+    "partNumber": "A000005",
+    "package": "Geliştirme kartı"
+   },
+   "mountingType": "board",
+   "breadboardCompatible": true,
+   "pinCount": 28,
+   "connectionPointCount": 36,
+   "sizeMm": {
+    "x": 45.01,
+    "y": 18.88,
+    "z": 17.78
+   },
+   "assets": {
+    "model": "assets/models/board-arduino-nano.glb",
+    "thumbnail": "assets/thumbnails/board-arduino-nano.png",
+    "metadata": "assets/metadata/board-arduino-nano.json"
+   },
+   "capabilities": {
+    "visualModel": "available",
+    "physicalMetadata": "validated",
+    "electricalPins": "validated",
+    "simulationModel": "reference-only",
+    "schematicSymbol": "reference-only",
+    "pcbFootprint": "not-applicable"
+   },
+   "validationStatus": "validated",
+   "stats": {
+    "triangles": 2854,
+    "materials": 18,
+    "glbBytes": 145572,
+    "textures": 0
+   }
+  },
+  {
+   "id": "board-arduino-mega-2560",
+   "typeNumber": 48,
+   "category": "development-board",
+   "names": {
+    "tr": "Arduino Mega 2560 R3",
+    "en": "Arduino Mega 2560 R3"
+   },
+   "summary": {
+    "tr": "ATmega2560 tabanlı, 54 sayısal G/Ç (15'i PWM) ve 16 analog girişli geliştirme kartı. Kart yaklaşık 101,6 × 53,34 mm; ilk bölüm Uno ile aynı kalkan düzenindedir, sağ uçta 2×18 çift sıra başlık bulunur."
+   },
+   "keywords": [
+    "geliştirme kartı",
+    "mikrodenetleyici",
+    "board",
+    "arduino",
+    "mega",
+    "atmega2560"
+   ],
+   "referenceDesignatorPrefix": "A",
+   "variant": {
+    "manufacturer": "Arduino",
+    "partNumber": "A000067",
+    "package": "Geliştirme kartı"
+   },
+   "mountingType": "board",
+   "breadboardCompatible": false,
+   "pinCount": 78,
+   "connectionPointCount": 92,
+   "sizeMm": {
+    "x": 107.94,
+    "y": 15.0,
+    "z": 53.34
+   },
+   "assets": {
+    "model": "assets/models/board-arduino-mega-2560.glb",
+    "thumbnail": "assets/thumbnails/board-arduino-mega-2560.png",
+    "metadata": "assets/metadata/board-arduino-mega-2560.json"
+   },
+   "capabilities": {
+    "visualModel": "available",
+    "physicalMetadata": "validated",
+    "electricalPins": "validated",
+    "simulationModel": "reference-only",
+    "schematicSymbol": "reference-only",
+    "pcbFootprint": "not-applicable"
+   },
+   "validationStatus": "validated",
+   "stats": {
+    "triangles": 8248,
+    "materials": 21,
+    "glbBytes": 401732,
+    "textures": 0
+   }
+  },
+  {
+   "id": "board-arduino-leonardo",
+   "typeNumber": 49,
+   "category": "development-board",
+   "names": {
+    "tr": "Arduino Leonardo",
+    "en": "Arduino Leonardo"
+   },
+   "summary": {
+    "tr": "Dahili USB'li ATmega32U4 tabanlı geliştirme kartı; Uno ile aynı kart ölçüsü ve başlık düzeni, Micro-B USB. I2C hatları D2 (SDA) ve D3 (SCL) üzerindedir; SPI yalnızca ICSP başlığındadır."
+   },
+   "keywords": [
+    "geliştirme kartı",
+    "mikrodenetleyici",
+    "board",
+    "arduino",
+    "leonardo",
+    "atmega32u4"
+   ],
+   "referenceDesignatorPrefix": "A",
+   "variant": {
+    "manufacturer": "Arduino",
+    "partNumber": "A000057",
+    "package": "Geliştirme kartı"
+   },
+   "mountingType": "board",
+   "breadboardCompatible": false,
+   "pinCount": 31,
+   "connectionPointCount": 38,
+   "sizeMm": {
+    "x": 70.38,
+    "y": 15.0,
+    "z": 53.34
+   },
+   "assets": {
+    "model": "assets/models/board-arduino-leonardo.glb",
+    "thumbnail": "assets/thumbnails/board-arduino-leonardo.png",
+    "metadata": "assets/metadata/board-arduino-leonardo.json"
+   },
+   "capabilities": {
+    "visualModel": "available",
+    "physicalMetadata": "validated",
+    "electricalPins": "validated",
+    "simulationModel": "reference-only",
+    "schematicSymbol": "reference-only",
+    "pcbFootprint": "not-applicable"
+   },
+   "validationStatus": "validated",
+   "stats": {
+    "triangles": 4888,
+    "materials": 20,
+    "glbBytes": 239220,
+    "textures": 0
+   }
+  },
+  {
+   "id": "board-arduino-micro",
+   "typeNumber": 50,
+   "category": "development-board",
+   "names": {
+    "tr": "Arduino Micro",
+    "en": "Arduino Micro"
+   },
+   "summary": {
+    "tr": "ATmega32U4 tabanlı, breadboard'a takılabilen dahili USB'li küçük kart. Kart 48 × 18 mm; iki sıra 17'şer pin, sıra aralığı 15,24 mm; Micro-B USB."
+   },
+   "keywords": [
+    "geliştirme kartı",
+    "mikrodenetleyici",
+    "board",
+    "arduino",
+    "micro",
+    "atmega32u4"
+   ],
+   "referenceDesignatorPrefix": "A",
+   "variant": {
+    "manufacturer": "Arduino",
+    "partNumber": "A000053",
+    "package": "Geliştirme kartı"
+   },
+   "mountingType": "board",
+   "breadboardCompatible": true,
+   "pinCount": 32,
+   "connectionPointCount": 40,
+   "sizeMm": {
+    "x": 49.1,
+    "y": 18.88,
+    "z": 17.78
+   },
+   "assets": {
+    "model": "assets/models/board-arduino-micro.glb",
+    "thumbnail": "assets/thumbnails/board-arduino-micro.png",
+    "metadata": "assets/metadata/board-arduino-micro.json"
+   },
+   "capabilities": {
+    "visualModel": "available",
+    "physicalMetadata": "validated",
+    "electricalPins": "validated",
+    "simulationModel": "reference-only",
+    "schematicSymbol": "reference-only",
+    "pcbFootprint": "not-applicable"
+   },
+   "validationStatus": "validated",
+   "stats": {
+    "triangles": 3220,
+    "materials": 19,
+    "glbBytes": 174348,
+    "textures": 0
+   }
+  },
+  {
+   "id": "board-esp32-devkitc",
+   "typeNumber": 51,
+   "category": "development-board",
+   "names": {
+    "tr": "ESP32 DevKitC V4",
+    "en": "ESP32 DevKitC V4"
+   },
+   "summary": {
+    "tr": "ESP32-WROOM-32E modüllü Wi-Fi ve Bluetooth geliştirme kartı. İki sıra 19'ar pin, sıra aralığı 25,4 mm; kart 48,26 × 27,94 mm, anten çıkıntısıyla toplam 54,3 mm. 3,3 V lojik."
+   },
+   "keywords": [
+    "geliştirme kartı",
+    "mikrodenetleyici",
+    "board",
+    "esp32",
+    "wifi",
+    "bluetooth",
+    "devkitc",
+    "espressif"
+   ],
+   "referenceDesignatorPrefix": "A",
+   "variant": {
+    "manufacturer": "Espressif Systems",
+    "partNumber": "ESP32-DevKitC-32E",
+    "package": "Geliştirme kartı"
+   },
+   "mountingType": "board",
+   "breadboardCompatible": true,
+   "pinCount": 36,
+   "connectionPointCount": 38,
+   "sizeMm": {
+    "x": 55.3,
+    "y": 13.46,
+    "z": 27.94
+   },
+   "assets": {
+    "model": "assets/models/board-esp32-devkitc.glb",
+    "thumbnail": "assets/thumbnails/board-esp32-devkitc.png",
+    "metadata": "assets/metadata/board-esp32-devkitc.json"
+   },
+   "capabilities": {
+    "visualModel": "available",
+    "physicalMetadata": "validated",
+    "electricalPins": "validated",
+    "simulationModel": "reference-only",
+    "schematicSymbol": "reference-only",
+    "pcbFootprint": "not-applicable"
+   },
+   "validationStatus": "validated",
+   "stats": {
+    "triangles": 2741,
+    "materials": 14,
+    "glbBytes": 135060,
+    "textures": 0
+   }
+  },
+  {
+   "id": "board-esp8266-nodemcu",
+   "typeNumber": 52,
+   "category": "development-board",
+   "names": {
+    "tr": "ESP8266 NodeMCU (DevKit v1.0)",
+    "en": "ESP8266 NodeMCU (DevKit v1.0)"
+   },
+   "summary": {
+    "tr": "ESP-12E modüllü Wi-Fi geliştirme kartı (NodeMCU DevKit v1.0, CP2102). İki sıra 15'er pin, sıra aralığı 22,86 mm; kart 48,26 × 25,4 mm. 3,3 V lojik."
+   },
+   "keywords": [
+    "geliştirme kartı",
+    "mikrodenetleyici",
+    "board",
+    "esp8266",
+    "nodemcu",
+    "wifi",
+    "esp-12e"
+   ],
+   "referenceDesignatorPrefix": "A",
+   "variant": {
+    "manufacturer": "NodeMCU (açık donanım)",
+    "partNumber": "NodeMCU DevKit v1.0 (ESP-12E)",
+    "package": "Geliştirme kartı"
+   },
+   "mountingType": "board",
+   "breadboardCompatible": true,
+   "pinCount": 25,
+   "connectionPointCount": 30,
+   "sizeMm": {
+    "x": 49.26,
+    "y": 13.46,
+    "z": 25.4
+   },
+   "assets": {
+    "model": "assets/models/board-esp8266-nodemcu.glb",
+    "thumbnail": "assets/thumbnails/board-esp8266-nodemcu.png",
+    "metadata": "assets/metadata/board-esp8266-nodemcu.json"
+   },
+   "capabilities": {
+    "visualModel": "available",
+    "physicalMetadata": "validated",
+    "electricalPins": "validated",
+    "simulationModel": "reference-only",
+    "schematicSymbol": "reference-only",
+    "pcbFootprint": "not-applicable"
+   },
+   "validationStatus": "validated",
+   "stats": {
+    "triangles": 3004,
+    "materials": 14,
+    "glbBytes": 140832,
+    "textures": 0
+   }
+  },
+  {
+   "id": "board-stm32-nucleo-f401re",
+   "typeNumber": 53,
+   "category": "development-board",
+   "names": {
+    "tr": "STM32 Nucleo-F401RE",
+    "en": "STM32 Nucleo-F401RE"
+   },
+   "summary": {
+    "tr": "STM32F401RE (ARM Cortex-M4) tabanlı Nucleo-64 geliştirme kartı; dahili ST-LINK/V2-1 hata ayıklayıcı, Arduino Uno V3 dişi başlıkları ve iki adet 2×19 ST morpho erkek başlık. Kart 70 × 82,5 mm, 3,3 V lojik."
+   },
+   "keywords": [
+    "geliştirme kartı",
+    "mikrodenetleyici",
+    "board",
+    "stm32",
+    "nucleo",
+    "f401re",
+    "arm",
+    "cortex-m4"
+   ],
+   "referenceDesignatorPrefix": "A",
+   "variant": {
+    "manufacturer": "STMicroelectronics",
+    "partNumber": "NUCLEO-F401RE",
+    "package": "Geliştirme kartı"
+   },
+   "mountingType": "board",
+   "breadboardCompatible": false,
+   "pinCount": 72,
+   "connectionPointCount": 184,
+   "sizeMm": {
+    "x": 70.0,
+    "y": 18.84,
+    "z": 83.5
+   },
+   "assets": {
+    "model": "assets/models/board-stm32-nucleo-f401re.glb",
+    "thumbnail": "assets/thumbnails/board-stm32-nucleo-f401re.png",
+    "metadata": "assets/metadata/board-stm32-nucleo-f401re.json"
+   },
+   "capabilities": {
+    "visualModel": "available",
+    "physicalMetadata": "validated",
+    "electricalPins": "validated",
+    "simulationModel": "reference-only",
+    "schematicSymbol": "reference-only",
+    "pcbFootprint": "not-applicable"
+   },
+   "validationStatus": "validated",
+   "stats": {
+    "triangles": 4351,
+    "materials": 16,
+    "glbBytes": 265208,
+    "textures": 0
+   }
+  },
+  {
+   "id": "board-raspberry-pi-pico",
+   "typeNumber": 54,
+   "category": "development-board",
+   "names": {
+    "tr": "Raspberry Pi Pico",
+    "en": "Raspberry Pi Pico"
+   },
+   "summary": {
+    "tr": "RP2040 çift çekirdekli mikrodenetleyicili kart. 51 × 21 × 1 mm; iki sıra 20'şer pin, sıra aralığı 17,78 mm; Micro-B USB. 3,3 V lojik, 26 çok işlevli GPIO (3'ü ADC)."
+   },
+   "keywords": [
+    "geliştirme kartı",
+    "mikrodenetleyici",
+    "board",
+    "raspberry pi",
+    "pico",
+    "rp2040"
+   ],
+   "referenceDesignatorPrefix": "A",
+   "variant": {
+    "manufacturer": "Raspberry Pi Ltd",
+    "partNumber": "Raspberry Pi Pico (SC0915)",
+    "package": "Geliştirme kartı"
+   },
+   "mountingType": "board",
+   "breadboardCompatible": true,
+   "pinCount": 34,
+   "connectionPointCount": 40,
+   "sizeMm": {
+    "x": 52.3,
+    "y": 12.34,
+    "z": 21.0
+   },
+   "assets": {
+    "model": "assets/models/board-raspberry-pi-pico.glb",
+    "thumbnail": "assets/thumbnails/board-raspberry-pi-pico.png",
+    "metadata": "assets/metadata/board-raspberry-pi-pico.json"
+   },
+   "capabilities": {
+    "visualModel": "available",
+    "physicalMetadata": "validated",
+    "electricalPins": "validated",
+    "simulationModel": "reference-only",
+    "schematicSymbol": "reference-only",
+    "pcbFootprint": "not-applicable"
+   },
+   "validationStatus": "validated",
+   "stats": {
+    "triangles": 1651,
+    "materials": 14,
+    "glbBytes": 92192,
+    "textures": 0
+   }
+  },
+  {
+   "id": "board-raspberry-pi-pico-w",
+   "typeNumber": 55,
+   "category": "development-board",
+   "names": {
+    "tr": "Raspberry Pi Pico W",
+    "en": "Raspberry Pi Pico W"
+   },
+   "summary": {
+    "tr": "Pico ile aynı ölçü ve pin düzeninde, 2,4 GHz Wi-Fi ve Bluetooth modüllü (CYW43439) RP2040 kartı. Metal ekran kutusu ve kart üstü anten USB'nin karşı ucundadır."
+   },
+   "keywords": [
+    "geliştirme kartı",
+    "mikrodenetleyici",
+    "board",
+    "raspberry pi",
+    "pico w",
+    "rp2040",
+    "wifi"
+   ],
+   "referenceDesignatorPrefix": "A",
+   "variant": {
+    "manufacturer": "Raspberry Pi Ltd",
+    "partNumber": "Raspberry Pi Pico W (SC0918)",
+    "package": "Geliştirme kartı"
+   },
+   "mountingType": "board",
+   "breadboardCompatible": true,
+   "pinCount": 34,
+   "connectionPointCount": 40,
+   "sizeMm": {
+    "x": 52.3,
+    "y": 12.34,
+    "z": 21.0
+   },
+   "assets": {
+    "model": "assets/models/board-raspberry-pi-pico-w.glb",
+    "thumbnail": "assets/thumbnails/board-raspberry-pi-pico-w.png",
+    "metadata": "assets/metadata/board-raspberry-pi-pico-w.json"
+   },
+   "capabilities": {
+    "visualModel": "available",
+    "physicalMetadata": "validated",
+    "electricalPins": "validated",
+    "simulationModel": "reference-only",
+    "schematicSymbol": "reference-only",
+    "pcbFootprint": "not-applicable"
+   },
+   "validationStatus": "validated",
+   "stats": {
+    "triangles": 1713,
+    "materials": 14,
+    "glbBytes": 94216,
+    "textures": 0
+   }
+  },
+  {
+   "id": "photoresistor-gl5528",
+   "typeNumber": 56,
+   "category": "sensor",
+   "names": {
+    "tr": "Fotodirenç (LDR, GL5528)",
+    "en": "Photoresistor (LDR, GL5528)"
+   },
+   "summary": {
+    "tr": "Işık şiddeti arttıkça direnci azalan CdS fotodirenç. 5 mm baş; bacak çıkışı 3,4 mm, modelde 2,54 mm'ye biçimlendirilmiştir."
+   },
+   "keywords": [
+    "ldr",
+    "fotodirenç",
+    "ışık",
+    "photoresistor",
+    "cds"
+   ],
+   "referenceDesignatorPrefix": "R",
+   "variant": {
+    "manufacturer": "generic (GL55 serisi)",
+    "partNumber": "GL5528",
+    "package": "LDR D5.1mm"
+   },
+   "mountingType": "tht",
+   "breadboardCompatible": true,
+   "pinCount": 2,
+   "connectionPointCount": 2,
+   "sizeMm": {
+    "x": 5.1,
+    "y": 12.022,
+    "z": 4.3
+   },
+   "assets": {
+    "model": "assets/models/photoresistor-gl5528.glb",
+    "thumbnail": "assets/thumbnails/photoresistor-gl5528.png",
+    "metadata": "assets/metadata/photoresistor-gl5528.json"
+   },
+   "capabilities": {
+    "visualModel": "available",
+    "physicalMetadata": "validated",
+    "electricalPins": "validated",
+    "simulationModel": "reference-only",
+    "schematicSymbol": "reference-only",
+    "pcbFootprint": "reference-only"
+   },
+   "validationStatus": "validated",
+   "stats": {
+    "triangles": 240,
+    "materials": 4,
+    "glbBytes": 14904,
+    "textures": 0
+   }
+  },
+  {
+   "id": "thermistor-ntc-10k",
+   "typeNumber": 57,
+   "category": "sensor",
+   "names": {
+    "tr": "NTC Termistör (10 kΩ)",
+    "en": "NTC Thermistor (10 kΩ)"
+   },
+   "summary": {
+    "tr": "Sıcaklık arttıkça direnci azalan boncuk tip NTC termistör. 25 °C'de 10 kΩ, B değeri 3977 K; boncuk çapı en fazla 3,3 mm, bacak aralığı 2,54 mm."
+   },
+   "keywords": [
+    "ntc",
+    "termistör",
+    "sıcaklık",
+    "thermistor"
+   ],
+   "referenceDesignatorPrefix": "RT",
+   "variant": {
+    "manufacturer": "Vishay",
+    "partNumber": "NTCLE100E3103JB0",
+    "package": "NTC bead D3.3mm P2.54mm"
+   },
+   "mountingType": "tht",
+   "breadboardCompatible": true,
+   "pinCount": 2,
+   "connectionPointCount": 2,
+   "sizeMm": {
+    "x": 3.3,
+    "y": 12.795,
+    "z": 3.2173
+   },
+   "assets": {
+    "model": "assets/models/thermistor-ntc-10k.glb",
+    "thumbnail": "assets/thumbnails/thermistor-ntc-10k.png",
+    "metadata": "assets/metadata/thermistor-ntc-10k.json"
+   },
+   "capabilities": {
+    "visualModel": "available",
+    "physicalMetadata": "validated",
+    "electricalPins": "validated",
+    "simulationModel": "reference-only",
+    "schematicSymbol": "reference-only",
+    "pcbFootprint": "reference-only"
+   },
+   "validationStatus": "validated",
+   "stats": {
+    "triangles": 236,
+    "materials": 2,
+    "glbBytes": 7492,
+    "textures": 0
+   }
+  },
+  {
+   "id": "thermistor-ptc",
+   "typeNumber": 58,
+   "category": "sensor",
+   "names": {
+    "tr": "PTC Termistör",
+    "en": "PTC Thermistor"
+   },
+   "summary": {
+    "tr": "Sıcaklık arttıkça direnci yükselen disk tip seramik PTC termistör. Anahtarlama sıcaklığının üzerinde direnç hızla artar; sıcaklık algılama ve aşırı akım koruması için kullanılır."
+   },
+   "keywords": [
+    "ptc",
+    "termistör",
+    "sıcaklık",
+    "posistor"
+   ],
+   "referenceDesignatorPrefix": "RT",
+   "variant": {
+    "manufacturer": "generic",
+    "partNumber": "Disk PTC, R25 = 100 Ω, 80 °C",
+    "package": "PTC disc D8mm P5.08mm"
+   },
+   "mountingType": "tht",
+   "breadboardCompatible": true,
+   "pinCount": 2,
+   "connectionPointCount": 2,
+   "sizeMm": {
+    "x": 8.0,
+    "y": 15.5,
+    "z": 3.62
+   },
+   "assets": {
+    "model": "assets/models/thermistor-ptc.glb",
+    "thumbnail": "assets/thumbnails/thermistor-ptc.png",
+    "metadata": "assets/metadata/thermistor-ptc.json"
+   },
+   "capabilities": {
+    "visualModel": "available",
+    "physicalMetadata": "validated",
+    "electricalPins": "validated",
+    "simulationModel": "reference-only",
+    "schematicSymbol": "reference-only",
+    "pcbFootprint": "reference-only"
+   },
+   "validationStatus": "validated",
+   "stats": {
+    "triangles": 262,
+    "materials": 3,
+    "glbBytes": 9264,
+    "textures": 0
+   }
+  },
+  {
+   "id": "sensor-tmp36",
+   "typeNumber": 59,
+   "category": "sensor",
+   "names": {
+    "tr": "TMP36 Sıcaklık Sensörü",
+    "en": "TMP36 Temperature Sensor"
+   },
+   "summary": {
+    "tr": "Düşük gerilimli analog sıcaklık sensörü. Çıkış 10 mV/°C ölçekli ve 0 °C'de 500 mV'tur. Bacak sırası (düz yüz önde): +Vs, Vout, GND."
+   },
+   "keywords": [
+    "sensör",
+    "sensor",
+    "sıcaklık",
+    "tmp36",
+    "analog"
+   ],
+   "referenceDesignatorPrefix": "U",
+   "variant": {
+    "manufacturer": "Analog Devices",
+    "partNumber": "TMP36GT9Z",
+    "package": "TO-92"
+   },
+   "mountingType": "tht",
+   "breadboardCompatible": true,
+   "pinCount": 3,
+   "connectionPointCount": 3,
+   "sizeMm": {
+    "x": 5.53,
+    "y": 14.0,
+    "z": 3.62
+   },
+   "assets": {
+    "model": "assets/models/sensor-tmp36.glb",
+    "thumbnail": "assets/thumbnails/sensor-tmp36.png",
+    "metadata": "assets/metadata/sensor-tmp36.json"
+   },
+   "capabilities": {
+    "visualModel": "available",
+    "physicalMetadata": "validated",
+    "electricalPins": "validated",
+    "simulationModel": "reference-only",
+    "schematicSymbol": "reference-only",
+    "pcbFootprint": "reference-only"
+   },
+   "validationStatus": "validated",
+   "stats": {
+    "triangles": 205,
+    "materials": 3,
+    "glbBytes": 11192,
+    "textures": 0
+   }
+  },
+  {
+   "id": "sensor-lm35",
+   "typeNumber": 60,
+   "category": "sensor",
+   "names": {
+    "tr": "LM35 Sıcaklık Sensörü",
+    "en": "LM35 Temperature Sensor"
+   },
+   "summary": {
+    "tr": "Santigrat ölçekli hassas analog sıcaklık sensörü. Çıkış 10 mV/°C'dir (0 °C'de 0 V). Bacak sırası (düz yüz önde): +Vs, Vout, GND."
+   },
+   "keywords": [
+    "sensör",
+    "sensor",
+    "sıcaklık",
+    "lm35",
+    "analog"
+   ],
+   "referenceDesignatorPrefix": "U",
+   "variant": {
+    "manufacturer": "Texas Instruments",
+    "partNumber": "LM35DZ",
+    "package": "TO-92"
+   },
+   "mountingType": "tht",
+   "breadboardCompatible": true,
+   "pinCount": 3,
+   "connectionPointCount": 3,
+   "sizeMm": {
+    "x": 5.53,
+    "y": 14.0,
+    "z": 3.62
+   },
+   "assets": {
+    "model": "assets/models/sensor-lm35.glb",
+    "thumbnail": "assets/thumbnails/sensor-lm35.png",
+    "metadata": "assets/metadata/sensor-lm35.json"
+   },
+   "capabilities": {
+    "visualModel": "available",
+    "physicalMetadata": "validated",
+    "electricalPins": "validated",
+    "simulationModel": "reference-only",
+    "schematicSymbol": "reference-only",
+    "pcbFootprint": "reference-only"
+   },
+   "validationStatus": "validated",
+   "stats": {
+    "triangles": 202,
+    "materials": 3,
+    "glbBytes": 11192,
+    "textures": 0
+   }
+  },
+  {
+   "id": "sensor-dht11",
+   "typeNumber": 61,
+   "category": "sensor",
+   "names": {
+    "tr": "DHT11 Nem ve Sıcaklık Sensörü",
+    "en": "DHT11 Humidity and Temperature Sensor"
+   },
+   "summary": {
+    "tr": "Tek hatlı sayısal çıkışlı bağıl nem ve sıcaklık sensörü (modülsüz, 4 bacaklı). Gövde 15,5 × 12 × 5,5 mm. Pinler (ızgara önde, soldan): VDD, DATA, NC, GND."
+   },
+   "keywords": [
+    "dht11",
+    "nem",
+    "sıcaklık",
+    "humidity"
+   ],
+   "referenceDesignatorPrefix": "U",
+   "variant": {
+    "manufacturer": "Aosong",
+    "partNumber": "DHT11",
+    "package": "4-pin SIP, P2.54mm"
+   },
+   "mountingType": "tht",
+   "breadboardCompatible": true,
+   "pinCount": 4,
+   "connectionPointCount": 4,
+   "sizeMm": {
+    "x": 12.0,
+    "y": 23.5,
+    "z": 5.54
+   },
+   "assets": {
+    "model": "assets/models/sensor-dht11.glb",
+    "thumbnail": "assets/thumbnails/sensor-dht11.png",
+    "metadata": "assets/metadata/sensor-dht11.json"
+   },
+   "capabilities": {
+    "visualModel": "available",
+    "physicalMetadata": "validated",
+    "electricalPins": "validated",
+    "simulationModel": "reference-only",
+    "schematicSymbol": "reference-only",
+    "pcbFootprint": "reference-only"
+   },
+   "validationStatus": "validated",
+   "stats": {
+    "triangles": 154,
+    "materials": 4,
+    "glbBytes": 12168,
+    "textures": 0
+   }
+  },
+  {
+   "id": "sensor-dht22",
+   "typeNumber": 62,
+   "category": "sensor",
+   "names": {
+    "tr": "DHT22 Nem ve Sıcaklık Sensörü",
+    "en": "DHT22 Humidity and Temperature Sensor"
+   },
+   "summary": {
+    "tr": "DHT11'e göre daha geniş aralıklı ve hassas, tek hatlı sayısal nem ve sıcaklık sensörü (AM2302). Gövde 15,1 × 25,1 × 7,7 mm. Pinler (ızgara önde, soldan): VDD, DATA, NC, GND."
+   },
+   "keywords": [
+    "dht22",
+    "am2302",
+    "nem",
+    "sıcaklık",
+    "humidity"
+   ],
+   "referenceDesignatorPrefix": "U",
+   "variant": {
+    "manufacturer": "Aosong",
+    "partNumber": "DHT22 / AM2302",
+    "package": "4-pin SIP, P2.54mm"
+   },
+   "mountingType": "tht",
+   "breadboardCompatible": true,
+   "pinCount": 4,
+   "connectionPointCount": 4,
+   "sizeMm": {
+    "x": 15.1,
+    "y": 33.6,
+    "z": 7.72
+   },
+   "assets": {
+    "model": "assets/models/sensor-dht22.glb",
+    "thumbnail": "assets/thumbnails/sensor-dht22.png",
+    "metadata": "assets/metadata/sensor-dht22.json"
+   },
+   "capabilities": {
+    "visualModel": "available",
+    "physicalMetadata": "validated",
+    "electricalPins": "validated",
+    "simulationModel": "reference-only",
+    "schematicSymbol": "reference-only",
+    "pcbFootprint": "reference-only"
+   },
+   "validationStatus": "validated",
+   "stats": {
+    "triangles": 150,
+    "materials": 3,
+    "glbBytes": 10552,
+    "textures": 0
+   }
+  },
+  {
+   "id": "sensor-ds18b20",
+   "typeNumber": 63,
+   "category": "sensor",
+   "names": {
+    "tr": "DS18B20 Sıcaklık Sensörü",
+    "en": "DS18B20 Temperature Sensor"
+   },
+   "summary": {
+    "tr": "1-Wire arayüzlü programlanabilir çözünürlüklü sayısal sıcaklık sensörü. Bacak sırası (düz yüz önde): GND, DQ, VDD."
+   },
+   "keywords": [
+    "sensör",
+    "sensor",
+    "sıcaklık",
+    "ds18b20",
+    "1-wire",
+    "onewire"
+   ],
+   "referenceDesignatorPrefix": "U",
+   "variant": {
+    "manufacturer": "Analog Devices (Maxim Integrated)",
+    "partNumber": "DS18B20",
+    "package": "TO-92"
+   },
+   "mountingType": "tht",
+   "breadboardCompatible": true,
+   "pinCount": 3,
+   "connectionPointCount": 3,
+   "sizeMm": {
+    "x": 5.53,
+    "y": 14.0,
+    "z": 3.62
+   },
+   "assets": {
+    "model": "assets/models/sensor-ds18b20.glb",
+    "thumbnail": "assets/thumbnails/sensor-ds18b20.png",
+    "metadata": "assets/metadata/sensor-ds18b20.json"
+   },
+   "capabilities": {
+    "visualModel": "available",
+    "physicalMetadata": "validated",
+    "electricalPins": "validated",
+    "simulationModel": "reference-only",
+    "schematicSymbol": "reference-only",
+    "pcbFootprint": "reference-only"
+   },
+   "validationStatus": "validated",
+   "stats": {
+    "triangles": 255,
+    "materials": 3,
+    "glbBytes": 12604,
+    "textures": 0
+   }
+  },
+  {
+   "id": "sensor-hc-sr04",
+   "typeNumber": 64,
+   "category": "sensor",
+   "names": {
+    "tr": "HC-SR04 Ultrasonik Mesafe Sensörü",
+    "en": "HC-SR04 Ultrasonic Sensor"
+   },
+   "summary": {
+    "tr": "40 kHz verici ve alıcıdan oluşan ultrasonik mesafe ölçüm modülü. Kart 45 × 20 mm; dik açılı 4 pinli başlık (önden soldan sağa): VCC, Trig, Echo, GND."
+   },
+   "keywords": [
+    "ultrasonik",
+    "mesafe",
+    "hc-sr04",
+    "ultrasonic",
+    "distance"
+   ],
+   "referenceDesignatorPrefix": "A",
+   "variant": {
+    "manufacturer": "generic",
+    "partNumber": "HC-SR04",
+    "package": "45 × 20 mm modül, 1×4 P2.54mm dik açılı"
+   },
+   "mountingType": "module",
+   "breadboardCompatible": true,
+   "pinCount": 4,
+   "connectionPointCount": 4,
+   "sizeMm": {
+    "x": 45.0,
+    "y": 26.7,
+    "z": 16.16
+   },
+   "assets": {
+    "model": "assets/models/sensor-hc-sr04.glb",
+    "thumbnail": "assets/thumbnails/sensor-hc-sr04.png",
+    "metadata": "assets/metadata/sensor-hc-sr04.json"
+   },
+   "capabilities": {
+    "visualModel": "available",
+    "physicalMetadata": "validated",
+    "electricalPins": "validated",
+    "simulationModel": "reference-only",
+    "schematicSymbol": "reference-only",
+    "pcbFootprint": "reference-only"
+   },
+   "validationStatus": "validated",
+   "stats": {
+    "triangles": 1259,
+    "materials": 10,
+    "glbBytes": 49616,
+    "textures": 0
+   }
+  },
+  {
+   "id": "sensor-pir-hc-sr501",
+   "typeNumber": 65,
+   "category": "sensor",
+   "names": {
+    "tr": "PIR Hareket Sensörü Modülü (HC-SR501)",
+    "en": "PIR Motion Sensor Module (HC-SR501)"
+   },
+   "summary": {
+    "tr": "Fresnel mercekli pasif kızılötesi hareket algılama modülü. Kart 32 × 24 mm, mercek çapı 23 mm; 3 pinli başlık: VCC, OUT, GND. Hassasiyet ve gecikme için iki trimpot bulunur."
+   },
+   "keywords": [
+    "pir",
+    "hareket",
+    "motion",
+    "hc-sr501",
+    "kızılötesi"
+   ],
+   "referenceDesignatorPrefix": "A",
+   "variant": {
+    "manufacturer": "generic",
+    "partNumber": "HC-SR501",
+    "package": "32 × 24 mm modül, 1×3 P2.54mm"
+   },
+   "mountingType": "module",
+   "breadboardCompatible": false,
+   "pinCount": 3,
+   "connectionPointCount": 3,
+   "sizeMm": {
+    "x": 32.0,
+    "y": 25.3,
+    "z": 24.0
+   },
+   "assets": {
+    "model": "assets/models/sensor-pir-hc-sr501.glb",
+    "thumbnail": "assets/thumbnails/sensor-pir-hc-sr501.png",
+    "metadata": "assets/metadata/sensor-pir-hc-sr501.json"
+   },
+   "capabilities": {
+    "visualModel": "available",
+    "physicalMetadata": "validated",
+    "electricalPins": "validated",
+    "simulationModel": "reference-only",
+    "schematicSymbol": "reference-only",
+    "pcbFootprint": "reference-only"
+   },
+   "validationStatus": "validated",
+   "stats": {
+    "triangles": 743,
+    "materials": 12,
+    "glbBytes": 39052,
+    "textures": 0
+   }
+  },
+  {
+   "id": "sensor-bmp280-breakout",
+   "typeNumber": 66,
+   "category": "sensor",
+   "names": {
+    "tr": "BMP280 Basınç Sensörü Kartı (GY-BMP280)",
+    "en": "BMP280 Pressure Sensor Breakout (GY-BMP280)"
+   },
+   "summary": {
+    "tr": "Bosch BMP280 barometrik basınç ve sıcaklık sensörü taşıyan 3,3 V kart. Ölçüler 15,0 × 11,5 mm; 6 pin: VCC, GND, SCL, SDA, CSB, SDO."
+   },
+   "keywords": [
+    "bmp280",
+    "basınç",
+    "barometre",
+    "pressure",
+    "i2c"
+   ],
+   "referenceDesignatorPrefix": "A",
+   "variant": {
+    "manufacturer": "generic (sensör: Bosch Sensortec)",
+    "partNumber": "GY-BMP280-3.3",
+    "package": "15,0 × 11,5 mm kart, 1×6 P2.54mm"
+   },
+   "mountingType": "module",
+   "breadboardCompatible": true,
+   "pinCount": 6,
+   "connectionPointCount": 6,
+   "sizeMm": {
+    "x": 15.24,
+    "y": 11.21,
+    "z": 11.5
+   },
+   "assets": {
+    "model": "assets/models/sensor-bmp280-breakout.glb",
+    "thumbnail": "assets/thumbnails/sensor-bmp280-breakout.png",
+    "metadata": "assets/metadata/sensor-bmp280-breakout.json"
+   },
+   "capabilities": {
+    "visualModel": "available",
+    "physicalMetadata": "validated",
+    "electricalPins": "validated",
+    "simulationModel": "reference-only",
+    "schematicSymbol": "reference-only",
+    "pcbFootprint": "reference-only"
+   },
+   "validationStatus": "validated",
+   "stats": {
+    "triangles": 800,
+    "materials": 10,
+    "glbBytes": 38444,
+    "textures": 0
+   }
+  },
+  {
+   "id": "sensor-mpu6050-breakout",
+   "typeNumber": 67,
+   "category": "sensor",
+   "names": {
+    "tr": "MPU6050 Hareket Sensörü Kartı (GY-521)",
+    "en": "MPU6050 Motion Sensor Breakout (GY-521)"
+   },
+   "summary": {
+    "tr": "Üç eksenli ivmeölçer ve üç eksenli jiroskop içeren MPU-6050 kartı. Ölçüler yaklaşık 21,2 × 16,4 mm; 8 pin: VCC, GND, SCL, SDA, XDA, XCL, AD0, INT."
+   },
+   "keywords": [
+    "mpu6050",
+    "gy-521",
+    "ivmeölçer",
+    "jiroskop",
+    "imu",
+    "i2c"
+   ],
+   "referenceDesignatorPrefix": "A",
+   "variant": {
+    "manufacturer": "generic (sensör: TDK InvenSense)",
+    "partNumber": "GY-521",
+    "package": "21,2 × 16,4 mm kart, 1×8 P2.54mm"
+   },
+   "mountingType": "module",
+   "breadboardCompatible": true,
+   "pinCount": 8,
+   "connectionPointCount": 8,
+   "sizeMm": {
+    "x": 21.2,
+    "y": 11.34,
+    "z": 16.4
+   },
+   "assets": {
+    "model": "assets/models/sensor-mpu6050-breakout.glb",
+    "thumbnail": "assets/thumbnails/sensor-mpu6050-breakout.png",
+    "metadata": "assets/metadata/sensor-mpu6050-breakout.json"
+   },
+   "capabilities": {
+    "visualModel": "available",
+    "physicalMetadata": "validated",
+    "electricalPins": "validated",
+    "simulationModel": "reference-only",
+    "schematicSymbol": "reference-only",
+    "pcbFootprint": "reference-only"
+   },
+   "validationStatus": "validated",
+   "stats": {
+    "triangles": 986,
+    "materials": 11,
+    "glbBytes": 49488,
+    "textures": 0
+   }
+  },
+  {
+   "id": "sensor-ir-receiver-tsop38238",
+   "typeNumber": 68,
+   "category": "sensor",
+   "names": {
+    "tr": "Kızılötesi Alıcı (TSOP38238)",
+    "en": "Infrared Receiver (TSOP38238)"
+   },
+   "summary": {
+    "tr": "38 kHz taşıyıcılı uzaktan kumanda sinyalleri için kızılötesi alıcı modülü. Gövde 5,0 × 6,95 × 4,8 mm (mercek dahil). Bacak sırası (mercek önde, soldan): OUT, GND, VS."
+   },
+   "keywords": [
+    "ir",
+    "kızılötesi",
+    "alıcı",
+    "tsop",
+    "kumanda",
+    "infrared"
+   ],
+   "referenceDesignatorPrefix": "U",
+   "variant": {
+    "manufacturer": "Vishay",
+    "partNumber": "TSOP38238",
+    "package": "Minicast, 3 pin P2.54mm"
+   },
+   "mountingType": "tht",
+   "breadboardCompatible": true,
+   "pinCount": 3,
+   "connectionPointCount": 3,
+   "sizeMm": {
+    "x": 5.58,
+    "y": 13.25,
+    "z": 4.8
+   },
+   "assets": {
+    "model": "assets/models/sensor-ir-receiver-tsop38238.glb",
+    "thumbnail": "assets/thumbnails/sensor-ir-receiver-tsop38238.png",
+    "metadata": "assets/metadata/sensor-ir-receiver-tsop38238.json"
+   },
+   "capabilities": {
+    "visualModel": "available",
+    "physicalMetadata": "validated",
+    "electricalPins": "validated",
+    "simulationModel": "reference-only",
+    "schematicSymbol": "reference-only",
+    "pcbFootprint": "reference-only"
+   },
+   "validationStatus": "validated",
+   "stats": {
+    "triangles": 254,
+    "materials": 2,
+    "glbBytes": 10280,
+    "textures": 0
+   }
+  },
+  {
+   "id": "sensor-hall-a3144",
+   "typeNumber": 69,
+   "category": "sensor",
+   "names": {
+    "tr": "Hall Etkili Sensör (A3144)",
+    "en": "Hall-Effect Sensor (A3144)"
+   },
+   "summary": {
+    "tr": "Tek kutuplu, açık kolektör çıkışlı Hall etkili manyetik anahtar. Yazılı yüz önde bacak sırası: VCC, GND, OUT. Çıkışa çekme direnci gerekir."
+   },
+   "keywords": [
+    "sensör",
+    "sensor",
+    "hall",
+    "manyetik",
+    "mıknatıs",
+    "a3144"
+   ],
+   "referenceDesignatorPrefix": "U",
+   "variant": {
+    "manufacturer": "Allegro MicroSystems",
+    "partNumber": "A3144EUA",
+    "package": "3-pin SIP (UA)"
+   },
+   "mountingType": "tht",
+   "breadboardCompatible": true,
+   "pinCount": 3,
+   "connectionPointCount": 3,
+   "sizeMm": {
+    "x": 5.53,
+    "y": 12.22,
+    "z": 1.54
+   },
+   "assets": {
+    "model": "assets/models/sensor-hall-a3144.glb",
+    "thumbnail": "assets/thumbnails/sensor-hall-a3144.png",
+    "metadata": "assets/metadata/sensor-hall-a3144.json"
+   },
+   "capabilities": {
+    "visualModel": "available",
+    "physicalMetadata": "validated",
+    "electricalPins": "validated",
+    "simulationModel": "reference-only",
+    "schematicSymbol": "reference-only",
+    "pcbFootprint": "reference-only"
+   },
+   "validationStatus": "validated",
+   "stats": {
+    "triangles": 145,
+    "materials": 3,
+    "glbBytes": 9548,
+    "textures": 0
+   }
+  },
+  {
+   "id": "sensor-soil-moisture-capacitive",
+   "typeNumber": 70,
+   "category": "sensor",
+   "names": {
+    "tr": "Toprak Nem Sensörü Modülü (Kapasitif v1.2)",
+    "en": "Soil Moisture Sensor Module (Capacitive v1.2)"
+   },
+   "summary": {
+    "tr": "Korozyona dayanıklı kapasitif toprak nemi sensörü. Kart 98 × 23 mm; 3 pinli PH2.0 konnektör: GND, VCC, AOUT. Analog çıkış nem arttıkça düşer."
+   },
+   "keywords": [
+    "toprak",
+    "nem",
+    "soil",
+    "moisture",
+    "kapasitif",
+    "tarım"
+   ],
+   "referenceDesignatorPrefix": "A",
+   "variant": {
+    "manufacturer": "generic (DFRobot SEN0193 sınıfı)",
+    "partNumber": "Capacitive Soil Moisture Sensor v1.2",
+    "package": "98 × 23 mm kart, PH2.0 3 pin"
+   },
+   "mountingType": "module",
+   "breadboardCompatible": false,
+   "pinCount": 3,
+   "connectionPointCount": 3,
+   "sizeMm": {
+    "x": 98.2,
+    "y": 6.2,
+    "z": 23.0
+   },
+   "assets": {
+    "model": "assets/models/sensor-soil-moisture-capacitive.glb",
+    "thumbnail": "assets/thumbnails/sensor-soil-moisture-capacitive.png",
+    "metadata": "assets/metadata/sensor-soil-moisture-capacitive.json"
+   },
+   "capabilities": {
+    "visualModel": "available",
+    "physicalMetadata": "validated",
+    "electricalPins": "validated",
+    "simulationModel": "reference-only",
+    "schematicSymbol": "reference-only",
+    "pcbFootprint": "not-applicable"
+   },
+   "validationStatus": "validated",
+   "stats": {
+    "triangles": 966,
+    "materials": 8,
+    "glbBytes": 45544,
+    "textures": 0
+   }
+  },
+  {
+   "id": "led-5mm",
+   "typeNumber": 71,
+   "category": "output",
+   "names": {
+    "tr": "Standart LED (5 mm)",
+    "en": "Standard LED (5 mm)"
+   },
+   "summary": {
+    "tr": "5 mm (T-1¾) yuvarlak gövdeli ışık yayan diyot. Uzun bacak anot, flanşın düz kenarı ve gövde içindeki büyük parça katottur. Renk ayarlanabilir."
+   },
+   "keywords": [
+    "led",
+    "ışık",
+    "diyot",
+    "lamba",
+    "gösterge"
+   ],
+   "referenceDesignatorPrefix": "D",
+   "variant": {
+    "manufacturer": "generic",
+    "partNumber": "5 mm difüz LED (T-1¾)",
+    "package": "LED D5.0mm P2.54mm"
+   },
+   "mountingType": "tht",
+   "breadboardCompatible": true,
+   "pinCount": 2,
+   "connectionPointCount": 2,
+   "sizeMm": {
+    "x": 5.4,
+    "y": 15.6,
+    "z": 5.8
+   },
+   "assets": {
+    "model": "assets/models/led-5mm.glb",
+    "thumbnail": "assets/thumbnails/led-5mm.png",
+    "metadata": "assets/metadata/led-5mm.json"
+   },
+   "capabilities": {
+    "visualModel": "available",
+    "physicalMetadata": "validated",
+    "electricalPins": "validated",
+    "simulationModel": "reference-only",
+    "schematicSymbol": "reference-only",
+    "pcbFootprint": "reference-only"
+   },
+   "validationStatus": "validated",
+   "stats": {
+    "triangles": 332,
+    "materials": 2,
+    "glbBytes": 11480,
+    "textures": 0
+   }
+  },
+  {
+   "id": "led-rgb-5mm",
+   "typeNumber": 72,
+   "category": "output",
+   "names": {
+    "tr": "RGB LED (5 mm, Ortak Katot)",
+    "en": "RGB LED (5 mm, Common Cathode)"
+   },
+   "summary": {
+    "tr": "Kırmızı, yeşil ve mavi çipleri tek gövdede birleştiren dört bacaklı LED. En uzun bacak ortak katottur; bacaklar breadboard için 2,54 mm aralığa açılmış modellenmiştir."
+   },
+   "keywords": [
+    "rgb",
+    "led",
+    "renkli",
+    "ortak katot"
+   ],
+   "referenceDesignatorPrefix": "D",
+   "variant": {
+    "manufacturer": "China Young Sun LED Technology",
+    "partNumber": "YSL-R596CR3G4B5C-C10",
+    "package": "LED RGB D5.0mm 4 pin, ortak katot"
+   },
+   "mountingType": "tht",
+   "breadboardCompatible": true,
+   "pinCount": 4,
+   "connectionPointCount": 4,
+   "sizeMm": {
+    "x": 8.12,
+    "y": 19.3,
+    "z": 5.8
+   },
+   "assets": {
+    "model": "assets/models/led-rgb-5mm.glb",
+    "thumbnail": "assets/thumbnails/led-rgb-5mm.png",
+    "metadata": "assets/metadata/led-rgb-5mm.json"
+   },
+   "capabilities": {
+    "visualModel": "available",
+    "physicalMetadata": "validated",
+    "electricalPins": "validated",
+    "simulationModel": "reference-only",
+    "schematicSymbol": "reference-only",
+    "pcbFootprint": "reference-only"
+   },
+   "validationStatus": "validated",
+   "stats": {
+    "triangles": 408,
+    "materials": 2,
+    "glbBytes": 15256,
+    "textures": 0
+   }
+  },
+  {
+   "id": "display-7segment-056",
+   "typeNumber": 73,
+   "category": "output",
+   "names": {
+    "tr": "Yedi Parçalı Gösterge (0,56\", Ortak Katot)",
+    "en": "Seven-Segment Display (0.56\", Common Cathode)"
+   },
+   "summary": {
+    "tr": "14,22 mm rakam yüksekliğine sahip tek haneli, ortak katotlu LED gösterge. Gövde 12,7 × 19,05 × 8,0 mm; iki sırada beşer pin, sıra aralığı 15,24 mm."
+   },
+   "keywords": [
+    "7 segment",
+    "yedi parçalı",
+    "gösterge",
+    "display",
+    "rakam"
+   ],
+   "referenceDesignatorPrefix": "DS",
+   "variant": {
+    "manufacturer": "Kingbright",
+    "partNumber": "SC56-11EWA",
+    "package": "0,56 inç tek hane, 10 pin"
+   },
+   "mountingType": "tht",
+   "breadboardCompatible": true,
+   "pinCount": 10,
+   "connectionPointCount": 10,
+   "sizeMm": {
+    "x": 12.7,
+    "y": 12.32,
+    "z": 19.05
+   },
+   "assets": {
+    "model": "assets/models/display-7segment-056.glb",
+    "thumbnail": "assets/thumbnails/display-7segment-056.png",
+    "metadata": "assets/metadata/display-7segment-056.json"
+   },
+   "capabilities": {
+    "visualModel": "available",
+    "physicalMetadata": "validated",
+    "electricalPins": "validated",
+    "simulationModel": "reference-only",
+    "schematicSymbol": "reference-only",
+    "pcbFootprint": "reference-only"
+   },
+   "validationStatus": "validated",
+   "stats": {
+    "triangles": 182,
+    "materials": 4,
+    "glbBytes": 18936,
+    "textures": 0
+   }
+  },
+  {
+   "id": "display-lcd-1602",
+   "typeNumber": 74,
+   "category": "output",
+   "names": {
+    "tr": "16×2 Karakter LCD (HD44780)",
+    "en": "16x2 Character LCD (HD44780)"
+   },
+   "summary": {
+    "tr": "HD44780 uyumlu denetleyicili, arka aydınlatmalı 16 sütun × 2 satır karakter LCD modülü (1602A). Kart 80 × 36 mm; 16 pinli başlık."
+   },
+   "keywords": [
+    "lcd",
+    "1602",
+    "hd44780",
+    "ekran",
+    "karakter"
+   ],
+   "referenceDesignatorPrefix": "DS",
+   "variant": {
+    "manufacturer": "Tinsharp Industrial",
+    "partNumber": "TC1602A-01T (1602A, HD44780 uyumlu)",
+    "package": "80 × 36 mm modül, 1×16 P2.54mm"
+   },
+   "mountingType": "module",
+   "breadboardCompatible": true,
+   "pinCount": 16,
+   "connectionPointCount": 16,
+   "sizeMm": {
+    "x": 80.0,
+    "y": 19.14,
+    "z": 36.0
+   },
+   "assets": {
+    "model": "assets/models/display-lcd-1602.glb",
+    "thumbnail": "assets/thumbnails/display-lcd-1602.png",
+    "metadata": "assets/metadata/display-lcd-1602.json"
+   },
+   "capabilities": {
+    "visualModel": "available",
+    "physicalMetadata": "validated",
+    "electricalPins": "validated",
+    "simulationModel": "reference-only",
+    "schematicSymbol": "reference-only",
+    "pcbFootprint": "reference-only"
+   },
+   "validationStatus": "validated",
+   "stats": {
+    "triangles": 775,
+    "materials": 10,
+    "glbBytes": 41524,
+    "textures": 0
+   }
+  },
+  {
+   "id": "display-oled-ssd1306",
+   "typeNumber": 75,
+   "category": "output",
+   "names": {
+    "tr": "SSD1306 OLED Ekran Modülü (0,96\", I2C)",
+    "en": "SSD1306 OLED Display Module (0.96\", I2C)"
+   },
+   "summary": {
+    "tr": "128 × 64 piksel tek renkli OLED ekran modülü, I2C arayüzlü dört pinli sürüm. Pin sırası (ekran önde, başlık üstte, soldan): GND, VCC, SCL, SDA."
+   },
+   "keywords": [
+    "oled",
+    "ssd1306",
+    "ekran",
+    "i2c",
+    "display"
+   ],
+   "referenceDesignatorPrefix": "DS",
+   "variant": {
+    "manufacturer": "generic",
+    "partNumber": "0.96\" SSD1306 I2C OLED (GND-VCC-SCL-SDA sürümü)",
+    "package": "27,3 × 27,8 mm modül, 1×4 P2.54mm"
+   },
+   "mountingType": "module",
+   "breadboardCompatible": true,
+   "pinCount": 4,
+   "connectionPointCount": 4,
+   "sizeMm": {
+    "x": 27.3,
+    "y": 11.71,
+    "z": 27.8
+   },
+   "assets": {
+    "model": "assets/models/display-oled-ssd1306.glb",
+    "thumbnail": "assets/thumbnails/display-oled-ssd1306.png",
+    "metadata": "assets/metadata/display-oled-ssd1306.json"
+   },
+   "capabilities": {
+    "visualModel": "available",
+    "physicalMetadata": "validated",
+    "electricalPins": "validated",
+    "simulationModel": "reference-only",
+    "schematicSymbol": "reference-only",
+    "pcbFootprint": "reference-only"
+   },
+   "validationStatus": "validated",
+   "stats": {
+    "triangles": 622,
+    "materials": 9,
+    "glbBytes": 29448,
+    "textures": 0
+   }
+  },
+  {
+   "id": "motor-dc-130",
+   "typeNumber": 76,
+   "category": "output",
+   "names": {
+    "tr": "DC Motor (130 Tipi)",
+    "en": "DC Motor (130 Size)"
+   },
+   "summary": {
+    "tr": "Hobi ve eğitim devrelerinde kullanılan fırçalı küçük DC motor. Gövde kesiti 20,1 × 15,1 mm, gövde boyu 25 mm, mil çapı 2,0 mm."
+   },
+   "keywords": [
+    "motor",
+    "dc motor",
+    "fırçalı",
+    "130"
+   ],
+   "referenceDesignatorPrefix": "M",
+   "variant": {
+    "manufacturer": "Mabuchi Motor",
+    "partNumber": "FA-130RA-2270",
+    "package": "130 gövde, lehim kulaklı"
+   },
+   "mountingType": "free",
+   "breadboardCompatible": false,
+   "pinCount": 2,
+   "connectionPointCount": 2,
+   "sizeMm": {
+    "x": 40.0,
+    "y": 15.1,
+    "z": 20.1
+   },
+   "assets": {
+    "model": "assets/models/motor-dc-130.glb",
+    "thumbnail": "assets/thumbnails/motor-dc-130.png",
+    "metadata": "assets/metadata/motor-dc-130.json"
+   },
+   "capabilities": {
+    "visualModel": "available",
+    "physicalMetadata": "validated",
+    "electricalPins": "validated",
+    "simulationModel": "reference-only",
+    "schematicSymbol": "reference-only",
+    "pcbFootprint": "not-applicable"
+   },
+   "validationStatus": "validated",
+   "stats": {
+    "triangles": 416,
+    "materials": 4,
+    "glbBytes": 18608,
+    "textures": 0
+   }
+  },
+  {
+   "id": "motor-servo-sg90",
+   "typeNumber": 77,
+   "category": "output",
+   "names": {
+    "tr": "Servo Motor (SG90 Mikro)",
+    "en": "Servo Motor (SG90 Micro)"
+   },
+   "summary": {
+    "tr": "9 g sınıfı mikro RC servo. Gövde yaklaşık 22,8 × 12,2 × 22,7 mm, kulaklarla 32,3 mm. Üç telli kablo: kahverengi GND, kırmızı VCC, turuncu sinyal."
+   },
+   "keywords": [
+    "servo",
+    "sg90",
+    "motor",
+    "pwm"
+   ],
+   "referenceDesignatorPrefix": "M",
+   "variant": {
+    "manufacturer": "Tower Pro",
+    "partNumber": "SG90",
+    "package": "9 g mikro servo, 3 pin dişi fiş"
+   },
+   "mountingType": "free",
+   "breadboardCompatible": false,
+   "pinCount": 3,
+   "connectionPointCount": 3,
+   "sizeMm": {
+    "x": 45.96,
+    "y": 29.9,
+    "z": 22.32
+   },
+   "assets": {
+    "model": "assets/models/motor-servo-sg90.glb",
+    "thumbnail": "assets/thumbnails/motor-servo-sg90.png",
+    "metadata": "assets/metadata/motor-servo-sg90.json"
+   },
+   "capabilities": {
+    "visualModel": "available",
+    "physicalMetadata": "validated",
+    "electricalPins": "validated",
+    "simulationModel": "reference-only",
+    "schematicSymbol": "reference-only",
+    "pcbFootprint": "not-applicable"
+   },
+   "validationStatus": "validated",
+   "stats": {
+    "triangles": 1071,
+    "materials": 8,
+    "glbBytes": 40148,
+    "textures": 0
+   }
+  },
+  {
+   "id": "motor-stepper-28byj48",
+   "typeNumber": 78,
+   "category": "output",
+   "names": {
+    "tr": "Adım Motoru (28BYJ-48, 5 V)",
+    "en": "Stepper Motor (28BYJ-48, 5 V)"
+   },
+   "summary": {
+    "tr": "Dişli kutulu tek kutuplu (unipolar) adım motoru. Gövde çapı 28 mm, yükseklik 19 mm; 5 mm mil merkezden 8 mm kaçıktır. Beş telli kablo: mavi, pembe, sarı, turuncu ve kırmızı (ortak)."
+   },
+   "keywords": [
+    "step motor",
+    "adım motoru",
+    "stepper",
+    "28byj-48",
+    "unipolar"
+   ],
+   "referenceDesignatorPrefix": "M",
+   "variant": {
+    "manufacturer": "generic (Kiatronics ve eşdeğerleri)",
+    "partNumber": "28BYJ-48-5V",
+    "package": "28 mm dişli adım motoru, 5 pin fiş"
+   },
+   "mountingType": "free",
+   "breadboardCompatible": false,
+   "pinCount": 5,
+   "connectionPointCount": 5,
+   "sizeMm": {
+    "x": 42.0,
+    "y": 30.5,
+    "z": 49.27
+   },
+   "assets": {
+    "model": "assets/models/motor-stepper-28byj48.glb",
+    "thumbnail": "assets/thumbnails/motor-stepper-28byj48.png",
+    "metadata": "assets/metadata/motor-stepper-28byj48.json"
+   },
+   "capabilities": {
+    "visualModel": "available",
+    "physicalMetadata": "validated",
+    "electricalPins": "validated",
+    "simulationModel": "reference-only",
+    "schematicSymbol": "reference-only",
+    "pcbFootprint": "not-applicable"
+   },
+   "validationStatus": "validated",
+   "stats": {
+    "triangles": 1321,
+    "materials": 10,
+    "glbBytes": 48252,
+    "textures": 0
+   }
+  },
+  {
+   "id": "buzzer-piezo-passive",
+   "typeNumber": 79,
+   "category": "output",
+   "names": {
+    "tr": "Pasif Piezo Buzzer",
+    "en": "Passive Piezo Buzzer"
+   },
+   "summary": {
+    "tr": "Dahili osilatörü olmayan piezoelektrik ses dönüştürücü; kare dalga ile sürülür. Çap yaklaşık 12,6 mm, yükseklik 6,9 mm, bacak aralığı 5 mm."
+   },
+   "keywords": [
+    "buzzer",
+    "piezo",
+    "pasif",
+    "ses",
+    "hoparlör"
+   ],
+   "referenceDesignatorPrefix": "BZ",
+   "variant": {
+    "manufacturer": "Murata",
+    "partNumber": "PKM13EPYH4000-A0",
+    "package": "Piezo D12.6mm P5.0mm"
+   },
+   "mountingType": "tht",
+   "breadboardCompatible": true,
+   "pinCount": 2,
+   "connectionPointCount": 2,
+   "sizeMm": {
+    "x": 12.6,
+    "y": 11.95,
+    "z": 12.6
+   },
+   "assets": {
+    "model": "assets/models/buzzer-piezo-passive.glb",
+    "thumbnail": "assets/thumbnails/buzzer-piezo-passive.png",
+    "metadata": "assets/metadata/buzzer-piezo-passive.json"
+   },
+   "capabilities": {
+    "visualModel": "available",
+    "physicalMetadata": "validated",
+    "electricalPins": "validated",
+    "simulationModel": "reference-only",
+    "schematicSymbol": "reference-only",
+    "pcbFootprint": "reference-only"
+   },
+   "validationStatus": "validated",
+   "stats": {
+    "triangles": 280,
+    "materials": 2,
+    "glbBytes": 11164,
+    "textures": 0
+   }
+  },
+  {
+   "id": "buzzer-active",
+   "typeNumber": 80,
+   "category": "output",
+   "names": {
+    "tr": "Aktif Buzzer (5 V)",
+    "en": "Active Buzzer (5 V)"
+   },
+   "summary": {
+    "tr": "Dahili osilatörlü elektromanyetik buzzer; doğru gerilim uygulandığında sabit tonda öter. Çap 12 mm, yükseklik 9,5 mm, bacak aralığı 7,6 mm; '+' işareti artı ucu gösterir."
+   },
+   "keywords": [
+    "buzzer",
+    "aktif",
+    "ses",
+    "bip",
+    "alarm"
+   ],
+   "referenceDesignatorPrefix": "BZ",
+   "variant": {
+    "manufacturer": "generic",
+    "partNumber": "TMB12A05",
+    "package": "Buzzer D12mm H9.5mm P7.6mm"
+   },
+   "mountingType": "tht",
+   "breadboardCompatible": true,
+   "pinCount": 2,
+   "connectionPointCount": 2,
+   "sizeMm": {
+    "x": 12.0,
+    "y": 14.57,
+    "z": 12.0
+   },
+   "assets": {
+    "model": "assets/models/buzzer-active.glb",
+    "thumbnail": "assets/thumbnails/buzzer-active.png",
+    "metadata": "assets/metadata/buzzer-active.json"
+   },
+   "capabilities": {
+    "visualModel": "available",
+    "physicalMetadata": "validated",
+    "electricalPins": "validated",
+    "simulationModel": "reference-only",
+    "schematicSymbol": "reference-only",
+    "pcbFootprint": "reference-only"
+   },
+   "validationStatus": "validated",
+   "stats": {
+    "triangles": 290,
+    "materials": 3,
+    "glbBytes": 12276,
+    "textures": 0
+   }
+  },
+  {
+   "id": "button-tactile-6mm",
+   "typeNumber": 81,
+   "category": "switch-relay",
+   "names": {
+    "tr": "Anlık Basmalı Buton (6 × 6 mm)",
+    "en": "Momentary Push Button (6 × 6 mm)"
+   },
+   "summary": {
+    "tr": "6 × 6 mm dokunmatik (tact) anahtar, yükseklik 4,3 mm. Dört bacağın 1–2 ve 3–4 çiftleri gövde içinde sürekli bağlıdır; butona basıldığında iki çift birbirine bağlanır."
+   },
+   "keywords": [
+    "buton",
+    "tuş",
+    "push button",
+    "tact",
+    "anlık",
+    "düğme"
+   ],
+   "referenceDesignatorPrefix": "SW",
+   "variant": {
+    "manufacturer": "Omron",
+    "partNumber": "B3F-1000",
+    "package": "6 × 6 mm THT tact switch"
+   },
+   "mountingType": "tht",
+   "breadboardCompatible": true,
+   "pinCount": 4,
+   "connectionPointCount": 4,
+   "sizeMm": {
+    "x": 8.0826,
+    "y": 7.8,
+    "z": 6.0
+   },
+   "assets": {
+    "model": "assets/models/button-tactile-6mm.glb",
+    "thumbnail": "assets/thumbnails/button-tactile-6mm.png",
+    "metadata": "assets/metadata/button-tactile-6mm.json"
+   },
+   "capabilities": {
+    "visualModel": "available",
+    "physicalMetadata": "validated",
+    "electricalPins": "validated",
+    "simulationModel": "reference-only",
+    "schematicSymbol": "reference-only",
+    "pcbFootprint": "reference-only"
+   },
+   "validationStatus": "validated",
+   "stats": {
+    "triangles": 324,
+    "materials": 3,
+    "glbBytes": 17392,
+    "textures": 0
+   }
+  },
+  {
+   "id": "switch-toggle-spdt",
+   "typeNumber": 82,
+   "category": "switch-relay",
+   "names": {
+    "tr": "SPDT Mandallı Anahtar (Toggle)",
+    "en": "SPDT Toggle Switch"
+   },
+   "summary": {
+    "tr": "Tek kutuplu çift konumlu minyatür mandallı anahtar. Gövde 13,2 × 7,9 mm, uç aralığı 4,7 mm, M6 dişli burç; orta uç ortak uçtur."
+   },
+   "keywords": [
+    "anahtar",
+    "toggle",
+    "mandallı",
+    "spdt",
+    "şalter"
+   ],
+   "referenceDesignatorPrefix": "SW",
+   "variant": {
+    "manufacturer": "generic",
+    "partNumber": "MTS-102",
+    "package": "Minyatür toggle, lehim kulaklı"
+   },
+   "mountingType": "panel",
+   "breadboardCompatible": false,
+   "pinCount": 3,
+   "connectionPointCount": 3,
+   "sizeMm": {
+    "x": 13.3,
+    "y": 31.7577,
+    "z": 8.0
+   },
+   "assets": {
+    "model": "assets/models/switch-toggle-spdt.glb",
+    "thumbnail": "assets/thumbnails/switch-toggle-spdt.png",
+    "metadata": "assets/metadata/switch-toggle-spdt.json"
+   },
+   "capabilities": {
+    "visualModel": "available",
+    "physicalMetadata": "validated",
+    "electricalPins": "validated",
+    "simulationModel": "reference-only",
+    "schematicSymbol": "reference-only",
+    "pcbFootprint": "not-applicable"
+   },
+   "validationStatus": "validated",
+   "stats": {
+    "triangles": 270,
+    "materials": 3,
+    "glbBytes": 13704,
+    "textures": 0
+   }
+  },
+  {
+   "id": "switch-slide-spdt",
+   "typeNumber": 83,
+   "category": "switch-relay",
+   "names": {
+    "tr": "Sürgülü Anahtar (SPDT)",
+    "en": "Slide Switch (SPDT)"
+   },
+   "summary": {
+    "tr": "Tek kutuplu çift konumlu minyatür sürgülü anahtar. Metal gövde 8,6 × 3,6 × 3,5 mm, üç bacak; orta bacak ortak uçtur."
+   },
+   "keywords": [
+    "sürgülü",
+    "slide",
+    "anahtar",
+    "spdt"
+   ],
+   "referenceDesignatorPrefix": "SW",
+   "variant": {
+    "manufacturer": "generic",
+    "partNumber": "SS12D00G3",
+    "package": "SS12D00, 3 pin THT"
+   },
+   "mountingType": "tht",
+   "breadboardCompatible": true,
+   "pinCount": 3,
+   "connectionPointCount": 3,
+   "sizeMm": {
+    "x": 8.6,
+    "y": 9.5,
+    "z": 3.6
+   },
+   "assets": {
+    "model": "assets/models/switch-slide-spdt.glb",
+    "thumbnail": "assets/thumbnails/switch-slide-spdt.png",
+    "metadata": "assets/metadata/switch-slide-spdt.json"
+   },
+   "capabilities": {
+    "visualModel": "available",
+    "physicalMetadata": "validated",
+    "electricalPins": "validated",
+    "simulationModel": "reference-only",
+    "schematicSymbol": "reference-only",
+    "pcbFootprint": "reference-only"
+   },
+   "validationStatus": "validated",
+   "stats": {
+    "triangles": 84,
+    "materials": 4,
+    "glbBytes": 8876,
+    "textures": 0
+   }
+  },
+  {
+   "id": "switch-dip-4",
+   "typeNumber": 84,
+   "category": "switch-relay",
+   "names": {
+    "tr": "DIP Anahtar (4'lü)",
+    "en": "DIP Switch (4-Position)"
+   },
+   "summary": {
+    "tr": "Dört bağımsız aç-kapa anahtarı içeren DIP anahtar. Bacak aralığı 2,54 mm, sıra aralığı 7,62 mm; k numaralı anahtar k ile (9 − k) numaralı bacakları bağlar."
+   },
+   "keywords": [
+    "dip switch",
+    "dip anahtar",
+    "ayar",
+    "konfigürasyon"
+   ],
+   "referenceDesignatorPrefix": "SW",
+   "variant": {
+    "manufacturer": "generic",
+    "partNumber": "DS-04 (4 konumlu DIP anahtar)",
+    "package": "DIP-8, W7.62mm"
+   },
+   "mountingType": "tht",
+   "breadboardCompatible": true,
+   "pinCount": 8,
+   "connectionPointCount": 8,
+   "sizeMm": {
+    "x": 11.8,
+    "y": 9.8,
+    "z": 9.9
+   },
+   "assets": {
+    "model": "assets/models/switch-dip-4.glb",
+    "thumbnail": "assets/thumbnails/switch-dip-4.png",
+    "metadata": "assets/metadata/switch-dip-4.json"
+   },
+   "capabilities": {
+    "visualModel": "available",
+    "physicalMetadata": "validated",
+    "electricalPins": "validated",
+    "simulationModel": "reference-only",
+    "schematicSymbol": "reference-only",
+    "pcbFootprint": "reference-only"
+   },
+   "validationStatus": "validated",
+   "stats": {
+    "triangles": 287,
+    "materials": 5,
+    "glbBytes": 21524,
+    "textures": 0
+   }
+  },
+  {
+   "id": "encoder-rotary-ec11",
+   "typeNumber": 85,
+   "category": "switch-relay",
+   "names": {
+    "tr": "Döner Kodlayıcı (Enkoder, Butonlu)",
+    "en": "Rotary Encoder (with Push Switch)"
+   },
+   "summary": {
+    "tr": "Mekanik artımlı döner kodlayıcı, mile basılarak çalışan butonlu. Bir yanda A, C (ortak), B uçları; karşı yanda iki buton ucu bulunur. Tur başına 24 kademe; gövde 12,5 × 13,4 × 6,5 mm, mil boyu 15 mm."
+   },
+   "keywords": [
+    "enkoder",
+    "encoder",
+    "döner",
+    "kodlayıcı",
+    "rotary"
+   ],
+   "referenceDesignatorPrefix": "SW",
+   "variant": {
+    "manufacturer": "Bourns",
+    "partNumber": "PEC11R-4215F-S0024",
+    "package": "PEC11R-4xxxF-Sxxxx, dikey THT"
+   },
+   "mountingType": "tht",
+   "breadboardCompatible": false,
+   "pinCount": 5,
+   "connectionPointCount": 5,
+   "sizeMm": {
+    "x": 13.6,
+    "y": 25.0,
+    "z": 15.4
+   },
+   "assets": {
+    "model": "assets/models/encoder-rotary-ec11.glb",
+    "thumbnail": "assets/thumbnails/encoder-rotary-ec11.png",
+    "metadata": "assets/metadata/encoder-rotary-ec11.json"
+   },
+   "capabilities": {
+    "visualModel": "available",
+    "physicalMetadata": "validated",
+    "electricalPins": "validated",
+    "simulationModel": "reference-only",
+    "schematicSymbol": "reference-only",
+    "pcbFootprint": "reference-only"
+   },
+   "validationStatus": "validated",
+   "stats": {
+    "triangles": 336,
+    "materials": 4,
+    "glbBytes": 18420,
+    "textures": 0
+   }
+  },
+  {
+   "id": "switch-reed",
+   "typeNumber": 86,
+   "category": "switch-relay",
+   "names": {
+    "tr": "Reed Anahtar (Manyetik)",
+    "en": "Reed Switch"
+   },
+   "summary": {
+    "tr": "Cam tüp içinde iki ferromanyetik dil içeren, mıknatıs yaklaştığında kapanan normalde açık anahtar. Cam gövde yaklaşık 14 × 2,2 mm."
+   },
+   "keywords": [
+    "reed",
+    "manyetik",
+    "mıknatıs",
+    "anahtar",
+    "dil kontak"
+   ],
+   "referenceDesignatorPrefix": "SW",
+   "variant": {
+    "manufacturer": "generic",
+    "partNumber": "14 mm cam reed anahtar (N.A.)",
+    "package": "Reed D2.2mm L14mm"
+   },
+   "mountingType": "tht",
+   "breadboardCompatible": true,
+   "pinCount": 2,
+   "connectionPointCount": 2,
+   "sizeMm": {
+    "x": 20.82,
+    "y": 7.6,
+    "z": 2.2
+   },
+   "assets": {
+    "model": "assets/models/switch-reed.glb",
+    "thumbnail": "assets/thumbnails/switch-reed.png",
+    "metadata": "assets/metadata/switch-reed.json"
+   },
+   "capabilities": {
+    "visualModel": "available",
+    "physicalMetadata": "validated",
+    "electricalPins": "validated",
+    "simulationModel": "reference-only",
+    "schematicSymbol": "reference-only",
+    "pcbFootprint": "not-applicable"
+   },
+   "validationStatus": "validated",
+   "stats": {
+    "triangles": 256,
+    "materials": 3,
+    "glbBytes": 9508,
+    "textures": 0
+   }
+  },
+  {
+   "id": "relay-spdt-5v",
+   "typeNumber": 87,
+   "category": "switch-relay",
+   "names": {
+    "tr": "SPDT Elektromanyetik Röle (5 V)",
+    "en": "SPDT Electromagnetic Relay (5 V)"
+   },
+   "summary": {
+    "tr": "5 V bobinli, tek kutuplu çift konumlu güç rölesi. Gövde 19,0 × 15,5 × 15,3 mm; beş bacak: iki bobin ucu, ortak (COM), normalde açık (NO) ve normalde kapalı (NC)."
+   },
+   "keywords": [
+    "röle",
+    "relay",
+    "spdt",
+    "bobin",
+    "anahtarlama"
+   ],
+   "referenceDesignatorPrefix": "K",
+   "variant": {
+    "manufacturer": "Songle",
+    "partNumber": "SRD-05VDC-SL-C",
+    "package": "SRD (T73), 5 pin THT"
+   },
+   "mountingType": "tht",
+   "breadboardCompatible": false,
+   "pinCount": 5,
+   "connectionPointCount": 5,
+   "sizeMm": {
+    "x": 19.0,
+    "y": 18.82,
+    "z": 15.5
+   },
+   "assets": {
+    "model": "assets/models/relay-spdt-5v.glb",
+    "thumbnail": "assets/thumbnails/relay-spdt-5v.png",
+    "metadata": "assets/metadata/relay-spdt-5v.json"
+   },
+   "capabilities": {
+    "visualModel": "available",
+    "physicalMetadata": "validated",
+    "electricalPins": "validated",
+    "simulationModel": "reference-only",
+    "schematicSymbol": "reference-only",
+    "pcbFootprint": "reference-only"
+   },
+   "validationStatus": "validated",
+   "stats": {
+    "triangles": 554,
+    "materials": 3,
+    "glbBytes": 24196,
+    "textures": 0
+   }
+  },
+  {
+   "id": "switch-rocker-spst",
+   "typeNumber": 88,
+   "category": "switch-relay",
+   "names": {
+    "tr": "SPST Işıksız Rocker Anahtar",
+    "en": "SPST Rocker Switch"
+   },
+   "summary": {
+    "tr": "Panele geçmeli tek kutuplu aç-kapa rocker anahtar. Çerçeve 21 × 15 mm, panel açıklığı yaklaşık 19 × 13 mm; iki adet 4,8 mm bıçak uç."
+   },
+   "keywords": [
+    "rocker",
+    "anahtar",
+    "aç kapa",
+    "spst",
+    "güç anahtarı"
+   ],
+   "referenceDesignatorPrefix": "SW",
+   "variant": {
+    "manufacturer": "generic",
+    "partNumber": "KCD1-101",
+    "package": "KCD1, 2 pin geçmeli"
+   },
+   "mountingType": "panel",
+   "breadboardCompatible": false,
+   "pinCount": 2,
+   "connectionPointCount": 2,
+   "sizeMm": {
+    "x": 21.0,
+    "y": 24.7527,
+    "z": 15.0
+   },
+   "assets": {
+    "model": "assets/models/switch-rocker-spst.glb",
+    "thumbnail": "assets/thumbnails/switch-rocker-spst.png",
+    "metadata": "assets/metadata/switch-rocker-spst.json"
+   },
+   "capabilities": {
+    "visualModel": "available",
+    "physicalMetadata": "validated",
+    "electricalPins": "validated",
+    "simulationModel": "reference-only",
+    "schematicSymbol": "reference-only",
+    "pcbFootprint": "not-applicable"
+   },
+   "validationStatus": "validated",
+   "stats": {
+    "triangles": 134,
+    "materials": 4,
+    "glbBytes": 9728,
+    "textures": 0
+   }
+  },
+  {
+   "id": "battery-aa",
+   "typeNumber": 89,
+   "category": "power",
+   "names": {
+    "tr": "AA Pil (LR6, 1,5 V)",
+    "en": "AA Battery (LR6, 1.5 V)"
+   },
+   "summary": {
+    "tr": "IEC LR6 ölçülerinde 1,5 V silindirik alkalin pil. Çap en fazla 14,5 mm, uzunluk en fazla 50,5 mm; çıkıntılı uç artı kutuptur."
+   },
+   "keywords": [
+    "pil",
+    "batarya",
+    "aa",
+    "kalem pil",
+    "battery",
+    "lr6"
+   ],
+   "referenceDesignatorPrefix": "BT",
+   "variant": {
+    "manufacturer": "generic",
+    "partNumber": "AA / IEC LR6 alkalin",
+    "package": "AA (R6) silindirik"
+   },
+   "mountingType": "free",
+   "breadboardCompatible": false,
+   "pinCount": 2,
+   "connectionPointCount": 2,
+   "sizeMm": {
+    "x": 50.5,
+    "y": 14.5,
+    "z": 14.5
+   },
+   "assets": {
+    "model": "assets/models/battery-aa.glb",
+    "thumbnail": "assets/thumbnails/battery-aa.png",
+    "metadata": "assets/metadata/battery-aa.json"
+   },
+   "capabilities": {
+    "visualModel": "available",
+    "physicalMetadata": "validated",
+    "electricalPins": "validated",
+    "simulationModel": "reference-only",
+    "schematicSymbol": "reference-only",
+    "pcbFootprint": "not-applicable"
+   },
+   "validationStatus": "validated",
+   "stats": {
+    "triangles": 640,
+    "materials": 5,
+    "glbBytes": 23832,
+    "textures": 0
+   }
+  },
+  {
+   "id": "battery-9v",
+   "typeNumber": 90,
+   "category": "power",
+   "names": {
+    "tr": "9 V Pil (6LR61)",
+    "en": "9 V Battery (6LR61)"
+   },
+   "summary": {
+    "tr": "Çıtçıt kutuplu 9 V blok pil (PP3). Ölçüler en fazla 26,5 × 17,5 × 48,5 mm; küçük yuvarlak çıtçıt artı, büyük altıgen çıtçıt eksi kutuptur."
+   },
+   "keywords": [
+    "pil",
+    "9v",
+    "batarya",
+    "blok pil",
+    "pp3",
+    "battery"
+   ],
+   "referenceDesignatorPrefix": "BT",
+   "variant": {
+    "manufacturer": "generic",
+    "partNumber": "9 V / IEC 6LR61 alkalin",
+    "package": "PP3 blok"
+   },
+   "mountingType": "free",
+   "breadboardCompatible": false,
+   "pinCount": 2,
+   "connectionPointCount": 2,
+   "sizeMm": {
+    "x": 26.5,
+    "y": 48.5,
+    "z": 17.52
+   },
+   "assets": {
+    "model": "assets/models/battery-9v.glb",
+    "thumbnail": "assets/thumbnails/battery-9v.png",
+    "metadata": "assets/metadata/battery-9v.json"
+   },
+   "capabilities": {
+    "visualModel": "available",
+    "physicalMetadata": "validated",
+    "electricalPins": "validated",
+    "simulationModel": "reference-only",
+    "schematicSymbol": "reference-only",
+    "pcbFootprint": "not-applicable"
+   },
+   "validationStatus": "validated",
+   "stats": {
+    "triangles": 446,
+    "materials": 4,
+    "glbBytes": 18140,
+    "textures": 0
+   }
+  },
+  {
+   "id": "battery-coin-cr2032",
+   "typeNumber": 91,
+   "category": "power",
+   "names": {
+    "tr": "Düğme Pil (CR2032, 3 V)",
+    "en": "Coin-Cell Battery (CR2032, 3 V)"
+   },
+   "summary": {
+    "tr": "20 mm çapında, 3,2 mm kalınlığında 3 V lityum düğme pil. Yazılı düz yüz ve yan kenar artı, karşı yüzdeki küçük kapak eksi kutuptur."
+   },
+   "keywords": [
+    "pil",
+    "düğme pil",
+    "cr2032",
+    "lityum",
+    "coin cell"
+   ],
+   "referenceDesignatorPrefix": "BT",
+   "variant": {
+    "manufacturer": "generic",
+    "partNumber": "CR2032",
+    "package": "Düğme pil 20 × 3,2 mm"
+   },
+   "mountingType": "free",
+   "breadboardCompatible": false,
+   "pinCount": 2,
+   "connectionPointCount": 2,
+   "sizeMm": {
+    "x": 20.0,
+    "y": 3.22,
+    "z": 20.0
+   },
+   "assets": {
+    "model": "assets/models/battery-coin-cr2032.glb",
+    "thumbnail": "assets/thumbnails/battery-coin-cr2032.png",
+    "metadata": "assets/metadata/battery-coin-cr2032.json"
+   },
+   "capabilities": {
+    "visualModel": "available",
+    "physicalMetadata": "validated",
+    "electricalPins": "validated",
+    "simulationModel": "reference-only",
+    "schematicSymbol": "reference-only",
+    "pcbFootprint": "not-applicable"
+   },
+   "validationStatus": "validated",
+   "stats": {
+    "triangles": 603,
+    "materials": 4,
+    "glbBytes": 22488,
+    "textures": 0
+   }
+  },
+  {
+   "id": "battery-holder-2aa",
+   "typeNumber": 92,
+   "category": "power",
+   "names": {
+    "tr": "İkili AA Pil Yuvası (Kablolu)",
+    "en": "Two-AA Battery Holder (with Leads)"
+   },
+   "summary": {
+    "tr": "İki AA pili yan yana ve seri bağlı tutan açık pil yuvası; kırmızı (+) ve siyah (−) kablo uçludur. Dolu iken yaklaşık 3 V verir. Piller ayrı bileşenlerdir."
+   },
+   "keywords": [
+    "pil yuvası",
+    "pil yatağı",
+    "battery holder",
+    "aa",
+    "güç"
+   ],
+   "referenceDesignatorPrefix": "BT",
+   "variant": {
+    "manufacturer": "generic",
+    "partNumber": "2 × AA açık pil yuvası, 150 mm kablolu",
+    "package": "2×AA yan yana"
+   },
+   "mountingType": "free",
+   "breadboardCompatible": false,
+   "pinCount": 3,
+   "connectionPointCount": 6,
+   "sizeMm": {
+    "x": 74.5,
+    "y": 21.6,
+    "z": 31.4
+   },
+   "assets": {
+    "model": "assets/models/battery-holder-2aa.glb",
+    "thumbnail": "assets/thumbnails/battery-holder-2aa.png",
+    "metadata": "assets/metadata/battery-holder-2aa.json"
+   },
+   "capabilities": {
+    "visualModel": "available",
+    "physicalMetadata": "validated",
+    "electricalPins": "validated",
+    "simulationModel": "reference-only",
+    "schematicSymbol": "reference-only",
+    "pcbFootprint": "not-applicable"
+   },
+   "validationStatus": "validated",
+   "stats": {
+    "triangles": 540,
+    "materials": 6,
+    "glbBytes": 25716,
+    "textures": 0
+   }
+  },
+  {
+   "id": "power-supply-lab",
+   "typeNumber": 93,
+   "category": "power",
+   "names": {
+    "tr": "Ayarlı Laboratuvar DC Güç Kaynağı",
+    "en": "Adjustable Laboratory DC Power Supply"
+   },
+   "summary": {
+    "tr": "Tek kanallı, sabit gerilim / sabit akım modlu ayarlı masaüstü güç kaynağı (0–30 V, 0–5 A sınıfı). 19 mm aralıklı üç adet 4 mm bağlama direği: − (siyah), GND (yeşil), + (kırmızı)."
+   },
+   "keywords": [
+    "güç kaynağı",
+    "power supply",
+    "ayarlı",
+    "laboratuvar",
+    "dc kaynak",
+    "psu"
+   ],
+   "referenceDesignatorPrefix": "PS",
+   "variant": {
+    "manufacturer": "generic",
+    "partNumber": "0–30 V / 0–5 A tek kanallı doğrusal/anahtarlamalı kaynak",
+    "package": "Masaüstü 110 × 156 × 260 mm"
+   },
+   "mountingType": "free",
+   "breadboardCompatible": false,
+   "pinCount": 3,
+   "connectionPointCount": 3,
+   "sizeMm": {
+    "x": 110.0,
+    "y": 156.0,
+    "z": 281.5
+   },
+   "assets": {
+    "model": "assets/models/power-supply-lab.glb",
+    "thumbnail": "assets/thumbnails/power-supply-lab.png",
+    "metadata": "assets/metadata/power-supply-lab.json"
+   },
+   "capabilities": {
+    "visualModel": "available",
+    "physicalMetadata": "validated",
+    "electricalPins": "validated",
+    "simulationModel": "reference-only",
+    "schematicSymbol": "reference-only",
+    "pcbFootprint": "not-applicable"
+   },
+   "validationStatus": "validated",
+   "stats": {
+    "triangles": 1314,
+    "materials": 11,
+    "glbBytes": 51844,
+    "textures": 0
+   }
+  },
+  {
+   "id": "breadboard-full-830",
+   "typeNumber": 94,
+   "category": "prototyping",
+   "names": {
+    "tr": "Tam Boy Breadboard (830 Nokta)",
+    "en": "Full-Size Breadboard (830 Tie Points)"
+   },
+   "summary": {
+    "tr": "63 satırlı terminal alanı (630 nokta) ve dört adet 50 noktalı kesintisiz güç hattı içeren tam boy lehimsiz breadboard. Ölçüler 165,1 × 54,6 × 8,5 mm, delik aralığı 2,54 mm."
+   },
+   "keywords": [
+    "breadboard",
+    "deney tahtası",
+    "delikli tahta",
+    "prototip",
+    "lehimsiz"
+   ],
+   "referenceDesignatorPrefix": "BB",
+   "variant": {
+    "manufacturer": "BusBoard Prototype Systems",
+    "partNumber": "BB830",
+    "package": "830 bağlantı noktalı lehimsiz breadboard"
+   },
+   "mountingType": "base",
+   "breadboardCompatible": false,
+   "pinCount": 130,
+   "connectionPointCount": 830,
+   "sizeMm": {
+    "x": 165.1,
+    "y": 8.522,
+    "z": 54.6
+   },
+   "assets": {
+    "model": "assets/models/breadboard-full-830.glb",
+    "thumbnail": "assets/thumbnails/breadboard-full-830.png",
+    "metadata": "assets/metadata/breadboard-full-830.json"
+   },
+   "capabilities": {
+    "visualModel": "available",
+    "physicalMetadata": "validated",
+    "electricalPins": "validated",
+    "simulationModel": "reference-only",
+    "schematicSymbol": "not-available",
+    "pcbFootprint": "not-applicable"
+   },
+   "validationStatus": "validated",
+   "stats": {
+    "triangles": 22778,
+    "materials": 4,
+    "glbBytes": 82456,
+    "textures": 0
+   }
+  },
+  {
+   "id": "breadboard-half-400",
+   "typeNumber": 95,
+   "category": "prototyping",
+   "names": {
+    "tr": "Yarım Boy Breadboard (400 Nokta)",
+    "en": "Half-Size Breadboard (400 Tie Points)"
+   },
+   "summary": {
+    "tr": "30 satırlı terminal alanı (300 nokta) ve dört adet 25 noktalı kesintisiz güç hattı içeren yarım boy lehimsiz breadboard. Ölçüler 84,0 × 54,3 × 8,5 mm."
+   },
+   "keywords": [
+    "breadboard",
+    "deney tahtası",
+    "delikli tahta",
+    "prototip",
+    "lehimsiz"
+   ],
+   "referenceDesignatorPrefix": "BB",
+   "variant": {
+    "manufacturer": "BusBoard Prototype Systems",
+    "partNumber": "BB400",
+    "package": "400 bağlantı noktalı lehimsiz breadboard"
+   },
+   "mountingType": "base",
+   "breadboardCompatible": false,
+   "pinCount": 64,
+   "connectionPointCount": 400,
+   "sizeMm": {
+    "x": 84.0,
+    "y": 8.522,
+    "z": 54.3
+   },
+   "assets": {
+    "model": "assets/models/breadboard-half-400.glb",
+    "thumbnail": "assets/thumbnails/breadboard-half-400.png",
+    "metadata": "assets/metadata/breadboard-half-400.json"
+   },
+   "capabilities": {
+    "visualModel": "available",
+    "physicalMetadata": "validated",
+    "electricalPins": "validated",
+    "simulationModel": "reference-only",
+    "schematicSymbol": "not-available",
+    "pcbFootprint": "not-applicable"
+   },
+   "validationStatus": "validated",
+   "stats": {
+    "triangles": 11150,
+    "materials": 4,
+    "glbBytes": 50280,
+    "textures": 0
+   }
+  },
+  {
+   "id": "breadboard-mini-170",
+   "typeNumber": 96,
+   "category": "prototyping",
+   "names": {
+    "tr": "Mini Breadboard (170 Nokta)",
+    "en": "Mini Breadboard (170 Tie Points)"
+   },
+   "summary": {
+    "tr": "17 satırlı, güç hattı bulunmayan 170 noktalı mini lehimsiz breadboard. Ölçüler 45,7 × 35,6 × 9,4 mm."
+   },
+   "keywords": [
+    "breadboard",
+    "deney tahtası",
+    "delikli tahta",
+    "prototip",
+    "lehimsiz"
+   ],
+   "referenceDesignatorPrefix": "BB",
+   "variant": {
+    "manufacturer": "BusBoard Prototype Systems",
+    "partNumber": "BB170",
+    "package": "170 bağlantı noktalı lehimsiz breadboard"
+   },
+   "mountingType": "base",
+   "breadboardCompatible": false,
+   "pinCount": 34,
+   "connectionPointCount": 170,
+   "sizeMm": {
+    "x": 46.1209,
+    "y": 9.42,
+    "z": 35.6
+   },
+   "assets": {
+    "model": "assets/models/breadboard-mini-170.glb",
+    "thumbnail": "assets/thumbnails/breadboard-mini-170.png",
+    "metadata": "assets/metadata/breadboard-mini-170.json"
+   },
+   "capabilities": {
+    "visualModel": "available",
+    "physicalMetadata": "validated",
+    "electricalPins": "validated",
+    "simulationModel": "reference-only",
+    "schematicSymbol": "not-available",
+    "pcbFootprint": "not-applicable"
+   },
+   "validationStatus": "validated",
+   "stats": {
+    "triangles": 14328,
+    "materials": 3,
+    "glbBytes": 28856,
+    "textures": 0
+   }
+  },
+  {
+   "id": "jumper-wire-mm",
+   "typeNumber": 97,
+   "category": "prototyping",
+   "names": {
+    "tr": "Atlama Kablosu (Erkek–Erkek)",
+    "en": "Jumper Wire (Male–Male)"
+   },
+   "summary": {
+    "tr": "İki ucu 0,64 mm kare erkek pinli 2,54 mm atlama kablosu; breadboard deliklerine ve dişi başlıklara takılır."
+   },
+   "keywords": [
+    "jumper",
+    "atlama kablosu",
+    "dupont",
+    "kablo",
+    "bağlantı"
+   ],
+   "referenceDesignatorPrefix": "W",
+   "variant": {
+    "manufacturer": "generic",
+    "partNumber": "Dupont 2.54 mm male-male jumper lead",
+    "package": "2,54 mm tekli krimp yuva"
+   },
+   "mountingType": "free",
+   "breadboardCompatible": false,
+   "pinCount": 2,
+   "connectionPointCount": 2,
+   "sizeMm": {
+    "x": 27.9,
+    "y": 32.0346,
+    "z": 2.515
+   },
+   "assets": {
+    "model": "assets/models/jumper-wire-mm.glb",
+    "thumbnail": "assets/thumbnails/jumper-wire-mm.png",
+    "metadata": "assets/metadata/jumper-wire-mm.json"
+   },
+   "capabilities": {
+    "visualModel": "available",
+    "physicalMetadata": "validated",
+    "electricalPins": "validated",
+    "simulationModel": "reference-only",
+    "schematicSymbol": "reference-only",
+    "pcbFootprint": "not-applicable"
+   },
+   "validationStatus": "validated",
+   "stats": {
+    "triangles": 380,
+    "materials": 4,
+    "glbBytes": 17268,
+    "textures": 0
+   }
+  },
+  {
+   "id": "jumper-wire-ff",
+   "typeNumber": 98,
+   "category": "prototyping",
+   "names": {
+    "tr": "Atlama Kablosu (Dişi–Dişi)",
+    "en": "Jumper Wire (Female–Female)"
+   },
+   "summary": {
+    "tr": "İki ucu dişi krimp yuvalı 2,54 mm atlama kablosu; erkek pin başlıklarına takılır."
+   },
+   "keywords": [
+    "jumper",
+    "atlama kablosu",
+    "dupont",
+    "kablo",
+    "bağlantı"
+   ],
+   "referenceDesignatorPrefix": "W",
+   "variant": {
+    "manufacturer": "generic",
+    "partNumber": "Dupont 2.54 mm female-female jumper lead",
+    "package": "2,54 mm tekli krimp yuva"
+   },
+   "mountingType": "free",
+   "breadboardCompatible": false,
+   "pinCount": 2,
+   "connectionPointCount": 2,
+   "sizeMm": {
+    "x": 27.9,
+    "y": 26.0346,
+    "z": 2.515
+   },
+   "assets": {
+    "model": "assets/models/jumper-wire-ff.glb",
+    "thumbnail": "assets/thumbnails/jumper-wire-ff.png",
+    "metadata": "assets/metadata/jumper-wire-ff.json"
+   },
+   "capabilities": {
+    "visualModel": "available",
+    "physicalMetadata": "validated",
+    "electricalPins": "validated",
+    "simulationModel": "reference-only",
+    "schematicSymbol": "reference-only",
+    "pcbFootprint": "not-applicable"
+   },
+   "validationStatus": "validated",
+   "stats": {
+    "triangles": 308,
+    "materials": 3,
+    "glbBytes": 14864,
+    "textures": 0
+   }
+  },
+  {
+   "id": "jumper-wire-mf",
+   "typeNumber": 99,
+   "category": "prototyping",
+   "names": {
+    "tr": "Atlama Kablosu (Erkek–Dişi)",
+    "en": "Jumper Wire (Male–Female)"
+   },
+   "summary": {
+    "tr": "Bir ucu erkek pinli, diğer ucu dişi yuvalı 2,54 mm atlama kablosu; modül pinlerini breadboard'a taşımak için kullanılır."
+   },
+   "keywords": [
+    "jumper",
+    "atlama kablosu",
+    "dupont",
+    "kablo",
+    "bağlantı"
+   ],
+   "referenceDesignatorPrefix": "W",
+   "variant": {
+    "manufacturer": "generic",
+    "partNumber": "Dupont 2.54 mm male-female jumper lead",
+    "package": "2,54 mm tekli krimp yuva"
+   },
+   "mountingType": "free",
+   "breadboardCompatible": false,
+   "pinCount": 2,
+   "connectionPointCount": 2,
+   "sizeMm": {
+    "x": 27.9,
+    "y": 32.0346,
+    "z": 2.515
+   },
+   "assets": {
+    "model": "assets/models/jumper-wire-mf.glb",
+    "thumbnail": "assets/thumbnails/jumper-wire-mf.png",
+    "metadata": "assets/metadata/jumper-wire-mf.json"
+   },
+   "capabilities": {
+    "visualModel": "available",
+    "physicalMetadata": "validated",
+    "electricalPins": "validated",
+    "simulationModel": "reference-only",
+    "schematicSymbol": "reference-only",
+    "pcbFootprint": "not-applicable"
+   },
+   "validationStatus": "validated",
+   "stats": {
+    "triangles": 344,
+    "materials": 4,
+    "glbBytes": 16768,
+    "textures": 0
+   }
+  },
+  {
+   "id": "pin-header-1x40",
+   "typeNumber": 100,
+   "category": "prototyping",
+   "names": {
+    "tr": "Pin Başlığı (1×40, 2,54 mm Erkek)",
+    "en": "Pin Header (1×40, 2.54 mm Male)"
+   },
+   "summary": {
+    "tr": "Kırılabilir tek sıra 40 pinli erkek başlık. Pin kesiti 0,64 mm kare, eşleşme boyu 6,1 mm, lehim ucu 3,0 mm, plastik yüksekliği 2,54 mm."
+   },
+   "keywords": [
+    "pin header",
+    "başlık",
+    "konnektör",
+    "erkek pin",
+    "2.54"
+   ],
+   "referenceDesignatorPrefix": "J",
+   "variant": {
+    "manufacturer": "generic",
+    "partNumber": "1x40 2.54 mm breakaway header",
+    "package": "PinHeader 1x40 P2.54mm"
+   },
+   "mountingType": "tht",
+   "breadboardCompatible": true,
+   "pinCount": 40,
+   "connectionPointCount": 80,
+   "sizeMm": {
+    "x": 101.5,
+    "y": 11.64,
+    "z": 2.44
+   },
+   "assets": {
+    "model": "assets/models/pin-header-1x40.glb",
+    "thumbnail": "assets/thumbnails/pin-header-1x40.png",
+    "metadata": "assets/metadata/pin-header-1x40.json"
+   },
+   "capabilities": {
+    "visualModel": "available",
+    "physicalMetadata": "validated",
+    "electricalPins": "validated",
+    "simulationModel": "reference-only",
+    "schematicSymbol": "reference-only",
+    "pcbFootprint": "reference-only"
+   },
+   "validationStatus": "validated",
+   "stats": {
+    "triangles": 1600,
+    "materials": 2,
+    "glbBytes": 98716,
+    "textures": 0
+   }
+  },
+  {
+   "id": "instrument-multimeter",
+   "typeNumber": 101,
+   "category": "instrument",
+   "names": {
+    "tr": "Dijital Multimetre (El Tipi)",
+    "en": "Digital Multimeter (Hand-Held)"
+   },
+   "summary": {
+    "tr": "Seçici düğmeli el tipi dijital multimetre: DC/AC gerilim, DC/AC akım, direnç, süreklilik, diyot ve frekans. Üç adet 4 mm giriş: A (akım, 0,1 Ω şönt), COM ve VΩ (10 MΩ giriş direnci). Ekran, simülasyonun hesapladığı değeri gösterir."
+   },
+   "keywords": [
+    "multimetre",
+    "multimeter",
+    "avometre",
+    "ölçü aleti",
+    "voltmetre",
+    "ampermetre",
+    "ohmmetre",
+    "dmm"
+   ],
+   "referenceDesignatorPrefix": "MM",
+   "variant": {
+    "manufacturer": "generic",
+    "partNumber": "Arc Labs DMM-1 (genel el tipi multimetre)",
+    "package": "El tipi 84 × 164 × 37 mm"
+   },
+   "mountingType": "free",
+   "breadboardCompatible": false,
+   "pinCount": 3,
+   "connectionPointCount": 3,
+   "sizeMm": {
+    "x": 84.0,
+    "y": 47.62,
+    "z": 164.0
+   },
+   "assets": {
+    "model": "assets/models/instrument-multimeter.glb",
+    "thumbnail": "assets/thumbnails/instrument-multimeter.png",
+    "metadata": "assets/metadata/instrument-multimeter.json"
+   },
+   "capabilities": {
+    "visualModel": "available",
+    "physicalMetadata": "validated",
+    "electricalPins": "validated",
+    "simulationModel": "reference-only",
+    "schematicSymbol": "reference-only",
+    "pcbFootprint": "not-applicable"
+   },
+   "validationStatus": "validated",
+   "stats": {
+    "triangles": 1659,
+    "materials": 11,
+    "glbBytes": 64920,
+    "textures": 0
+   }
+  },
+  {
+   "id": "instrument-oscilloscope",
+   "typeNumber": 102,
+   "category": "instrument",
+   "names": {
+    "tr": "Dijital Osiloskop (2 Kanal)",
+    "en": "Digital Oscilloscope (2 Channels)"
+   },
+   "summary": {
+    "tr": "İki kanallı masaüstü dijital osiloskop. Kanal girişleri toprağa göre 1 MΩ'dur; iki kanalın toprağı ortaktır. Zaman tabanı, kanal ölçekleri, tetik seviyesi ve çalıştır/durdur düğmeleri ön paneldedir; ekran, simülasyonda ölçülen işaretleri çizer."
+   },
+   "keywords": [
+    "osiloskop",
+    "oscilloscope",
+    "skop",
+    "dalga biçimi",
+    "ölçü aleti",
+    "dso"
+   ],
+   "referenceDesignatorPrefix": "OSC",
+   "variant": {
+    "manufacturer": "generic",
+    "partNumber": "Arc Labs DSO-2 (genel 2 kanallı masaüstü osiloskop)",
+    "package": "Masaüstü 310 × 157 × 125 mm"
+   },
+   "mountingType": "free",
+   "breadboardCompatible": false,
+   "pinCount": 3,
+   "connectionPointCount": 3,
+   "sizeMm": {
+    "x": 310.0,
+    "y": 163.0,
+    "z": 140.52
+   },
+   "assets": {
+    "model": "assets/models/instrument-oscilloscope.glb",
+    "thumbnail": "assets/thumbnails/instrument-oscilloscope.png",
+    "metadata": "assets/metadata/instrument-oscilloscope.json"
+   },
+   "capabilities": {
+    "visualModel": "available",
+    "physicalMetadata": "validated",
+    "electricalPins": "validated",
+    "simulationModel": "reference-only",
+    "schematicSymbol": "reference-only",
+    "pcbFootprint": "not-applicable"
+   },
+   "validationStatus": "validated",
+   "stats": {
+    "triangles": 2372,
+    "materials": 12,
+    "glbBytes": 90424,
+    "textures": 0
+   }
+  },
+  {
+   "id": "instrument-function-generator",
+   "typeNumber": 103,
+   "category": "instrument",
+   "names": {
+    "tr": "Fonksiyon Üreteci",
+    "en": "Function Generator"
+   },
+   "summary": {
+    "tr": "Sinüs, kare ve üçgen dalga üreten masaüstü fonksiyon üreteci (1 Hz – 1 MHz). Frekans, kadran değeri ile kademenin çarpımıdır; genlik yüksüz tepe değeridir. Çıkış empedansı 50 Ω'dur."
+   },
+   "keywords": [
+    "fonksiyon üreteci",
+    "function generator",
+    "sinyal üreteci",
+    "signal generator",
+    "ölçü aleti"
+   ],
+   "referenceDesignatorPrefix": "FG",
+   "variant": {
+    "manufacturer": "generic",
+    "partNumber": "Arc Labs FG-1 (genel masaüstü fonksiyon üreteci)",
+    "package": "Masaüstü 230 × 102 × 170 mm"
+   },
+   "mountingType": "free",
+   "breadboardCompatible": false,
+   "pinCount": 2,
+   "connectionPointCount": 2,
+   "sizeMm": {
+    "x": 230.0,
+    "y": 102.02,
+    "z": 184.52
+   },
+   "assets": {
+    "model": "assets/models/instrument-function-generator.glb",
+    "thumbnail": "assets/thumbnails/instrument-function-generator.png",
+    "metadata": "assets/metadata/instrument-function-generator.json"
+   },
+   "capabilities": {
+    "visualModel": "available",
+    "physicalMetadata": "validated",
+    "electricalPins": "validated",
+    "simulationModel": "reference-only",
+    "schematicSymbol": "reference-only",
+    "pcbFootprint": "not-applicable"
+   },
+   "validationStatus": "validated",
+   "stats": {
+    "triangles": 2374,
+    "materials": 12,
+    "glbBytes": 93860,
+    "textures": 0
+   }
+  }
+ ],
+ "connectorParts": [
+  {
+   "id": "dupont-female-end",
+   "names": {
+    "tr": "Atlama Kablosu Ucu (Dişi)",
+    "en": "Jumper Connector End (Female)"
+   },
+   "assets": {
+    "model": "assets/connectors/dupont-female-end.glb",
+    "thumbnail": "assets/connectors/dupont-female-end.png",
+    "metadata": "assets/connectors/dupont-female-end.json"
+   },
+   "validationStatus": "validated"
+  },
+  {
+   "id": "dupont-male-end",
+   "names": {
+    "tr": "Atlama Kablosu Ucu (Erkek)",
+    "en": "Jumper Connector End (Male)"
+   },
+   "assets": {
+    "model": "assets/connectors/dupont-male-end.glb",
+    "thumbnail": "assets/connectors/dupont-male-end.png",
+    "metadata": "assets/connectors/dupont-male-end.json"
+   },
+   "validationStatus": "validated"
+  }
+ ],
+ "sharedAssets": {
+  "materialLibrary": "assets/materials/material_library.json",
+  "connectorTypes": "assets/connectors/connector_types.json"
+ }
+}

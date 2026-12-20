@@ -1,0 +1,214 @@
+{
+  "id": "cd4511",
+  "componentDefinitionId": "cd4511",
+  "name": {
+    "tr": "CD4511 BCD - 7 Segment Sürücü",
+    "en": "CD4511 BCD to 7-Segment Driver"
+  },
+  "category": "logic",
+  "referencePrefix": "U",
+  "units": [
+    {
+      "name": "",
+      "graphics": [
+        {
+          "type": "rect",
+          "x": -5,
+          "y": -12.5,
+          "width": 10,
+          "height": 25,
+          "fill": "body"
+        }
+      ],
+      "pins": [
+        {
+          "id": "A",
+          "name": "A",
+          "number": "7",
+          "x": -10,
+          "y": -7.5,
+          "side": "left",
+          "length": 5,
+          "electricalType": "input"
+        },
+        {
+          "id": "B",
+          "name": "B",
+          "number": "1",
+          "x": -10,
+          "y": -5,
+          "side": "left",
+          "length": 5,
+          "electricalType": "input"
+        },
+        {
+          "id": "C",
+          "name": "C",
+          "number": "2",
+          "x": -10,
+          "y": -2.5,
+          "side": "left",
+          "length": 5,
+          "electricalType": "input"
+        },
+        {
+          "id": "D",
+          "name": "D",
+          "number": "6",
+          "x": -10,
+          "y": 0,
+          "side": "left",
+          "length": 5,
+          "electricalType": "input"
+        },
+        {
+          "id": "LT",
+          "name": "LT",
+          "number": "3",
+          "x": -10,
+          "y": 2.5,
+          "side": "left",
+          "length": 5,
+          "electricalType": "input",
+          "decoration": "invert"
+        },
+        {
+          "id": "BI",
+          "name": "BI",
+          "number": "4",
+          "x": -10,
+          "y": 5,
+          "side": "left",
+          "length": 5,
+          "electricalType": "input",
+          "decoration": "invert"
+        },
+        {
+          "id": "LE",
+          "name": "LE",
+          "number": "5",
+          "x": -10,
+          "y": 7.5,
+          "side": "left",
+          "length": 5,
+          "electricalType": "input"
+        },
+        {
+          "id": "SEG_A",
+          "name": "a",
+          "number": "13",
+          "x": 10,
+          "y": -7.5,
+          "side": "right",
+          "length": 5,
+          "electricalType": "output",
+          "required": false
+        },
+        {
+          "id": "SEG_B",
+          "name": "b",
+          "number": "12",
+          "x": 10,
+          "y": -5,
+          "side": "right",
+          "length": 5,
+          "electricalType": "output",
+          "required": false
+        },
+        {
+          "id": "SEG_C",
+          "name": "c",
+          "number": "11",
+          "x": 10,
+          "y": -2.5,
+          "side": "right",
+          "length": 5,
+          "electricalType": "output",
+          "required": false
+        },
+        {
+          "id": "SEG_D",
+          "name": "d",
+          "number": "10",
+          "x": 10,
+          "y": 0,
+          "side": "right",
+          "length": 5,
+          "electricalType": "output",
+          "required": false
+        },
+        {
+          "id": "SEG_E",
+          "name": "e",
+          "number": "9",
+          "x": 10,
+          "y": 2.5,
+          "side": "right",
+          "length": 5,
+          "electricalType": "output",
+          "required": false
+        },
+        {
+          "id": "SEG_F",
+          "name": "f",
+          "number": "15",
+          "x": 10,
+          "y": 5,
+          "side": "right",
+          "length": 5,
+          "electricalType": "output",
+          "required": false
+        },
+        {
+          "id": "SEG_G",
+          "name": "g",
+          "number": "14",
+          "x": 10,
+          "y": 7.5,
+          "side": "right",
+          "length": 5,
+          "electricalType": "output",
+          "required": false
+        },
+        {
+          "id": "VDD",
+          "name": "VDD",
+          "number": "16",
+          "x": 0,
+          "y": -17.5,
+          "side": "up",
+          "length": 5,
+          "electricalType": "power_in"
+        },
+        {
+          "id": "VSS",
+          "name": "VSS",
+          "number": "8",
+          "x": 0,
+          "y": 17.5,
+          "side": "down",
+          "length": 5,
+          "electricalType": "power_in"
+        }
+      ]
+    }
+  ],
+  "parameters": [],
+  "defaultValue": "CD4511",
+  "keywords": [
+    "7 segment",
+    "sürücü",
+    "bcd",
+    "4511"
+  ],
+  "verification": {
+    "status": "datasheet",
+    "sources": [
+      {
+        "title": "Texas Instruments CD4511B datasheet (SCHS072)",
+        "url": "https://www.ti.com/lit/ds/symlink/cd4511b.pdf"
+      }
+    ],
+    "note": "16-pin PDIP / SOIC."
+  }
+}

@@ -1,0 +1,406 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "ntc.dsc.irlml6401.sot-23",
+ "typeNumber": 2029,
+ "category": "discrete",
+ "classification": {
+  "contractCategory": "transistors",
+  "group": {
+   "id": "mosfets",
+   "names": {
+    "tr": "MOSFET'ler",
+    "en": "MOSFETs"
+   }
+  }
+ },
+ "names": {
+  "tr": "IRLML6401 P-kanal MOSFET (SOT-23)",
+  "en": "IRLML6401 P-channel MOSFET (SOT-23)"
+ },
+ "description": {
+  "tr": "IRLML6401 P-kanal MOSFET (SOT-23). Kılıf/yapı: 3 bacaklı SOT-23 yüzey montaj kılıf. Başlıca değerler: Savak-kaynak gerilimi VDS 12 V; Savak akımı ID 4,3 A; İletim direnci RDS(on) 50 mΩ (VGS = -4,5 V); Geçit-kaynak gerilimi (en çok) 8 V.",
+  "en": "IRLML6401 P-channel MOSFET (SOT-23). Package: SOT-23. Key values: Drain-source voltage VDS 12 V; Drain current ID 4,3 A; On-resistance RDS(on) 50 mΩ; Gate-source voltage (max) 8 V."
+ },
+ "keywords": [
+  "irlml6401",
+  "sot-23",
+  "infineon technologies",
+  "mosfet",
+  "mosfet'ler"
+ ],
+ "referenceDesignatorPrefix": "Q",
+ "variant": {
+  "package": "SOT-23",
+  "manufacturer": "Infineon Technologies",
+  "partNumber": "IRLML6401"
+ },
+ "mounting": {
+  "type": "smd",
+  "breadboardCompatible": false,
+  "pinPitchMm": null,
+  "rowSpacingMm": null,
+  "placement": {
+   "hosts": [
+    "pcb"
+   ],
+   "snap": "none",
+   "rotationStepDeg": 90,
+   "straddlesCentreChannel": false,
+   "insertion": "downward-plugs",
+   "notesTr": null
+  }
+ },
+ "physical": {
+  "units": "mm",
+  "frame": "right-handed, +Y up, seating plane Y = 0",
+  "boundingBox": {
+   "min": [
+    -1.2,
+    0.0,
+    -1.45
+   ],
+   "max": [
+    1.2,
+    1.0,
+    1.45
+   ]
+  },
+  "size": {
+   "x": 2.4,
+   "y": 1.0,
+   "z": 2.9
+  },
+  "nominalBody": {
+   "length": 2.9,
+   "width": 1.3,
+   "height": 1.0
+  },
+  "dimensionSource": "nominal değerler; kaynak: JEDEC TO-236AB (SOT-23)",
+  "dimensionVerification": "nominal-generic"
+ },
+ "pins": [
+  {
+   "id": "p1",
+   "number": "1",
+   "name": "G",
+   "displayName": {
+    "tr": "G",
+    "en": "G"
+   },
+   "electricalType": "passive",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_000_1",
+     "position": [
+      -1.035,
+      0.0,
+      -0.95
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "smd-pad",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [
+       0.4,
+       0.378
+      ],
+      "lengthMm": null
+     }
+    }
+   ],
+   "noteTr": "Geçit (gate)"
+  },
+  {
+   "id": "p2",
+   "number": "2",
+   "name": "S",
+   "displayName": {
+    "tr": "S",
+    "en": "S"
+   },
+   "electricalType": "passive",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_001_2",
+     "position": [
+      -1.035,
+      0.0,
+      0.95
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "smd-pad",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [
+       0.4,
+       0.378
+      ],
+      "lengthMm": null
+     }
+    }
+   ],
+   "noteTr": "Kaynak (source)"
+  },
+  {
+   "id": "p3",
+   "number": "3",
+   "name": "D",
+   "displayName": {
+    "tr": "D",
+    "en": "D"
+   },
+   "electricalType": "passive",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_002_3",
+     "position": [
+      1.035,
+      0.0,
+      0.0
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "smd-pad",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [
+       0.4,
+       0.378
+      ],
+      "lengthMm": null
+     }
+    }
+   ],
+   "noteTr": "Savak (drain)"
+  }
+ ],
+ "internalConnections": [],
+ "electrical": {
+  "parameters": [
+   {
+    "id": "vds",
+    "name": {
+     "tr": "Savak-kaynak gerilimi VDS",
+     "en": "Drain-source voltage VDS"
+    },
+    "unit": "V",
+    "unitSymbol": "V",
+    "valueType": "number",
+    "default": 12.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": null
+   },
+   {
+    "id": "id_max",
+    "name": {
+     "tr": "Savak akımı ID",
+     "en": "Drain current ID"
+    },
+    "unit": "A",
+    "unitSymbol": "A",
+    "valueType": "number",
+    "default": 4.3,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": null
+   },
+   {
+    "id": "rds_on",
+    "name": {
+     "tr": "İletim direnci RDS(on)",
+     "en": "On-resistance RDS(on)"
+    },
+    "unit": "ohm",
+    "unitSymbol": "Ω",
+    "valueType": "number",
+    "default": 0.05,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "rating",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": "VGS = -4,5 V"
+   },
+   {
+    "id": "vgs_max",
+    "name": {
+     "tr": "Geçit-kaynak gerilimi (en çok)",
+     "en": "Gate-source voltage (max)"
+    },
+    "unit": "V",
+    "unitSymbol": "V",
+    "valueType": "number",
+    "default": 8.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": null
+   }
+  ],
+  "simulation": {
+   "modelRef": null,
+   "deviceHint": "mosfet_p",
+   "status": "not-available"
+  }
+ },
+ "schematic": {
+  "symbolRef": "mosfet_p",
+  "status": "available"
+ },
+ "pcb": {
+  "footprintRef": "sot23",
+  "kicadEquivalent": null,
+  "packageName": "SOT-23",
+  "footprintVerified": true,
+  "status": "available"
+ },
+ "assets": {
+  "model": "models/ntc.dsc.irlml6401.sot-23.glb",
+  "thumbnail": "thumbnails/ntc.dsc.irlml6401.sot-23.webp",
+  "metadata": "metadata/ntc.dsc.irlml6401.sot-23.json",
+  "blendSource": ""
+ },
+ "materials": [
+  "epoxy_black",
+  "pin_tin"
+ ],
+ "dynamicMaterials": [],
+ "interactiveParts": [],
+ "attachPoints": [],
+ "extensions": {
+  "source": {
+   "package": "notreda-labs-yeni-bilesenler-0.1.0-20261203",
+   "libraryVersion": "0.1.0",
+   "category": "discrete",
+   "subcategory": "mosfet",
+   "family": "IRLML6401",
+   "geometryId": "g0feb4a887b387e58",
+   "template": "gullwing",
+   "technicalVerification": "pending_review"
+  },
+  "deviceType": {
+   "class": "mosfet",
+   "channel": "P",
+   "logic_level": false
+  }
+ },
+ "modelStats": {
+  "triangles": 104,
+  "vertices": 184,
+  "meshes": 1,
+  "nodes": 4,
+  "instancedNodes": 0,
+  "materials": 2,
+  "textures": 0,
+  "glbBytes": 7716,
+  "generationSeconds": 0,
+  "exportSeconds": 0,
+  "thumbnailSeconds": 0,
+  "usesGpuInstancing": false,
+  "glbDrawCalls": 2
+ },
+ "capabilities": {
+  "visualModel": "available",
+  "physicalMetadata": "validated",
+  "electricalPins": "requires-validation",
+  "simulationModel": "not-applicable",
+  "schematicSymbol": "available",
+  "pcbFootprint": "available"
+ },
+ "validation": {
+  "status": "validated",
+  "pinMappingSource": "requires-validation",
+  "checks": {
+   "sourceGeometryValidation": {
+    "ok": true,
+    "detail": "automatic geometry validation of the source package"
+   },
+   "anchorPositions": {
+    "ok": true,
+    "detail": "every pin anchor of the GLB within 0.02 mm of the metadata position"
+   },
+   "glbContainer": {
+    "ok": true
+   },
+   "noTextures": {
+    "ok": true
+   }
+  },
+  "validatedAt": "2026-12-02T23:36:18Z",
+  "validatorVersion": "import_expansion 1.0.0"
+ },
+ "notes": {
+  "tr": [
+   "Teknik veriler (pin adları, anma değerleri, ölçüler) atıf yapılan belgelere dayanılarak derlenmiştir; üretici belgesiyle karşılaştırılarak doğrulanmamıştır."
+  ]
+ },
+ "references": [
+  {
+   "title": "IRLML6401 data sheet",
+   "publisher": "Infineon Technologies",
+   "url": null,
+   "document": null,
+   "usedFor": [
+    "pinout",
+    "ratings",
+    "package"
+   ],
+   "verification": "engineering-knowledge",
+   "accessed": "",
+   "redistributed": false
+  },
+  {
+   "title": "JEDEC TO-236AB",
+   "publisher": "JEDEC",
+   "url": null,
+   "document": "JEDEC TO-236AB",
+   "usedFor": [
+    "package"
+   ],
+   "verification": "engineering-knowledge",
+   "accessed": "",
+   "redistributed": false
+  }
+ ],
+ "provenance": {
+  "geometry": "Bu proje için üretilmiş özgün parametrik model (şablon: gullwing)",
+  "data": "Belirtilen üretici belgeleri ve standartlardan yapay zekâ destekli derleme",
+  "authoring": "ai_assisted",
+  "generator": "notreda_gen",
+  "sourcePackage": "notreda-labs-yeni-bilesenler-0.1.0-20261203",
+  "license": {
+   "model_3d": "Özgün geometri; üçüncü taraf CAD verisi kullanılmamıştır. Hak sahibi: proje sahibi.",
+   "metadata": "Olgusal teknik veriler; atıf yapılan belgeler yayıncılarına aittir.",
+   "generator": "GPL-3.0-or-later (Blender bpy betikleri)",
+   "trademarks": "Üretici adları ve parça numaraları yalnızca tanımlama amacıyla kullanılır."
+  },
+  "thirdPartyAssets": []
+ }
+}

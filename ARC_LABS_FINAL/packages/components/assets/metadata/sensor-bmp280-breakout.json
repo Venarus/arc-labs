@@ -1,0 +1,545 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "sensor-bmp280-breakout",
+ "typeNumber": 66,
+ "category": "sensor",
+ "names": {
+  "tr": "BMP280 Basınç Sensörü Kartı (GY-BMP280)",
+  "en": "BMP280 Pressure Sensor Breakout (GY-BMP280)"
+ },
+ "description": {
+  "tr": "Bosch BMP280 barometrik basınç ve sıcaklık sensörü taşıyan 3,3 V kart. Ölçüler 15,0 × 11,5 mm; 6 pin: VCC, GND, SCL, SDA, CSB, SDO."
+ },
+ "keywords": [
+  "bmp280",
+  "basınç",
+  "barometre",
+  "pressure",
+  "i2c"
+ ],
+ "referenceDesignatorPrefix": "A",
+ "variant": {
+  "manufacturer": "generic (sensör: Bosch Sensortec)",
+  "partNumber": "GY-BMP280-3.3",
+  "package": "15,0 × 11,5 mm kart, 1×6 P2.54mm"
+ },
+ "mounting": {
+  "type": "module",
+  "breadboardCompatible": true,
+  "pinPitchMm": 2.54,
+  "rowSpacingMm": null,
+  "placement": {
+   "hosts": [
+    "breadboard",
+    "pcb"
+   ],
+   "snap": "breadboard-grid",
+   "rotationStepDeg": 90,
+   "straddlesCentreChannel": false,
+   "notesTr": "Modül, pin sırası ardışık şeritlere gelecek şekilde breadboard'a dik veya yatay takılır. Yalnızca 3,3 V ile beslenir."
+  }
+ },
+ "physical": {
+  "units": "mm",
+  "frame": "right-handed, +Y up, seating plane Y = 0",
+  "boundingBox": {
+   "min": [
+    -7.62,
+    -6.1,
+    -10.1
+   ],
+   "max": [
+    7.62,
+    5.11,
+    1.4
+   ]
+  },
+  "size": {
+   "x": 15.24,
+   "y": 11.21,
+   "z": 11.5
+  },
+  "nominalBody": {
+   "pcb": [
+    15.0,
+    11.5,
+    1.6
+   ]
+  },
+  "dimensionSource": "reference-design",
+  "dimensionVerification": "web-crosscheck"
+ },
+ "pins": [
+  {
+   "id": "vcc",
+   "number": "1",
+   "name": "VCC",
+   "electricalType": "power-in",
+   "displayName": {
+    "tr": "Besleme (3,3 V)",
+    "en": "Supply (3.3 V)"
+   },
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "CP__vcc__main",
+     "position": [
+      -6.35,
+      0.0,
+      0.0
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "header-pin-0.64",
+     "contact": {
+      "shape": "square",
+      "sizeMm": [
+       0.64
+      ],
+      "lengthMm": 6.1
+     }
+    }
+   ]
+  },
+  {
+   "id": "gnd",
+   "number": "2",
+   "name": "GND",
+   "electricalType": "ground",
+   "displayName": {
+    "tr": "Toprak (GND)",
+    "en": "Ground"
+   },
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "CP__gnd__main",
+     "position": [
+      -3.81,
+      0.0,
+      0.0
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "header-pin-0.64",
+     "contact": {
+      "shape": "square",
+      "sizeMm": [
+       0.64
+      ],
+      "lengthMm": 6.1
+     }
+    }
+   ]
+  },
+  {
+   "id": "scl",
+   "number": "3",
+   "name": "SCL",
+   "electricalType": "input",
+   "displayName": {
+    "tr": "I2C saat / SPI saat",
+    "en": "I2C clock / SPI clock"
+   },
+   "functions": [
+    "I2C_SCL",
+    "SPI_SCK"
+   ],
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "CP__scl__main",
+     "position": [
+      -1.27,
+      0.0,
+      0.0
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "header-pin-0.64",
+     "contact": {
+      "shape": "square",
+      "sizeMm": [
+       0.64
+      ],
+      "lengthMm": 6.1
+     }
+    }
+   ]
+  },
+  {
+   "id": "sda",
+   "number": "4",
+   "name": "SDA",
+   "electricalType": "bidirectional",
+   "displayName": {
+    "tr": "I2C veri / SPI MOSI",
+    "en": "I2C data / SPI MOSI"
+   },
+   "functions": [
+    "I2C_SDA",
+    "SPI_MOSI"
+   ],
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "CP__sda__main",
+     "position": [
+      1.27,
+      0.0,
+      0.0
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "header-pin-0.64",
+     "contact": {
+      "shape": "square",
+      "sizeMm": [
+       0.64
+      ],
+      "lengthMm": 6.1
+     }
+    }
+   ]
+  },
+  {
+   "id": "csb",
+   "number": "5",
+   "name": "CSB",
+   "electricalType": "input",
+   "displayName": {
+    "tr": "Çip seçme (SPI)",
+    "en": "Chip select (SPI)"
+   },
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "CP__csb__main",
+     "position": [
+      3.81,
+      0.0,
+      0.0
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "header-pin-0.64",
+     "contact": {
+      "shape": "square",
+      "sizeMm": [
+       0.64
+      ],
+      "lengthMm": 6.1
+     }
+    }
+   ]
+  },
+  {
+   "id": "sdo",
+   "number": "6",
+   "name": "SDO",
+   "electricalType": "bidirectional",
+   "displayName": {
+    "tr": "SPI MISO / I2C adres seçimi",
+    "en": "SPI MISO / I2C address select"
+   },
+   "functions": [
+    "SPI_MISO",
+    "I2C_ADDR"
+   ],
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "CP__sdo__main",
+     "position": [
+      6.35,
+      0.0,
+      0.0
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "header-pin-0.64",
+     "contact": {
+      "shape": "square",
+      "sizeMm": [
+       0.64
+      ],
+      "lengthMm": 6.1
+     }
+    }
+   ]
+  }
+ ],
+ "internalConnections": [],
+ "electrical": {
+  "parameters": [
+   {
+    "id": "supplyVoltage",
+    "name": {
+     "tr": "Besleme gerilimi",
+     "en": "Supply voltage"
+    },
+    "unit": "V",
+    "unitSymbol": "V",
+    "valueType": "number",
+    "default": 3.3,
+    "min": 1.71,
+    "max": 3.6,
+    "options": null,
+    "kind": "configurable",
+    "source": "generic-default",
+    "editable": true,
+    "noteTr": null
+   },
+   {
+    "id": "pressure",
+    "name": {
+     "tr": "Hava basıncı (ortam girdisi)",
+     "en": "Air pressure (environment input)"
+    },
+    "unit": "Pa",
+    "unitSymbol": "Pa",
+    "valueType": "number",
+    "default": 101325.0,
+    "min": 30000.0,
+    "max": 110000.0,
+    "options": null,
+    "kind": "configurable",
+    "source": "generic-default",
+    "editable": true,
+    "noteTr": null
+   },
+   {
+    "id": "temperature",
+    "name": {
+     "tr": "Sıcaklık (ortam girdisi)",
+     "en": "Temperature (environment input)"
+    },
+    "unit": "degC",
+    "unitSymbol": "°C",
+    "valueType": "number",
+    "default": 25.0,
+    "min": -40.0,
+    "max": 85.0,
+    "options": null,
+    "kind": "configurable",
+    "source": "generic-default",
+    "editable": true,
+    "noteTr": null
+   },
+   {
+    "id": "i2cAddress",
+    "name": {
+     "tr": "I2C adresi",
+     "en": "I2C address"
+    },
+    "unit": null,
+    "unitSymbol": "",
+    "valueType": "enum",
+    "default": "0x76",
+    "min": null,
+    "max": null,
+    "options": [
+     "0x76",
+     "0x77"
+    ],
+    "kind": "configurable",
+    "source": "generic-default",
+    "editable": true,
+    "noteTr": null
+   }
+  ],
+  "simulation": {
+   "modelRef": "notreda.sim.sensor.bmp280",
+   "deviceHint": null,
+   "status": "reference-only"
+  }
+ },
+ "schematic": {
+  "symbolRef": "notreda.sym.module-6pin",
+  "status": "reference-only"
+ },
+ "pcb": {
+  "footprintRef": "notreda.fp.GY-BMP280_1x06_P2.54mm",
+  "kicadEquivalent": null,
+  "packageName": "15,0 × 11,5 mm kart, 1×6 P2.54mm",
+  "footprintVerified": false,
+  "status": "reference-only"
+ },
+ "assets": {
+  "model": "assets/models/sensor-bmp280-breakout.glb",
+  "thumbnail": "assets/thumbnails/sensor-bmp280-breakout.png",
+  "metadata": "assets/metadata/sensor-bmp280-breakout.json",
+  "blendSource": "blender/source/sensor-bmp280-breakout.blend"
+ },
+ "materials": [
+  "NL_ceramic_mlcc",
+  "NL_metal_gold",
+  "NL_metal_steel",
+  "NL_metal_tin",
+  "NL_pcb_fr4_edge",
+  "NL_pcb_pad_gold",
+  "NL_pcb_purple",
+  "NL_plastic_black",
+  "NL_rubber_black",
+  "NL_silk_white"
+ ],
+ "dynamicMaterials": [],
+ "interactiveParts": [],
+ "attachPoints": [],
+ "extensions": {},
+ "modelStats": {
+  "triangles": 800,
+  "vertices": 776,
+  "meshes": 1,
+  "nodes": 8,
+  "instancedNodes": 0,
+  "materials": 10,
+  "textures": 0,
+  "glbBytes": 38444,
+  "generationSeconds": 0.0808,
+  "exportSeconds": 0.0413,
+  "thumbnailSeconds": 1.8609,
+  "usesGpuInstancing": false,
+  "glbVertices": 1000,
+  "glbDrawCalls": 10,
+  "worstAnchorDistanceMm": 0.0
+ },
+ "capabilities": {
+  "visualModel": "available",
+  "physicalMetadata": "validated",
+  "electricalPins": "validated",
+  "simulationModel": "reference-only",
+  "schematicSymbol": "reference-only",
+  "pcbFootprint": "reference-only"
+ },
+ "validation": {
+  "status": "validated",
+  "pinMappingSource": "web-crosscheck",
+  "checks": {
+   "requiredFields": {
+    "ok": true
+   },
+   "schemaVersion": {
+    "ok": true
+   },
+   "assetPathsPortable": {
+    "ok": true
+   },
+   "assetFilesExist": {
+    "ok": true
+   },
+   "thumbnail": {
+    "ok": true
+   },
+   "thumbnailMetadataFree": {
+    "ok": true
+   },
+   "blendSource": {
+    "ok": true
+   },
+   "pinDefinitions": {
+    "ok": true
+   },
+   "internalConnections": {
+    "ok": true
+   },
+   "electricalParameters": {
+    "ok": true
+   },
+   "materialsKnown": {
+    "ok": true
+   },
+   "glbContainer": {
+    "ok": true
+   },
+   "rootNode": {
+    "ok": true,
+    "detail": "scene roots: ['NL_ROOT__sensor-bmp280-breakout']"
+   },
+   "noTextures": {
+    "ok": true
+   },
+   "materialsMatch": {
+    "ok": true
+   },
+   "triangleCount": {
+    "ok": true
+   },
+   "unitScaleMetres": {
+    "ok": true,
+    "detail": "largest dimension 15.240 mm"
+   },
+   "boundingBox": {
+    "ok": true
+   },
+   "anchorPositions": {
+    "ok": true
+   },
+   "interactiveAndAttachNodes": {
+    "ok": true
+   },
+   "anchorGeometry": {
+    "ok": true
+   }
+  },
+  "validatedAt": "2026-12-10T06:24:15Z",
+  "validatorVersion": "1.0.0"
+ },
+ "notes": {
+  "tr": []
+ },
+ "references": [
+  {
+   "title": "BMP280 digital pressure sensor datasheet",
+   "publisher": "Bosch Sensortec",
+   "url": "https://www.bosch-sensortec.com",
+   "document": null,
+   "usedFor": [
+    "ratings"
+   ],
+   "verification": "engineering-knowledge",
+   "accessed": "2026-12-02",
+   "redistributed": false
+  },
+  {
+   "title": "GY-BMP280-3.3 breakout board description",
+   "publisher": "generic module vendor",
+   "url": null,
+   "document": null,
+   "usedFor": [
+    "pinout",
+    "dimensions"
+   ],
+   "verification": "web-crosscheck",
+   "accessed": "2026-12-02",
+   "redistributed": false
+  }
+ ],
+ "provenance": {
+  "geometry": "original-procedural",
+  "generator": "nlgen 1.0.0",
+  "template": "modules.bmp280_breakout",
+  "blenderVersion": "5.3.0",
+  "generatedAt": "2026-12-02T13:14:38Z",
+  "thirdPartyAssets": [],
+  "license": "unassigned - pending NOTREDA Labs licensing decision"
+ }
+}

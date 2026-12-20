@@ -1,0 +1,122 @@
+{
+  "id": "ac_source",
+  "componentDefinitionId": "ac_source",
+  "name": {
+    "tr": "AC Gerilim Kaynağı",
+    "en": "AC Voltage Source"
+  },
+  "category": "source",
+  "referencePrefix": "V",
+  "units": [
+    {
+      "name": "",
+      "graphics": [
+        {
+          "type": "circle",
+          "cx": 0,
+          "cy": 0,
+          "r": 5,
+          "fill": "body"
+        },
+        {
+          "type": "polyline",
+          "points": [
+            -3,
+            0,
+            -2.625,
+            -0.744,
+            -2.25,
+            -1.275,
+            -1.875,
+            -1.594,
+            -1.5,
+            -1.7,
+            -1.125,
+            -1.594,
+            -0.75,
+            -1.275,
+            -0.375,
+            -0.744,
+            0,
+            0,
+            0.375,
+            0.744,
+            0.75,
+            1.275,
+            1.125,
+            1.594,
+            1.5,
+            1.7,
+            1.875,
+            1.594,
+            2.25,
+            1.275,
+            2.625,
+            0.744,
+            3,
+            0
+          ],
+          "closed": false,
+          "fill": "none"
+        }
+      ],
+      "pins": [
+        {
+          "id": "POS",
+          "name": "+",
+          "number": "1",
+          "x": 0,
+          "y": -7.5,
+          "side": "up",
+          "length": 2.5,
+          "electricalType": "power_out",
+          "hideName": true
+        },
+        {
+          "id": "NEG",
+          "name": "-",
+          "number": "2",
+          "x": 0,
+          "y": 7.5,
+          "side": "down",
+          "length": 2.5,
+          "electricalType": "passive",
+          "hideName": true
+        }
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "id": "voltage",
+      "name": {
+        "tr": "Gerilim",
+        "en": "Voltage"
+      },
+      "type": "number",
+      "unit": "V",
+      "default": 1
+    },
+    {
+      "id": "frequency",
+      "name": {
+        "tr": "Frekans",
+        "en": "Frequency"
+      },
+      "type": "number",
+      "unit": "Hz",
+      "default": 1000,
+      "min": 0
+    }
+  ],
+  "defaultValue": "1V 1kHz",
+  "keywords": [
+    "ac",
+    "sinüs",
+    "gerilim kaynağı"
+  ],
+  "verification": {
+    "status": "generic",
+    "sources": []
+  }
+}

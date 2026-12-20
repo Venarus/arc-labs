@@ -1,0 +1,137 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://schemas.notreda.invalid/simulation/1.0.0/component-model.schema.json",
+  "title": "Simülasyon modeli kataloğu",
+  "description": "SIMULATION_MODEL_CATALOG.json biçimi: model kaydındaki her simülasyon modelinin makinece okunabilir tanımı. PC 3 bileşen kütüphanesi, bileşen tanımlarını 'simulation.modelId' ile bu kimliklere bağlar.",
+  "type": "object",
+  "required": ["schemaVersion", "package", "generatedBy", "summary", "models"],
+  "additionalProperties": false,
+  "properties": {
+    "schemaVersion": { "type": "string", "pattern": "^1\\.[0-9]+\\.[0-9]+$" },
+    "package": { "type": "string" },
+    "generatedBy": { "type": "string" },
+    "summary": {
+      "type": "object",
+      "required": ["total", "byCapability", "simulationReady"],
+      "additionalProperties": false,
+      "properties": {
+        "total": { "type": "integer", "minimum": 0 },
+        "byCapability": { "type": "object", "additionalProperties": { "type": "integer", "minimum": 0 } },
+        "byDomain": { "type": "object", "additionalProperties": { "type": "integer", "minimum": 0 } },
+        "simulationReady": { "type": "integer", "minimum": 0, "description": "validated-full + validated-simplified model sayısı." }
+      }
+    },
+    "models": { "type": "array", "items": { "$ref": "#/definitions/model" } }
+  },
+  "definitions": {
+    "model": {
+      "type": "object",
+      "required": ["modelId", "aliases", "displayName", "category", "domain", "capability", "capabilityLabel", "fidelity", "analyses", "pins", "parameters", "limitations"],
+      "additionalProperties": false,
+      "properties": {
+        "modelId": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$" },
+        "aliases": { "type": "array", "items": { "type": "string" } },
+        "displayName": {
+          "type": "object",
+          "required": ["tr", "en"],
+          "additionalProperties": false,
+          "properties": { "tr": { "type": "string" }, "en": { "type": "string" } }
+        },
+        "category": { "type": "string" },
+        "domain": { "enum": ["analog", "digital", "mixed", "connectivity", "instrument", "microcontroller", "none"] },
+        "capability": {
+          "enum": ["validated-full", "validated-simplified", "experimental", "not-implemented", "unsupported"],
+          "description": "validated-full: tam uygulanmış ve doğrulanmış; validated-simplified: basitleştirilmiş ve doğrulanmış; experimental: deneysel; not-implemented: uygulanmadı; unsupported: desteklenmiyor."
+        },
+        "capabilityLabel": { "type": "string", "description": "Türkçe yetenek etiketi." },
+        "fidelity": {
+          "enum": ["ideal", "simplified-educational", "physically-parameterized", "manufacturer-validated", "behavioral", "connectivity-only", "none"]
+        },
+        "analyses": {
+          "type": "object",
+          "description": "Modelin katıldığı analiz türleri.",
+          "required": ["dc", "ac", "transient", "digital"],
+          "additionalProperties": false,
+          "properties": {
+            "dc": { "type": "boolean" },
+            "ac": { "type": "boolean" },
+            "transient": { "type": "boolean" },
+            "digital": { "type": "boolean" }
+          }
+        },
+        "pins": { "type": "array", "items": { "$ref": "#/definitions/pin" } },
+        "parameters": { "type": "array", "items": { "$ref": "#/definitions/parameter" } },
+        "limitations": { "type": "array", "items": { "type": "string" } },
+        "validation": {
+          "type": "object",
+          "required": ["reference", "tests"],
+          "additionalProperties": false,
+          "properties": { "reference": { "type": "string" }, "tests": { "type": "array", "items": { "type": "string" } } }
+        },
+        "ratings": {
+          "type": "object",
+          "description": "Yalnızca kaynağı doğrulanmış sınır değerleri.",
+          "required": ["source"],
+          "additionalProperties": false,
+          "properties": {
+            "maxVoltage": { "type": "number" },
+            "maxCurrent": { "type": "number" },
+            "maxPower": { "type": "number" },
+            "maxReverseVoltage": { "type": "number" },
+            "minSupplyVoltage": { "type": "number" },
+            "maxSupplyVoltage": { "type": "number" },
+            "source": { "type": "string" }
+          }
+        },
+        "environmentInputs": {
+          "type": "array",
+          "items": { "enum": ["temperatureC", "illuminanceLux", "distanceM", "magneticFieldT"] }
+        },
+        "isGround": { "type": "boolean" },
+        "sourceTerminals": { "type": "array", "items": { "type": "string" }, "minItems": 2, "maxItems": 2 }
+      }
+    },
+    "pin": {
+      "type": "object",
+      "required": ["id"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "aliases": { "type": "array", "items": { "type": "string" } },
+        "role": { "enum": ["signal", "power", "ground", "no-connect"] },
+        "optional": {
+          "type": "boolean",
+          "description": "Olağan kullanımda boş bırakılabilen uç (reostanın boş ucu, değiştirmeli anahtarın kullanılmayan kontağı, ölçü aletinin kullanılmayan girişi). Parçanın en az iki ucu bağlıyken açık kalması bildirilmez."
+        },
+        "description": { "type": "string" },
+        "digital": {
+          "type": "object",
+          "required": ["direction"],
+          "additionalProperties": false,
+          "properties": {
+            "direction": { "enum": ["input", "output", "bidirectional"] },
+            "drive": { "enum": ["push-pull", "open-drain", "tri-state"] }
+          }
+        }
+      }
+    },
+    "parameter": {
+      "type": "object",
+      "required": ["name", "type", "description"],
+      "additionalProperties": false,
+      "properties": {
+        "name": { "type": "string", "minLength": 1 },
+        "type": { "enum": ["number", "string", "boolean", "enum", "json"] },
+        "unit": { "type": "string" },
+        "default": {},
+        "required": { "type": "boolean" },
+        "min": { "type": "number" },
+        "max": { "type": "number" },
+        "exclusiveMin": { "type": "boolean" },
+        "values": { "type": "array", "items": { "type": "string" } },
+        "aliases": { "type": "array", "items": { "type": "string" } },
+        "description": { "type": "string" }
+      }
+    }
+  }
+}

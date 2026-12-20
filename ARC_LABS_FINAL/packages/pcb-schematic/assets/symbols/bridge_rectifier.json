@@ -1,0 +1,106 @@
+{
+  "id": "bridge_rectifier",
+  "componentDefinitionId": "bridge_rectifier",
+  "name": {
+    "tr": "Köprü Diyot",
+    "en": "Bridge Rectifier"
+  },
+  "category": "diode",
+  "referencePrefix": "BR",
+  "units": [
+    {
+      "name": "",
+      "graphics": [
+        {
+          "type": "polyline",
+          "points": [
+            0,
+            -5,
+            5,
+            0,
+            0,
+            5,
+            -5,
+            0
+          ],
+          "closed": true,
+          "fill": "body"
+        },
+        {
+          "type": "polyline",
+          "points": [
+            -1.2,
+            -1.2,
+            -1.2,
+            1.2,
+            1.2,
+            0
+          ],
+          "closed": true,
+          "fill": "none"
+        },
+        {
+          "type": "line",
+          "x1": 1.2,
+          "y1": -1.2,
+          "x2": 1.2,
+          "y2": 1.2
+        }
+      ],
+      "pins": [
+        {
+          "id": "AC1",
+          "name": "~",
+          "number": "3",
+          "x": 0,
+          "y": -7.5,
+          "side": "up",
+          "length": 2.5,
+          "electricalType": "passive"
+        },
+        {
+          "id": "AC2",
+          "name": "~",
+          "number": "4",
+          "x": 0,
+          "y": 7.5,
+          "side": "down",
+          "length": 2.5,
+          "electricalType": "passive"
+        },
+        {
+          "id": "POS",
+          "name": "+",
+          "number": "1",
+          "x": 7.5,
+          "y": 0,
+          "side": "right",
+          "length": 2.5,
+          "electricalType": "passive"
+        },
+        {
+          "id": "NEG",
+          "name": "-",
+          "number": "2",
+          "x": -7.5,
+          "y": 0,
+          "side": "left",
+          "length": 2.5,
+          "electricalType": "passive"
+        }
+      ]
+    }
+  ],
+  "parameters": [],
+  "defaultValue": "BR",
+  "keywords": [
+    "köprü",
+    "doğrultucu",
+    "bridge"
+  ],
+  "verification": {
+    "status": "generic",
+    "sources": [],
+    "note": "Pin numbers are placeholders; no footprint is assigned."
+  }
+}

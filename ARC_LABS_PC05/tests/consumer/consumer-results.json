@@ -1,0 +1,140 @@
+{
+  "passed": 16,
+  "failed": 0,
+  "node": "v24.23.0",
+  "checks": [
+    {
+      "name": "node: headless entry loads through package.json \"exports\"",
+      "ok": true,
+      "detail": "version 0.1.0"
+    },
+    {
+      "name": "node: example project loads, ERC and DRC are clean",
+      "ok": true,
+      "detail": {
+        "ercErrors": 0,
+        "drcErrors": 0,
+        "unrouted": 0
+      }
+    },
+    {
+      "name": "node: exported top copper equals the committed example file",
+      "ok": true,
+      "detail": "12 files"
+    },
+    {
+      "name": "types: the host type-checks against dist/types",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "bundle: Vite bundles the host from the public entry points",
+      "ok": true,
+      "detail": {
+        "engine.worker-BUc1u6sR.js": 371720,
+        "index-DvxSx6zG.js": 792181,
+        "index-nEdAqWPk.css": 10117,
+        "viewer3d-CoscFjYZ.js": 683439
+      }
+    },
+    {
+      "name": "bundle: the worker entry of the package became its own file",
+      "ok": true,
+      "detail": "engine.worker-BUc1u6sR.js"
+    },
+    {
+      "name": "bundle: the stylesheet of the package is emitted",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "bundle: Three.js is in a lazy chunk, not in the files loaded at start-up",
+      "ok": true,
+      "detail": {
+        "eager": [
+          "index-DvxSx6zG.js"
+        ],
+        "three": [
+          "viewer3d-CoscFjYZ.js"
+        ]
+      }
+    },
+    {
+      "name": "electron: the host application ran to the end",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "electron: no console errors (strict Content-Security-Policy)",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "electron: engines run in the worker of the package",
+      "ok": true,
+      "detail": {
+        "errors": 0,
+        "unrouted": 0,
+        "checkedObjects": 64
+      }
+    },
+    {
+      "name": "electron: manufacturing export through the worker",
+      "ok": true,
+      "detail": "12 files, status blocked"
+    },
+    {
+      "name": "electron: schematic and PCB workspaces mount, Turkish, styled",
+      "ok": true,
+      "detail": {
+        "canvases": 4,
+        "title": "Bağlantı Oluştur (W)"
+      }
+    },
+    {
+      "name": "electron: Three.js is fetched only when the 3D viewer is mounted",
+      "ok": true,
+      "detail": {
+        "atStartUp": [
+          "index.html",
+          "index-DvxSx6zG.js",
+          "index-nEdAqWPk.css",
+          "engine.worker-BUc1u6sR.js"
+        ],
+        "forViewer": [
+          "viewer3d-CoscFjYZ.js"
+        ]
+      }
+    },
+    {
+      "name": "electron: 3D viewer mounted",
+      "ok": true,
+      "detail": "canvas, capabilities.viewer3d = true"
+    },
+    {
+      "name": "electron: unmount and dispose leave nothing behind",
+      "ok": true,
+      "detail": null
+    }
+  ],
+  "runtime": {
+    "version": "0.1.0",
+    "loaded": true,
+    "workers": true,
+    "drc": {
+      "errors": 0,
+      "unrouted": 0,
+      "checkedObjects": 64
+    },
+    "exportedFiles": 12,
+    "exportStatus": "blocked",
+    "schematicMounted": true,
+    "pcbMounted": true,
+    "canvases": 4,
+    "turkishTitle": "Bağlantı Oluştur (W)",
+    "styleSheetApplied": true,
+    "viewer3d": true,
+    "viewerElement": "canvas",
+    "cleanAfterUnmount": true
+  }
+}

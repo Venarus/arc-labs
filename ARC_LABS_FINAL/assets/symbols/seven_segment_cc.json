@@ -1,0 +1,149 @@
+{
+  "id": "seven_segment_cc",
+  "componentDefinitionId": "seven_segment_cc",
+  "name": {
+    "tr": "7 Segment Gösterge (Ortak Katot)",
+    "en": "7-Segment Display (Common Cathode)"
+  },
+  "category": "display",
+  "referencePrefix": "DS",
+  "units": [
+    {
+      "name": "",
+      "graphics": [
+        {
+          "type": "rect",
+          "x": -7.5,
+          "y": -10,
+          "width": 15,
+          "height": 25,
+          "fill": "body"
+        },
+        {
+          "type": "text",
+          "x": 0,
+          "y": 2.5,
+          "text": "8.",
+          "size": 1.8,
+          "anchor": "middle"
+        }
+      ],
+      "pins": [
+        {
+          "id": "A",
+          "name": "a",
+          "number": "7",
+          "x": -12.5,
+          "y": -7.5,
+          "side": "left",
+          "length": 5,
+          "electricalType": "passive"
+        },
+        {
+          "id": "B",
+          "name": "b",
+          "number": "6",
+          "x": -12.5,
+          "y": -5,
+          "side": "left",
+          "length": 5,
+          "electricalType": "passive"
+        },
+        {
+          "id": "C",
+          "name": "c",
+          "number": "4",
+          "x": -12.5,
+          "y": -2.5,
+          "side": "left",
+          "length": 5,
+          "electricalType": "passive"
+        },
+        {
+          "id": "D",
+          "name": "d",
+          "number": "2",
+          "x": -12.5,
+          "y": 0,
+          "side": "left",
+          "length": 5,
+          "electricalType": "passive"
+        },
+        {
+          "id": "E",
+          "name": "e",
+          "number": "1",
+          "x": -12.5,
+          "y": 2.5,
+          "side": "left",
+          "length": 5,
+          "electricalType": "passive"
+        },
+        {
+          "id": "F",
+          "name": "f",
+          "number": "9",
+          "x": -12.5,
+          "y": 5,
+          "side": "left",
+          "length": 5,
+          "electricalType": "passive"
+        },
+        {
+          "id": "G",
+          "name": "g",
+          "number": "10",
+          "x": -12.5,
+          "y": 7.5,
+          "side": "left",
+          "length": 5,
+          "electricalType": "passive"
+        },
+        {
+          "id": "DP",
+          "name": "dp",
+          "number": "5",
+          "x": -12.5,
+          "y": 10,
+          "side": "left",
+          "length": 5,
+          "electricalType": "passive",
+          "required": false
+        },
+        {
+          "id": "CC1",
+          "name": "K",
+          "number": "3",
+          "x": 0,
+          "y": 20,
+          "side": "down",
+          "length": 5,
+          "electricalType": "passive"
+        },
+        {
+          "id": "CC2",
+          "name": "K",
+          "number": "8",
+          "x": 5,
+          "y": 20,
+          "side": "down",
+          "length": 5,
+          "electricalType": "passive",
+          "required": false
+        }
+      ]
+    }
+  ],
+  "parameters": [],
+  "defaultValue": "5161AS",
+  "keywords": [
+    "7 segment",
+    "gösterge",
+    "display"
+  ],
+  "verification": {
+    "status": "unverified",
+    "sources": [],
+    "note": "Pin mapping of the common 0.56 inch 5161AS display; other displays differ."
+  }
+}

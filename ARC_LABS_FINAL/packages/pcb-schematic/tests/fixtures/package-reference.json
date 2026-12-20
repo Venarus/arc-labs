@@ -1,0 +1,410 @@
+{
+ "_comment": "Nominal package dimensions used as independent reference values (mm). Sources: JEDEC MS-001 (PDIP: 2.54 mm pitch, 7.62 mm row spacing), JEDEC MS-012 (SOIC narrow body: 1.27 mm pitch), JEDEC TO-236 (SOT-23: 0.95 mm lead pitch, 1.9 mm between the outer leads), JEDEC TO-92 / TO-220 lead pitch 2.54 mm when formed to a 0.1 inch grid, 2.54 mm pin headers, 5.08 mm terminal blocks, Vishay document 20035 (chip resistor land patterns for reflow soldering), Kingbright WP7113ID (spec. DSAF0012) and WP710A10ID (spec. DSAL0505): \"Recommended PCB Layout\" of the round 5 mm and 3 mm LEDs, two 0.9 mm holes 2.54 mm apart. Arduino UNO R3 CAD files (Eagle board UNO-TH_Rev3e.brd), Arduino Nano data sheet A000005 (mechanical drawing, pinout), Espressif ESP32-DevKitC V4 dimension drawing, Kingbright SC56-11EWA (spec. DSAP6671): package dimensions and recommended PCB layout.",
+ "dip": {
+  "pitch": 2.54,
+  "rowSpacing": 7.62,
+  "footprints": {
+   "dip4": 4,
+   "dip8": 8,
+   "dip14": 14,
+   "dip16": 16,
+   "dip28_narrow": 28
+  }
+ },
+ "soic": {
+  "pitch": 1.27,
+  "footprints": {
+   "soic8": 8,
+   "soic14": 14,
+   "soic16": 16
+  },
+  "rowSpacingRange": [
+   4.9,
+   5.8
+  ]
+ },
+ "headers": {
+  "pitch": 2.54,
+  "footprints": {
+   "pinheader_1x02": 2,
+   "pinheader_1x03": 3,
+   "pinheader_1x04": 4,
+   "pinheader_1x05": 5,
+   "pinheader_1x06": 6,
+   "pinheader_1x08": 8,
+   "pinheader_1x10": 10,
+   "pinheader_1x16": 16
+  }
+ },
+ "screwTerminals": {
+  "pitch": 5.08,
+  "footprints": {
+   "screw_terminal_1x02_p5.08": 2,
+   "screw_terminal_1x03_p5.08": 3
+  }
+ },
+ "axial": {
+  "r_axial_p10.16": 10.16,
+  "d_do35_p7.62": 7.62,
+  "d_do41_p10.16": 10.16
+ },
+ "radial": {
+  "cp_radial_d5_p2": 2.0,
+  "cp_radial_d6.3_p2.5": 2.5,
+  "cp_radial_d8_p3.5": 3.5,
+  "cp_radial_d10_p5": 5.0,
+  "c_disc_p2.54": 2.54,
+  "c_disc_p5.08": 5.08
+ },
+ "to": {
+  "to92_wide_p2.54": 2.54,
+  "to220_vertical": 2.54
+ },
+ "sot23": {
+  "outerLeadSpan": 1.9,
+  "rowDistance": 2.0,
+  "rowDistanceTolerance": 0.3
+ },
+ "chip": {
+  "_definition": "Vishay 20035 reflow land pattern: G = gap between the pads, Y = pad length (along the part), X = pad width. Pad centre distance = G + Y.",
+  "chip_0603": {
+   "G": 0.75,
+   "Y": 0.75,
+   "X": 1.0
+  },
+  "chip_0805": {
+   "G": 1.0,
+   "Y": 0.95,
+   "X": 1.45
+  },
+  "chip_1206": {
+   "G": 1.5,
+   "Y": 1.05,
+   "X": 1.8
+  }
+ },
+ "tact_6x6": {
+  "spanX": 6.5,
+  "spanY": 4.5
+ },
+ "leds": {
+  "_definition": "Recommended PCB layout of the Kingbright data sheets: lead spacing and hole diameter (mm). The cathode is pad 1.",
+  "led_5mm": {
+   "pitch": 2.54,
+   "hole": 0.9
+  },
+  "led_3mm": {
+   "pitch": 2.54,
+   "hole": 0.9
+  }
+ },
+ "arduino_uno_shield": {
+  "_definition": "Header holes and mounting holes of the Arduino UNO R3 as placed in its board file UNO-TH_Rev3e.brd (elements POWER, AD, IOL, IOH and the signals routed to their pads), mm; origin at the lower left corner of the board, X to the right, Y upwards. The first position of the power header carries no signal; the second one is IOREF.",
+  "outline": [
+   68.58,
+   53.34
+  ],
+  "headers": [
+   [
+    "A5",
+    18.796,
+    50.8
+   ],
+   [
+    "A4",
+    21.336,
+    50.8
+   ],
+   [
+    "AREF",
+    23.876,
+    50.8
+   ],
+   [
+    "GND",
+    26.416,
+    50.8
+   ],
+   [
+    "D13",
+    28.956,
+    50.8
+   ],
+   [
+    "D12",
+    31.496,
+    50.8
+   ],
+   [
+    "D11",
+    34.036,
+    50.8
+   ],
+   [
+    "D10",
+    36.576,
+    50.8
+   ],
+   [
+    "D9",
+    39.116,
+    50.8
+   ],
+   [
+    "D8",
+    41.656,
+    50.8
+   ],
+   [
+    "D7",
+    45.72,
+    50.8
+   ],
+   [
+    "D6",
+    48.26,
+    50.8
+   ],
+   [
+    "D5",
+    50.8,
+    50.8
+   ],
+   [
+    "D4",
+    53.34,
+    50.8
+   ],
+   [
+    "D3",
+    55.88,
+    50.8
+   ],
+   [
+    "D2",
+    58.42,
+    50.8
+   ],
+   [
+    "D1",
+    60.96,
+    50.8
+   ],
+   [
+    "D0",
+    63.5,
+    50.8
+   ],
+   [
+    "",
+    27.94,
+    2.54
+   ],
+   [
+    "IOREF",
+    30.48,
+    2.54
+   ],
+   [
+    "RESET",
+    33.02,
+    2.54
+   ],
+   [
+    "3V3",
+    35.56,
+    2.54
+   ],
+   [
+    "5V",
+    38.1,
+    2.54
+   ],
+   [
+    "GND",
+    40.64,
+    2.54
+   ],
+   [
+    "GND",
+    43.18,
+    2.54
+   ],
+   [
+    "VIN",
+    45.72,
+    2.54
+   ],
+   [
+    "A0",
+    50.8,
+    2.54
+   ],
+   [
+    "A1",
+    53.34,
+    2.54
+   ],
+   [
+    "A2",
+    55.88,
+    2.54
+   ],
+   [
+    "A3",
+    58.42,
+    2.54
+   ],
+   [
+    "A4",
+    60.96,
+    2.54
+   ],
+   [
+    "A5",
+    63.5,
+    2.54
+   ]
+  ],
+  "mountingHoles": [
+   [
+    66.04,
+    35.56
+   ],
+   [
+    66.04,
+    7.62
+   ],
+   [
+    15.24,
+    50.8
+   ],
+   [
+    13.97,
+    2.54
+   ]
+  ],
+  "mountingHoleDiameter": 3.2
+ },
+ "moduleSockets": {
+  "_definition": "Plug-in boards: pin pitch, distance of the two pin rows, board size (width x length) and the pins of both rows from the top end to the bottom end, seen from above (mm).",
+  "arduino_nano_socket": {
+   "pitch": 2.54,
+   "rowSpacing": 15.24,
+   "board": [
+    18,
+    43.2
+   ],
+   "overhangTop": 0,
+   "left": [
+    "D13",
+    "3V3",
+    "AREF",
+    "A0",
+    "A1",
+    "A2",
+    "A3",
+    "A4",
+    "A5",
+    "A6",
+    "A7",
+    "5V",
+    "RST",
+    "GND",
+    "VIN"
+   ],
+   "right": [
+    "D12",
+    "D11",
+    "D10",
+    "D9",
+    "D8",
+    "D7",
+    "D6",
+    "D5",
+    "D4",
+    "D3",
+    "D2",
+    "GND",
+    "RST",
+    "D0",
+    "D1"
+   ]
+  },
+  "esp32_devkitc_socket": {
+   "pitch": 2.54,
+   "rowSpacing": 25.4,
+   "board": [
+    27.94,
+    48.26
+   ],
+   "overhangTop": 6.04,
+   "left": [
+    "3V3",
+    "EN",
+    "VP",
+    "VN",
+    "IO34",
+    "IO35",
+    "IO32",
+    "IO33",
+    "IO25",
+    "IO26",
+    "IO27",
+    "IO14",
+    "IO12",
+    "GND",
+    "IO13",
+    "SD2",
+    "SD3",
+    "CMD",
+    "5V"
+   ],
+   "right": [
+    "GND",
+    "IO23",
+    "IO22",
+    "TX",
+    "RX",
+    "IO21",
+    "GND",
+    "IO19",
+    "IO18",
+    "IO5",
+    "IO17",
+    "IO16",
+    "IO4",
+    "IO0",
+    "IO2",
+    "IO15",
+    "SD1",
+    "SD0",
+    "CLK"
+   ]
+  }
+ },
+ "seven_segment_0.56": {
+  "_definition": "Kingbright SC56-11EWA: recommended PCB layout (ten 1.0 mm holes, 2.54 mm pitch, rows 15.24 mm apart), body width x height, pins along the lower and the upper edge from left to right seen from the front (mm).",
+  "pitch": 2.54,
+  "rowSpacing": 15.24,
+  "hole": 1.0,
+  "body": [
+   12.7,
+   19.05
+  ],
+  "lower": [
+   "1",
+   "2",
+   "3",
+   "4",
+   "5"
+  ],
+  "upper": [
+   "10",
+   "9",
+   "8",
+   "7",
+   "6"
+  ]
+ }
+}

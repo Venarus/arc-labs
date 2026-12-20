@@ -1,0 +1,77 @@
+{
+  "id": "ams1117_3v3",
+  "componentDefinitionId": "ams1117_3v3",
+  "name": {
+    "tr": "AMS1117-3.3 Regülatör",
+    "en": "AMS1117-3.3 Regulator"
+  },
+  "category": "regulator",
+  "referencePrefix": "U",
+  "units": [
+    {
+      "name": "",
+      "graphics": [
+        {
+          "type": "rect",
+          "x": -7.5,
+          "y": -2.5,
+          "width": 15,
+          "height": 7.5,
+          "fill": "body"
+        },
+        {
+          "type": "text",
+          "x": 0,
+          "y": 1.25,
+          "text": "1117",
+          "size": 1.8,
+          "anchor": "middle"
+        }
+      ],
+      "pins": [
+        {
+          "id": "IN",
+          "name": "VIN",
+          "number": "3",
+          "x": -12.5,
+          "y": 0,
+          "side": "left",
+          "length": 5,
+          "electricalType": "power_in"
+        },
+        {
+          "id": "OUT",
+          "name": "VOUT",
+          "number": "2",
+          "x": 12.5,
+          "y": 0,
+          "side": "right",
+          "length": 5,
+          "electricalType": "power_out"
+        },
+        {
+          "id": "GND",
+          "name": "GND",
+          "number": "1",
+          "x": 0,
+          "y": 10,
+          "side": "down",
+          "length": 5,
+          "electricalType": "power_in"
+        }
+      ]
+    }
+  ],
+  "parameters": [],
+  "defaultValue": "AMS1117_3V3",
+  "keywords": [
+    "regülatör",
+    "3.3v",
+    "ldo"
+  ],
+  "verification": {
+    "status": "unverified",
+    "sources": [],
+    "note": "Pin mapping entered from the manufacturer datasheet by memory; not re-checked in this build."
+  }
+}

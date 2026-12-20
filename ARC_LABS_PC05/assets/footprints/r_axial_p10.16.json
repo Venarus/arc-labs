@@ -1,0 +1,102 @@
+{
+  "id": "r_axial_p10.16",
+  "name": {
+    "tr": "Eksenel Direnç 1/4 W (10.16 mm)",
+    "en": "Axial Resistor 1/4 W (10.16 mm)"
+  },
+  "packageName": "Axial-DIN0207-P10.16",
+  "mounting": "through_hole",
+  "compatibleComponents": [
+    "resistor",
+    "inductor"
+  ],
+  "pads": [
+    {
+      "number": "1",
+      "type": "through_hole",
+      "shape": "circle",
+      "x": -5.08,
+      "y": 0,
+      "width": 1.6,
+      "height": 1.6,
+      "drill": {
+        "diameter": 0.8
+      }
+    },
+    {
+      "number": "2",
+      "type": "through_hole",
+      "shape": "circle",
+      "x": 5.08,
+      "y": 0,
+      "width": 1.6,
+      "height": 1.6,
+      "drill": {
+        "diameter": 0.8
+      }
+    }
+  ],
+  "graphics": [
+    {
+      "type": "polygon",
+      "layer": "silk",
+      "points": [
+        -3.15,
+        -1.2,
+        3.15,
+        -1.2,
+        3.15,
+        1.2,
+        -3.15,
+        1.2
+      ],
+      "width": 0.15
+    },
+    {
+      "type": "line",
+      "layer": "silk",
+      "x1": -4.08,
+      "y1": 0,
+      "x2": -3.15,
+      "y2": 0,
+      "width": 0.15
+    },
+    {
+      "type": "line",
+      "layer": "silk",
+      "x1": 3.15,
+      "y1": 0,
+      "x2": 4.08,
+      "y2": 0,
+      "width": 0.15
+    }
+  ],
+  "courtyard": {
+    "minX": -6.13,
+    "minY": -1.45,
+    "maxX": 6.13,
+    "maxY": 1.45
+  },
+  "origin": "centre",
+  "orientation": "Pin 1 at the left (two-pin and in-line parts) or top-left (dual row parts).",
+  "body": {
+    "shape": "cylinder_axial",
+    "width": 6.3,
+    "length": 2.4,
+    "height": 2.4
+  },
+  "verification": {
+    "status": "verified",
+    "sources": [
+      {
+        "title": "Yageo CFR / MFR leaded resistor datasheet (CFR-25 / MFR-25 body and lead dimensions)",
+        "url": "https://yageogroup.com/content/datasheet/asset/file/yageo-cfr_datasheet"
+      }
+    ],
+    "note": "RESEARCH: Body 6.3 x 2.4 mm, lead 0.55 mm -> 0.8 mm hole; 10.16 mm bend pitch is a layout choice."
+  },
+  "keywords": [
+    "direnç",
+    "axial"
+  ]
+}

@@ -1,0 +1,128 @@
+/* 3D workspace container ------------------------------------------------- */
+.nl-viewport,
+.nl-surface {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: var(--nl-bg-0);
+}
+
+.nl-viewport__surface,
+.nl-viewport__engine,
+.nl-surface__host,
+.nl-module-host {
+  position: absolute;
+  inset: 0;
+}
+
+.nl-refgrid {
+  position: absolute;
+  inset: 0;
+  display: block;
+  touch-action: none;
+  cursor: crosshair;
+}
+
+.nl-viewport__tools,
+.nl-viewport__camera {
+  position: absolute;
+  z-index: 10;
+  display: flex;
+  gap: 2px;
+  padding: 3px;
+  border: 1px solid var(--nl-line-2);
+  border-radius: var(--nl-radius-large);
+  background: rgba(17, 17, 19, 0.94);
+}
+
+.nl-viewport__tools {
+  top: 12px;
+  left: 12px;
+  flex-direction: column;
+}
+
+.nl-viewport__tools > span {
+  display: flex;
+}
+
+.nl-viewport__toolgap {
+  margin-top: 4px;
+  padding-top: 4px;
+  border-top: 1px solid var(--nl-line-2);
+}
+
+.nl-viewport__camera {
+  top: 12px;
+  right: 12px;
+  align-items: center;
+}
+
+.nl-viewport__divider {
+  width: 1px;
+  height: 16px;
+  margin: 0 3px;
+  background: var(--nl-line-2);
+}
+
+.nl-viewport__notice {
+  position: absolute;
+  bottom: 12px;
+  left: 12px;
+  z-index: 10;
+  max-width: 440px;
+  padding: 10px 12px;
+  border: 1px solid var(--nl-line-2);
+  border-left: 2px solid var(--nl-accent);
+  border-radius: var(--nl-radius);
+  background: rgba(17, 17, 19, 0.94);
+  color: var(--nl-fg-2);
+  font-size: var(--nl-text-small);
+  line-height: 1.5;
+}
+
+.nl-viewport__notice strong {
+  display: block;
+  margin-bottom: 2px;
+  color: var(--nl-fg-0);
+  font-size: var(--nl-text);
+  font-weight: 550;
+}
+
+.nl-viewport__hint + .nl-viewport__hint {
+  margin-top: 1px;
+}
+
+.nl-viewport__hint {
+  margin-top: 5px;
+  color: var(--nl-fg-3);
+  font-family: var(--nl-font-mono);
+  font-size: 10.5px;
+}
+
+/* Module-owned workspaces ------------------------------------------------- */
+.nl-surface {
+  /* Faint drafting grid behind the "unavailable" state. */
+  background-image: linear-gradient(var(--nl-grid-minor) 1px, transparent 1px), linear-gradient(90deg, var(--nl-grid-minor) 1px, transparent 1px);
+  background-size: 24px 24px;
+  background-position: center;
+}
+
+.nl-surface[data-status='ready'] {
+  background-image: none;
+}
+
+.nl-surface__overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.nl-surface__overlay .nl-empty {
+  padding: 28px 32px;
+  border: 1px solid var(--nl-line-2);
+  border-radius: var(--nl-radius-large);
+  background: var(--nl-bg-1);
+}

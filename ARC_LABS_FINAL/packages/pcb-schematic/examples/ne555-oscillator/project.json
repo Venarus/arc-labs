@@ -1,0 +1,1235 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "ne555_project1",
+  "name": "NE555 Osilatör",
+  "components": [
+    {
+      "id": "ne555_cmp1",
+      "definitionId": "screw_terminal_2",
+      "reference": "J1",
+      "value": "5V GİRİŞ",
+      "footprintId": "screw_terminal_1x02_p5.08"
+    },
+    {
+      "id": "ne555_cmp2",
+      "definitionId": "ne555",
+      "reference": "U1",
+      "value": "NE555",
+      "footprintId": "dip8"
+    },
+    {
+      "id": "ne555_cmp3",
+      "definitionId": "resistor",
+      "reference": "R1",
+      "value": "1k",
+      "footprintId": "r_axial_p10.16"
+    },
+    {
+      "id": "ne555_cmp4",
+      "definitionId": "resistor",
+      "reference": "R2",
+      "value": "47k",
+      "footprintId": "r_axial_p10.16"
+    },
+    {
+      "id": "ne555_cmp5",
+      "definitionId": "capacitor_polarized",
+      "reference": "C1",
+      "value": "10u",
+      "footprintId": "cp_radial_d5_p2"
+    },
+    {
+      "id": "ne555_cmp6",
+      "definitionId": "capacitor",
+      "reference": "C2",
+      "value": "10n",
+      "footprintId": "c_disc_p5.08"
+    },
+    {
+      "id": "ne555_cmp7",
+      "definitionId": "resistor",
+      "reference": "R3",
+      "value": "330",
+      "footprintId": "r_axial_p10.16"
+    },
+    {
+      "id": "ne555_cmp8",
+      "definitionId": "led",
+      "reference": "D1",
+      "value": "Kırmızı",
+      "footprintId": "led_5mm"
+    }
+  ],
+  "nets": [
+    {
+      "id": "ne555_net1",
+      "name": "+5V",
+      "pins": [
+        {
+          "componentId": "ne555_cmp1",
+          "pinId": "1"
+        },
+        {
+          "componentId": "ne555_cmp2",
+          "pinId": "RESET"
+        },
+        {
+          "componentId": "ne555_cmp2",
+          "pinId": "VCC"
+        },
+        {
+          "componentId": "ne555_cmp3",
+          "pinId": "1"
+        }
+      ],
+      "kind": "power",
+      "nameSource": "power"
+    },
+    {
+      "id": "ne555_net2",
+      "name": "N$1",
+      "pins": [
+        {
+          "componentId": "ne555_cmp2",
+          "pinId": "DIS"
+        },
+        {
+          "componentId": "ne555_cmp3",
+          "pinId": "2"
+        },
+        {
+          "componentId": "ne555_cmp4",
+          "pinId": "1"
+        }
+      ],
+      "kind": "signal",
+      "nameSource": "auto"
+    },
+    {
+      "id": "ne555_net3",
+      "name": "OSC",
+      "pins": [
+        {
+          "componentId": "ne555_cmp2",
+          "pinId": "THR"
+        },
+        {
+          "componentId": "ne555_cmp2",
+          "pinId": "TRIG"
+        },
+        {
+          "componentId": "ne555_cmp4",
+          "pinId": "2"
+        },
+        {
+          "componentId": "ne555_cmp5",
+          "pinId": "1"
+        }
+      ],
+      "kind": "signal",
+      "nameSource": "label"
+    },
+    {
+      "id": "ne555_net4",
+      "name": "N$3",
+      "pins": [
+        {
+          "componentId": "ne555_cmp2",
+          "pinId": "CTRL"
+        },
+        {
+          "componentId": "ne555_cmp6",
+          "pinId": "1"
+        }
+      ],
+      "kind": "signal",
+      "nameSource": "auto"
+    },
+    {
+      "id": "ne555_net5",
+      "name": "OUT",
+      "pins": [
+        {
+          "componentId": "ne555_cmp2",
+          "pinId": "OUT"
+        },
+        {
+          "componentId": "ne555_cmp7",
+          "pinId": "1"
+        }
+      ],
+      "kind": "signal",
+      "nameSource": "label"
+    },
+    {
+      "id": "ne555_net6",
+      "name": "N$5",
+      "pins": [
+        {
+          "componentId": "ne555_cmp7",
+          "pinId": "2"
+        },
+        {
+          "componentId": "ne555_cmp8",
+          "pinId": "A"
+        }
+      ],
+      "kind": "signal",
+      "nameSource": "auto"
+    },
+    {
+      "id": "ne555_net7",
+      "name": "GND",
+      "pins": [
+        {
+          "componentId": "ne555_cmp1",
+          "pinId": "2"
+        },
+        {
+          "componentId": "ne555_cmp2",
+          "pinId": "GND"
+        },
+        {
+          "componentId": "ne555_cmp5",
+          "pinId": "2"
+        },
+        {
+          "componentId": "ne555_cmp6",
+          "pinId": "2"
+        },
+        {
+          "componentId": "ne555_cmp8",
+          "pinId": "K"
+        }
+      ],
+      "kind": "ground",
+      "nameSource": "power"
+    }
+  ],
+  "wires": [],
+  "schematic": {
+    "schemaVersion": "1.0.0",
+    "id": "ne555_sch1",
+    "sheets": [
+      {
+        "id": "ne555_sheet1",
+        "name": "Sayfa 1",
+        "width": 297,
+        "height": 210,
+        "symbols": [
+          {
+            "id": "ne555_sym1",
+            "componentId": "ne555_cmp1",
+            "symbolId": "screw_terminal_2",
+            "unit": 0,
+            "x": 30,
+            "y": 60,
+            "rotation": 0,
+            "mirror": false
+          },
+          {
+            "id": "ne555_sym2",
+            "componentId": "ne555_cmp2",
+            "symbolId": "ne555",
+            "unit": 0,
+            "x": 120,
+            "y": 80,
+            "rotation": 0,
+            "mirror": false
+          },
+          {
+            "id": "ne555_sym3",
+            "componentId": "ne555_cmp3",
+            "symbolId": "resistor",
+            "unit": 0,
+            "x": 80,
+            "y": 50,
+            "rotation": 270,
+            "mirror": false
+          },
+          {
+            "id": "ne555_sym4",
+            "componentId": "ne555_cmp4",
+            "symbolId": "resistor",
+            "unit": 0,
+            "x": 80,
+            "y": 72.5,
+            "rotation": 270,
+            "mirror": false
+          },
+          {
+            "id": "ne555_sym5",
+            "componentId": "ne555_cmp5",
+            "symbolId": "capacitor_polarized",
+            "unit": 0,
+            "x": 80,
+            "y": 95,
+            "rotation": 270,
+            "mirror": false
+          },
+          {
+            "id": "ne555_sym6",
+            "componentId": "ne555_cmp6",
+            "symbolId": "capacitor",
+            "unit": 0,
+            "x": 100,
+            "y": 97.5,
+            "rotation": 270,
+            "mirror": false
+          },
+          {
+            "id": "ne555_sym7",
+            "componentId": "ne555_cmp7",
+            "symbolId": "resistor",
+            "unit": 0,
+            "x": 155,
+            "y": 77.5,
+            "rotation": 0,
+            "mirror": false
+          },
+          {
+            "id": "ne555_sym8",
+            "componentId": "ne555_cmp8",
+            "symbolId": "led",
+            "unit": 0,
+            "x": 175,
+            "y": 90,
+            "rotation": 270,
+            "mirror": false
+          }
+        ],
+        "wires": [
+          {
+            "id": "ne555_wire1",
+            "start": {
+              "kind": "pin",
+              "componentId": "ne555_cmp3",
+              "pinId": "1"
+            },
+            "points": [],
+            "end": {
+              "kind": "port",
+              "portId": "ne555_port1"
+            }
+          },
+          {
+            "id": "ne555_wire2",
+            "start": {
+              "kind": "pin",
+              "componentId": "ne555_cmp2",
+              "pinId": "VCC"
+            },
+            "points": [],
+            "end": {
+              "kind": "port",
+              "portId": "ne555_port2"
+            }
+          },
+          {
+            "id": "ne555_wire3",
+            "start": {
+              "kind": "pin",
+              "componentId": "ne555_cmp2",
+              "pinId": "RESET"
+            },
+            "points": [
+              {
+                "x": 95,
+                "y": 82.5
+              }
+            ],
+            "end": {
+              "kind": "port",
+              "portId": "ne555_port3"
+            }
+          },
+          {
+            "id": "ne555_wire4",
+            "start": {
+              "kind": "pin",
+              "componentId": "ne555_cmp1",
+              "pinId": "1"
+            },
+            "points": [
+              {
+                "x": 50,
+                "y": 60
+              }
+            ],
+            "end": {
+              "kind": "port",
+              "portId": "ne555_port4"
+            }
+          },
+          {
+            "id": "ne555_wire5",
+            "start": {
+              "kind": "pin",
+              "componentId": "ne555_cmp3",
+              "pinId": "2"
+            },
+            "points": [],
+            "end": {
+              "kind": "junction",
+              "junctionId": "ne555_junction1"
+            }
+          },
+          {
+            "id": "ne555_wire6",
+            "start": {
+              "kind": "junction",
+              "junctionId": "ne555_junction1"
+            },
+            "points": [],
+            "end": {
+              "kind": "pin",
+              "componentId": "ne555_cmp4",
+              "pinId": "1"
+            }
+          },
+          {
+            "id": "ne555_wire7",
+            "start": {
+              "kind": "pin",
+              "componentId": "ne555_cmp2",
+              "pinId": "DIS"
+            },
+            "points": [
+              {
+                "x": 137.5,
+                "y": 80
+              },
+              {
+                "x": 137.5,
+                "y": 115
+              },
+              {
+                "x": 70,
+                "y": 115
+              },
+              {
+                "x": 70,
+                "y": 60
+              }
+            ],
+            "end": {
+              "kind": "junction",
+              "junctionId": "ne555_junction1"
+            }
+          },
+          {
+            "id": "ne555_wire8",
+            "start": {
+              "kind": "pin",
+              "componentId": "ne555_cmp4",
+              "pinId": "2"
+            },
+            "points": [],
+            "end": {
+              "kind": "pin",
+              "componentId": "ne555_cmp5",
+              "pinId": "1"
+            }
+          },
+          {
+            "id": "ne555_wire9",
+            "start": {
+              "kind": "pin",
+              "componentId": "ne555_cmp2",
+              "pinId": "THR"
+            },
+            "points": [],
+            "end": {
+              "kind": "junction",
+              "junctionId": "ne555_junction2"
+            }
+          },
+          {
+            "id": "ne555_wire10",
+            "start": {
+              "kind": "junction",
+              "junctionId": "ne555_junction2"
+            },
+            "points": [],
+            "end": {
+              "kind": "junction",
+              "junctionId": "ne555_junction3"
+            }
+          },
+          {
+            "id": "ne555_wire11",
+            "start": {
+              "kind": "pin",
+              "componentId": "ne555_cmp2",
+              "pinId": "TRIG"
+            },
+            "points": [
+              {
+                "x": 102.5,
+                "y": 77.5
+              }
+            ],
+            "end": {
+              "kind": "junction",
+              "junctionId": "ne555_junction2"
+            }
+          },
+          {
+            "id": "ne555_wire12",
+            "start": {
+              "kind": "pin",
+              "componentId": "ne555_cmp2",
+              "pinId": "CTRL"
+            },
+            "points": [
+              {
+                "x": 100,
+                "y": 85
+              }
+            ],
+            "end": {
+              "kind": "pin",
+              "componentId": "ne555_cmp6",
+              "pinId": "1"
+            }
+          },
+          {
+            "id": "ne555_wire13",
+            "start": {
+              "kind": "pin",
+              "componentId": "ne555_cmp2",
+              "pinId": "OUT"
+            },
+            "points": [],
+            "end": {
+              "kind": "junction",
+              "junctionId": "ne555_junction4"
+            }
+          },
+          {
+            "id": "ne555_wire14",
+            "start": {
+              "kind": "pin",
+              "componentId": "ne555_cmp7",
+              "pinId": "2"
+            },
+            "points": [
+              {
+                "x": 175,
+                "y": 77.5
+              }
+            ],
+            "end": {
+              "kind": "pin",
+              "componentId": "ne555_cmp8",
+              "pinId": "A"
+            }
+          },
+          {
+            "id": "ne555_wire15",
+            "start": {
+              "kind": "pin",
+              "componentId": "ne555_cmp5",
+              "pinId": "2"
+            },
+            "points": [],
+            "end": {
+              "kind": "port",
+              "portId": "ne555_port5"
+            }
+          },
+          {
+            "id": "ne555_wire16",
+            "start": {
+              "kind": "pin",
+              "componentId": "ne555_cmp6",
+              "pinId": "2"
+            },
+            "points": [],
+            "end": {
+              "kind": "port",
+              "portId": "ne555_port6"
+            }
+          },
+          {
+            "id": "ne555_wire17",
+            "start": {
+              "kind": "pin",
+              "componentId": "ne555_cmp2",
+              "pinId": "GND"
+            },
+            "points": [],
+            "end": {
+              "kind": "port",
+              "portId": "ne555_port7"
+            }
+          },
+          {
+            "id": "ne555_wire18",
+            "start": {
+              "kind": "pin",
+              "componentId": "ne555_cmp8",
+              "pinId": "K"
+            },
+            "points": [],
+            "end": {
+              "kind": "port",
+              "portId": "ne555_port8"
+            }
+          },
+          {
+            "id": "ne555_wire19",
+            "start": {
+              "kind": "pin",
+              "componentId": "ne555_cmp1",
+              "pinId": "2"
+            },
+            "points": [
+              {
+                "x": 47.5,
+                "y": 62.5
+              }
+            ],
+            "end": {
+              "kind": "port",
+              "portId": "ne555_port9"
+            }
+          },
+          {
+            "id": "ne555_wire20",
+            "start": {
+              "kind": "junction",
+              "junctionId": "ne555_junction3"
+            },
+            "points": [],
+            "end": {
+              "kind": "pin",
+              "componentId": "ne555_cmp4",
+              "pinId": "2"
+            }
+          },
+          {
+            "id": "ne555_wire21",
+            "start": {
+              "kind": "junction",
+              "junctionId": "ne555_junction3"
+            },
+            "points": [],
+            "end": {
+              "kind": "label",
+              "labelId": "ne555_label1"
+            }
+          },
+          {
+            "id": "ne555_wire22",
+            "start": {
+              "kind": "junction",
+              "junctionId": "ne555_junction4"
+            },
+            "points": [],
+            "end": {
+              "kind": "pin",
+              "componentId": "ne555_cmp7",
+              "pinId": "1"
+            }
+          },
+          {
+            "id": "ne555_wire23",
+            "start": {
+              "kind": "junction",
+              "junctionId": "ne555_junction4"
+            },
+            "points": [],
+            "end": {
+              "kind": "label",
+              "labelId": "ne555_label2"
+            }
+          }
+        ],
+        "junctions": [
+          {
+            "id": "ne555_junction1",
+            "x": 80,
+            "y": 60
+          },
+          {
+            "id": "ne555_junction2",
+            "x": 102.5,
+            "y": 80
+          },
+          {
+            "id": "ne555_junction3",
+            "x": 90,
+            "y": 80
+          },
+          {
+            "id": "ne555_junction4",
+            "x": 140,
+            "y": 77.5
+          }
+        ],
+        "labels": [
+          {
+            "id": "ne555_label1",
+            "name": "OSC",
+            "scope": "local",
+            "x": 90,
+            "y": 75,
+            "rotation": 0
+          },
+          {
+            "id": "ne555_label2",
+            "name": "OUT",
+            "scope": "local",
+            "x": 140,
+            "y": 72.5,
+            "rotation": 0
+          }
+        ],
+        "powerPorts": [
+          {
+            "id": "ne555_port1",
+            "netName": "+5V",
+            "style": "supply",
+            "x": 80,
+            "y": 37.5,
+            "rotation": 0
+          },
+          {
+            "id": "ne555_port2",
+            "netName": "+5V",
+            "style": "supply",
+            "x": 120,
+            "y": 62.5,
+            "rotation": 0
+          },
+          {
+            "id": "ne555_port3",
+            "netName": "+5V",
+            "style": "supply",
+            "x": 95,
+            "y": 65,
+            "rotation": 0
+          },
+          {
+            "id": "ne555_port4",
+            "netName": "+5V",
+            "style": "supply",
+            "x": 50,
+            "y": 52.5,
+            "rotation": 0
+          },
+          {
+            "id": "ne555_port5",
+            "netName": "GND",
+            "style": "ground",
+            "x": 80,
+            "y": 105,
+            "rotation": 0
+          },
+          {
+            "id": "ne555_port6",
+            "netName": "GND",
+            "style": "ground",
+            "x": 100,
+            "y": 107.5,
+            "rotation": 0
+          },
+          {
+            "id": "ne555_port7",
+            "netName": "GND",
+            "style": "ground",
+            "x": 120,
+            "y": 100,
+            "rotation": 0
+          },
+          {
+            "id": "ne555_port8",
+            "netName": "GND",
+            "style": "ground",
+            "x": 175,
+            "y": 102.5,
+            "rotation": 0
+          },
+          {
+            "id": "ne555_port9",
+            "netName": "GND",
+            "style": "ground",
+            "x": 47.5,
+            "y": 70,
+            "rotation": 0
+          }
+        ],
+        "texts": [
+          {
+            "id": "ne555_text1",
+            "text": "f ≈ 1.44 / ((R1 + 2·R2) · C1) ≈ 1.5 Hz",
+            "x": 135,
+            "y": 50,
+            "size": 2.5,
+            "rotation": 0
+          }
+        ],
+        "noConnects": []
+      }
+    ],
+    "settings": {
+      "gridSize": 2.5,
+      "snapToGrid": true,
+      "showGrid": true
+    }
+  },
+  "pcb": {
+    "schemaVersion": "1.0.0",
+    "id": "ne555_pcb1",
+    "board": {
+      "outline": [
+        {
+          "x": 0,
+          "y": 0
+        },
+        {
+          "x": 50,
+          "y": 0
+        },
+        {
+          "x": 50,
+          "y": 32
+        },
+        {
+          "x": 0,
+          "y": 32
+        }
+      ],
+      "cutouts": [],
+      "thickness": 1.6
+    },
+    "stackup": {
+      "copperLayers": [
+        "top_copper",
+        "bottom_copper"
+      ],
+      "copperThickness": 0.035
+    },
+    "rules": {
+      "minTrackWidth": 0.2,
+      "minClearance": 0.2,
+      "minViaDiameter": 0.6,
+      "minViaDrill": 0.3,
+      "minAnnularRing": 0.13,
+      "minHoleDiameter": 0.3,
+      "minCopperToEdge": 0.3,
+      "minHoleToHole": 0.5,
+      "defaultTrackWidth": 0.4,
+      "defaultViaDiameter": 0.8,
+      "defaultViaDrill": 0.4
+    },
+    "footprints": [
+      {
+        "id": "ne555_fp1",
+        "componentId": "ne555_cmp1",
+        "footprintId": "screw_terminal_1x02_p5.08",
+        "x": 7.62,
+        "y": 10.16,
+        "rotation": 270,
+        "side": "top"
+      },
+      {
+        "id": "ne555_fp2",
+        "componentId": "ne555_cmp2",
+        "footprintId": "dip8",
+        "x": 25.4,
+        "y": 16.51,
+        "rotation": 0,
+        "side": "top"
+      },
+      {
+        "id": "ne555_fp3",
+        "componentId": "ne555_cmp3",
+        "footprintId": "r_axial_p10.16",
+        "x": 25.4,
+        "y": 5.08,
+        "rotation": 0,
+        "side": "top"
+      },
+      {
+        "id": "ne555_fp4",
+        "componentId": "ne555_cmp4",
+        "footprintId": "r_axial_p10.16",
+        "x": 13.97,
+        "y": 26.67,
+        "rotation": 0,
+        "side": "top"
+      },
+      {
+        "id": "ne555_fp5",
+        "componentId": "ne555_cmp5",
+        "footprintId": "cp_radial_d5_p2",
+        "x": 13.97,
+        "y": 19.05,
+        "rotation": 0,
+        "side": "top"
+      },
+      {
+        "id": "ne555_fp6",
+        "componentId": "ne555_cmp6",
+        "footprintId": "c_disc_p5.08",
+        "x": 27.94,
+        "y": 26.67,
+        "rotation": 0,
+        "side": "top"
+      },
+      {
+        "id": "ne555_fp7",
+        "componentId": "ne555_cmp7",
+        "footprintId": "r_axial_p10.16",
+        "x": 39.37,
+        "y": 8.89,
+        "rotation": 0,
+        "side": "top"
+      },
+      {
+        "id": "ne555_fp8",
+        "componentId": "ne555_cmp8",
+        "footprintId": "led_5mm",
+        "x": 41.91,
+        "y": 21.59,
+        "rotation": 0,
+        "side": "top"
+      }
+    ],
+    "tracks": [
+      {
+        "id": "ne555_trk1",
+        "netId": "ne555_net4",
+        "layer": "top_copper",
+        "width": 0.4,
+        "x1": 29.21,
+        "y1": 21.082,
+        "x2": 25.4,
+        "y2": 24.892
+      },
+      {
+        "id": "ne555_trk2",
+        "netId": "ne555_net4",
+        "layer": "top_copper",
+        "width": 0.4,
+        "x1": 25.4,
+        "y1": 24.892,
+        "x2": 25.4,
+        "y2": 25.908
+      },
+      {
+        "id": "ne555_trk3",
+        "netId": "ne555_net3",
+        "layer": "top_copper",
+        "width": 0.4,
+        "x1": 22.352,
+        "y1": 15.24,
+        "x2": 25.908,
+        "y2": 15.24
+      },
+      {
+        "id": "ne555_trk4",
+        "netId": "ne555_net3",
+        "layer": "top_copper",
+        "width": 0.4,
+        "x1": 25.908,
+        "y1": 15.24,
+        "x2": 28.448,
+        "y2": 17.78
+      },
+      {
+        "id": "ne555_trk5",
+        "netId": "ne555_net7",
+        "layer": "top_copper",
+        "width": 0.4,
+        "x1": 15.494,
+        "y1": 18.796,
+        "x2": 20.828,
+        "y2": 13.462
+      },
+      {
+        "id": "ne555_trk6",
+        "netId": "ne555_net3",
+        "layer": "bottom_copper",
+        "width": 0.4,
+        "x1": 20.828,
+        "y1": 15.24,
+        "x2": 16.764,
+        "y2": 15.24
+      },
+      {
+        "id": "ne555_trk7",
+        "netId": "ne555_net3",
+        "layer": "bottom_copper",
+        "width": 0.4,
+        "x1": 16.764,
+        "y1": 15.24,
+        "x2": 13.462,
+        "y2": 18.542
+      },
+      {
+        "id": "ne555_trk8",
+        "netId": "ne555_net7",
+        "layer": "top_copper",
+        "width": 0.4,
+        "x1": 8.89,
+        "y1": 12.954,
+        "x2": 14.478,
+        "y2": 18.542
+      },
+      {
+        "id": "ne555_trk9",
+        "netId": "ne555_net7",
+        "layer": "top_copper",
+        "width": 0.4,
+        "x1": 14.478,
+        "y1": 18.542,
+        "x2": 14.478,
+        "y2": 18.796
+      },
+      {
+        "id": "ne555_trk10",
+        "netId": "ne555_net3",
+        "layer": "top_copper",
+        "width": 0.4,
+        "x1": 13.462,
+        "y1": 19.558,
+        "x2": 19.05,
+        "y2": 25.146
+      },
+      {
+        "id": "ne555_trk11",
+        "netId": "ne555_net3",
+        "layer": "top_copper",
+        "width": 0.4,
+        "x1": 19.05,
+        "y1": 25.146,
+        "x2": 19.05,
+        "y2": 25.908
+      },
+      {
+        "id": "ne555_trk12",
+        "netId": "ne555_net2",
+        "layer": "top_copper",
+        "width": 0.4,
+        "x1": 29.21,
+        "y1": 14.478,
+        "x2": 30.48,
+        "y2": 13.208
+      },
+      {
+        "id": "ne555_trk13",
+        "netId": "ne555_net2",
+        "layer": "top_copper",
+        "width": 0.4,
+        "x1": 30.48,
+        "y1": 13.208,
+        "x2": 30.48,
+        "y2": 5.842
+      },
+      {
+        "id": "ne555_trk14",
+        "netId": "ne555_net1",
+        "layer": "bottom_copper",
+        "width": 0.4,
+        "x1": 28.702,
+        "y1": 13.208,
+        "x2": 22.098,
+        "y2": 19.812
+      },
+      {
+        "id": "ne555_trk15",
+        "netId": "ne555_net7",
+        "layer": "top_copper",
+        "width": 0.4,
+        "x1": 31.242,
+        "y1": 26.67,
+        "x2": 35.56,
+        "y2": 22.352
+      },
+      {
+        "id": "ne555_trk16",
+        "netId": "ne555_net7",
+        "layer": "top_copper",
+        "width": 0.4,
+        "x1": 35.56,
+        "y1": 22.352,
+        "x2": 39.878,
+        "y2": 22.352
+      },
+      {
+        "id": "ne555_trk17",
+        "netId": "ne555_net1",
+        "layer": "top_copper",
+        "width": 0.4,
+        "x1": 20.828,
+        "y1": 5.588,
+        "x2": 27.94,
+        "y2": 12.7
+      },
+      {
+        "id": "ne555_trk18",
+        "netId": "ne555_net1",
+        "layer": "top_copper",
+        "width": 0.4,
+        "x1": 27.94,
+        "y1": 12.7,
+        "x2": 28.448,
+        "y2": 12.7
+      },
+      {
+        "id": "ne555_trk19",
+        "netId": "ne555_net6",
+        "layer": "top_copper",
+        "width": 0.4,
+        "x1": 44.45,
+        "y1": 9.652,
+        "x2": 44.45,
+        "y2": 19.558
+      },
+      {
+        "id": "ne555_trk20",
+        "netId": "ne555_net6",
+        "layer": "top_copper",
+        "width": 0.4,
+        "x1": 44.45,
+        "y1": 19.558,
+        "x2": 43.18,
+        "y2": 20.828
+      },
+      {
+        "id": "ne555_trk21",
+        "netId": "ne555_net1",
+        "layer": "top_copper",
+        "width": 0.4,
+        "x1": 8.89,
+        "y1": 6.35,
+        "x2": 18.288,
+        "y2": 6.35
+      },
+      {
+        "id": "ne555_trk22",
+        "netId": "ne555_net1",
+        "layer": "top_copper",
+        "width": 0.4,
+        "x1": 18.288,
+        "y1": 6.35,
+        "x2": 19.558,
+        "y2": 5.08
+      },
+      {
+        "id": "ne555_trk23",
+        "netId": "ne555_net5",
+        "layer": "bottom_copper",
+        "width": 0.4,
+        "x1": 22.352,
+        "y1": 17.78,
+        "x2": 31.242,
+        "y2": 8.89
+      },
+      {
+        "id": "ne555_trk24",
+        "netId": "ne555_net5",
+        "layer": "bottom_copper",
+        "width": 0.4,
+        "x1": 31.242,
+        "y1": 8.89,
+        "x2": 33.528,
+        "y2": 8.89
+      },
+      {
+        "id": "ne555_trk25",
+        "netId": "ne555_net7",
+        "layer": "top_copper",
+        "width": 0.4,
+        "x1": 22.352,
+        "y1": 13.462,
+        "x2": 23.368,
+        "y2": 14.478
+      },
+      {
+        "id": "ne555_trk26",
+        "netId": "ne555_net7",
+        "layer": "top_copper",
+        "width": 0.4,
+        "x1": 23.368,
+        "y1": 14.478,
+        "x2": 26.67,
+        "y2": 14.478
+      },
+      {
+        "id": "ne555_trk27",
+        "netId": "ne555_net7",
+        "layer": "top_copper",
+        "width": 0.4,
+        "x1": 26.67,
+        "y1": 14.478,
+        "x2": 28.702,
+        "y2": 16.51
+      },
+      {
+        "id": "ne555_trk28",
+        "netId": "ne555_net7",
+        "layer": "top_copper",
+        "width": 0.4,
+        "x1": 28.702,
+        "y1": 16.51,
+        "x2": 29.718,
+        "y2": 16.51
+      },
+      {
+        "id": "ne555_trk29",
+        "netId": "ne555_net7",
+        "layer": "top_copper",
+        "width": 0.4,
+        "x1": 29.718,
+        "y1": 16.51,
+        "x2": 30.48,
+        "y2": 17.272
+      },
+      {
+        "id": "ne555_trk30",
+        "netId": "ne555_net7",
+        "layer": "top_copper",
+        "width": 0.4,
+        "x1": 30.48,
+        "y1": 17.272,
+        "x2": 30.48,
+        "y2": 25.908
+      },
+      {
+        "id": "ne555_trk31",
+        "netId": "ne555_net2",
+        "layer": "bottom_copper",
+        "width": 0.4,
+        "x1": 28.448,
+        "y1": 15.24,
+        "x2": 17.018,
+        "y2": 26.67
+      },
+      {
+        "id": "ne555_trk32",
+        "netId": "ne555_net2",
+        "layer": "bottom_copper",
+        "width": 0.4,
+        "x1": 17.018,
+        "y1": 26.67,
+        "x2": 9.652,
+        "y2": 26.67
+      }
+    ],
+    "vias": [],
+    "zones": [],
+    "holes": [],
+    "texts": [],
+    "graphics": []
+  },
+  "settings": {
+    "language": "tr",
+    "units": "mm"
+  },
+  "revision": 0
+}
+

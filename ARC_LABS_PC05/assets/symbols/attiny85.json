@@ -1,0 +1,138 @@
+{
+  "id": "attiny85",
+  "componentDefinitionId": "attiny85",
+  "name": {
+    "tr": "ATtiny85 Mikrodenetleyici",
+    "en": "ATtiny85 Microcontroller"
+  },
+  "category": "mcu",
+  "referencePrefix": "U",
+  "units": [
+    {
+      "name": "",
+      "graphics": [
+        {
+          "type": "rect",
+          "x": -15,
+          "y": -7.5,
+          "width": 30,
+          "height": 15,
+          "fill": "body"
+        },
+        {
+          "type": "text",
+          "x": 0,
+          "y": 0,
+          "text": "ATtiny85",
+          "size": 1.8,
+          "anchor": "middle"
+        }
+      ],
+      "pins": [
+        {
+          "id": "PB5",
+          "name": "PB5/RESET",
+          "number": "1",
+          "x": -20,
+          "y": -2.5,
+          "side": "left",
+          "length": 5,
+          "electricalType": "bidirectional",
+          "required": false
+        },
+        {
+          "id": "PB3",
+          "name": "PB3",
+          "number": "2",
+          "x": -20,
+          "y": 0,
+          "side": "left",
+          "length": 5,
+          "electricalType": "bidirectional",
+          "required": false
+        },
+        {
+          "id": "PB4",
+          "name": "PB4",
+          "number": "3",
+          "x": -20,
+          "y": 2.5,
+          "side": "left",
+          "length": 5,
+          "electricalType": "bidirectional",
+          "required": false
+        },
+        {
+          "id": "PB2",
+          "name": "PB2/SCK",
+          "number": "7",
+          "x": 20,
+          "y": -2.5,
+          "side": "right",
+          "length": 5,
+          "electricalType": "bidirectional",
+          "required": false
+        },
+        {
+          "id": "PB1",
+          "name": "PB1/MISO",
+          "number": "6",
+          "x": 20,
+          "y": 0,
+          "side": "right",
+          "length": 5,
+          "electricalType": "bidirectional",
+          "required": false
+        },
+        {
+          "id": "PB0",
+          "name": "PB0/MOSI",
+          "number": "5",
+          "x": 20,
+          "y": 2.5,
+          "side": "right",
+          "length": 5,
+          "electricalType": "bidirectional",
+          "required": false
+        },
+        {
+          "id": "VCC",
+          "name": "VCC",
+          "number": "8",
+          "x": 0,
+          "y": -12.5,
+          "side": "up",
+          "length": 5,
+          "electricalType": "power_in"
+        },
+        {
+          "id": "GND",
+          "name": "GND",
+          "number": "4",
+          "x": 0,
+          "y": 12.5,
+          "side": "down",
+          "length": 5,
+          "electricalType": "power_in"
+        }
+      ]
+    }
+  ],
+  "parameters": [],
+  "defaultValue": "ATTINY85",
+  "keywords": [
+    "mikrodenetleyici",
+    "avr",
+    "attiny"
+  ],
+  "verification": {
+    "status": "datasheet",
+    "sources": [
+      {
+        "title": "Atmel ATtiny25/45/85 datasheet (2586)",
+        "url": "https://ww1.microchip.com/downloads/en/DeviceDoc/Atmel-2586-AVR-8-bit-Microcontroller-ATtiny25-ATtiny45-ATtiny85_Datasheet.pdf"
+      }
+    ],
+    "note": "8-pin PDIP / SOIC."
+  }
+}

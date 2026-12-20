@@ -1,0 +1,45 @@
+{
+  "name": "@notreda/core",
+  "version": "0.2.1",
+  "description": "Arc Labs - çekirdek kütüphane (PC 1/5): proje modeli, yetkili bağlantı modeli, komutlar, doğrulama, serileştirme ve modül entegrasyon altyapısı.",
+  "private": true,
+  "license": "UNLICENSED",
+  "author": "NOTREDA Labs",
+  "type": "module",
+  "sideEffects": false,
+  "types": "./dist/lib/types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/lib/types/index.d.ts",
+      "import": "./dist/lib/notreda-core.js"
+    },
+    "./src/*": "./src/*.ts",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist/lib",
+    "src",
+    "README.md",
+    "LICENSE_NOTICES.md"
+  ],
+  "engines": {
+    "node": ">=22.18.0"
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json",
+    "build": "npm run build:lib",
+    "build:lib": "vite build --config vite.lib.config.ts && tsc -p tsconfig.lib.json",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "dependencies": {
+    "@notreda/shared": "1.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "24.19.4",
+    "ajv": "8.20.0",
+    "typescript": "7.0.2",
+    "vite": "8.4.1",
+    "vitest": "5.1.2"
+  }
+}

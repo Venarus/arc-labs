@@ -1,0 +1,574 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "ntc.dsc.1n52xxb.do-35",
+ "typeNumber": 1779,
+ "category": "discrete",
+ "classification": {
+  "contractCategory": "diodes",
+  "group": {
+   "id": "zener-diodes",
+   "names": {
+    "tr": "Zener Diyotlar",
+    "en": "Zener Diodes"
+   }
+  }
+ },
+ "names": {
+  "tr": "1N5221B–1N5263B Zener diyot serisi (0,5 W)",
+  "en": "1N5221B-1N5263B Zener diode series (0.5 W)"
+ },
+ "description": {
+  "tr": "1N5221B–1N5263B Zener diyot serisi (0,5 W). Kılıf/yapı: DO-35 eksenel diyot kılıfı, katot bantlı. Başlıca değerler: Zener güç kaybı 500 mW; Zener gerilimi VZ 5,1 V (örnek değer; seri 2,4–56 V); Tolerans 5 %.",
+  "en": "1N5221B-1N5263B Zener diode series (0.5 W). Package: DO-35. Key values: Zener power dissipation 500 mW; Zener voltage VZ 5,1 V; Tolerance 5 %."
+ },
+ "keywords": [
+  "1n52xxb",
+  "do-35",
+  "zener",
+  "zener diyotlar",
+  "1n5221b",
+  "1n5222b",
+  "1n5223b",
+  "1n5224b",
+  "1n5225b",
+  "1n5226b",
+  "1n5227b",
+  "1n5228b",
+  "1n5229b",
+  "1n5230b",
+  "1n5231b",
+  "1n5232b",
+  "1n5233b",
+  "1n5234b",
+  "1n5235b",
+  "1n5236b",
+  "1n5237b",
+  "1n5238b",
+  "1n5239b",
+  "1n5240b",
+  "1n5241b",
+  "1n5242b",
+  "1n5243b",
+  "1n5244b",
+  "1n5245b",
+  "1n5246b",
+  "1n5247b",
+  "1n5248b",
+  "1n5249b",
+  "1n5250b",
+  "1n5251b",
+  "1n5252b",
+  "1n5253b",
+  "1n5254b",
+  "1n5255b",
+  "1n5256b",
+  "1n5257b",
+  "1n5258b",
+  "1n5259b",
+  "1n5260b",
+  "1n5261b",
+  "1n5262b",
+  "1n5263b"
+ ],
+ "referenceDesignatorPrefix": "D",
+ "variant": {
+  "package": "DO-35"
+ },
+ "mounting": {
+  "type": "tht",
+  "breadboardCompatible": true,
+  "pinPitchMm": 7.62,
+  "rowSpacingMm": null,
+  "placement": {
+   "hosts": [
+    "breadboard",
+    "pcb"
+   ],
+   "snap": "breadboard-grid",
+   "rotationStepDeg": 90,
+   "straddlesCentreChannel": false,
+   "insertion": "downward-plugs",
+   "notesTr": null
+  }
+ },
+ "physical": {
+  "units": "mm",
+  "frame": "right-handed, +Y up, seating plane Y = 0",
+  "boundingBox": {
+   "min": [
+    -4.06,
+    -3.0,
+    -0.88
+   ],
+   "max": [
+    4.06,
+    1.88,
+    0.88
+   ]
+  },
+  "size": {
+   "x": 8.12,
+   "y": 4.88,
+   "z": 1.76
+  },
+  "nominalBody": {
+   "length": 3.9,
+   "width": 1.7,
+   "height": 1.7
+  },
+  "dimensionSource": "nominal değerler; kaynak: JEDEC DO-204AH (DO-35)",
+  "dimensionVerification": "nominal-generic"
+ },
+ "pins": [
+  {
+   "id": "p1",
+   "number": "1",
+   "name": "K",
+   "displayName": {
+    "tr": "K",
+    "en": "K"
+   },
+   "electricalType": "passive",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_000_1",
+     "position": [
+      -3.81,
+      0.0,
+      0.0
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "tht-lead",
+     "contact": {
+      "shape": "round",
+      "sizeMm": [
+       0.5,
+       0.5
+      ],
+      "lengthMm": 3.0
+     },
+     "anchorOffsetMm": [
+      0.0,
+      3.0,
+      0.0
+     ]
+    }
+   ],
+   "noteTr": "Katot",
+   "polarity": "cathode"
+  },
+  {
+   "id": "p2",
+   "number": "2",
+   "name": "A",
+   "displayName": {
+    "tr": "A",
+    "en": "A"
+   },
+   "electricalType": "passive",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_001_2",
+     "position": [
+      3.81,
+      0.0,
+      0.0
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "tht-lead",
+     "contact": {
+      "shape": "round",
+      "sizeMm": [
+       0.5,
+       0.5
+      ],
+      "lengthMm": 3.0
+     },
+     "anchorOffsetMm": [
+      0.0,
+      3.0,
+      0.0
+     ]
+    }
+   ],
+   "noteTr": "Anot",
+   "polarity": "anode"
+  }
+ ],
+ "internalConnections": [],
+ "electrical": {
+  "parameters": [
+   {
+    "id": "pz",
+    "name": {
+     "tr": "Zener güç kaybı",
+     "en": "Zener power dissipation"
+    },
+    "unit": "W",
+    "unitSymbol": "W",
+    "valueType": "number",
+    "default": 0.5,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": null
+   },
+   {
+    "id": "vz",
+    "name": {
+     "tr": "Zener gerilimi VZ",
+     "en": "Zener voltage VZ"
+    },
+    "unit": "V",
+    "unitSymbol": "V",
+    "valueType": "number",
+    "default": 5.1,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": "anma değeri; örnek değer; seri 2,4–56 V"
+   },
+   {
+    "id": "tolerance",
+    "name": {
+     "tr": "Tolerans",
+     "en": "Tolerance"
+    },
+    "unit": "%",
+    "unitSymbol": "%",
+    "valueType": "number",
+    "default": 5.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": null
+   }
+  ],
+  "simulation": {
+   "modelRef": null,
+   "deviceHint": "zener",
+   "status": "not-available"
+  }
+ },
+ "schematic": {
+  "symbolRef": "diode_zener",
+  "status": "available"
+ },
+ "pcb": {
+  "footprintRef": "d_do35_p7.62",
+  "kicadEquivalent": null,
+  "packageName": "DO-35",
+  "footprintVerified": true,
+  "status": "available"
+ },
+ "assets": {
+  "model": "models/ntc.dsc.1n52xxb.do-35.glb",
+  "thumbnail": "thumbnails/ntc.dsc.1n52xxb.do-35.webp",
+  "metadata": "metadata/ntc.dsc.1n52xxb.do-35.json",
+  "blendSource": ""
+ },
+ "materials": [
+  "glass_orange",
+  "band_black",
+  "pin_tin"
+ ],
+ "dynamicMaterials": [],
+ "interactiveParts": [],
+ "attachPoints": [],
+ "extensions": {
+  "source": {
+   "package": "notreda-labs-yeni-bilesenler-0.1.0-20261203",
+   "libraryVersion": "0.1.0",
+   "category": "discrete",
+   "subcategory": "zener",
+   "family": "1N52xxB",
+   "geometryId": "gd31c39e20c451611",
+   "template": "axial",
+   "technicalVerification": "pending_review"
+  },
+  "variants": [
+   {
+    "part_number": "1N5221B",
+    "voltage_V": 2.4
+   },
+   {
+    "part_number": "1N5222B",
+    "voltage_V": 2.5
+   },
+   {
+    "part_number": "1N5223B",
+    "voltage_V": 2.7
+   },
+   {
+    "part_number": "1N5224B",
+    "voltage_V": 2.8
+   },
+   {
+    "part_number": "1N5225B",
+    "voltage_V": 3.0
+   },
+   {
+    "part_number": "1N5226B",
+    "voltage_V": 3.3
+   },
+   {
+    "part_number": "1N5227B",
+    "voltage_V": 3.6
+   },
+   {
+    "part_number": "1N5228B",
+    "voltage_V": 3.9
+   },
+   {
+    "part_number": "1N5229B",
+    "voltage_V": 4.3
+   },
+   {
+    "part_number": "1N5230B",
+    "voltage_V": 4.7
+   },
+   {
+    "part_number": "1N5231B",
+    "voltage_V": 5.1
+   },
+   {
+    "part_number": "1N5232B",
+    "voltage_V": 5.6
+   },
+   {
+    "part_number": "1N5233B",
+    "voltage_V": 6.0
+   },
+   {
+    "part_number": "1N5234B",
+    "voltage_V": 6.2
+   },
+   {
+    "part_number": "1N5235B",
+    "voltage_V": 6.8
+   },
+   {
+    "part_number": "1N5236B",
+    "voltage_V": 7.5
+   },
+   {
+    "part_number": "1N5237B",
+    "voltage_V": 8.2
+   },
+   {
+    "part_number": "1N5238B",
+    "voltage_V": 8.7
+   },
+   {
+    "part_number": "1N5239B",
+    "voltage_V": 9.1
+   },
+   {
+    "part_number": "1N5240B",
+    "voltage_V": 10
+   },
+   {
+    "part_number": "1N5241B",
+    "voltage_V": 11
+   },
+   {
+    "part_number": "1N5242B",
+    "voltage_V": 12
+   },
+   {
+    "part_number": "1N5243B",
+    "voltage_V": 13
+   },
+   {
+    "part_number": "1N5244B",
+    "voltage_V": 14
+   },
+   {
+    "part_number": "1N5245B",
+    "voltage_V": 15
+   },
+   {
+    "part_number": "1N5246B",
+    "voltage_V": 16
+   },
+   {
+    "part_number": "1N5247B",
+    "voltage_V": 17
+   },
+   {
+    "part_number": "1N5248B",
+    "voltage_V": 18
+   },
+   {
+    "part_number": "1N5249B",
+    "voltage_V": 19
+   },
+   {
+    "part_number": "1N5250B",
+    "voltage_V": 20
+   },
+   {
+    "part_number": "1N5251B",
+    "voltage_V": 22
+   },
+   {
+    "part_number": "1N5252B",
+    "voltage_V": 24
+   },
+   {
+    "part_number": "1N5253B",
+    "voltage_V": 25
+   },
+   {
+    "part_number": "1N5254B",
+    "voltage_V": 27
+   },
+   {
+    "part_number": "1N5255B",
+    "voltage_V": 28
+   },
+   {
+    "part_number": "1N5256B",
+    "voltage_V": 30
+   },
+   {
+    "part_number": "1N5257B",
+    "voltage_V": 33
+   },
+   {
+    "part_number": "1N5258B",
+    "voltage_V": 36
+   },
+   {
+    "part_number": "1N5259B",
+    "voltage_V": 39
+   },
+   {
+    "part_number": "1N5260B",
+    "voltage_V": 43
+   },
+   {
+    "part_number": "1N5261B",
+    "voltage_V": 47
+   },
+   {
+    "part_number": "1N5262B",
+    "voltage_V": 51
+   },
+   {
+    "part_number": "1N5263B",
+    "voltage_V": 56
+   }
+  ],
+  "polarity": {
+   "polarized": true,
+   "cathode_pin": "1",
+   "anode_pin": "2",
+   "marking": "Bant katot ucunu gösterir"
+  },
+  "marking": [
+   "1N5231B"
+  ]
+ },
+ "modelStats": {
+  "triangles": 408,
+  "vertices": 258,
+  "meshes": 1,
+  "nodes": 3,
+  "instancedNodes": 0,
+  "materials": 3,
+  "textures": 0,
+  "glbBytes": 11936,
+  "generationSeconds": 0,
+  "exportSeconds": 0,
+  "thumbnailSeconds": 0,
+  "usesGpuInstancing": false,
+  "glbDrawCalls": 3
+ },
+ "capabilities": {
+  "visualModel": "available",
+  "physicalMetadata": "validated",
+  "electricalPins": "requires-validation",
+  "simulationModel": "not-applicable",
+  "schematicSymbol": "available",
+  "pcbFootprint": "available"
+ },
+ "validation": {
+  "status": "validated",
+  "pinMappingSource": "requires-validation",
+  "checks": {
+   "sourceGeometryValidation": {
+    "ok": true,
+    "detail": "automatic geometry validation of the source package"
+   },
+   "anchorPositions": {
+    "ok": true,
+    "detail": "every pin anchor of the GLB within 0.02 mm of the metadata position"
+   },
+   "glbContainer": {
+    "ok": true
+   },
+   "noTextures": {
+    "ok": true
+   }
+  },
+  "validatedAt": "2026-12-02T23:44:28Z",
+  "validatorVersion": "import_expansion 1.0.0"
+ },
+ "notes": {
+  "tr": [
+   "Şablonda işaretleme alanı yok; işaret yalnızca üst veride tutulur.",
+   "Bant katot ucunu gösterir",
+   "Teknik veriler (pin adları, anma değerleri, ölçüler) atıf yapılan belgelere dayanılarak derlenmiştir; üretici belgesiyle karşılaştırılarak doğrulanmamıştır."
+  ]
+ },
+ "references": [
+  {
+   "title": "1N5221B to 1N5267B data sheet",
+   "publisher": "Vishay",
+   "url": null,
+   "document": null,
+   "usedFor": [
+    "pinout",
+    "ratings",
+    "package"
+   ],
+   "verification": "engineering-knowledge",
+   "accessed": "",
+   "redistributed": false
+  }
+ ],
+ "provenance": {
+  "geometry": "Bu proje için üretilmiş özgün parametrik model (şablon: axial)",
+  "data": "Belirtilen üretici belgeleri ve standartlardan yapay zekâ destekli derleme",
+  "authoring": "ai_assisted",
+  "generator": "notreda_gen",
+  "sourcePackage": "notreda-labs-yeni-bilesenler-0.1.0-20261203",
+  "license": {
+   "model_3d": "Özgün geometri; üçüncü taraf CAD verisi kullanılmamıştır. Hak sahibi: proje sahibi.",
+   "metadata": "Olgusal teknik veriler; atıf yapılan belgeler yayıncılarına aittir.",
+   "generator": "GPL-3.0-or-later (Blender bpy betikleri)",
+   "trademarks": "Üretici adları ve parça numaraları yalnızca tanımlama amacıyla kullanılır."
+  },
+  "thirdPartyAssets": []
+ }
+}

@@ -1,0 +1,591 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "battery-holder-2aa",
+ "typeNumber": 92,
+ "category": "power",
+ "names": {
+  "tr": "İkili AA Pil Yuvası (Kablolu)",
+  "en": "Two-AA Battery Holder (with Leads)"
+ },
+ "description": {
+  "tr": "İki AA pili yan yana ve seri bağlı tutan açık pil yuvası; kırmızı (+) ve siyah (−) kablo uçludur. Dolu iken yaklaşık 3 V verir. Piller ayrı bileşenlerdir."
+ },
+ "keywords": [
+  "pil yuvası",
+  "pil yatağı",
+  "battery holder",
+  "aa",
+  "güç"
+ ],
+ "referenceDesignatorPrefix": "BT",
+ "variant": {
+  "manufacturer": "generic",
+  "partNumber": "2 × AA açık pil yuvası, 150 mm kablolu",
+  "package": "2×AA yan yana"
+ },
+ "mounting": {
+  "type": "free",
+  "breadboardCompatible": false,
+  "pinPitchMm": null,
+  "rowSpacingMm": null,
+  "placement": {
+   "hosts": [
+    "workbench"
+   ],
+   "snap": "free",
+   "rotationStepDeg": 0,
+   "straddlesCentreChannel": false,
+   "notesTr": "Kalaylı kablo uçları breadboard güç hatlarına takılabilir."
+  }
+ },
+ "physical": {
+  "units": "mm",
+  "frame": "right-handed, +Y up, seating plane Y = 0",
+  "boundingBox": {
+   "min": [
+    -28.9,
+    -6.0,
+    -15.7
+   ],
+   "max": [
+    45.6,
+    15.6,
+    15.7
+   ]
+  },
+  "size": {
+   "x": 74.5,
+   "y": 21.6,
+   "z": 31.4
+  },
+  "nominalBody": {
+   "length": 57.8,
+   "width": 31.4,
+   "height": 15.6
+  },
+  "dimensionSource": "generic-nominal",
+  "dimensionVerification": "nominal-generic"
+ },
+ "pins": [
+  {
+   "id": "pos",
+   "number": "+",
+   "name": "+",
+   "electricalType": "power-out",
+   "displayName": {
+    "tr": "Artı çıkış (kırmızı kablo)",
+    "en": "Positive output (red lead)"
+   },
+   "polarity": "positive",
+   "connectionPoints": [
+    {
+     "id": "cell1_pos",
+     "node": "CP__pos__cell1_pos",
+     "position": [
+      27.2,
+      8.45,
+      7.6
+     ],
+     "direction": [
+      -1.0,
+      0.0,
+      0.0
+     ],
+     "connector": "battery-holder-contact",
+     "contact": {
+      "shape": "flat",
+      "sizeMm": [
+       6.0,
+       6.0
+      ],
+      "lengthMm": 0.0
+     }
+    },
+    {
+     "id": "lead",
+     "node": "CP__pos__lead",
+     "position": [
+      44.9,
+      0.0,
+      5.0
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "wire-end",
+     "contact": {
+      "shape": "round",
+      "sizeMm": [
+       0.65
+      ],
+      "lengthMm": 6.0
+     },
+     "parentNode": "PART__lead_pos"
+    }
+   ]
+  },
+  {
+   "id": "link",
+   "number": "L",
+   "name": "LINK",
+   "electricalType": "passive",
+   "displayName": {
+    "tr": "Piller arası seri köprü",
+    "en": "Series link between cells"
+   },
+   "connectionPoints": [
+    {
+     "id": "cell1_neg",
+     "node": "CP__link__cell1_neg",
+     "position": [
+      -23.5,
+      8.45,
+      7.6
+     ],
+     "direction": [
+      1.0,
+      0.0,
+      0.0
+     ],
+     "connector": "battery-holder-contact",
+     "contact": {
+      "shape": "round",
+      "sizeMm": [
+       4.0
+      ],
+      "lengthMm": 0.0
+     }
+    },
+    {
+     "id": "cell2_pos",
+     "node": "CP__link__cell2_pos",
+     "position": [
+      -27.2,
+      8.45,
+      -7.6
+     ],
+     "direction": [
+      1.0,
+      0.0,
+      0.0
+     ],
+     "connector": "battery-holder-contact",
+     "contact": {
+      "shape": "flat",
+      "sizeMm": [
+       6.0,
+       6.0
+      ],
+      "lengthMm": 0.0
+     }
+    }
+   ]
+  },
+  {
+   "id": "neg",
+   "number": "-",
+   "name": "-",
+   "electricalType": "power-out",
+   "displayName": {
+    "tr": "Eksi çıkış (siyah kablo)",
+    "en": "Negative output (black lead)"
+   },
+   "polarity": "negative",
+   "connectionPoints": [
+    {
+     "id": "cell2_neg",
+     "node": "CP__neg__cell2_neg",
+     "position": [
+      23.5,
+      8.45,
+      -7.6
+     ],
+     "direction": [
+      -1.0,
+      0.0,
+      0.0
+     ],
+     "connector": "battery-holder-contact",
+     "contact": {
+      "shape": "round",
+      "sizeMm": [
+       4.0
+      ],
+      "lengthMm": 0.0
+     }
+    },
+    {
+     "id": "lead",
+     "node": "CP__neg__lead",
+     "position": [
+      44.9,
+      0.0,
+      -5.0
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "wire-end",
+     "contact": {
+      "shape": "round",
+      "sizeMm": [
+       0.65
+      ],
+      "lengthMm": 6.0
+     },
+     "parentNode": "PART__lead_neg"
+    }
+   ]
+  }
+ ],
+ "internalConnections": [],
+ "electrical": {
+  "parameters": [
+   {
+    "id": "cellCount",
+    "name": {
+     "tr": "Pil sayısı",
+     "en": "Cell count"
+    },
+    "unit": "count",
+    "unitSymbol": "",
+    "valueType": "number",
+    "default": 2,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "generic-default",
+    "editable": false,
+    "noteTr": null
+   },
+   {
+    "id": "contactResistance",
+    "name": {
+     "tr": "Kontak direnci (model)",
+     "en": "Contact resistance (model)"
+    },
+    "unit": "ohm",
+    "unitSymbol": "Ω",
+    "valueType": "number",
+    "default": 0.05,
+    "min": 0.0,
+    "max": 2.0,
+    "options": null,
+    "kind": "configurable",
+    "source": "generic-default",
+    "editable": true,
+    "noteTr": null
+   }
+  ],
+  "simulation": {
+   "modelRef": "notreda.sim.battery-holder-2-series",
+   "deviceHint": null,
+   "status": "reference-only"
+  }
+ },
+ "schematic": {
+  "symbolRef": "notreda.sym.battery-holder-2",
+  "status": "reference-only"
+ },
+ "pcb": {
+  "footprintRef": null,
+  "kicadEquivalent": null,
+  "packageName": "2×AA yan yana",
+  "footprintVerified": false,
+  "status": "not-applicable"
+ },
+ "assets": {
+  "model": "assets/models/battery-holder-2aa.glb",
+  "thumbnail": "assets/thumbnails/battery-holder-2aa.png",
+  "metadata": "assets/metadata/battery-holder-2aa.json",
+  "blendSource": "blender/source/battery-holder-2aa.blend"
+ },
+ "materials": [
+  "NL_ink_white",
+  "NL_metal_steel",
+  "NL_metal_tin",
+  "NL_plastic_black",
+  "NL_wire_black",
+  "NL_wire_red"
+ ],
+ "dynamicMaterials": [],
+ "interactiveParts": [
+  {
+   "node": "PART__lead_pos",
+   "kind": "free-end",
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "pivot": [
+    44.9,
+    0.0,
+    5.0
+   ],
+   "limits": [
+    0.0,
+    0.0
+   ],
+   "parameter": null,
+   "noteTr": "Kalaylı kablo ucu bağımsız konumlandırılır; kablo 3B motor tarafından üretilir."
+  },
+  {
+   "node": "PART__lead_neg",
+   "kind": "free-end",
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "pivot": [
+    44.9,
+    0.0,
+    -5.0
+   ],
+   "limits": [
+    0.0,
+    0.0
+   ],
+   "parameter": null,
+   "noteTr": "Kalaylı kablo ucu bağımsız konumlandırılır; kablo 3B motor tarafından üretilir."
+  }
+ ],
+ "attachPoints": [
+  {
+   "id": "slot_cell1",
+   "node": "ATTACH__slot_cell1",
+   "kind": "battery-slot-aa",
+   "position": [
+    0.0,
+    8.45,
+    7.6
+   ],
+   "direction": [
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "slot_cell2",
+   "node": "ATTACH__slot_cell2",
+   "kind": "battery-slot-aa",
+   "position": [
+    0.0,
+    8.45,
+    -7.6
+   ],
+   "direction": [
+    -1.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "wire_lead_pos",
+   "node": "ATTACH__wire_lead_pos",
+   "kind": "wire-exit",
+   "position": [
+    44.9,
+    9.0,
+    5.0
+   ],
+   "direction": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "parentNode": "PART__lead_pos"
+  },
+  {
+   "id": "exit_lead_pos",
+   "node": "ATTACH__exit_lead_pos",
+   "kind": "wire-exit",
+   "position": [
+    28.9,
+    3.0,
+    7.5
+   ],
+   "direction": [
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "wire_lead_neg",
+   "node": "ATTACH__wire_lead_neg",
+   "kind": "wire-exit",
+   "position": [
+    44.9,
+    9.0,
+    -5.0
+   ],
+   "direction": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "parentNode": "PART__lead_neg"
+  },
+  {
+   "id": "exit_lead_neg",
+   "node": "ATTACH__exit_lead_neg",
+   "kind": "wire-exit",
+   "position": [
+    28.9,
+    3.0,
+    -7.5
+   ],
+   "direction": [
+    1.0,
+    0.0,
+    0.0
+   ]
+  }
+ ],
+ "extensions": {
+  "leads": {
+   "previewNode": "PART__lead_preview",
+   "lengthMm": 150.0,
+   "wireDiameterMm": 1.4,
+   "dynamicBody": true,
+   "cells": 2,
+   "wiring": "series"
+  }
+ },
+ "modelStats": {
+  "triangles": 540,
+  "vertices": 428,
+  "meshes": 4,
+  "nodes": 17,
+  "instancedNodes": 0,
+  "materials": 6,
+  "textures": 0,
+  "glbBytes": 25716,
+  "generationSeconds": 0.3256,
+  "exportSeconds": 0.1481,
+  "thumbnailSeconds": 3.0832,
+  "usesGpuInstancing": false,
+  "glbVertices": 572,
+  "glbDrawCalls": 9,
+  "worstAnchorDistanceMm": 0.2771
+ },
+ "capabilities": {
+  "visualModel": "available",
+  "physicalMetadata": "validated",
+  "electricalPins": "validated",
+  "simulationModel": "reference-only",
+  "schematicSymbol": "reference-only",
+  "pcbFootprint": "not-applicable"
+ },
+ "validation": {
+  "status": "validated",
+  "pinMappingSource": "by-construction",
+  "checks": {
+   "requiredFields": {
+    "ok": true
+   },
+   "schemaVersion": {
+    "ok": true
+   },
+   "assetPathsPortable": {
+    "ok": true
+   },
+   "assetFilesExist": {
+    "ok": true
+   },
+   "thumbnail": {
+    "ok": true
+   },
+   "thumbnailMetadataFree": {
+    "ok": true
+   },
+   "blendSource": {
+    "ok": true
+   },
+   "pinDefinitions": {
+    "ok": true
+   },
+   "internalConnections": {
+    "ok": true
+   },
+   "electricalParameters": {
+    "ok": true
+   },
+   "materialsKnown": {
+    "ok": true
+   },
+   "glbContainer": {
+    "ok": true
+   },
+   "rootNode": {
+    "ok": true,
+    "detail": "scene roots: ['NL_ROOT__battery-holder-2aa']"
+   },
+   "noTextures": {
+    "ok": true
+   },
+   "materialsMatch": {
+    "ok": true
+   },
+   "triangleCount": {
+    "ok": true
+   },
+   "unitScaleMetres": {
+    "ok": true,
+    "detail": "largest dimension 74.500 mm"
+   },
+   "boundingBox": {
+    "ok": true
+   },
+   "anchorPositions": {
+    "ok": true
+   },
+   "interactiveAndAttachNodes": {
+    "ok": true
+   },
+   "anchorGeometry": {
+    "ok": true
+   }
+  },
+  "validatedAt": "2026-12-02T13:18:26Z",
+  "validatorVersion": "1.0.0"
+ },
+ "notes": {
+  "tr": [
+   "Kablo uçları (PART__lead_pos, PART__lead_neg) bağımsız konumlandırılan ayrı düğümlerdir; PART__lead_preview yalnızca önizlemedir.",
+   "Her pil yuvası attachPoints içinde 'battery-slot-aa' olarak verilir; yön vektörü pilin artı ucunu gösterir.",
+   "pos pini: kırmızı kablo ucu + 1. pilin artı kontağı; link: 1. pilin eksi ve 2. pilin artı kontağı; neg: siyah kablo ucu + 2. pilin eksi kontağı."
+  ]
+ },
+ "references": [
+  {
+   "title": "2 x AA battery holder with wire leads - generic outline",
+   "publisher": "generic",
+   "url": null,
+   "document": null,
+   "usedFor": [
+    "dimensions"
+   ],
+   "verification": "engineering-knowledge",
+   "accessed": "2026-12-02",
+   "redistributed": false
+  }
+ ],
+ "provenance": {
+  "geometry": "original-procedural",
+  "generator": "nlgen 1.0.0",
+  "template": "power.battery_holder_2aa",
+  "blenderVersion": "5.3.0",
+  "generatedAt": "2026-12-02T13:16:11Z",
+  "thirdPartyAssets": [],
+  "license": "unassigned - pending NOTREDA Labs licensing decision"
+ }
+}

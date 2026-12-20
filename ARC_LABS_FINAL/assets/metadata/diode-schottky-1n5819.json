@@ -1,0 +1,356 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "diode-schottky-1n5819",
+ "typeNumber": 18,
+ "category": "semiconductor",
+ "names": {
+  "tr": "Schottky Diyot (1N5819)",
+  "en": "Schottky Diode (1N5819)"
+ },
+ "description": {
+  "tr": "1 A, 40 V düşük ileri gerilimli Schottky bariyer diyodu. DO-41 kılıf; bant katodu gösterir."
+ },
+ "keywords": [
+  "diyot",
+  "diode",
+  "schottky",
+  "1n5819",
+  "şotki"
+ ],
+ "referenceDesignatorPrefix": "D",
+ "variant": {
+  "manufacturer": "onsemi",
+  "partNumber": "1N5819",
+  "package": "DO-41"
+ },
+ "mounting": {
+  "type": "tht",
+  "breadboardCompatible": true,
+  "pinPitchMm": 10.16,
+  "rowSpacingMm": null,
+  "placement": {
+   "hosts": [
+    "breadboard",
+    "pcb"
+   ],
+   "snap": "breadboard-grid",
+   "rotationStepDeg": 90,
+   "straddlesCentreChannel": false,
+   "notesTr": "Kutupludur; iki bacak farklı şeritlere takılmalıdır."
+  }
+ },
+ "physical": {
+  "units": "mm",
+  "frame": "right-handed, +Y up, seating plane Y = 0",
+  "boundingBox": {
+   "min": [
+    -5.48,
+    -5.0,
+    -1.3357
+   ],
+   "max": [
+    5.48,
+    2.97,
+    1.3357
+   ]
+  },
+  "size": {
+   "x": 10.96,
+   "y": 7.97,
+   "z": 2.6713
+  },
+  "nominalBody": null,
+  "dimensionSource": "standard-outline",
+  "dimensionVerification": "engineering-knowledge"
+ },
+ "pins": [
+  {
+   "id": "anode",
+   "number": "A",
+   "name": "A",
+   "electricalType": "passive",
+   "displayName": {
+    "tr": "Anot",
+    "en": "Anode"
+   },
+   "polarity": "anode",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "CP__anode__main",
+     "position": [
+      -5.08,
+      0.0,
+      0.0
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "tht-lead",
+     "contact": {
+      "shape": "round",
+      "sizeMm": [
+       0.8
+      ],
+      "lengthMm": 5.0
+     }
+    }
+   ]
+  },
+  {
+   "id": "cathode",
+   "number": "K",
+   "name": "K",
+   "electricalType": "passive",
+   "displayName": {
+    "tr": "Katot",
+    "en": "Cathode"
+   },
+   "polarity": "cathode",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "CP__cathode__main",
+     "position": [
+      5.08,
+      0.0,
+      0.0
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "tht-lead",
+     "contact": {
+      "shape": "round",
+      "sizeMm": [
+       0.8
+      ],
+      "lengthMm": 5.0
+     }
+    }
+   ]
+  }
+ ],
+ "internalConnections": [],
+ "electrical": {
+  "parameters": [
+   {
+    "id": "forwardVoltage",
+    "name": {
+     "tr": "İleri gerilim (model)",
+     "en": "Forward voltage (model)"
+    },
+    "unit": "V",
+    "unitSymbol": "V",
+    "valueType": "number",
+    "default": 0.35,
+    "min": 0.1,
+    "max": 3.0,
+    "options": null,
+    "kind": "configurable",
+    "source": "generic-default",
+    "editable": true,
+    "noteTr": null
+   },
+   {
+    "id": "maxForwardCurrent",
+    "name": {
+     "tr": "Azami ileri akım (ortalama)",
+     "en": "Average forward current"
+    },
+    "unit": "A",
+    "unitSymbol": "A",
+    "valueType": "number",
+    "default": 1.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "rating",
+    "source": "manufacturer-spec",
+    "editable": false,
+    "noteTr": null
+   },
+   {
+    "id": "peakReverseVoltage",
+    "name": {
+     "tr": "Azami ters gerilim",
+     "en": "Peak repetitive reverse voltage"
+    },
+    "unit": "V",
+    "unitSymbol": "V",
+    "valueType": "number",
+    "default": 40.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "rating",
+    "source": "manufacturer-spec",
+    "editable": false,
+    "noteTr": null
+   }
+  ],
+  "simulation": {
+   "modelRef": "notreda.sim.diode",
+   "deviceHint": "1N5819",
+   "status": "reference-only"
+  }
+ },
+ "schematic": {
+  "symbolRef": "notreda.sym.diode-schottky",
+  "status": "reference-only"
+ },
+ "pcb": {
+  "footprintRef": "notreda.fp.D_DO-41_SOD81_P10.16mm_Horizontal",
+  "kicadEquivalent": "Diode_THT:D_DO-41_SOD81_P10.16mm_Horizontal",
+  "packageName": "DO-41",
+  "footprintVerified": false,
+  "status": "reference-only"
+ },
+ "assets": {
+  "model": "assets/models/diode-schottky-1n5819.glb",
+  "thumbnail": "assets/thumbnails/diode-schottky-1n5819.png",
+  "metadata": "assets/metadata/diode-schottky-1n5819.json",
+  "blendSource": "blender/source/diode-schottky-1n5819.blend"
+ },
+ "materials": [
+  "NL_ink_white",
+  "NL_metal_tin",
+  "NL_plastic_dark_grey"
+ ],
+ "dynamicMaterials": [],
+ "interactiveParts": [],
+ "attachPoints": [],
+ "extensions": {},
+ "modelStats": {
+  "triangles": 276,
+  "vertices": 240,
+  "meshes": 1,
+  "nodes": 4,
+  "instancedNodes": 0,
+  "materials": 3,
+  "textures": 0,
+  "glbBytes": 10744,
+  "generationSeconds": 0.2076,
+  "exportSeconds": 0.0222,
+  "thumbnailSeconds": 2.6151,
+  "usesGpuInstancing": false,
+  "glbVertices": 240,
+  "glbDrawCalls": 3,
+  "worstAnchorDistanceMm": 0.3452
+ },
+ "capabilities": {
+  "visualModel": "available",
+  "physicalMetadata": "validated",
+  "electricalPins": "validated",
+  "simulationModel": "reference-only",
+  "schematicSymbol": "reference-only",
+  "pcbFootprint": "reference-only"
+ },
+ "validation": {
+  "status": "validated",
+  "pinMappingSource": "by-construction",
+  "checks": {
+   "requiredFields": {
+    "ok": true
+   },
+   "schemaVersion": {
+    "ok": true
+   },
+   "assetPathsPortable": {
+    "ok": true
+   },
+   "assetFilesExist": {
+    "ok": true
+   },
+   "thumbnail": {
+    "ok": true
+   },
+   "thumbnailMetadataFree": {
+    "ok": true
+   },
+   "blendSource": {
+    "ok": true
+   },
+   "pinDefinitions": {
+    "ok": true
+   },
+   "internalConnections": {
+    "ok": true
+   },
+   "electricalParameters": {
+    "ok": true
+   },
+   "materialsKnown": {
+    "ok": true
+   },
+   "glbContainer": {
+    "ok": true
+   },
+   "rootNode": {
+    "ok": true,
+    "detail": "scene roots: ['NL_ROOT__diode-schottky-1n5819']"
+   },
+   "noTextures": {
+    "ok": true
+   },
+   "materialsMatch": {
+    "ok": true
+   },
+   "triangleCount": {
+    "ok": true
+   },
+   "unitScaleMetres": {
+    "ok": true,
+    "detail": "largest dimension 10.960 mm"
+   },
+   "boundingBox": {
+    "ok": true
+   },
+   "anchorPositions": {
+    "ok": true
+   },
+   "interactiveAndAttachNodes": {
+    "ok": true
+   },
+   "anchorGeometry": {
+    "ok": true
+   }
+  },
+  "validatedAt": "2026-12-10T06:24:15Z",
+  "validatorVersion": "1.0.0"
+ },
+ "notes": {
+  "tr": [
+   "Gövdedeki bant katot (K) ucunu gösterir; modelde katot +X tarafındadır.",
+   "Bacak çapı 0,8 mm'dir; breadboard üreticisinin önerdiği 0,4–0,7 mm aralığının üzerindedir, takılabilir ancak kontakları zorlayabilir."
+  ]
+ },
+ "references": [
+  {
+   "title": "1N5817, 1N5818, 1N5819 axial lead Schottky rectifiers",
+   "publisher": "onsemi",
+   "url": "https://www.onsemi.com/pdf/datasheet/1n5817-d.pdf",
+   "document": null,
+   "usedFor": [
+    "ratings",
+    "package"
+   ],
+   "verification": "engineering-knowledge",
+   "accessed": "2026-12-02",
+   "redistributed": false
+  }
+ ],
+ "provenance": {
+  "geometry": "original-procedural",
+  "generator": "nlgen 1.0.0",
+  "template": "leaded.axial",
+  "blenderVersion": "5.3.0",
+  "generatedAt": "2026-12-02T13:11:13Z",
+  "thirdPartyAssets": [],
+  "license": "unassigned - pending NOTREDA Labs licensing decision"
+ }
+}

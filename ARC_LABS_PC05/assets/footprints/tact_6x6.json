@@ -1,0 +1,116 @@
+{
+  "id": "tact_6x6",
+  "name": {
+    "tr": "Tact Buton 6x6 mm",
+    "en": "Tactile Switch 6x6 mm"
+  },
+  "packageName": "SW-Tact-6x6-THT",
+  "mounting": "through_hole",
+  "compatibleComponents": [
+    "push_button"
+  ],
+  "pads": [
+    {
+      "number": "1",
+      "type": "through_hole",
+      "shape": "circle",
+      "x": -3.25,
+      "y": -2.25,
+      "width": 1.8,
+      "height": 1.8,
+      "drill": {
+        "diameter": 1
+      }
+    },
+    {
+      "number": "1",
+      "type": "through_hole",
+      "shape": "circle",
+      "x": 3.25,
+      "y": -2.25,
+      "width": 1.8,
+      "height": 1.8,
+      "drill": {
+        "diameter": 1
+      }
+    },
+    {
+      "number": "2",
+      "type": "through_hole",
+      "shape": "circle",
+      "x": -3.25,
+      "y": 2.25,
+      "width": 1.8,
+      "height": 1.8,
+      "drill": {
+        "diameter": 1
+      }
+    },
+    {
+      "number": "2",
+      "type": "through_hole",
+      "shape": "circle",
+      "x": 3.25,
+      "y": 2.25,
+      "width": 1.8,
+      "height": 1.8,
+      "drill": {
+        "diameter": 1
+      }
+    }
+  ],
+  "graphics": [
+    {
+      "type": "polygon",
+      "layer": "silk",
+      "points": [
+        -3,
+        -3,
+        3,
+        -3,
+        3,
+        3,
+        -3,
+        3
+      ],
+      "width": 0.15
+    },
+    {
+      "type": "circle",
+      "layer": "silk",
+      "cx": 0,
+      "cy": 0,
+      "r": 1.75,
+      "width": 0.15
+    }
+  ],
+  "courtyard": {
+    "minX": -4.4,
+    "minY": -3.4,
+    "maxX": 4.4,
+    "maxY": 3.4
+  },
+  "origin": "centre",
+  "orientation": "Legs on the left and right faces. Each contact has two legs, 6.5 mm apart across the body.",
+  "body": {
+    "shape": "box",
+    "width": 6,
+    "length": 6,
+    "height": 4.3
+  },
+  "verification": {
+    "status": "verified",
+    "sources": [
+      {
+        "title": "OMRON B3F tactile switch datasheet: \"PCB processing dimensions (top view)\"",
+        "url": "https://omronfs.omron.com/en_US/ecb/products/pdf/en-b3f.pdf"
+      }
+    ],
+    "note": "PDF: PCB processing dimensions 6.5 x 4.5 mm with four 1.0 mm holes; body 6 x 6 x 4.3 mm. The pairing of legs (the two legs 6.5 mm apart belong to one contact) follows common practice and is not printed as text in the datasheet: measure with a multimeter if unsure."
+  },
+  "keywords": [
+    "buton",
+    "tact"
+  ],
+  "internallyConnectedPads": true
+}

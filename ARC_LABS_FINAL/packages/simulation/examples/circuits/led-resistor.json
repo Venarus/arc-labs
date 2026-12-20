@@ -1,0 +1,174 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "led-resistor",
+  "title": "LED ve seri direnç",
+  "description": "5 V kaynak, 220 Ω seri direnç ve kırmızı LED (Vf = 2,0 V @ 20 mA).",
+  "category": "dc",
+  "project": {
+    "schemaVersion": "1.0.0",
+    "id": "ex-led-resistor",
+    "name": "LED ve seri direnç",
+    "revision": 1,
+    "components": [
+      {
+        "id": "V1",
+        "definitionId": "dc-voltage-source",
+        "reference": "V1",
+        "parameters": {
+          "voltage": 5
+        }
+      },
+      {
+        "id": "R1",
+        "definitionId": "resistor",
+        "reference": "R1",
+        "parameters": {
+          "resistance": 220
+        }
+      },
+      {
+        "id": "D1",
+        "definitionId": "led",
+        "reference": "D1",
+        "parameters": {
+          "color": "red"
+        }
+      },
+      {
+        "id": "GND",
+        "definitionId": "ground",
+        "reference": "GND",
+        "parameters": {}
+      }
+    ],
+    "nets": [
+      {
+        "id": "vcc",
+        "pins": [
+          {
+            "componentId": "V1",
+            "pinId": "pos"
+          },
+          {
+            "componentId": "R1",
+            "pinId": "a"
+          }
+        ]
+      },
+      {
+        "id": "anode",
+        "pins": [
+          {
+            "componentId": "R1",
+            "pinId": "b"
+          },
+          {
+            "componentId": "D1",
+            "pinId": "anode"
+          }
+        ]
+      },
+      {
+        "id": "gnd",
+        "pins": [
+          {
+            "componentId": "GND",
+            "pinId": "gnd"
+          },
+          {
+            "componentId": "V1",
+            "pinId": "neg"
+          },
+          {
+            "componentId": "D1",
+            "pinId": "cathode"
+          }
+        ],
+        "role": "ground"
+      }
+    ],
+    "wires": [],
+    "schematic": null,
+    "pcb": null,
+    "settings": {}
+  },
+  "request": {
+    "schemaVersion": "1.0.0",
+    "analysis": {
+      "type": "dc"
+    }
+  },
+  "expected": [
+    {
+      "name": "LED akımı",
+      "unit": "A",
+      "value": 0.013940986221713029,
+      "source": "V = I·(R+rs) + n·Vt·ln(1 + I/Is) denkleminin ikiye bölme çözümü",
+      "tolerance": 0.000001,
+      "toleranceKind": "relative"
+    },
+    {
+      "name": "LED ileri gerilimi",
+      "unit": "V",
+      "value": 1.9329830312231335,
+      "source": "Vf = V − I·R",
+      "tolerance": 0.000001,
+      "toleranceKind": "relative"
+    },
+    {
+      "name": "Normalize parlaklık",
+      "unit": "",
+      "value": 0.6970493110856514,
+      "source": "clamp(I/I_anma, 0, 1)",
+      "tolerance": 0.000001,
+      "toleranceKind": "relative"
+    }
+  ],
+  "actual": {
+    "status": "completed",
+    "analysis": "dc",
+    "simulationTime": 0,
+    "checks": [
+      {
+        "name": "LED akımı",
+        "value": 0.013940986221741641,
+        "absoluteError": 2.8612529012761456e-14,
+        "relativeError": 2.0524035070200097e-12,
+        "passed": true
+      },
+      {
+        "name": "LED ileri gerilimi",
+        "value": 1.9329830312168308,
+        "absoluteError": 6.302736110797014e-12,
+        "relativeError": 3.260626714766778e-12,
+        "passed": true
+      },
+      {
+        "name": "Normalize parlaklık",
+        "value": 0.697049311087082,
+        "absoluteError": 1.4306333895319767e-12,
+        "relativeError": 2.052413461687196e-12,
+        "passed": true
+      }
+    ],
+    "convergence": {
+      "converged": true,
+      "method": "newton",
+      "solver": "dense",
+      "unknowns": 4,
+      "iterations": 14,
+      "acceptedSteps": null,
+      "rejectedSteps": null
+    },
+    "diagnostics": []
+  },
+  "validation": {
+    "status": "doğrulandı",
+    "passedChecks": 3,
+    "totalChecks": 3
+  },
+  "limitations": [
+    "LED, anma noktasından türetilen Shockley diyodu + seri dirençtir (basitleştirilmiş eğitim modeli); belirli bir üretici parçasını temsil etmez.",
+    "Parlaklık, akımla doğrusal varsayılır; fiziksel ışık akısı doğruluğu iddia edilmez."
+  ]
+}

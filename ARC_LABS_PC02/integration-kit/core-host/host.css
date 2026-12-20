@@ -1,0 +1,61 @@
+/*
+ * Styles of the integration trial page. The class names of the viewport container are the
+ * ones the core application uses (src/styles/viewport.css of NOTREDA_LABS_PC01), with the same
+ * layout rules: the module host fills a positioned container.
+ */
+html,
+body {
+  height: 100%;
+  margin: 0;
+  background: #0d0e10;
+  color: #d5dae1;
+  font: 13px/1.4 'Segoe UI', system-ui, sans-serif;
+  overflow: hidden;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+}
+
+.host-bar {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 14px;
+  height: 34px;
+  padding: 0 12px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+  background: #141518;
+  white-space: nowrap;
+}
+
+.host-bar__note {
+  color: #8d96a3;
+}
+
+.host-bar__state {
+  margin-left: auto;
+  color: #8d96a3;
+  font-family: Consolas, monospace;
+  font-size: 12px;
+}
+
+.host-workspace {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+}
+
+.nl-viewport {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: #0d0e10;
+}
+
+.nl-viewport__engine,
+.nl-module-host {
+  position: absolute;
+  inset: 0;
+}

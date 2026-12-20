@@ -1,0 +1,453 @@
+{
+  "id": "stm32_bluepill",
+  "componentDefinitionId": "stm32_bluepill",
+  "name": {
+    "tr": "STM32 Blue Pill (STM32F103C8)",
+    "en": "STM32 Blue Pill (STM32F103C8)"
+  },
+  "category": "mcu_board",
+  "referencePrefix": "A",
+  "units": [
+    {
+      "name": "",
+      "graphics": [
+        {
+          "type": "rect",
+          "x": -15,
+          "y": -25,
+          "width": 30,
+          "height": 52.5,
+          "fill": "body"
+        },
+        {
+          "type": "text",
+          "x": 0,
+          "y": 1.25,
+          "text": "STM32",
+          "size": 1.8,
+          "anchor": "middle"
+        }
+      ],
+      "pins": [
+        {
+          "id": "VB",
+          "name": "VBAT",
+          "number": "VB",
+          "x": -20,
+          "y": -22.5,
+          "side": "left",
+          "length": 5,
+          "electricalType": "power_in",
+          "required": false
+        },
+        {
+          "id": "PC13",
+          "name": "PC13",
+          "number": "PC13",
+          "x": -20,
+          "y": -20,
+          "side": "left",
+          "length": 5,
+          "electricalType": "bidirectional",
+          "required": false
+        },
+        {
+          "id": "PC14",
+          "name": "PC14",
+          "number": "PC14",
+          "x": -20,
+          "y": -17.5,
+          "side": "left",
+          "length": 5,
+          "electricalType": "bidirectional",
+          "required": false
+        },
+        {
+          "id": "PC15",
+          "name": "PC15",
+          "number": "PC15",
+          "x": -20,
+          "y": -15,
+          "side": "left",
+          "length": 5,
+          "electricalType": "bidirectional",
+          "required": false
+        },
+        {
+          "id": "PA0",
+          "name": "PA0",
+          "number": "PA0",
+          "x": -20,
+          "y": -12.5,
+          "side": "left",
+          "length": 5,
+          "electricalType": "bidirectional",
+          "required": false
+        },
+        {
+          "id": "PA1",
+          "name": "PA1",
+          "number": "PA1",
+          "x": -20,
+          "y": -10,
+          "side": "left",
+          "length": 5,
+          "electricalType": "bidirectional",
+          "required": false
+        },
+        {
+          "id": "PA2",
+          "name": "PA2",
+          "number": "PA2",
+          "x": -20,
+          "y": -7.5,
+          "side": "left",
+          "length": 5,
+          "electricalType": "bidirectional",
+          "required": false
+        },
+        {
+          "id": "PA3",
+          "name": "PA3",
+          "number": "PA3",
+          "x": -20,
+          "y": -5,
+          "side": "left",
+          "length": 5,
+          "electricalType": "bidirectional",
+          "required": false
+        },
+        {
+          "id": "PA4",
+          "name": "PA4",
+          "number": "PA4",
+          "x": -20,
+          "y": -2.5,
+          "side": "left",
+          "length": 5,
+          "electricalType": "bidirectional",
+          "required": false
+        },
+        {
+          "id": "PA5",
+          "name": "PA5",
+          "number": "PA5",
+          "x": -20,
+          "y": 0,
+          "side": "left",
+          "length": 5,
+          "electricalType": "bidirectional",
+          "required": false
+        },
+        {
+          "id": "PA6",
+          "name": "PA6",
+          "number": "PA6",
+          "x": -20,
+          "y": 2.5,
+          "side": "left",
+          "length": 5,
+          "electricalType": "bidirectional",
+          "required": false
+        },
+        {
+          "id": "PA7",
+          "name": "PA7",
+          "number": "PA7",
+          "x": -20,
+          "y": 5,
+          "side": "left",
+          "length": 5,
+          "electricalType": "bidirectional",
+          "required": false
+        },
+        {
+          "id": "PB0",
+          "name": "PB0",
+          "number": "PB0",
+          "x": -20,
+          "y": 7.5,
+          "side": "left",
+          "length": 5,
+          "electricalType": "bidirectional",
+          "required": false
+        },
+        {
+          "id": "PB1",
+          "name": "PB1",
+          "number": "PB1",
+          "x": -20,
+          "y": 10,
+          "side": "left",
+          "length": 5,
+          "electricalType": "bidirectional",
+          "required": false
+        },
+        {
+          "id": "PB10",
+          "name": "PB10",
+          "number": "PB10",
+          "x": -20,
+          "y": 12.5,
+          "side": "left",
+          "length": 5,
+          "electricalType": "bidirectional",
+          "required": false
+        },
+        {
+          "id": "PB11",
+          "name": "PB11",
+          "number": "PB11",
+          "x": -20,
+          "y": 15,
+          "side": "left",
+          "length": 5,
+          "electricalType": "bidirectional",
+          "required": false
+        },
+        {
+          "id": "R",
+          "name": "RESET",
+          "number": "R",
+          "x": -20,
+          "y": 17.5,
+          "side": "left",
+          "length": 5,
+          "electricalType": "input",
+          "required": false
+        },
+        {
+          "id": "3V3",
+          "name": "3.3V",
+          "number": "3V3",
+          "x": -20,
+          "y": 20,
+          "side": "left",
+          "length": 5,
+          "electricalType": "power_out",
+          "required": false
+        },
+        {
+          "id": "GND",
+          "name": "GND",
+          "number": "GND",
+          "x": -20,
+          "y": 22.5,
+          "side": "left",
+          "length": 5,
+          "electricalType": "power_in"
+        },
+        {
+          "id": "5V",
+          "name": "5V",
+          "number": "5V",
+          "x": 20,
+          "y": -17.5,
+          "side": "right",
+          "length": 5,
+          "electricalType": "power_in",
+          "required": false
+        },
+        {
+          "id": "PB9",
+          "name": "PB9",
+          "number": "PB9",
+          "x": 20,
+          "y": -15,
+          "side": "right",
+          "length": 5,
+          "electricalType": "bidirectional",
+          "required": false
+        },
+        {
+          "id": "PB8",
+          "name": "PB8",
+          "number": "PB8",
+          "x": 20,
+          "y": -12.5,
+          "side": "right",
+          "length": 5,
+          "electricalType": "bidirectional",
+          "required": false
+        },
+        {
+          "id": "PB7",
+          "name": "PB7",
+          "number": "PB7",
+          "x": 20,
+          "y": -10,
+          "side": "right",
+          "length": 5,
+          "electricalType": "bidirectional",
+          "required": false
+        },
+        {
+          "id": "PB6",
+          "name": "PB6",
+          "number": "PB6",
+          "x": 20,
+          "y": -7.5,
+          "side": "right",
+          "length": 5,
+          "electricalType": "bidirectional",
+          "required": false
+        },
+        {
+          "id": "PB5",
+          "name": "PB5",
+          "number": "PB5",
+          "x": 20,
+          "y": -5,
+          "side": "right",
+          "length": 5,
+          "electricalType": "bidirectional",
+          "required": false
+        },
+        {
+          "id": "PB4",
+          "name": "PB4",
+          "number": "PB4",
+          "x": 20,
+          "y": -2.5,
+          "side": "right",
+          "length": 5,
+          "electricalType": "bidirectional",
+          "required": false
+        },
+        {
+          "id": "PB3",
+          "name": "PB3",
+          "number": "PB3",
+          "x": 20,
+          "y": 0,
+          "side": "right",
+          "length": 5,
+          "electricalType": "bidirectional",
+          "required": false
+        },
+        {
+          "id": "PA15",
+          "name": "PA15",
+          "number": "PA15",
+          "x": 20,
+          "y": 2.5,
+          "side": "right",
+          "length": 5,
+          "electricalType": "bidirectional",
+          "required": false
+        },
+        {
+          "id": "PA12",
+          "name": "PA12",
+          "number": "PA12",
+          "x": 20,
+          "y": 5,
+          "side": "right",
+          "length": 5,
+          "electricalType": "bidirectional",
+          "required": false
+        },
+        {
+          "id": "PA11",
+          "name": "PA11",
+          "number": "PA11",
+          "x": 20,
+          "y": 7.5,
+          "side": "right",
+          "length": 5,
+          "electricalType": "bidirectional",
+          "required": false
+        },
+        {
+          "id": "PA10",
+          "name": "PA10",
+          "number": "PA10",
+          "x": 20,
+          "y": 10,
+          "side": "right",
+          "length": 5,
+          "electricalType": "bidirectional",
+          "required": false
+        },
+        {
+          "id": "PA9",
+          "name": "PA9",
+          "number": "PA9",
+          "x": 20,
+          "y": 12.5,
+          "side": "right",
+          "length": 5,
+          "electricalType": "bidirectional",
+          "required": false
+        },
+        {
+          "id": "PA8",
+          "name": "PA8",
+          "number": "PA8",
+          "x": 20,
+          "y": 15,
+          "side": "right",
+          "length": 5,
+          "electricalType": "bidirectional",
+          "required": false
+        },
+        {
+          "id": "PB15",
+          "name": "PB15",
+          "number": "PB15",
+          "x": 20,
+          "y": 17.5,
+          "side": "right",
+          "length": 5,
+          "electricalType": "bidirectional",
+          "required": false
+        },
+        {
+          "id": "PB14",
+          "name": "PB14",
+          "number": "PB14",
+          "x": 20,
+          "y": 20,
+          "side": "right",
+          "length": 5,
+          "electricalType": "bidirectional",
+          "required": false
+        },
+        {
+          "id": "PB13",
+          "name": "PB13",
+          "number": "PB13",
+          "x": 20,
+          "y": 22.5,
+          "side": "right",
+          "length": 5,
+          "electricalType": "bidirectional",
+          "required": false
+        },
+        {
+          "id": "PB12",
+          "name": "PB12",
+          "number": "PB12",
+          "x": 20,
+          "y": 25,
+          "side": "right",
+          "length": 5,
+          "electricalType": "bidirectional",
+          "required": false
+        }
+      ]
+    }
+  ],
+  "parameters": [],
+  "defaultValue": "Blue Pill",
+  "keywords": [
+    "stm32",
+    "blue pill",
+    "geliştirme kartı"
+  ],
+  "verification": {
+    "status": "unverified",
+    "sources": [],
+    "note": "Header labels follow the board silkscreen. Mechanical header positions of the footprint are listed separately in the footprint catalog. \"Blue Pill\" is a generic third-party board; clones differ."
+  }
+}

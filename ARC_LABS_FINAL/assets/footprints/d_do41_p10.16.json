@@ -1,0 +1,111 @@
+{
+  "id": "d_do41_p10.16",
+  "name": {
+    "tr": "Diyot DO-41 (10.16 mm)",
+    "en": "Diode DO-41 (10.16 mm)"
+  },
+  "packageName": "DO-41-P10.16",
+  "mounting": "through_hole",
+  "compatibleComponents": [
+    "diode",
+    "diode_schottky"
+  ],
+  "pads": [
+    {
+      "number": "1",
+      "type": "through_hole",
+      "shape": "rect",
+      "x": -5.08,
+      "y": 0,
+      "width": 2.2,
+      "height": 2.2,
+      "drill": {
+        "diameter": 1.2
+      }
+    },
+    {
+      "number": "2",
+      "type": "through_hole",
+      "shape": "circle",
+      "x": 5.08,
+      "y": 0,
+      "width": 2.2,
+      "height": 2.2,
+      "drill": {
+        "diameter": 1.2
+      }
+    }
+  ],
+  "graphics": [
+    {
+      "type": "polygon",
+      "layer": "silk",
+      "points": [
+        -2.6,
+        -1.35,
+        2.6,
+        -1.35,
+        2.6,
+        1.35,
+        -2.6,
+        1.35
+      ],
+      "width": 0.15
+    },
+    {
+      "type": "line",
+      "layer": "silk",
+      "x1": -3.7800000000000002,
+      "y1": 0,
+      "x2": -2.6,
+      "y2": 0,
+      "width": 0.15
+    },
+    {
+      "type": "line",
+      "layer": "silk",
+      "x1": 2.6,
+      "y1": 0,
+      "x2": 3.7800000000000002,
+      "y2": 0,
+      "width": 0.15
+    },
+    {
+      "type": "line",
+      "layer": "silk",
+      "x1": -7.18,
+      "y1": -1.2,
+      "x2": -6.379999999999999,
+      "y2": -1.2,
+      "width": 0.15
+    }
+  ],
+  "courtyard": {
+    "minX": -6.43,
+    "minY": -1.6,
+    "maxX": 6.43,
+    "maxY": 1.6
+  },
+  "origin": "centre",
+  "orientation": "Pin 1 at the left (two-pin and in-line parts) or top-left (dual row parts).",
+  "body": {
+    "shape": "cylinder_axial",
+    "width": 5.2,
+    "length": 2.7,
+    "height": 2.7
+  },
+  "verification": {
+    "status": "verified",
+    "sources": [
+      {
+        "title": "JEDEC DO-204 outline family (DO-204AH = DO-35, DO-204AL = DO-41)",
+        "url": "https://en.wikipedia.org/wiki/DO-204"
+      }
+    ],
+    "note": "RESEARCH: DO-41 lead 0.71-0.864 mm -> 1.2 mm hole; body up to 5.21 x 2.72 mm. Pad 1 = cathode."
+  },
+  "keywords": [
+    "diyot",
+    "do-41"
+  ]
+}

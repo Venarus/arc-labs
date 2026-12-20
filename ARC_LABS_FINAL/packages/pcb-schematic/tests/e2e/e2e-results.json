@@ -1,0 +1,343 @@
+{
+  "mode": "e2e",
+  "measuredAt": "2026-12-02T13:06:27.130Z",
+  "environment": {
+    "electron": "45.6.0",
+    "chrome": "156.0.8078.114",
+    "node": "24.23.0",
+    "os": "win32 10.0.19045 x64",
+    "cpu": "11th Gen Intel(R) Core(TM) i5-11400 @ 2.60GHz",
+    "logicalCores": 12,
+    "totalMemoryGb": 7.8,
+    "window": "1440x900 content area, shown outside the visible desktop, occlusion throttling disabled",
+    "gpu": [
+      {
+        "name": "Intel(R) UHD Graphics 730",
+        "vendorId": 32902,
+        "deviceId": 19595,
+        "active": true
+      },
+      {
+        "name": "Microsoft Basic Render Driver",
+        "vendorId": 5140,
+        "deviceId": 140,
+        "active": false
+      }
+    ],
+    "gpuFeatures": {
+      "canvas2d": "enabled",
+      "compositing": "enabled",
+      "rasterization": "enabled",
+      "webgl": "enabled"
+    },
+    "webglRenderer": "ANGLE (Intel, Intel(R) UHD Graphics 730 (0x00004C8B) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+  },
+  "consoleErrors": [],
+  "passed": 31,
+  "failed": 0,
+  "results": [
+    {
+      "name": "interface is Turkish by default",
+      "ok": true,
+      "ms": 2,
+      "detail": [
+        "Şematik Tasarım",
+        "PCB Tasarımı",
+        "3D PCB Görünümü",
+        "Tasarım Kontrolü",
+        "Üretim Dosyaları"
+      ]
+    },
+    {
+      "name": "engines run in a Web Worker",
+      "ok": true,
+      "ms": 1,
+      "detail": {
+        "workers": true,
+        "schemaVersion": "1.0.0"
+      }
+    },
+    {
+      "name": "schematic: place two components with the mouse",
+      "ok": true,
+      "ms": 547,
+      "detail": [
+        "R1",
+        "D1"
+      ]
+    },
+    {
+      "name": "schematic: draw a wire between two pins",
+      "ok": true,
+      "ms": 534,
+      "detail": {
+        "nets": [
+          2
+        ],
+        "wires": [
+          "pin-pin"
+        ]
+      }
+    },
+    {
+      "name": "schematic: undo and redo",
+      "ok": true,
+      "ms": 183,
+      "detail": {
+        "afterUndo": 0,
+        "afterRedo": 1
+      }
+    },
+    {
+      "name": "schematic: live ERC reports the open pins in Turkish",
+      "ok": true,
+      "ms": 1,
+      "detail": "Bağlantısız pin bulundu: R1.1."
+    },
+    {
+      "name": "schematic: rotate a selected symbol, connectivity is kept",
+      "ok": true,
+      "ms": 216,
+      "detail": {
+        "rotation": 90,
+        "nets": [
+          2
+        ]
+      }
+    },
+    {
+      "name": "schematic: delete the selected component",
+      "ok": true,
+      "ms": 78,
+      "detail": {
+        "components": 1,
+        "netPins": [
+          1
+        ],
+        "wireEnds": [
+          "free-pin"
+        ]
+      }
+    },
+    {
+      "name": "example project loads (NE555 oscillator)",
+      "ok": true,
+      "ms": 29,
+      "detail": {
+        "name": "NE555 Osilatör",
+        "components": 8,
+        "nets": 7
+      }
+    },
+    {
+      "name": "netlist panel shows the generated netlist",
+      "ok": true,
+      "ms": 93,
+      "detail": "8 bileşen · 7 ağ · 0 hariç tutulan"
+    },
+    {
+      "name": "PCB: routed example shows no unrouted connections",
+      "ok": true,
+      "ms": 1,
+      "detail": "Bağlantısız Hatlar: 0"
+    },
+    {
+      "name": "PCB: deleting the tracks brings the ratsnest back",
+      "ok": true,
+      "ms": 214,
+      "detail": "Bağlantısız Hatlar: 3"
+    },
+    {
+      "name": "PCB: manual routing between two pads with the mouse",
+      "ok": true,
+      "ms": 688,
+      "detail": {
+        "tracks": 2,
+        "text": "Bağlantısız Hatlar: 2"
+      }
+    },
+    {
+      "name": "PCB: a route that would touch another net is refused",
+      "ok": true,
+      "ms": 541,
+      "detail": {
+        "before": 2,
+        "after": 2
+      }
+    },
+    {
+      "name": "PCB: via tool adds a via on a pad",
+      "ok": true,
+      "ms": 405,
+      "detail": {
+        "vias": 1,
+        "afterUndo": 0
+      }
+    },
+    {
+      "name": "PCB: automatic routing completes the board",
+      "ok": true,
+      "ms": 95,
+      "detail": "Otomatik yönlendirme tamamlandı: 2/2 bağlantı, 19 ms.Bağlantısız Hatlar: 0Etkin katman: Üst Bakır"
+    },
+    {
+      "name": "PCB: design rule check runs in the worker and is clean",
+      "ok": true,
+      "ms": 91,
+      "detail": "Tasarım Kuralı Kontrolü0 hata · 0 uyarıTasarım kuralı ihlali bulunamadı.Tasarım kuralı kontrolünden hatasız geçmek, kart"
+    },
+    {
+      "name": "PCB: layer visibility and active layer",
+      "ok": true,
+      "ms": 375,
+      "detail": {
+        "hidden": "false",
+        "status": "Tasarım kuralı kontrolü: 0 hata, 0 uyarı, 0 bağlantısız hat.Bağlantısız Hatlar: 0Etkin katman: Alt Bakır"
+      }
+    },
+    {
+      "name": "PCB: board outline is edited through the properties panel",
+      "ok": true,
+      "ms": 314,
+      "detail": {
+        "width": 40
+      }
+    },
+    {
+      "name": "PCB: schematic change is offered as a reviewed update",
+      "ok": true,
+      "ms": 711,
+      "detail": {
+        "listedForReview": true,
+        "appliedAfterAccept": true
+      }
+    },
+    {
+      "name": "PCB: panning a heavy board moves a cached frame that equals a fresh redraw",
+      "ok": true,
+      "ms": 2514,
+      "detail": {
+        "directRedrawMs": 50.4,
+        "cacheBuilds": 1,
+        "cacheBlits": 10,
+        "differingPixelsCachedVersusFresh": 0.00071,
+        "differingPixelsAfterVersusBeforePan": 0.3678
+      }
+    },
+    {
+      "name": "3D viewer: WebGL scene of the PCB document",
+      "ok": true,
+      "ms": 1261,
+      "detail": {
+        "builds": 1,
+        "triangles": 5086,
+        "buildMs": 31.1,
+        "litFraction": 0.15659865759879096,
+        "colours": 384,
+        "drawCalls": 18,
+        "renderedTriangles": 5962,
+        "frameMs": 0.7000000029802322
+      }
+    },
+    {
+      "name": "3D viewer: follows a change of the PCB document",
+      "ok": true,
+      "ms": 145,
+      "detail": {
+        "buildsBefore": 1
+      }
+    },
+    {
+      "name": "3D viewer: view presets and projection switch",
+      "ok": true,
+      "ms": 467,
+      "detail": "Ortografik"
+    },
+    {
+      "name": "3D viewer: a quality change recreates the view and rebuilds the scene",
+      "ok": true,
+      "ms": 386,
+      "detail": {
+        "trianglesMedium": 5086,
+        "trianglesHigh": 7426
+      }
+    },
+    {
+      "name": "3D viewer: GLB test asset is loaded, scaled to millimetres and aligned with its footprint",
+      "ok": true,
+      "ms": 146,
+      "detail": {
+        "modelsLoaded": 1,
+        "footprint": "dip8",
+        "rotation": 0,
+        "modelSizeMm": [
+          6.35,
+          9.3
+        ],
+        "centreOffsetMm": 0,
+        "markerToPad1Mm": 1.643
+      }
+    },
+    {
+      "name": "design check: ERC and DRC results with navigation",
+      "ok": true,
+      "ms": 2,
+      "detail": {
+        "summary": "64 nesne denetlendi · bağlantısız hatlar: 0",
+        "erc": "Elektriksel Kural Kontrolü0 hata · 0 uyarıElektriksel kural "
+      }
+    },
+    {
+      "name": "manufacturing: export produces the file package",
+      "ok": true,
+      "ms": 94,
+      "detail": {
+        "files": [
+          "NE555_Osilator.GTL",
+          "NE555_Osilator.GBL",
+          "NE555_Osilator.GTS",
+          "NE555_Osilator.GTO",
+          "NE555_Osilator.GBS",
+          "NE555_Osilator.GBO",
+          "NE555_Osilator.GKO",
+          "NE555_Osilator-PTH.DRL",
+          "NE555_Osilator-BOM.csv",
+          "NE555_Osilator-PickPlace.csv",
+          "NE555_Osilator-report.json",
+          "NE555_Osilator-rapor.txt"
+        ],
+        "blockers": "Doğrulanmamış ayak izleri kullanılıyor: led_5mm."
+      }
+    },
+    {
+      "name": "language can be switched to English and back",
+      "ok": true,
+      "ms": 185,
+      "detail": {
+        "english": "Schematic Design",
+        "turkish": "Şematik Tasarım"
+      }
+    },
+    {
+      "name": "project is autosaved and restored after a reload",
+      "ok": true,
+      "ms": 1705,
+      "detail": {
+        "reloaded": true,
+        "name": "E2E Kayıt Testi",
+        "components": 8,
+        "tracks": 41
+      }
+    },
+    {
+      "name": "an invalid project document is rejected",
+      "ok": true,
+      "ms": 1,
+      "detail": {
+        "ok": false,
+        "issues": 1,
+        "unchanged": true
+      }
+    }
+  ]
+}

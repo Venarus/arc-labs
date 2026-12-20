@@ -1,0 +1,322 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "ntc.pas.fuse-blade-ato",
+ "typeNumber": 2383,
+ "category": "passive",
+ "classification": {
+  "contractCategory": "basic",
+  "group": {
+   "id": "fuses",
+   "names": {
+    "tr": "Sigortalar",
+    "en": "Fuses"
+   }
+  }
+ },
+ "names": {
+  "tr": "ATO / ATC standart bıçak sigorta",
+  "en": "ATO / ATC regular blade fuse"
+ },
+ "description": {
+  "tr": "ATO / ATC standart bıçak sigorta. Kılıf/yapı: renkli plastik gövde, iki bıçak uç; 19.1 × 5.1 × 18.5 mm. Başlıca değerler: Anma gerilimi 32 V (DC); Anma akımı 10 A (örnek; renk akım değerini gösterir).",
+  "en": "ATO / ATC regular blade fuse. Package: ATO. Key values: Rated voltage 32 V; Rated current 10 A."
+ },
+ "keywords": [
+  "fuse-blade-ato",
+  "ato",
+  "fuse",
+  "sigortalar"
+ ],
+ "referenceDesignatorPrefix": "F",
+ "variant": {
+  "package": "ATO"
+ },
+ "mounting": {
+  "type": "free",
+  "breadboardCompatible": false,
+  "pinPitchMm": null,
+  "rowSpacingMm": null,
+  "placement": {
+   "hosts": [
+    "bench"
+   ],
+   "snap": "none",
+   "rotationStepDeg": 90,
+   "straddlesCentreChannel": false,
+   "insertion": "downward-plugs",
+   "notesTr": null
+  }
+ },
+ "physical": {
+  "units": "mm",
+  "frame": "right-handed, +Y up, seating plane Y = 0",
+  "boundingBox": {
+   "min": [
+    -9.55,
+    0.0,
+    -2.55
+   ],
+   "max": [
+    9.55,
+    18.5,
+    2.57
+   ]
+  },
+  "size": {
+   "x": 19.1,
+   "y": 18.5,
+   "z": 5.12
+  },
+  "nominalBody": {
+   "width": 19.1,
+   "thickness": 5.1,
+   "height": 18.5
+  },
+  "dimensionSource": "nominal değerler; kaynak: ISO 8820-3 / SAE J1284",
+  "dimensionVerification": "nominal-generic"
+ },
+ "pins": [
+  {
+   "id": "p1",
+   "number": "1",
+   "name": "F1",
+   "displayName": {
+    "tr": "F1",
+    "en": "F1"
+   },
+   "electricalType": "passive",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_000_1",
+     "position": [
+      -4.75,
+      0.0,
+      0.0
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "solder-lug",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p2",
+   "number": "2",
+   "name": "F2",
+   "displayName": {
+    "tr": "F2",
+    "en": "F2"
+   },
+   "electricalType": "passive",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_001_2",
+     "position": [
+      4.75,
+      0.0,
+      0.0
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "solder-lug",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [],
+      "lengthMm": null
+     }
+    }
+   ]
+  }
+ ],
+ "internalConnections": [],
+ "electrical": {
+  "parameters": [
+   {
+    "id": "v_rated",
+    "name": {
+     "tr": "Anma gerilimi",
+     "en": "Rated voltage"
+    },
+    "unit": "V",
+    "unitSymbol": "V",
+    "valueType": "number",
+    "default": 32.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": "DC"
+   },
+   {
+    "id": "i_rated",
+    "name": {
+     "tr": "Anma akımı",
+     "en": "Rated current"
+    },
+    "unit": "A",
+    "unitSymbol": "A",
+    "valueType": "number",
+    "default": 10.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": "örnek; renk akım değerini gösterir"
+   }
+  ],
+  "simulation": {
+   "modelRef": null,
+   "deviceHint": "fuse",
+   "status": "not-available"
+  }
+ },
+ "schematic": {
+  "symbolRef": "fuse",
+  "status": "available"
+ },
+ "pcb": {
+  "footprintRef": "pinheader_1x02",
+  "kicadEquivalent": null,
+  "packageName": "ATO",
+  "footprintVerified": false,
+  "status": "available"
+ },
+ "assets": {
+  "model": "models/ntc.pas.fuse-blade-ato.glb",
+  "thumbnail": "thumbnails/ntc.pas.fuse-blade-ato.webp",
+  "metadata": "metadata/ntc.pas.fuse-blade-ato.json",
+  "blendSource": ""
+ },
+ "materials": [
+  "plastic_red",
+  "pin_tin",
+  "marking"
+ ],
+ "dynamicMaterials": [],
+ "interactiveParts": [],
+ "attachPoints": [],
+ "extensions": {
+  "source": {
+   "package": "notreda-labs-yeni-bilesenler-0.1.0-20261203",
+   "libraryVersion": "0.1.0",
+   "category": "passive",
+   "subcategory": "fuse",
+   "family": "FUSE-BLADE-ATO",
+   "geometryId": "g61b4acdf9eaf9805",
+   "template": "assembly",
+   "technicalVerification": "pending_review"
+  },
+  "marking": [
+   "10"
+  ]
+ },
+ "modelStats": {
+  "triangles": 54,
+  "vertices": 92,
+  "meshes": 1,
+  "nodes": 3,
+  "instancedNodes": 0,
+  "materials": 3,
+  "textures": 0,
+  "glbBytes": 5752,
+  "generationSeconds": 0,
+  "exportSeconds": 0,
+  "thumbnailSeconds": 0,
+  "usesGpuInstancing": false,
+  "glbDrawCalls": 3
+ },
+ "capabilities": {
+  "visualModel": "available",
+  "physicalMetadata": "validated",
+  "electricalPins": "requires-validation",
+  "simulationModel": "not-applicable",
+  "schematicSymbol": "available",
+  "pcbFootprint": "available"
+ },
+ "validation": {
+  "status": "validated",
+  "pinMappingSource": "requires-validation",
+  "checks": {
+   "sourceGeometryValidation": {
+    "ok": true,
+    "detail": "automatic geometry validation of the source package"
+   },
+   "anchorPositions": {
+    "ok": true,
+    "detail": "every pin anchor of the GLB within 0.02 mm of the metadata position"
+   },
+   "glbContainer": {
+    "ok": true
+   },
+   "noTextures": {
+    "ok": true
+   }
+  },
+  "validatedAt": "2026-12-02T23:40:46Z",
+  "validatorVersion": "import_expansion 1.0.0"
+ },
+ "notes": {
+  "tr": [
+   "Teknik veriler (pin adları, anma değerleri, ölçüler) atıf yapılan belgelere dayanılarak derlenmiştir; üretici belgesiyle karşılaştırılarak doğrulanmamıştır."
+  ]
+ },
+ "references": [
+  {
+   "title": "ATO blade fuse series data sheet",
+   "publisher": "Littelfuse",
+   "url": null,
+   "document": null,
+   "usedFor": [
+    "pinout",
+    "ratings",
+    "package"
+   ],
+   "verification": "engineering-knowledge",
+   "accessed": "",
+   "redistributed": false
+  },
+  {
+   "title": "Road vehicles - fuse-links",
+   "publisher": "ISO",
+   "url": null,
+   "document": "ISO 8820-3",
+   "usedFor": [
+    "package"
+   ],
+   "verification": "engineering-knowledge",
+   "accessed": "",
+   "redistributed": false
+  }
+ ],
+ "provenance": {
+  "geometry": "Bu proje için üretilmiş özgün parametrik model (şablon: assembly)",
+  "data": "Belirtilen üretici belgeleri ve standartlardan yapay zekâ destekli derleme",
+  "authoring": "ai_assisted",
+  "generator": "notreda_gen",
+  "sourcePackage": "notreda-labs-yeni-bilesenler-0.1.0-20261203",
+  "license": {
+   "model_3d": "Özgün geometri; üçüncü taraf CAD verisi kullanılmamıştır. Hak sahibi: proje sahibi.",
+   "metadata": "Olgusal teknik veriler; atıf yapılan belgeler yayıncılarına aittir.",
+   "generator": "GPL-3.0-or-later (Blender bpy betikleri)",
+   "trademarks": "Üretici adları ve parça numaraları yalnızca tanımlama amacıyla kullanılır."
+  },
+  "thirdPartyAssets": []
+ }
+}

@@ -1,0 +1,77 @@
+{
+  "id": "pir_hc_sr501",
+  "componentDefinitionId": "pir_hc_sr501",
+  "name": {
+    "tr": "HC-SR501 PIR Hareket Sensörü",
+    "en": "HC-SR501 PIR Motion Sensor"
+  },
+  "category": "sensor",
+  "referencePrefix": "U",
+  "units": [
+    {
+      "name": "",
+      "graphics": [
+        {
+          "type": "rect",
+          "x": -5,
+          "y": -5,
+          "width": 10,
+          "height": 10,
+          "fill": "body"
+        },
+        {
+          "type": "text",
+          "x": 0,
+          "y": 0,
+          "text": "PIR",
+          "size": 1.8,
+          "anchor": "middle"
+        }
+      ],
+      "pins": [
+        {
+          "id": "OUT",
+          "name": "OUT",
+          "number": "2",
+          "x": 10,
+          "y": 0,
+          "side": "right",
+          "length": 5,
+          "electricalType": "output"
+        },
+        {
+          "id": "VCC",
+          "name": "VCC",
+          "number": "1",
+          "x": 0,
+          "y": -10,
+          "side": "up",
+          "length": 5,
+          "electricalType": "power_in"
+        },
+        {
+          "id": "GND",
+          "name": "GND",
+          "number": "3",
+          "x": 0,
+          "y": 10,
+          "side": "down",
+          "length": 5,
+          "electricalType": "power_in"
+        }
+      ]
+    }
+  ],
+  "parameters": [],
+  "defaultValue": "HC-SR501",
+  "keywords": [
+    "pir",
+    "hareket",
+    "sensör"
+  ],
+  "verification": {
+    "status": "unverified",
+    "sources": [],
+    "note": "Header order VCC / OUT / GND; some modules are mirrored. Check the silkscreen under the lens."
+  }
+}

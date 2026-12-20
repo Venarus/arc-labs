@@ -1,0 +1,347 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "ntc.dsc.1n4148wt.sod-523",
+ "typeNumber": 1776,
+ "category": "discrete",
+ "classification": {
+  "contractCategory": "diodes",
+  "group": {
+   "id": "signal-diodes",
+   "names": {
+    "tr": "Sinyal Diyotları",
+    "en": "Signal Diodes"
+   }
+  }
+ },
+ "names": {
+  "tr": "1N4148WT hızlı anahtarlama diyodu (SOD-523)",
+  "en": "1N4148WT fast switching diode (SOD-523)"
+ },
+ "description": {
+  "tr": "1N4148WT hızlı anahtarlama diyodu (SOD-523). Kılıf/yapı: SOD-523 yüzey montaj diyot kılıfı, katot bantlı. Başlıca değerler: Tekrarlı tepe ters gerilim VRRM 100 V; Ortalama ileri akım IF(AV) 150 mA; Ters toparlanma süresi trr 4 ns.",
+  "en": "1N4148WT fast switching diode (SOD-523). Package: SOD-523. Key values: Repetitive peak reverse voltage VRRM 100 V; Average forward current IF(AV) 150 mA; Reverse recovery time trr 4 ns."
+ },
+ "keywords": [
+  "1n4148wt",
+  "sod-523",
+  "signal diode",
+  "sinyal diyotları"
+ ],
+ "referenceDesignatorPrefix": "D",
+ "variant": {
+  "package": "SOD-523",
+  "partNumber": "1N4148WT"
+ },
+ "mounting": {
+  "type": "smd",
+  "breadboardCompatible": false,
+  "pinPitchMm": null,
+  "rowSpacingMm": null,
+  "placement": {
+   "hosts": [
+    "pcb"
+   ],
+   "snap": "none",
+   "rotationStepDeg": 90,
+   "straddlesCentreChannel": false,
+   "insertion": "downward-plugs",
+   "notesTr": null
+  }
+ },
+ "physical": {
+  "units": "mm",
+  "frame": "right-handed, +Y up, seating plane Y = 0",
+  "boundingBox": {
+   "min": [
+    -0.81,
+    0.0,
+    -0.4
+   ],
+   "max": [
+    0.81,
+    0.67,
+    0.4
+   ]
+  },
+  "size": {
+   "x": 1.62,
+   "y": 0.67,
+   "z": 0.8
+  },
+  "nominalBody": {
+   "length": 1.2,
+   "width": 0.8,
+   "height": 0.6
+  },
+  "dimensionSource": "nominal değerler; kaynak: JEDEC SOD-523 (SC-79)",
+  "dimensionVerification": "nominal-generic"
+ },
+ "pins": [
+  {
+   "id": "p1",
+   "number": "1",
+   "name": "K",
+   "displayName": {
+    "tr": "K",
+    "en": "K"
+   },
+   "electricalType": "passive",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_000_1",
+     "position": [
+      -0.568,
+      0.0,
+      0.0
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "smd-pad",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [
+       0.474,
+       0.3
+      ],
+      "lengthMm": null
+     }
+    }
+   ],
+   "noteTr": "Katot",
+   "polarity": "cathode"
+  },
+  {
+   "id": "p2",
+   "number": "2",
+   "name": "A",
+   "displayName": {
+    "tr": "A",
+    "en": "A"
+   },
+   "electricalType": "passive",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_001_2",
+     "position": [
+      0.568,
+      0.0,
+      0.0
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "smd-pad",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [
+       0.474,
+       0.3
+      ],
+      "lengthMm": null
+     }
+    }
+   ],
+   "noteTr": "Anot",
+   "polarity": "anode"
+  }
+ ],
+ "internalConnections": [],
+ "electrical": {
+  "parameters": [
+   {
+    "id": "vrrm",
+    "name": {
+     "tr": "Tekrarlı tepe ters gerilim VRRM",
+     "en": "Repetitive peak reverse voltage VRRM"
+    },
+    "unit": "V",
+    "unitSymbol": "V",
+    "valueType": "number",
+    "default": 100.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": null
+   },
+   {
+    "id": "if_avg",
+    "name": {
+     "tr": "Ortalama ileri akım IF(AV)",
+     "en": "Average forward current IF(AV)"
+    },
+    "unit": "A",
+    "unitSymbol": "A",
+    "valueType": "number",
+    "default": 0.15,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": null
+   },
+   {
+    "id": "trr",
+    "name": {
+     "tr": "Ters toparlanma süresi trr",
+     "en": "Reverse recovery time trr"
+    },
+    "unit": "s",
+    "unitSymbol": "s",
+    "valueType": "number",
+    "default": 4e-09,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "rating",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": null
+   }
+  ],
+  "simulation": {
+   "modelRef": null,
+   "deviceHint": "diode",
+   "status": "not-available"
+  }
+ },
+ "schematic": {
+  "symbolRef": "diode",
+  "status": "available"
+ },
+ "pcb": {
+  "footprintRef": "ntc.fp.sod-523.75c81d2f",
+  "kicadEquivalent": null,
+  "packageName": "SOD-523",
+  "footprintVerified": false,
+  "status": "available"
+ },
+ "assets": {
+  "model": "models/ntc.dsc.1n4148wt.sod-523.glb",
+  "thumbnail": "thumbnails/ntc.dsc.1n4148wt.sod-523.webp",
+  "metadata": "metadata/ntc.dsc.1n4148wt.sod-523.json",
+  "blendSource": ""
+ },
+ "materials": [
+  "epoxy_black",
+  "pin_tin",
+  "marking"
+ ],
+ "dynamicMaterials": [],
+ "interactiveParts": [],
+ "attachPoints": [],
+ "extensions": {
+  "source": {
+   "package": "notreda-labs-yeni-bilesenler-0.1.0-20261203",
+   "libraryVersion": "0.1.0",
+   "category": "discrete",
+   "subcategory": "signal_diode",
+   "family": "1N4148WT",
+   "geometryId": "gbc7a6a2110585dc3",
+   "template": "molded2",
+   "technicalVerification": "pending_review"
+  },
+  "polarity": {
+   "polarized": true,
+   "cathode_pin": "1",
+   "anode_pin": "2",
+   "marking": "Bant katot ucunu gösterir"
+  },
+  "marking": [
+   "T4"
+  ]
+ },
+ "modelStats": {
+  "triangles": 46,
+  "vertices": 92,
+  "meshes": 1,
+  "nodes": 3,
+  "instancedNodes": 0,
+  "materials": 3,
+  "textures": 0,
+  "glbBytes": 5728,
+  "generationSeconds": 0,
+  "exportSeconds": 0,
+  "thumbnailSeconds": 0,
+  "usesGpuInstancing": false,
+  "glbDrawCalls": 3
+ },
+ "capabilities": {
+  "visualModel": "available",
+  "physicalMetadata": "validated",
+  "electricalPins": "requires-validation",
+  "simulationModel": "not-applicable",
+  "schematicSymbol": "available",
+  "pcbFootprint": "available"
+ },
+ "validation": {
+  "status": "validated",
+  "pinMappingSource": "requires-validation",
+  "checks": {
+   "sourceGeometryValidation": {
+    "ok": true,
+    "detail": "automatic geometry validation of the source package"
+   },
+   "anchorPositions": {
+    "ok": true,
+    "detail": "every pin anchor of the GLB within 0.02 mm of the metadata position"
+   },
+   "glbContainer": {
+    "ok": true
+   },
+   "noTextures": {
+    "ok": true
+   }
+  },
+  "validatedAt": "2026-12-02T23:44:04Z",
+  "validatorVersion": "import_expansion 1.0.0"
+ },
+ "notes": {
+  "tr": [
+   "Şablonda işaretleme alanı yok; işaret yalnızca üst veride tutulur.",
+   "Bant katot ucunu gösterir",
+   "Teknik veriler (pin adları, anma değerleri, ölçüler) atıf yapılan belgelere dayanılarak derlenmiştir; üretici belgesiyle karşılaştırılarak doğrulanmamıştır."
+  ]
+ },
+ "references": [
+  {
+   "title": "1N4148WT data sheet",
+   "publisher": "Diodes Incorporated",
+   "url": null,
+   "document": null,
+   "usedFor": [
+    "pinout",
+    "ratings",
+    "package"
+   ],
+   "verification": "engineering-knowledge",
+   "accessed": "",
+   "redistributed": false
+  }
+ ],
+ "provenance": {
+  "geometry": "Bu proje için üretilmiş özgün parametrik model (şablon: molded2)",
+  "data": "Belirtilen üretici belgeleri ve standartlardan yapay zekâ destekli derleme",
+  "authoring": "ai_assisted",
+  "generator": "notreda_gen",
+  "sourcePackage": "notreda-labs-yeni-bilesenler-0.1.0-20261203",
+  "license": {
+   "model_3d": "Özgün geometri; üçüncü taraf CAD verisi kullanılmamıştır. Hak sahibi: proje sahibi.",
+   "metadata": "Olgusal teknik veriler; atıf yapılan belgeler yayıncılarına aittir.",
+   "generator": "GPL-3.0-or-later (Blender bpy betikleri)",
+   "trademarks": "Üretici adları ve parça numaraları yalnızca tanımlama amacıyla kullanılır."
+  },
+  "thirdPartyAssets": []
+ }
+}

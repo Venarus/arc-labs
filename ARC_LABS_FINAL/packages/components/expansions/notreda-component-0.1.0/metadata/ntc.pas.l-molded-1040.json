@@ -1,0 +1,352 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "ntc.pas.l-molded-1040",
+ "typeNumber": 2412,
+ "category": "passive",
+ "classification": {
+  "contractCategory": "basic",
+  "group": {
+   "id": "inductors",
+   "names": {
+    "tr": "Bobinler",
+    "en": "Inductors"
+   }
+  }
+ },
+ "names": {
+  "tr": "Kalıplı (alaşım tozlu) yüksek akım güç endüktörü, 1040",
+  "en": "Moulded (alloy-powder) high-current power inductor, 1040"
+ },
+ "description": {
+  "tr": "Kalıplı (alaşım tozlu) yüksek akım güç endüktörü, 1040. Kılıf/yapı: kalıplı gövde, 2 ped; 11.5 × 10.0 × 4.0 mm. Başlıca değerler: Endüktans aralığı (en az) 0,1 µH; Endüktans aralığı (en çok) 100 µH; Tolerans 20 %.",
+  "en": "Moulded (alloy-powder) high-current power inductor, 1040. Package: 1040. Key values: Inductance range (min) 0,1 µH; Inductance range (max) 100 µH; Tolerance 20 %."
+ },
+ "keywords": [
+  "l-molded-1040",
+  "1040",
+  "inductor",
+  "bobinler"
+ ],
+ "referenceDesignatorPrefix": "L",
+ "variant": {
+  "package": "1040"
+ },
+ "mounting": {
+  "type": "smd",
+  "breadboardCompatible": false,
+  "pinPitchMm": null,
+  "rowSpacingMm": null,
+  "placement": {
+   "hosts": [
+    "pcb"
+   ],
+   "snap": "none",
+   "rotationStepDeg": 90,
+   "straddlesCentreChannel": false,
+   "insertion": "downward-plugs",
+   "notesTr": null
+  }
+ },
+ "physical": {
+  "units": "mm",
+  "frame": "right-handed, +Y up, seating plane Y = 0",
+  "boundingBox": {
+   "min": [
+    -5.75,
+    0.0,
+    -5.0
+   ],
+   "max": [
+    5.75,
+    4.04,
+    5.0
+   ]
+  },
+  "size": {
+   "x": 11.5,
+   "y": 4.04,
+   "z": 10.0
+  },
+  "nominalBody": {
+   "length": 11.5,
+   "width": 10.0,
+   "height": 4.0
+  },
+  "dimensionSource": "nominal değerler; kaynak: üretici gövde boyutu",
+  "dimensionVerification": "nominal-generic"
+ },
+ "pins": [
+  {
+   "id": "p1",
+   "number": "1",
+   "name": "1",
+   "displayName": {
+    "tr": "1",
+    "en": "1"
+   },
+   "electricalType": "passive",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_000_1",
+     "position": [
+      -4.485,
+      0.0,
+      0.0
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "smd-pad",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [
+       5.0,
+       2.53
+      ],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p2",
+   "number": "2",
+   "name": "2",
+   "displayName": {
+    "tr": "2",
+    "en": "2"
+   },
+   "electricalType": "passive",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_001_2",
+     "position": [
+      4.485,
+      0.0,
+      0.0
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "smd-pad",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [
+       5.0,
+       2.53
+      ],
+      "lengthMm": null
+     }
+    }
+   ]
+  }
+ ],
+ "internalConnections": [],
+ "electrical": {
+  "parameters": [
+   {
+    "id": "inductance",
+    "name": {
+     "tr": "Endüktans",
+     "en": "Inductance"
+    },
+    "unit": "H",
+    "unitSymbol": "H",
+    "valueType": "number",
+    "default": 0.0001,
+    "min": 1e-07,
+    "max": 0.0001,
+    "options": null,
+    "kind": "configurable",
+    "source": "generic-default",
+    "editable": true,
+    "noteTr": "Tasarımda seçilen değer: şematikte ve malzeme listesinde yazılır."
+   },
+   {
+    "id": "l_range_min",
+    "name": {
+     "tr": "Endüktans aralığı (en az)",
+     "en": "Inductance range (min)"
+    },
+    "unit": "H",
+    "unitSymbol": "H",
+    "valueType": "number",
+    "default": 1e-07,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": null
+   },
+   {
+    "id": "l_range_max",
+    "name": {
+     "tr": "Endüktans aralığı (en çok)",
+     "en": "Inductance range (max)"
+    },
+    "unit": "H",
+    "unitSymbol": "H",
+    "valueType": "number",
+    "default": 0.0001,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": null
+   },
+   {
+    "id": "tolerance",
+    "name": {
+     "tr": "Tolerans",
+     "en": "Tolerance"
+    },
+    "unit": "%",
+    "unitSymbol": "%",
+    "valueType": "number",
+    "default": 20.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": null
+   }
+  ],
+  "simulation": {
+   "modelRef": null,
+   "deviceHint": "inductor",
+   "status": "not-available"
+  }
+ },
+ "schematic": {
+  "symbolRef": "inductor",
+  "status": "available"
+ },
+ "pcb": {
+  "footprintRef": "ntc.fp.1040.d6b0ec1f",
+  "kicadEquivalent": null,
+  "packageName": "1040",
+  "footprintVerified": false,
+  "status": "available"
+ },
+ "assets": {
+  "model": "models/ntc.pas.l-molded-1040.glb",
+  "thumbnail": "thumbnails/ntc.pas.l-molded-1040.webp",
+  "metadata": "metadata/ntc.pas.l-molded-1040.json",
+  "blendSource": ""
+ },
+ "materials": [
+  "ferrite_grey",
+  "pin_tin",
+  "marking_dark"
+ ],
+ "dynamicMaterials": [],
+ "interactiveParts": [],
+ "attachPoints": [],
+ "extensions": {
+  "source": {
+   "package": "notreda-labs-yeni-bilesenler-0.1.0-20261203",
+   "libraryVersion": "0.1.0",
+   "category": "passive",
+   "subcategory": "inductor",
+   "family": "L-MOLDED-1040",
+   "geometryId": "g3d1af3cda407f9c9",
+   "template": "padbox",
+   "technicalVerification": "pending_review"
+  },
+  "marking": [
+   "4R7"
+  ]
+ },
+ "modelStats": {
+  "triangles": 79,
+  "vertices": 117,
+  "meshes": 1,
+  "nodes": 3,
+  "instancedNodes": 0,
+  "materials": 3,
+  "textures": 0,
+  "glbBytes": 6532,
+  "generationSeconds": 0,
+  "exportSeconds": 0,
+  "thumbnailSeconds": 0,
+  "usesGpuInstancing": false,
+  "glbDrawCalls": 3
+ },
+ "capabilities": {
+  "visualModel": "available",
+  "physicalMetadata": "validated",
+  "electricalPins": "requires-validation",
+  "simulationModel": "not-applicable",
+  "schematicSymbol": "available",
+  "pcbFootprint": "available"
+ },
+ "validation": {
+  "status": "validated",
+  "pinMappingSource": "requires-validation",
+  "checks": {
+   "sourceGeometryValidation": {
+    "ok": true,
+    "detail": "automatic geometry validation of the source package"
+   },
+   "anchorPositions": {
+    "ok": true,
+    "detail": "every pin anchor of the GLB within 0.02 mm of the metadata position"
+   },
+   "glbContainer": {
+    "ok": true
+   },
+   "noTextures": {
+    "ok": true
+   }
+  },
+  "validatedAt": "2026-12-02T23:39:08Z",
+  "validatorVersion": "import_expansion 1.0.0"
+ },
+ "notes": {
+  "tr": [
+   "Teknik veriler (pin adları, anma değerleri, ölçüler) atıf yapılan belgelere dayanılarak derlenmiştir; üretici belgesiyle karşılaştırılarak doğrulanmamıştır."
+  ]
+ },
+ "references": [
+  {
+   "title": "Endüktör seri veri sayfaları",
+   "publisher": "çok kaynaklı (ör. Sumida, Bourns, Würth, TDK, Murata)",
+   "url": null,
+   "document": null,
+   "usedFor": [
+    "pinout",
+    "ratings",
+    "package"
+   ],
+   "verification": "engineering-knowledge",
+   "accessed": "",
+   "redistributed": false
+  }
+ ],
+ "provenance": {
+  "geometry": "Bu proje için üretilmiş özgün parametrik model (şablon: padbox)",
+  "data": "Belirtilen üretici belgeleri ve standartlardan yapay zekâ destekli derleme",
+  "authoring": "ai_assisted",
+  "generator": "notreda_gen",
+  "sourcePackage": "notreda-labs-yeni-bilesenler-0.1.0-20261203",
+  "license": {
+   "model_3d": "Özgün geometri; üçüncü taraf CAD verisi kullanılmamıştır. Hak sahibi: proje sahibi.",
+   "metadata": "Olgusal teknik veriler; atıf yapılan belgeler yayıncılarına aittir.",
+   "generator": "GPL-3.0-or-later (Blender bpy betikleri)",
+   "trademarks": "Üretici adları ve parça numaraları yalnızca tanımlama amacıyla kullanılır."
+  },
+  "thirdPartyAssets": []
+ }
+}

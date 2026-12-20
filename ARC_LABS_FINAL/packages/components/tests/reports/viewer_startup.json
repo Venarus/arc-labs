@@ -1,0 +1,28 @@
+{
+ "test": "standalone viewer startup",
+ "checks": {
+  "indexServed": true,
+  "catalogServed": true,
+  "modelServed": true,
+  "metadataServed": true,
+  "filesOutsideLibraryBlocked": true,
+  "screenshot:viewer_3d_arduino_uno.png": true,
+  "screenshot:viewer_metadata_fallback.png": true
+ },
+ "screenshots": [
+  {
+   "file": "docs/images/viewer_3d_arduino_uno.png",
+   "url": "?id=board-arduino-uno-r3",
+   "bytes": 221941
+  },
+  {
+   "file": "docs/images/viewer_metadata_fallback.png",
+   "url": "?id=sensor-dht11&nogl=1",
+   "bytes": 186052
+  }
+ ],
+ "executedAt": "2026-12-02T13:30:08Z",
+ "browser": "chrome.exe",
+ "rendering": "headless browser; software WebGL (SwiftShader) allowed",
+ "passed": true
+}

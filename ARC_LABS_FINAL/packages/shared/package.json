@@ -1,0 +1,37 @@
+{
+  "name": "@notreda/shared",
+  "version": "1.0.0",
+  "description": "Arc Labs - yetkili paylaşılan veri sözleşmesi: TypeScript tipleri, JSON şemaları, sürüm ve ölçü sabitleri.",
+  "private": true,
+  "license": "UNLICENSED",
+  "author": "NOTREDA Labs",
+  "type": "module",
+  "sideEffects": false,
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./contracts/*": "./contracts/*",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "contracts",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=22.18.0"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.json",
+    "contracts:generate": "node scripts/generate-contracts.mjs",
+    "contracts:check": "node scripts/generate-contracts.mjs --check"
+  },
+  "devDependencies": {
+    "typescript": "7.0.2"
+  }
+}

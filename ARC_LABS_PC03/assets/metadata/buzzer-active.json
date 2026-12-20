@@ -1,0 +1,393 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "buzzer-active",
+ "typeNumber": 80,
+ "category": "output",
+ "names": {
+  "tr": "Aktif Buzzer (5 V)",
+  "en": "Active Buzzer (5 V)"
+ },
+ "description": {
+  "tr": "Dahili osilatörlü elektromanyetik buzzer; doğru gerilim uygulandığında sabit tonda öter. Çap 12 mm, yükseklik 9,5 mm, bacak aralığı 7,6 mm; '+' işareti artı ucu gösterir."
+ },
+ "keywords": [
+  "buzzer",
+  "aktif",
+  "ses",
+  "bip",
+  "alarm"
+ ],
+ "referenceDesignatorPrefix": "BZ",
+ "variant": {
+  "manufacturer": "generic",
+  "partNumber": "TMB12A05",
+  "package": "Buzzer D12mm H9.5mm P7.6mm"
+ },
+ "mounting": {
+  "type": "tht",
+  "breadboardCompatible": true,
+  "pinPitchMm": 7.62,
+  "rowSpacingMm": null,
+  "placement": {
+   "hosts": [
+    "breadboard",
+    "pcb"
+   ],
+   "snap": "breadboard-grid",
+   "rotationStepDeg": 90,
+   "straddlesCentreChannel": false,
+   "notesTr": "Kutupludur; '+' işaretli bacak artıya bağlanır."
+  }
+ },
+ "physical": {
+  "units": "mm",
+  "frame": "right-handed, +Y up, seating plane Y = 0",
+  "boundingBox": {
+   "min": [
+    -6.0,
+    -5.0,
+    -6.0
+   ],
+   "max": [
+    6.0,
+    9.57,
+    6.0
+   ]
+  },
+  "size": {
+   "x": 12.0,
+   "y": 14.57,
+   "z": 12.0
+  },
+  "nominalBody": {
+   "diameter": 12.0,
+   "height": 9.5,
+   "leadPitch": 7.6
+  },
+  "dimensionSource": "manufacturer-datasheet",
+  "dimensionVerification": "engineering-knowledge"
+ },
+ "pins": [
+  {
+   "id": "pos",
+   "number": "+",
+   "name": "+",
+   "electricalType": "passive",
+   "displayName": {
+    "tr": "Artı (+)",
+    "en": "Positive (+)"
+   },
+   "polarity": "positive",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "CP__pos__main",
+     "position": [
+      -3.8,
+      0.0,
+      0.0
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "tht-lead",
+     "contact": {
+      "shape": "round",
+      "sizeMm": [
+       0.6
+      ],
+      "lengthMm": 5.0
+     }
+    }
+   ]
+  },
+  {
+   "id": "neg",
+   "number": "-",
+   "name": "-",
+   "electricalType": "passive",
+   "displayName": {
+    "tr": "Eksi (−)",
+    "en": "Negative (−)"
+   },
+   "polarity": "negative",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "CP__neg__main",
+     "position": [
+      3.8,
+      0.0,
+      0.0
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "tht-lead",
+     "contact": {
+      "shape": "round",
+      "sizeMm": [
+       0.6
+      ],
+      "lengthMm": 5.0
+     }
+    }
+   ]
+  }
+ ],
+ "internalConnections": [],
+ "electrical": {
+  "parameters": [
+   {
+    "id": "supplyVoltage",
+    "name": {
+     "tr": "Uygulanan gerilim",
+     "en": "Applied voltage"
+    },
+    "unit": "V",
+    "unitSymbol": "V",
+    "valueType": "number",
+    "default": 5.0,
+    "min": 0.0,
+    "max": 8.0,
+    "options": null,
+    "kind": "configurable",
+    "source": "generic-default",
+    "editable": true,
+    "noteTr": null
+   },
+   {
+    "id": "ratedVoltageMin",
+    "name": {
+     "tr": "Çalışma gerilimi (en az)",
+     "en": "Operating voltage (minimum)"
+    },
+    "unit": "V",
+    "unitSymbol": "V",
+    "valueType": "number",
+    "default": 4.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "rating",
+    "source": "generic-default",
+    "editable": false,
+    "noteTr": null
+   },
+   {
+    "id": "ratedVoltageMax",
+    "name": {
+     "tr": "Çalışma gerilimi (en çok)",
+     "en": "Operating voltage (maximum)"
+    },
+    "unit": "V",
+    "unitSymbol": "V",
+    "valueType": "number",
+    "default": 8.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "rating",
+    "source": "generic-default",
+    "editable": false,
+    "noteTr": null
+   },
+   {
+    "id": "toneFrequency",
+    "name": {
+     "tr": "Ton frekansı",
+     "en": "Tone frequency"
+    },
+    "unit": "Hz",
+    "unitSymbol": "Hz",
+    "valueType": "number",
+    "default": 2300.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "generic-default",
+    "editable": false,
+    "noteTr": null
+   },
+   {
+    "id": "supplyCurrent",
+    "name": {
+     "tr": "Çekilen akım (en çok)",
+     "en": "Supply current (maximum)"
+    },
+    "unit": "A",
+    "unitSymbol": "A",
+    "valueType": "number",
+    "default": 0.03,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "generic-default",
+    "editable": false,
+    "noteTr": null
+   }
+  ],
+  "simulation": {
+   "modelRef": "notreda.sim.buzzer-active",
+   "deviceHint": null,
+   "status": "reference-only"
+  }
+ },
+ "schematic": {
+  "symbolRef": "notreda.sym.buzzer",
+  "status": "reference-only"
+ },
+ "pcb": {
+  "footprintRef": "notreda.fp.MagneticBuzzer_ProSignal_ABT-410-RC",
+  "kicadEquivalent": "Buzzer_Beeper:MagneticBuzzer_ProSignal_ABT-410-RC",
+  "packageName": "Buzzer D12mm H9.5mm P7.6mm",
+  "footprintVerified": false,
+  "status": "reference-only"
+ },
+ "assets": {
+  "model": "assets/models/buzzer-active.glb",
+  "thumbnail": "assets/thumbnails/buzzer-active.png",
+  "metadata": "assets/metadata/buzzer-active.json",
+  "blendSource": "blender/source/buzzer-active.blend"
+ },
+ "materials": [
+  "NL_ink_white",
+  "NL_metal_tin",
+  "NL_plastic_black"
+ ],
+ "dynamicMaterials": [],
+ "interactiveParts": [],
+ "attachPoints": [],
+ "extensions": {},
+ "modelStats": {
+  "triangles": 290,
+  "vertices": 302,
+  "meshes": 1,
+  "nodes": 4,
+  "instancedNodes": 0,
+  "materials": 3,
+  "textures": 0,
+  "glbBytes": 12276,
+  "generationSeconds": 0.1154,
+  "exportSeconds": 0.0254,
+  "thumbnailSeconds": 2.1714,
+  "usesGpuInstancing": false,
+  "glbVertices": 302,
+  "glbDrawCalls": 3,
+  "worstAnchorDistanceMm": 0.05
+ },
+ "capabilities": {
+  "visualModel": "available",
+  "physicalMetadata": "validated",
+  "electricalPins": "validated",
+  "simulationModel": "reference-only",
+  "schematicSymbol": "reference-only",
+  "pcbFootprint": "reference-only"
+ },
+ "validation": {
+  "status": "validated",
+  "pinMappingSource": "by-construction",
+  "checks": {
+   "requiredFields": {
+    "ok": true
+   },
+   "schemaVersion": {
+    "ok": true
+   },
+   "assetPathsPortable": {
+    "ok": true
+   },
+   "assetFilesExist": {
+    "ok": true
+   },
+   "thumbnail": {
+    "ok": true
+   },
+   "thumbnailMetadataFree": {
+    "ok": true
+   },
+   "blendSource": {
+    "ok": true
+   },
+   "pinDefinitions": {
+    "ok": true
+   },
+   "internalConnections": {
+    "ok": true
+   },
+   "electricalParameters": {
+    "ok": true
+   },
+   "materialsKnown": {
+    "ok": true
+   },
+   "glbContainer": {
+    "ok": true
+   },
+   "rootNode": {
+    "ok": true,
+    "detail": "scene roots: ['NL_ROOT__buzzer-active']"
+   },
+   "noTextures": {
+    "ok": true
+   },
+   "materialsMatch": {
+    "ok": true
+   },
+   "triangleCount": {
+    "ok": true
+   },
+   "unitScaleMetres": {
+    "ok": true,
+    "detail": "largest dimension 14.570 mm"
+   },
+   "boundingBox": {
+    "ok": true
+   },
+   "anchorPositions": {
+    "ok": true
+   },
+   "interactiveAndAttachNodes": {
+    "ok": true
+   },
+   "anchorGeometry": {
+    "ok": true
+   }
+  },
+  "validatedAt": "2026-12-02T13:18:40Z",
+  "validatorVersion": "1.0.0"
+ },
+ "notes": {
+  "tr": []
+ },
+ "references": [
+  {
+   "title": "TMB12A05 active magnetic buzzer specification",
+   "publisher": "generic",
+   "url": null,
+   "document": null,
+   "usedFor": [
+    "dimensions",
+    "ratings"
+   ],
+   "verification": "engineering-knowledge",
+   "accessed": "2026-12-02",
+   "redistributed": false
+  }
+ ],
+ "provenance": {
+  "geometry": "original-procedural",
+  "generator": "nlgen 1.0.0",
+  "template": "leaded.buzzer",
+  "blenderVersion": "5.3.0",
+  "generatedAt": "2026-12-02T13:15:25Z",
+  "thirdPartyAssets": [],
+  "license": "unassigned - pending NOTREDA Labs licensing decision"
+ }
+}

@@ -1,0 +1,557 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://notreda.example/schemas/pcb-schematic/1.0.0/schematic.schema.json",
+  "title": "NOTREDA schematic document",
+  "description": "SchematicDocument of schemaVersion 1.0.0. Millimetres, +Y down, rotations in degrees. Wire ends are explicit references; coordinates never imply connectivity.",
+  "$ref": "#/$defs/schematicDocument",
+  "$defs": {
+    "id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "vec2": {
+      "type": "object",
+      "required": [
+        "x",
+        "y"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "x": {
+          "type": "number"
+        },
+        "y": {
+          "type": "number"
+        }
+      }
+    },
+    "vec3": {
+      "type": "object",
+      "required": [
+        "x",
+        "y",
+        "z"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "x": {
+          "type": "number"
+        },
+        "y": {
+          "type": "number"
+        },
+        "z": {
+          "type": "number"
+        }
+      }
+    },
+    "localizedText": {
+      "type": "object",
+      "required": [
+        "tr",
+        "en"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "tr": {
+          "type": "string"
+        },
+        "en": {
+          "type": "string"
+        }
+      }
+    },
+    "copperLayer": {
+      "enum": [
+        "top_copper",
+        "inner1_copper",
+        "inner2_copper",
+        "bottom_copper"
+      ]
+    },
+    "pcbLayer": {
+      "enum": [
+        "top_copper",
+        "inner1_copper",
+        "inner2_copper",
+        "bottom_copper",
+        "top_mask",
+        "bottom_mask",
+        "top_silk",
+        "bottom_silk",
+        "top_paste",
+        "bottom_paste",
+        "outline",
+        "mechanical",
+        "top_courtyard",
+        "bottom_courtyard"
+      ]
+    },
+    "pinElectricalType": {
+      "enum": [
+        "input",
+        "output",
+        "bidirectional",
+        "tri_state",
+        "passive",
+        "power_in",
+        "power_out",
+        "open_collector",
+        "open_emitter",
+        "no_connect",
+        "unspecified"
+      ]
+    },
+    "wireEnd": {
+      "oneOf": [
+        {
+          "type": "object",
+          "required": [
+            "kind",
+            "componentId",
+            "pinId"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "const": "pin"
+            },
+            "componentId": {
+              "$ref": "#/$defs/id"
+            },
+            "pinId": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "kind",
+            "junctionId"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "const": "junction"
+            },
+            "junctionId": {
+              "$ref": "#/$defs/id"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "kind",
+            "portId"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "const": "port"
+            },
+            "portId": {
+              "$ref": "#/$defs/id"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "kind",
+            "labelId"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "const": "label"
+            },
+            "labelId": {
+              "$ref": "#/$defs/id"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "kind",
+            "x",
+            "y"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "const": "free"
+            },
+            "x": {
+              "type": "number"
+            },
+            "y": {
+              "type": "number"
+            }
+          }
+        }
+      ]
+    },
+    "symbolInstance": {
+      "type": "object",
+      "required": [
+        "id",
+        "componentId",
+        "symbolId",
+        "unit",
+        "x",
+        "y",
+        "rotation",
+        "mirror"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "componentId": {
+          "$ref": "#/$defs/id"
+        },
+        "symbolId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "unit": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "x": {
+          "type": "number"
+        },
+        "y": {
+          "type": "number"
+        },
+        "rotation": {
+          "enum": [
+            0,
+            90,
+            180,
+            270
+          ]
+        },
+        "mirror": {
+          "type": "boolean"
+        }
+      }
+    },
+    "wire": {
+      "type": "object",
+      "required": [
+        "id",
+        "start",
+        "end",
+        "points"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "start": {
+          "$ref": "#/$defs/wireEnd"
+        },
+        "end": {
+          "$ref": "#/$defs/wireEnd"
+        },
+        "points": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/vec2"
+          }
+        }
+      }
+    },
+    "junction": {
+      "type": "object",
+      "required": [
+        "id",
+        "x",
+        "y"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "x": {
+          "type": "number"
+        },
+        "y": {
+          "type": "number"
+        }
+      }
+    },
+    "netLabel": {
+      "type": "object",
+      "required": [
+        "id",
+        "name",
+        "scope",
+        "x",
+        "y",
+        "rotation"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "name": {
+          "type": "string"
+        },
+        "scope": {
+          "enum": [
+            "local",
+            "global"
+          ]
+        },
+        "x": {
+          "type": "number"
+        },
+        "y": {
+          "type": "number"
+        },
+        "rotation": {
+          "enum": [
+            0,
+            90,
+            180,
+            270
+          ]
+        }
+      }
+    },
+    "powerPort": {
+      "type": "object",
+      "required": [
+        "id",
+        "netName",
+        "style",
+        "x",
+        "y",
+        "rotation"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "netName": {
+          "type": "string"
+        },
+        "style": {
+          "enum": [
+            "ground",
+            "supply"
+          ]
+        },
+        "x": {
+          "type": "number"
+        },
+        "y": {
+          "type": "number"
+        },
+        "rotation": {
+          "enum": [
+            0,
+            90,
+            180,
+            270
+          ]
+        }
+      }
+    },
+    "text": {
+      "type": "object",
+      "required": [
+        "id",
+        "text",
+        "x",
+        "y",
+        "size",
+        "rotation"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "text": {
+          "type": "string"
+        },
+        "x": {
+          "type": "number"
+        },
+        "y": {
+          "type": "number"
+        },
+        "size": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "rotation": {
+          "enum": [
+            0,
+            90,
+            180,
+            270
+          ]
+        }
+      }
+    },
+    "noConnect": {
+      "type": "object",
+      "required": [
+        "id",
+        "componentId",
+        "pinId"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "componentId": {
+          "$ref": "#/$defs/id"
+        },
+        "pinId": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "sheet": {
+      "type": "object",
+      "required": [
+        "id",
+        "name",
+        "width",
+        "height",
+        "symbols",
+        "wires",
+        "junctions",
+        "labels",
+        "powerPorts",
+        "texts",
+        "noConnects"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "name": {
+          "type": "string"
+        },
+        "width": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "height": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "symbols": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/symbolInstance"
+          }
+        },
+        "wires": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/wire"
+          }
+        },
+        "junctions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/junction"
+          }
+        },
+        "labels": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/netLabel"
+          }
+        },
+        "powerPorts": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/powerPort"
+          }
+        },
+        "texts": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/text"
+          }
+        },
+        "noConnects": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/noConnect"
+          }
+        }
+      }
+    },
+    "schematicSettings": {
+      "type": "object",
+      "required": [
+        "gridSize",
+        "snapToGrid",
+        "showGrid"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "gridSize": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "snapToGrid": {
+          "type": "boolean"
+        },
+        "showGrid": {
+          "type": "boolean"
+        }
+      }
+    },
+    "schematicDocument": {
+      "type": "object",
+      "required": [
+        "schemaVersion",
+        "id",
+        "sheets",
+        "settings"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "schemaVersion": {
+          "const": "1.0.0"
+        },
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "sheets": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/sheet"
+          }
+        },
+        "settings": {
+          "$ref": "#/$defs/schematicSettings"
+        }
+      }
+    }
+  }
+}

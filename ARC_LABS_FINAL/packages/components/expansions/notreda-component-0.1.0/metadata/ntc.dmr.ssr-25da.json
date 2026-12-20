@@ -1,0 +1,444 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "ntc.dmr.ssr-25da",
+ "typeNumber": 1756,
+ "category": "display-motor-relay",
+ "classification": {
+  "contractCategory": "basic",
+  "group": {
+   "id": "relays",
+   "names": {
+    "tr": "Röleler",
+    "en": "Relays"
+   }
+  }
+ },
+ "names": {
+  "tr": "SSR-25DA katı hal rölesi (DC kontrol, AC yük, 25 A)",
+  "en": "SSR-25DA solid-state relay (DC control, AC load, 25 A)"
+ },
+ "description": {
+  "tr": "SSR-25DA katı hal rölesi (DC kontrol, AC yük, 25 A). Kılıf/yapı: Pano tipi katı hal rölesi, vidalı uçlu. Başlıca değerler: Kontrol gerilimi (en az) 3 V (DC); Kontrol gerilimi (en çok) 32 V (DC); Yük gerilimi (en az) 24 V (AC); Yük gerilimi (en çok) 380 V (AC); Anma akımı 25 A (soğutucu ile). Uç konumları temsilidir; uç numaraları gövde üzerindeki etiketle eşleştirilmelidir.",
+  "en": "SSR-25DA solid-state relay (DC control, AC load, 25 A). Package: Panel SSR 62.5x45x23 mm, screw terminals. Key values: Control voltage (min) 3 V; Control voltage (max) 32 V; Load voltage (min) 24 V; Load voltage (max) 380 V; Rated current 25 A."
+ },
+ "keywords": [
+  "ssr-25da",
+  "panel ssr 62.5x45x23 mm, screw terminals",
+  "fotek controls",
+  "relay",
+  "röleler",
+  "ssr-10da",
+  "ssr-40da"
+ ],
+ "referenceDesignatorPrefix": "K",
+ "variant": {
+  "package": "Panel SSR 62.5x45x23 mm, screw terminals",
+  "manufacturer": "Fotek Controls",
+  "partNumber": "SSR-25DA"
+ },
+ "mounting": {
+  "type": "panel",
+  "breadboardCompatible": false,
+  "pinPitchMm": null,
+  "rowSpacingMm": null,
+  "placement": {
+   "hosts": [
+    "bench"
+   ],
+   "snap": "none",
+   "rotationStepDeg": 90,
+   "straddlesCentreChannel": false,
+   "insertion": "downward-plugs",
+   "notesTr": null
+  }
+ },
+ "physical": {
+  "units": "mm",
+  "frame": "right-handed, +Y up, seating plane Y = 0",
+  "boundingBox": {
+   "min": [
+    -22.5,
+    0.0,
+    -31.25
+   ],
+   "max": [
+    22.5,
+    23.1,
+    31.25
+   ]
+  },
+  "size": {
+   "x": 45.0,
+   "y": 23.1,
+   "z": 62.5
+  },
+  "nominalBody": {
+   "length": 62.5,
+   "width": 45.0,
+   "height": 23.0
+  },
+  "dimensionSource": "nominal değerler; kaynak: üretici belgesi",
+  "dimensionVerification": "nominal-generic"
+ },
+ "pins": [
+  {
+   "id": "p1",
+   "number": "1",
+   "name": "AC1",
+   "displayName": {
+    "tr": "AC1",
+    "en": "AC1"
+   },
+   "electricalType": "passive",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_000_1",
+     "position": [
+      -11.0,
+      23.1,
+      -22.0
+     ],
+     "direction": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "connector": "screw-terminal",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p2",
+   "number": "2",
+   "name": "AC2",
+   "displayName": {
+    "tr": "AC2",
+    "en": "AC2"
+   },
+   "electricalType": "passive",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_001_2",
+     "position": [
+      11.0,
+      23.1,
+      -22.0
+     ],
+     "direction": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "connector": "screw-terminal",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p3",
+   "number": "3",
+   "name": "+",
+   "displayName": {
+    "tr": "+",
+    "en": "+"
+   },
+   "electricalType": "input",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_002_3",
+     "position": [
+      11.0,
+      23.1,
+      22.0
+     ],
+     "direction": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "connector": "screw-terminal",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p4",
+   "number": "4",
+   "name": "-",
+   "displayName": {
+    "tr": "-",
+    "en": "-"
+   },
+   "electricalType": "ground",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_003_4",
+     "position": [
+      -11.0,
+      23.1,
+      22.0
+     ],
+     "direction": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "connector": "screw-terminal",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [],
+      "lengthMm": null
+     }
+    }
+   ]
+  }
+ ],
+ "internalConnections": [],
+ "electrical": {
+  "parameters": [
+   {
+    "id": "v_ctrl_min",
+    "name": {
+     "tr": "Kontrol gerilimi (en az)",
+     "en": "Control voltage (min)"
+    },
+    "unit": "V",
+    "unitSymbol": "V",
+    "valueType": "number",
+    "default": 3.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "rating",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": "DC"
+   },
+   {
+    "id": "v_ctrl_max",
+    "name": {
+     "tr": "Kontrol gerilimi (en çok)",
+     "en": "Control voltage (max)"
+    },
+    "unit": "V",
+    "unitSymbol": "V",
+    "valueType": "number",
+    "default": 32.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "rating",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": "DC"
+   },
+   {
+    "id": "v_load_min",
+    "name": {
+     "tr": "Yük gerilimi (en az)",
+     "en": "Load voltage (min)"
+    },
+    "unit": "V",
+    "unitSymbol": "V",
+    "valueType": "number",
+    "default": 24.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "rating",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": "AC"
+   },
+   {
+    "id": "v_load_max",
+    "name": {
+     "tr": "Yük gerilimi (en çok)",
+     "en": "Load voltage (max)"
+    },
+    "unit": "V",
+    "unitSymbol": "V",
+    "valueType": "number",
+    "default": 380.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "rating",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": "AC"
+   },
+   {
+    "id": "i_rated",
+    "name": {
+     "tr": "Anma akımı",
+     "en": "Rated current"
+    },
+    "unit": "A",
+    "unitSymbol": "A",
+    "valueType": "number",
+    "default": 25.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": "soğutucu ile"
+   }
+  ],
+  "simulation": {
+   "modelRef": null,
+   "deviceHint": null,
+   "status": "not-available"
+  }
+ },
+ "schematic": {
+  "symbolRef": null,
+  "status": "generated-block"
+ },
+ "pcb": {
+  "footprintRef": "pinheader_1x04",
+  "kicadEquivalent": null,
+  "packageName": "Panel SSR 62.5x45x23 mm, screw terminals",
+  "footprintVerified": false,
+  "status": "available"
+ },
+ "assets": {
+  "model": "models/ntc.dmr.ssr-25da.glb",
+  "thumbnail": "thumbnails/ntc.dmr.ssr-25da.webp",
+  "metadata": "metadata/ntc.dmr.ssr-25da.json",
+  "blendSource": ""
+ },
+ "materials": [
+  "metal_alu",
+  "plastic_white",
+  "metal_steel",
+  "marking_dark"
+ ],
+ "dynamicMaterials": [],
+ "interactiveParts": [],
+ "attachPoints": [],
+ "extensions": {
+  "source": {
+   "package": "notreda-labs-yeni-bilesenler-0.1.0-20261203",
+   "libraryVersion": "0.1.0",
+   "category": "display_motor_relay",
+   "subcategory": "relay",
+   "family": "SSR-25DA",
+   "geometryId": "g23c0d433ed9b3a1a",
+   "template": "assembly",
+   "technicalVerification": "pending_review"
+  },
+  "variants": [
+   {
+    "part_number": "SSR-10DA",
+    "i_rated_A": 10.0
+   },
+   {
+    "part_number": "SSR-40DA",
+    "i_rated_A": 40.0
+   }
+  ],
+  "marking": [
+   "SSR-25DA"
+  ]
+ },
+ "modelStats": {
+  "triangles": 372,
+  "vertices": 470,
+  "meshes": 1,
+  "nodes": 5,
+  "instancedNodes": 0,
+  "materials": 4,
+  "textures": 0,
+  "glbBytes": 17792,
+  "generationSeconds": 0,
+  "exportSeconds": 0,
+  "thumbnailSeconds": 0,
+  "usesGpuInstancing": false,
+  "glbDrawCalls": 4
+ },
+ "capabilities": {
+  "visualModel": "available",
+  "physicalMetadata": "validated",
+  "electricalPins": "requires-validation",
+  "simulationModel": "not-applicable",
+  "schematicSymbol": "not-available",
+  "pcbFootprint": "available"
+ },
+ "validation": {
+  "status": "validated",
+  "pinMappingSource": "requires-validation",
+  "checks": {
+   "sourceGeometryValidation": {
+    "ok": true,
+    "detail": "automatic geometry validation of the source package"
+   },
+   "anchorPositions": {
+    "ok": true,
+    "detail": "every pin anchor of the GLB within 0.02 mm of the metadata position"
+   },
+   "glbContainer": {
+    "ok": true
+   },
+   "noTextures": {
+    "ok": true
+   }
+  },
+  "validatedAt": "2026-12-02T23:38:22Z",
+  "validatorVersion": "import_expansion 1.0.0"
+ },
+ "notes": {
+  "tr": [
+   "Teknik veriler (pin adları, anma değerleri, ölçüler) atıf yapılan belgelere dayanılarak derlenmiştir; üretici belgesiyle karşılaştırılarak doğrulanmamıştır."
+  ]
+ },
+ "references": [
+  {
+   "title": "SSR series data sheet",
+   "publisher": "Fotek Controls",
+   "url": null,
+   "document": null,
+   "usedFor": [
+    "pinout",
+    "ratings",
+    "package"
+   ],
+   "verification": "engineering-knowledge",
+   "accessed": "",
+   "redistributed": false
+  }
+ ],
+ "provenance": {
+  "geometry": "Bu proje için üretilmiş özgün parametrik model (şablon: assembly)",
+  "data": "Belirtilen üretici belgeleri ve standartlardan yapay zekâ destekli derleme",
+  "authoring": "ai_assisted",
+  "generator": "notreda_gen",
+  "sourcePackage": "notreda-labs-yeni-bilesenler-0.1.0-20261203",
+  "license": {
+   "model_3d": "Özgün geometri; üçüncü taraf CAD verisi kullanılmamıştır. Hak sahibi: proje sahibi.",
+   "metadata": "Olgusal teknik veriler; atıf yapılan belgeler yayıncılarına aittir.",
+   "generator": "GPL-3.0-or-later (Blender bpy betikleri)",
+   "trademarks": "Üretici adları ve parça numaraları yalnızca tanımlama amacıyla kullanılır."
+  },
+  "thirdPartyAssets": []
+ }
+}

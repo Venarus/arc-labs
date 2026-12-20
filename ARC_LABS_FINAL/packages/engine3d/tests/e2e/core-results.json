@@ -1,0 +1,190 @@
+{
+  "generator": "scripts/e2e-core-main.mjs",
+  "finishedAt": "2026-12-02T13:19:37.658Z",
+  "durationMs": 12690,
+  "total": 23,
+  "passed": 23,
+  "failed": 0,
+  "filter": null,
+  "core": {
+    "name": "@notreda/core",
+    "version": "0.1.0",
+    "folder": "NOTREDA_LABS_PC01"
+  },
+  "engine": {
+    "name": "@notreda/engine3d",
+    "version": "0.2.0"
+  },
+  "pageBuiltAt": "2026-12-02T13:19:24.186Z",
+  "contentSecurityPolicy": "default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' blob: data:; worker-src 'self' blob:; media-src 'self' blob:; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'",
+  "environment": {
+    "electron": "45.6.0",
+    "chromium": "156.0.8078.114",
+    "node": "24.23.0",
+    "os": "Windows_NT 10.0.19045 x64",
+    "cpu": "12th Gen Intel(R) Core(TM) i5-12400",
+    "webgl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+    "window": {
+      "width": 1600,
+      "height": 940
+    }
+  },
+  "screenshots": [
+    "docs/screenshots/cekirdek-01-devre-izometrik.png",
+    "docs/screenshots/cekirdek-02-simulasyon-verisi-gosterimi.png",
+    "docs/screenshots/cekirdek-03-duzenlenmis-devre.png"
+  ],
+  "consoleProblems": [],
+  "tests": [
+    {
+      "name": "01 Kayıt: çekirdeğin modül kayıt defteri 3D motorunu kabul eder ve etkinleştirir",
+      "status": "passed",
+      "durationMs": 2,
+      "detail": {
+        "engineVersion": "0.2.0",
+        "activationMs": 0
+      }
+    },
+    {
+      "name": "02 Görünüm: createViewport çekirdeğin kabında WebGL 2 ile çalışır, satır içi stil yok",
+      "status": "passed",
+      "durationMs": 4,
+      "detail": {
+        "canvas": "1600 x 905",
+        "webgl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)"
+      }
+    },
+    {
+      "name": "03 Kütüphaneden yerleştirme: breadboard tezgâha konur, ray köprüleri bağlantı olarak yazılır",
+      "status": "passed",
+      "durationMs": 129,
+      "detail": {
+        "position": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        }
+      }
+    },
+    {
+      "name": "04 Yerleştirme: kart tezgâha, direnç ve LED breadboard deliklerine oturur",
+      "status": "passed",
+      "durationMs": 410
+    },
+    {
+      "name": "05 Kablo aracı: iki bağlantı noktasına tıklayınca çekirdekte jumper bağlantısı oluşur",
+      "status": "passed",
+      "durationMs": 1091
+    },
+    {
+      "name": "06 Taşıma: sürüklenen direnç yeni deliklere oturur, bağlantıları çekirdekte güncellenir",
+      "status": "passed",
+      "durationMs": 513
+    },
+    {
+      "name": "07 Geri al / yinele: çekirdeğin geçmişi, araç çubuğundan ve 3D görünümde Ctrl+Z ile",
+      "status": "passed",
+      "durationMs": 45
+    },
+    {
+      "name": "08 Gezinme araçları: Yörünge ve Kaydır sol tuşla kamerayı oynatır, projeye dokunmaz",
+      "status": "passed",
+      "durationMs": 922
+    },
+    {
+      "name": "09 Görünümler: çekirdeğin yön düğmeleri; alttan görünüm isteği Türkçe açıklanır",
+      "status": "passed",
+      "durationMs": 1920
+    },
+    {
+      "name": "10 Yakınlaştırma ve sığdırma",
+      "status": "passed",
+      "durationMs": 696
+    },
+    {
+      "name": "11 Izgara: çekirdeğin ızgara düğmesi çizgileri gizler ve geri getirir",
+      "status": "passed",
+      "durationMs": 109
+    },
+    {
+      "name": "12 Seçim: 3D görünüm ile çekirdeğin ortak seçimi iki yönde eşlenir",
+      "status": "passed",
+      "durationMs": 633
+    },
+    {
+      "name": "13 Silme: 3D görünümde Delete tek geri alma adımıdır; çekirdek bağlantıları kaldırır",
+      "status": "passed",
+      "durationMs": 109
+    },
+    {
+      "name": "14 Kablo düzenleme: renk, gevşeklik ve ucun başka bir bağlantı noktasına taşınması",
+      "status": "passed",
+      "durationMs": 322
+    },
+    {
+      "name": "15 İstatistikler: çizim çağrıları ve üçgenler ölçülür; kare hızı yalnızca çizerken bildirilir",
+      "status": "passed",
+      "durationMs": 2221,
+      "detail": {
+        "atRest": {
+          "drawCalls": 19,
+          "triangles": 10356
+        },
+        "whileOrbiting": {
+          "drawCalls": 19,
+          "triangles": 10356,
+          "frameTimeMs": 13.64,
+          "fps": 73.3
+        }
+      }
+    },
+    {
+      "name": "16 Simülasyon sonucu: motor verileni gösterir, başarısız sonucu göstermez",
+      "status": "passed",
+      "durationMs": 1014
+    },
+    {
+      "name": "17 Gizle / göster: setActive(false) çizimi durdurur, proje izlenmeye devam eder",
+      "status": "passed",
+      "durationMs": 348
+    },
+    {
+      "name": "18 Kaydet ve yeniden aç: çekirdeğin dosya biçiminden aynı sahne",
+      "status": "passed",
+      "durationMs": 333,
+      "detail": {
+        "bytes": 249738
+      }
+    },
+    {
+      "name": "19 Çalışma alanı değişimi: dispose her şeyi bırakır, yeni görünüm sahneyi ve kamerayı geri getirir",
+      "status": "passed",
+      "durationMs": 510
+    },
+    {
+      "name": "20 Dil: motor çekirdeğin arayüz dilini izler",
+      "status": "passed",
+      "durationMs": 48
+    },
+    {
+      "name": "21 Doğrulama: çekirdeğin doğrulayıcısı düzenlenen projeyi hatasız ve uyarısız bulur",
+      "status": "passed",
+      "durationMs": 817,
+      "detail": {
+        "components": 4,
+        "wiresOfTheCore": 9,
+        "nets": 7
+      }
+    },
+    {
+      "name": "22 Proje değişimi ve kapatma: yeni proje boş sahne; proje yokken yerleştirme reddedilir",
+      "status": "passed",
+      "durationMs": 104
+    },
+    {
+      "name": "23 Sayfa temiz: konsol hatası, CSP ihlali, yakalanmamış hata veya hata tanılaması yok",
+      "status": "passed",
+      "durationMs": 0
+    }
+  ]
+}

@@ -1,0 +1,88 @@
+{
+  "id": "hc_sr04",
+  "componentDefinitionId": "hc_sr04",
+  "name": {
+    "tr": "HC-SR04 Ultrasonik Mesafe Sensörü",
+    "en": "HC-SR04 Ultrasonic Distance Sensor"
+  },
+  "category": "sensor",
+  "referencePrefix": "U",
+  "units": [
+    {
+      "name": "",
+      "graphics": [
+        {
+          "type": "rect",
+          "x": -10,
+          "y": -5,
+          "width": 20,
+          "height": 12.5,
+          "fill": "body"
+        },
+        {
+          "type": "text",
+          "x": 0,
+          "y": 1.25,
+          "text": "HC-SR04",
+          "size": 1.8,
+          "anchor": "middle"
+        }
+      ],
+      "pins": [
+        {
+          "id": "TRIG",
+          "name": "TRIG",
+          "number": "2",
+          "x": -15,
+          "y": 0,
+          "side": "left",
+          "length": 5,
+          "electricalType": "input"
+        },
+        {
+          "id": "ECHO",
+          "name": "ECHO",
+          "number": "3",
+          "x": -15,
+          "y": 2.5,
+          "side": "left",
+          "length": 5,
+          "electricalType": "output"
+        },
+        {
+          "id": "VCC",
+          "name": "VCC",
+          "number": "1",
+          "x": 0,
+          "y": -10,
+          "side": "up",
+          "length": 5,
+          "electricalType": "power_in"
+        },
+        {
+          "id": "GND",
+          "name": "GND",
+          "number": "4",
+          "x": 0,
+          "y": 12.5,
+          "side": "down",
+          "length": 5,
+          "electricalType": "power_in"
+        }
+      ]
+    }
+  ],
+  "parameters": [],
+  "defaultValue": "HC-SR04",
+  "keywords": [
+    "ultrasonik",
+    "mesafe",
+    "hc-sr04",
+    "sensör"
+  ],
+  "verification": {
+    "status": "unverified",
+    "sources": [],
+    "note": "Header order VCC / TRIG / ECHO / GND as printed on the common module."
+  }
+}

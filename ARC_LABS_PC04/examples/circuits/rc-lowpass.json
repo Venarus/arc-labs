@@ -1,0 +1,201 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "rc-lowpass",
+  "title": "RC alçak geçiren süzgeç",
+  "description": "R = 1,6 kΩ, C = 100 nF. Kesim frekansı fc = 1/(2πRC) ≈ 994,7 Hz. Küçük sinyal AC analizi (Bode verisi).",
+  "category": "ac",
+  "project": {
+    "schemaVersion": "1.0.0",
+    "id": "ex-rc-lowpass",
+    "name": "RC alçak geçiren süzgeç",
+    "revision": 1,
+    "components": [
+      {
+        "id": "V1",
+        "definitionId": "ac-voltage-source",
+        "reference": "V1",
+        "parameters": {
+          "amplitude": 1,
+          "frequency": 1000,
+          "acMagnitude": 1
+        }
+      },
+      {
+        "id": "R1",
+        "definitionId": "resistor",
+        "reference": "R1",
+        "parameters": {
+          "resistance": 1600
+        }
+      },
+      {
+        "id": "C1",
+        "definitionId": "capacitor",
+        "reference": "C1",
+        "parameters": {
+          "capacitance": 1e-7
+        }
+      },
+      {
+        "id": "GND",
+        "definitionId": "ground",
+        "reference": "GND",
+        "parameters": {}
+      }
+    ],
+    "nets": [
+      {
+        "id": "in",
+        "pins": [
+          {
+            "componentId": "V1",
+            "pinId": "pos"
+          },
+          {
+            "componentId": "R1",
+            "pinId": "a"
+          }
+        ]
+      },
+      {
+        "id": "out",
+        "pins": [
+          {
+            "componentId": "R1",
+            "pinId": "b"
+          },
+          {
+            "componentId": "C1",
+            "pinId": "pos"
+          }
+        ]
+      },
+      {
+        "id": "gnd",
+        "pins": [
+          {
+            "componentId": "GND",
+            "pinId": "gnd"
+          },
+          {
+            "componentId": "V1",
+            "pinId": "neg"
+          },
+          {
+            "componentId": "C1",
+            "pinId": "neg"
+          }
+        ],
+        "role": "ground"
+      }
+    ],
+    "wires": [],
+    "schematic": null,
+    "pcb": null,
+    "settings": {}
+  },
+  "request": {
+    "schemaVersion": "1.0.0",
+    "analysis": {
+      "type": "ac",
+      "sweep": "decade",
+      "startFrequency": 9.947183943243461,
+      "stopFrequency": 99471.8394324346,
+      "points": 20,
+      "inputSourceComponentId": "V1",
+      "output": {
+        "pin": {
+          "componentId": "C1",
+          "pinId": "pos"
+        }
+      }
+    }
+  },
+  "expected": [
+    {
+      "name": "fc frekansında kazanç",
+      "unit": "",
+      "value": 0.7071067811865476,
+      "source": "|H(fc)| = 1/√2",
+      "tolerance": 1e-9,
+      "toleranceKind": "relative"
+    },
+    {
+      "name": "fc frekansında faz",
+      "unit": "°",
+      "value": -45,
+      "source": "−arctan(f/fc)",
+      "tolerance": 1e-9,
+      "toleranceKind": "relative"
+    },
+    {
+      "name": "10·fc frekansında kazanç",
+      "unit": "",
+      "value": 0.09950371902099892,
+      "source": "1/√(1 + (f/fc)²)",
+      "tolerance": 1e-9,
+      "toleranceKind": "relative"
+    },
+    {
+      "name": "Motorun bulduğu −3 dB kesim frekansı",
+      "unit": "Hz",
+      "value": 994.718394324346,
+      "source": "fc = 1/(2πRC)",
+      "tolerance": 0.001,
+      "toleranceKind": "relative"
+    }
+  ],
+  "actual": {
+    "status": "completed",
+    "analysis": "ac",
+    "simulationTime": 0,
+    "checks": [
+      {
+        "name": "fc frekansında kazanç",
+        "value": 0.7071067811865475,
+        "absoluteError": 1.1102230246251565e-16,
+        "relativeError": 1.570092458683775e-16,
+        "passed": true
+      },
+      {
+        "name": "fc frekansında faz",
+        "value": -45.00000000000001,
+        "absoluteError": 7.105427357601002e-15,
+        "relativeError": 1.5789838572446671e-16,
+        "passed": true
+      },
+      {
+        "name": "10·fc frekansında kazanç",
+        "value": 0.0995037190209989,
+        "absoluteError": 1.3877787807814457e-17,
+        "relativeError": 1.3947004136484323e-16,
+        "passed": true
+      },
+      {
+        "name": "Motorun bulduğu −3 dB kesim frekansı",
+        "value": 994.7183943243461,
+        "absoluteError": 1.1368683772161603e-13,
+        "relativeError": 1.1429047494274683e-16,
+        "passed": true
+      }
+    ],
+    "convergence": {
+      "converged": true,
+      "method": "linear",
+      "solver": "dense",
+      "unknowns": 3,
+      "iterations": 2,
+      "acceptedSteps": null,
+      "rejectedSteps": null
+    },
+    "diagnostics": []
+  },
+  "validation": {
+    "status": "doğrulandı",
+    "passedChecks": 4,
+    "totalChecks": 4
+  },
+  "limitations": [
+    "AC analizi küçük sinyal (doğrusallaştırılmış) analizdir; büyük sinyal bozulmasını göstermez."
+  ]
+}

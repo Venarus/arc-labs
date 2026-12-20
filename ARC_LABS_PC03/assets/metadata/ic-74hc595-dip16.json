@@ -1,0 +1,891 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "ic-74hc595-dip16",
+ "typeNumber": 42,
+ "category": "integrated-circuit",
+ "names": {
+  "tr": "74HC595 Kaydırmalı Kaydedici",
+  "en": "74HC595 Shift Register"
+ },
+ "description": {
+  "tr": "Çıkış tutuculu 8 bit seri giriş-paralel çıkış kaydırmalı kaydedici, 16 bacaklı PDIP. Az pinle çok çıkış sürmek için kullanılır."
+ },
+ "keywords": [
+  "entegre",
+  "ic",
+  "dip",
+  "sn74hc595n",
+  "shift register",
+  "kaydırmalı kaydedici",
+  "595"
+ ],
+ "referenceDesignatorPrefix": "U",
+ "variant": {
+  "manufacturer": "Texas Instruments",
+  "partNumber": "SN74HC595N",
+  "package": "PDIP-16 (N)"
+ },
+ "mounting": {
+  "type": "tht",
+  "breadboardCompatible": true,
+  "pinPitchMm": 2.54,
+  "rowSpacingMm": 7.62,
+  "placement": {
+   "hosts": [
+    "breadboard",
+    "pcb"
+   ],
+   "snap": "breadboard-grid",
+   "rotationStepDeg": 90,
+   "straddlesCentreChannel": true,
+   "notesTr": "Orta kanalın üzerine yerleştirilir; ters takılmamalıdır."
+  }
+ },
+ "physical": {
+  "units": "mm",
+  "frame": "right-handed, +Y up, seating plane Y = 0",
+  "boundingBox": {
+   "min": [
+    -9.65,
+    -3.3,
+    -3.935
+   ],
+   "max": [
+    9.65,
+    3.82,
+    3.935
+   ]
+  },
+  "size": {
+   "x": 19.3,
+   "y": 7.12,
+   "z": 7.87
+  },
+  "nominalBody": {
+   "length": 19.3,
+   "width": 6.35,
+   "height": 3.3,
+   "rowSpacing": 7.62,
+   "pitch": 2.54
+  },
+  "dimensionSource": "manufacturer-datasheet",
+  "dimensionVerification": "web-crosscheck"
+ },
+ "pins": [
+  {
+   "id": "p1",
+   "number": "1",
+   "name": "QB",
+   "electricalType": "output",
+   "displayName": {
+    "tr": "QB çıkışı",
+    "en": "QB"
+   },
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "CP__p1__main",
+     "position": [
+      -8.89,
+      0.0,
+      3.81
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "ic-lead",
+     "contact": {
+      "shape": "flat",
+      "sizeMm": [
+       0.46,
+       0.25
+      ],
+      "lengthMm": 3.3
+     }
+    }
+   ]
+  },
+  {
+   "id": "p2",
+   "number": "2",
+   "name": "QC",
+   "electricalType": "output",
+   "displayName": {
+    "tr": "QC çıkışı",
+    "en": "QC"
+   },
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "CP__p2__main",
+     "position": [
+      -6.35,
+      0.0,
+      3.81
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "ic-lead",
+     "contact": {
+      "shape": "flat",
+      "sizeMm": [
+       0.46,
+       0.25
+      ],
+      "lengthMm": 3.3
+     }
+    }
+   ]
+  },
+  {
+   "id": "p3",
+   "number": "3",
+   "name": "QD",
+   "electricalType": "output",
+   "displayName": {
+    "tr": "QD çıkışı",
+    "en": "QD"
+   },
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "CP__p3__main",
+     "position": [
+      -3.81,
+      0.0,
+      3.81
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "ic-lead",
+     "contact": {
+      "shape": "flat",
+      "sizeMm": [
+       0.46,
+       0.25
+      ],
+      "lengthMm": 3.3
+     }
+    }
+   ]
+  },
+  {
+   "id": "p4",
+   "number": "4",
+   "name": "QE",
+   "electricalType": "output",
+   "displayName": {
+    "tr": "QE çıkışı",
+    "en": "QE"
+   },
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "CP__p4__main",
+     "position": [
+      -1.27,
+      0.0,
+      3.81
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "ic-lead",
+     "contact": {
+      "shape": "flat",
+      "sizeMm": [
+       0.46,
+       0.25
+      ],
+      "lengthMm": 3.3
+     }
+    }
+   ]
+  },
+  {
+   "id": "p5",
+   "number": "5",
+   "name": "QF",
+   "electricalType": "output",
+   "displayName": {
+    "tr": "QF çıkışı",
+    "en": "QF"
+   },
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "CP__p5__main",
+     "position": [
+      1.27,
+      0.0,
+      3.81
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "ic-lead",
+     "contact": {
+      "shape": "flat",
+      "sizeMm": [
+       0.46,
+       0.25
+      ],
+      "lengthMm": 3.3
+     }
+    }
+   ]
+  },
+  {
+   "id": "p6",
+   "number": "6",
+   "name": "QG",
+   "electricalType": "output",
+   "displayName": {
+    "tr": "QG çıkışı",
+    "en": "QG"
+   },
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "CP__p6__main",
+     "position": [
+      3.81,
+      0.0,
+      3.81
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "ic-lead",
+     "contact": {
+      "shape": "flat",
+      "sizeMm": [
+       0.46,
+       0.25
+      ],
+      "lengthMm": 3.3
+     }
+    }
+   ]
+  },
+  {
+   "id": "p7",
+   "number": "7",
+   "name": "QH",
+   "electricalType": "output",
+   "displayName": {
+    "tr": "QH çıkışı",
+    "en": "QH"
+   },
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "CP__p7__main",
+     "position": [
+      6.35,
+      0.0,
+      3.81
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "ic-lead",
+     "contact": {
+      "shape": "flat",
+      "sizeMm": [
+       0.46,
+       0.25
+      ],
+      "lengthMm": 3.3
+     }
+    }
+   ]
+  },
+  {
+   "id": "p8",
+   "number": "8",
+   "name": "GND",
+   "electricalType": "ground",
+   "displayName": {
+    "tr": "Toprak (GND)",
+    "en": "GND"
+   },
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "CP__p8__main",
+     "position": [
+      8.89,
+      0.0,
+      3.81
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "ic-lead",
+     "contact": {
+      "shape": "flat",
+      "sizeMm": [
+       0.46,
+       0.25
+      ],
+      "lengthMm": 3.3
+     }
+    }
+   ]
+  },
+  {
+   "id": "p9",
+   "number": "9",
+   "name": "QH'",
+   "electricalType": "output",
+   "displayName": {
+    "tr": "Seri çıkış (QH')",
+    "en": "QH'"
+   },
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "CP__p9__main",
+     "position": [
+      8.89,
+      0.0,
+      -3.81
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "ic-lead",
+     "contact": {
+      "shape": "flat",
+      "sizeMm": [
+       0.46,
+       0.25
+      ],
+      "lengthMm": 3.3
+     }
+    }
+   ]
+  },
+  {
+   "id": "p10",
+   "number": "10",
+   "name": "SRCLR",
+   "electricalType": "input",
+   "displayName": {
+    "tr": "Kaydedici silme (aktif düşük)",
+    "en": "SRCLR"
+   },
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "CP__p10__main",
+     "position": [
+      6.35,
+      0.0,
+      -3.81
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "ic-lead",
+     "contact": {
+      "shape": "flat",
+      "sizeMm": [
+       0.46,
+       0.25
+      ],
+      "lengthMm": 3.3
+     }
+    }
+   ]
+  },
+  {
+   "id": "p11",
+   "number": "11",
+   "name": "SRCLK",
+   "electricalType": "input",
+   "displayName": {
+    "tr": "Kaydırma saati",
+    "en": "SRCLK"
+   },
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "CP__p11__main",
+     "position": [
+      3.81,
+      0.0,
+      -3.81
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "ic-lead",
+     "contact": {
+      "shape": "flat",
+      "sizeMm": [
+       0.46,
+       0.25
+      ],
+      "lengthMm": 3.3
+     }
+    }
+   ]
+  },
+  {
+   "id": "p12",
+   "number": "12",
+   "name": "RCLK",
+   "electricalType": "input",
+   "displayName": {
+    "tr": "Tutucu (latch) saati",
+    "en": "RCLK"
+   },
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "CP__p12__main",
+     "position": [
+      1.27,
+      0.0,
+      -3.81
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "ic-lead",
+     "contact": {
+      "shape": "flat",
+      "sizeMm": [
+       0.46,
+       0.25
+      ],
+      "lengthMm": 3.3
+     }
+    }
+   ]
+  },
+  {
+   "id": "p13",
+   "number": "13",
+   "name": "OE",
+   "electricalType": "input",
+   "displayName": {
+    "tr": "Çıkış etkinleştirme (aktif düşük)",
+    "en": "OE"
+   },
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "CP__p13__main",
+     "position": [
+      -1.27,
+      0.0,
+      -3.81
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "ic-lead",
+     "contact": {
+      "shape": "flat",
+      "sizeMm": [
+       0.46,
+       0.25
+      ],
+      "lengthMm": 3.3
+     }
+    }
+   ]
+  },
+  {
+   "id": "p14",
+   "number": "14",
+   "name": "SER",
+   "electricalType": "input",
+   "displayName": {
+    "tr": "Seri veri girişi",
+    "en": "SER"
+   },
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "CP__p14__main",
+     "position": [
+      -3.81,
+      0.0,
+      -3.81
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "ic-lead",
+     "contact": {
+      "shape": "flat",
+      "sizeMm": [
+       0.46,
+       0.25
+      ],
+      "lengthMm": 3.3
+     }
+    }
+   ]
+  },
+  {
+   "id": "p15",
+   "number": "15",
+   "name": "QA",
+   "electricalType": "output",
+   "displayName": {
+    "tr": "QA çıkışı",
+    "en": "QA"
+   },
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "CP__p15__main",
+     "position": [
+      -6.35,
+      0.0,
+      -3.81
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "ic-lead",
+     "contact": {
+      "shape": "flat",
+      "sizeMm": [
+       0.46,
+       0.25
+      ],
+      "lengthMm": 3.3
+     }
+    }
+   ]
+  },
+  {
+   "id": "p16",
+   "number": "16",
+   "name": "VCC",
+   "electricalType": "power-in",
+   "displayName": {
+    "tr": "Besleme (+)",
+    "en": "VCC"
+   },
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "CP__p16__main",
+     "position": [
+      -8.89,
+      0.0,
+      -3.81
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "ic-lead",
+     "contact": {
+      "shape": "flat",
+      "sizeMm": [
+       0.46,
+       0.25
+      ],
+      "lengthMm": 3.3
+     }
+    }
+   ]
+  }
+ ],
+ "internalConnections": [],
+ "electrical": {
+  "parameters": [
+   {
+    "id": "supplyVoltage",
+    "name": {
+     "tr": "Besleme gerilimi",
+     "en": "Supply voltage"
+    },
+    "unit": "V",
+    "unitSymbol": "V",
+    "valueType": "number",
+    "default": 5.0,
+    "min": 2.0,
+    "max": 6.0,
+    "options": null,
+    "kind": "configurable",
+    "source": "generic-default",
+    "editable": true,
+    "noteTr": null
+   },
+   {
+    "id": "supplyVoltageMin",
+    "name": {
+     "tr": "En düşük besleme gerilimi",
+     "en": "Minimum supply voltage"
+    },
+    "unit": "V",
+    "unitSymbol": "V",
+    "valueType": "number",
+    "default": 2.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "rating",
+    "source": "manufacturer-spec",
+    "editable": false,
+    "noteTr": null
+   },
+   {
+    "id": "supplyVoltageMax",
+    "name": {
+     "tr": "En yüksek besleme gerilimi",
+     "en": "Maximum supply voltage"
+    },
+    "unit": "V",
+    "unitSymbol": "V",
+    "valueType": "number",
+    "default": 6.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "rating",
+    "source": "manufacturer-spec",
+    "editable": false,
+    "noteTr": null
+   },
+   {
+    "id": "propagationDelay",
+    "name": {
+     "tr": "Yayılım gecikmesi (tipik, 5 V)",
+     "en": "Propagation delay (typical, 5 V)"
+    },
+    "unit": "s",
+    "unitSymbol": "s",
+    "valueType": "number",
+    "default": 9e-09,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "generic-default",
+    "editable": false,
+    "noteTr": "Tipik değer; kesin değer için kataloğa bakılmalıdır."
+   },
+   {
+    "id": "outputCurrent",
+    "name": {
+     "tr": "Çıkış akımı sınırı",
+     "en": "Output drive current"
+    },
+    "unit": "A",
+    "unitSymbol": "A",
+    "valueType": "number",
+    "default": 0.0052,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "rating",
+    "source": "generic-default",
+    "editable": false,
+    "noteTr": "6 V beslemede önerilen ±5,2 mA; katalogdan doğrulanmalıdır."
+   }
+  ],
+  "simulation": {
+   "modelRef": "notreda.sim.logic.74hc595",
+   "deviceHint": "SN74HC595N",
+   "status": "reference-only"
+  }
+ },
+ "schematic": {
+  "symbolRef": "notreda.sym.74xx595",
+  "status": "reference-only"
+ },
+ "pcb": {
+  "footprintRef": "notreda.fp.DIP-16_W7.62mm",
+  "kicadEquivalent": "Package_DIP:DIP-16_W7.62mm",
+  "packageName": "PDIP-16 (N)",
+  "footprintVerified": false,
+  "status": "reference-only"
+ },
+ "assets": {
+  "model": "assets/models/ic-74hc595-dip16.glb",
+  "thumbnail": "assets/thumbnails/ic-74hc595-dip16.png",
+  "metadata": "assets/metadata/ic-74hc595-dip16.json",
+  "blendSource": "blender/source/ic-74hc595-dip16.blend"
+ },
+ "materials": [
+  "NL_epoxy_black",
+  "NL_ink_laser",
+  "NL_metal_tin",
+  "NL_rubber_black"
+ ],
+ "dynamicMaterials": [],
+ "interactiveParts": [],
+ "attachPoints": [],
+ "extensions": {},
+ "modelStats": {
+  "triangles": 939,
+  "vertices": 1295,
+  "meshes": 1,
+  "nodes": 18,
+  "instancedNodes": 0,
+  "materials": 4,
+  "textures": 0,
+  "glbBytes": 50144,
+  "generationSeconds": 0.2217,
+  "exportSeconds": 0.0589,
+  "thumbnailSeconds": 2.852,
+  "usesGpuInstancing": false,
+  "glbVertices": 1551,
+  "glbDrawCalls": 4,
+  "worstAnchorDistanceMm": 0.125
+ },
+ "capabilities": {
+  "visualModel": "available",
+  "physicalMetadata": "validated",
+  "electricalPins": "validated",
+  "simulationModel": "reference-only",
+  "schematicSymbol": "reference-only",
+  "pcbFootprint": "reference-only"
+ },
+ "validation": {
+  "status": "validated",
+  "pinMappingSource": "datasheet-read",
+  "checks": {
+   "requiredFields": {
+    "ok": true
+   },
+   "schemaVersion": {
+    "ok": true
+   },
+   "assetPathsPortable": {
+    "ok": true
+   },
+   "assetFilesExist": {
+    "ok": true
+   },
+   "thumbnail": {
+    "ok": true
+   },
+   "thumbnailMetadataFree": {
+    "ok": true
+   },
+   "blendSource": {
+    "ok": true
+   },
+   "pinDefinitions": {
+    "ok": true
+   },
+   "internalConnections": {
+    "ok": true
+   },
+   "electricalParameters": {
+    "ok": true
+   },
+   "materialsKnown": {
+    "ok": true
+   },
+   "glbContainer": {
+    "ok": true
+   },
+   "rootNode": {
+    "ok": true,
+    "detail": "scene roots: ['NL_ROOT__ic-74hc595-dip16']"
+   },
+   "noTextures": {
+    "ok": true
+   },
+   "materialsMatch": {
+    "ok": true
+   },
+   "triangleCount": {
+    "ok": true
+   },
+   "unitScaleMetres": {
+    "ok": true,
+    "detail": "largest dimension 19.300 mm"
+   },
+   "boundingBox": {
+    "ok": true
+   },
+   "anchorPositions": {
+    "ok": true
+   },
+   "interactiveAndAttachNodes": {
+    "ok": true
+   },
+   "anchorGeometry": {
+    "ok": true
+   }
+  },
+  "validatedAt": "2026-12-02T13:18:50Z",
+  "validatorVersion": "1.0.0"
+ },
+ "notes": {
+  "tr": [
+   "Pin 1, çentiğin solundaki noktalı köşededir; numaralandırma üstten bakışta saat yönünün tersinedir. Entegre, breadboard'un orta kanalı üzerine iki sıra bacak ayrı taraflarda kalacak şekilde takılır."
+  ]
+ },
+ "references": [
+  {
+   "title": "SNx4HC595 8-Bit Shift Registers With 3-State Output Registers (SCLS041)",
+   "publisher": "Texas Instruments",
+   "url": "https://www.ti.com/lit/ds/symlink/sn74hc595.pdf",
+   "document": null,
+   "usedFor": [
+    "pinout",
+    "ratings",
+    "package"
+   ],
+   "verification": "datasheet-read",
+   "accessed": "2026-12-02",
+   "redistributed": false
+  }
+ ],
+ "provenance": {
+  "geometry": "original-procedural",
+  "generator": "nlgen 1.0.0",
+  "template": "ic_packages.dip",
+  "blenderVersion": "5.3.0",
+  "generatedAt": "2026-12-02T13:13:17Z",
+  "thirdPartyAssets": [],
+  "license": "unassigned - pending NOTREDA Labs licensing decision"
+ }
+}

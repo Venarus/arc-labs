@@ -1,0 +1,220 @@
+{
+  "id": "74hc74",
+  "componentDefinitionId": "74hc74",
+  "name": {
+    "tr": "74HC74 Çift D Flip-Flop",
+    "en": "74HC74 Dual D Flip-Flop"
+  },
+  "category": "logic",
+  "referencePrefix": "U",
+  "units": [
+    {
+      "name": "A",
+      "graphics": [
+        {
+          "type": "rect",
+          "x": -5,
+          "y": -5,
+          "width": 10,
+          "height": 12.5,
+          "fill": "body"
+        }
+      ],
+      "pins": [
+        {
+          "id": "1D",
+          "name": "D",
+          "number": "2",
+          "x": -10,
+          "y": -2.5,
+          "side": "left",
+          "length": 5,
+          "electricalType": "input"
+        },
+        {
+          "id": "1CLK",
+          "name": "CLK",
+          "number": "3",
+          "x": -10,
+          "y": 0,
+          "side": "left",
+          "length": 5,
+          "electricalType": "input",
+          "decoration": "clock"
+        },
+        {
+          "id": "1PRE",
+          "name": "PRE",
+          "number": "4",
+          "x": -10,
+          "y": 2.5,
+          "side": "left",
+          "length": 5,
+          "electricalType": "input",
+          "decoration": "invert"
+        },
+        {
+          "id": "1CLR",
+          "name": "CLR",
+          "number": "1",
+          "x": -10,
+          "y": 5,
+          "side": "left",
+          "length": 5,
+          "electricalType": "input",
+          "decoration": "invert"
+        },
+        {
+          "id": "1Q",
+          "name": "Q",
+          "number": "5",
+          "x": 10,
+          "y": -2.5,
+          "side": "right",
+          "length": 5,
+          "electricalType": "output"
+        },
+        {
+          "id": "1QN",
+          "name": "Q̅",
+          "number": "6",
+          "x": 10,
+          "y": 0,
+          "side": "right",
+          "length": 5,
+          "electricalType": "output"
+        }
+      ]
+    },
+    {
+      "name": "B",
+      "graphics": [
+        {
+          "type": "rect",
+          "x": -5,
+          "y": -5,
+          "width": 10,
+          "height": 12.5,
+          "fill": "body"
+        }
+      ],
+      "pins": [
+        {
+          "id": "2D",
+          "name": "D",
+          "number": "12",
+          "x": -10,
+          "y": -2.5,
+          "side": "left",
+          "length": 5,
+          "electricalType": "input"
+        },
+        {
+          "id": "2CLK",
+          "name": "CLK",
+          "number": "11",
+          "x": -10,
+          "y": 0,
+          "side": "left",
+          "length": 5,
+          "electricalType": "input",
+          "decoration": "clock"
+        },
+        {
+          "id": "2PRE",
+          "name": "PRE",
+          "number": "10",
+          "x": -10,
+          "y": 2.5,
+          "side": "left",
+          "length": 5,
+          "electricalType": "input",
+          "decoration": "invert"
+        },
+        {
+          "id": "2CLR",
+          "name": "CLR",
+          "number": "13",
+          "x": -10,
+          "y": 5,
+          "side": "left",
+          "length": 5,
+          "electricalType": "input",
+          "decoration": "invert"
+        },
+        {
+          "id": "2Q",
+          "name": "Q",
+          "number": "9",
+          "x": 10,
+          "y": -2.5,
+          "side": "right",
+          "length": 5,
+          "electricalType": "output"
+        },
+        {
+          "id": "2QN",
+          "name": "Q̅",
+          "number": "8",
+          "x": 10,
+          "y": 0,
+          "side": "right",
+          "length": 5,
+          "electricalType": "output"
+        }
+      ]
+    },
+    {
+      "name": "C",
+      "graphics": [
+        {
+          "type": "rect",
+          "x": -2.5,
+          "y": -5,
+          "width": 5,
+          "height": 10,
+          "fill": "body"
+        }
+      ],
+      "pins": [
+        {
+          "id": "VCC",
+          "name": "VCC",
+          "number": "14",
+          "x": 0,
+          "y": -10,
+          "side": "up",
+          "length": 5,
+          "electricalType": "power_in"
+        },
+        {
+          "id": "GND",
+          "name": "GND",
+          "number": "7",
+          "x": 0,
+          "y": 10,
+          "side": "down",
+          "length": 5,
+          "electricalType": "power_in"
+        }
+      ]
+    }
+  ],
+  "parameters": [],
+  "defaultValue": "74HC74",
+  "keywords": [
+    "flip-flop",
+    "lojik",
+    "d tipi"
+  ],
+  "verification": {
+    "status": "datasheet",
+    "sources": [
+      {
+        "title": "Texas Instruments SN74HC74 datasheet (SCLS094)",
+        "url": "https://www.ti.com/lit/ds/symlink/sn74hc74.pdf"
+      }
+    ],
+    "note": "14-pin D / N package."
+  }
+}

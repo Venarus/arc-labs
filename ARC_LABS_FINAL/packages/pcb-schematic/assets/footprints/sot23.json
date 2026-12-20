@@ -1,0 +1,112 @@
+{
+  "id": "sot23",
+  "name": {
+    "tr": "SOT-23",
+    "en": "SOT-23"
+  },
+  "packageName": "SOT-23",
+  "mounting": "smd",
+  "compatibleComponents": [
+    "bc847",
+    "2n7002"
+  ],
+  "pads": [
+    {
+      "number": "1",
+      "type": "smd",
+      "shape": "roundrect",
+      "x": -0.95,
+      "y": 1,
+      "width": 0.8,
+      "height": 0.9,
+      "cornerRatio": 0.2
+    },
+    {
+      "number": "2",
+      "type": "smd",
+      "shape": "roundrect",
+      "x": 0.95,
+      "y": 1,
+      "width": 0.8,
+      "height": 0.9,
+      "cornerRatio": 0.2
+    },
+    {
+      "number": "3",
+      "type": "smd",
+      "shape": "roundrect",
+      "x": 0,
+      "y": -1,
+      "width": 0.8,
+      "height": 0.9,
+      "cornerRatio": 0.2
+    }
+  ],
+  "graphics": [
+    {
+      "type": "line",
+      "layer": "silk",
+      "x1": -1.45,
+      "y1": -0.3,
+      "x2": -1.45,
+      "y2": 0.3,
+      "width": 0.15
+    },
+    {
+      "type": "line",
+      "layer": "silk",
+      "x1": 1.45,
+      "y1": -0.3,
+      "x2": 1.45,
+      "y2": 0.3,
+      "width": 0.15
+    },
+    {
+      "type": "line",
+      "layer": "silk",
+      "x1": -1.45,
+      "y1": -0.3,
+      "x2": -0.6,
+      "y2": -0.3,
+      "width": 0.15
+    },
+    {
+      "type": "line",
+      "layer": "silk",
+      "x1": 0.6,
+      "y1": -0.3,
+      "x2": 1.45,
+      "y2": -0.3,
+      "width": 0.15
+    }
+  ],
+  "courtyard": {
+    "minX": -1.7,
+    "minY": -1.7,
+    "maxX": 1.7,
+    "maxY": 1.7
+  },
+  "origin": "centre",
+  "orientation": "Pins 1 and 2 on the lower edge (pin 1 left), pin 3 centred on the upper edge.",
+  "body": {
+    "shape": "box",
+    "width": 2.9,
+    "length": 1.3,
+    "height": 1,
+    "standoff": 0.05
+  },
+  "verification": {
+    "status": "verified",
+    "sources": [
+      {
+        "title": "Diodes Incorporated SOT23 package information (rev. 2017-01-30): outline and \"Suggested pad layout\"",
+        "url": "https://www.diodes.com/assets/Package-Files/SOT23.pdf"
+      }
+    ],
+    "note": "PDF: Suggested pad layout C 2.0 / X 0.8 / Y 0.9 / Y1 2.9 mm, pads on a 0.95 mm half pitch; body 2.9 x 1.3 mm."
+  },
+  "keywords": [
+    "sot-23",
+    "smd"
+  ]
+}

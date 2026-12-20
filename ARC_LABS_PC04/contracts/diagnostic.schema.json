@@ -1,0 +1,40 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://schemas.notreda.invalid/simulation/1.0.0/diagnostic.schema.json",
+  "title": "Diagnostic",
+  "description": "@notreda/simulation tanılama kaydı. 'simulation-error': simülasyon yapılamadı; 'electrical-warning': devre çözüldü ama elektriksel sorun var. Kodların tam listesi: docs/DIAGNOSTIC_CODES.md",
+  "type": "object",
+  "required": ["id", "code", "severity", "kind", "category", "message", "messageKey", "params", "componentIds", "pins", "netIds"],
+  "additionalProperties": false,
+  "properties": {
+    "id": { "type": "string", "minLength": 1, "description": "Sonuç içinde benzersiz tanılama örneği kimliği." },
+    "code": { "type": "string", "pattern": "^[A-Z][A-Z0-9_]*$", "description": "Kararlı tanılama kodu (ör. CONN_NO_GROUND)." },
+    "severity": { "enum": ["error", "warning", "info"] },
+    "kind": { "enum": ["simulation-error", "electrical-warning", "information"] },
+    "category": {
+      "enum": ["validation", "connectivity", "model", "numerical", "electrical", "digital", "instrument", "spice", "microcontroller", "limit", "security"]
+    },
+    "message": { "type": "string", "description": "Yerelleştirilmiş ileti (varsayılan Türkçe)." },
+    "messageKey": { "type": "string", "description": "Yerelleştirme anahtarı." },
+    "params": {
+      "type": "object",
+      "additionalProperties": { "type": ["string", "number"] }
+    },
+    "componentIds": { "type": "array", "items": { "type": "string" } },
+    "pins": { "type": "array", "items": { "$ref": "#/definitions/pinReference" } },
+    "netIds": { "type": "array", "items": { "type": "string" } },
+    "time": { "type": ["number", "null"], "description": "Tanılamanın ortaya çıktığı simülasyon zamanı (s)." },
+    "hint": { "type": "string", "description": "Eyleme dönük öneri." }
+  },
+  "definitions": {
+    "pinReference": {
+      "type": "object",
+      "required": ["componentId", "pinId"],
+      "additionalProperties": false,
+      "properties": {
+        "componentId": { "type": "string", "minLength": 1 },
+        "pinId": { "type": "string", "minLength": 1 }
+      }
+    }
+  }
+}

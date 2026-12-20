@@ -1,0 +1,82 @@
+{
+  "id": "lm317",
+  "componentDefinitionId": "lm317",
+  "name": {
+    "tr": "LM317 Ayarlı Regülatör",
+    "en": "LM317 Adjustable Regulator"
+  },
+  "category": "regulator",
+  "referencePrefix": "U",
+  "units": [
+    {
+      "name": "",
+      "graphics": [
+        {
+          "type": "rect",
+          "x": -7.5,
+          "y": -2.5,
+          "width": 15,
+          "height": 7.5,
+          "fill": "body"
+        },
+        {
+          "type": "text",
+          "x": 0,
+          "y": 1.25,
+          "text": "317",
+          "size": 1.8,
+          "anchor": "middle"
+        }
+      ],
+      "pins": [
+        {
+          "id": "IN",
+          "name": "IN",
+          "number": "3",
+          "x": -12.5,
+          "y": 0,
+          "side": "left",
+          "length": 5,
+          "electricalType": "power_in"
+        },
+        {
+          "id": "OUT",
+          "name": "OUT",
+          "number": "2",
+          "x": 12.5,
+          "y": 0,
+          "side": "right",
+          "length": 5,
+          "electricalType": "power_out"
+        },
+        {
+          "id": "ADJ",
+          "name": "ADJ",
+          "number": "1",
+          "x": 0,
+          "y": 10,
+          "side": "down",
+          "length": 5,
+          "electricalType": "input"
+        }
+      ]
+    }
+  ],
+  "parameters": [],
+  "defaultValue": "LM317",
+  "keywords": [
+    "regülatör",
+    "ayarlı",
+    "lm317"
+  ],
+  "verification": {
+    "status": "datasheet",
+    "sources": [
+      {
+        "title": "Texas Instruments LM317 datasheet (SLVS044)",
+        "url": "https://www.ti.com/lit/ds/symlink/lm317.pdf"
+      }
+    ],
+    "note": "TO-220 (KCS / KCT): 1 adjust, 2 output, 3 input."
+  }
+}

@@ -1,0 +1,426 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "ntc.dsc.1n540x.do-201ad",
+ "typeNumber": 1781,
+ "category": "discrete",
+ "classification": {
+  "contractCategory": "diodes",
+  "group": {
+   "id": "rectifier-diodes",
+   "names": {
+    "tr": "Doğrultucu Diyotlar",
+    "en": "Rectifier Diodes"
+   }
+  }
+ },
+ "names": {
+  "tr": "1N5400–1N5408 doğrultucu diyot serisi (3 A)",
+  "en": "1N5400-1N5408 rectifier diode series (3 A)"
+ },
+ "description": {
+  "tr": "1N5400–1N5408 doğrultucu diyot serisi (3 A). Kılıf/yapı: DO-201AD eksenel diyot kılıfı, katot bantlı. Başlıca değerler: Ortalama ileri akım IF(AV) 3 A; Tekrarlı tepe ters gerilim VRRM 1000 V (1N5408; seri 50–1000 V); Darbe ileri akımı IFSM 200 A; İleri gerilim düşümü VF 1,2 V (IF = 3 A).",
+  "en": "1N5400-1N5408 rectifier diode series (3 A). Package: DO-201AD. Key values: Average forward current IF(AV) 3 A; Repetitive peak reverse voltage VRRM 1000 V; Surge forward current IFSM 200 A; Forward voltage VF 1,2 V."
+ },
+ "keywords": [
+  "1n540x",
+  "do-201ad",
+  "rectifier",
+  "doğrultucu diyotlar",
+  "1n5400",
+  "1n5401",
+  "1n5402",
+  "1n5404",
+  "1n5406",
+  "1n5407",
+  "1n5408"
+ ],
+ "referenceDesignatorPrefix": "D",
+ "variant": {
+  "package": "DO-201AD"
+ },
+ "mounting": {
+  "type": "tht",
+  "breadboardCompatible": true,
+  "pinPitchMm": 15.24,
+  "rowSpacingMm": null,
+  "placement": {
+   "hosts": [
+    "breadboard",
+    "pcb"
+   ],
+   "snap": "breadboard-grid",
+   "rotationStepDeg": 90,
+   "straddlesCentreChannel": false,
+   "insertion": "downward-plugs",
+   "notesTr": null
+  }
+ },
+ "physical": {
+  "units": "mm",
+  "frame": "right-handed, +Y up, seating plane Y = 0",
+  "boundingBox": {
+   "min": [
+    -8.245,
+    -3.0,
+    -2.63
+   ],
+   "max": [
+    8.245,
+    5.38,
+    2.63
+   ]
+  },
+  "size": {
+   "x": 16.49,
+   "y": 8.38,
+   "z": 5.26
+  },
+  "nominalBody": {
+   "length": 9.0,
+   "width": 5.2,
+   "height": 5.2
+  },
+  "dimensionSource": "nominal değerler; kaynak: JEDEC DO-201AD",
+  "dimensionVerification": "nominal-generic"
+ },
+ "pins": [
+  {
+   "id": "p1",
+   "number": "1",
+   "name": "K",
+   "displayName": {
+    "tr": "K",
+    "en": "K"
+   },
+   "electricalType": "passive",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_000_1",
+     "position": [
+      -7.62,
+      0.0,
+      0.0
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "tht-lead",
+     "contact": {
+      "shape": "round",
+      "sizeMm": [
+       1.25,
+       1.25
+      ],
+      "lengthMm": 3.0
+     },
+     "anchorOffsetMm": [
+      0.0,
+      3.0,
+      0.0
+     ]
+    }
+   ],
+   "noteTr": "Katot",
+   "polarity": "cathode"
+  },
+  {
+   "id": "p2",
+   "number": "2",
+   "name": "A",
+   "displayName": {
+    "tr": "A",
+    "en": "A"
+   },
+   "electricalType": "passive",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_001_2",
+     "position": [
+      7.62,
+      0.0,
+      0.0
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "tht-lead",
+     "contact": {
+      "shape": "round",
+      "sizeMm": [
+       1.25,
+       1.25
+      ],
+      "lengthMm": 3.0
+     },
+     "anchorOffsetMm": [
+      0.0,
+      3.0,
+      0.0
+     ]
+    }
+   ],
+   "noteTr": "Anot",
+   "polarity": "anode"
+  }
+ ],
+ "internalConnections": [],
+ "electrical": {
+  "parameters": [
+   {
+    "id": "if_avg",
+    "name": {
+     "tr": "Ortalama ileri akım IF(AV)",
+     "en": "Average forward current IF(AV)"
+    },
+    "unit": "A",
+    "unitSymbol": "A",
+    "valueType": "number",
+    "default": 3.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": null
+   },
+   {
+    "id": "vrrm",
+    "name": {
+     "tr": "Tekrarlı tepe ters gerilim VRRM",
+     "en": "Repetitive peak reverse voltage VRRM"
+    },
+    "unit": "V",
+    "unitSymbol": "V",
+    "valueType": "number",
+    "default": 1000.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": "1N5408; seri 50–1000 V"
+   },
+   {
+    "id": "ifsm",
+    "name": {
+     "tr": "Darbe ileri akımı IFSM",
+     "en": "Surge forward current IFSM"
+    },
+    "unit": "A",
+    "unitSymbol": "A",
+    "valueType": "number",
+    "default": 200.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": null
+   },
+   {
+    "id": "vf",
+    "name": {
+     "tr": "İleri gerilim düşümü VF",
+     "en": "Forward voltage VF"
+    },
+    "unit": "V",
+    "unitSymbol": "V",
+    "valueType": "number",
+    "default": 1.2,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "rating",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": "IF = 3 A"
+   }
+  ],
+  "simulation": {
+   "modelRef": null,
+   "deviceHint": "diode",
+   "status": "not-available"
+  }
+ },
+ "schematic": {
+  "symbolRef": "diode",
+  "status": "available"
+ },
+ "pcb": {
+  "footprintRef": "ntc.fp.do-201ad.ac7d5984",
+  "kicadEquivalent": null,
+  "packageName": "DO-201AD",
+  "footprintVerified": false,
+  "status": "available"
+ },
+ "assets": {
+  "model": "models/ntc.dsc.1n540x.do-201ad.glb",
+  "thumbnail": "thumbnails/ntc.dsc.1n540x.do-201ad.webp",
+  "metadata": "metadata/ntc.dsc.1n540x.do-201ad.json",
+  "blendSource": ""
+ },
+ "materials": [
+  "epoxy_black",
+  "band_silver",
+  "pin_tin"
+ ],
+ "dynamicMaterials": [],
+ "interactiveParts": [],
+ "attachPoints": [],
+ "extensions": {
+  "source": {
+   "package": "notreda-labs-yeni-bilesenler-0.1.0-20261203",
+   "libraryVersion": "0.1.0",
+   "category": "discrete",
+   "subcategory": "rectifier",
+   "family": "1N540x",
+   "geometryId": "ga97a5f612bf5f109",
+   "template": "axial",
+   "technicalVerification": "pending_review"
+  },
+  "variants": [
+   {
+    "part_number": "1N5400",
+    "voltage_V": 50
+   },
+   {
+    "part_number": "1N5401",
+    "voltage_V": 100
+   },
+   {
+    "part_number": "1N5402",
+    "voltage_V": 200
+   },
+   {
+    "part_number": "1N5404",
+    "voltage_V": 400
+   },
+   {
+    "part_number": "1N5406",
+    "voltage_V": 600
+   },
+   {
+    "part_number": "1N5407",
+    "voltage_V": 800
+   },
+   {
+    "part_number": "1N5408",
+    "voltage_V": 1000
+   }
+  ],
+  "polarity": {
+   "polarized": true,
+   "cathode_pin": "1",
+   "anode_pin": "2",
+   "marking": "Bant katot ucunu gösterir"
+  },
+  "marking": [
+   "1N5408"
+  ]
+ },
+ "modelStats": {
+  "triangles": 280,
+  "vertices": 226,
+  "meshes": 1,
+  "nodes": 3,
+  "instancedNodes": 0,
+  "materials": 3,
+  "textures": 0,
+  "glbBytes": 10432,
+  "generationSeconds": 0,
+  "exportSeconds": 0,
+  "thumbnailSeconds": 0,
+  "usesGpuInstancing": false,
+  "glbDrawCalls": 3
+ },
+ "capabilities": {
+  "visualModel": "available",
+  "physicalMetadata": "validated",
+  "electricalPins": "requires-validation",
+  "simulationModel": "not-applicable",
+  "schematicSymbol": "available",
+  "pcbFootprint": "available"
+ },
+ "validation": {
+  "status": "validated",
+  "pinMappingSource": "requires-validation",
+  "checks": {
+   "sourceGeometryValidation": {
+    "ok": true,
+    "detail": "automatic geometry validation of the source package"
+   },
+   "anchorPositions": {
+    "ok": true,
+    "detail": "every pin anchor of the GLB within 0.02 mm of the metadata position"
+   },
+   "glbContainer": {
+    "ok": true
+   },
+   "noTextures": {
+    "ok": true
+   }
+  },
+  "validatedAt": "2026-12-02T23:42:58Z",
+  "validatorVersion": "import_expansion 1.0.0"
+ },
+ "notes": {
+  "tr": [
+   "Şablonda işaretleme alanı yok; işaret yalnızca üst veride tutulur.",
+   "Bant katot ucunu gösterir",
+   "Teknik veriler (pin adları, anma değerleri, ölçüler) atıf yapılan belgelere dayanılarak derlenmiştir; üretici belgesiyle karşılaştırılarak doğrulanmamıştır."
+  ]
+ },
+ "references": [
+  {
+   "title": "1N5400 thru 1N5408 general purpose plastic rectifier",
+   "publisher": "Vishay",
+   "url": null,
+   "document": "88516",
+   "usedFor": [
+    "pinout",
+    "ratings",
+    "package"
+   ],
+   "verification": "engineering-knowledge",
+   "accessed": "",
+   "redistributed": false
+  },
+  {
+   "title": "1N5400 - 1N5408 data sheet",
+   "publisher": "onsemi",
+   "url": "https://www.onsemi.com/pdf/datasheet/1n5400-d.pdf",
+   "document": "1N5400/D",
+   "usedFor": [
+    "pinout",
+    "ratings",
+    "package"
+   ],
+   "verification": "engineering-knowledge",
+   "accessed": "2026-12-02",
+   "redistributed": false
+  }
+ ],
+ "provenance": {
+  "geometry": "Bu proje için üretilmiş özgün parametrik model (şablon: axial)",
+  "data": "Belirtilen üretici belgeleri ve standartlardan yapay zekâ destekli derleme",
+  "authoring": "ai_assisted",
+  "generator": "notreda_gen",
+  "sourcePackage": "notreda-labs-yeni-bilesenler-0.1.0-20261203",
+  "license": {
+   "model_3d": "Özgün geometri; üçüncü taraf CAD verisi kullanılmamıştır. Hak sahibi: proje sahibi.",
+   "metadata": "Olgusal teknik veriler; atıf yapılan belgeler yayıncılarına aittir.",
+   "generator": "GPL-3.0-or-later (Blender bpy betikleri)",
+   "trademarks": "Üretici adları ve parça numaraları yalnızca tanımlama amacıyla kullanılır."
+  },
+  "thirdPartyAssets": []
+ }
+}

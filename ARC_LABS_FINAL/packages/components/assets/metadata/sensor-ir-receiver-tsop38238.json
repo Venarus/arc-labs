@@ -1,0 +1,397 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "sensor-ir-receiver-tsop38238",
+ "typeNumber": 68,
+ "category": "sensor",
+ "names": {
+  "tr": "Kızılötesi Alıcı (TSOP38238)",
+  "en": "Infrared Receiver (TSOP38238)"
+ },
+ "description": {
+  "tr": "38 kHz taşıyıcılı uzaktan kumanda sinyalleri için kızılötesi alıcı modülü. Gövde 5,0 × 6,95 × 4,8 mm (mercek dahil). Bacak sırası (mercek önde, soldan): OUT, GND, VS."
+ },
+ "keywords": [
+  "ir",
+  "kızılötesi",
+  "alıcı",
+  "tsop",
+  "kumanda",
+  "infrared"
+ ],
+ "referenceDesignatorPrefix": "U",
+ "variant": {
+  "manufacturer": "Vishay",
+  "partNumber": "TSOP38238",
+  "package": "Minicast, 3 pin P2.54mm"
+ },
+ "mounting": {
+  "type": "tht",
+  "breadboardCompatible": true,
+  "pinPitchMm": 2.54,
+  "rowSpacingMm": null,
+  "placement": {
+   "hosts": [
+    "breadboard",
+    "pcb"
+   ],
+   "snap": "breadboard-grid",
+   "rotationStepDeg": 90,
+   "straddlesCentreChannel": false,
+   "notesTr": "Üç bacak ardışık üç ayrı şeride takılır."
+  }
+ },
+ "physical": {
+  "units": "mm",
+  "frame": "right-handed, +Y up, seating plane Y = 0",
+  "boundingBox": {
+   "min": [
+    -2.79,
+    -5.0,
+    -1.2
+   ],
+   "max": [
+    2.79,
+    8.25,
+    3.6
+   ]
+  },
+  "size": {
+   "x": 5.58,
+   "y": 13.25,
+   "z": 4.8
+  },
+  "nominalBody": {
+   "width": 5.0,
+   "height": 6.95,
+   "bodyDepth": 2.8,
+   "depth": 4.8,
+   "lensWidth": 4.0,
+   "leadPitch": 2.54,
+   "standoff": 1.3
+  },
+  "dimensionSource": "manufacturer-datasheet",
+  "dimensionVerification": "datasheet-read"
+ },
+ "pins": [
+  {
+   "id": "out",
+   "number": "1",
+   "name": "OUT",
+   "electricalType": "output",
+   "displayName": {
+    "tr": "Çıkış (aktif düşük)",
+    "en": "Output (active low)"
+   },
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "CP__out__main",
+     "position": [
+      -2.54,
+      0.0,
+      0.0
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "tht-lead",
+     "contact": {
+      "shape": "square",
+      "sizeMm": [
+       0.5
+      ],
+      "lengthMm": 5.0
+     }
+    }
+   ]
+  },
+  {
+   "id": "gnd",
+   "number": "2",
+   "name": "GND",
+   "electricalType": "ground",
+   "displayName": {
+    "tr": "Toprak (GND)",
+    "en": "Ground"
+   },
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "CP__gnd__main",
+     "position": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "tht-lead",
+     "contact": {
+      "shape": "square",
+      "sizeMm": [
+       0.5
+      ],
+      "lengthMm": 5.0
+     }
+    }
+   ]
+  },
+  {
+   "id": "vs",
+   "number": "3",
+   "name": "VS",
+   "electricalType": "power-in",
+   "displayName": {
+    "tr": "Besleme (+)",
+    "en": "Supply"
+   },
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "CP__vs__main",
+     "position": [
+      2.54,
+      0.0,
+      0.0
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "tht-lead",
+     "contact": {
+      "shape": "square",
+      "sizeMm": [
+       0.5
+      ],
+      "lengthMm": 5.0
+     }
+    }
+   ]
+  }
+ ],
+ "internalConnections": [],
+ "electrical": {
+  "parameters": [
+   {
+    "id": "supplyVoltage",
+    "name": {
+     "tr": "Besleme gerilimi",
+     "en": "Supply voltage"
+    },
+    "unit": "V",
+    "unitSymbol": "V",
+    "valueType": "number",
+    "default": 5.0,
+    "min": 2.0,
+    "max": 5.5,
+    "options": null,
+    "kind": "configurable",
+    "source": "generic-default",
+    "editable": true,
+    "noteTr": null
+   },
+   {
+    "id": "carrierFrequency",
+    "name": {
+     "tr": "Taşıyıcı frekansı",
+     "en": "Carrier frequency"
+    },
+    "unit": "Hz",
+    "unitSymbol": "Hz",
+    "valueType": "number",
+    "default": 38000.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "manufacturer-spec",
+    "editable": false,
+    "noteTr": null
+   },
+   {
+    "id": "irSignalPresent",
+    "name": {
+     "tr": "IR taşıyıcı var (ortam girdisi)",
+     "en": "IR carrier present (environment input)"
+    },
+    "unit": null,
+    "unitSymbol": "",
+    "valueType": "boolean",
+    "default": false,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "configurable",
+    "source": "generic-default",
+    "editable": true,
+    "noteTr": null
+   }
+  ],
+  "simulation": {
+   "modelRef": "notreda.sim.sensor.ir-receiver",
+   "deviceHint": null,
+   "status": "reference-only"
+  }
+ },
+ "schematic": {
+  "symbolRef": "notreda.sym.ir-receiver",
+  "status": "reference-only"
+ },
+ "pcb": {
+  "footprintRef": "notreda.fp.Vishay_MINICAST-3Pin",
+  "kicadEquivalent": "OptoDevice:Vishay_MINICAST-3Pin",
+  "packageName": "Minicast, 3 pin P2.54mm",
+  "footprintVerified": false,
+  "status": "reference-only"
+ },
+ "assets": {
+  "model": "assets/models/sensor-ir-receiver-tsop38238.glb",
+  "thumbnail": "assets/thumbnails/sensor-ir-receiver-tsop38238.png",
+  "metadata": "assets/metadata/sensor-ir-receiver-tsop38238.json",
+  "blendSource": "blender/source/sensor-ir-receiver-tsop38238.blend"
+ },
+ "materials": [
+  "NL_lens_ir_dark",
+  "NL_metal_tin"
+ ],
+ "dynamicMaterials": [],
+ "interactiveParts": [],
+ "attachPoints": [],
+ "extensions": {},
+ "modelStats": {
+  "triangles": 254,
+  "vertices": 225,
+  "meshes": 1,
+  "nodes": 5,
+  "instancedNodes": 0,
+  "materials": 2,
+  "textures": 0,
+  "glbBytes": 10280,
+  "generationSeconds": 0.0759,
+  "exportSeconds": 0.0104,
+  "thumbnailSeconds": 1.8851,
+  "usesGpuInstancing": false,
+  "glbVertices": 249,
+  "glbDrawCalls": 2,
+  "worstAnchorDistanceMm": 0.25
+ },
+ "capabilities": {
+  "visualModel": "available",
+  "physicalMetadata": "validated",
+  "electricalPins": "validated",
+  "simulationModel": "reference-only",
+  "schematicSymbol": "reference-only",
+  "pcbFootprint": "reference-only"
+ },
+ "validation": {
+  "status": "validated",
+  "pinMappingSource": "datasheet-read",
+  "checks": {
+   "requiredFields": {
+    "ok": true
+   },
+   "schemaVersion": {
+    "ok": true
+   },
+   "assetPathsPortable": {
+    "ok": true
+   },
+   "assetFilesExist": {
+    "ok": true
+   },
+   "thumbnail": {
+    "ok": true
+   },
+   "thumbnailMetadataFree": {
+    "ok": true
+   },
+   "blendSource": {
+    "ok": true
+   },
+   "pinDefinitions": {
+    "ok": true
+   },
+   "internalConnections": {
+    "ok": true
+   },
+   "electricalParameters": {
+    "ok": true
+   },
+   "materialsKnown": {
+    "ok": true
+   },
+   "glbContainer": {
+    "ok": true
+   },
+   "rootNode": {
+    "ok": true,
+    "detail": "scene roots: ['NL_ROOT__sensor-ir-receiver-tsop38238']"
+   },
+   "noTextures": {
+    "ok": true
+   },
+   "materialsMatch": {
+    "ok": true
+   },
+   "triangleCount": {
+    "ok": true
+   },
+   "unitScaleMetres": {
+    "ok": true,
+    "detail": "largest dimension 13.250 mm"
+   },
+   "boundingBox": {
+    "ok": true
+   },
+   "anchorPositions": {
+    "ok": true
+   },
+   "interactiveAndAttachNodes": {
+    "ok": true
+   },
+   "anchorGeometry": {
+    "ok": true
+   }
+  },
+  "validatedAt": "2026-12-10T06:24:15Z",
+  "validatorVersion": "1.0.0"
+ },
+ "notes": {
+  "tr": [
+   "Pin numaraları (1 = OUT, 2 = GND, 3 = VS), bacakların çizimdeki 1-2-3 sırası ve kılıf ölçüleri üretici veri sayfasından okunmuştur; mercek size bakarken 1 numaralı bacak soldadır."
+  ]
+ },
+ "references": [
+  {
+   "title": "TSOP382.., TSOP384.. IR receiver modules for remote control systems (doc. 82491, Rev. 2.1)",
+   "publisher": "Vishay",
+   "url": "https://www.vishay.com/docs/82491/tsop382.pdf",
+   "document": "82491",
+   "usedFor": [
+    "pin-numbering",
+    "pin-order",
+    "dimensions",
+    "ratings"
+   ],
+   "verification": "datasheet-read",
+   "accessed": "2026-12-02",
+   "redistributed": false
+  }
+ ],
+ "provenance": {
+  "geometry": "original-procedural",
+  "generator": "nlgen 1.0.0",
+  "template": "leaded.ir_receiver",
+  "blenderVersion": "5.3.0",
+  "generatedAt": "2026-12-02T13:14:46Z",
+  "thirdPartyAssets": [],
+  "license": "unassigned - pending NOTREDA Labs licensing decision"
+ }
+}

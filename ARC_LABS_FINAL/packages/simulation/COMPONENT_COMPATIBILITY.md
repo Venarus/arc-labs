@@ -1,0 +1,2412 @@
+# Bileşen Uyumluluğu (COMPONENT_COMPATIBILITY)
+
+Bu dosya `npm run catalog` (scripts/generate-catalog.ts) tarafından MODEL KAYDINDAN üretilir; makinece okunabilir karşılığı
+`SIMULATION_MODEL_CATALOG.json` dosyasıdır (şema: `contracts/component-model.schema.json`). Yetenek durumları çalışan koddaki
+kayıtlardır; elle yazılmış iddia içermez.
+
+## Yetenek sınıfları
+
+| Sınıf | Anlamı |
+|---|---|
+| `validated-full` — Tam uygulanmış ve doğrulanmış | Modelin denklemleri ideal elemanı tam olarak temsil eder ve bağımsız referansla sınanmıştır. |
+| `validated-simplified` — Basitleştirilmiş ve doğrulanmış | Belgelenmiş basitleştirmeler içeren model; modellenen davranış bağımsız referansla sınanmıştır. ÜRETİCİ DÜZEYİNDE DOĞRULUK İDDİA EDİLMEZ. |
+| `experimental` — Deneysel | Çalışır, ancak doğrulaması sınırlıdır; sonuçlar yalnızca nitel değerlendirme içindir. Kullanıldığında `MODEL_EXPERIMENTAL` uyarısı verilir. |
+| `not-implemented` — Uygulanmadı | Yalnızca kayıt arayüzü vardır (bacak adları kabul edilir); bileşen açık devre sayılır ve `MODEL_NOT_IMPLEMENTED` tanılaması verilir. Sahte davranış üretilmez. |
+| `unsupported` — Desteklenmiyor | Kayıtta hiç bulunmayan tanım kimlikleri: `MODEL_UNSUPPORTED` ("Bu bileşen henüz simülasyonu desteklemiyor"). |
+
+## Özet
+
+- Kayıtlı model: **220**
+- Tam uygulanmış ve doğrulanmış: **23**
+- Basitleştirilmiş ve doğrulanmış: **179**
+- Deneysel: **1**
+- Uygulanmadı (yalnızca kayıt arayüzü): **17**
+
+PC 3 bileşen kütüphanesindeki 100 bileşen türünün TAMAMI simülasyona hazır DEĞİLDİR. Bir bileşen tanımı, `simulation.modelId`
+alanıyla (veya tanım kimliği / takma adıyla) aşağıdaki modellerden birine eşlenirse simüle edilir; aksi halde açıkça bildirilir.
+
+## Görev tanımındaki öncelikli bileşenler
+
+### Temel bileşenler
+
+| Bileşen | Model kimliği | Durum | Doğruluk sınıfı |
+|---|---|---|---|
+| Dirençler | `resistor` | Tam uygulanmış ve doğrulanmış | ideal |
+| Kondansatörler | `capacitor` | Tam uygulanmış ve doğrulanmış | ideal |
+| Bobinler | `inductor` | Tam uygulanmış ve doğrulanmış | ideal |
+| Potansiyometreler | `potentiometer` | Basitleştirilmiş ve doğrulanmış | ideal |
+| Piller | `battery` | Tam uygulanmış ve doğrulanmış | ideal |
+| DC gerilim kaynakları | `dc-voltage-source` | Tam uygulanmış ve doğrulanmış | ideal |
+| DC gerilim kaynakları | `voltage-source` | Tam uygulanmış ve doğrulanmış | ideal |
+| DC gerilim kaynakları | `ac-voltage-source` | Tam uygulanmış ve doğrulanmış | ideal |
+| Akım kaynakları | `dc-current-source` | Tam uygulanmış ve doğrulanmış | ideal |
+| Akım kaynakları | `current-source` | Tam uygulanmış ve doğrulanmış | ideal |
+| Butonlar | `push-button` | Basitleştirilmiş ve doğrulanmış | basitleştirilmiş eğitim modeli |
+| Butonlar | `push-button-4pin` | Basitleştirilmiş ve doğrulanmış | basitleştirilmiş eğitim modeli |
+| Mekanik anahtarlar | `switch-spst` | Basitleştirilmiş ve doğrulanmış | basitleştirilmiş eğitim modeli |
+| Mekanik anahtarlar | `switch-spdt` | Basitleştirilmiş ve doğrulanmış | basitleştirilmiş eğitim modeli |
+| Breadboardlar | `breadboard-830` | Tam uygulanmış ve doğrulanmış | yalnızca bağlantı |
+| Breadboardlar | `breadboard-400` | Tam uygulanmış ve doğrulanmış | yalnızca bağlantı |
+| Breadboardlar | `breadboard-170` | Tam uygulanmış ve doğrulanmış | yalnızca bağlantı |
+| Atlama telleri | `jumper-wire` | Tam uygulanmış ve doğrulanmış | yalnızca bağlantı |
+
+### Yarı iletkenler
+
+| Bileşen | Model kimliği | Durum | Doğruluk sınıfı |
+|---|---|---|---|
+| Doğrultucu diyotlar | `diode-rectifier` | Basitleştirilmiş ve doğrulanmış | fiziksel parametreli |
+| Küçük sinyal diyotları | `diode-small-signal` | Basitleştirilmiş ve doğrulanmış | fiziksel parametreli |
+| Schottky diyotlar | `diode-schottky` | Basitleştirilmiş ve doğrulanmış | fiziksel parametreli |
+| Zener diyotlar | `diode-zener` | Basitleştirilmiş ve doğrulanmış | fiziksel parametreli |
+| LED'ler | `led` | Basitleştirilmiş ve doğrulanmış | basitleştirilmiş eğitim modeli |
+| RGB LED'ler | `rgb-led` | Basitleştirilmiş ve doğrulanmış | basitleştirilmiş eğitim modeli |
+| NPN transistörler | `bjt-npn` | Basitleştirilmiş ve doğrulanmış | fiziksel parametreli |
+| PNP transistörler | `bjt-pnp` | Basitleştirilmiş ve doğrulanmış | fiziksel parametreli |
+| N kanal MOSFET'ler | `mosfet-n` | Basitleştirilmiş ve doğrulanmış | fiziksel parametreli |
+| P kanal MOSFET'ler | `mosfet-p` | Basitleştirilmiş ve doğrulanmış | fiziksel parametreli |
+
+### Tümdevreler
+
+| Bileşen | Model kimliği | Durum | Doğruluk sınıfı |
+|---|---|---|---|
+| NE555 | `ne555` | Basitleştirilmiş ve doğrulanmış | davranışsal |
+| LM358 | `lm358` | Basitleştirilmiş ve doğrulanmış | davranışsal |
+| LM324 | `lm324` | Basitleştirilmiş ve doğrulanmış | davranışsal |
+| LM393 | `lm393` | Basitleştirilmiş ve doğrulanmış | davranışsal |
+| LM741 | `lm741` | Basitleştirilmiş ve doğrulanmış | davranışsal |
+| 74HC00 / 04 / 08 / 32 / 86 | `74hc00` | Basitleştirilmiş ve doğrulanmış | davranışsal |
+| 74HC00 / 04 / 08 / 32 / 86 | `74hc04` | Basitleştirilmiş ve doğrulanmış | davranışsal |
+| 74HC00 / 04 / 08 / 32 / 86 | `74hc08` | Basitleştirilmiş ve doğrulanmış | davranışsal |
+| 74HC00 / 04 / 08 / 32 / 86 | `74hc32` | Basitleştirilmiş ve doğrulanmış | davranışsal |
+| 74HC00 / 04 / 08 / 32 / 86 | `74hc86` | Basitleştirilmiş ve doğrulanmış | davranışsal |
+| 74HC74 | `74hc74` | Basitleştirilmiş ve doğrulanmış | davranışsal |
+| 74HC595 | `74hc595` | Basitleştirilmiş ve doğrulanmış | davranışsal |
+| CD4017 | `cd4017` | Basitleştirilmiş ve doğrulanmış | davranışsal |
+| LM386 | `lm386` | Deneysel | davranışsal |
+| ULN2003A | `uln2003a` | Basitleştirilmiş ve doğrulanmış | fiziksel parametreli |
+
+### Sensörler ve çıkış bileşenleri
+
+| Bileşen | Model kimliği | Durum | Doğruluk sınıfı |
+|---|---|---|---|
+| Foto dirençler | `photoresistor` | Basitleştirilmiş ve doğrulanmış | basitleştirilmiş eğitim modeli |
+| Termistörler | `thermistor` | Basitleştirilmiş ve doğrulanmış | basitleştirilmiş eğitim modeli |
+| Sıcaklık sensörleri | `lm35` | Basitleştirilmiş ve doğrulanmış | davranışsal |
+| Sıcaklık sensörleri | `tmp36` | Basitleştirilmiş ve doğrulanmış | davranışsal |
+| DC motorlar | `dc-motor` | Basitleştirilmiş ve doğrulanmış | fiziksel parametreli |
+| Buzzerlar | `buzzer` | Basitleştirilmiş ve doğrulanmış | basitleştirilmiş eğitim modeli |
+| Röleler | `relay` | Basitleştirilmiş ve doğrulanmış | basitleştirilmiş eğitim modeli |
+| Yedi parçalı göstergeler | `seven-segment` | Basitleştirilmiş ve doğrulanmış | basitleştirilmiş eğitim modeli |
+
+### Mikrodenetleyici kartları ve cihazlar
+
+| Bileşen | Model kimliği | Durum | Doğruluk sınıfı |
+|---|---|---|---|
+| Arduino Uno R3 / Nano (ATmega328P) | `arduino-uno` | Basitleştirilmiş ve doğrulanmış | davranışsal |
+| Arduino Uno R3 / Nano (ATmega328P) | `arduino-nano` | Basitleştirilmiş ve doğrulanmış | davranışsal |
+| Fonksiyon üreteci, laboratuvar güç kaynağı | `function-generator` | Tam uygulanmış ve doğrulanmış | ideal |
+| Fonksiyon üreteci, laboratuvar güç kaynağı | `lab-power-supply` | Basitleştirilmiş ve doğrulanmış | ideal |
+
+## 3B görselleştirme çıktıları ve türetimleri
+
+Bileşen sonuçlarındaki `visual` alanı PC 2 (Three.js motoru) içindir. Değerler basitleştirilmiş modellerden türetilir;
+fiziksel (fotometrik, akustik, mekanik) doğruluk iddiası taşımaz.
+
+| Alan | Türetim |
+|---|---|
+| `ledIntensity` (0..1) | clamp(I_F / I_anma, 0, 1); I_anma = `forwardCurrent` parametresi (varsayılan 20 mA). Işık akısının akımla doğrusal değiştiği varsayılır. |
+| `rgb` {r, g, b} (0..1) | Her kanal için clamp(I_kanal / I_anma, 0, 1). Renk karışımı ve algısal düzeltme uygulanmaz. |
+| `motorSpeed` (rad/s), `motorDirection` | Motor modelinin mekanik durum değişkeni ω; yön = işaret(ω) (|ω| < 10⁻³ rad/s ise 0). |
+| `relayEnergized`, `switchClosed` | Rölenin ayrık durumu: bobin gerilimi çekme eşiğini aşınca true, bırakma eşiğinin altına inince false (histerezis). |
+| `switchClosed` (anahtar, buton) | Bileşenin etkileşimli durumu (`closed`, `pressed`, `position`). |
+| `segments` {a..g, dp} (0..1) | Her parça için clamp(I_parça / I_anma, 0, 1); `state.character` 0,1 eşiğiyle çözülen karakterdir. |
+| `digitalLevels` | Sayısal bacakların son mantık seviyeleri (L / H / X / Z). |
+| `buzzerActive`, `buzzerFrequency` | Uç gerilimi en düşük çalışma geriliminin üzerindeyse etkin; frekans model parametresidir (ses sentezi yapılmaz). |
+
+## Sınır değerleri (ratings)
+
+Motor sınır değeri UYDURMAZ. Aşım uyarıları (`ELEC_OVERCURRENT`, `ELEC_OVERVOLTAGE`, `ELEC_OVERPOWER`, `ELEC_REVERSE_POLARITY`)
+yalnızca (a) bileşen tanımının `ratings` alanında veya örnek parametrelerinde (`maxCurrent`, `maxVoltage`, `maxPower`,
+`maxReverseVoltage`) açıkça verilen ya da (b) aşağıdaki tabloda kaynağı belirtilen değerlere göre üretilir.
+Simülasyon, fiziksel bir devrenin güvenliğini garanti etmez.
+
+| Model | Sınırlar | Kaynak |
+|---|---|---|
+| `lm741` | maxSupplyVoltage = 44, minSupplyVoltage = 20 | Texas Instruments LM741 veri sayfası (SNOSC25): mutlak en yüksek besleme ±22 V (toplam 44 V), en düşük ±10 V |
+| `lm358` | maxSupplyVoltage = 32, minSupplyVoltage = 3 | Texas Instruments LM358 veri sayfası (SLOS068): mutlak en yüksek besleme 32 V, önerilen 3–30 V |
+| `lm324` | maxSupplyVoltage = 32, minSupplyVoltage = 3 | Texas Instruments LM324 veri sayfası (SLOS066): mutlak en yüksek besleme 32 V, önerilen 3–30 V |
+| `lm393` | maxSupplyVoltage = 36, minSupplyVoltage = 2 | Texas Instruments LM393 veri sayfası: mutlak en yüksek besleme 36 V, önerilen 2–30 V |
+| `comparator` | maxSupplyVoltage = 36, minSupplyVoltage = 2 | Genel karşılaştırıcı: LM393 hücresiyle aynı tipik değerler; sınırlar parçanın veri sayfasından verilmelidir |
+| `lm339` | maxSupplyVoltage = 36, minSupplyVoltage = 2 | Texas Instruments LM339 veri sayfası: mutlak en yüksek besleme 36 V, önerilen 2–30 V |
+| `lm386` | maxSupplyVoltage = 15, minSupplyVoltage = 4 | Texas Instruments LM386 veri sayfası (SNAS545): LM386N-1/-3 mutlak en yüksek besleme 15 V, çalışma 4–12 V |
+| `ne555` | maxSupplyVoltage = 16, minSupplyVoltage = 4.5 | Texas Instruments NE555 veri sayfası: önerilen çalışma beslemesi 4,5–16 V |
+| `ne556` | maxSupplyVoltage = 16, minSupplyVoltage = 4.5 | Texas Instruments NE555 veri sayfası: önerilen çalışma beslemesi 4,5–16 V |
+| `uln2003a` | maxVoltage = 50 | Texas Instruments ULN2003A veri sayfası: en yüksek toplayıcı–yayıcı gerilimi 50 V, kanal başına en yüksek toplayıcı akımı 500 mA |
+| `uln2803a` | maxVoltage = 50 | Texas Instruments ULN2003A veri sayfası: en yüksek toplayıcı–yayıcı gerilimi 50 V, kanal başına en yüksek toplayıcı akımı 500 mA |
+
+## Tüm modeller
+
+| Model kimliği | Ad | Alan | Durum | Doğruluk sınıfı | DC | AC | Geçici | Sayısal | Doğrulama testleri |
+|---|---|---|---|---|:-:|:-:|:-:|:-:|---|
+| `ground` | Toprak | connectivity | Tam uygulanmış ve doğrulanmış | yalnızca bağlantı | ✓ | ✓ | ✓ | ✓ | `tests/connectivity/connectivity.test.ts` |
+| `junction` | Bağlantı düğümü | connectivity | Tam uygulanmış ve doğrulanmış | yalnızca bağlantı | ✓ | ✓ | ✓ | ✓ | `tests/connectivity/connectivity.test.ts` |
+| `jumper-wire` | Atlama teli | connectivity | Tam uygulanmış ve doğrulanmış | yalnızca bağlantı | ✓ | ✓ | ✓ | ✓ | `tests/connectivity/connectivity.test.ts` |
+| `breadboard-830` | Breadboard (830 delik) | connectivity | Tam uygulanmış ve doğrulanmış | yalnızca bağlantı | ✓ | ✓ | ✓ | ✓ | `tests/connectivity/connectivity.test.ts` |
+| `breadboard-400` | Breadboard (400 delik) | connectivity | Tam uygulanmış ve doğrulanmış | yalnızca bağlantı | ✓ | ✓ | ✓ | ✓ | `tests/connectivity/connectivity.test.ts` |
+| `breadboard-170` | Breadboard (170 delik) | connectivity | Tam uygulanmış ve doğrulanmış | yalnızca bağlantı | ✓ | ✓ | ✓ | ✓ | `tests/connectivity/connectivity.test.ts` |
+| `resistor` | Direnç | analog | Tam uygulanmış ve doğrulanmış | ideal | ✓ | ✓ | ✓ | — | `tests/dc/linear.test.ts` |
+| `capacitor` | Kondansatör | analog | Tam uygulanmış ve doğrulanmış | ideal | ✓ | ✓ | ✓ | — | `tests/transient/transient.test.ts`, `tests/ac/ac.test.ts` |
+| `inductor` | Bobin | analog | Tam uygulanmış ve doğrulanmış | ideal | ✓ | ✓ | ✓ | — | `tests/transient/transient.test.ts`, `tests/ac/ac.test.ts` |
+| `potentiometer` | Potansiyometre | analog | Basitleştirilmiş ve doğrulanmış | ideal | ✓ | ✓ | ✓ | — | `tests/dc/linear.test.ts` |
+| `battery` | Pil | analog | Tam uygulanmış ve doğrulanmış | ideal | ✓ | ✓ | ✓ | — | `tests/dc/linear.test.ts`, `tests/ac/ac.test.ts`, `tests/transient/transient.test.ts` |
+| `dc-voltage-source` | DC gerilim kaynağı | analog | Tam uygulanmış ve doğrulanmış | ideal | ✓ | ✓ | ✓ | — | `tests/dc/linear.test.ts`, `tests/ac/ac.test.ts`, `tests/transient/transient.test.ts` |
+| `voltage-source` | Gerilim kaynağı (dalga biçimli) | analog | Tam uygulanmış ve doğrulanmış | ideal | ✓ | ✓ | ✓ | — | `tests/dc/linear.test.ts`, `tests/ac/ac.test.ts`, `tests/transient/transient.test.ts` |
+| `ac-voltage-source` | AC gerilim kaynağı | analog | Tam uygulanmış ve doğrulanmış | ideal | ✓ | ✓ | ✓ | — | `tests/dc/linear.test.ts`, `tests/ac/ac.test.ts`, `tests/transient/transient.test.ts` |
+| `function-generator` | Fonksiyon üreteci | analog | Tam uygulanmış ve doğrulanmış | ideal | ✓ | ✓ | ✓ | — | `tests/dc/linear.test.ts`, `tests/ac/ac.test.ts`, `tests/transient/transient.test.ts` |
+| `dc-current-source` | DC akım kaynağı | analog | Tam uygulanmış ve doğrulanmış | ideal | ✓ | ✓ | ✓ | — | `tests/dc/linear.test.ts` |
+| `current-source` | Akım kaynağı (dalga biçimli) | analog | Tam uygulanmış ve doğrulanmış | ideal | ✓ | ✓ | ✓ | — | `tests/dc/linear.test.ts` |
+| `vcvs` | Gerilim kontrollü gerilim kaynağı | analog | Tam uygulanmış ve doğrulanmış | ideal | ✓ | ✓ | ✓ | — | `tests/dc/linear.test.ts` |
+| `vccs` | Gerilim kontrollü akım kaynağı | analog | Tam uygulanmış ve doğrulanmış | ideal | ✓ | ✓ | ✓ | — | `tests/dc/linear.test.ts` |
+| `cccs` | Akım kontrollü akım kaynağı | analog | Tam uygulanmış ve doğrulanmış | ideal | ✓ | ✓ | ✓ | — | `tests/dc/linear.test.ts` |
+| `ccvs` | Akım kontrollü gerilim kaynağı | analog | Tam uygulanmış ve doğrulanmış | ideal | ✓ | ✓ | ✓ | — | `tests/dc/linear.test.ts` |
+| `switch-spst` | Anahtar (SPST) | analog | Basitleştirilmiş ve doğrulanmış | basitleştirilmiş eğitim modeli | ✓ | ✓ | ✓ | — | `tests/dc/linear.test.ts`, `tests/transient/transient.test.ts` |
+| `push-button` | Buton (anlık) | analog | Basitleştirilmiş ve doğrulanmış | basitleştirilmiş eğitim modeli | ✓ | ✓ | ✓ | — | `tests/dc/linear.test.ts`, `tests/transient/transient.test.ts` |
+| `push-button-4pin` | Dokunmatik buton (4 bacaklı) | analog | Basitleştirilmiş ve doğrulanmış | basitleştirilmiş eğitim modeli | ✓ | ✓ | ✓ | — | `tests/dc/linear.test.ts`, `tests/transient/transient.test.ts` |
+| `switch-spdt` | Anahtar (SPDT) | analog | Basitleştirilmiş ve doğrulanmış | basitleştirilmiş eğitim modeli | ✓ | ✓ | ✓ | — | `tests/dc/linear.test.ts`, `tests/transient/transient.test.ts` |
+| `diode` | Diyot | analog | Basitleştirilmiş ve doğrulanmış | fiziksel parametreli | ✓ | ✓ | ✓ | — | `tests/dc/nonlinear.test.ts`, `tests/spice/ngspice-reference.test.ts`, `tests/transient/transient.test.ts` |
+| `diode-rectifier` | Doğrultucu diyot | analog | Basitleştirilmiş ve doğrulanmış | fiziksel parametreli | ✓ | ✓ | ✓ | — | `tests/dc/nonlinear.test.ts`, `tests/spice/ngspice-reference.test.ts`, `tests/transient/transient.test.ts` |
+| `diode-small-signal` | Küçük sinyal diyodu | analog | Basitleştirilmiş ve doğrulanmış | fiziksel parametreli | ✓ | ✓ | ✓ | — | `tests/dc/nonlinear.test.ts`, `tests/spice/ngspice-reference.test.ts`, `tests/transient/transient.test.ts` |
+| `diode-schottky` | Schottky diyot | analog | Basitleştirilmiş ve doğrulanmış | fiziksel parametreli | ✓ | ✓ | ✓ | — | `tests/dc/nonlinear.test.ts`, `tests/spice/ngspice-reference.test.ts`, `tests/transient/transient.test.ts` |
+| `diode-zener` | Zener diyot | analog | Basitleştirilmiş ve doğrulanmış | fiziksel parametreli | ✓ | ✓ | ✓ | — | `tests/dc/nonlinear.test.ts`, `tests/spice/ngspice-reference.test.ts` |
+| `led` | LED | analog | Basitleştirilmiş ve doğrulanmış | basitleştirilmiş eğitim modeli | ✓ | ✓ | ✓ | — | `tests/dc/nonlinear.test.ts` |
+| `rgb-led` | RGB LED | analog | Basitleştirilmiş ve doğrulanmış | basitleştirilmiş eğitim modeli | ✓ | ✓ | ✓ | — | `tests/dc/nonlinear.test.ts` |
+| `bjt-npn` | NPN transistör | analog | Basitleştirilmiş ve doğrulanmış | fiziksel parametreli | ✓ | ✓ | ✓ | — | `tests/dc/nonlinear.test.ts`, `tests/spice/ngspice-reference.test.ts` |
+| `bjt-pnp` | PNP transistör | analog | Basitleştirilmiş ve doğrulanmış | fiziksel parametreli | ✓ | ✓ | ✓ | — | `tests/dc/nonlinear.test.ts`, `tests/spice/ngspice-reference.test.ts` |
+| `mosfet-n` | N kanal MOSFET | analog | Basitleştirilmiş ve doğrulanmış | fiziksel parametreli | ✓ | ✓ | ✓ | — | `tests/dc/nonlinear.test.ts`, `tests/spice/ngspice-reference.test.ts` |
+| `mosfet-p` | P kanal MOSFET | analog | Basitleştirilmiş ve doğrulanmış | fiziksel parametreli | ✓ | ✓ | ✓ | — | `tests/dc/nonlinear.test.ts`, `tests/spice/ngspice-reference.test.ts` |
+| `opamp` | İşlemsel yükselteç (genel) | analog | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | — | `tests/models/ics.test.ts`, `tests/ac/ac.test.ts` |
+| `lm741` | LM741 işlemsel yükselteç | analog | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | — | `tests/models/ics.test.ts` |
+| `lm358` | LM358 çift işlemsel yükselteç | analog | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | — | `tests/models/ics.test.ts` |
+| `lm324` | LM324 dörtlü işlemsel yükselteç | analog | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | — | `tests/models/ics.test.ts` |
+| `lm393` | LM393 çift karşılaştırıcı | analog | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | — | `tests/models/ics.test.ts` |
+| `comparator` | Karşılaştırıcı (tek, açık toplayıcı) | analog | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | — | `tests/models/ics.test.ts`, `tests/models/families.test.ts` |
+| `lm339` | LM339 dörtlü karşılaştırıcı | analog | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | — | `tests/models/ics.test.ts`, `tests/models/families.test.ts` |
+| `lm386` | LM386 ses güç yükselteci | analog | Deneysel | davranışsal | ✓ | ✓ | ✓ | — | `tests/models/ics.test.ts` |
+| `ne555` | NE555 zamanlayıcı | mixed | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | — | `tests/models/ics.test.ts` |
+| `ne556` | NE556 çift zamanlayıcı | mixed | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | — | `tests/models/ics.test.ts`, `tests/models/families.test.ts` |
+| `instrumentation-amplifier` | Enstrümantasyon yükselteci (üç yükselteçli) | analog | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | — | `tests/models/families.test.ts` |
+| `photoresistor` | Fotodirenç (LDR) | analog | Basitleştirilmiş ve doğrulanmış | basitleştirilmiş eğitim modeli | ✓ | ✓ | ✓ | — | `tests/models/sensors.test.ts` |
+| `thermistor` | NTC termistör | analog | Basitleştirilmiş ve doğrulanmış | basitleştirilmiş eğitim modeli | ✓ | ✓ | ✓ | — | `tests/models/sensors.test.ts` |
+| `lm35` | LM35 sıcaklık sensörü | analog | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | — | `tests/models/sensors.test.ts` |
+| `tmp36` | TMP36 sıcaklık sensörü | analog | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | — | `tests/models/sensors.test.ts` |
+| `dc-motor` | DC motor (fırçalı) | analog | Basitleştirilmiş ve doğrulanmış | fiziksel parametreli | ✓ | ✓ | ✓ | — | `tests/models/outputs.test.ts` |
+| `buzzer` | Buzzer (aktif) | analog | Basitleştirilmiş ve doğrulanmış | basitleştirilmiş eğitim modeli | ✓ | ✓ | ✓ | — | `tests/models/outputs.test.ts` |
+| `relay` | Röle (SPDT) | analog | Basitleştirilmiş ve doğrulanmış | basitleştirilmiş eğitim modeli | ✓ | ✓ | ✓ | — | `tests/models/outputs.test.ts` |
+| `seven-segment` | Yedi parçalı gösterge | analog | Basitleştirilmiş ve doğrulanmış | basitleştirilmiş eğitim modeli | ✓ | ✓ | ✓ | — | `tests/models/outputs.test.ts` |
+| `uln2003a` | ULN2003A Darlington dizisi | analog | Basitleştirilmiş ve doğrulanmış | fiziksel parametreli | ✓ | ✓ | ✓ | — | `tests/models/outputs.test.ts` |
+| `uln2803a` | ULN2803A Darlington dizisi (8 kanal) | analog | Basitleştirilmiş ve doğrulanmış | fiziksel parametreli | ✓ | ✓ | ✓ | — | `tests/models/outputs.test.ts` |
+| `lab-power-supply` | Laboratuvar güç kaynağı (CV/CC) | instrument | Basitleştirilmiş ve doğrulanmış | ideal | ✓ | ✓ | ✓ | — | `tests/instruments/instruments.test.ts` |
+| `bridge-rectifier` | Köprü doğrultucu | analog | Basitleştirilmiş ve doğrulanmış | basitleştirilmiş eğitim modeli | ✓ | ✓ | ✓ | — | `tests/models/extended.test.ts` |
+| `resistor-network-bussed` | Direnç ağı (ortak uçlu, 8 dirençli) | analog | Tam uygulanmış ve doğrulanmış | ideal | ✓ | ✓ | ✓ | — | `tests/models/extended.test.ts` |
+| `dip-switch-4` | DIP anahtar (4'lü) | analog | Basitleştirilmiş ve doğrulanmış | basitleştirilmiş eğitim modeli | ✓ | ✓ | ✓ | — | `tests/models/extended.test.ts` |
+| `rotary-encoder` | Döner kodlayıcı (artımlı, butonlu) | analog | Basitleştirilmiş ve doğrulanmış | basitleştirilmiş eğitim modeli | ✓ | ✓ | ✓ | — | `tests/models/extended.test.ts` |
+| `buzzer-passive` | Buzzer (pasif, piezo) | analog | Basitleştirilmiş ve doğrulanmış | basitleştirilmiş eğitim modeli | ✓ | ✓ | ✓ | — | `tests/models/extended.test.ts` |
+| `thermistor-ptc` | PTC termistör | analog | Basitleştirilmiş ve doğrulanmış | basitleştirilmiş eğitim modeli | ✓ | ✓ | ✓ | — | `tests/models/extended.test.ts` |
+| `photodiode` | Fotodiyot | analog | Basitleştirilmiş ve doğrulanmış | basitleştirilmiş eğitim modeli | ✓ | ✓ | ✓ | — | `tests/models/extended.test.ts` |
+| `optocoupler` | Optokuplör (fototransistör çıkışlı) | analog | Basitleştirilmiş ve doğrulanmış | basitleştirilmiş eğitim modeli | ✓ | ✓ | ✓ | — | `tests/models/extended.test.ts` |
+| `jfet-n` | JFET (N kanal) | analog | Basitleştirilmiş ve doğrulanmış | basitleştirilmiş eğitim modeli | ✓ | ✓ | ✓ | — | `tests/models/extended.test.ts` |
+| `jfet-p` | JFET (P kanal) | analog | Basitleştirilmiş ve doğrulanmış | basitleştirilmiş eğitim modeli | ✓ | ✓ | ✓ | — | `tests/models/extended.test.ts` |
+| `scr` | Tristör (SCR) | analog | Basitleştirilmiş ve doğrulanmış | basitleştirilmiş eğitim modeli | ✓ | ✓ | ✓ | — | `tests/models/extended.test.ts` |
+| `triac` | Triyak | analog | Basitleştirilmiş ve doğrulanmış | basitleştirilmiş eğitim modeli | ✓ | ✓ | ✓ | — | `tests/models/extended.test.ts` |
+| `servo-motor` | Servo motor (konum denetimli) | analog | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | — | `tests/models/extended.test.ts` |
+| `stepper-motor` | Adım motoru (tek kutuplu, 4 fazlı) | analog | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | — | `tests/models/extended.test.ts` |
+| `lcd-1602` | Karakter LCD 16×2 (HD44780) | mixed | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | ✓ | `tests/models/extended.test.ts` |
+| `ultrasonic-hc-sr04` | Ultrasonik mesafe sensörü (tetik/yankı) | analog | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | — | `tests/models/extended.test.ts` |
+| `hall-sensor` | Hall etkili anahtar (açık kollektör) | analog | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | — | `tests/models/extended.test.ts` |
+| `pir-sensor` | PIR hareket sensörü modülü | analog | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | — | `tests/models/extended.test.ts` |
+| `ir-receiver` | Kızılötesi alıcı (kip çözücülü) | analog | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | — | `tests/models/extended.test.ts` |
+| `soil-moisture-sensor` | Toprak nemi sensörü (analog çıkışlı) | analog | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | — | `tests/models/extended.test.ts` |
+| `multimeter` | Dijital multimetre | instrument | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | — | `tests/models/bench-instruments.test.ts` |
+| `oscilloscope` | Osiloskop (2 kanal) | instrument | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | — | `tests/models/bench-instruments.test.ts` |
+| `bench-function-generator` | Fonksiyon üreteci (tezgâh tipi) | instrument | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | — | `tests/models/bench-instruments.test.ts` |
+| `linear-regulator` | Doğrusal gerilim düzenleyici (sabit çıkışlı) | analog | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | — | `tests/models/families.test.ts` |
+| `adjustable-regulator` | Doğrusal gerilim düzenleyici (ayarlı) | analog | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | — | `tests/models/families.test.ts` |
+| `fuse` | Sigorta (eriyen telli) | analog | Basitleştirilmiş ve doğrulanmış | basitleştirilmiş eğitim modeli | ✓ | ✓ | ✓ | — | `tests/models/families.test.ts` |
+| `fuse-resettable` | Kendini onaran sigorta (PPTC) | analog | Basitleştirilmiş ve doğrulanmış | basitleştirilmiş eğitim modeli | ✓ | ✓ | ✓ | — | `tests/models/families.test.ts` |
+| `darlington-npn` | Darlington transistör (NPN) | analog | Basitleştirilmiş ve doğrulanmış | fiziksel parametreli | ✓ | ✓ | ✓ | — | `tests/models/families.test.ts` |
+| `darlington-pnp` | Darlington transistör (PNP) | analog | Basitleştirilmiş ve doğrulanmış | fiziksel parametreli | ✓ | ✓ | ✓ | — | `tests/models/families.test.ts` |
+| `igbt` | IGBT (N kanal) | analog | Basitleştirilmiş ve doğrulanmış | basitleştirilmiş eğitim modeli | ✓ | ✓ | ✓ | — | `tests/models/families.test.ts` |
+| `clamp-bidirectional` | Çift yönlü gerilim kırpıcı (TVS / varistör) | analog | Basitleştirilmiş ve doğrulanmış | basitleştirilmiş eğitim modeli | ✓ | ✓ | ✓ | — | `tests/models/families.test.ts` |
+| `crystal` | Kuvars kristali / rezonatör | analog | Basitleştirilmiş ve doğrulanmış | basitleştirilmiş eğitim modeli | ✓ | ✓ | ✓ | — | `tests/models/families.test.ts` |
+| `speaker` | Hoparlör | analog | Basitleştirilmiş ve doğrulanmış | basitleştirilmiş eğitim modeli | ✓ | ✓ | ✓ | — | `tests/models/families.test.ts` |
+| `analog-switch-quad` | Dörtlü iki yönlü analog anahtar (CD4066 / CD4016) | analog | Basitleştirilmiş ve doğrulanmış | basitleştirilmiş eğitim modeli | ✓ | ✓ | ✓ | — | `tests/models/families.test.ts` |
+| `analog-mux-8` | 8 kanallı analog çoklayıcı (CD4051) | analog | Basitleştirilmiş ve doğrulanmış | basitleştirilmiş eğitim modeli | ✓ | ✓ | ✓ | — | `tests/models/families.test.ts` |
+| `analog-mux-dual-4` | Çift 4 kanallı analog çoklayıcı (CD4052) | analog | Basitleştirilmiş ve doğrulanmış | basitleştirilmiş eğitim modeli | ✓ | ✓ | ✓ | — | `tests/models/families.test.ts` |
+| `analog-mux-triple-2` | Üçlü 2 kanallı analog çoklayıcı (CD4053) | analog | Basitleştirilmiş ve doğrulanmış | basitleştirilmiş eğitim modeli | ✓ | ✓ | ✓ | — | `tests/models/families.test.ts` |
+| `dip-switch-12` | DIP anahtar (en çok 12 konum) | analog | Basitleştirilmiş ve doğrulanmış | basitleştirilmiş eğitim modeli | ✓ | ✓ | ✓ | — | `tests/models/families.test.ts` |
+| `switch-dpdt` | Anahtar (DPDT) | analog | Basitleştirilmiş ve doğrulanmış | basitleştirilmiş eğitim modeli | ✓ | ✓ | ✓ | — | `tests/models/families.test.ts` |
+| `switch-dpst` | Anahtar (DPST) | analog | Basitleştirilmiş ve doğrulanmış | basitleştirilmiş eğitim modeli | ✓ | ✓ | ✓ | — | `tests/models/families.test.ts` |
+| `diode-dual` | Çift diyot (aynı kılıfta iki diyot) | analog | Basitleştirilmiş ve doğrulanmış | fiziksel parametreli | ✓ | ✓ | ✓ | — | `tests/models/families.test.ts` |
+| `resistor-network-sip` | Direnç ağı (ortak uçlu, en çok 13 dirençli) | analog | Tam uygulanmış ve doğrulanmış | ideal | ✓ | ✓ | ✓ | — | `tests/models/families.test.ts` |
+| `resistor-network-isolated` | Direnç dizisi (yalıtılmış, en çok 8 dirençli) | analog | Tam uygulanmış ve doğrulanmış | ideal | ✓ | ✓ | ✓ | — | `tests/models/families.test.ts` |
+| `74hc00` | 74HC00 dörtlü NAND | digital | Basitleştirilmiş ve doğrulanmış | davranışsal | — | — | — | ✓ | `tests/digital/gates.test.ts`, `tests/mixed/mixed.test.ts` |
+| `74hc04` | 74HC04 altılı evirici | digital | Basitleştirilmiş ve doğrulanmış | davranışsal | — | — | — | ✓ | `tests/digital/gates.test.ts`, `tests/mixed/mixed.test.ts` |
+| `74hc08` | 74HC08 dörtlü AND | digital | Basitleştirilmiş ve doğrulanmış | davranışsal | — | — | — | ✓ | `tests/digital/gates.test.ts`, `tests/mixed/mixed.test.ts` |
+| `74hc32` | 74HC32 dörtlü OR | digital | Basitleştirilmiş ve doğrulanmış | davranışsal | — | — | — | ✓ | `tests/digital/gates.test.ts`, `tests/mixed/mixed.test.ts` |
+| `74hc86` | 74HC86 dörtlü XOR | digital | Basitleştirilmiş ve doğrulanmış | davranışsal | — | — | — | ✓ | `tests/digital/gates.test.ts`, `tests/mixed/mixed.test.ts` |
+| `74hc74` | 74HC74 çift D flip-flop | digital | Basitleştirilmiş ve doğrulanmış | davranışsal | — | — | — | ✓ | `tests/digital/sequential.test.ts`, `tests/mixed/mixed.test.ts` |
+| `74hc595` | 74HC595 kaydırmalı kaydedici | digital | Basitleştirilmiş ve doğrulanmış | davranışsal | — | — | — | ✓ | `tests/digital/sequential.test.ts` |
+| `cd4017` | CD4017 onlu sayıcı | digital | Basitleştirilmiş ve doğrulanmış | davranışsal | — | — | — | ✓ | `tests/digital/sequential.test.ts` |
+| `logic-and` | VE kapısı | digital | Basitleştirilmiş ve doğrulanmış | davranışsal | — | — | — | ✓ | `tests/digital/gates.test.ts` |
+| `logic-or` | VEYA kapısı | digital | Basitleştirilmiş ve doğrulanmış | davranışsal | — | — | — | ✓ | `tests/digital/gates.test.ts` |
+| `logic-not` | DEĞİL kapısı | digital | Basitleştirilmiş ve doğrulanmış | davranışsal | — | — | — | ✓ | `tests/digital/gates.test.ts` |
+| `logic-nand` | VE DEĞİL kapısı | digital | Basitleştirilmiş ve doğrulanmış | davranışsal | — | — | — | ✓ | `tests/digital/gates.test.ts` |
+| `logic-nor` | VEYA DEĞİL kapısı | digital | Basitleştirilmiş ve doğrulanmış | davranışsal | — | — | — | ✓ | `tests/digital/gates.test.ts` |
+| `logic-xor` | ÖZEL VEYA kapısı | digital | Basitleştirilmiş ve doğrulanmış | davranışsal | — | — | — | ✓ | `tests/digital/gates.test.ts` |
+| `logic-xnor` | ÖZEL VEYA DEĞİL kapısı | digital | Basitleştirilmiş ve doğrulanmış | davranışsal | — | — | — | ✓ | `tests/digital/gates.test.ts` |
+| `logic-buffer` | Tampon | digital | Basitleştirilmiş ve doğrulanmış | davranışsal | — | — | — | ✓ | `tests/digital/gates.test.ts` |
+| `d-flip-flop` | D flip-flop | digital | Basitleştirilmiş ve doğrulanmış | davranışsal | — | — | — | ✓ | `tests/digital/sequential.test.ts` |
+| `jk-flip-flop` | JK flip-flop | digital | Basitleştirilmiş ve doğrulanmış | davranışsal | — | — | — | ✓ | `tests/digital/sequential.test.ts` |
+| `binary-counter-4bit` | 4 bit ikili sayıcı | digital | Basitleştirilmiş ve doğrulanmış | davranışsal | — | — | — | ✓ | `tests/digital/sequential.test.ts` |
+| `clock-source` | Saat kaynağı | digital | Basitleştirilmiş ve doğrulanmış | davranışsal | — | — | — | ✓ | `tests/digital/sequential.test.ts` |
+| `logic-input` | Mantık girişi / sayısal anahtar | digital | Basitleştirilmiş ve doğrulanmış | davranışsal | — | — | — | ✓ | `tests/digital/gates.test.ts` |
+| `logic-pull-up` | Çekme direnci (yukarı, sayısal) | digital | Basitleştirilmiş ve doğrulanmış | davranışsal | — | — | — | ✓ | `tests/digital/gates.test.ts` |
+| `logic-pull-down` | Çekme direnci (aşağı, sayısal) | digital | Basitleştirilmiş ve doğrulanmış | davranışsal | — | — | — | ✓ | `tests/digital/gates.test.ts` |
+| `logic-probe` | Mantık sondası | digital | Basitleştirilmiş ve doğrulanmış | davranışsal | — | — | — | ✓ | `tests/digital/gates.test.ts` |
+| `logic-gate-array` | Kapı dizisi tümdevresi (74xx / CD4000 kapıları) | digital | Basitleştirilmiş ve doğrulanmış | davranışsal | — | — | — | ✓ | `tests/digital/logic-family.test.ts` |
+| `cd4013` | CD4013 çift D flip-flop (etkin-yüksek kur/sil) | digital | Basitleştirilmiş ve doğrulanmış | davranışsal | — | — | — | ✓ | `tests/digital/logic-family.test.ts` |
+| `74x107` | 74x107 çift JK flip-flop (düşen kenar, silmeli) | digital | Basitleştirilmiş ve doğrulanmış | davranışsal | — | — | — | ✓ | `tests/digital/logic-family.test.ts` |
+| `74x109` | 74x109 çift J-K̄ flip-flop (yükselen kenar, kur/sil) | digital | Basitleştirilmiş ve doğrulanmış | davranışsal | — | — | — | ✓ | `tests/digital/logic-family.test.ts` |
+| `74x112` | 74x112 çift JK flip-flop (düşen kenar, kur/sil) | digital | Basitleştirilmiş ve doğrulanmış | davranışsal | — | — | — | ✓ | `tests/digital/logic-family.test.ts` |
+| `cd4027` | CD4027 çift JK flip-flop (etkin-yüksek kur/sil) | digital | Basitleştirilmiş ve doğrulanmış | davranışsal | — | — | — | ✓ | `tests/digital/logic-family.test.ts` |
+| `74x174` | 74x174 altılı D flip-flop (ortak saat ve silme) | digital | Basitleştirilmiş ve doğrulanmış | davranışsal | — | — | — | ✓ | `tests/digital/logic-family.test.ts` |
+| `74x175` | 74x175 dörtlü D flip-flop (tümleyen çıkışlı) | digital | Basitleştirilmiş ve doğrulanmış | davranışsal | — | — | — | ✓ | `tests/digital/logic-family.test.ts` |
+| `74x273` | 74x273 sekizli D flip-flop (silmeli) | digital | Basitleştirilmiş ve doğrulanmış | davranışsal | — | — | — | ✓ | `tests/digital/logic-family.test.ts` |
+| `74x374` | 74x374 / 74x574 sekizli D flip-flop (üç durumlu) | digital | Basitleştirilmiş ve doğrulanmış | davranışsal | — | — | — | ✓ | `tests/digital/logic-family.test.ts` |
+| `74x377` | 74x377 sekizli D flip-flop (saat etkinleştirmeli) | digital | Basitleştirilmiş ve doğrulanmış | davranışsal | — | — | — | ✓ | `tests/digital/logic-family.test.ts` |
+| `74x373` | 74x373 / 74x573 sekizli saydam tutucu (üç durumlu) | digital | Basitleştirilmiş ve doğrulanmış | davranışsal | — | — | — | ✓ | `tests/digital/logic-family.test.ts` |
+| `74x259` | 74x259 adreslenebilir 8 bit tutucu | digital | Basitleştirilmiş ve doğrulanmış | davranışsal | — | — | — | ✓ | `tests/digital/logic-family.test.ts` |
+| `cd4043` | CD4043 dörtlü R/S tutucu (üç durumlu) | digital | Basitleştirilmiş ve doğrulanmış | davranışsal | — | — | — | ✓ | `tests/digital/logic-family.test.ts` |
+| `74x173` | 74x173 4 bit D yazmacı (üç durumlu) | digital | Basitleştirilmiş ve doğrulanmış | davranışsal | — | — | — | ✓ | `tests/digital/logic-family.test.ts` |
+| `74x161` | 74x161 4 bit eşzamanlı ikili sayıcı (eşzamansız silme) | digital | Basitleştirilmiş ve doğrulanmış | davranışsal | — | — | — | ✓ | `tests/digital/logic-family.test.ts` |
+| `74x163` | 74x163 4 bit eşzamanlı ikili sayıcı (eşzamanlı silme) | digital | Basitleştirilmiş ve doğrulanmış | davranışsal | — | — | — | ✓ | `tests/digital/logic-family.test.ts` |
+| `74x191` | 74x191 4 bit yukarı/aşağı ikili sayıcı | digital | Basitleştirilmiş ve doğrulanmış | davranışsal | — | — | — | ✓ | `tests/digital/logic-family.test.ts` |
+| `74x193` | 74x193 4 bit yukarı/aşağı sayıcı (çift saatli) | digital | Basitleştirilmiş ve doğrulanmış | davranışsal | — | — | — | ✓ | `tests/digital/logic-family.test.ts` |
+| `74x390` | 74x390 çift onlu dalgalı sayıcı | digital | Basitleştirilmiş ve doğrulanmış | davranışsal | — | — | — | ✓ | `tests/digital/logic-family.test.ts` |
+| `74x393` | 74x393 çift 4 bit ikili dalgalı sayıcı | digital | Basitleştirilmiş ve doğrulanmış | davranışsal | — | — | — | ✓ | `tests/digital/logic-family.test.ts` |
+| `74x90` | 74x90 onlu sayıcı (2'ye ve 5'e bölücü) | digital | Basitleştirilmiş ve doğrulanmış | davranışsal | — | — | — | ✓ | `tests/digital/logic-family.test.ts` |
+| `74x93` | 74x93 4 bit ikili sayıcı (2'ye ve 8'e bölücü) | digital | Basitleştirilmiş ve doğrulanmış | davranışsal | — | — | — | ✓ | `tests/digital/logic-family.test.ts` |
+| `cd4022` | CD4022 8 çıkışlı sayıcı / bölücü | digital | Basitleştirilmiş ve doğrulanmış | davranışsal | — | — | — | ✓ | `tests/digital/logic-family.test.ts` |
+| `cd4020` | CD4020 14 katlı ikili dalgalı sayıcı | digital | Basitleştirilmiş ve doğrulanmış | davranışsal | — | — | — | ✓ | `tests/digital/logic-family.test.ts` |
+| `cd4040` | CD4040 12 katlı ikili dalgalı sayıcı | digital | Basitleştirilmiş ve doğrulanmış | davranışsal | — | — | — | ✓ | `tests/digital/logic-family.test.ts` |
+| `cd4024` | CD4024 7 katlı ikili dalgalı sayıcı | digital | Basitleştirilmiş ve doğrulanmış | davranışsal | — | — | — | ✓ | `tests/digital/logic-family.test.ts` |
+| `cd4060` | CD4060 14 katlı ikili sayıcı ve osilatör | digital | Basitleştirilmiş ve doğrulanmış | davranışsal | — | — | — | ✓ | `tests/digital/logic-family.test.ts` |
+| `cd4026` | CD4026 yedi parçalı çıkışlı onlu sayıcı | digital | Basitleştirilmiş ve doğrulanmış | davranışsal | — | — | — | ✓ | `tests/digital/logic-family.test.ts` |
+| `cd4033` | CD4033 yedi parçalı çıkışlı onlu sayıcı (sıfır karartmalı) | digital | Basitleştirilmiş ve doğrulanmış | davranışsal | — | — | — | ✓ | `tests/digital/logic-family.test.ts` |
+| `cd4029` | CD4029 ön ayarlı yukarı/aşağı sayıcı (ikili ya da onlu) | digital | Basitleştirilmiş ve doğrulanmış | davranışsal | — | — | — | ✓ | `tests/digital/logic-family.test.ts` |
+| `cd4510` | CD4510 ön ayarlı BCD yukarı/aşağı sayıcı | digital | Basitleştirilmiş ve doğrulanmış | davranışsal | — | — | — | ✓ | `tests/digital/logic-family.test.ts` |
+| `cd4516` | CD4516 ön ayarlı ikili yukarı/aşağı sayıcı | digital | Basitleştirilmiş ve doğrulanmış | davranışsal | — | — | — | ✓ | `tests/digital/logic-family.test.ts` |
+| `cd4518` | CD4518 çift onlu (BCD) yukarı sayıcı | digital | Basitleştirilmiş ve doğrulanmış | davranışsal | — | — | — | ✓ | `tests/digital/logic-family.test.ts` |
+| `cd4520` | CD4520 çift ikili yukarı sayıcı | digital | Basitleştirilmiş ve doğrulanmış | davranışsal | — | — | — | ✓ | `tests/digital/logic-family.test.ts` |
+| `74x164` | 74x164 8 bit seri giriş / paralel çıkış kaydırmalı kaydedici | digital | Basitleştirilmiş ve doğrulanmış | davranışsal | — | — | — | ✓ | `tests/digital/logic-family.test.ts` |
+| `74x165` | 74x165 8 bit paralel giriş / seri çıkış kaydırmalı kaydedici | digital | Basitleştirilmiş ve doğrulanmış | davranışsal | — | — | — | ✓ | `tests/digital/logic-family.test.ts` |
+| `74x166` | 74x166 8 bit paralel yüklemeli kaydırmalı kaydedici | digital | Basitleştirilmiş ve doğrulanmış | davranışsal | — | — | — | ✓ | `tests/digital/logic-family.test.ts` |
+| `74x194` | 74x194 4 bit çift yönlü evrensel kaydırmalı kaydedici | digital | Basitleştirilmiş ve doğrulanmış | davranışsal | — | — | — | ✓ | `tests/digital/logic-family.test.ts` |
+| `74x195` | 74x195 4 bit paralel erişimli kaydırmalı kaydedici | digital | Basitleştirilmiş ve doğrulanmış | davranışsal | — | — | — | ✓ | `tests/digital/logic-family.test.ts` |
+| `cd4094` | CD4094 8 katlı kaydır-ve-sakla yazmacı (üç durumlu) | digital | Basitleştirilmiş ve doğrulanmış | davranışsal | — | — | — | ✓ | `tests/digital/logic-family.test.ts` |
+| `74x594` | 74x594 8 bit kaydırmalı kaydedici (çıkış yazmaçlı) | digital | Basitleştirilmiş ve doğrulanmış | davranışsal | — | — | — | ✓ | `tests/digital/logic-family.test.ts` |
+| `74x597` | 74x597 8 bit kaydırmalı kaydedici (giriş tutuculu) | digital | Basitleştirilmiş ve doğrulanmış | davranışsal | — | — | — | ✓ | `tests/digital/logic-family.test.ts` |
+| `cd4015` | CD4015 çift 4 katlı kaydırmalı kaydedici | digital | Basitleştirilmiş ve doğrulanmış | davranışsal | — | — | — | ✓ | `tests/digital/logic-family.test.ts` |
+| `cd4021` | CD4021 8 katlı paralel giriş / seri çıkış kaydırmalı kaydedici | digital | Basitleştirilmiş ve doğrulanmış | davranışsal | — | — | — | ✓ | `tests/digital/logic-family.test.ts` |
+| `74x138` | 74x138 3'ten 8'e kod çözücü / seçici | digital | Basitleştirilmiş ve doğrulanmış | davranışsal | — | — | — | ✓ | `tests/digital/logic-family.test.ts` |
+| `74x139` | 74x139 çift 2'den 4'e kod çözücü | digital | Basitleştirilmiş ve doğrulanmış | davranışsal | — | — | — | ✓ | `tests/digital/logic-family.test.ts` |
+| `74x154` | 74x154 4'ten 16'ya kod çözücü / seçici | digital | Basitleştirilmiş ve doğrulanmış | davranışsal | — | — | — | ✓ | `tests/digital/logic-family.test.ts` |
+| `cd4028` | CD4028 BCD'den onluya kod çözücü | digital | Basitleştirilmiş ve doğrulanmış | davranışsal | — | — | — | ✓ | `tests/digital/logic-family.test.ts` |
+| `cd4514` | CD4514 4 bit tutuculu 4'ten 16'ya kod çözücü (etkin-yüksek) | digital | Basitleştirilmiş ve doğrulanmış | davranışsal | — | — | — | ✓ | `tests/digital/logic-family.test.ts` |
+| `cd4511` | CD4511 BCD'den yedi parçalıya tutucu / kod çözücü / sürücü | digital | Basitleştirilmiş ve doğrulanmış | davranışsal | — | — | — | ✓ | `tests/digital/logic-family.test.ts` |
+| `74x47` | 74x47 BCD'den yedi parçalıya kod çözücü / sürücü (açık toplayıcı) | digital | Basitleştirilmiş ve doğrulanmış | davranışsal | — | — | — | ✓ | `tests/digital/logic-family.test.ts` |
+| `74x151` | 74x151 8 girişli veri seçici / çoklayıcı | digital | Basitleştirilmiş ve doğrulanmış | davranışsal | — | — | — | ✓ | `tests/digital/logic-family.test.ts` |
+| `74x251` | 74x251 8 girişli çoklayıcı (üç durumlu) | digital | Basitleştirilmiş ve doğrulanmış | davranışsal | — | — | — | ✓ | `tests/digital/logic-family.test.ts` |
+| `74x153` | 74x153 çift 4 girişli veri seçici / çoklayıcı | digital | Basitleştirilmiş ve doğrulanmış | davranışsal | — | — | — | ✓ | `tests/digital/logic-family.test.ts` |
+| `74x253` | 74x253 çift 4 girişli çoklayıcı (üç durumlu) | digital | Basitleştirilmiş ve doğrulanmış | davranışsal | — | — | — | ✓ | `tests/digital/logic-family.test.ts` |
+| `74x157` | 74x157 dörtlü 2 girişli veri seçici | digital | Basitleştirilmiş ve doğrulanmış | davranışsal | — | — | — | ✓ | `tests/digital/logic-family.test.ts` |
+| `74x158` | 74x158 dörtlü 2 girişli veri seçici (tümleyen çıkışlı) | digital | Basitleştirilmiş ve doğrulanmış | davranışsal | — | — | — | ✓ | `tests/digital/logic-family.test.ts` |
+| `74x257` | 74x257 dörtlü 2 girişli çoklayıcı (üç durumlu) | digital | Basitleştirilmiş ve doğrulanmış | davranışsal | — | — | — | ✓ | `tests/digital/logic-family.test.ts` |
+| `74x147` | 74x147 10'dan 4'e öncelikli kodlayıcı | digital | Basitleştirilmiş ve doğrulanmış | davranışsal | — | — | — | ✓ | `tests/digital/logic-family.test.ts` |
+| `74x148` | 74x148 8'den 3'e öncelikli kodlayıcı | digital | Basitleştirilmiş ve doğrulanmış | davranışsal | — | — | — | ✓ | `tests/digital/logic-family.test.ts` |
+| `74x283` | 74x283 4 bit ikili tam toplayıcı | digital | Basitleştirilmiş ve doğrulanmış | davranışsal | — | — | — | ✓ | `tests/digital/logic-family.test.ts` |
+| `74x85` | 74x85 4 bit büyüklük karşılaştırıcı | digital | Basitleştirilmiş ve doğrulanmış | davranışsal | — | — | — | ✓ | `tests/digital/logic-family.test.ts` |
+| `74x688` | 74x688 8 bit eşitlik karşılaştırıcı | digital | Basitleştirilmiş ve doğrulanmış | davranışsal | — | — | — | ✓ | `tests/digital/logic-family.test.ts` |
+| `74x125` | 74x125 dörtlü üç durumlu tampon (etkin-düşük) | digital | Basitleştirilmiş ve doğrulanmış | davranışsal | — | — | — | ✓ | `tests/digital/logic-family.test.ts` |
+| `74x126` | 74x126 dörtlü üç durumlu tampon (etkin-yüksek) | digital | Basitleştirilmiş ve doğrulanmış | davranışsal | — | — | — | ✓ | `tests/digital/logic-family.test.ts` |
+| `74x240` | 74x240 sekizli evirici tampon / hat sürücü | digital | Basitleştirilmiş ve doğrulanmış | davranışsal | — | — | — | ✓ | `tests/digital/logic-family.test.ts` |
+| `74x241` | 74x241 sekizli tampon (tümleyen etkinleştirmeli) | digital | Basitleştirilmiş ve doğrulanmış | davranışsal | — | — | — | ✓ | `tests/digital/logic-family.test.ts` |
+| `74x244` | 74x244 sekizli tampon / hat sürücü | digital | Basitleştirilmiş ve doğrulanmış | davranışsal | — | — | — | ✓ | `tests/digital/logic-family.test.ts` |
+| `74x365` | 74x365 altılı tampon (ortak etkinleştirme) | digital | Basitleştirilmiş ve doğrulanmış | davranışsal | — | — | — | ✓ | `tests/digital/logic-family.test.ts` |
+| `74x367` | 74x367 altılı tampon (4 + 2 bit etkinleştirme) | digital | Basitleştirilmiş ve doğrulanmış | davranışsal | — | — | — | ✓ | `tests/digital/logic-family.test.ts` |
+| `74x540` | 74x540 sekizli evirici tampon (düz geçişli) | digital | Basitleştirilmiş ve doğrulanmış | davranışsal | — | — | — | ✓ | `tests/digital/logic-family.test.ts` |
+| `74x541` | 74x541 sekizli tampon (düz geçişli) | digital | Basitleştirilmiş ve doğrulanmış | davranışsal | — | — | — | ✓ | `tests/digital/logic-family.test.ts` |
+| `74x245` | 74x245 sekizli çift yönlü veri yolu alıcı-vericisi | digital | Basitleştirilmiş ve doğrulanmış | davranışsal | — | — | — | ✓ | `tests/digital/logic-family.test.ts` |
+| `cd4049` | CD4049 altılı evirici tampon / seviye dönüştürücü | digital | Basitleştirilmiş ve doğrulanmış | davranışsal | — | — | — | ✓ | `tests/digital/logic-family.test.ts` |
+| `cd4050` | CD4050 altılı tampon / seviye dönüştürücü | digital | Basitleştirilmiş ve doğrulanmış | davranışsal | — | — | — | ✓ | `tests/digital/logic-family.test.ts` |
+| `arduino-uno` | Arduino Uno R3 | microcontroller | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | ✓ | `tests/mcu/mcu.test.ts` |
+| `arduino-nano` | Arduino Nano (Classic) | microcontroller | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | ✓ | `tests/mcu/mcu.test.ts` |
+| `arduino-mega-2560` | Arduino Mega 2560 | microcontroller | Uygulanmadı | — | — | — | — | — | — |
+| `arduino-leonardo` | Arduino Leonardo | microcontroller | Uygulanmadı | — | — | — | — | — | — |
+| `arduino-micro` | Arduino Micro | microcontroller | Uygulanmadı | — | — | — | — | — | — |
+| `esp32` | ESP32 | microcontroller | Uygulanmadı | — | — | — | — | — | — |
+| `esp8266` | ESP8266 | microcontroller | Uygulanmadı | — | — | — | — | — | — |
+| `stm32` | STM32 | microcontroller | Uygulanmadı | — | — | — | — | — | — |
+| `raspberry-pi-pico` | Raspberry Pi Pico | microcontroller | Uygulanmadı | — | — | — | — | — | — |
+| `raspberry-pi-pico-w` | Raspberry Pi Pico W | microcontroller | Uygulanmadı | — | — | — | — | — | — |
+| `oled-ssd1306` | OLED ekran (SSD1306) | none | Uygulanmadı | — | — | — | — | — | — |
+| `dht11` | DHT11/DHT22 | none | Uygulanmadı | — | — | — | — | — | — |
+| `phototransistor` | Fototransistör | none | Uygulanmadı | — | — | — | — | — | — |
+| `microphone` | Mikrofon | none | Uygulanmadı | — | — | — | — | — | — |
+| `transformer` | Transformatör | none | Uygulanmadı | — | — | — | — | — | — |
+| `neopixel` | Adreslenebilir LED (WS2812) | none | Uygulanmadı | — | — | — | — | — | — |
+| `l298n` | Motor sürücü (L298N/L293D) | none | Uygulanmadı | — | — | — | — | — | — |
+| `rtc-ds3231` | Gerçek zaman saati | none | Uygulanmadı | — | — | — | — | — | — |
+| `eeprom-24c02` | I²C EEPROM | none | Uygulanmadı | — | — | — | — | — | — |
+
+## Model sınırlamaları
+
+Her uygulanmış modelin belgelenmiş sınırlamaları (uygulanmamış kayıtlar hariç):
+
+### `ground` — Toprak
+
+Takma adlar: `gnd`, `toprak`
+
+Doğrulama: Bağlantı analizi birim testleri
+
+
+### `junction` — Bağlantı düğümü
+
+Takma adlar: `node`, `dugum`
+
+Doğrulama: Bağlantı analizi birim testleri
+
+- Yalnızca açıkça bağlanan kablolar birleşir; görsel kesişim bağlantı oluşturmaz.
+
+### `jumper-wire` — Atlama teli
+
+Takma adlar: `jumper`, `wire-jumper`, `atlama-teli`
+
+Doğrulama: Bağlantı analizi birim testleri
+
+- İdeal iletken: tel direnci, endüktansı ve akım taşıma sınırı modellenmez.
+
+### `breadboard-830` — Breadboard (830 delik)
+
+Takma adlar: `breadboard`, `breadboard-full`
+
+Doğrulama: Breadboard şerit/ray bağlantı testleri
+
+- Bağlantı yalnızca bildirilen iç bağlantı gruplarından türetilir; komşu delikler otomatik bağlı sayılmaz.
+- Temas direnci ve şeritler arası parazit kapasite modellenmez.
+- Bacak adlandırması (a1..j63, tp/tn/bp/bn ray delikleri) yerel varsayımdır; bileşen kütüphanesi tanımındaki internalConnections alanı verilirse o esas alınır.
+
+### `breadboard-400` — Breadboard (400 delik)
+
+Takma adlar: `breadboard-half`
+
+Doğrulama: Breadboard şerit/ray bağlantı testleri
+
+- Bağlantı yalnızca bildirilen iç bağlantı gruplarından türetilir; komşu delikler otomatik bağlı sayılmaz.
+- Temas direnci ve şeritler arası parazit kapasite modellenmez.
+- Bacak adlandırması (a1..j63, tp/tn/bp/bn ray delikleri) yerel varsayımdır; bileşen kütüphanesi tanımındaki internalConnections alanı verilirse o esas alınır.
+
+### `breadboard-170` — Breadboard (170 delik)
+
+Takma adlar: `breadboard-mini`
+
+Doğrulama: Breadboard şerit/ray bağlantı testleri
+
+- Bağlantı yalnızca bildirilen iç bağlantı gruplarından türetilir; komşu delikler otomatik bağlı sayılmaz.
+- Temas direnci ve şeritler arası parazit kapasite modellenmez.
+- Bacak adlandırması (a1..j63, tp/tn/bp/bn ray delikleri) yerel varsayımdır; bileşen kütüphanesi tanımındaki internalConnections alanı verilirse o esas alınır.
+
+### `resistor` — Direnç
+
+Takma adlar: `res`, `direnc`
+
+Doğrulama: Ohm yasası ve Kirchhoff yasalarıyla analitik çözümler
+
+- İdeal doğrusal direnç: tolerans, sıcaklık katsayısı, parazit endüktans/kapasite ve gürültü modellenmez.
+
+### `capacitor` — Kondansatör
+
+Takma adlar: `cap`, `kondansator`, `capacitor-ceramic`, `capacitor-electrolytic`
+
+Doğrulama: RC yüklenme/boşalma analitik çözümleri ve AC empedansı
+
+- İdeal kapasite (+ isteğe bağlı ESR): sızıntı akımı, dielektrik soğurma, gerilime bağlı kapasite modellenmez.
+- Ters kutuplanan elektrolitik kondansatörün fiziksel hasarı modellenmez; yalnızca uyarı verilir.
+
+### `inductor` — Bobin
+
+Takma adlar: `ind`, `bobin`
+
+Doğrulama: RL basamak yanıtı, RLC rezonansı analitik çözümleri
+
+- Doğrusal endüktans (+ isteğe bağlı sargı direnci): çekirdek doyması, histerezis, sargılar arası kapasite ve karşılıklı endüktans (transformatör) modellenmez.
+
+### `potentiometer` — Potansiyometre
+
+Takma adlar: `pot`, `trimpot`, `potansiyometre`
+
+Doğrulama: Gerilim bölücü analitik çözümü (konum taraması)
+
+- Yalnızca doğrusal (B) eğri desteklenir; logaritmik eğri, kol temas direnci ve mekanik oynaklık modellenmez.
+
+### `battery` — Pil
+
+Takma adlar: `battery-9v`, `battery-aa`, `battery-aaa`, `battery-coin`, `pil`
+
+Doğrulama: DC, AC ve geçici durum analitik çözümleri
+
+- İdeal gerilim kaynağı (+ isteğe bağlı sabit iç direnç): akım sınırı, yük regülasyonu ve gürültü modellenmez.
+- Pil kimyası modellenmez: deşarj eğrisi, kapasite (mAh), sıcaklık ve yaşlanma etkileri yoktur. İç direnç kullanıcı tarafından verilmezse 0 Ω (ideal) alınır.
+
+### `dc-voltage-source` — DC gerilim kaynağı
+
+Takma adlar: `vdc`, `dc-source`, `dc-supply`
+
+Doğrulama: DC, AC ve geçici durum analitik çözümleri
+
+- İdeal gerilim kaynağı (+ isteğe bağlı sabit iç direnç): akım sınırı, yük regülasyonu ve gürültü modellenmez.
+
+### `voltage-source` — Gerilim kaynağı (dalga biçimli)
+
+Takma adlar: `vsource`, `signal-source`
+
+Doğrulama: DC, AC ve geçici durum analitik çözümleri
+
+- İdeal gerilim kaynağı (+ isteğe bağlı sabit iç direnç): akım sınırı, yük regülasyonu ve gürültü modellenmez.
+
+### `ac-voltage-source` — AC gerilim kaynağı
+
+Takma adlar: `vac`, `ac-source`
+
+Doğrulama: DC, AC ve geçici durum analitik çözümleri
+
+- İdeal gerilim kaynağı (+ isteğe bağlı sabit iç direnç): akım sınırı, yük regülasyonu ve gürültü modellenmez.
+
+### `function-generator` — Fonksiyon üreteci
+
+Takma adlar: `signal-generator`, `fonksiyon-ureteci`
+
+Doğrulama: DC, AC ve geçici durum analitik çözümleri
+
+- İdeal gerilim kaynağı (+ isteğe bağlı sabit iç direnç): akım sınırı, yük regülasyonu ve gürültü modellenmez.
+- Çıkış empedansı sabit bir seri dirençtir (varsayılan 50 Ω); genlik, yüksüz (açık devre) tepe değeridir. Frekans kararlılığı, bozulma ve bant genişliği sınırı modellenmez.
+
+### `dc-current-source` — DC akım kaynağı
+
+Takma adlar: `idc`, `current-source-dc`
+
+Doğrulama: Akım kaynağı içeren devrelerin analitik çözümleri
+
+- İdeal akım kaynağı: uyum gerilimi (compliance) sınırı ve çıkış empedansı modellenmez.
+
+### `current-source` — Akım kaynağı (dalga biçimli)
+
+Takma adlar: `isource`
+
+Doğrulama: Akım kaynağı içeren devrelerin analitik çözümleri
+
+- İdeal akım kaynağı: uyum gerilimi (compliance) sınırı ve çıkış empedansı modellenmez.
+
+### `vcvs` — Gerilim kontrollü gerilim kaynağı
+
+Doğrulama: Bağımlı kaynaklı devrelerin analitik çözümleri
+
+- İdeal doğrusal bağımlı kaynak: bant genişliği ve çıkış sınırı yoktur.
+
+### `vccs` — Gerilim kontrollü akım kaynağı
+
+Doğrulama: Bağımlı kaynaklı devrelerin analitik çözümleri
+
+- İdeal doğrusal bağımlı kaynak: bant genişliği ve çıkış sınırı yoktur.
+
+### `cccs` — Akım kontrollü akım kaynağı
+
+Doğrulama: Bağımlı kaynaklı devrelerin analitik çözümleri
+
+- İdeal doğrusal bağımlı kaynak: bant genişliği ve çıkış sınırı yoktur.
+
+### `ccvs` — Akım kontrollü gerilim kaynağı
+
+Doğrulama: Bağımlı kaynaklı devrelerin analitik çözümleri
+
+- İdeal doğrusal bağımlı kaynak: bant genişliği ve çıkış sınırı yoktur.
+
+### `switch-spst` — Anahtar (SPST)
+
+Takma adlar: `switch`, `slide-switch-spst`, `toggle-switch`, `anahtar`
+
+Doğrulama: Anahtarlı devrelerin DC ve geçici durum analitik çözümleri
+
+- Kontak, iki durumlu sabit dirençle modellenir (varsayılan 10 mΩ kapalı, 1 GΩ açık; yapılandırılabilir).
+- Kontak sıçraması (bounce), ark ve mekanik gecikme modellenmez.
+
+### `push-button` — Buton (anlık)
+
+Takma adlar: `button`, `tactile-button-2pin`, `buton`
+
+Doğrulama: Anahtarlı devrelerin DC ve geçici durum analitik çözümleri
+
+- Kontak, iki durumlu sabit dirençle modellenir (varsayılan 10 mΩ kapalı, 1 GΩ açık; yapılandırılabilir).
+- Kontak sıçraması (bounce), ark ve mekanik gecikme modellenmez.
+
+### `push-button-4pin` — Dokunmatik buton (4 bacaklı)
+
+Takma adlar: `tactile-button`, `tact-switch`, `tactile-switch-6mm`
+
+Doğrulama: Anahtarlı devrelerin DC ve geçici durum analitik çözümleri
+
+- Kontak, iki durumlu sabit dirençle modellenir (varsayılan 10 mΩ kapalı, 1 GΩ açık; yapılandırılabilir).
+- Kontak sıçraması (bounce), ark ve mekanik gecikme modellenmez.
+- a1–a2 ve b1–b2 bacak çiftleri bileşen içinde kalıcı olarak bağlıdır.
+
+### `switch-spdt` — Anahtar (SPDT)
+
+Takma adlar: `slide-switch`, `slide-switch-spdt`, `toggle-switch-spdt`
+
+Doğrulama: Anahtarlı devrelerin DC ve geçici durum analitik çözümleri
+
+- Kontak, iki durumlu sabit dirençle modellenir (varsayılan 10 mΩ kapalı, 1 GΩ açık; yapılandırılabilir).
+- Kontak sıçraması (bounce), ark ve mekanik gecikme modellenmez.
+
+### `diode` — Diyot
+
+Takma adlar: `diode-generic`
+
+Doğrulama: Shockley denkleminin kapalı biçimli (Lambert W) çözümü ve ngspice 45.2 karşılaştırması
+
+- Shockley denklemi + seri direnç + eklem/difüzyon yükü + üstel ters kırılma. Yüksek enjeksiyon, tünelleme ve yeniden birleşme akımları modellenmez.
+- Sıcaklık yalnızca ısıl gerilim ve doyma akımı ölçeklemesiyle hesaba katılır; kendi kendine ısınma yoktur.
+- Ön ayar parametreleri veri sayfası tipik değerlerine uydurulmuş eğitim amaçlı yaklaşımlardır; üretici doğrulamalı model değildir.
+
+### `diode-rectifier` — Doğrultucu diyot
+
+Takma adlar: `1n4001`, `1n4004`, `1n4007`, `rectifier-diode`
+
+Doğrulama: Shockley denkleminin kapalı biçimli (Lambert W) çözümü ve ngspice 45.2 karşılaştırması
+
+- Shockley denklemi + seri direnç + eklem/difüzyon yükü + üstel ters kırılma. Yüksek enjeksiyon, tünelleme ve yeniden birleşme akımları modellenmez.
+- Sıcaklık yalnızca ısıl gerilim ve doyma akımı ölçeklemesiyle hesaba katılır; kendi kendine ısınma yoktur.
+- Ön ayar parametreleri veri sayfası tipik değerlerine uydurulmuş eğitim amaçlı yaklaşımlardır; üretici doğrulamalı model değildir.
+
+### `diode-small-signal` — Küçük sinyal diyodu
+
+Takma adlar: `1n4148`, `1n914`, `signal-diode`
+
+Doğrulama: Shockley denkleminin kapalı biçimli (Lambert W) çözümü ve ngspice 45.2 karşılaştırması
+
+- Shockley denklemi + seri direnç + eklem/difüzyon yükü + üstel ters kırılma. Yüksek enjeksiyon, tünelleme ve yeniden birleşme akımları modellenmez.
+- Sıcaklık yalnızca ısıl gerilim ve doyma akımı ölçeklemesiyle hesaba katılır; kendi kendine ısınma yoktur.
+- Ön ayar parametreleri veri sayfası tipik değerlerine uydurulmuş eğitim amaçlı yaklaşımlardır; üretici doğrulamalı model değildir.
+
+### `diode-schottky` — Schottky diyot
+
+Takma adlar: `1n5817`, `1n5819`, `schottky-diode`, `schottky`
+
+Doğrulama: Shockley denkleminin kapalı biçimli (Lambert W) çözümü ve ngspice 45.2 karşılaştırması
+
+- Shockley denklemi + seri direnç + eklem/difüzyon yükü + üstel ters kırılma. Yüksek enjeksiyon, tünelleme ve yeniden birleşme akımları modellenmez.
+- Sıcaklık yalnızca ısıl gerilim ve doyma akımı ölçeklemesiyle hesaba katılır; kendi kendine ısınma yoktur.
+- Ön ayar parametreleri veri sayfası tipik değerlerine uydurulmuş eğitim amaçlı yaklaşımlardır; üretici doğrulamalı model değildir.
+- Schottky ters sızıntı akımının gerilime ve sıcaklığa güçlü bağımlılığı modellenmez.
+
+### `diode-zener` — Zener diyot
+
+Takma adlar: `zener`, `zener-diode`, `bzx55`, `1n4733`, `1n4733a`
+
+Doğrulama: Test akımında V = −Vz koşulu, dinamik empedans eğimi ve ngspice karşılaştırması
+
+- Kırılma bölgesi tek üstel terimle modellenir: I = −Izt·exp(−(V + Vz)/(Nbv·Vt)). Dinamik empedans verilirse Nbv = Zzt·Izt/Vt alınır; yalnızca test akımı çevresinde geçerlidir.
+- Zener geriliminin sıcaklık katsayısı ve gürültüsü modellenmez.
+- Ön ayar parametreleri veri sayfası tipik değerlerine uydurulmuş eğitim amaçlı yaklaşımlardır; üretici doğrulamalı model değildir.
+
+### `led` — LED
+
+Takma adlar: `led-5mm`, `led-3mm`, `led-red`, `led-green`, `led-blue`, `led-yellow`, `led-white`
+
+Doğrulama: Anma noktasında V = Vf koşulu ve seri dirençli devrenin Lambert W analitik çözümü
+
+- LED, anma noktasından (Vf, If) türetilen doyma akımlı Shockley diyodu + seri dirençle modellenir.
+- Normalize parlaklık = clamp(I_F / I_anma, 0, 1): ışık akısının akımla doğrusal değiştiği varsayılır; renk kayması, verim düşüşü ve ısıl etkiler modellenmez.
+- Renk tablosundaki ileri gerilimler tipik nominal değerlerdir; belirli bir parçayı temsil etmez.
+- Ters kırılma modellenmez; ters gerilim sınırı yalnızca "maxReverseVoltage" verilirse denetlenir.
+
+### `rgb-led` — RGB LED
+
+Takma adlar: `led-rgb`, `rgb-led-common-cathode`, `rgb-led-common-anode`
+
+Doğrulama: Kanal başına anma noktası ve ortak anot/katot bağlantı testleri
+
+- LED, anma noktasından (Vf, If) türetilen doyma akımlı Shockley diyodu + seri dirençle modellenir.
+- Normalize parlaklık = clamp(I_F / I_anma, 0, 1): ışık akısının akımla doğrusal değiştiği varsayılır; renk kayması, verim düşüşü ve ısıl etkiler modellenmez.
+- Renk tablosundaki ileri gerilimler tipik nominal değerlerdir; belirli bir parçayı temsil etmez.
+- Ters kırılma modellenmez; ters gerilim sınırı yalnızca "maxReverseVoltage" verilirse denetlenir.
+- Renk çıktısı kanal başına normalize akımdır (r, g, b); insan gözü duyarlılığı ve renk karışımı fiziği modellenmez.
+
+### `bjt-npn` — NPN transistör
+
+Takma adlar: `npn`, `transistor-npn`, `2n2222`, `2n3904`, `bc547`, `bc337`, `bd139`
+
+Doğrulama: Ebers–Moll analitik çözümleri (aktif bölge, doyma) ve ngspice 45.2 karşılaştırması
+
+- Gummel–Poon taşıma modeli alt kümesi: Early etkisi, yüksek enjeksiyon, sızıntı akımları, eklem ve difüzyon yükleri. Yarı-doyma, fazlalık faz, altlık eklemi, kırılma (BVceo) ve kendi kendine ısınma modellenmez.
+- Bacak sırası (C, B, E) modelin kendi adlandırmasıdır; fiziksel kılıf bacak sırası bileşen tanımından gelir.
+- Ön ayar parametreleri veri sayfası tipik değerlerine uydurulmuş eğitim amaçlı yaklaşımlardır; üretici doğrulamalı model değildir.
+
+### `bjt-pnp` — PNP transistör
+
+Takma adlar: `pnp`, `transistor-pnp`, `2n3906`, `2n2907`, `bc557`, `bc327`
+
+Doğrulama: Ebers–Moll analitik çözümleri (aktif bölge, doyma) ve ngspice 45.2 karşılaştırması
+
+- Gummel–Poon taşıma modeli alt kümesi: Early etkisi, yüksek enjeksiyon, sızıntı akımları, eklem ve difüzyon yükleri. Yarı-doyma, fazlalık faz, altlık eklemi, kırılma (BVceo) ve kendi kendine ısınma modellenmez.
+- Bacak sırası (C, B, E) modelin kendi adlandırmasıdır; fiziksel kılıf bacak sırası bileşen tanımından gelir.
+- Ön ayar parametreleri veri sayfası tipik değerlerine uydurulmuş eğitim amaçlı yaklaşımlardır; üretici doğrulamalı model değildir.
+
+### `mosfet-n` — N kanal MOSFET
+
+Takma adlar: `nmos`, `mosfet-n-channel`, `2n7000`, `bs170`, `irlz44n`, `irf540n`, `irfz44n`
+
+Doğrulama: Kesim/doğrusal/doyma bölgesi analitik çözümleri ve ngspice 45.2 (LEVEL=1) karşılaştırması
+
+- Shichman–Hodges (SPICE Level 1) modeli, gövde kaynağa bağlı. Eşik altı iletim, gövde etkisi, hareketlilik azalması, hız doyması ve sıcaklık bağımlılığı modellenmez.
+- Kapı kapasiteleri sabit değerlidir (gerilime bağlı Miller kapasitesi yok); anahtarlama süreleri yaklaşık olur.
+- Güç MOSFET ön ayarlarında RDS(on) büyük ölçüde sabit seri dirençle temsil edilir.
+- Ön ayar parametreleri veri sayfası tipik değerlerine uydurulmuş eğitim amaçlı yaklaşımlardır; üretici doğrulamalı model değildir.
+
+### `mosfet-p` — P kanal MOSFET
+
+Takma adlar: `pmos`, `mosfet-p-channel`, `bs250`, `irf9540n`
+
+Doğrulama: Kesim/doğrusal/doyma bölgesi analitik çözümleri ve ngspice 45.2 (LEVEL=1) karşılaştırması
+
+- Shichman–Hodges (SPICE Level 1) modeli, gövde kaynağa bağlı. Eşik altı iletim, gövde etkisi, hareketlilik azalması, hız doyması ve sıcaklık bağımlılığı modellenmez.
+- Kapı kapasiteleri sabit değerlidir (gerilime bağlı Miller kapasitesi yok); anahtarlama süreleri yaklaşık olur.
+- Güç MOSFET ön ayarlarında RDS(on) büyük ölçüde sabit seri dirençle temsil edilir.
+- Ön ayar parametreleri veri sayfası tipik değerlerine uydurulmuş eğitim amaçlı yaklaşımlardır; üretici doğrulamalı model değildir.
+
+### `opamp` — İşlemsel yükselteç (genel)
+
+Takma adlar: `op-amp`, `opamp-generic`, `operational-amplifier`
+
+Doğrulama: Evirmeyen / eviren yükselteç, gerilim izleyici, bütünleyici ve bant genişliği analitik çözümleri
+
+- Davranışsal makro model: tek baskın kutup (GBW), dönüş hızı sınırı, raylara yumuşak çıkış kıskacı, çıkış direnci ve akım sınırı. Besleme akımı çıkış akımıyla tutarlıdır (kaynak akımı V+, yutak akımı V− bacağından).
+- Modellenmeyenler: ortak mod giriş aralığı ve faz terslenmesi, ikinci kutup / faz payı, CMRR/PSRR, gürültü, giriş kapasitesi, sıcaklık kayması. Giriş ofseti ve kutuplama akımı yalnızca parametre verilirse uygulanır.
+- Tam simetrik iki kararlı devrelerde (ör. ofsetsiz Schmitt tetikleyici) DC çözümü kararsız orta noktayı bulabilir.
+- Genel model varsayılanları: A₀ = 10⁵, GBW = 1 MHz, dönüş hızı sınırsız, çıkış raydan raya. Besleme bacakları bağlanmazsa ideal iç raylar (varsayılan ±15 V) kullanılır; bu durumda besleme akımı devrede görünmez.
+
+### `lm741` — LM741 işlemsel yükselteç
+
+Takma adlar: `ua741`, `lm741cn`, `741`
+
+Doğrulama: Kapalı çevrim kazanç, bant genişliği, dönüş hızı ve doyma analitik çözümleri
+
+- Davranışsal makro model: tek baskın kutup (GBW), dönüş hızı sınırı, raylara yumuşak çıkış kıskacı, çıkış direnci ve akım sınırı. Besleme akımı çıkış akımıyla tutarlıdır (kaynak akımı V+, yutak akımı V− bacağından).
+- Modellenmeyenler: ortak mod giriş aralığı ve faz terslenmesi, ikinci kutup / faz payı, CMRR/PSRR, gürültü, giriş kapasitesi, sıcaklık kayması. Giriş ofseti ve kutuplama akımı yalnızca parametre verilirse uygulanır.
+- Tam simetrik iki kararlı devrelerde (ör. ofsetsiz Schmitt tetikleyici) DC çözümü kararsız orta noktayı bulabilir.
+- LM741 ön ayarı (tipik): A₀ = 200 V/mV, GBW ≈ 1 MHz, SR = 0,5 V/µs, çıkış salınımı her raydan ≈ 1 V içeride, kısa devre akımı ≈ 25 mA. Ofset sıfırlama bacakları (1, 5) modellenmez.
+
+### `lm358` — LM358 çift işlemsel yükselteç
+
+Takma adlar: `lm358n`, `lm358p`, `lm2904`
+
+Doğrulama: Kapalı çevrim kazanç, bant genişliği, dönüş hızı ve doyma analitik çözümleri
+
+- Davranışsal makro model: tek baskın kutup (GBW), dönüş hızı sınırı, raylara yumuşak çıkış kıskacı, çıkış direnci ve akım sınırı. Besleme akımı çıkış akımıyla tutarlıdır (kaynak akımı V+, yutak akımı V− bacağından).
+- Modellenmeyenler: ortak mod giriş aralığı ve faz terslenmesi, ikinci kutup / faz payı, CMRR/PSRR, gürültü, giriş kapasitesi, sıcaklık kayması. Giriş ofseti ve kutuplama akımı yalnızca parametre verilirse uygulanır.
+- Tam simetrik iki kararlı devrelerde (ör. ofsetsiz Schmitt tetikleyici) DC çözümü kararsız orta noktayı bulabilir.
+- LM358 ön ayarı (tipik): A₀ = 100 dB, GBW ≈ 1 MHz, SR ≈ 0,3 V/µs, çıkış V− + 20 mV ile V+ − 1,5 V arasında, kaynak/yutak sınırı 40/20 mA. Tek beslemede çıkışın toprağa kadar inebilmesi modellenir.
+
+### `lm324` — LM324 dörtlü işlemsel yükselteç
+
+Takma adlar: `lm324n`, `lm2902`
+
+Doğrulama: Kapalı çevrim kazanç, bant genişliği, dönüş hızı ve doyma analitik çözümleri
+
+- Davranışsal makro model: tek baskın kutup (GBW), dönüş hızı sınırı, raylara yumuşak çıkış kıskacı, çıkış direnci ve akım sınırı. Besleme akımı çıkış akımıyla tutarlıdır (kaynak akımı V+, yutak akımı V− bacağından).
+- Modellenmeyenler: ortak mod giriş aralığı ve faz terslenmesi, ikinci kutup / faz payı, CMRR/PSRR, gürültü, giriş kapasitesi, sıcaklık kayması. Giriş ofseti ve kutuplama akımı yalnızca parametre verilirse uygulanır.
+- Tam simetrik iki kararlı devrelerde (ör. ofsetsiz Schmitt tetikleyici) DC çözümü kararsız orta noktayı bulabilir.
+- LM324 ön ayarı LM358 ile aynı yükselteç hücresini kullanır (dört yükselteç, ortak besleme).
+
+### `lm393` — LM393 çift karşılaştırıcı
+
+Takma adlar: `lm393n`, `lm393p`, `lm2903`
+
+Doğrulama: Eşik karşılaştırma, açık toplayıcı seviye ve Schmitt tetikleyici eşikleri analitik çözümleri
+
+- Davranışsal karşılaştırıcı modeli: yüksek kazançlı giriş katı + tek kutuplu iç düğüm + açık toplayıcı çıkış transistörü (V− bacağına). Çıkış yüksek seviyesi yalnızca dış çekme direnciyle oluşur.
+- Modellenmeyenler: ortak mod giriş aralığı, giriş kutuplama akımı (parametre verilmezse), histerezis (yoktur), çıkış transistörü kırılması.
+- LM393 ön ayarı (tipik): açık toplayıcı çıkış (dış çekme direnci GEREKİR), doyma ≈ 250 mV @ 4 mA (60 Ω), yutak sınırı ≈ 16 mA, kazanç 200 V/mV. Yanıt süresi tek kutuplu iç düğümle yaklaşık olarak modellenir.
+
+### `comparator` — Karşılaştırıcı (tek, açık toplayıcı)
+
+Takma adlar: `comparator-open-collector`
+
+Doğrulama: Eşik karşılaştırma, açık toplayıcı seviye ve Schmitt tetikleyici eşikleri analitik çözümleri
+
+- Davranışsal karşılaştırıcı modeli: yüksek kazançlı giriş katı + tek kutuplu iç düğüm + açık toplayıcı çıkış transistörü (V− bacağına). Çıkış yüksek seviyesi yalnızca dış çekme direnciyle oluşur.
+- Modellenmeyenler: ortak mod giriş aralığı, giriş kutuplama akımı (parametre verilmezse), histerezis (yoktur), çıkış transistörü kırılması.
+- LM393 ön ayarı (tipik): açık toplayıcı çıkış (dış çekme direnci GEREKİR), doyma ≈ 250 mV @ 4 mA (60 Ω), yutak sınırı ≈ 16 mA, kazanç 200 V/mV. Yanıt süresi tek kutuplu iç düğümle yaklaşık olarak modellenir.
+
+### `lm339` — LM339 dörtlü karşılaştırıcı
+
+Takma adlar: `lm339n`, `lm2901`, `lm239`
+
+Doğrulama: Eşik karşılaştırma, açık toplayıcı seviye ve Schmitt tetikleyici eşikleri analitik çözümleri
+
+- Davranışsal karşılaştırıcı modeli: yüksek kazançlı giriş katı + tek kutuplu iç düğüm + açık toplayıcı çıkış transistörü (V− bacağına). Çıkış yüksek seviyesi yalnızca dış çekme direnciyle oluşur.
+- Modellenmeyenler: ortak mod giriş aralığı, giriş kutuplama akımı (parametre verilmezse), histerezis (yoktur), çıkış transistörü kırılması.
+- LM393 ön ayarı (tipik): açık toplayıcı çıkış (dış çekme direnci GEREKİR), doyma ≈ 250 mV @ 4 mA (60 Ω), yutak sınırı ≈ 16 mA, kazanç 200 V/mV. Yanıt süresi tek kutuplu iç düğümle yaklaşık olarak modellenir.
+
+### `lm386` — LM386 ses güç yükselteci
+
+Takma adlar: `lm386n`, `lm386n-1`, `lm386n-3`
+
+Doğrulama: Yalnızca işlevsel denetim: DC çıkış V_s/2 ve küçük sinyal kazancı (veri sayfası doğrulaması değil)
+
+- DENEYSEL davranışsal model: V_çıkış = V_s/2 + kazanç·(V₊ − V₋), tek kutup, raylara kıskaç. Veri sayfası eğrileriyle doğrulanmamıştır.
+- Kazanç (1, 8) ve BYPASS (7) bacakları elektriksel olarak modellenmez; kazanç "gain" parametresiyle verilir.
+- Bozulma, çıkış gücü sınırı, ısıl koruma ve durgun akım modellenmez.
+
+### `ne555` — NE555 zamanlayıcı
+
+Takma adlar: `555`, `lm555`, `ne555p`, `ne555n`, `timer-555`
+
+Doğrulama: Kararsız (f = 1,44/((RA + 2·RB)·C)) ve tek atımlı (t = 1,1·R·C) analitik çözümleri
+
+- Davranışsal model: ideal (gecikmesiz, ofsetsiz) eşik (2/3·VCC) ve tetik (1/3·VCC) karşılaştırıcıları, SR tutucu (tetik baskın), RESET, 5 kΩ–5 kΩ–5 kΩ bölücü (CTRL bacağı dışarıdan sürülebilir), doğrusal çıkış katı ve dirençli boşaltma transistörü. Eşik geçiş anları zaman adımı içinde konumlanır.
+- Modellenmeyenler: karşılaştırıcı giriş akımları ve yayılma gecikmesi, çıkış katının akıma bağlı düşümü, besleme geçiş akımı darbeleri, sıcaklık kayması. Varsayılanlar çift kutuplu NE555 için tipik büyüklüklerdir.
+- Kararsız (astable) bağlantıda kararlı DC çalışma noktası yoktur; bu durum uyarı olarak bildirilir.
+
+### `ne556` — NE556 çift zamanlayıcı
+
+Takma adlar: `556`, `lm556`, `ne556n`, `timer-556`
+
+Doğrulama: İki hücrenin bağımsız kararsız çalışması: f = 1,44/((RA + 2·RB)·C) her hücre için ayrı ayrı
+
+- Davranışsal model: ideal (gecikmesiz, ofsetsiz) eşik (2/3·VCC) ve tetik (1/3·VCC) karşılaştırıcıları, SR tutucu (tetik baskın), RESET, 5 kΩ–5 kΩ–5 kΩ bölücü (CTRL bacağı dışarıdan sürülebilir), doğrusal çıkış katı ve dirençli boşaltma transistörü. Eşik geçiş anları zaman adımı içinde konumlanır.
+- Modellenmeyenler: karşılaştırıcı giriş akımları ve yayılma gecikmesi, çıkış katının akıma bağlı düşümü, besleme geçiş akımı darbeleri, sıcaklık kayması. Varsayılanlar çift kutuplu NE555 için tipik büyüklüklerdir.
+- Kararsız (astable) bağlantıda kararlı DC çalışma noktası yoktur; bu durum uyarı olarak bildirilir.
+- İki bağımsız 555 hücresi ortak beslemeyi paylaşır; hücreler arası etkileşim yoktur.
+
+### `instrumentation-amplifier` — Enstrümantasyon yükselteci (üç yükselteçli)
+
+Takma adlar: `ina`, `in-amp`, `ad620`, `ina128`
+
+Doğrulama: Kazanç bağıntısı G = G_fark·(1 + 2·R_f/R_G), ortak kip bastırma ve REF kaydırması analitik çözümleri
+
+- Davranışsal makro model: tek baskın kutup (GBW), dönüş hızı sınırı, raylara yumuşak çıkış kıskacı, çıkış direnci ve akım sınırı. Besleme akımı çıkış akımıyla tutarlıdır (kaynak akımı V+, yutak akımı V− bacağından).
+- Modellenmeyenler: ortak mod giriş aralığı ve faz terslenmesi, ikinci kutup / faz payı, CMRR/PSRR, gürültü, giriş kapasitesi, sıcaklık kayması. Giriş ofseti ve kutuplama akımı yalnızca parametre verilirse uygulanır.
+- Tam simetrik iki kararlı devrelerde (ör. ofsetsiz Schmitt tetikleyici) DC çözümü kararsız orta noktayı bulabilir.
+- Üç özdeş işlemsel yükselteç ve ideal (tam eşlenmiş) dirençler: ortak kip bastırma oranı sonsuzdur. Giriş ortak kip aralığı, kazanca bağlı bant genişliği ve RG bacaklarındaki koruma devreleri üreticinin verdiği gibi modellenmez.
+- REF bacağı çıkışın başvuru düzeyidir ve bağlanmalıdır; bağlanmazsa çıkış tanımsızdır.
+
+### `photoresistor` — Fotodirenç (LDR)
+
+Takma adlar: `ldr`, `photocell`, `gl5528`, `light-dependent-resistor`
+
+Doğrulama: Güç yasası direnç değeri ve gerilim bölücü çıkışının analitik karşılaştırması
+
+Gerekli çevresel girişler: `illuminanceLux` (verilmezse `ENV_INPUT_MISSING`; değer uydurulmaz)
+
+- Statik güç yasası modeli R = R₁₀·(10/E)^γ. Tepki süresi (ışık geçmişi), spektral duyarlılık ve sıcaklık bağımlılığı modellenmez.
+- Aydınlık şiddeti (lüks) çevresel giriş olarak verilmelidir; verilmezse simülasyon hata döndürür.
+
+### `thermistor` — NTC termistör
+
+Takma adlar: `ntc`, `thermistor-ntc`, `ntc-10k`
+
+Doğrulama: β denklemi direnç değerleri ve gerilim bölücü çıkışının analitik karşılaştırması
+
+Gerekli çevresel girişler: `temperatureC` (verilmezse `ENV_INPUT_MISSING`; değer uydurulmaz)
+
+- β modeli (tek parametreli): geniş sıcaklık aralığında Steinhart–Hart modeline göre hata artar.
+- Kendi kendine ısınma ve ısıl zaman sabiti modellenmez: bileşen sıcaklığı çevresel giriştir (bileşene özel "temperatureC", yoksa ortam sıcaklığı).
+
+### `lm35` — LM35 sıcaklık sensörü
+
+Takma adlar: `lm35dz`, `lm35-temperature-sensor`
+
+Doğrulama: Aktarım işlevi, besleme sınırı ve yük altında çıkış gerilimi analitik karşılaştırması
+
+Gerekli çevresel girişler: `temperatureC` (verilmezse `ENV_INPUT_MISSING`; değer uydurulmaz)
+
+- İdeal doğrusal aktarım işlevi V = ofset + ölçek·T; doğruluk hatası, doğrusal olmama, kendi kendine ısınma ve ısıl zaman sabiti modellenmez.
+- Çıkış 0 V ile (besleme − boşluk) arasına sınırlanır; negatif sıcaklık için gereken negatif çıkış üretilemez. Çıkışın akım yutma kapasitesi sınırı modellenmez.
+- LM35: 10 mV/°C, 0 °C'de 0 V; besleme 4 V ve üzeri (veri sayfası tipik değerleri).
+
+### `tmp36` — TMP36 sıcaklık sensörü
+
+Takma adlar: `tmp36gz`, `tmp36-temperature-sensor`
+
+Doğrulama: Aktarım işlevi, besleme sınırı ve yük altında çıkış gerilimi analitik karşılaştırması
+
+Gerekli çevresel girişler: `temperatureC` (verilmezse `ENV_INPUT_MISSING`; değer uydurulmaz)
+
+- İdeal doğrusal aktarım işlevi V = ofset + ölçek·T; doğruluk hatası, doğrusal olmama, kendi kendine ısınma ve ısıl zaman sabiti modellenmez.
+- Çıkış 0 V ile (besleme − boşluk) arasına sınırlanır; negatif sıcaklık için gereken negatif çıkış üretilemez. Çıkışın akım yutma kapasitesi sınırı modellenmez.
+- TMP36: 10 mV/°C, 0 °C'de 500 mV (25 °C'de 750 mV); besleme 2,7 V ve üzeri (veri sayfası tipik değerleri).
+
+### `dc-motor` — DC motor (fırçalı)
+
+Takma adlar: `motor-dc`, `motor`, `hobby-motor`
+
+Doğrulama: Kararlı durum hızı/akımı, sabit yük torku ve kilitli rotor, ikinci derece basamak yanıtının kapalı biçimli çözümü
+
+- Doğrusal armatür modeli (R, L, zıt EMK) + tek eylemsizlikli mekanik denklem. Fırça gerilim düşümü, komütasyon dalgalanması, manyetik doyma ve sıcaklık etkileri modellenmez.
+- Sabit yük ve sürtünme torku (T_yük + T_s)·tanh(ω / 1 rad/s) biçiminde yumuşatılmıştır: kilitli (yükü torkundan büyük) motor tam durmaz, birkaç rad/s'nin altında kalır; bu bölge "kilitli rotor" olarak bildirilir ve hız 0 gösterilir. Durma sürtünmesi ayrıca modellenmez.
+- Varsayılan parametreler küçük bir hobi motoru mertebesindedir; belirli bir motoru temsil etmez.
+
+### `buzzer` — Buzzer (aktif)
+
+Takma adlar: `buzzer-active`, `active-buzzer`
+
+Doğrulama: Anma akımı ve ses eşiği durum testleri
+
+- Elektriksel olarak sabit direnç (R = V_anma / I_anma); iç osilatör akım dalgalanması ve piezo kapasitesi modellenmez.
+- Ses durumu yalnızca bir eşik karşılaştırmasıdır (artı uç gerilimi ≥ en düşük gerilim); ses düzeyi hesaplanmaz.
+- Pasif (dış işaretle sürülen) buzzer bu modelin kapsamında değildir.
+
+### `relay` — Röle (SPDT)
+
+Takma adlar: `relay-spdt`, `relay-5v`, `srd-05vdc`
+
+Doğrulama: Çekme/bırakma eşikleri, kontak konumları ve bobin akımı zaman sabiti (L/R) analitik çözümleri
+
+- Bobin seri R–L; kontak, bobin akımı eşiklerine (çekme/bırakma gerilimi ÷ bobin direnci) göre histerezisli ideal anahtardır. Kontak sıçraması, ark ve mekanik dinamik modellenmez.
+- Varsayılanlar 5 V bobinli genel bir röle mertebesindedir (bobin endüktansı tipik olarak veri sayfalarında verilmez; varsayılan değer örnek amaçlıdır).
+
+### `seven-segment` — Yedi parçalı gösterge
+
+Takma adlar: `7-segment`, `seven-segment-display`, `seven-segment-common-cathode`, `seven-segment-common-anode`
+
+Doğrulama: Parça akımları (Lambert W analitik çözümü), ortak anot/katot ve karakter çözme testleri
+
+- Her parça bağımsız bir LED'dir (LED modeliyle aynı varsayımlar: parlaklık = clamp(I / I_anma, 0, 1)).
+- Gösterilen karakter, parlaklığı %10'un üzerindeki parçaların deseninden çözülür; yalnızca 0–9, A–F ve "-" tanınır.
+- Bacak numaraları yaygın 10 bacaklı tek haneli kılıf dizilimine göredir; farklı kılıflar için bileşen tanımının bacak eşlemesi kullanılmalıdır.
+
+### `uln2003a` — ULN2003A Darlington dizisi
+
+Takma adlar: `uln2003`, `uln2003an`, `uln2003apg`
+
+Doğrulama: Giriş akımı, Darlington doyma gerilimi aralığı ve endüktif yükte serbest geçiş diyodu testleri
+
+- Her kanal veri sayfası eşdeğer şemasındaki yapıyla kurulur: 2,7 kΩ giriş direnci, 7,2 kΩ ve 3 kΩ taban–yayıcı dirençleri, iki NPN transistör (Darlington) ve çıkıştan COM bacağına serbest geçiş diyodu.
+- Transistörler genel Gummel–Poon parametreleriyle modellenir (üretici modeli değildir): doyma gerilimi ve akım kazancı yaklaşık değerlerdir; anahtarlama süreleri, kanal arası etkileşim ve ısıl sınırlar modellenmez.
+- Yalnızca bağlı kanallar kurulur.
+
+### `uln2803a` — ULN2803A Darlington dizisi (8 kanal)
+
+Takma adlar: `uln2803`, `uln2803an`, `uln2803apg`
+
+Doğrulama: Giriş akımı, Darlington doyma gerilimi aralığı ve endüktif yükte serbest geçiş diyodu testleri
+
+- Her kanal veri sayfası eşdeğer şemasındaki yapıyla kurulur: 2,7 kΩ giriş direnci, 7,2 kΩ ve 3 kΩ taban–yayıcı dirençleri, iki NPN transistör (Darlington) ve çıkıştan COM bacağına serbest geçiş diyodu.
+- Transistörler genel Gummel–Poon parametreleriyle modellenir (üretici modeli değildir): doyma gerilimi ve akım kazancı yaklaşık değerlerdir; anahtarlama süreleri, kanal arası etkileşim ve ısıl sınırlar modellenmez.
+- Yalnızca bağlı kanallar kurulur.
+
+### `lab-power-supply` — Laboratuvar güç kaynağı (CV/CC)
+
+Takma adlar: `power-supply`, `bench-power-supply`, `dc-power-supply`
+
+Doğrulama: CV ve CC bölgeleri, geçiş noktası ve çıkış kapalı durumunun analitik çözümleri
+
+- İdeal sabit gerilim / sabit akım karakteristiği (tamamlayıcılık koşulu). Çıkış kapasitesi, geçiş yanıtı, regülasyon hatası ve dalgalanma modellenmez.
+- Sabit gerilim kipinde kaynak akım da yutabilir (ideal kaynak); gerçek tek çeyrekli kaynaklar akım yutmaz.
+
+### `bridge-rectifier` — Köprü doğrultucu
+
+Takma adlar: `db107`, `diode-bridge`, `rectifier-bridge`
+
+Doğrulama: İki diyot düşümlü DC çıkış geriliminin diyot denkleminin sayısal çözümüyle karşılaştırması; tam dalga doğrultma
+
+- Dört özdeş Shockley diyotu (seri dirençli, sabit değerli eklem kapasiteli). Ters kırılma ve ters toparlanma modellenmez.
+- Diyot parametreleri (Vf, If) noktasından türetilir; belirli bir üreticinin eğrisi değildir. Eklem kapasitesi 1 A’lik köprüler için tipik bir büyüklüktür (25 pF): süzgeç kondansatörlü devrede dört diyot birden tıkadığında alternatif akım tarafının gerilimini bu kapasiteler belirler.
+
+### `resistor-network-bussed` — Direnç ağı (ortak uçlu, 8 dirençli)
+
+Takma adlar: `resistor-network`, `sip9-bussed`, `resistor-array-bussed`
+
+Doğrulama: Ortak uçlu gerilim bölücü ve paralel eşdeğer direncin analitik çözümü
+
+- Sekiz özdeş ideal direnç; tolerans, sıcaklık katsayısı ve dirençler arası eşleşme modellenmez.
+
+### `dip-switch-4` — DIP anahtar (4'lü)
+
+Takma adlar: `dip-switch`, `switch-dip-4`
+
+Doğrulama: Her kontağın açık/kapalı durumunda bölücü geriliminin analitik çözümü
+
+- Dört bağımsız SPST kontak: iki durumlu sabit direnç. Kontak sıçraması modellenmez.
+
+### `rotary-encoder` — Döner kodlayıcı (artımlı, butonlu)
+
+Takma adlar: `encoder`, `ec11`, `ky-040`
+
+Doğrulama: Bir çevrim boyunca A/B kontak dizisinin (karesel Gray kodu) ve buton kontağının doğrulanması
+
+- A ve B kontakları mil açısına göre çeyrek çevrim kaymış iki ideal anahtardır (karesel kodlama); dinlenme konumlarında iki kontak da açıktır. Kontak sıçraması ve mekanik tork modellenmez.
+- Açı, bileşenin etkileşimli durumudur: mil 3D görünümde ya da parametre panelinden çevrilir.
+
+### `buzzer-passive` — Buzzer (pasif, piezo)
+
+Takma adlar: `passive-buzzer`, `piezo`, `piezo-buzzer`
+
+Doğrulama: Kare dalga sürüşünde ölçülen frekans ve kapasitif yük akımının analitik karşılaştırması
+
+- Elektriksel eşdeğer: seri direnç + kapasite (paralel kaçak dirençli). Mekanik rezonans dalı (RLC) ve ses basıncı modellenmez; DC gerilimle ses çıkmaz.
+- Ses frekansı, uçlardaki gerilimin yükselen geçişlerinden ölçülür (son 50 ms'lik pencere); 20 Hz – 20 kHz dışındaki ya da en küçük tepe-tepe gerilimin altındaki işaret "ses yok" sayılır.
+
+### `thermistor-ptc` — PTC termistör
+
+Takma adlar: `ptc`, `posistor`
+
+Doğrulama: Geçiş sıcaklığının altında ve üstünde direnç değerinin kapalı biçimli ifadeyle karşılaştırması
+
+Gerekli çevresel girişler: `temperatureC` (verilmezse `ENV_INPUT_MISSING`; değer uydurulmaz)
+
+- İki bölgeli model: geçiş sıcaklığının altında sabit R₂₅ (gerçek seramik PTC'de hafif negatif eğim vardır), üzerinde %/K eğimli üstel artış. Kendi kendine ısınma ve ısıl zaman sabiti modellenmez: sıcaklık çevresel giriştir.
+
+### `photodiode` — Fotodiyot
+
+Takma adlar: `bpw34`, `pin-photodiode`
+
+Doğrulama: Ters kutuplamada ışık akımı ve açık devre geriliminin (n·V_T·ln(I_ph/I_s + 1)) analitik karşılaştırması
+
+Gerekli çevresel girişler: `illuminanceLux` (verilmezse `ENV_INPUT_MISSING`; değer uydurulmaz)
+
+- Işık akımı aydınlıkla doğrusaldır (I = duyarlılık · E) ve eklem diyotuna paralel bir akım kaynağıdır. Spektral duyarlılık, eklem kapasitesi ve tepki süresi modellenmez.
+- Aydınlık şiddeti (lüks) çevresel giriş olarak verilmelidir.
+
+### `optocoupler` — Optokuplör (fototransistör çıkışlı)
+
+Takma adlar: `pc817`, `4n35`, `opto-isolator`
+
+Doğrulama: Doğrusal bölgede I_C = CTR·I_F ve doymada V_CE(sat) davranışının analitik karşılaştırması
+
+- Giriş: seri dirençli LED eklemi. Çıkış: tabanı LED akımıyla orantılı (CTR / β) bir akımla sürülen NPN transistör; doğrusal bölgede I_C = CTR·I_F, yük sınırladığında transistör doyar.
+- CTR'nin LED akımına ve sıcaklığa bağlılığı, anahtarlama süreleri ve giriş–çıkış kapasitesi modellenmez. Giriş ile çıkış arasında elektriksel yol yoktur (yalıtım).
+
+### `jfet-n` — JFET (N kanal)
+
+Takma adlar: `2n5457`, `njf`, `jfet`
+
+Doğrulama: Doyma bölgesinde karesel yasa ve kendinden kutuplamalı çalışma noktasının analitik çözümü
+
+- Shichman–Hodges karesel modeli: I_D = I_DSS·(1 − V_GS/V_P)²·(1 + λ·V_DS); kapı eklemleri ideal diyottur. Eklem kapasiteleri, sıcaklık bağımlılığı ve kırılma modellenmez.
+
+### `jfet-p` — JFET (P kanal)
+
+Takma adlar: `2n5460`, `pjf`
+
+Doğrulama: Doyma bölgesinde karesel yasa ve kendinden kutuplamalı çalışma noktasının analitik çözümü
+
+- Shichman–Hodges karesel modeli: I_D = I_DSS·(1 − V_GS/V_P)²·(1 + λ·V_DS); kapı eklemleri ideal diyottur. Eklem kapasiteleri, sıcaklık bağımlılığı ve kırılma modellenmez.
+
+### `scr` — Tristör (SCR)
+
+Takma adlar: `thyristor`, `bt151`
+
+Doğrulama: Tetikleme, kilitlenme, tutma akımının altında sönme ve AC yük faz denetimi durum testleri
+
+- Parçalı doğrusal kilitlenen anahtar: kapı akımı I_GT'yi aştığında ve ana uçlar ileri kutupluyken iletime geçer (V_T0 eşiği + eğim direnci), ana akım tutma akımının altına inince söner. Kapı–katot yolu seri dirençli diyot eklemidir.
+- dv/dt ile kendiliğinden tetikleme, kırılma gerilimi (V_DRM), açılma/kapanma süreleri ve ters toparlanma modellenmez.
+
+### `triac` — Triyak
+
+Takma adlar: `bt136`
+
+Doğrulama: Tetikleme, kilitlenme, tutma akımının altında sönme ve AC yük faz denetimi durum testleri
+
+- Parçalı doğrusal kilitlenen anahtar: kapı akımı I_GT'yi aştığında ve ana uçlar ileri kutupluyken iletime geçer (V_T0 eşiği + eğim direnci), ana akım tutma akımının altına inince söner. Kapı–MT1 yolu seri dirençli diyot eklemidir.
+- dv/dt ile kendiliğinden tetikleme, kırılma gerilimi (V_DRM), açılma/kapanma süreleri ve tetikleme çeyreklerine göre duyarlılık farkı modellenmez.
+
+### `servo-motor` — Servo motor (konum denetimli)
+
+Takma adlar: `servo`, `sg90`, `micro-servo`
+
+Doğrulama: Darbe genişliği → açı eşlemesi, dönüş hızı ve besleme akımının analitik karşılaştırması
+
+- Davranış modeli: işaret darbesinin genişliği ölçülür, [pulseMin, pulseMax] aralığı [angleMin, angleMax] açısına doğrusal eşlenir ve kol, besleme gerilimiyle orantılı sabit hızla hedefe döner. Yük torku, dişli boşluğu, aşma (overshoot) ve denetim döngüsü dinamiği modellenmez.
+- Besleme akımı iki düzeylidir (boşta / hareket halinde, gerilimle orantılı iletkenlik); zorlanma (stall) akımı yoktur.
+- Açı yalnızca geçici durum (zaman) ve canlı simülasyonda değişir; DC çalışma noktasında başlangıç açısı gösterilir.
+
+### `stepper-motor` — Adım motoru (tek kutuplu, 4 fazlı)
+
+Takma adlar: `stepper-unipolar`, `28byj-48`, `stepper`
+
+Doğrulama: Tam ve yarım adım dizilerinde mil açısının adım sayısıyla, bobin akımının V/R ile karşılaştırması
+
+- Dört faz bobini ortak uca bağlı seri R–L'dir; fazlar arası karşılıklı endüktans ve zıt EMK modellenmez.
+- Rotor, faz akımlarının vektör toplamının elektriksel açısına en kısa yoldan döner (hız sınırlı). Yük torku, rezonans ve mikro adım doğruluğu modellenmez; alan 180° elektriksel açıdan fazla sıçrarsa adım kaçar.
+- Fazlar elektriksel sırayla a, b, c, d'dir (28BYJ-48: mavi, pembe, sarı, turuncu). Açı yalnızca geçici durum ve canlı simülasyonda değişir.
+
+### `lcd-1602` — Karakter LCD 16×2 (HD44780)
+
+Takma adlar: `lcd-16x2`, `hd44780`, `character-lcd`
+
+Doğrulama: 4 bit ve 8 bit başlatma dizileri, DDRAM adresleme, ekran kaydırma, özel karakter ve meşgul süresi işlev testleri
+
+- HD44780 denetleyicisi davranışsal olarak modellenir: 8 ve 4 bit yazma arayüzü, komut kümesi, DDRAM/CGRAM, ekran kaydırma ve komut yürütme süreleri (meşgulken gelen yazma yok sayılır). Okuma işlemleri (meşgul bayrağı) yoktur: R/W ucu toprağa bağlı olmalıdır; bağlı değilse iç çekme nedeniyle yüksek okunur ve yazmalar kabul edilmez.
+- Kontrast, VDD − V0 geriliminin eşiklerle doğrusal karşılaştırmasıdır; V0 bağlı değilse karakterler görünmez. Arka ışık seri dirençli tek LED'dir. LCD sıvı kristalinin tepki süresi ve görüş açısı modellenmez.
+- Karakter ROM'unun yalnızca ASCII bölümü (0x20–0x7D) okunur metne çevrilir; diğer kodlar ve özel karakterler durum alanında kod olarak verilir.
+
+### `ultrasonic-hc-sr04` — Ultrasonik mesafe sensörü (tetik/yankı)
+
+Takma adlar: `hc-sr04`, `ultrasonic-sensor`
+
+Doğrulama: Yankı darbesi genişliğinin 2·d/c ile, zaman aşımının parametreyle karşılaştırması
+
+Gerekli çevresel girişler: `distanceM` (verilmezse `ENV_INPUT_MISSING`; değer uydurulmaz)
+
+- Davranış modeli: geçerli bir tetik darbesinden sonra yankı ucu 2·d/c süresince yükselir. Ses dalgasının yayılımı, hedefin açısı ve yüzeyi, sıcaklığın ses hızına etkisi ve ölçüm gürültüsü modellenmez.
+- Mesafe çevresel giriştir (metre); ölçüm aralığının dışındaki mesafede yankı ucu zaman aşımı süresince yüksek kalır.
+
+### `hall-sensor` — Hall etkili anahtar (açık kollektör)
+
+Takma adlar: `a3144`, `hall-switch`
+
+Doğrulama: Çalışma/bırakma noktaları arasındaki histerezis ve çekme dirençli çıkış geriliminin analitik karşılaştırması
+
+Gerekli çevresel girişler: `magneticFieldT` (verilmezse `ENV_INPUT_MISSING`; değer uydurulmaz)
+
+- Tek kutuplu Hall anahtarı: alan B_OP'yi aşınca açık kollektör çıkış toprağa çeker, B_RP'nin altına inince bırakır (histerezis). Çıkış için dışarıdan çekme direnci gerekir. Tepki süresi ve sıcaklık kayması modellenmez.
+- Manyetik akı yoğunluğu (tesla) çevresel giriştir.
+
+### `pir-sensor` — PIR hareket sensörü modülü
+
+Takma adlar: `hc-sr501`, `pir`
+
+Doğrulama: Hareket durumuna göre çıkış seviyesinin ve yük altındaki gerilimin analitik karşılaştırması
+
+- Davranış modeli: "hareket algılandı" durumu çıkışı 3,3 V'a, aksi durum 0 V'a sürer. Piroelektrik algılayıcı, Fresnel merceği, tutma süresi ve yeniden tetikleme ayarı modellenmez; hareket, bileşenin etkileşimli durumudur.
+
+### `ir-receiver` — Kızılötesi alıcı (kip çözücülü)
+
+Takma adlar: `tsop38238`, `vs1838b`, `ir-demodulator`
+
+Doğrulama: Boşta ve etkin durumda çıkış geriliminin (iç çekme / çıkış direnci bölücüsü) analitik karşılaştırması
+
+- Davranış modeli: taşıyıcı alınırken çıkış alçağa çekilir (etkin alçak), aksi halde iç çekme direnciyle beslemede kalır. Taşıyıcı frekansı süzgeci, otomatik kazanç denetimi ve kod çözme zamanlaması modellenmez; "işaret var" bilgisi bileşenin etkileşimli durumudur.
+
+### `soil-moisture-sensor` — Toprak nemi sensörü (analog çıkışlı)
+
+Takma adlar: `soil-moisture`, `capacitive-soil-sensor`
+
+Doğrulama: Nem değerine göre çıkış geriliminin doğrusal ara değerle karşılaştırması
+
+- Çıkış gerilimi nemle doğrusal değişir (kuru ve ıslak uç değerleri arasında). Gerçek kapasitif sensörün doğrusal olmayan eğrisi, toprak türü ve sıcaklık etkisi modellenmez; nem, bileşenin etkileşimli durumudur.
+
+### `multimeter` — Dijital multimetre
+
+Takma adlar: `dmm`, `digital-multimeter`, `bench-multimeter`
+
+Doğrulama: Pil gerilimi, seri akım, direnç, diyot ileri gerilimi, etkin değer ve frekans okumalarının analitik karşılaştırması
+
+- Alet devrenin bir parçasıdır: gerilim kiplerinde VΩ–COM arasında 10 MΩ, A–COM arasında her kipte 0,1 Ω şönt vardır; direnç, süreklilik ve diyot kiplerinde VΩ–COM arasına sınama kaynağı bağlanır (0,5 V / 1 kΩ ve 2,8 V / 2,2 kΩ).
+- Ortalama, gerçek etkin değer ve frekans, geçici durum analizinde bir ölçüm penceresi (varsayılan 0,2 s) üzerinden hesaplanır; pencere dolana kadar o ana kadarki değer gösterilir. DC çalışma noktasında AC ve frekans okuması 0'dır.
+- Otomatik kademe varsayılır (kademe hatası, sayım çözünürlüğü, doğruluk sınıfı yoktur). Sigorta atması modellenmez: aşırı akım yalnızca uyarı olarak bildirilir. Kapasite, sıcaklık ve transistör sınama kipleri yoktur.
+
+### `oscilloscope` — Osiloskop (2 kanal)
+
+Takma adlar: `scope`, `bench-oscilloscope`, `dso`
+
+Doğrulama: Sinüs ve kare dalgada tepe-tepe, etkin değer, frekans ölçümleri ve ekran izinin analitik karşılaştırması
+
+- Her kanal toprağa göre 1 MΩ giriş direncidir (giriş kapasitesi ve prob zayıflatması modellenmez); iki kanalın toprağı ortaktır.
+- Yakalama: yükselen kenar tetiği, süpürme başına 120 nokta (10 bölme), kabul edilen zaman adımları arasında doğrusal ara değerleme. Tetik gelmezse serbest süpürme yapılır. Ön tetik belleği, tek atış kipi ve bant genişliği sınırı yoktur.
+- İz yalnızca geçici durum ve canlı simülasyonda oluşur; DC çalışma noktasında kanalın seviyesinde düz çizgi gösterilir.
+
+### `bench-function-generator` — Fonksiyon üreteci (tezgâh tipi)
+
+Takma adlar: `function-generator-bench`, `fg-bench`
+
+Doğrulama: Sinüs, kare ve üçgen dalganın tepe, etkin değer ve frekansının; 50 Ω yük bölücüsünün analitik karşılaştırması
+
+- İdeal dalga biçimi kaynağı + sabit çıkış direnci (50 Ω): genlik yüksüz tepe değeridir, yük altında bölünür. Bozulma, frekans kararlılığı, bant genişliği ve çıkış akımı sınırı modellenmez.
+- AC (frekans) taramasında giriş kaynağı olarak seçilebilir: tarama, dalga biçimi ve genlik ayarından bağımsız olarak birim genlikli küçük sinyalle yapılır; çıkış direnci (50 Ω) hesaba katılır.
+- Frekans = kadran × kademe. Çıkış kapalıyken uçlar yüksek dirençle ayrılır. Dalga biçimi, frekans, genlik ya da ofset çalışırken değiştirilirse canlı simülasyon yeni değerlerle yeniden başlatılır.
+
+### `linear-regulator` — Doğrusal gerilim düzenleyici (sabit çıkışlı)
+
+Takma adlar: `voltage-regulator`, `voltage-regulator-7805`, `lm7805`, `7805`, `l7805`, `ldo`, `ams1117`, `ams1117-3.3`
+
+Doğrulama: Düzenleme bölgesi, düşüm bölgesi (V_giriş − düşüm) ve giriş akımı = yük akımı + durgun akım analitik çözümleri
+
+- Davranışsal model: V_çıkış = min(V_ayar, V_giriş − düşüm gerilimi), küçük bir çıkış direnciyle. Çıkış akımı giriş bacağından çekilir; durgun akım toprak (ya da ayar) bacağından akar.
+- Modellenmeyenler: akım sınırı ve ısıl koruma (yalnızca verilen akım sınırı aşıldığında uyarı üretilir), hat ve yük düzenlemesinin frekansa bağımlılığı, gürültü, başlangıç davranışı, kararlılık için gereken kondansatörler.
+
+### `adjustable-regulator` — Doğrusal gerilim düzenleyici (ayarlı)
+
+Takma adlar: `lm317`, `lm317t`, `lm1117-adj`
+
+Doğrulama: Bölücüyle ayarlanan çıkış gerilimi V_ref·(1 + R2/R1) + I_ayar·R2 ve düşüm bölgesi analitik çözümleri
+
+- Davranışsal model: V_çıkış = min(V_ayar, V_giriş − düşüm gerilimi), küçük bir çıkış direnciyle. Çıkış akımı giriş bacağından çekilir; durgun akım toprak (ya da ayar) bacağından akar.
+- Modellenmeyenler: akım sınırı ve ısıl koruma (yalnızca verilen akım sınırı aşıldığında uyarı üretilir), hat ve yük düzenlemesinin frekansa bağımlılığı, gürültü, başlangıç davranışı, kararlılık için gereken kondansatörler.
+- Çıkış gerilimi dış bölücüyle belirlenir: V_çıkış = V_ref·(1 + R2/R1) + I_ayar·R2. En küçük yük akımı koşulu modellenmez.
+
+### `fuse` — Sigorta (eriyen telli)
+
+Takma adlar: `fuse-glass`, `fuse-fast`, `cartridge-fuse`
+
+Doğrulama: Anma akımının altında iletim (gerilim bölücü), sürekli aşırı akımda açma ve I²t erime süresinin analitik çözümü
+
+- Basitleştirilmiş I²t modeli: sigorta anma akımını süresiz taşır; fazla ısı ∫(i² − I_n²)dt erime değerine ulaşınca açar. DC çalışma noktasında (sürekli durum) akım blowFactor·I_n değerini aşıyorsa atmış sayılır.
+- Gerçek sigortanın zaman–akım eğrisi (yavaş/hızlı tip), ark gerilimi, sıcaklığa bağlı direnç ve kesme kapasitesi modellenmez. Atan sigorta bu çalıştırma boyunca atmış kalır.
+
+### `fuse-resettable` — Kendini onaran sigorta (PPTC)
+
+Takma adlar: `polyfuse`, `ptc-fuse`, `pptc`
+
+Doğrulama: Anma akımının altında iletim (gerilim bölücü), sürekli aşırı akımda açma ve I²t erime süresinin analitik çözümü
+
+- Basitleştirilmiş model: tutma akımının altında düşük direnç; fazla ısı birikince yüksek dirence geçer, akım düşüp soğuyunca (zaman analizinde) yeniden iletir. DC çalışma noktasında açmış durum kalıcıdır.
+- Gerçek PPTC elemanın sıcaklığa bağlı direnç eğrisi, açma süresinin ortam sıcaklığına bağımlılığı ve açtıktan sonraki direnç artışı modellenmez.
+
+### `darlington-npn` — Darlington transistör (NPN)
+
+Takma adlar: `tip120`, `bd679`, `npn-darlington`
+
+Doğrulama: Toplam akım kazancı β₁·β₂ + β₁ + β₂ ve iki eklem düşümlü taban–yayıcı geriliminin Shockley çözümü
+
+- İki özdeş Gummel–Poon transistörün Darlington bağlantısı: toplam kazanç ≈ β₁·β₂ + β₁ + β₂, taban–yayıcı gerilimi iki eklem düşümü, doyma gerilimi bir eklem düşümünden büyük.
+- Transistörler genel parametrelerle modellenir (üretici modeli değildir); anahtarlama süreleri, iç serbest geçiş diyodu ve ısıl sınırlar modellenmez.
+
+### `darlington-pnp` — Darlington transistör (PNP)
+
+Takma adlar: `tip125`, `bd680`, `pnp-darlington`
+
+Doğrulama: Toplam akım kazancı β₁·β₂ + β₁ + β₂ ve iki eklem düşümlü taban–yayıcı geriliminin Shockley çözümü
+
+- İki özdeş Gummel–Poon transistörün Darlington bağlantısı: toplam kazanç ≈ β₁·β₂ + β₁ + β₂, taban–yayıcı gerilimi iki eklem düşümü, doyma gerilimi bir eklem düşümünden büyük.
+- Transistörler genel parametrelerle modellenir (üretici modeli değildir); anahtarlama süreleri, iç serbest geçiş diyodu ve ısıl sınırlar modellenmez.
+
+### `igbt` — IGBT (N kanal)
+
+Takma adlar: `igbt-n`
+
+Doğrulama: Anma noktasında doyma gerilimi ve eşik altında kesim analitik çözümleri
+
+- MOSFET kapılı bir kanal ile seri bir eklem düşümü: kapı yalıtılmıştır, iletimde V_CE = eklem düşümü + kanal düşümü. Anma noktasında (I_C, V_GE) doyma gerilimi verilen değere eşittir.
+- Kuyruk akımı, anahtarlama kayıpları, kilitlenme (latch-up), ters iletim (gövde diyodu yoktur) ve ısıl davranış modellenmez.
+
+### `clamp-bidirectional` — Çift yönlü gerilim kırpıcı (TVS / varistör)
+
+Takma adlar: `tvs-bidirectional`, `varistor`, `mov`, `diac`
+
+Doğrulama: Kırılmanın altında açık devre, üstünde iki yönde simetrik kırpma geriliminin analitik sınırları
+
+- Sırt sırta bağlı iki diyot: her yönde bir diyot ileri, diğeri ters kırılmada iletir; kırpma gerilimi ≈ kırılma gerilimi + bir ileri düşüm. Kırılmanın altında yalnızca kaçak akım akar.
+- Darbe gücü, enerji soğurma sınırı, eklem kapasitesi ve (varistörde) üstel V–I eğrisinin ayrıntısı modellenmez.
+
+### `crystal` — Kuvars kristali / rezonatör
+
+Takma adlar: `crystal-16mhz`, `quartz-crystal`, `xtal`, `resonator`
+
+Doğrulama: Seri rezonansta empedans = R₁ ve paralel rezonans frekansı f_s·√(1 + C₁/C₀) (AC taraması)
+
+- Butterworth–Van Dyke eşdeğer devresi: seri R₁–L₁–C₁ kolu ve paralel C₀. L₁, seri rezonans frekansından hesaplanır.
+- Yüksek Q nedeniyle zaman analizinde salınımın kurulması çok sayıda periyot ve periyodun küçük bir kesri kadar adım ister; osilatör devrelerinin başlaması bu yüzden pratikte izlenemeyebilir. Frekans taramasında (AC) rezonans doğru görünür. Harmonik (overtone) kipler, sürüş seviyesi ve yaşlanma modellenmez.
+
+### `speaker` — Hoparlör
+
+Takma adlar: `loudspeaker`, `speaker-8ohm`
+
+Doğrulama: DC direnç ve R–L zaman sabiti L/R analitik çözümleri
+
+- Ses bobininin elektriksel modeli: seri direnç ve endüktans. Verilen güç P = I²·R olarak raporlanır.
+- Mekanik rezonans, hareket empedansı, akustik çıkış ve ses üretimi modellenmez.
+
+### `analog-switch-quad` — Dörtlü iki yönlü analog anahtar (CD4066 / CD4016)
+
+Takma adlar: `cd4066`, `cd4016`, `74hc4066`, `4066`, `4016`
+
+Doğrulama: İletimde R_on ile gerilim bölücü, kesimde açık devre; dört anahtarın bağımsızlığı
+
+- Her anahtar iki yönlü bir dirençtir: iletimde R_on, kesimde kaçak direnci. Denetim girişleri besleme aralığının %30 / %70 eşikleriyle (histerezisli) okunur; anahtar durumu çözümden sonra güncellenir (zaman analizinde bir adım gecikmeli).
+- R_on'un sinyal gerilimine ve beslemeye bağımlılığı, anahtarlama süreleri, yük enjeksiyonu, kanal kapasiteleri ve sinyalin besleme aralığı dışına çıkması (koruma diyotları) modellenmez. Beslenmeyen tümdevrede tüm anahtarlar açıktır; boşta bırakılan denetim girişi büyük bir dirençle toprağa çekilmiş sayılır.
+
+### `analog-mux-8` — 8 kanallı analog çoklayıcı (CD4051)
+
+Takma adlar: `cd4051`, `74hc4051`, `4051`
+
+Doğrulama: Sekiz adresin her birinde yalnızca seçilen kanalın iletimi; engelleme girişi
+
+- Her anahtar iki yönlü bir dirençtir: iletimde R_on, kesimde kaçak direnci. Denetim girişleri besleme aralığının %30 / %70 eşikleriyle (histerezisli) okunur; anahtar durumu çözümden sonra güncellenir (zaman analizinde bir adım gecikmeli).
+- R_on'un sinyal gerilimine ve beslemeye bağımlılığı, anahtarlama süreleri, yük enjeksiyonu, kanal kapasiteleri ve sinyalin besleme aralığı dışına çıkması (koruma diyotları) modellenmez. Beslenmeyen tümdevrede tüm anahtarlar açıktır; boşta bırakılan denetim girişi büyük bir dirençle toprağa çekilmiş sayılır.
+
+### `analog-mux-dual-4` — Çift 4 kanallı analog çoklayıcı (CD4052)
+
+Takma adlar: `cd4052`, `74hc4052`, `4052`
+
+Doğrulama: Dört adresin her birinde iki bölümde seçilen kanalın iletimi; engelleme girişi
+
+- Her anahtar iki yönlü bir dirençtir: iletimde R_on, kesimde kaçak direnci. Denetim girişleri besleme aralığının %30 / %70 eşikleriyle (histerezisli) okunur; anahtar durumu çözümden sonra güncellenir (zaman analizinde bir adım gecikmeli).
+- R_on'un sinyal gerilimine ve beslemeye bağımlılığı, anahtarlama süreleri, yük enjeksiyonu, kanal kapasiteleri ve sinyalin besleme aralığı dışına çıkması (koruma diyotları) modellenmez. Beslenmeyen tümdevrede tüm anahtarlar açıktır; boşta bırakılan denetim girişi büyük bir dirençle toprağa çekilmiş sayılır.
+
+### `analog-mux-triple-2` — Üçlü 2 kanallı analog çoklayıcı (CD4053)
+
+Takma adlar: `cd4053`, `74hc4053`, `4053`
+
+Doğrulama: Her bölümde seçme girişine göre iki kanaldan birinin iletimi; engelleme girişi
+
+- Her anahtar iki yönlü bir dirençtir: iletimde R_on, kesimde kaçak direnci. Denetim girişleri besleme aralığının %30 / %70 eşikleriyle (histerezisli) okunur; anahtar durumu çözümden sonra güncellenir (zaman analizinde bir adım gecikmeli).
+- R_on'un sinyal gerilimine ve beslemeye bağımlılığı, anahtarlama süreleri, yük enjeksiyonu, kanal kapasiteleri ve sinyalin besleme aralığı dışına çıkması (koruma diyotları) modellenmez. Beslenmeyen tümdevrede tüm anahtarlar açıktır; boşta bırakılan denetim girişi büyük bir dirençle toprağa çekilmiş sayılır.
+
+### `dip-switch-12` — DIP anahtar (en çok 12 konum)
+
+Takma adlar: `dip-switch-n`, `dip-switch-8`, `dip-switch-10`
+
+Doğrulama: Her kontağın açık/kapalı durumunda bölücü geriliminin analitik çözümü ve kontakların bağımsızlığı
+
+- Her kontak iki durumlu sabit dirençtir (varsayılan 10 mΩ kapalı, 1 GΩ açık). Kontak sıçraması, ark ve mekanik gecikme modellenmez.
+
+### `switch-dpdt` — Anahtar (DPDT)
+
+Takma adlar: `toggle-switch-dpdt`, `slide-switch-dpdt`
+
+Doğrulama: İki konumda her kutbun ortak ucunun doğru tarafa bağlandığının bölücü çözümü
+
+- Her kontak iki durumlu sabit dirençtir (varsayılan 10 mΩ kapalı, 1 GΩ açık). Kontak sıçraması, ark ve mekanik gecikme modellenmez.
+
+### `switch-dpst` — Anahtar (DPST)
+
+Takma adlar: `rocker-switch-dpst`
+
+Doğrulama: Açık ve kapalı durumda iki kutbun bölücü çözümü
+
+- Her kontak iki durumlu sabit dirençtir (varsayılan 10 mΩ kapalı, 1 GΩ açık). Kontak sıçraması, ark ve mekanik gecikme modellenmez.
+
+### `diode-dual` — Çift diyot (aynı kılıfta iki diyot)
+
+Takma adlar: `dual-diode`, `bat54`, `bav99`
+
+Doğrulama: Anma noktasında ileri gerilim, ters yönde kesim ve iki diyodun bağımsızlığı
+
+- İki özdeş Shockley eklemi; doyma akımı anma noktasından (V_F, I_F) türetilir. Ters kırılma, eklem kapasitesi ve ters toparlanma modellenmez; iki diyot arasında ısıl etkileşim yoktur.
+
+### `resistor-network-sip` — Direnç ağı (ortak uçlu, en çok 13 dirençli)
+
+Takma adlar: `sip-resistor-network`, `resistor-network-13`
+
+Doğrulama: Ortak uçlu gerilim bölücü ve paralel eşdeğer direncin analitik çözümü
+
+- Özdeş ideal dirençler; tolerans, sıcaklık katsayısı ve dirençler arası eşleşme modellenmez.
+
+### `resistor-network-isolated` — Direnç dizisi (yalıtılmış, en çok 8 dirençli)
+
+Takma adlar: `resistor-array`, `resistor-array-isolated`
+
+Doğrulama: Her direncin bağımsız gerilim bölücü çözümü
+
+- Özdeş ideal dirençler; tolerans, sıcaklık katsayısı ve dirençler arası eşleşme modellenmez.
+
+### `74hc00` — 74HC00 dörtlü NAND
+
+Takma adlar: `74hc00n`, `sn74hc00`, `7400`
+
+Doğrulama: Eksiksiz doğruluk tablosu (X/Z dahil), yayılma gecikmesi ve karma sinyal seviye testleri
+
+- Davranışsal mantık modeli: işlev tablosu + tek yayılma gecikmesi. Gecikmenin besleme gerilimi, yük ve sıcaklığa bağımlılığı modellenmez.
+- Karma sinyal analizinde girişler ideal eşik algılayıcı (giriş akımı ve kapasitesi yok), çıkışlar besleme raylarından beslenen dirençli sürücüdür; kısa devre akımı sınırı ve koruma diyotları modellenmez.
+- Saf sayısal analizde besleme bacakları denetlenmez (bileşen beslenmiş kabul edilir).
+
+### `74hc04` — 74HC04 altılı evirici
+
+Takma adlar: `74hc04n`, `sn74hc04`, `7404`
+
+Doğrulama: Eksiksiz doğruluk tablosu ve yayılma gecikmesi testleri
+
+- Davranışsal mantık modeli: işlev tablosu + tek yayılma gecikmesi. Gecikmenin besleme gerilimi, yük ve sıcaklığa bağımlılığı modellenmez.
+- Karma sinyal analizinde girişler ideal eşik algılayıcı (giriş akımı ve kapasitesi yok), çıkışlar besleme raylarından beslenen dirençli sürücüdür; kısa devre akımı sınırı ve koruma diyotları modellenmez.
+- Saf sayısal analizde besleme bacakları denetlenmez (bileşen beslenmiş kabul edilir).
+
+### `74hc08` — 74HC08 dörtlü AND
+
+Takma adlar: `74hc08n`, `sn74hc08`, `7408`
+
+Doğrulama: Eksiksiz doğruluk tablosu (X/Z dahil), yayılma gecikmesi ve karma sinyal seviye testleri
+
+- Davranışsal mantık modeli: işlev tablosu + tek yayılma gecikmesi. Gecikmenin besleme gerilimi, yük ve sıcaklığa bağımlılığı modellenmez.
+- Karma sinyal analizinde girişler ideal eşik algılayıcı (giriş akımı ve kapasitesi yok), çıkışlar besleme raylarından beslenen dirençli sürücüdür; kısa devre akımı sınırı ve koruma diyotları modellenmez.
+- Saf sayısal analizde besleme bacakları denetlenmez (bileşen beslenmiş kabul edilir).
+
+### `74hc32` — 74HC32 dörtlü OR
+
+Takma adlar: `74hc32n`, `sn74hc32`, `7432`
+
+Doğrulama: Eksiksiz doğruluk tablosu (X/Z dahil), yayılma gecikmesi ve karma sinyal seviye testleri
+
+- Davranışsal mantık modeli: işlev tablosu + tek yayılma gecikmesi. Gecikmenin besleme gerilimi, yük ve sıcaklığa bağımlılığı modellenmez.
+- Karma sinyal analizinde girişler ideal eşik algılayıcı (giriş akımı ve kapasitesi yok), çıkışlar besleme raylarından beslenen dirençli sürücüdür; kısa devre akımı sınırı ve koruma diyotları modellenmez.
+- Saf sayısal analizde besleme bacakları denetlenmez (bileşen beslenmiş kabul edilir).
+
+### `74hc86` — 74HC86 dörtlü XOR
+
+Takma adlar: `74hc86n`, `sn74hc86`, `7486`
+
+Doğrulama: Eksiksiz doğruluk tablosu (X/Z dahil), yayılma gecikmesi ve karma sinyal seviye testleri
+
+- Davranışsal mantık modeli: işlev tablosu + tek yayılma gecikmesi. Gecikmenin besleme gerilimi, yük ve sıcaklığa bağımlılığı modellenmez.
+- Karma sinyal analizinde girişler ideal eşik algılayıcı (giriş akımı ve kapasitesi yok), çıkışlar besleme raylarından beslenen dirençli sürücüdür; kısa devre akımı sınırı ve koruma diyotları modellenmez.
+- Saf sayısal analizde besleme bacakları denetlenmez (bileşen beslenmiş kabul edilir).
+
+### `74hc74` — 74HC74 çift D flip-flop
+
+Takma adlar: `74hc74n`, `sn74hc74`, `7474`
+
+Doğrulama: 74HC74 işlev tablosu (eşzamansız kur/sil dahil) ve saat→çıkış gecikmesi testleri
+
+- Davranışsal mantık modeli: işlev tablosu + tek yayılma gecikmesi. Gecikmenin besleme gerilimi, yük ve sıcaklığa bağımlılığı modellenmez.
+- Karma sinyal analizinde girişler ideal eşik algılayıcı (giriş akımı ve kapasitesi yok), çıkışlar besleme raylarından beslenen dirençli sürücüdür; kısa devre akımı sınırı ve koruma diyotları modellenmez.
+- Saf sayısal analizde besleme bacakları denetlenmez (bileşen beslenmiş kabul edilir).
+- PRE ve CLR birlikte bırakıldığında durum belirsiz (X) olur. Yarı kararlılık (metastability) modellenmez; kurulum/tutma ihlalleri yalnızca uyarı olarak bildirilir.
+
+### `74hc595` — 74HC595 kaydırmalı kaydedici
+
+Takma adlar: `74hc595n`, `sn74hc595`, `595`
+
+Doğrulama: Seri yükleme, tutucu, sıfırlama, çıkış etkinleştirme ve seri çıkış işlev testleri
+
+- Davranışsal mantık modeli: işlev tablosu + tek yayılma gecikmesi. Gecikmenin besleme gerilimi, yük ve sıcaklığa bağımlılığı modellenmez.
+- Karma sinyal analizinde girişler ideal eşik algılayıcı (giriş akımı ve kapasitesi yok), çıkışlar besleme raylarından beslenen dirençli sürücüdür; kısa devre akımı sınırı ve koruma diyotları modellenmez.
+- Saf sayısal analizde besleme bacakları denetlenmez (bileşen beslenmiş kabul edilir).
+- SRCLK ve RCLK aynı hatta bağlanırsa tutucu, kaydırmalı yazmacın kenardan önceki içeriğini alır: çıkışlar veri sayfasındaki gibi bir saat geriden gelir. Kaydırma saati ile tutucu saati arasındaki kurulum süresi denetlenmez.
+
+### `cd4017` — CD4017 onlu sayıcı
+
+Takma adlar: `cd4017b`, `cd4017be`, `4017`, `hef4017`
+
+Doğrulama: Sayma dizisi, sıfırlama, saat engelleme ve elde çıkışı işlev testleri
+
+- Davranışsal mantık modeli: işlev tablosu + tek yayılma gecikmesi. Gecikmenin besleme gerilimi, yük ve sıcaklığa bağımlılığı modellenmez.
+- Karma sinyal analizinde girişler ideal eşik algılayıcı (giriş akımı ve kapasitesi yok), çıkışlar besleme raylarından beslenen dirençli sürücüdür; kısa devre akımı sınırı ve koruma diyotları modellenmez.
+- Saf sayısal analizde besleme bacakları denetlenmez (bileşen beslenmiş kabul edilir).
+- CLK girişinin Schmitt tetikleyici histerezisi ayrıca modellenmez (karma analizde 0,3/0,7·VDD eşikleri kullanılır).
+
+### `logic-and` — VE kapısı
+
+Takma adlar: `gate-and`, `and-gate`
+
+Doğrulama: Eksiksiz dört değerli doğruluk tablosu testleri
+
+- Davranışsal mantık modeli: işlev tablosu + tek yayılma gecikmesi. Gecikmenin besleme gerilimi, yük ve sıcaklığa bağımlılığı modellenmez.
+- Karma sinyal analizinde girişler ideal eşik algılayıcı (giriş akımı ve kapasitesi yok), çıkışlar besleme raylarından beslenen dirençli sürücüdür; kısa devre akımı sınırı ve koruma diyotları modellenmez.
+- Saf sayısal analizde besleme bacakları denetlenmez (bileşen beslenmiş kabul edilir).
+- Genel mantık öğesi belirli bir tümdevreyi temsil etmez. Karma sinyal analizinde vcc/gnd bacakları bağlanmazsa çıkış seviyeleri üretilemez.
+
+### `logic-or` — VEYA kapısı
+
+Takma adlar: `gate-or`, `or-gate`
+
+Doğrulama: Eksiksiz dört değerli doğruluk tablosu testleri
+
+- Davranışsal mantık modeli: işlev tablosu + tek yayılma gecikmesi. Gecikmenin besleme gerilimi, yük ve sıcaklığa bağımlılığı modellenmez.
+- Karma sinyal analizinde girişler ideal eşik algılayıcı (giriş akımı ve kapasitesi yok), çıkışlar besleme raylarından beslenen dirençli sürücüdür; kısa devre akımı sınırı ve koruma diyotları modellenmez.
+- Saf sayısal analizde besleme bacakları denetlenmez (bileşen beslenmiş kabul edilir).
+- Genel mantık öğesi belirli bir tümdevreyi temsil etmez. Karma sinyal analizinde vcc/gnd bacakları bağlanmazsa çıkış seviyeleri üretilemez.
+
+### `logic-not` — DEĞİL kapısı
+
+Takma adlar: `gate-not`, `not-gate`
+
+Doğrulama: Eksiksiz dört değerli doğruluk tablosu testleri
+
+- Davranışsal mantık modeli: işlev tablosu + tek yayılma gecikmesi. Gecikmenin besleme gerilimi, yük ve sıcaklığa bağımlılığı modellenmez.
+- Karma sinyal analizinde girişler ideal eşik algılayıcı (giriş akımı ve kapasitesi yok), çıkışlar besleme raylarından beslenen dirençli sürücüdür; kısa devre akımı sınırı ve koruma diyotları modellenmez.
+- Saf sayısal analizde besleme bacakları denetlenmez (bileşen beslenmiş kabul edilir).
+- Genel mantık öğesi belirli bir tümdevreyi temsil etmez. Karma sinyal analizinde vcc/gnd bacakları bağlanmazsa çıkış seviyeleri üretilemez.
+
+### `logic-nand` — VE DEĞİL kapısı
+
+Takma adlar: `gate-nand`, `nand-gate`
+
+Doğrulama: Eksiksiz dört değerli doğruluk tablosu testleri
+
+- Davranışsal mantık modeli: işlev tablosu + tek yayılma gecikmesi. Gecikmenin besleme gerilimi, yük ve sıcaklığa bağımlılığı modellenmez.
+- Karma sinyal analizinde girişler ideal eşik algılayıcı (giriş akımı ve kapasitesi yok), çıkışlar besleme raylarından beslenen dirençli sürücüdür; kısa devre akımı sınırı ve koruma diyotları modellenmez.
+- Saf sayısal analizde besleme bacakları denetlenmez (bileşen beslenmiş kabul edilir).
+- Genel mantık öğesi belirli bir tümdevreyi temsil etmez. Karma sinyal analizinde vcc/gnd bacakları bağlanmazsa çıkış seviyeleri üretilemez.
+
+### `logic-nor` — VEYA DEĞİL kapısı
+
+Takma adlar: `gate-nor`, `nor-gate`
+
+Doğrulama: Eksiksiz dört değerli doğruluk tablosu testleri
+
+- Davranışsal mantık modeli: işlev tablosu + tek yayılma gecikmesi. Gecikmenin besleme gerilimi, yük ve sıcaklığa bağımlılığı modellenmez.
+- Karma sinyal analizinde girişler ideal eşik algılayıcı (giriş akımı ve kapasitesi yok), çıkışlar besleme raylarından beslenen dirençli sürücüdür; kısa devre akımı sınırı ve koruma diyotları modellenmez.
+- Saf sayısal analizde besleme bacakları denetlenmez (bileşen beslenmiş kabul edilir).
+- Genel mantık öğesi belirli bir tümdevreyi temsil etmez. Karma sinyal analizinde vcc/gnd bacakları bağlanmazsa çıkış seviyeleri üretilemez.
+
+### `logic-xor` — ÖZEL VEYA kapısı
+
+Takma adlar: `gate-xor`, `xor-gate`
+
+Doğrulama: Eksiksiz dört değerli doğruluk tablosu testleri
+
+- Davranışsal mantık modeli: işlev tablosu + tek yayılma gecikmesi. Gecikmenin besleme gerilimi, yük ve sıcaklığa bağımlılığı modellenmez.
+- Karma sinyal analizinde girişler ideal eşik algılayıcı (giriş akımı ve kapasitesi yok), çıkışlar besleme raylarından beslenen dirençli sürücüdür; kısa devre akımı sınırı ve koruma diyotları modellenmez.
+- Saf sayısal analizde besleme bacakları denetlenmez (bileşen beslenmiş kabul edilir).
+- Genel mantık öğesi belirli bir tümdevreyi temsil etmez. Karma sinyal analizinde vcc/gnd bacakları bağlanmazsa çıkış seviyeleri üretilemez.
+
+### `logic-xnor` — ÖZEL VEYA DEĞİL kapısı
+
+Takma adlar: `gate-xnor`, `xnor-gate`
+
+Doğrulama: Eksiksiz dört değerli doğruluk tablosu testleri
+
+- Davranışsal mantık modeli: işlev tablosu + tek yayılma gecikmesi. Gecikmenin besleme gerilimi, yük ve sıcaklığa bağımlılığı modellenmez.
+- Karma sinyal analizinde girişler ideal eşik algılayıcı (giriş akımı ve kapasitesi yok), çıkışlar besleme raylarından beslenen dirençli sürücüdür; kısa devre akımı sınırı ve koruma diyotları modellenmez.
+- Saf sayısal analizde besleme bacakları denetlenmez (bileşen beslenmiş kabul edilir).
+- Genel mantık öğesi belirli bir tümdevreyi temsil etmez. Karma sinyal analizinde vcc/gnd bacakları bağlanmazsa çıkış seviyeleri üretilemez.
+
+### `logic-buffer` — Tampon
+
+Takma adlar: `gate-buffer`, `buffer-gate`
+
+Doğrulama: Eksiksiz dört değerli doğruluk tablosu testleri
+
+- Davranışsal mantık modeli: işlev tablosu + tek yayılma gecikmesi. Gecikmenin besleme gerilimi, yük ve sıcaklığa bağımlılığı modellenmez.
+- Karma sinyal analizinde girişler ideal eşik algılayıcı (giriş akımı ve kapasitesi yok), çıkışlar besleme raylarından beslenen dirençli sürücüdür; kısa devre akımı sınırı ve koruma diyotları modellenmez.
+- Saf sayısal analizde besleme bacakları denetlenmez (bileşen beslenmiş kabul edilir).
+- Genel mantık öğesi belirli bir tümdevreyi temsil etmez. Karma sinyal analizinde vcc/gnd bacakları bağlanmazsa çıkış seviyeleri üretilemez.
+
+### `d-flip-flop` — D flip-flop
+
+Takma adlar: `dff`, `flip-flop-d`
+
+Doğrulama: D flip-flop işlev tablosu ve zamanlama testleri
+
+- Davranışsal mantık modeli: işlev tablosu + tek yayılma gecikmesi. Gecikmenin besleme gerilimi, yük ve sıcaklığa bağımlılığı modellenmez.
+- Karma sinyal analizinde girişler ideal eşik algılayıcı (giriş akımı ve kapasitesi yok), çıkışlar besleme raylarından beslenen dirençli sürücüdür; kısa devre akımı sınırı ve koruma diyotları modellenmez.
+- Saf sayısal analizde besleme bacakları denetlenmez (bileşen beslenmiş kabul edilir).
+- Genel mantık öğesi belirli bir tümdevreyi temsil etmez. Karma sinyal analizinde vcc/gnd bacakları bağlanmazsa çıkış seviyeleri üretilemez.
+- pre ve clr etkin-düşüktür; bağlanmazlarsa pasif sayılırlar.
+
+### `jk-flip-flop` — JK flip-flop
+
+Takma adlar: `jkff`, `flip-flop-jk`
+
+Doğrulama: JK flip-flop işlev tablosu (tut, kur, sil, değiştir) testleri
+
+- Davranışsal mantık modeli: işlev tablosu + tek yayılma gecikmesi. Gecikmenin besleme gerilimi, yük ve sıcaklığa bağımlılığı modellenmez.
+- Karma sinyal analizinde girişler ideal eşik algılayıcı (giriş akımı ve kapasitesi yok), çıkışlar besleme raylarından beslenen dirençli sürücüdür; kısa devre akımı sınırı ve koruma diyotları modellenmez.
+- Saf sayısal analizde besleme bacakları denetlenmez (bileşen beslenmiş kabul edilir).
+- Genel mantık öğesi belirli bir tümdevreyi temsil etmez. Karma sinyal analizinde vcc/gnd bacakları bağlanmazsa çıkış seviyeleri üretilemez.
+
+### `binary-counter-4bit` — 4 bit ikili sayıcı
+
+Takma adlar: `counter-4bit`, `binary-counter`
+
+Doğrulama: Sayma dizisi, taşma, sıfırlama ve izin girişi testleri
+
+- Davranışsal mantık modeli: işlev tablosu + tek yayılma gecikmesi. Gecikmenin besleme gerilimi, yük ve sıcaklığa bağımlılığı modellenmez.
+- Karma sinyal analizinde girişler ideal eşik algılayıcı (giriş akımı ve kapasitesi yok), çıkışlar besleme raylarından beslenen dirençli sürücüdür; kısa devre akımı sınırı ve koruma diyotları modellenmez.
+- Saf sayısal analizde besleme bacakları denetlenmez (bileşen beslenmiş kabul edilir).
+- Genel mantık öğesi belirli bir tümdevreyi temsil etmez. Karma sinyal analizinde vcc/gnd bacakları bağlanmazsa çıkış seviyeleri üretilemez.
+- rst etkin-yüksek ve eşzamansızdır; rst ve en bağlanmazsa sırasıyla pasif ve etkin sayılır.
+
+### `clock-source` — Saat kaynağı
+
+Takma adlar: `digital-clock`, `logic-clock`
+
+Doğrulama: Periyot, görev oranı ve başlangıç gecikmesi zamanlama testleri
+
+- Davranışsal mantık modeli: işlev tablosu + tek yayılma gecikmesi. Gecikmenin besleme gerilimi, yük ve sıcaklığa bağımlılığı modellenmez.
+- Karma sinyal analizinde girişler ideal eşik algılayıcı (giriş akımı ve kapasitesi yok), çıkışlar besleme raylarından beslenen dirençli sürücüdür; kısa devre akımı sınırı ve koruma diyotları modellenmez.
+- Saf sayısal analizde besleme bacakları denetlenmez (bileşen beslenmiş kabul edilir).
+- Genel mantık öğesi belirli bir tümdevreyi temsil etmez. Karma sinyal analizinde vcc/gnd bacakları bağlanmazsa çıkış seviyeleri üretilemez.
+- İdeal saat: seğirme (jitter) ve frekans kayması yoktur; periyot 1 ps çözünürlüğe yuvarlanır.
+
+### `logic-input` — Mantık girişi / sayısal anahtar
+
+Takma adlar: `logic-switch`, `digital-switch`, `logic-source`
+
+Doğrulama: Seviye sürme ve zamanlanmış durum değişikliği testleri
+
+- Davranışsal mantık modeli: işlev tablosu + tek yayılma gecikmesi. Gecikmenin besleme gerilimi, yük ve sıcaklığa bağımlılığı modellenmez.
+- Karma sinyal analizinde girişler ideal eşik algılayıcı (giriş akımı ve kapasitesi yok), çıkışlar besleme raylarından beslenen dirençli sürücüdür; kısa devre akımı sınırı ve koruma diyotları modellenmez.
+- Saf sayısal analizde besleme bacakları denetlenmez (bileşen beslenmiş kabul edilir).
+- Genel mantık öğesi belirli bir tümdevreyi temsil etmez. Karma sinyal analizinde vcc/gnd bacakları bağlanmazsa çıkış seviyeleri üretilemez.
+
+### `logic-pull-up` — Çekme direnci (yukarı, sayısal)
+
+Doğrulama: Zayıf/güçlü sürücü çözümleme testleri
+
+- Yalnızca saf sayısal analiz içindir: zayıf sürücü olarak modellenir. Karma sinyal analizinde gerçek bir direnç bileşeni kullanılmalıdır.
+
+### `logic-pull-down` — Çekme direnci (aşağı, sayısal)
+
+Doğrulama: Zayıf/güçlü sürücü çözümleme testleri
+
+- Yalnızca saf sayısal analiz içindir: zayıf sürücü olarak modellenir. Karma sinyal analizinde gerçek bir direnç bileşeni kullanılmalıdır.
+
+### `logic-probe` — Mantık sondası
+
+Takma adlar: `digital-probe`, `logic-indicator`
+
+Doğrulama: Mantık seviyesi okuma testleri
+
+- Devreyi yüklemeyen ideal gözlem noktasıdır.
+
+### `logic-gate-array` — Kapı dizisi tümdevresi (74xx / CD4000 kapıları)
+
+Takma adlar: `gate-array`
+
+Doğrulama: Sekiz kapı işlevinin eksiksiz doğruluk tabloları (2, 3, 4 ve 8 girişli), açık akaç çıkış ve bölüm bağımsızlığı
+
+- Davranışsal mantık modeli: işlev tablosu + tek yayılma gecikmesi. Gecikmenin besleme gerilimi, yük ve sıcaklığa bağımlılığı modellenmez.
+- Karma sinyal analizinde girişler ideal eşik algılayıcı (giriş akımı ve kapasitesi yok), çıkışlar besleme raylarından beslenen dirençli sürücüdür; kısa devre akımı sınırı ve koruma diyotları modellenmez.
+- Saf sayısal analizde besleme bacakları denetlenmez (bileşen beslenmiş kabul edilir).
+- Schmitt tetikleyicili türlerde histerezis giriş eşikleriyle (vilRatio = V_T−/VCC, vihRatio = V_T+/VCC) verilir; eşikler arasında giriş son kesin seviyesini korur. Açık akaç çıkış yüksek seviyeyi sürmez: dışarıdan çekme direnci gerekir.
+
+### `cd4013` — CD4013 çift D flip-flop (etkin-yüksek kur/sil)
+
+Takma adlar: `4013`, `cd4013b`, `hef4013`
+
+Doğrulama: CD4013B işlev tablosu: saatli yükleme, eşzamansız kur/sil, SET = RESET = H durumu
+
+- Davranışsal mantık modeli: işlev tablosu + tek yayılma gecikmesi. Gecikmenin besleme gerilimi, yük ve sıcaklığa bağımlılığı modellenmez.
+- Karma sinyal analizinde girişler ideal eşik algılayıcı (giriş akımı ve kapasitesi yok), çıkışlar besleme raylarından beslenen dirençli sürücüdür; kısa devre akımı sınırı ve koruma diyotları modellenmez.
+- Saf sayısal analizde besleme bacakları denetlenmez (bileşen beslenmiş kabul edilir).
+- Kenar yalnızca kesin L → H (ya da H → L) geçişinde algılanır; belirsiz (X) bir saat kenarı durumu değiştirmez. Kurulum/tutma süreleri ve yarı kararlılık modellenmez.
+- SET ve RESET birlikte etkinken Q ve Q̄ ikisi de yüksektir; birlikte bırakıldıklarında durum belirsizdir (X).
+
+### `74x107` — 74x107 çift JK flip-flop (düşen kenar, silmeli)
+
+Takma adlar: `74107`, `74hc107`, `74ls107`
+
+Doğrulama: 74HC107 işlev tablosu: tut, kur, sil, değiştir (düşen kenar) ve eşzamansız silme
+
+- Davranışsal mantık modeli: işlev tablosu + tek yayılma gecikmesi. Gecikmenin besleme gerilimi, yük ve sıcaklığa bağımlılığı modellenmez.
+- Karma sinyal analizinde girişler ideal eşik algılayıcı (giriş akımı ve kapasitesi yok), çıkışlar besleme raylarından beslenen dirençli sürücüdür; kısa devre akımı sınırı ve koruma diyotları modellenmez.
+- Saf sayısal analizde besleme bacakları denetlenmez (bileşen beslenmiş kabul edilir).
+- Kenar yalnızca kesin L → H (ya da H → L) geçişinde algılanır; belirsiz (X) bir saat kenarı durumu değiştirmez. Kurulum/tutma süreleri ve yarı kararlılık modellenmez.
+
+### `74x109` — 74x109 çift J-K̄ flip-flop (yükselen kenar, kur/sil)
+
+Takma adlar: `74109`, `74hc109`, `74ls109`
+
+Doğrulama: 74HC109 işlev tablosu: J = K̄ bağlanınca D flip-flop; tut, kur, sil, değiştir
+
+- Davranışsal mantık modeli: işlev tablosu + tek yayılma gecikmesi. Gecikmenin besleme gerilimi, yük ve sıcaklığa bağımlılığı modellenmez.
+- Karma sinyal analizinde girişler ideal eşik algılayıcı (giriş akımı ve kapasitesi yok), çıkışlar besleme raylarından beslenen dirençli sürücüdür; kısa devre akımı sınırı ve koruma diyotları modellenmez.
+- Saf sayısal analizde besleme bacakları denetlenmez (bileşen beslenmiş kabul edilir).
+- Kenar yalnızca kesin L → H (ya da H → L) geçişinde algılanır; belirsiz (X) bir saat kenarı durumu değiştirmez. Kurulum/tutma süreleri ve yarı kararlılık modellenmez.
+
+### `74x112` — 74x112 çift JK flip-flop (düşen kenar, kur/sil)
+
+Takma adlar: `74112`, `74hc112`, `74ls112`
+
+Doğrulama: 74HC112 işlev tablosu (düşen kenar tetikleme, eşzamansız kur/sil)
+
+- Davranışsal mantık modeli: işlev tablosu + tek yayılma gecikmesi. Gecikmenin besleme gerilimi, yük ve sıcaklığa bağımlılığı modellenmez.
+- Karma sinyal analizinde girişler ideal eşik algılayıcı (giriş akımı ve kapasitesi yok), çıkışlar besleme raylarından beslenen dirençli sürücüdür; kısa devre akımı sınırı ve koruma diyotları modellenmez.
+- Saf sayısal analizde besleme bacakları denetlenmez (bileşen beslenmiş kabul edilir).
+- Kenar yalnızca kesin L → H (ya da H → L) geçişinde algılanır; belirsiz (X) bir saat kenarı durumu değiştirmez. Kurulum/tutma süreleri ve yarı kararlılık modellenmez.
+
+### `cd4027` — CD4027 çift JK flip-flop (etkin-yüksek kur/sil)
+
+Takma adlar: `4027`, `cd4027b`, `hef4027`
+
+Doğrulama: CD4027B işlev tablosu (yükselen kenar, etkin-yüksek kur/sil)
+
+- Davranışsal mantık modeli: işlev tablosu + tek yayılma gecikmesi. Gecikmenin besleme gerilimi, yük ve sıcaklığa bağımlılığı modellenmez.
+- Karma sinyal analizinde girişler ideal eşik algılayıcı (giriş akımı ve kapasitesi yok), çıkışlar besleme raylarından beslenen dirençli sürücüdür; kısa devre akımı sınırı ve koruma diyotları modellenmez.
+- Saf sayısal analizde besleme bacakları denetlenmez (bileşen beslenmiş kabul edilir).
+- Kenar yalnızca kesin L → H (ya da H → L) geçişinde algılanır; belirsiz (X) bir saat kenarı durumu değiştirmez. Kurulum/tutma süreleri ve yarı kararlılık modellenmez.
+
+### `74x174` — 74x174 altılı D flip-flop (ortak saat ve silme)
+
+Takma adlar: `74174`, `74hc174`, `74ls174`
+
+Doğrulama: 74HC174 işlev tablosu: yükselen kenarda yükleme, eşzamansız silme
+
+- Davranışsal mantık modeli: işlev tablosu + tek yayılma gecikmesi. Gecikmenin besleme gerilimi, yük ve sıcaklığa bağımlılığı modellenmez.
+- Karma sinyal analizinde girişler ideal eşik algılayıcı (giriş akımı ve kapasitesi yok), çıkışlar besleme raylarından beslenen dirençli sürücüdür; kısa devre akımı sınırı ve koruma diyotları modellenmez.
+- Saf sayısal analizde besleme bacakları denetlenmez (bileşen beslenmiş kabul edilir).
+- Kenar yalnızca kesin L → H (ya da H → L) geçişinde algılanır; belirsiz (X) bir saat kenarı durumu değiştirmez. Kurulum/tutma süreleri ve yarı kararlılık modellenmez.
+
+### `74x175` — 74x175 dörtlü D flip-flop (tümleyen çıkışlı)
+
+Takma adlar: `74175`, `74hc175`, `74ls175`
+
+Doğrulama: 74HC175 işlev tablosu: yükselen kenarda yükleme, eşzamansız silme, Q ve Q̄
+
+- Davranışsal mantık modeli: işlev tablosu + tek yayılma gecikmesi. Gecikmenin besleme gerilimi, yük ve sıcaklığa bağımlılığı modellenmez.
+- Karma sinyal analizinde girişler ideal eşik algılayıcı (giriş akımı ve kapasitesi yok), çıkışlar besleme raylarından beslenen dirençli sürücüdür; kısa devre akımı sınırı ve koruma diyotları modellenmez.
+- Saf sayısal analizde besleme bacakları denetlenmez (bileşen beslenmiş kabul edilir).
+- Kenar yalnızca kesin L → H (ya da H → L) geçişinde algılanır; belirsiz (X) bir saat kenarı durumu değiştirmez. Kurulum/tutma süreleri ve yarı kararlılık modellenmez.
+
+### `74x273` — 74x273 sekizli D flip-flop (silmeli)
+
+Takma adlar: `74273`, `74hc273`, `74hct273`, `74ls273`
+
+Doğrulama: 74HC273 işlev tablosu: yükselen kenarda yükleme, eşzamansız silme
+
+- Davranışsal mantık modeli: işlev tablosu + tek yayılma gecikmesi. Gecikmenin besleme gerilimi, yük ve sıcaklığa bağımlılığı modellenmez.
+- Karma sinyal analizinde girişler ideal eşik algılayıcı (giriş akımı ve kapasitesi yok), çıkışlar besleme raylarından beslenen dirençli sürücüdür; kısa devre akımı sınırı ve koruma diyotları modellenmez.
+- Saf sayısal analizde besleme bacakları denetlenmez (bileşen beslenmiş kabul edilir).
+- Kenar yalnızca kesin L → H (ya da H → L) geçişinde algılanır; belirsiz (X) bir saat kenarı durumu değiştirmez. Kurulum/tutma süreleri ve yarı kararlılık modellenmez.
+
+### `74x374` — 74x374 / 74x574 sekizli D flip-flop (üç durumlu)
+
+Takma adlar: `74374`, `74hc374`, `74hct374`, `74ls374`, `74x574`, `74hc574`, `74hct574`
+
+Doğrulama: 74HC374 işlev tablosu: yükselen kenarda yükleme, ~OE yüksekken yüksek empedans (içerik korunur)
+
+- Davranışsal mantık modeli: işlev tablosu + tek yayılma gecikmesi. Gecikmenin besleme gerilimi, yük ve sıcaklığa bağımlılığı modellenmez.
+- Karma sinyal analizinde girişler ideal eşik algılayıcı (giriş akımı ve kapasitesi yok), çıkışlar besleme raylarından beslenen dirençli sürücüdür; kısa devre akımı sınırı ve koruma diyotları modellenmez.
+- Saf sayısal analizde besleme bacakları denetlenmez (bileşen beslenmiş kabul edilir).
+- Kenar yalnızca kesin L → H (ya da H → L) geçişinde algılanır; belirsiz (X) bir saat kenarı durumu değiştirmez. Kurulum/tutma süreleri ve yarı kararlılık modellenmez.
+
+### `74x377` — 74x377 sekizli D flip-flop (saat etkinleştirmeli)
+
+Takma adlar: `74377`, `74hc377`
+
+Doğrulama: 74HC377 işlev tablosu: ~G alçakken yükselen kenarda yükleme, yüksekken tutma
+
+- Davranışsal mantık modeli: işlev tablosu + tek yayılma gecikmesi. Gecikmenin besleme gerilimi, yük ve sıcaklığa bağımlılığı modellenmez.
+- Karma sinyal analizinde girişler ideal eşik algılayıcı (giriş akımı ve kapasitesi yok), çıkışlar besleme raylarından beslenen dirençli sürücüdür; kısa devre akımı sınırı ve koruma diyotları modellenmez.
+- Saf sayısal analizde besleme bacakları denetlenmez (bileşen beslenmiş kabul edilir).
+- Kenar yalnızca kesin L → H (ya da H → L) geçişinde algılanır; belirsiz (X) bir saat kenarı durumu değiştirmez. Kurulum/tutma süreleri ve yarı kararlılık modellenmez.
+
+### `74x373` — 74x373 / 74x573 sekizli saydam tutucu (üç durumlu)
+
+Takma adlar: `74373`, `74hc373`, `74hct373`, `74ls373`, `74x573`, `74hc573`, `74hct573`
+
+Doğrulama: 74HC373 işlev tablosu: LE yüksekken saydam, alçakken tutma; ~OE yüksekken yüksek empedans
+
+- Davranışsal mantık modeli: işlev tablosu + tek yayılma gecikmesi. Gecikmenin besleme gerilimi, yük ve sıcaklığa bağımlılığı modellenmez.
+- Karma sinyal analizinde girişler ideal eşik algılayıcı (giriş akımı ve kapasitesi yok), çıkışlar besleme raylarından beslenen dirençli sürücüdür; kısa devre akımı sınırı ve koruma diyotları modellenmez.
+- Saf sayısal analizde besleme bacakları denetlenmez (bileşen beslenmiş kabul edilir).
+- Kenar yalnızca kesin L → H (ya da H → L) geçişinde algılanır; belirsiz (X) bir saat kenarı durumu değiştirmez. Kurulum/tutma süreleri ve yarı kararlılık modellenmez.
+
+### `74x259` — 74x259 adreslenebilir 8 bit tutucu
+
+Takma adlar: `74259`, `74hc259`
+
+Doğrulama: 74HC259 işlev tablosu: adreslenebilir tutucu, bellek, 8 hatlı seçici ve silme kipleri
+
+- Davranışsal mantık modeli: işlev tablosu + tek yayılma gecikmesi. Gecikmenin besleme gerilimi, yük ve sıcaklığa bağımlılığı modellenmez.
+- Karma sinyal analizinde girişler ideal eşik algılayıcı (giriş akımı ve kapasitesi yok), çıkışlar besleme raylarından beslenen dirençli sürücüdür; kısa devre akımı sınırı ve koruma diyotları modellenmez.
+- Saf sayısal analizde besleme bacakları denetlenmez (bileşen beslenmiş kabul edilir).
+- Kenar yalnızca kesin L → H (ya da H → L) geçişinde algılanır; belirsiz (X) bir saat kenarı durumu değiştirmez. Kurulum/tutma süreleri ve yarı kararlılık modellenmez.
+
+### `cd4043` — CD4043 dörtlü R/S tutucu (üç durumlu)
+
+Takma adlar: `4043`, `cd4043b`
+
+Doğrulama: CD4043B işlev tablosu: kur, sil, tut; S = R = 1 iken Q = 1; ENABLE alçakken yüksek empedans
+
+- Davranışsal mantık modeli: işlev tablosu + tek yayılma gecikmesi. Gecikmenin besleme gerilimi, yük ve sıcaklığa bağımlılığı modellenmez.
+- Karma sinyal analizinde girişler ideal eşik algılayıcı (giriş akımı ve kapasitesi yok), çıkışlar besleme raylarından beslenen dirençli sürücüdür; kısa devre akımı sınırı ve koruma diyotları modellenmez.
+- Saf sayısal analizde besleme bacakları denetlenmez (bileşen beslenmiş kabul edilir).
+- Kenar yalnızca kesin L → H (ya da H → L) geçişinde algılanır; belirsiz (X) bir saat kenarı durumu değiştirmez. Kurulum/tutma süreleri ve yarı kararlılık modellenmez.
+
+### `74x173` — 74x173 4 bit D yazmacı (üç durumlu)
+
+Takma adlar: `74173`, `74hc173`
+
+Doğrulama: 74HC173 işlev tablosu: veri etkinleştirme (~G1, ~G2), çıkış etkinleştirme (~M, ~N), eşzamansız silme
+
+- Davranışsal mantık modeli: işlev tablosu + tek yayılma gecikmesi. Gecikmenin besleme gerilimi, yük ve sıcaklığa bağımlılığı modellenmez.
+- Karma sinyal analizinde girişler ideal eşik algılayıcı (giriş akımı ve kapasitesi yok), çıkışlar besleme raylarından beslenen dirençli sürücüdür; kısa devre akımı sınırı ve koruma diyotları modellenmez.
+- Saf sayısal analizde besleme bacakları denetlenmez (bileşen beslenmiş kabul edilir).
+- Kenar yalnızca kesin L → H (ya da H → L) geçişinde algılanır; belirsiz (X) bir saat kenarı durumu değiştirmez. Kurulum/tutma süreleri ve yarı kararlılık modellenmez.
+
+### `74x161` — 74x161 4 bit eşzamanlı ikili sayıcı (eşzamansız silme)
+
+Takma adlar: `74161`, `74hc161`, `74ls161`
+
+Doğrulama: 74x161 işlev tablosu: sayma, eşzamanlı yükleme, eşzamansız silme, ENP/ENT ile durdurma ve RCO = ENT·QA·QB·QC·QD
+
+- Davranışsal mantık modeli: işlev tablosu + tek yayılma gecikmesi. Gecikmenin besleme gerilimi, yük ve sıcaklığa bağımlılığı modellenmez.
+- Karma sinyal analizinde girişler ideal eşik algılayıcı (giriş akımı ve kapasitesi yok), çıkışlar besleme raylarından beslenen dirençli sürücüdür; kısa devre akımı sınırı ve koruma diyotları modellenmez.
+- Saf sayısal analizde besleme bacakları denetlenmez (bileşen beslenmiş kabul edilir).
+- Kenar yalnızca kesin L → H (ya da H → L) geçişinde algılanır; belirsiz (X) bir saat kenarı durumu değiştirmez. Kurulum/tutma süreleri ve yarı kararlılık modellenmez.
+
+### `74x163` — 74x163 4 bit eşzamanlı ikili sayıcı (eşzamanlı silme)
+
+Takma adlar: `74163`, `74hc163`, `74ls163`
+
+Doğrulama: 74x163 işlev tablosu: sayma, eşzamanlı yükleme, eşzamanlı silme, ENP/ENT ile durdurma ve RCO = ENT·QA·QB·QC·QD
+
+- Davranışsal mantık modeli: işlev tablosu + tek yayılma gecikmesi. Gecikmenin besleme gerilimi, yük ve sıcaklığa bağımlılığı modellenmez.
+- Karma sinyal analizinde girişler ideal eşik algılayıcı (giriş akımı ve kapasitesi yok), çıkışlar besleme raylarından beslenen dirençli sürücüdür; kısa devre akımı sınırı ve koruma diyotları modellenmez.
+- Saf sayısal analizde besleme bacakları denetlenmez (bileşen beslenmiş kabul edilir).
+- Kenar yalnızca kesin L → H (ya da H → L) geçişinde algılanır; belirsiz (X) bir saat kenarı durumu değiştirmez. Kurulum/tutma süreleri ve yarı kararlılık modellenmez.
+
+### `74x191` — 74x191 4 bit yukarı/aşağı ikili sayıcı
+
+Takma adlar: `74191`, `74hc191`, `74ls191`
+
+Doğrulama: 74HC191 işlev tablosu: yukarı/aşağı sayma, eşzamansız yükleme, MAX/MIN ve ~RCO
+
+- Davranışsal mantık modeli: işlev tablosu + tek yayılma gecikmesi. Gecikmenin besleme gerilimi, yük ve sıcaklığa bağımlılığı modellenmez.
+- Karma sinyal analizinde girişler ideal eşik algılayıcı (giriş akımı ve kapasitesi yok), çıkışlar besleme raylarından beslenen dirençli sürücüdür; kısa devre akımı sınırı ve koruma diyotları modellenmez.
+- Saf sayısal analizde besleme bacakları denetlenmez (bileşen beslenmiş kabul edilir).
+- Kenar yalnızca kesin L → H (ya da H → L) geçişinde algılanır; belirsiz (X) bir saat kenarı durumu değiştirmez. Kurulum/tutma süreleri ve yarı kararlılık modellenmez.
+
+### `74x193` — 74x193 4 bit yukarı/aşağı sayıcı (çift saatli)
+
+Takma adlar: `74193`, `74hc193`, `74ls193`
+
+Doğrulama: 74HC193 işlev tablosu: UP / DOWN saatleriyle sayma, eşzamansız yükleme ve silme, ~CO ve ~BO
+
+- Davranışsal mantık modeli: işlev tablosu + tek yayılma gecikmesi. Gecikmenin besleme gerilimi, yük ve sıcaklığa bağımlılığı modellenmez.
+- Karma sinyal analizinde girişler ideal eşik algılayıcı (giriş akımı ve kapasitesi yok), çıkışlar besleme raylarından beslenen dirençli sürücüdür; kısa devre akımı sınırı ve koruma diyotları modellenmez.
+- Saf sayısal analizde besleme bacakları denetlenmez (bileşen beslenmiş kabul edilir).
+- Kenar yalnızca kesin L → H (ya da H → L) geçişinde algılanır; belirsiz (X) bir saat kenarı durumu değiştirmez. Kurulum/tutma süreleri ve yarı kararlılık modellenmez.
+
+### `74x390` — 74x390 çift onlu dalgalı sayıcı
+
+Takma adlar: `74390`, `74hc390`, `74ls390`
+
+Doğrulama: 74HC390 işlev tablosu: ÷2 ve ÷5 bölümleri, eşzamansız silme, BCD sayma
+
+- Davranışsal mantık modeli: işlev tablosu + tek yayılma gecikmesi. Gecikmenin besleme gerilimi, yük ve sıcaklığa bağımlılığı modellenmez.
+- Karma sinyal analizinde girişler ideal eşik algılayıcı (giriş akımı ve kapasitesi yok), çıkışlar besleme raylarından beslenen dirençli sürücüdür; kısa devre akımı sınırı ve koruma diyotları modellenmez.
+- Saf sayısal analizde besleme bacakları denetlenmez (bileşen beslenmiş kabul edilir).
+- Kenar yalnızca kesin L → H (ya da H → L) geçişinde algılanır; belirsiz (X) bir saat kenarı durumu değiştirmez. Kurulum/tutma süreleri ve yarı kararlılık modellenmez.
+- Her yarıda ÷2 ve ÷5 bölümleri bağımsızdır: BCD sayma için QA çıkışı CKB girişine bağlanır.
+
+### `74x393` — 74x393 çift 4 bit ikili dalgalı sayıcı
+
+Takma adlar: `74393`, `74hc393`, `74ls393`
+
+Doğrulama: 74HC393 işlev tablosu: düşen kenarda 4 bit sayma, eşzamansız silme
+
+- Davranışsal mantık modeli: işlev tablosu + tek yayılma gecikmesi. Gecikmenin besleme gerilimi, yük ve sıcaklığa bağımlılığı modellenmez.
+- Karma sinyal analizinde girişler ideal eşik algılayıcı (giriş akımı ve kapasitesi yok), çıkışlar besleme raylarından beslenen dirençli sürücüdür; kısa devre akımı sınırı ve koruma diyotları modellenmez.
+- Saf sayısal analizde besleme bacakları denetlenmez (bileşen beslenmiş kabul edilir).
+- Kenar yalnızca kesin L → H (ya da H → L) geçişinde algılanır; belirsiz (X) bir saat kenarı durumu değiştirmez. Kurulum/tutma süreleri ve yarı kararlılık modellenmez.
+
+### `74x90` — 74x90 onlu sayıcı (2'ye ve 5'e bölücü)
+
+Takma adlar: `7490`, `74ls90`
+
+Doğrulama: 74LS90 işlev tablosu: ÷2 ve ÷5 bölümleri, BCD sayma (QA → CKB), R0 ile sıfırlama, R9 ile 9'a kurma
+
+- Davranışsal mantık modeli: işlev tablosu + tek yayılma gecikmesi. Gecikmenin besleme gerilimi, yük ve sıcaklığa bağımlılığı modellenmez.
+- Karma sinyal analizinde girişler ideal eşik algılayıcı (giriş akımı ve kapasitesi yok), çıkışlar besleme raylarından beslenen dirençli sürücüdür; kısa devre akımı sınırı ve koruma diyotları modellenmez.
+- Saf sayısal analizde besleme bacakları denetlenmez (bileşen beslenmiş kabul edilir).
+- Kenar yalnızca kesin L → H (ya da H → L) geçişinde algılanır; belirsiz (X) bir saat kenarı durumu değiştirmez. Kurulum/tutma süreleri ve yarı kararlılık modellenmez.
+- İki bölüm bağımsızdır: tam sayıcı için QA çıkışı dışarıdan CKB girişine bağlanır.
+
+### `74x93` — 74x93 4 bit ikili sayıcı (2'ye ve 8'e bölücü)
+
+Takma adlar: `7493`, `74ls93`
+
+Doğrulama: 74LS93 işlev tablosu: ÷2 ve ÷8 bölümleri, 4 bit sayma (QA → CKB), R0 ile sıfırlama
+
+- Davranışsal mantık modeli: işlev tablosu + tek yayılma gecikmesi. Gecikmenin besleme gerilimi, yük ve sıcaklığa bağımlılığı modellenmez.
+- Karma sinyal analizinde girişler ideal eşik algılayıcı (giriş akımı ve kapasitesi yok), çıkışlar besleme raylarından beslenen dirençli sürücüdür; kısa devre akımı sınırı ve koruma diyotları modellenmez.
+- Saf sayısal analizde besleme bacakları denetlenmez (bileşen beslenmiş kabul edilir).
+- Kenar yalnızca kesin L → H (ya da H → L) geçişinde algılanır; belirsiz (X) bir saat kenarı durumu değiştirmez. Kurulum/tutma süreleri ve yarı kararlılık modellenmez.
+- İki bölüm bağımsızdır: tam sayıcı için QA çıkışı dışarıdan CKB girişine bağlanır.
+
+### `cd4022` — CD4022 8 çıkışlı sayıcı / bölücü
+
+Takma adlar: `4022`, `cd4022b`
+
+Doğrulama: CD4022 işlev tablosu: sayma dizisi, saat engelleme, sıfırlama, elde çıkışı (ilk yarıda yüksek)
+
+- Davranışsal mantık modeli: işlev tablosu + tek yayılma gecikmesi. Gecikmenin besleme gerilimi, yük ve sıcaklığa bağımlılığı modellenmez.
+- Karma sinyal analizinde girişler ideal eşik algılayıcı (giriş akımı ve kapasitesi yok), çıkışlar besleme raylarından beslenen dirençli sürücüdür; kısa devre akımı sınırı ve koruma diyotları modellenmez.
+- Saf sayısal analizde besleme bacakları denetlenmez (bileşen beslenmiş kabul edilir).
+- Kenar yalnızca kesin L → H (ya da H → L) geçişinde algılanır; belirsiz (X) bir saat kenarı durumu değiştirmez. Kurulum/tutma süreleri ve yarı kararlılık modellenmez.
+
+### `cd4020` — CD4020 14 katlı ikili dalgalı sayıcı
+
+Takma adlar: `4020`, `cd4020b`, `74hc4020`
+
+Doğrulama: CD4020 işlev tablosu: düşen kenarda sayma, eşzamansız sıfırlama, kat çıkışlarının bölme oranları (2ⁿ)
+
+- Davranışsal mantık modeli: işlev tablosu + tek yayılma gecikmesi. Gecikmenin besleme gerilimi, yük ve sıcaklığa bağımlılığı modellenmez.
+- Karma sinyal analizinde girişler ideal eşik algılayıcı (giriş akımı ve kapasitesi yok), çıkışlar besleme raylarından beslenen dirençli sürücüdür; kısa devre akımı sınırı ve koruma diyotları modellenmez.
+- Saf sayısal analizde besleme bacakları denetlenmez (bileşen beslenmiş kabul edilir).
+- Kenar yalnızca kesin L → H (ya da H → L) geçişinde algılanır; belirsiz (X) bir saat kenarı durumu değiştirmez. Kurulum/tutma süreleri ve yarı kararlılık modellenmez.
+
+### `cd4040` — CD4040 12 katlı ikili dalgalı sayıcı
+
+Takma adlar: `4040`, `cd4040b`, `74hc4040`
+
+Doğrulama: CD4040 işlev tablosu: düşen kenarda sayma, eşzamansız sıfırlama, kat çıkışlarının bölme oranları (2ⁿ)
+
+- Davranışsal mantık modeli: işlev tablosu + tek yayılma gecikmesi. Gecikmenin besleme gerilimi, yük ve sıcaklığa bağımlılığı modellenmez.
+- Karma sinyal analizinde girişler ideal eşik algılayıcı (giriş akımı ve kapasitesi yok), çıkışlar besleme raylarından beslenen dirençli sürücüdür; kısa devre akımı sınırı ve koruma diyotları modellenmez.
+- Saf sayısal analizde besleme bacakları denetlenmez (bileşen beslenmiş kabul edilir).
+- Kenar yalnızca kesin L → H (ya da H → L) geçişinde algılanır; belirsiz (X) bir saat kenarı durumu değiştirmez. Kurulum/tutma süreleri ve yarı kararlılık modellenmez.
+
+### `cd4024` — CD4024 7 katlı ikili dalgalı sayıcı
+
+Takma adlar: `4024`, `cd4024b`
+
+Doğrulama: CD4024 işlev tablosu: düşen kenarda sayma, eşzamansız sıfırlama, kat çıkışlarının bölme oranları (2ⁿ)
+
+- Davranışsal mantık modeli: işlev tablosu + tek yayılma gecikmesi. Gecikmenin besleme gerilimi, yük ve sıcaklığa bağımlılığı modellenmez.
+- Karma sinyal analizinde girişler ideal eşik algılayıcı (giriş akımı ve kapasitesi yok), çıkışlar besleme raylarından beslenen dirençli sürücüdür; kısa devre akımı sınırı ve koruma diyotları modellenmez.
+- Saf sayısal analizde besleme bacakları denetlenmez (bileşen beslenmiş kabul edilir).
+- Kenar yalnızca kesin L → H (ya da H → L) geçişinde algılanır; belirsiz (X) bir saat kenarı durumu değiştirmez. Kurulum/tutma süreleri ve yarı kararlılık modellenmez.
+
+### `cd4060` — CD4060 14 katlı ikili sayıcı ve osilatör
+
+Takma adlar: `4060`, `cd4060b`, `74hc4060`
+
+Doğrulama: CD4060 işlev tablosu: düşen kenarda sayma, eşzamansız sıfırlama, kat çıkışlarının bölme oranları (2ⁿ)
+
+- Davranışsal mantık modeli: işlev tablosu + tek yayılma gecikmesi. Gecikmenin besleme gerilimi, yük ve sıcaklığa bağımlılığı modellenmez.
+- Karma sinyal analizinde girişler ideal eşik algılayıcı (giriş akımı ve kapasitesi yok), çıkışlar besleme raylarından beslenen dirençli sürücüdür; kısa devre akımı sınırı ve koruma diyotları modellenmez.
+- Saf sayısal analizde besleme bacakları denetlenmez (bileşen beslenmiş kabul edilir).
+- Kenar yalnızca kesin L → H (ya da H → L) geçişinde algılanır; belirsiz (X) bir saat kenarı durumu değiştirmez. Kurulum/tutma süreleri ve yarı kararlılık modellenmez.
+- Osilatör bacakları iki evirici olarak modellenir (RTC = RS̄, CTC = RS); dış R–C ile salınım karma sinyal analizinde bu eviricilerin eşikleriyle oluşur.
+
+### `cd4026` — CD4026 yedi parçalı çıkışlı onlu sayıcı
+
+Takma adlar: `4026`, `cd4026b`
+
+Doğrulama: CD4026 işlev tablosu: 0–9 sayma, yedi parçalı kodlar, elde çıkışı (0–4 yüksek), görüntü etkinleştirme / sıfır karartma
+
+- Davranışsal mantık modeli: işlev tablosu + tek yayılma gecikmesi. Gecikmenin besleme gerilimi, yük ve sıcaklığa bağımlılığı modellenmez.
+- Karma sinyal analizinde girişler ideal eşik algılayıcı (giriş akımı ve kapasitesi yok), çıkışlar besleme raylarından beslenen dirençli sürücüdür; kısa devre akımı sınırı ve koruma diyotları modellenmez.
+- Saf sayısal analizde besleme bacakları denetlenmez (bileşen beslenmiş kabul edilir).
+- Kenar yalnızca kesin L → H (ya da H → L) geçişinde algılanır; belirsiz (X) bir saat kenarı durumu değiştirmez. Kurulum/tutma süreleri ve yarı kararlılık modellenmez.
+- Rakam biçimi: 6 ve 9 kuyrukludur (a ve d parçaları yanar).
+
+### `cd4033` — CD4033 yedi parçalı çıkışlı onlu sayıcı (sıfır karartmalı)
+
+Takma adlar: `4033`, `cd4033b`
+
+Doğrulama: CD4033 işlev tablosu: 0–9 sayma, yedi parçalı kodlar, elde çıkışı (0–4 yüksek), görüntü etkinleştirme / sıfır karartma
+
+- Davranışsal mantık modeli: işlev tablosu + tek yayılma gecikmesi. Gecikmenin besleme gerilimi, yük ve sıcaklığa bağımlılığı modellenmez.
+- Karma sinyal analizinde girişler ideal eşik algılayıcı (giriş akımı ve kapasitesi yok), çıkışlar besleme raylarından beslenen dirençli sürücüdür; kısa devre akımı sınırı ve koruma diyotları modellenmez.
+- Saf sayısal analizde besleme bacakları denetlenmez (bileşen beslenmiş kabul edilir).
+- Kenar yalnızca kesin L → H (ya da H → L) geçişinde algılanır; belirsiz (X) bir saat kenarı durumu değiştirmez. Kurulum/tutma süreleri ve yarı kararlılık modellenmez.
+- Rakam biçimi: 6 ve 9 kuyrukludur (a ve d parçaları yanar).
+
+### `cd4029` — CD4029 ön ayarlı yukarı/aşağı sayıcı (ikili ya da onlu)
+
+Takma adlar: `4029`, `cd4029b`
+
+Doğrulama: CD4029 işlev tablosu: yukarı/aşağı sayma, eşzamansız ön ayar, elde girişi ve elde çıkışı
+
+- Davranışsal mantık modeli: işlev tablosu + tek yayılma gecikmesi. Gecikmenin besleme gerilimi, yük ve sıcaklığa bağımlılığı modellenmez.
+- Karma sinyal analizinde girişler ideal eşik algılayıcı (giriş akımı ve kapasitesi yok), çıkışlar besleme raylarından beslenen dirençli sürücüdür; kısa devre akımı sınırı ve koruma diyotları modellenmez.
+- Saf sayısal analizde besleme bacakları denetlenmez (bileşen beslenmiş kabul edilir).
+- Kenar yalnızca kesin L → H (ya da H → L) geçişinde algılanır; belirsiz (X) bir saat kenarı durumu değiştirmez. Kurulum/tutma süreleri ve yarı kararlılık modellenmez.
+- Onlu kipte geçersiz BCD durumlarından (10–15) çıkış dizisi gerçek tümdevredekiyle aynı olmayabilir.
+
+### `cd4510` — CD4510 ön ayarlı BCD yukarı/aşağı sayıcı
+
+Takma adlar: `4510`, `cd4510b`
+
+Doğrulama: CD4510 işlev tablosu: yukarı/aşağı sayma, eşzamansız ön ayar ve sıfırlama, elde girişi ve elde çıkışı
+
+- Davranışsal mantık modeli: işlev tablosu + tek yayılma gecikmesi. Gecikmenin besleme gerilimi, yük ve sıcaklığa bağımlılığı modellenmez.
+- Karma sinyal analizinde girişler ideal eşik algılayıcı (giriş akımı ve kapasitesi yok), çıkışlar besleme raylarından beslenen dirençli sürücüdür; kısa devre akımı sınırı ve koruma diyotları modellenmez.
+- Saf sayısal analizde besleme bacakları denetlenmez (bileşen beslenmiş kabul edilir).
+- Kenar yalnızca kesin L → H (ya da H → L) geçişinde algılanır; belirsiz (X) bir saat kenarı durumu değiştirmez. Kurulum/tutma süreleri ve yarı kararlılık modellenmez.
+- Onlu kipte geçersiz BCD durumlarından (10–15) çıkış dizisi gerçek tümdevredekiyle aynı olmayabilir.
+
+### `cd4516` — CD4516 ön ayarlı ikili yukarı/aşağı sayıcı
+
+Takma adlar: `4516`, `cd4516b`
+
+Doğrulama: CD4516 işlev tablosu: yukarı/aşağı sayma, eşzamansız ön ayar ve sıfırlama, elde girişi ve elde çıkışı
+
+- Davranışsal mantık modeli: işlev tablosu + tek yayılma gecikmesi. Gecikmenin besleme gerilimi, yük ve sıcaklığa bağımlılığı modellenmez.
+- Karma sinyal analizinde girişler ideal eşik algılayıcı (giriş akımı ve kapasitesi yok), çıkışlar besleme raylarından beslenen dirençli sürücüdür; kısa devre akımı sınırı ve koruma diyotları modellenmez.
+- Saf sayısal analizde besleme bacakları denetlenmez (bileşen beslenmiş kabul edilir).
+- Kenar yalnızca kesin L → H (ya da H → L) geçişinde algılanır; belirsiz (X) bir saat kenarı durumu değiştirmez. Kurulum/tutma süreleri ve yarı kararlılık modellenmez.
+- Onlu kipte geçersiz BCD durumlarından (10–15) çıkış dizisi gerçek tümdevredekiyle aynı olmayabilir.
+
+### `cd4518` — CD4518 çift onlu (BCD) yukarı sayıcı
+
+Takma adlar: `4518`, `cd4518b`
+
+Doğrulama: CD4518 işlev tablosu: CLOCK yükselen kenarı (ENABLE yüksek) ya da ENABLE düşen kenarı (CLOCK alçak) ile sayma, eşzamansız sıfırlama
+
+- Davranışsal mantık modeli: işlev tablosu + tek yayılma gecikmesi. Gecikmenin besleme gerilimi, yük ve sıcaklığa bağımlılığı modellenmez.
+- Karma sinyal analizinde girişler ideal eşik algılayıcı (giriş akımı ve kapasitesi yok), çıkışlar besleme raylarından beslenen dirençli sürücüdür; kısa devre akımı sınırı ve koruma diyotları modellenmez.
+- Saf sayısal analizde besleme bacakları denetlenmez (bileşen beslenmiş kabul edilir).
+- Kenar yalnızca kesin L → H (ya da H → L) geçişinde algılanır; belirsiz (X) bir saat kenarı durumu değiştirmez. Kurulum/tutma süreleri ve yarı kararlılık modellenmez.
+
+### `cd4520` — CD4520 çift ikili yukarı sayıcı
+
+Takma adlar: `4520`, `cd4520b`
+
+Doğrulama: CD4520 işlev tablosu: CLOCK yükselen kenarı (ENABLE yüksek) ya da ENABLE düşen kenarı (CLOCK alçak) ile sayma, eşzamansız sıfırlama
+
+- Davranışsal mantık modeli: işlev tablosu + tek yayılma gecikmesi. Gecikmenin besleme gerilimi, yük ve sıcaklığa bağımlılığı modellenmez.
+- Karma sinyal analizinde girişler ideal eşik algılayıcı (giriş akımı ve kapasitesi yok), çıkışlar besleme raylarından beslenen dirençli sürücüdür; kısa devre akımı sınırı ve koruma diyotları modellenmez.
+- Saf sayısal analizde besleme bacakları denetlenmez (bileşen beslenmiş kabul edilir).
+- Kenar yalnızca kesin L → H (ya da H → L) geçişinde algılanır; belirsiz (X) bir saat kenarı durumu değiştirmez. Kurulum/tutma süreleri ve yarı kararlılık modellenmez.
+
+### `74x164` — 74x164 8 bit seri giriş / paralel çıkış kaydırmalı kaydedici
+
+Takma adlar: `74164`, `74hc164`, `74ls164`
+
+Doğrulama: 74HC164 işlev tablosu: seri giriş A·B, yükselen kenarda kaydırma, eşzamansız silme
+
+- Davranışsal mantık modeli: işlev tablosu + tek yayılma gecikmesi. Gecikmenin besleme gerilimi, yük ve sıcaklığa bağımlılığı modellenmez.
+- Karma sinyal analizinde girişler ideal eşik algılayıcı (giriş akımı ve kapasitesi yok), çıkışlar besleme raylarından beslenen dirençli sürücüdür; kısa devre akımı sınırı ve koruma diyotları modellenmez.
+- Saf sayısal analizde besleme bacakları denetlenmez (bileşen beslenmiş kabul edilir).
+- Kenar yalnızca kesin L → H (ya da H → L) geçişinde algılanır; belirsiz (X) bir saat kenarı durumu değiştirmez. Kurulum/tutma süreleri ve yarı kararlılık modellenmez.
+
+### `74x165` — 74x165 8 bit paralel giriş / seri çıkış kaydırmalı kaydedici
+
+Takma adlar: `74165`, `74hc165`, `74ls165`
+
+Doğrulama: 74HC165 işlev tablosu: eşzamansız paralel yükleme, saat engelleme, seri kaydırma (A → H → QH)
+
+- Davranışsal mantık modeli: işlev tablosu + tek yayılma gecikmesi. Gecikmenin besleme gerilimi, yük ve sıcaklığa bağımlılığı modellenmez.
+- Karma sinyal analizinde girişler ideal eşik algılayıcı (giriş akımı ve kapasitesi yok), çıkışlar besleme raylarından beslenen dirençli sürücüdür; kısa devre akımı sınırı ve koruma diyotları modellenmez.
+- Saf sayısal analizde besleme bacakları denetlenmez (bileşen beslenmiş kabul edilir).
+- Kenar yalnızca kesin L → H (ya da H → L) geçişinde algılanır; belirsiz (X) bir saat kenarı durumu değiştirmez. Kurulum/tutma süreleri ve yarı kararlılık modellenmez.
+
+### `74x166` — 74x166 8 bit paralel yüklemeli kaydırmalı kaydedici
+
+Takma adlar: `74166`, `74hc166`
+
+Doğrulama: 74HC166 işlev tablosu: eşzamanlı paralel yükleme, seri kaydırma, saat engelleme, eşzamansız silme
+
+- Davranışsal mantık modeli: işlev tablosu + tek yayılma gecikmesi. Gecikmenin besleme gerilimi, yük ve sıcaklığa bağımlılığı modellenmez.
+- Karma sinyal analizinde girişler ideal eşik algılayıcı (giriş akımı ve kapasitesi yok), çıkışlar besleme raylarından beslenen dirençli sürücüdür; kısa devre akımı sınırı ve koruma diyotları modellenmez.
+- Saf sayısal analizde besleme bacakları denetlenmez (bileşen beslenmiş kabul edilir).
+- Kenar yalnızca kesin L → H (ya da H → L) geçişinde algılanır; belirsiz (X) bir saat kenarı durumu değiştirmez. Kurulum/tutma süreleri ve yarı kararlılık modellenmez.
+
+### `74x194` — 74x194 4 bit çift yönlü evrensel kaydırmalı kaydedici
+
+Takma adlar: `74194`, `74hc194`, `74ls194`
+
+Doğrulama: 74HC194 işlev tablosu: tut, sağa kaydır, sola kaydır, paralel yükle; eşzamansız silme
+
+- Davranışsal mantık modeli: işlev tablosu + tek yayılma gecikmesi. Gecikmenin besleme gerilimi, yük ve sıcaklığa bağımlılığı modellenmez.
+- Karma sinyal analizinde girişler ideal eşik algılayıcı (giriş akımı ve kapasitesi yok), çıkışlar besleme raylarından beslenen dirençli sürücüdür; kısa devre akımı sınırı ve koruma diyotları modellenmez.
+- Saf sayısal analizde besleme bacakları denetlenmez (bileşen beslenmiş kabul edilir).
+- Kenar yalnızca kesin L → H (ya da H → L) geçişinde algılanır; belirsiz (X) bir saat kenarı durumu değiştirmez. Kurulum/tutma süreleri ve yarı kararlılık modellenmez.
+
+### `74x195` — 74x195 4 bit paralel erişimli kaydırmalı kaydedici
+
+Takma adlar: `74195`, `74hc195`
+
+Doğrulama: 74HC195 işlev tablosu: eşzamanlı yükleme, J-K̄ seri girişli kaydırma, eşzamansız silme
+
+- Davranışsal mantık modeli: işlev tablosu + tek yayılma gecikmesi. Gecikmenin besleme gerilimi, yük ve sıcaklığa bağımlılığı modellenmez.
+- Karma sinyal analizinde girişler ideal eşik algılayıcı (giriş akımı ve kapasitesi yok), çıkışlar besleme raylarından beslenen dirençli sürücüdür; kısa devre akımı sınırı ve koruma diyotları modellenmez.
+- Saf sayısal analizde besleme bacakları denetlenmez (bileşen beslenmiş kabul edilir).
+- Kenar yalnızca kesin L → H (ya da H → L) geçişinde algılanır; belirsiz (X) bir saat kenarı durumu değiştirmez. Kurulum/tutma süreleri ve yarı kararlılık modellenmez.
+
+### `cd4094` — CD4094 8 katlı kaydır-ve-sakla yazmacı (üç durumlu)
+
+Takma adlar: `4094`, `cd4094b`, `74hc4094`
+
+Doğrulama: CD4094B işlev tablosu: yükselen kenarda kaydırma, STROBE yüksekken saklama, OE ile üç durum, QS ve düşen kenarda Q′S
+
+- Davranışsal mantık modeli: işlev tablosu + tek yayılma gecikmesi. Gecikmenin besleme gerilimi, yük ve sıcaklığa bağımlılığı modellenmez.
+- Karma sinyal analizinde girişler ideal eşik algılayıcı (giriş akımı ve kapasitesi yok), çıkışlar besleme raylarından beslenen dirençli sürücüdür; kısa devre akımı sınırı ve koruma diyotları modellenmez.
+- Saf sayısal analizde besleme bacakları denetlenmez (bileşen beslenmiş kabul edilir).
+- Kenar yalnızca kesin L → H (ya da H → L) geçişinde algılanır; belirsiz (X) bir saat kenarı durumu değiştirmez. Kurulum/tutma süreleri ve yarı kararlılık modellenmez.
+
+### `74x594` — 74x594 8 bit kaydırmalı kaydedici (çıkış yazmaçlı)
+
+Takma adlar: `74594`, `74hc594`
+
+Doğrulama: 74HC594 işlev tablosu: seri kaydırma, çıkış yazmacına aktarma, iki ayrı eşzamansız silme
+
+- Davranışsal mantık modeli: işlev tablosu + tek yayılma gecikmesi. Gecikmenin besleme gerilimi, yük ve sıcaklığa bağımlılığı modellenmez.
+- Karma sinyal analizinde girişler ideal eşik algılayıcı (giriş akımı ve kapasitesi yok), çıkışlar besleme raylarından beslenen dirençli sürücüdür; kısa devre akımı sınırı ve koruma diyotları modellenmez.
+- Saf sayısal analizde besleme bacakları denetlenmez (bileşen beslenmiş kabul edilir).
+- Kenar yalnızca kesin L → H (ya da H → L) geçişinde algılanır; belirsiz (X) bir saat kenarı durumu değiştirmez. Kurulum/tutma süreleri ve yarı kararlılık modellenmez.
+
+### `74x597` — 74x597 8 bit kaydırmalı kaydedici (giriş tutuculu)
+
+Takma adlar: `74597`, `74hc597`
+
+Doğrulama: 74HC597 işlev tablosu: RCLK ile giriş tutucuya alma, ~SRLOAD ile kaydırma yazmacına aktarma, seri kaydırma, silme
+
+- Davranışsal mantık modeli: işlev tablosu + tek yayılma gecikmesi. Gecikmenin besleme gerilimi, yük ve sıcaklığa bağımlılığı modellenmez.
+- Karma sinyal analizinde girişler ideal eşik algılayıcı (giriş akımı ve kapasitesi yok), çıkışlar besleme raylarından beslenen dirençli sürücüdür; kısa devre akımı sınırı ve koruma diyotları modellenmez.
+- Saf sayısal analizde besleme bacakları denetlenmez (bileşen beslenmiş kabul edilir).
+- Kenar yalnızca kesin L → H (ya da H → L) geçişinde algılanır; belirsiz (X) bir saat kenarı durumu değiştirmez. Kurulum/tutma süreleri ve yarı kararlılık modellenmez.
+- ~SRCLR ve ~SRLOAD birlikte alçakken kaydırma yazmacının içeriği belirsiz (X) sayılır.
+
+### `cd4015` — CD4015 çift 4 katlı kaydırmalı kaydedici
+
+Takma adlar: `4015`, `cd4015b`
+
+Doğrulama: CD4015B işlev tablosu: yükselen kenarda kaydırma, eşzamansız sıfırlama, iki bağımsız yarı
+
+- Davranışsal mantık modeli: işlev tablosu + tek yayılma gecikmesi. Gecikmenin besleme gerilimi, yük ve sıcaklığa bağımlılığı modellenmez.
+- Karma sinyal analizinde girişler ideal eşik algılayıcı (giriş akımı ve kapasitesi yok), çıkışlar besleme raylarından beslenen dirençli sürücüdür; kısa devre akımı sınırı ve koruma diyotları modellenmez.
+- Saf sayısal analizde besleme bacakları denetlenmez (bileşen beslenmiş kabul edilir).
+- Kenar yalnızca kesin L → H (ya da H → L) geçişinde algılanır; belirsiz (X) bir saat kenarı durumu değiştirmez. Kurulum/tutma süreleri ve yarı kararlılık modellenmez.
+
+### `cd4021` — CD4021 8 katlı paralel giriş / seri çıkış kaydırmalı kaydedici
+
+Takma adlar: `4021`, `cd4021b`
+
+Doğrulama: CD4021B işlev tablosu: eşzamansız paralel yükleme (P/S̄ yüksek), yükselen kenarda seri kaydırma, Q6–Q8
+
+- Davranışsal mantık modeli: işlev tablosu + tek yayılma gecikmesi. Gecikmenin besleme gerilimi, yük ve sıcaklığa bağımlılığı modellenmez.
+- Karma sinyal analizinde girişler ideal eşik algılayıcı (giriş akımı ve kapasitesi yok), çıkışlar besleme raylarından beslenen dirençli sürücüdür; kısa devre akımı sınırı ve koruma diyotları modellenmez.
+- Saf sayısal analizde besleme bacakları denetlenmez (bileşen beslenmiş kabul edilir).
+- Kenar yalnızca kesin L → H (ya da H → L) geçişinde algılanır; belirsiz (X) bir saat kenarı durumu değiştirmez. Kurulum/tutma süreleri ve yarı kararlılık modellenmez.
+
+### `74x138` — 74x138 3'ten 8'e kod çözücü / seçici
+
+Takma adlar: `74138`, `74hc138`, `74hct138`, `74ls138`
+
+Doğrulama: 74HC138 doğruluk tablosu: sekiz adres ve üç etkinleştirme girişinin tüm birleşimleri
+
+- Davranışsal mantık modeli: işlev tablosu + tek yayılma gecikmesi. Gecikmenin besleme gerilimi, yük ve sıcaklığa bağımlılığı modellenmez.
+- Karma sinyal analizinde girişler ideal eşik algılayıcı (giriş akımı ve kapasitesi yok), çıkışlar besleme raylarından beslenen dirençli sürücüdür; kısa devre akımı sınırı ve koruma diyotları modellenmez.
+- Saf sayısal analizde besleme bacakları denetlenmez (bileşen beslenmiş kabul edilir).
+
+### `74x139` — 74x139 çift 2'den 4'e kod çözücü
+
+Takma adlar: `74139`, `74hc139`, `74hct139`, `74ls139`
+
+Doğrulama: 74HC139 doğruluk tablosu (iki bağımsız yarı)
+
+- Davranışsal mantık modeli: işlev tablosu + tek yayılma gecikmesi. Gecikmenin besleme gerilimi, yük ve sıcaklığa bağımlılığı modellenmez.
+- Karma sinyal analizinde girişler ideal eşik algılayıcı (giriş akımı ve kapasitesi yok), çıkışlar besleme raylarından beslenen dirençli sürücüdür; kısa devre akımı sınırı ve koruma diyotları modellenmez.
+- Saf sayısal analizde besleme bacakları denetlenmez (bileşen beslenmiş kabul edilir).
+
+### `74x154` — 74x154 4'ten 16'ya kod çözücü / seçici
+
+Takma adlar: `74154`, `74hc154`
+
+Doğrulama: 74HC154 doğruluk tablosu: on altı adres, iki etkinleştirme girişi
+
+- Davranışsal mantık modeli: işlev tablosu + tek yayılma gecikmesi. Gecikmenin besleme gerilimi, yük ve sıcaklığa bağımlılığı modellenmez.
+- Karma sinyal analizinde girişler ideal eşik algılayıcı (giriş akımı ve kapasitesi yok), çıkışlar besleme raylarından beslenen dirençli sürücüdür; kısa devre akımı sınırı ve koruma diyotları modellenmez.
+- Saf sayısal analizde besleme bacakları denetlenmez (bileşen beslenmiş kabul edilir).
+
+### `cd4028` — CD4028 BCD'den onluya kod çözücü
+
+Takma adlar: `4028`, `cd4028b`
+
+Doğrulama: CD4028B doğruluk tablosu: 0–9 seçimi, 10–15 için tüm çıkışlar alçak
+
+- Davranışsal mantık modeli: işlev tablosu + tek yayılma gecikmesi. Gecikmenin besleme gerilimi, yük ve sıcaklığa bağımlılığı modellenmez.
+- Karma sinyal analizinde girişler ideal eşik algılayıcı (giriş akımı ve kapasitesi yok), çıkışlar besleme raylarından beslenen dirençli sürücüdür; kısa devre akımı sınırı ve koruma diyotları modellenmez.
+- Saf sayısal analizde besleme bacakları denetlenmez (bileşen beslenmiş kabul edilir).
+
+### `cd4514` — CD4514 4 bit tutuculu 4'ten 16'ya kod çözücü (etkin-yüksek)
+
+Takma adlar: `4514`, `cd4514b`
+
+Doğrulama: CD4514B işlev tablosu: STROBE yüksekken saydam tutucu, INHIBIT yüksekken tüm çıkışlar alçak
+
+- Davranışsal mantık modeli: işlev tablosu + tek yayılma gecikmesi. Gecikmenin besleme gerilimi, yük ve sıcaklığa bağımlılığı modellenmez.
+- Karma sinyal analizinde girişler ideal eşik algılayıcı (giriş akımı ve kapasitesi yok), çıkışlar besleme raylarından beslenen dirençli sürücüdür; kısa devre akımı sınırı ve koruma diyotları modellenmez.
+- Saf sayısal analizde besleme bacakları denetlenmez (bileşen beslenmiş kabul edilir).
+- Kenar yalnızca kesin L → H (ya da H → L) geçişinde algılanır; belirsiz (X) bir saat kenarı durumu değiştirmez. Kurulum/tutma süreleri ve yarı kararlılık modellenmez.
+
+### `cd4511` — CD4511 BCD'den yedi parçalıya tutucu / kod çözücü / sürücü
+
+Takma adlar: `4511`, `cd4511b`, `74hc4511`
+
+Doğrulama: CD4511B doğruluk tablosu: 0–9 kodları (6 ve 9 kuyruksuz), 10–15 boş, lamba sınaması, karartma, tutucu
+
+- Davranışsal mantık modeli: işlev tablosu + tek yayılma gecikmesi. Gecikmenin besleme gerilimi, yük ve sıcaklığa bağımlılığı modellenmez.
+- Karma sinyal analizinde girişler ideal eşik algılayıcı (giriş akımı ve kapasitesi yok), çıkışlar besleme raylarından beslenen dirençli sürücüdür; kısa devre akımı sınırı ve koruma diyotları modellenmez.
+- Saf sayısal analizde besleme bacakları denetlenmez (bileşen beslenmiş kabul edilir).
+- Kenar yalnızca kesin L → H (ya da H → L) geçişinde algılanır; belirsiz (X) bir saat kenarı durumu değiştirmez. Kurulum/tutma süreleri ve yarı kararlılık modellenmez.
+- Çıkışlar ortak katotlu gösterge için etkin-yüksektir; çıkış akım sınırı modellenmez (seri direnç gerekir).
+
+### `74x47` — 74x47 BCD'den yedi parçalıya kod çözücü / sürücü (açık toplayıcı)
+
+Takma adlar: `7447`, `74ls47`, `74ls247`
+
+Doğrulama: 74LS47 doğruluk tablosu: 0–15 kodları, lamba sınaması, karartma girişi, sıfır karartma (~RBI)
+
+- Davranışsal mantık modeli: işlev tablosu + tek yayılma gecikmesi. Gecikmenin besleme gerilimi, yük ve sıcaklığa bağımlılığı modellenmez.
+- Karma sinyal analizinde girişler ideal eşik algılayıcı (giriş akımı ve kapasitesi yok), çıkışlar besleme raylarından beslenen dirençli sürücüdür; kısa devre akımı sınırı ve koruma diyotları modellenmez.
+- Saf sayısal analizde besleme bacakları denetlenmez (bileşen beslenmiş kabul edilir).
+- Çıkışlar etkin-düşük açık toplayıcıdır (ortak anotlu gösterge için). ~BI/RBO bacağı yalnızca karartma GİRİŞİ olarak modellenir; sıfır karartma zincirinin çıkışı (RBO) üretilmez.
+
+### `74x151` — 74x151 8 girişli veri seçici / çoklayıcı
+
+Takma adlar: `74151`, `74hc151`, `74ls151`
+
+Doğrulama: 74x151 doğruluk tablosu: sekiz veri girişinin seçimi, tümleyen çıkış, etkinleştirme
+
+- Davranışsal mantık modeli: işlev tablosu + tek yayılma gecikmesi. Gecikmenin besleme gerilimi, yük ve sıcaklığa bağımlılığı modellenmez.
+- Karma sinyal analizinde girişler ideal eşik algılayıcı (giriş akımı ve kapasitesi yok), çıkışlar besleme raylarından beslenen dirençli sürücüdür; kısa devre akımı sınırı ve koruma diyotları modellenmez.
+- Saf sayısal analizde besleme bacakları denetlenmez (bileşen beslenmiş kabul edilir).
+
+### `74x251` — 74x251 8 girişli çoklayıcı (üç durumlu)
+
+Takma adlar: `74251`, `74hc251`
+
+Doğrulama: 74x251 doğruluk tablosu: sekiz veri girişinin seçimi, tümleyen çıkış, etkinleştirme
+
+- Davranışsal mantık modeli: işlev tablosu + tek yayılma gecikmesi. Gecikmenin besleme gerilimi, yük ve sıcaklığa bağımlılığı modellenmez.
+- Karma sinyal analizinde girişler ideal eşik algılayıcı (giriş akımı ve kapasitesi yok), çıkışlar besleme raylarından beslenen dirençli sürücüdür; kısa devre akımı sınırı ve koruma diyotları modellenmez.
+- Saf sayısal analizde besleme bacakları denetlenmez (bileşen beslenmiş kabul edilir).
+
+### `74x153` — 74x153 çift 4 girişli veri seçici / çoklayıcı
+
+Takma adlar: `74153`, `74hc153`, `74ls153`
+
+Doğrulama: 74x153 doğruluk tablosu: ortak seçme girişli iki 4 girişli seçici
+
+- Davranışsal mantık modeli: işlev tablosu + tek yayılma gecikmesi. Gecikmenin besleme gerilimi, yük ve sıcaklığa bağımlılığı modellenmez.
+- Karma sinyal analizinde girişler ideal eşik algılayıcı (giriş akımı ve kapasitesi yok), çıkışlar besleme raylarından beslenen dirençli sürücüdür; kısa devre akımı sınırı ve koruma diyotları modellenmez.
+- Saf sayısal analizde besleme bacakları denetlenmez (bileşen beslenmiş kabul edilir).
+
+### `74x253` — 74x253 çift 4 girişli çoklayıcı (üç durumlu)
+
+Takma adlar: `74253`, `74hc253`
+
+Doğrulama: 74x253 doğruluk tablosu: ortak seçme girişli iki 4 girişli seçici
+
+- Davranışsal mantık modeli: işlev tablosu + tek yayılma gecikmesi. Gecikmenin besleme gerilimi, yük ve sıcaklığa bağımlılığı modellenmez.
+- Karma sinyal analizinde girişler ideal eşik algılayıcı (giriş akımı ve kapasitesi yok), çıkışlar besleme raylarından beslenen dirençli sürücüdür; kısa devre akımı sınırı ve koruma diyotları modellenmez.
+- Saf sayısal analizde besleme bacakları denetlenmez (bileşen beslenmiş kabul edilir).
+
+### `74x157` — 74x157 dörtlü 2 girişli veri seçici
+
+Takma adlar: `74157`, `74hc157`, `74ls157`
+
+Doğrulama: 74x157 doğruluk tablosu: S ile A/B seçimi, etkinleştirme
+
+- Davranışsal mantık modeli: işlev tablosu + tek yayılma gecikmesi. Gecikmenin besleme gerilimi, yük ve sıcaklığa bağımlılığı modellenmez.
+- Karma sinyal analizinde girişler ideal eşik algılayıcı (giriş akımı ve kapasitesi yok), çıkışlar besleme raylarından beslenen dirençli sürücüdür; kısa devre akımı sınırı ve koruma diyotları modellenmez.
+- Saf sayısal analizde besleme bacakları denetlenmez (bileşen beslenmiş kabul edilir).
+
+### `74x158` — 74x158 dörtlü 2 girişli veri seçici (tümleyen çıkışlı)
+
+Takma adlar: `74158`, `74hc158`
+
+Doğrulama: 74x158 doğruluk tablosu: S ile A/B seçimi, etkinleştirme, tümleyen çıkış
+
+- Davranışsal mantık modeli: işlev tablosu + tek yayılma gecikmesi. Gecikmenin besleme gerilimi, yük ve sıcaklığa bağımlılığı modellenmez.
+- Karma sinyal analizinde girişler ideal eşik algılayıcı (giriş akımı ve kapasitesi yok), çıkışlar besleme raylarından beslenen dirençli sürücüdür; kısa devre akımı sınırı ve koruma diyotları modellenmez.
+- Saf sayısal analizde besleme bacakları denetlenmez (bileşen beslenmiş kabul edilir).
+
+### `74x257` — 74x257 dörtlü 2 girişli çoklayıcı (üç durumlu)
+
+Takma adlar: `74257`, `74hc257`
+
+Doğrulama: 74x257 doğruluk tablosu: S ile A/B seçimi, etkinleştirme
+
+- Davranışsal mantık modeli: işlev tablosu + tek yayılma gecikmesi. Gecikmenin besleme gerilimi, yük ve sıcaklığa bağımlılığı modellenmez.
+- Karma sinyal analizinde girişler ideal eşik algılayıcı (giriş akımı ve kapasitesi yok), çıkışlar besleme raylarından beslenen dirençli sürücüdür; kısa devre akımı sınırı ve koruma diyotları modellenmez.
+- Saf sayısal analizde besleme bacakları denetlenmez (bileşen beslenmiş kabul edilir).
+
+### `74x147` — 74x147 10'dan 4'e öncelikli kodlayıcı
+
+Takma adlar: `74147`, `74hc147`
+
+Doğrulama: 74HC147 doğruluk tablosu: dokuz girişin önceliği, etkin-düşük BCD çıkış
+
+- Davranışsal mantık modeli: işlev tablosu + tek yayılma gecikmesi. Gecikmenin besleme gerilimi, yük ve sıcaklığa bağımlılığı modellenmez.
+- Karma sinyal analizinde girişler ideal eşik algılayıcı (giriş akımı ve kapasitesi yok), çıkışlar besleme raylarından beslenen dirençli sürücüdür; kısa devre akımı sınırı ve koruma diyotları modellenmez.
+- Saf sayısal analizde besleme bacakları denetlenmez (bileşen beslenmiş kabul edilir).
+
+### `74x148` — 74x148 8'den 3'e öncelikli kodlayıcı
+
+Takma adlar: `74148`, `74hc148`
+
+Doğrulama: 74HC148 doğruluk tablosu: sekiz girişin önceliği, ~GS ve ~EO basamaklama çıkışları
+
+- Davranışsal mantık modeli: işlev tablosu + tek yayılma gecikmesi. Gecikmenin besleme gerilimi, yük ve sıcaklığa bağımlılığı modellenmez.
+- Karma sinyal analizinde girişler ideal eşik algılayıcı (giriş akımı ve kapasitesi yok), çıkışlar besleme raylarından beslenen dirençli sürücüdür; kısa devre akımı sınırı ve koruma diyotları modellenmez.
+- Saf sayısal analizde besleme bacakları denetlenmez (bileşen beslenmiş kabul edilir).
+
+### `74x283` — 74x283 4 bit ikili tam toplayıcı
+
+Takma adlar: `74283`, `74hc283`, `74ls283`
+
+Doğrulama: 74HC283: Σ = A + B + C0 (tüm 512 giriş birleşimi)
+
+- Davranışsal mantık modeli: işlev tablosu + tek yayılma gecikmesi. Gecikmenin besleme gerilimi, yük ve sıcaklığa bağımlılığı modellenmez.
+- Karma sinyal analizinde girişler ideal eşik algılayıcı (giriş akımı ve kapasitesi yok), çıkışlar besleme raylarından beslenen dirençli sürücüdür; kısa devre akımı sınırı ve koruma diyotları modellenmez.
+- Saf sayısal analizde besleme bacakları denetlenmez (bileşen beslenmiş kabul edilir).
+
+### `74x85` — 74x85 4 bit büyüklük karşılaştırıcı
+
+Takma adlar: `7485`, `74hc85`, `74ls85`
+
+Doğrulama: 74HC85 doğruluk tablosu: büyüklük karşılaştırma ve eşitlikte basamaklama girişleri
+
+- Davranışsal mantık modeli: işlev tablosu + tek yayılma gecikmesi. Gecikmenin besleme gerilimi, yük ve sıcaklığa bağımlılığı modellenmez.
+- Karma sinyal analizinde girişler ideal eşik algılayıcı (giriş akımı ve kapasitesi yok), çıkışlar besleme raylarından beslenen dirençli sürücüdür; kısa devre akımı sınırı ve koruma diyotları modellenmez.
+- Saf sayısal analizde besleme bacakları denetlenmez (bileşen beslenmiş kabul edilir).
+
+### `74x688` — 74x688 8 bit eşitlik karşılaştırıcı
+
+Takma adlar: `74688`, `74hc688`
+
+Doğrulama: 74HC688 doğruluk tablosu: P = Q ve ~G alçakken çıkış alçak
+
+- Davranışsal mantık modeli: işlev tablosu + tek yayılma gecikmesi. Gecikmenin besleme gerilimi, yük ve sıcaklığa bağımlılığı modellenmez.
+- Karma sinyal analizinde girişler ideal eşik algılayıcı (giriş akımı ve kapasitesi yok), çıkışlar besleme raylarından beslenen dirençli sürücüdür; kısa devre akımı sınırı ve koruma diyotları modellenmez.
+- Saf sayısal analizde besleme bacakları denetlenmez (bileşen beslenmiş kabul edilir).
+
+### `74x125` — 74x125 dörtlü üç durumlu tampon (etkin-düşük)
+
+Takma adlar: `74125`, `74hc125`, `74hct125`, `74ls125`
+
+Doğrulama: 74x125 doğruluk tablosu: veri aktarımı ve etkinleştirme girişleriyle yüksek empedans
+
+- Davranışsal mantık modeli: işlev tablosu + tek yayılma gecikmesi. Gecikmenin besleme gerilimi, yük ve sıcaklığa bağımlılığı modellenmez.
+- Karma sinyal analizinde girişler ideal eşik algılayıcı (giriş akımı ve kapasitesi yok), çıkışlar besleme raylarından beslenen dirençli sürücüdür; kısa devre akımı sınırı ve koruma diyotları modellenmez.
+- Saf sayısal analizde besleme bacakları denetlenmez (bileşen beslenmiş kabul edilir).
+
+### `74x126` — 74x126 dörtlü üç durumlu tampon (etkin-yüksek)
+
+Takma adlar: `74126`, `74hc126`, `74ls126`
+
+Doğrulama: 74x126 doğruluk tablosu: veri aktarımı ve etkinleştirme girişleriyle yüksek empedans
+
+- Davranışsal mantık modeli: işlev tablosu + tek yayılma gecikmesi. Gecikmenin besleme gerilimi, yük ve sıcaklığa bağımlılığı modellenmez.
+- Karma sinyal analizinde girişler ideal eşik algılayıcı (giriş akımı ve kapasitesi yok), çıkışlar besleme raylarından beslenen dirençli sürücüdür; kısa devre akımı sınırı ve koruma diyotları modellenmez.
+- Saf sayısal analizde besleme bacakları denetlenmez (bileşen beslenmiş kabul edilir).
+
+### `74x240` — 74x240 sekizli evirici tampon / hat sürücü
+
+Takma adlar: `74240`, `74hc240`, `74ls240`
+
+Doğrulama: 74x240 doğruluk tablosu: veri aktarımı ve etkinleştirme girişleriyle yüksek empedans
+
+- Davranışsal mantık modeli: işlev tablosu + tek yayılma gecikmesi. Gecikmenin besleme gerilimi, yük ve sıcaklığa bağımlılığı modellenmez.
+- Karma sinyal analizinde girişler ideal eşik algılayıcı (giriş akımı ve kapasitesi yok), çıkışlar besleme raylarından beslenen dirençli sürücüdür; kısa devre akımı sınırı ve koruma diyotları modellenmez.
+- Saf sayısal analizde besleme bacakları denetlenmez (bileşen beslenmiş kabul edilir).
+
+### `74x241` — 74x241 sekizli tampon (tümleyen etkinleştirmeli)
+
+Takma adlar: `74241`, `74hc241`
+
+Doğrulama: 74x241 doğruluk tablosu: veri aktarımı ve etkinleştirme girişleriyle yüksek empedans
+
+- Davranışsal mantık modeli: işlev tablosu + tek yayılma gecikmesi. Gecikmenin besleme gerilimi, yük ve sıcaklığa bağımlılığı modellenmez.
+- Karma sinyal analizinde girişler ideal eşik algılayıcı (giriş akımı ve kapasitesi yok), çıkışlar besleme raylarından beslenen dirençli sürücüdür; kısa devre akımı sınırı ve koruma diyotları modellenmez.
+- Saf sayısal analizde besleme bacakları denetlenmez (bileşen beslenmiş kabul edilir).
+
+### `74x244` — 74x244 sekizli tampon / hat sürücü
+
+Takma adlar: `74244`, `74hc244`, `74hct244`, `74ls244`
+
+Doğrulama: 74x244 doğruluk tablosu: veri aktarımı ve etkinleştirme girişleriyle yüksek empedans
+
+- Davranışsal mantık modeli: işlev tablosu + tek yayılma gecikmesi. Gecikmenin besleme gerilimi, yük ve sıcaklığa bağımlılığı modellenmez.
+- Karma sinyal analizinde girişler ideal eşik algılayıcı (giriş akımı ve kapasitesi yok), çıkışlar besleme raylarından beslenen dirençli sürücüdür; kısa devre akımı sınırı ve koruma diyotları modellenmez.
+- Saf sayısal analizde besleme bacakları denetlenmez (bileşen beslenmiş kabul edilir).
+
+### `74x365` — 74x365 altılı tampon (ortak etkinleştirme)
+
+Takma adlar: `74365`, `74hc365`
+
+Doğrulama: 74x365 doğruluk tablosu: veri aktarımı ve etkinleştirme girişleriyle yüksek empedans
+
+- Davranışsal mantık modeli: işlev tablosu + tek yayılma gecikmesi. Gecikmenin besleme gerilimi, yük ve sıcaklığa bağımlılığı modellenmez.
+- Karma sinyal analizinde girişler ideal eşik algılayıcı (giriş akımı ve kapasitesi yok), çıkışlar besleme raylarından beslenen dirençli sürücüdür; kısa devre akımı sınırı ve koruma diyotları modellenmez.
+- Saf sayısal analizde besleme bacakları denetlenmez (bileşen beslenmiş kabul edilir).
+
+### `74x367` — 74x367 altılı tampon (4 + 2 bit etkinleştirme)
+
+Takma adlar: `74367`, `74hc367`
+
+Doğrulama: 74x367 doğruluk tablosu: veri aktarımı ve etkinleştirme girişleriyle yüksek empedans
+
+- Davranışsal mantık modeli: işlev tablosu + tek yayılma gecikmesi. Gecikmenin besleme gerilimi, yük ve sıcaklığa bağımlılığı modellenmez.
+- Karma sinyal analizinde girişler ideal eşik algılayıcı (giriş akımı ve kapasitesi yok), çıkışlar besleme raylarından beslenen dirençli sürücüdür; kısa devre akımı sınırı ve koruma diyotları modellenmez.
+- Saf sayısal analizde besleme bacakları denetlenmez (bileşen beslenmiş kabul edilir).
+
+### `74x540` — 74x540 sekizli evirici tampon (düz geçişli)
+
+Takma adlar: `74540`, `74hc540`
+
+Doğrulama: 74x540 doğruluk tablosu: veri aktarımı ve etkinleştirme girişleriyle yüksek empedans
+
+- Davranışsal mantık modeli: işlev tablosu + tek yayılma gecikmesi. Gecikmenin besleme gerilimi, yük ve sıcaklığa bağımlılığı modellenmez.
+- Karma sinyal analizinde girişler ideal eşik algılayıcı (giriş akımı ve kapasitesi yok), çıkışlar besleme raylarından beslenen dirençli sürücüdür; kısa devre akımı sınırı ve koruma diyotları modellenmez.
+- Saf sayısal analizde besleme bacakları denetlenmez (bileşen beslenmiş kabul edilir).
+
+### `74x541` — 74x541 sekizli tampon (düz geçişli)
+
+Takma adlar: `74541`, `74hc541`, `74hct541`
+
+Doğrulama: 74x541 doğruluk tablosu: veri aktarımı ve etkinleştirme girişleriyle yüksek empedans
+
+- Davranışsal mantık modeli: işlev tablosu + tek yayılma gecikmesi. Gecikmenin besleme gerilimi, yük ve sıcaklığa bağımlılığı modellenmez.
+- Karma sinyal analizinde girişler ideal eşik algılayıcı (giriş akımı ve kapasitesi yok), çıkışlar besleme raylarından beslenen dirençli sürücüdür; kısa devre akımı sınırı ve koruma diyotları modellenmez.
+- Saf sayısal analizde besleme bacakları denetlenmez (bileşen beslenmiş kabul edilir).
+
+### `74x245` — 74x245 sekizli çift yönlü veri yolu alıcı-vericisi
+
+Takma adlar: `74245`, `74hc245`, `74hct245`, `74ls245`
+
+Doğrulama: 74HC245 işlev tablosu: DIR ile yön seçimi, ~OE yüksekken iki taraf da yüksek empedans
+
+- Davranışsal mantık modeli: işlev tablosu + tek yayılma gecikmesi. Gecikmenin besleme gerilimi, yük ve sıcaklığa bağımlılığı modellenmez.
+- Karma sinyal analizinde girişler ideal eşik algılayıcı (giriş akımı ve kapasitesi yok), çıkışlar besleme raylarından beslenen dirençli sürücüdür; kısa devre akımı sınırı ve koruma diyotları modellenmez.
+- Saf sayısal analizde besleme bacakları denetlenmez (bileşen beslenmiş kabul edilir).
+
+### `cd4049` — CD4049 altılı evirici tampon / seviye dönüştürücü
+
+Takma adlar: `4049`, `cd4049ub`
+
+Doğrulama: CD4049 doğruluk tablosu: altı bağımsız evirici (A → G ... F → L)
+
+- Davranışsal mantık modeli: işlev tablosu + tek yayılma gecikmesi. Gecikmenin besleme gerilimi, yük ve sıcaklığa bağımlılığı modellenmez.
+- Karma sinyal analizinde girişler ideal eşik algılayıcı (giriş akımı ve kapasitesi yok), çıkışlar besleme raylarından beslenen dirençli sürücüdür; kısa devre akımı sınırı ve koruma diyotları modellenmez.
+- Saf sayısal analizde besleme bacakları denetlenmez (bileşen beslenmiş kabul edilir).
+- Girişlerin besleme geriliminin üstüne çıkabilmesi (seviye düşürme) modellenmez: eşikler besleme gerilimine göredir.
+
+### `cd4050` — CD4050 altılı tampon / seviye dönüştürücü
+
+Takma adlar: `4050`, `cd4050b`
+
+Doğrulama: CD4050 doğruluk tablosu: altı bağımsız tampon (A → G ... F → L)
+
+- Davranışsal mantık modeli: işlev tablosu + tek yayılma gecikmesi. Gecikmenin besleme gerilimi, yük ve sıcaklığa bağımlılığı modellenmez.
+- Karma sinyal analizinde girişler ideal eşik algılayıcı (giriş akımı ve kapasitesi yok), çıkışlar besleme raylarından beslenen dirençli sürücüdür; kısa devre akımı sınırı ve koruma diyotları modellenmez.
+- Saf sayısal analizde besleme bacakları denetlenmez (bileşen beslenmiş kabul edilir).
+- Girişlerin besleme geriliminin üstüne çıkabilmesi (seviye düşürme) modellenmez: eşikler besleme gerilimine göredir.
+
+### `arduino-uno` — Arduino Uno R3
+
+Takma adlar: `arduino-uno-r3`, `uno`, `uno-r3`
+
+Doğrulama: Özgün AVR aygıt yazılımlarının yürütülmesi: çevrim-kesin G/Ç zamanlaması, Timer0 PWM, USART, ADC, INT0 kesmesi
+
+- ATmega328P çekirdeği ve çevre birimleri avr8js ile emüle edilir: AVR komut kümesi, kesmeler, G/Ç (D0–D13, A0–A5), zamanlayıcı 0/1/2 (PWM), USART0 (bayt düzeyinde) ve ADC. EEPROM, SPI, I²C, gözetim zamanlayıcısı, uyku kipleri ve önyükleyici emüle EDİLMEZ.
+- USART bayt düzeyindedir: gönderilen baytlar bileşen durumunda (serialOutput) raporlanır; D1 (TX) bacağında bit düzeyinde dalga biçimi üretilmez. Alınan baytlar "serialInput" durum alanıyla verilir.
+- Giriş bacakları ve ADC, eşzamanlama aralığında (varsayılan 20 µs) örneklenir; çıkış kenarları çevrim hassasiyetindedir.
+- Kart üzeri bileşenler (LED, kristal, USB–seri dönüştürücü, gerilim düzenleyiciler) modellenmez: USB beslemede 5V ve 3V3 bacakları ideal kaynak + küçük seri dirençtir; VIN girişi kullanılmaz.
+- G/Ç elektriksel modeli basitleştirilmiştir (sabit çıkış direnci, ideal eşikler); koruma diyotları ve bacak başına akım sınırı (40 mA) modellenmez.
+- Kart üzerindeki sıfırlama düğmesi işlemciyi doğrudan sıfırlamada tutar; RESET başlık bacağına bağlı dış devre düğmeye basıldığını görmez (düğmenin hattı toprağa çekmesi ve karttaki 10 kΩ çekme direnci modellenmez).
+
+### `arduino-nano` — Arduino Nano (Classic)
+
+Takma adlar: `arduino-nano-classic`, `nano`, `arduino-nano-v3`
+
+Doğrulama: Özgün AVR aygıt yazılımlarının yürütülmesi: çevrim-kesin G/Ç zamanlaması, Timer0 PWM, USART, ADC, INT0 kesmesi
+
+- ATmega328P çekirdeği ve çevre birimleri avr8js ile emüle edilir: AVR komut kümesi, kesmeler, G/Ç (D0–D13, A0–A5), zamanlayıcı 0/1/2 (PWM), USART0 (bayt düzeyinde) ve ADC. EEPROM, SPI, I²C, gözetim zamanlayıcısı, uyku kipleri ve önyükleyici emüle EDİLMEZ.
+- USART bayt düzeyindedir: gönderilen baytlar bileşen durumunda (serialOutput) raporlanır; D1 (TX) bacağında bit düzeyinde dalga biçimi üretilmez. Alınan baytlar "serialInput" durum alanıyla verilir.
+- Giriş bacakları ve ADC, eşzamanlama aralığında (varsayılan 20 µs) örneklenir; çıkış kenarları çevrim hassasiyetindedir.
+- Kart üzeri bileşenler (LED, kristal, USB–seri dönüştürücü, gerilim düzenleyiciler) modellenmez: USB beslemede 5V ve 3V3 bacakları ideal kaynak + küçük seri dirençtir; VIN girişi kullanılmaz.
+- G/Ç elektriksel modeli basitleştirilmiştir (sabit çıkış direnci, ideal eşikler); koruma diyotları ve bacak başına akım sınırı (40 mA) modellenmez.
+- Kart üzerindeki sıfırlama düğmesi işlemciyi doğrudan sıfırlamada tutar; RESET başlık bacağına bağlı dış devre düğmeye basıldığını görmez (düğmenin hattı toprağa çekmesi ve karttaki 10 kΩ çekme direnci modellenmez).
+

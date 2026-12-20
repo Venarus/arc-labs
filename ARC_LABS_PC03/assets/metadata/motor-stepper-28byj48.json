@@ -1,0 +1,600 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "motor-stepper-28byj48",
+ "typeNumber": 78,
+ "category": "output",
+ "names": {
+  "tr": "Adım Motoru (28BYJ-48, 5 V)",
+  "en": "Stepper Motor (28BYJ-48, 5 V)"
+ },
+ "description": {
+  "tr": "Dişli kutulu tek kutuplu (unipolar) adım motoru. Gövde çapı 28 mm, yükseklik 19 mm; 5 mm mil merkezden 8 mm kaçıktır. Beş telli kablo: mavi, pembe, sarı, turuncu ve kırmızı (ortak)."
+ },
+ "keywords": [
+  "step motor",
+  "adım motoru",
+  "stepper",
+  "28byj-48",
+  "unipolar"
+ ],
+ "referenceDesignatorPrefix": "M",
+ "variant": {
+  "manufacturer": "generic (Kiatronics ve eşdeğerleri)",
+  "partNumber": "28BYJ-48-5V",
+  "package": "28 mm dişli adım motoru, 5 pin fiş"
+ },
+ "mounting": {
+  "type": "free",
+  "breadboardCompatible": false,
+  "pinPitchMm": null,
+  "rowSpacingMm": null,
+  "placement": {
+   "hosts": [
+    "workbench"
+   ],
+   "snap": "free",
+   "rotationStepDeg": 0,
+   "straddlesCentreChannel": false,
+   "notesTr": "Genellikle ULN2003A sürücü ile kullanılır; kırmızı ortak uç +5 V'a bağlanır."
+  }
+ },
+ "physical": {
+  "units": "mm",
+  "frame": "right-handed, +Y up, seating plane Y = 0",
+  "boundingBox": {
+   "min": [
+    -21.0,
+    0.0,
+    -35.27
+   ],
+   "max": [
+    21.0,
+    30.5,
+    14.0
+   ]
+  },
+  "size": {
+   "x": 42.0,
+   "y": 30.5,
+   "z": 49.27
+  },
+  "nominalBody": {
+   "diameter": 28.0,
+   "height": 19.0,
+   "shaftDiameter": 5.0,
+   "shaftOffset": 8.0,
+   "mountingHoleSpacing": 35.0
+  },
+  "dimensionSource": "manufacturer-datasheet",
+  "dimensionVerification": "datasheet-read"
+ },
+ "pins": [
+  {
+   "id": "blue",
+   "number": "1",
+   "name": "BLU",
+   "electricalType": "passive",
+   "displayName": {
+    "tr": "Mavi (B fazı ucu)",
+    "en": "Blue (phase B end)"
+   },
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "CP__blue__main",
+     "position": [
+      -5.08,
+      0.0,
+      -34.0
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "dupont-female",
+     "contact": {
+      "shape": "square",
+      "sizeMm": [
+       0.9
+      ],
+      "lengthMm": 6.5
+     },
+     "parentNode": "PART__plug"
+    }
+   ]
+  },
+  {
+   "id": "pink",
+   "number": "2",
+   "name": "PNK",
+   "electricalType": "passive",
+   "displayName": {
+    "tr": "Pembe (A fazı ucu)",
+    "en": "Pink (phase A end)"
+   },
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "CP__pink__main",
+     "position": [
+      -2.54,
+      0.0,
+      -34.0
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "dupont-female",
+     "contact": {
+      "shape": "square",
+      "sizeMm": [
+       0.9
+      ],
+      "lengthMm": 6.5
+     },
+     "parentNode": "PART__plug"
+    }
+   ]
+  },
+  {
+   "id": "yellow",
+   "number": "3",
+   "name": "YEL",
+   "electricalType": "passive",
+   "displayName": {
+    "tr": "Sarı (B fazı diğer ucu)",
+    "en": "Yellow (phase B other end)"
+   },
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "CP__yellow__main",
+     "position": [
+      0.0,
+      0.0,
+      -34.0
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "dupont-female",
+     "contact": {
+      "shape": "square",
+      "sizeMm": [
+       0.9
+      ],
+      "lengthMm": 6.5
+     },
+     "parentNode": "PART__plug"
+    }
+   ]
+  },
+  {
+   "id": "orange",
+   "number": "4",
+   "name": "ORG",
+   "electricalType": "passive",
+   "displayName": {
+    "tr": "Turuncu (A fazı diğer ucu)",
+    "en": "Orange (phase A other end)"
+   },
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "CP__orange__main",
+     "position": [
+      2.54,
+      0.0,
+      -34.0
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "dupont-female",
+     "contact": {
+      "shape": "square",
+      "sizeMm": [
+       0.9
+      ],
+      "lengthMm": 6.5
+     },
+     "parentNode": "PART__plug"
+    }
+   ]
+  },
+  {
+   "id": "red",
+   "number": "5",
+   "name": "RED",
+   "electricalType": "power-in",
+   "displayName": {
+    "tr": "Kırmızı (ortak, +5 V)",
+    "en": "Red (common, +5 V)"
+   },
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "CP__red__main",
+     "position": [
+      5.08,
+      0.0,
+      -34.0
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "dupont-female",
+     "contact": {
+      "shape": "square",
+      "sizeMm": [
+       0.9
+      ],
+      "lengthMm": 6.5
+     },
+     "parentNode": "PART__plug"
+    }
+   ]
+  }
+ ],
+ "internalConnections": [],
+ "electrical": {
+  "parameters": [
+   {
+    "id": "supplyVoltage",
+    "name": {
+     "tr": "Besleme gerilimi",
+     "en": "Supply voltage"
+    },
+    "unit": "V",
+    "unitSymbol": "V",
+    "valueType": "number",
+    "default": 5.0,
+    "min": 4.5,
+    "max": 5.5,
+    "options": null,
+    "kind": "configurable",
+    "source": "generic-default",
+    "editable": true,
+    "noteTr": null
+   },
+   {
+    "id": "coilResistance",
+    "name": {
+     "tr": "Faz direnci (model)",
+     "en": "Phase resistance (model)"
+    },
+    "unit": "ohm",
+    "unitSymbol": "Ω",
+    "valueType": "number",
+    "default": 50.0,
+    "min": 20.0,
+    "max": 400.0,
+    "options": null,
+    "kind": "configurable",
+    "source": "manufacturer-spec",
+    "editable": true,
+    "noteTr": "Veri sayfası: 50 Ω ± %7 (25 °C)."
+   },
+   {
+    "id": "stepsPerRevolution",
+    "name": {
+     "tr": "Tur başına yarım adım (çıkış mili)",
+     "en": "Half-steps per output revolution"
+    },
+    "unit": "steps",
+    "unitSymbol": "steps",
+    "valueType": "number",
+    "default": 4096,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "manufacturer-spec",
+    "editable": false,
+    "noteTr": "Adım açısı 5,625°/64; gerçek dişli oranı yaklaşık 63,68:1 olabilir."
+   },
+   {
+    "id": "gearRatio",
+    "name": {
+     "tr": "Dişli oranı (nominal)",
+     "en": "Gear ratio (nominal)"
+    },
+    "unit": "ratio",
+    "unitSymbol": "",
+    "valueType": "number",
+    "default": 64.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "manufacturer-spec",
+    "editable": false,
+    "noteTr": null
+   }
+  ],
+  "simulation": {
+   "modelRef": "notreda.sim.motor-stepper-unipolar-5wire",
+   "deviceHint": null,
+   "status": "reference-only"
+  }
+ },
+ "schematic": {
+  "symbolRef": "notreda.sym.stepper-unipolar-5wire",
+  "status": "reference-only"
+ },
+ "pcb": {
+  "footprintRef": null,
+  "kicadEquivalent": null,
+  "packageName": "28 mm dişli adım motoru, 5 pin fiş",
+  "footprintVerified": false,
+  "status": "not-applicable"
+ },
+ "assets": {
+  "model": "assets/models/motor-stepper-28byj48.glb",
+  "thumbnail": "assets/thumbnails/motor-stepper-28byj48.png",
+  "metadata": "assets/metadata/motor-stepper-28byj48.json",
+  "blendSource": "blender/source/motor-stepper-28byj48.blend"
+ },
+ "materials": [
+  "NL_ink_black",
+  "NL_metal_steel",
+  "NL_plastic_blue",
+  "NL_plastic_white",
+  "NL_rubber_black",
+  "NL_wire_blue",
+  "NL_wire_orange",
+  "NL_wire_pink",
+  "NL_wire_red",
+  "NL_wire_yellow"
+ ],
+ "dynamicMaterials": [],
+ "interactiveParts": [
+  {
+   "node": "PART__shaft",
+   "kind": "rotary-continuous",
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "pivot": [
+    0.0,
+    20.5,
+    8.0
+   ],
+   "limits": [
+    0.0,
+    360.0
+   ],
+   "parameter": "angle",
+   "noteTr": "Dişli kutusu çıkışı; yarım adımda yaklaşık 4096 adım/tur (1:64 nominal)."
+  },
+  {
+   "node": "PART__plug",
+   "kind": "free-end",
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "pivot": [
+    0.0,
+    0.0,
+    -34.0
+   ],
+   "limits": [
+    0.0,
+    0.0
+   ],
+   "parameter": null,
+   "noteTr": "5 pinli fiş bağımsız konumlandırılır; kablo 3B motor tarafından üretilir."
+  }
+ ],
+ "attachPoints": [
+  {
+   "id": "shaft_tip",
+   "node": "ATTACH__shaft_tip",
+   "kind": "shaft-output",
+   "position": [
+    0.0,
+    30.5,
+    8.0
+   ],
+   "direction": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "parentNode": "PART__shaft"
+  },
+  {
+   "id": "cable_plug",
+   "node": "ATTACH__cable_plug",
+   "kind": "cable-exit",
+   "position": [
+    0.0,
+    15.5,
+    -34.0
+   ],
+   "direction": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "parentNode": "PART__plug"
+  },
+  {
+   "id": "cable_body",
+   "node": "ATTACH__cable_body",
+   "kind": "cable-exit",
+   "position": [
+    0.0,
+    6.0,
+    -17.0
+   ],
+   "direction": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  }
+ ],
+ "extensions": {
+  "cable": {
+   "lengthMm": 240.0,
+   "wireColours": [
+    "blue",
+    "pink",
+    "yellow",
+    "orange",
+    "red"
+   ],
+   "previewNode": "PART__cable_preview",
+   "plugNode": "PART__plug",
+   "attachPoints": [
+    "cable_body",
+    "cable_plug"
+   ],
+   "dynamicBody": true,
+   "plugNote": "Gerçek fiş JST XH 2,5 mm'dir; 2,54 mm dişi yuva olarak modellenmiştir."
+  }
+ },
+ "modelStats": {
+  "triangles": 1321,
+  "vertices": 1144,
+  "meshes": 4,
+  "nodes": 13,
+  "instancedNodes": 0,
+  "materials": 10,
+  "textures": 0,
+  "glbBytes": 48252,
+  "generationSeconds": 0.1976,
+  "exportSeconds": 0.0943,
+  "thumbnailSeconds": 1.9988,
+  "usesGpuInstancing": false,
+  "glbVertices": 1252,
+  "glbDrawCalls": 16,
+  "worstAnchorDistanceMm": 0.4743
+ },
+ "capabilities": {
+  "visualModel": "available",
+  "physicalMetadata": "validated",
+  "electricalPins": "validated",
+  "simulationModel": "reference-only",
+  "schematicSymbol": "reference-only",
+  "pcbFootprint": "not-applicable"
+ },
+ "validation": {
+  "status": "validated",
+  "pinMappingSource": "datasheet-read",
+  "checks": {
+   "requiredFields": {
+    "ok": true
+   },
+   "schemaVersion": {
+    "ok": true
+   },
+   "assetPathsPortable": {
+    "ok": true
+   },
+   "assetFilesExist": {
+    "ok": true
+   },
+   "thumbnail": {
+    "ok": true
+   },
+   "thumbnailMetadataFree": {
+    "ok": true
+   },
+   "blendSource": {
+    "ok": true
+   },
+   "pinDefinitions": {
+    "ok": true
+   },
+   "internalConnections": {
+    "ok": true
+   },
+   "electricalParameters": {
+    "ok": true
+   },
+   "materialsKnown": {
+    "ok": true
+   },
+   "glbContainer": {
+    "ok": true
+   },
+   "rootNode": {
+    "ok": true,
+    "detail": "scene roots: ['NL_ROOT__motor-stepper-28byj48']"
+   },
+   "noTextures": {
+    "ok": true
+   },
+   "materialsMatch": {
+    "ok": true
+   },
+   "triangleCount": {
+    "ok": true
+   },
+   "unitScaleMetres": {
+    "ok": true,
+    "detail": "largest dimension 49.270 mm"
+   },
+   "boundingBox": {
+    "ok": true
+   },
+   "anchorPositions": {
+    "ok": true
+   },
+   "interactiveAndAttachNodes": {
+    "ok": true
+   },
+   "anchorGeometry": {
+    "ok": true
+   }
+  },
+  "validatedAt": "2026-12-02T13:19:00Z",
+  "validatorVersion": "1.0.0"
+ },
+ "notes": {
+  "tr": [
+   "Kablo ucundaki fiş (PART__plug) ayrı bir düğümdür ve bağımsız konumlandırılır; kablo gövdesi (PART__cable_preview) yalnızca önizlemedir, 3B motor kendi dinamik kablosunu üretir.",
+   "Tel numaraları ve renkleri (1 mavi, 2 pembe, 3 sarı, 4 turuncu, 5 kırmızı) ile sargı eşleşmesi (pembe–turuncu ve mavi–sarı; orta uçlar kırmızıda birleşir) Kiatronics veri sayfasından okunmuştur. Başka üreticilerin motorlarında fişteki tel sırası farklı olabilir."
+  ]
+ },
+ "references": [
+  {
+   "title": "28BYJ-48 - 5V stepper motor data sheet",
+   "publisher": "Kiatronics",
+   "url": "https://components101.com/sites/default/files/component_datasheet/28byj48-step-motor-datasheet.pdf",
+   "document": null,
+   "usedFor": [
+    "dimensions",
+    "wiring",
+    "ratings"
+   ],
+   "verification": "datasheet-read",
+   "accessed": "2026-12-02",
+   "redistributed": false
+  }
+ ],
+ "provenance": {
+  "geometry": "original-procedural",
+  "generator": "nlgen 1.0.0",
+  "template": "electromech.stepper",
+  "blenderVersion": "5.3.0",
+  "generatedAt": "2026-12-02T13:15:21Z",
+  "thirdPartyAssets": [],
+  "license": "unassigned - pending NOTREDA Labs licensing decision"
+ }
+}

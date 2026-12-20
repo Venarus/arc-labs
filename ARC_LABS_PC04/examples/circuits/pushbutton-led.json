@@ -1,0 +1,220 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "pushbutton-led",
+  "title": "Butonlu LED devresi",
+  "description": "5 V kaynak, buton, 330 Ω ve kırmızı LED. Butona 1 ms anında basılır, 3 ms anında bırakılır.",
+  "category": "transient",
+  "project": {
+    "schemaVersion": "1.0.0",
+    "id": "ex-pushbutton-led",
+    "name": "Butonlu LED devresi",
+    "revision": 1,
+    "components": [
+      {
+        "id": "V1",
+        "definitionId": "dc-voltage-source",
+        "reference": "V1",
+        "parameters": {
+          "voltage": 5
+        }
+      },
+      {
+        "id": "SW1",
+        "definitionId": "push-button",
+        "reference": "SW1",
+        "parameters": {
+          "pressed": false
+        }
+      },
+      {
+        "id": "R1",
+        "definitionId": "resistor",
+        "reference": "R1",
+        "parameters": {
+          "resistance": 330
+        }
+      },
+      {
+        "id": "D1",
+        "definitionId": "led",
+        "reference": "D1",
+        "parameters": {
+          "color": "red"
+        }
+      },
+      {
+        "id": "GND",
+        "definitionId": "ground",
+        "reference": "GND",
+        "parameters": {}
+      }
+    ],
+    "nets": [
+      {
+        "id": "vcc",
+        "pins": [
+          {
+            "componentId": "V1",
+            "pinId": "pos"
+          },
+          {
+            "componentId": "SW1",
+            "pinId": "a"
+          }
+        ]
+      },
+      {
+        "id": "sw",
+        "pins": [
+          {
+            "componentId": "SW1",
+            "pinId": "b"
+          },
+          {
+            "componentId": "R1",
+            "pinId": "a"
+          }
+        ]
+      },
+      {
+        "id": "anode",
+        "pins": [
+          {
+            "componentId": "R1",
+            "pinId": "b"
+          },
+          {
+            "componentId": "D1",
+            "pinId": "anode"
+          }
+        ]
+      },
+      {
+        "id": "gnd",
+        "pins": [
+          {
+            "componentId": "GND",
+            "pinId": "gnd"
+          },
+          {
+            "componentId": "V1",
+            "pinId": "neg"
+          },
+          {
+            "componentId": "D1",
+            "pinId": "cathode"
+          }
+        ],
+        "role": "ground"
+      }
+    ],
+    "wires": [],
+    "schematic": null,
+    "pcb": null,
+    "settings": {}
+  },
+  "request": {
+    "schemaVersion": "1.0.0",
+    "analysis": {
+      "type": "transient",
+      "stopTime": 0.004,
+      "maxStep": 0.00002,
+      "events": [
+        {
+          "time": 0.001,
+          "componentId": "SW1",
+          "state": {
+            "pressed": true
+          }
+        },
+        {
+          "time": 0.003,
+          "componentId": "SW1",
+          "state": {
+            "pressed": false
+          }
+        }
+      ]
+    },
+    "probes": [
+      {
+        "kind": "component-current",
+        "componentId": "D1",
+        "pinId": "anode",
+        "id": "iled"
+      }
+    ]
+  },
+  "expected": [
+    {
+      "name": "Butona basılmadan önce LED akımı (0,5 ms)",
+      "unit": "A",
+      "value": 0,
+      "source": "açık anahtar (1 GΩ)",
+      "tolerance": 1e-7,
+      "toleranceKind": "absolute"
+    },
+    {
+      "name": "Buton basılıyken LED akımı (2 ms)",
+      "unit": "A",
+      "value": 0.009462607163142355,
+      "source": "Shockley denkleminin ikiye bölme çözümü (R = 330 Ω + 0,01 Ω kontak)",
+      "tolerance": 0.00001,
+      "toleranceKind": "relative"
+    },
+    {
+      "name": "Buton bırakıldıktan sonra LED akımı (3,8 ms)",
+      "unit": "A",
+      "value": 0,
+      "source": "açık anahtar (1 GΩ)",
+      "tolerance": 1e-7,
+      "toleranceKind": "absolute"
+    }
+  ],
+  "actual": {
+    "status": "completed",
+    "analysis": "transient",
+    "simulationTime": 0.004,
+    "checks": [
+      {
+        "name": "Butona basılmadan önce LED akımı (0,5 ms)",
+        "value": 3.9532300766254025e-9,
+        "absoluteError": 3.9532300766254025e-9,
+        "relativeError": 3.9532300766254025e-9,
+        "passed": true
+      },
+      {
+        "name": "Buton basılıyken LED akımı (2 ms)",
+        "value": 0.00946260716317085,
+        "absoluteError": 2.8494567816395033e-14,
+        "relativeError": 3.011280857920823e-12,
+        "passed": true
+      },
+      {
+        "name": "Buton bırakıldıktan sonra LED akımı (3,8 ms)",
+        "value": 3.9532300766254025e-9,
+        "absoluteError": 3.9532300766254025e-9,
+        "relativeError": 3.9532300766254025e-9,
+        "passed": true
+      }
+    ],
+    "convergence": {
+      "converged": true,
+      "method": "newton",
+      "solver": "dense",
+      "unknowns": 5,
+      "iterations": 538,
+      "acceptedSteps": 228,
+      "rejectedSteps": 0
+    },
+    "diagnostics": []
+  },
+  "validation": {
+    "status": "doğrulandı",
+    "passedChecks": 3,
+    "totalChecks": 3
+  },
+  "limitations": [
+    "Buton, durum bağımlı dirençtir (kapalı 10 mΩ, açık 1 GΩ); kontak sıçraması modellenmez."
+  ]
+}

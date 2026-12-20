@@ -1,0 +1,447 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "ntc.dsc.stp16nf06.to-220",
+ "typeNumber": 2161,
+ "category": "discrete",
+ "classification": {
+  "contractCategory": "transistors",
+  "group": {
+   "id": "mosfets",
+   "names": {
+    "tr": "MOSFET'ler",
+    "en": "MOSFETs"
+   }
+  }
+ },
+ "names": {
+  "tr": "STP16NF06 N-kanal güç MOSFET'i",
+  "en": "STP16NF06 N-channel power MOSFET"
+ },
+ "description": {
+  "tr": "STP16NF06 N-kanal güç MOSFET'i. Kılıf/yapı: 3 bacaklı TO-220 güç kılıfı, metal soğutma sekmeli. Başlıca değerler: Savak-kaynak gerilimi VDS 60 V; Savak akımı ID 16 A; İletim direnci RDS(on) 100 mΩ (VGS = 10 V); Geçit-kaynak gerilimi (en çok) 20 V.",
+  "en": "STP16NF06 N-channel power MOSFET. Package: TO-220. Key values: Drain-source voltage VDS 60 V; Drain current ID 16 A; On-resistance RDS(on) 100 mΩ; Gate-source voltage (max) 20 V."
+ },
+ "keywords": [
+  "stp16nf06",
+  "to-220",
+  "stmicroelectronics",
+  "mosfet",
+  "mosfet'ler"
+ ],
+ "referenceDesignatorPrefix": "Q",
+ "variant": {
+  "package": "TO-220",
+  "manufacturer": "STMicroelectronics",
+  "partNumber": "STP16NF06"
+ },
+ "mounting": {
+  "type": "tht",
+  "breadboardCompatible": true,
+  "pinPitchMm": 2.54,
+  "rowSpacingMm": null,
+  "placement": {
+   "hosts": [
+    "breadboard",
+    "pcb"
+   ],
+   "snap": "breadboard-grid",
+   "rotationStepDeg": 90,
+   "straddlesCentreChannel": false,
+   "insertion": "downward-plugs",
+   "notesTr": null
+  }
+ },
+ "physical": {
+  "units": "mm",
+  "frame": "right-handed, +Y up, seating plane Y = 0",
+  "boundingBox": {
+   "min": [
+    -5.0,
+    -3.0,
+    -2.62
+   ],
+   "max": [
+    5.0,
+    19.6,
+    1.92
+   ]
+  },
+  "size": {
+   "x": 10.0,
+   "y": 22.6,
+   "z": 4.54
+  },
+  "nominalBody": {
+   "length": 10.0,
+   "width": 4.5,
+   "height": 15.6
+  },
+  "dimensionSource": "nominal değerler; kaynak: JEDEC TO-220AB",
+  "dimensionVerification": "nominal-generic"
+ },
+ "pins": [
+  {
+   "id": "p1",
+   "number": "1",
+   "name": "G",
+   "displayName": {
+    "tr": "G",
+    "en": "G"
+   },
+   "electricalType": "passive",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_000_1",
+     "position": [
+      -2.54,
+      0.0,
+      0.0
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "tht-lead",
+     "contact": {
+      "shape": "flat",
+      "sizeMm": [
+       0.8,
+       0.5
+      ],
+      "lengthMm": 3.0
+     },
+     "anchorOffsetMm": [
+      0.0,
+      3.0,
+      0.0
+     ]
+    }
+   ],
+   "noteTr": "Geçit (gate)"
+  },
+  {
+   "id": "p2",
+   "number": "2",
+   "name": "D",
+   "displayName": {
+    "tr": "D",
+    "en": "D"
+   },
+   "electricalType": "passive",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_001_2",
+     "position": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "tht-lead",
+     "contact": {
+      "shape": "flat",
+      "sizeMm": [
+       0.8,
+       0.5
+      ],
+      "lengthMm": 3.0
+     },
+     "anchorOffsetMm": [
+      0.0,
+      3.0,
+      0.0
+     ]
+    },
+    {
+     "id": "tab",
+     "node": "ANCHOR_003_TAB",
+     "position": [
+      0.0,
+      16.8,
+      -2.6
+     ],
+     "direction": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "connector": "mounting-tab",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [],
+      "lengthMm": null
+     }
+    }
+   ],
+   "noteTr": "Savak (drain)"
+  },
+  {
+   "id": "p3",
+   "number": "3",
+   "name": "S",
+   "displayName": {
+    "tr": "S",
+    "en": "S"
+   },
+   "electricalType": "passive",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_002_3",
+     "position": [
+      2.54,
+      0.0,
+      0.0
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "tht-lead",
+     "contact": {
+      "shape": "flat",
+      "sizeMm": [
+       0.8,
+       0.5
+      ],
+      "lengthMm": 3.0
+     },
+     "anchorOffsetMm": [
+      0.0,
+      3.0,
+      0.0
+     ]
+    }
+   ],
+   "noteTr": "Kaynak (source)"
+  }
+ ],
+ "internalConnections": [],
+ "electrical": {
+  "parameters": [
+   {
+    "id": "vds",
+    "name": {
+     "tr": "Savak-kaynak gerilimi VDS",
+     "en": "Drain-source voltage VDS"
+    },
+    "unit": "V",
+    "unitSymbol": "V",
+    "valueType": "number",
+    "default": 60.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": null
+   },
+   {
+    "id": "id_max",
+    "name": {
+     "tr": "Savak akımı ID",
+     "en": "Drain current ID"
+    },
+    "unit": "A",
+    "unitSymbol": "A",
+    "valueType": "number",
+    "default": 16.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": null
+   },
+   {
+    "id": "rds_on",
+    "name": {
+     "tr": "İletim direnci RDS(on)",
+     "en": "On-resistance RDS(on)"
+    },
+    "unit": "ohm",
+    "unitSymbol": "Ω",
+    "valueType": "number",
+    "default": 0.1,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "rating",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": "VGS = 10 V"
+   },
+   {
+    "id": "vgs_max",
+    "name": {
+     "tr": "Geçit-kaynak gerilimi (en çok)",
+     "en": "Gate-source voltage (max)"
+    },
+    "unit": "V",
+    "unitSymbol": "V",
+    "valueType": "number",
+    "default": 20.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": null
+   }
+  ],
+  "simulation": {
+   "modelRef": null,
+   "deviceHint": "mosfet_n",
+   "status": "not-available"
+  }
+ },
+ "schematic": {
+  "symbolRef": "mosfet_n",
+  "status": "available"
+ },
+ "pcb": {
+  "footprintRef": "to220_vertical",
+  "kicadEquivalent": null,
+  "packageName": "TO-220",
+  "footprintVerified": true,
+  "status": "available"
+ },
+ "assets": {
+  "model": "models/ntc.dsc.stp16nf06.to-220.glb",
+  "thumbnail": "thumbnails/ntc.dsc.stp16nf06.to-220.webp",
+  "metadata": "metadata/ntc.dsc.stp16nf06.to-220.json",
+  "blendSource": ""
+ },
+ "materials": [
+  "pin_tin",
+  "epoxy_black",
+  "hole_dark",
+  "marking"
+ ],
+ "dynamicMaterials": [],
+ "interactiveParts": [],
+ "attachPoints": [],
+ "extensions": {
+  "source": {
+   "package": "notreda-labs-yeni-bilesenler-0.1.0-20261203",
+   "libraryVersion": "0.1.0",
+   "category": "discrete",
+   "subcategory": "mosfet",
+   "family": "STP16NF06",
+   "geometryId": "gaab6e78df5f78261",
+   "template": "to220",
+   "technicalVerification": "pending_review"
+  },
+  "deviceType": {
+   "class": "mosfet",
+   "channel": "N",
+   "logic_level": false
+  },
+  "marking": [
+   "STP16NF06"
+  ]
+ },
+ "modelStats": {
+  "triangles": 242,
+  "vertices": 352,
+  "meshes": 1,
+  "nodes": 5,
+  "instancedNodes": 0,
+  "materials": 4,
+  "textures": 0,
+  "glbBytes": 14392,
+  "generationSeconds": 0,
+  "exportSeconds": 0,
+  "thumbnailSeconds": 0,
+  "usesGpuInstancing": false,
+  "glbDrawCalls": 4
+ },
+ "capabilities": {
+  "visualModel": "available",
+  "physicalMetadata": "validated",
+  "electricalPins": "requires-validation",
+  "simulationModel": "not-applicable",
+  "schematicSymbol": "available",
+  "pcbFootprint": "available"
+ },
+ "validation": {
+  "status": "validated",
+  "pinMappingSource": "requires-validation",
+  "checks": {
+   "sourceGeometryValidation": {
+    "ok": true,
+    "detail": "automatic geometry validation of the source package"
+   },
+   "anchorPositions": {
+    "ok": true,
+    "detail": "every pin anchor of the GLB within 0.02 mm of the metadata position"
+   },
+   "glbContainer": {
+    "ok": true
+   },
+   "noTextures": {
+    "ok": true
+   }
+  },
+  "validatedAt": "2026-12-02T23:43:19Z",
+  "validatorVersion": "import_expansion 1.0.0"
+ },
+ "notes": {
+  "tr": [
+   "Teknik veriler (pin adları, anma değerleri, ölçüler) atıf yapılan belgelere dayanılarak derlenmiştir; üretici belgesiyle karşılaştırılarak doğrulanmamıştır."
+  ]
+ },
+ "references": [
+  {
+   "title": "STP16NF06 data sheet",
+   "publisher": "STMicroelectronics",
+   "url": null,
+   "document": null,
+   "usedFor": [
+    "pinout",
+    "ratings",
+    "package"
+   ],
+   "verification": "engineering-knowledge",
+   "accessed": "",
+   "redistributed": false
+  },
+  {
+   "title": "JEDEC TO-220AB",
+   "publisher": "JEDEC",
+   "url": null,
+   "document": "JEDEC TO-220AB",
+   "usedFor": [
+    "package"
+   ],
+   "verification": "engineering-knowledge",
+   "accessed": "",
+   "redistributed": false
+  }
+ ],
+ "provenance": {
+  "geometry": "Bu proje için üretilmiş özgün parametrik model (şablon: to220)",
+  "data": "Belirtilen üretici belgeleri ve standartlardan yapay zekâ destekli derleme",
+  "authoring": "ai_assisted",
+  "generator": "notreda_gen",
+  "sourcePackage": "notreda-labs-yeni-bilesenler-0.1.0-20261203",
+  "license": {
+   "model_3d": "Özgün geometri; üçüncü taraf CAD verisi kullanılmamıştır. Hak sahibi: proje sahibi.",
+   "metadata": "Olgusal teknik veriler; atıf yapılan belgeler yayıncılarına aittir.",
+   "generator": "GPL-3.0-or-later (Blender bpy betikleri)",
+   "trademarks": "Üretici adları ve parça numaraları yalnızca tanımlama amacıyla kullanılır."
+  },
+  "thirdPartyAssets": []
+ }
+}

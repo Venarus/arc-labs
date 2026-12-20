@@ -1,0 +1,626 @@
+{
+  "schemaVersion": "1.0.0",
+  "format": "notreda-netlist",
+  "purpose": "full",
+  "projectId": "nano_project1",
+  "projectName": "Arduino Nano Bağlantı Kartı",
+  "components": [
+    {
+      "id": "nano_cmp1",
+      "reference": "A1",
+      "value": "Arduino Nano",
+      "definitionId": "arduino_nano",
+      "category": "mcu_board",
+      "role": "part",
+      "footprintId": "arduino_nano_socket",
+      "parameters": {},
+      "pins": [
+        {
+          "pinId": "D13",
+          "name": "D13",
+          "number": "D13",
+          "electricalType": "bidirectional",
+          "netId": "nano_net6"
+        },
+        {
+          "pinId": "3V3",
+          "name": "3.3V",
+          "number": "3V3",
+          "electricalType": "power_out",
+          "netId": null
+        },
+        {
+          "pinId": "AREF",
+          "name": "AREF",
+          "number": "AREF",
+          "electricalType": "passive",
+          "netId": null
+        },
+        {
+          "pinId": "A0",
+          "name": "A0",
+          "number": "A0",
+          "electricalType": "bidirectional",
+          "netId": null
+        },
+        {
+          "pinId": "A1",
+          "name": "A1",
+          "number": "A1",
+          "electricalType": "bidirectional",
+          "netId": null
+        },
+        {
+          "pinId": "A2",
+          "name": "A2",
+          "number": "A2",
+          "electricalType": "bidirectional",
+          "netId": null
+        },
+        {
+          "pinId": "A3",
+          "name": "A3",
+          "number": "A3",
+          "electricalType": "bidirectional",
+          "netId": null
+        },
+        {
+          "pinId": "A4",
+          "name": "A4/SDA",
+          "number": "A4",
+          "electricalType": "bidirectional",
+          "netId": "nano_net2"
+        },
+        {
+          "pinId": "A5",
+          "name": "A5/SCL",
+          "number": "A5",
+          "electricalType": "bidirectional",
+          "netId": "nano_net3"
+        },
+        {
+          "pinId": "A6",
+          "name": "A6",
+          "number": "A6",
+          "electricalType": "input",
+          "netId": null
+        },
+        {
+          "pinId": "A7",
+          "name": "A7",
+          "number": "A7",
+          "electricalType": "input",
+          "netId": null
+        },
+        {
+          "pinId": "5V",
+          "name": "5V",
+          "number": "5V",
+          "electricalType": "power_out",
+          "netId": "nano_net1"
+        },
+        {
+          "pinId": "RST",
+          "name": "RST",
+          "number": "RST",
+          "electricalType": "input",
+          "netId": null
+        },
+        {
+          "pinId": "GND",
+          "name": "GND",
+          "number": "GND",
+          "electricalType": "power_in",
+          "netId": "nano_net4"
+        },
+        {
+          "pinId": "VIN",
+          "name": "VIN",
+          "number": "VIN",
+          "electricalType": "power_in",
+          "netId": "nano_net5"
+        },
+        {
+          "pinId": "D12",
+          "name": "D12",
+          "number": "D12",
+          "electricalType": "bidirectional",
+          "netId": null
+        },
+        {
+          "pinId": "D11",
+          "name": "D11~",
+          "number": "D11",
+          "electricalType": "bidirectional",
+          "netId": null
+        },
+        {
+          "pinId": "D10",
+          "name": "D10~",
+          "number": "D10",
+          "electricalType": "bidirectional",
+          "netId": null
+        },
+        {
+          "pinId": "D9",
+          "name": "D9~",
+          "number": "D9",
+          "electricalType": "bidirectional",
+          "netId": null
+        },
+        {
+          "pinId": "D8",
+          "name": "D8",
+          "number": "D8",
+          "electricalType": "bidirectional",
+          "netId": null
+        },
+        {
+          "pinId": "D7",
+          "name": "D7",
+          "number": "D7",
+          "electricalType": "bidirectional",
+          "netId": null
+        },
+        {
+          "pinId": "D6",
+          "name": "D6~",
+          "number": "D6",
+          "electricalType": "bidirectional",
+          "netId": null
+        },
+        {
+          "pinId": "D5",
+          "name": "D5~",
+          "number": "D5",
+          "electricalType": "bidirectional",
+          "netId": null
+        },
+        {
+          "pinId": "D4",
+          "name": "D4",
+          "number": "D4",
+          "electricalType": "bidirectional",
+          "netId": null
+        },
+        {
+          "pinId": "D3",
+          "name": "D3~",
+          "number": "D3",
+          "electricalType": "bidirectional",
+          "netId": null
+        },
+        {
+          "pinId": "D2",
+          "name": "D2",
+          "number": "D2",
+          "electricalType": "bidirectional",
+          "netId": "nano_net8"
+        },
+        {
+          "pinId": "D0",
+          "name": "D0/RX",
+          "number": "D0",
+          "electricalType": "bidirectional",
+          "netId": null
+        },
+        {
+          "pinId": "D1",
+          "name": "D1/TX",
+          "number": "D1",
+          "electricalType": "bidirectional",
+          "netId": null
+        }
+      ]
+    },
+    {
+      "id": "nano_cmp5",
+      "reference": "D1",
+      "value": "Durum",
+      "definitionId": "led",
+      "category": "diode",
+      "role": "part",
+      "footprintId": "led_5mm",
+      "parameters": {
+        "color": "red",
+        "forwardVoltage": 2
+      },
+      "pins": [
+        {
+          "pinId": "A",
+          "name": "A",
+          "number": "2",
+          "electricalType": "passive",
+          "netId": "nano_net7"
+        },
+        {
+          "pinId": "K",
+          "name": "K",
+          "number": "1",
+          "electricalType": "passive",
+          "netId": "nano_net4"
+        }
+      ]
+    },
+    {
+      "id": "nano_cmp3",
+      "reference": "J1",
+      "value": "7-12V GİRİŞ",
+      "definitionId": "screw_terminal_2",
+      "category": "connector",
+      "role": "part",
+      "footprintId": "screw_terminal_1x02_p5.08",
+      "parameters": {},
+      "pins": [
+        {
+          "pinId": "1",
+          "name": "1",
+          "number": "1",
+          "electricalType": "passive",
+          "netId": "nano_net5"
+        },
+        {
+          "pinId": "2",
+          "name": "2",
+          "number": "2",
+          "electricalType": "passive",
+          "netId": "nano_net4"
+        }
+      ]
+    },
+    {
+      "id": "nano_cmp2",
+      "reference": "J2",
+      "value": "I2C",
+      "definitionId": "conn_01x04",
+      "category": "connector",
+      "role": "part",
+      "footprintId": "pinheader_1x04",
+      "parameters": {},
+      "pins": [
+        {
+          "pinId": "1",
+          "name": "1",
+          "number": "1",
+          "electricalType": "passive",
+          "netId": "nano_net1"
+        },
+        {
+          "pinId": "2",
+          "name": "2",
+          "number": "2",
+          "electricalType": "passive",
+          "netId": "nano_net2"
+        },
+        {
+          "pinId": "3",
+          "name": "3",
+          "number": "3",
+          "electricalType": "passive",
+          "netId": "nano_net3"
+        },
+        {
+          "pinId": "4",
+          "name": "4",
+          "number": "4",
+          "electricalType": "passive",
+          "netId": "nano_net4"
+        }
+      ]
+    },
+    {
+      "id": "nano_cmp4",
+      "reference": "R1",
+      "value": "330",
+      "definitionId": "resistor",
+      "category": "passive",
+      "role": "part",
+      "footprintId": "r_axial_p10.16",
+      "parameters": {
+        "resistance": 330
+      },
+      "pins": [
+        {
+          "pinId": "1",
+          "name": "1",
+          "number": "1",
+          "electricalType": "passive",
+          "netId": "nano_net7"
+        },
+        {
+          "pinId": "2",
+          "name": "2",
+          "number": "2",
+          "electricalType": "passive",
+          "netId": "nano_net6"
+        }
+      ]
+    },
+    {
+      "id": "nano_cmp6",
+      "reference": "SW1",
+      "value": "BUTON",
+      "definitionId": "push_button",
+      "category": "switch",
+      "role": "part",
+      "footprintId": "tact_6x6",
+      "parameters": {},
+      "pins": [
+        {
+          "pinId": "1",
+          "name": "1",
+          "number": "1",
+          "electricalType": "passive",
+          "netId": "nano_net8"
+        },
+        {
+          "pinId": "2",
+          "name": "2",
+          "number": "2",
+          "electricalType": "passive",
+          "netId": "nano_net4"
+        }
+      ]
+    }
+  ],
+  "nets": [
+    {
+      "id": "nano_net1",
+      "name": "+5V",
+      "kind": "power",
+      "nodes": [
+        {
+          "componentId": "nano_cmp1",
+          "reference": "A1",
+          "pinId": "5V",
+          "pinNumber": "5V"
+        },
+        {
+          "componentId": "nano_cmp2",
+          "reference": "J2",
+          "pinId": "1",
+          "pinNumber": "1"
+        }
+      ]
+    },
+    {
+      "id": "nano_net4",
+      "name": "GND",
+      "kind": "ground",
+      "nodes": [
+        {
+          "componentId": "nano_cmp1",
+          "reference": "A1",
+          "pinId": "GND",
+          "pinNumber": "GND"
+        },
+        {
+          "componentId": "nano_cmp5",
+          "reference": "D1",
+          "pinId": "K",
+          "pinNumber": "1"
+        },
+        {
+          "componentId": "nano_cmp3",
+          "reference": "J1",
+          "pinId": "2",
+          "pinNumber": "2"
+        },
+        {
+          "componentId": "nano_cmp2",
+          "reference": "J2",
+          "pinId": "4",
+          "pinNumber": "4"
+        },
+        {
+          "componentId": "nano_cmp6",
+          "reference": "SW1",
+          "pinId": "2",
+          "pinNumber": "2"
+        }
+      ]
+    },
+    {
+      "id": "nano_net6",
+      "name": "N$4",
+      "kind": "signal",
+      "nodes": [
+        {
+          "componentId": "nano_cmp1",
+          "reference": "A1",
+          "pinId": "D13",
+          "pinNumber": "D13"
+        },
+        {
+          "componentId": "nano_cmp4",
+          "reference": "R1",
+          "pinId": "2",
+          "pinNumber": "2"
+        }
+      ]
+    },
+    {
+      "id": "nano_net7",
+      "name": "N$5",
+      "kind": "signal",
+      "nodes": [
+        {
+          "componentId": "nano_cmp5",
+          "reference": "D1",
+          "pinId": "A",
+          "pinNumber": "2"
+        },
+        {
+          "componentId": "nano_cmp4",
+          "reference": "R1",
+          "pinId": "1",
+          "pinNumber": "1"
+        }
+      ]
+    },
+    {
+      "id": "nano_net8",
+      "name": "N$6",
+      "kind": "signal",
+      "nodes": [
+        {
+          "componentId": "nano_cmp1",
+          "reference": "A1",
+          "pinId": "D2",
+          "pinNumber": "D2"
+        },
+        {
+          "componentId": "nano_cmp6",
+          "reference": "SW1",
+          "pinId": "1",
+          "pinNumber": "1"
+        }
+      ]
+    },
+    {
+      "id": "nano_net3",
+      "name": "SCL",
+      "kind": "signal",
+      "nodes": [
+        {
+          "componentId": "nano_cmp1",
+          "reference": "A1",
+          "pinId": "A5",
+          "pinNumber": "A5"
+        },
+        {
+          "componentId": "nano_cmp2",
+          "reference": "J2",
+          "pinId": "3",
+          "pinNumber": "3"
+        }
+      ]
+    },
+    {
+      "id": "nano_net2",
+      "name": "SDA",
+      "kind": "signal",
+      "nodes": [
+        {
+          "componentId": "nano_cmp1",
+          "reference": "A1",
+          "pinId": "A4",
+          "pinNumber": "A4"
+        },
+        {
+          "componentId": "nano_cmp2",
+          "reference": "J2",
+          "pinId": "2",
+          "pinNumber": "2"
+        }
+      ]
+    },
+    {
+      "id": "nano_net5",
+      "name": "VIN",
+      "kind": "power",
+      "nodes": [
+        {
+          "componentId": "nano_cmp1",
+          "reference": "A1",
+          "pinId": "VIN",
+          "pinNumber": "VIN"
+        },
+        {
+          "componentId": "nano_cmp3",
+          "reference": "J1",
+          "pinId": "1",
+          "pinNumber": "1"
+        }
+      ]
+    }
+  ],
+  "unconnectedPins": [
+    {
+      "componentId": "nano_cmp1",
+      "pinId": "3V3"
+    },
+    {
+      "componentId": "nano_cmp1",
+      "pinId": "AREF"
+    },
+    {
+      "componentId": "nano_cmp1",
+      "pinId": "A0"
+    },
+    {
+      "componentId": "nano_cmp1",
+      "pinId": "A1"
+    },
+    {
+      "componentId": "nano_cmp1",
+      "pinId": "A2"
+    },
+    {
+      "componentId": "nano_cmp1",
+      "pinId": "A3"
+    },
+    {
+      "componentId": "nano_cmp1",
+      "pinId": "A6"
+    },
+    {
+      "componentId": "nano_cmp1",
+      "pinId": "A7"
+    },
+    {
+      "componentId": "nano_cmp1",
+      "pinId": "RST"
+    },
+    {
+      "componentId": "nano_cmp1",
+      "pinId": "D12"
+    },
+    {
+      "componentId": "nano_cmp1",
+      "pinId": "D11"
+    },
+    {
+      "componentId": "nano_cmp1",
+      "pinId": "D10"
+    },
+    {
+      "componentId": "nano_cmp1",
+      "pinId": "D9"
+    },
+    {
+      "componentId": "nano_cmp1",
+      "pinId": "D8"
+    },
+    {
+      "componentId": "nano_cmp1",
+      "pinId": "D7"
+    },
+    {
+      "componentId": "nano_cmp1",
+      "pinId": "D6"
+    },
+    {
+      "componentId": "nano_cmp1",
+      "pinId": "D5"
+    },
+    {
+      "componentId": "nano_cmp1",
+      "pinId": "D4"
+    },
+    {
+      "componentId": "nano_cmp1",
+      "pinId": "D3"
+    },
+    {
+      "componentId": "nano_cmp1",
+      "pinId": "D0"
+    },
+    {
+      "componentId": "nano_cmp1",
+      "pinId": "D1"
+    }
+  ],
+  "groundNetId": "nano_net4",
+  "excluded": []
+}

@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "simulation-result.schema.json",
+  "title": "SimulationResult accepted by the 3D engine (local assumption of PC 2)",
+  "description": "Input of Engine3D.applySimulationResult(). Only the fields the 3D engine displays are described; the simulation module may define more.",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "requestId",
+    "status"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "type": "string",
+      "pattern": "^1\\.0\\.\\d+$"
+    },
+    "requestId": {
+      "type": "string"
+    },
+    "status": {
+      "enum": [
+        "ok",
+        "error"
+      ]
+    },
+    "time": {
+      "type": "number"
+    },
+    "componentStates": {
+      "type": "object",
+      "additionalProperties": {
+        "$ref": "common.schema.json#/$defs/componentVisualState"
+      }
+    },
+    "warnings": {
+      "type": "array",
+      "items": {
+        "$ref": "common.schema.json#/$defs/simulationWarning"
+      }
+    },
+    "measurements": {
+      "type": "array",
+      "items": {
+        "$ref": "common.schema.json#/$defs/simulationMeasurement"
+      }
+    }
+  },
+  "additionalProperties": true
+}

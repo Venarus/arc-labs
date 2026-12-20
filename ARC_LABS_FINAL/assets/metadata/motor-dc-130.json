@@ -1,0 +1,506 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "motor-dc-130",
+ "typeNumber": 76,
+ "category": "output",
+ "names": {
+  "tr": "DC Motor (130 Tipi)",
+  "en": "DC Motor (130 Size)"
+ },
+ "description": {
+  "tr": "Hobi ve eğitim devrelerinde kullanılan fırçalı küçük DC motor. Gövde kesiti 20,1 × 15,1 mm, gövde boyu 25 mm, mil çapı 2,0 mm."
+ },
+ "keywords": [
+  "motor",
+  "dc motor",
+  "fırçalı",
+  "130"
+ ],
+ "referenceDesignatorPrefix": "M",
+ "variant": {
+  "manufacturer": "Mabuchi Motor",
+  "partNumber": "FA-130RA-2270",
+  "package": "130 gövde, lehim kulaklı"
+ },
+ "mounting": {
+  "type": "free",
+  "breadboardCompatible": false,
+  "pinPitchMm": null,
+  "rowSpacingMm": null,
+  "placement": {
+   "hosts": [
+    "workbench"
+   ],
+   "snap": "free",
+   "rotationStepDeg": 0,
+   "straddlesCentreChannel": false,
+   "notesTr": "Lehim kulaklarına kablo veya krokodil ile bağlanır; kutup yönü dönüş yönünü belirler."
+  }
+ },
+ "physical": {
+  "units": "mm",
+  "frame": "right-handed, +Y up, seating plane Y = 0",
+  "boundingBox": {
+   "min": [
+    -18.1,
+    0.0,
+    -10.05
+   ],
+   "max": [
+    21.9,
+    15.1,
+    10.05
+   ]
+  },
+  "size": {
+   "x": 40.0,
+   "y": 15.1,
+   "z": 20.1
+  },
+  "nominalBody": {
+   "width": 20.1,
+   "height": 15.1,
+   "length": 25.0,
+   "shaftDiameter": 2.0
+  },
+  "dimensionSource": "manufacturer-datasheet",
+  "dimensionVerification": "web-crosscheck"
+ },
+ "pins": [
+  {
+   "id": "pos",
+   "number": "+",
+   "name": "M+",
+   "electricalType": "passive",
+   "displayName": {
+    "tr": "Motor ucu (+)",
+    "en": "Motor terminal (+)"
+   },
+   "polarity": "positive",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "CP__pos__main",
+     "position": [
+      -16.9,
+      7.55,
+      6.6
+     ],
+     "direction": [
+      -1.0,
+      0.0,
+      0.0
+     ],
+     "connector": "solder-lug",
+     "contact": {
+      "shape": "flat",
+      "sizeMm": [
+       2.8,
+       0.4
+      ],
+      "lengthMm": 3.5
+     }
+    }
+   ]
+  },
+  {
+   "id": "neg",
+   "number": "-",
+   "name": "M-",
+   "electricalType": "passive",
+   "displayName": {
+    "tr": "Motor ucu (−)",
+    "en": "Motor terminal (−)"
+   },
+   "polarity": "negative",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "CP__neg__main",
+     "position": [
+      -16.9,
+      7.55,
+      -6.6
+     ],
+     "direction": [
+      -1.0,
+      0.0,
+      0.0
+     ],
+     "connector": "solder-lug",
+     "contact": {
+      "shape": "flat",
+      "sizeMm": [
+       2.8,
+       0.4
+      ],
+      "lengthMm": 3.5
+     }
+    }
+   ]
+  }
+ ],
+ "internalConnections": [],
+ "electrical": {
+  "parameters": [
+   {
+    "id": "supplyVoltage",
+    "name": {
+     "tr": "Uygulanan gerilim",
+     "en": "Applied voltage"
+    },
+    "unit": "V",
+    "unitSymbol": "V",
+    "valueType": "number",
+    "default": 3.0,
+    "min": 0.0,
+    "max": 3.0,
+    "options": null,
+    "kind": "configurable",
+    "source": "generic-default",
+    "editable": true,
+    "noteTr": null
+   },
+   {
+    "id": "ratedVoltageMin",
+    "name": {
+     "tr": "Çalışma gerilimi (en az)",
+     "en": "Operating voltage (minimum)"
+    },
+    "unit": "V",
+    "unitSymbol": "V",
+    "valueType": "number",
+    "default": 1.5,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "rating",
+    "source": "manufacturer-spec",
+    "editable": false,
+    "noteTr": null
+   },
+   {
+    "id": "ratedVoltageMax",
+    "name": {
+     "tr": "Çalışma gerilimi (en çok)",
+     "en": "Operating voltage (maximum)"
+    },
+    "unit": "V",
+    "unitSymbol": "V",
+    "valueType": "number",
+    "default": 3.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "rating",
+    "source": "manufacturer-spec",
+    "editable": false,
+    "noteTr": null
+   },
+   {
+    "id": "windingResistance",
+    "name": {
+     "tr": "Sargı direnci (model)",
+     "en": "Winding resistance (model)"
+    },
+    "unit": "ohm",
+    "unitSymbol": "Ω",
+    "valueType": "number",
+    "default": 0.68,
+    "min": 0.1,
+    "max": 10.0,
+    "options": null,
+    "kind": "configurable",
+    "source": "generic-default",
+    "editable": true,
+    "noteTr": "Veri sayfasındaki kilitli rotor noktasından: 1,5 V / 2,20 A."
+   },
+   {
+    "id": "loadTorque",
+    "name": {
+     "tr": "Mil yükü (tork)",
+     "en": "Shaft load (torque)"
+    },
+    "unit": "N.m",
+    "unitSymbol": "N·m",
+    "valueType": "number",
+    "default": 0.0,
+    "min": 0.0,
+    "max": 0.01,
+    "options": null,
+    "kind": "configurable",
+    "source": "generic-default",
+    "editable": true,
+    "noteTr": "Mile uygulanan sabit frenleme torku. 1,5 V'ta en yüksek verim 0,59 mN·m'de, kilitlenme 2,55 mN·m'dedir."
+   },
+   {
+    "id": "noLoadSpeed",
+    "name": {
+     "tr": "Boşta devir (1,5 V)",
+     "en": "No-load speed (1.5 V)"
+    },
+    "unit": "rpm",
+    "unitSymbol": "rpm",
+    "valueType": "number",
+    "default": 9100.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "manufacturer-spec",
+    "editable": false,
+    "noteTr": null
+   },
+   {
+    "id": "noLoadCurrent",
+    "name": {
+     "tr": "Boşta akım (1,5 V)",
+     "en": "No-load current (1.5 V)"
+    },
+    "unit": "A",
+    "unitSymbol": "A",
+    "valueType": "number",
+    "default": 0.2,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "manufacturer-spec",
+    "editable": false,
+    "noteTr": null
+   },
+   {
+    "id": "stallCurrent",
+    "name": {
+     "tr": "Kilitli rotor akımı (1,5 V)",
+     "en": "Stall current (1.5 V)"
+    },
+    "unit": "A",
+    "unitSymbol": "A",
+    "valueType": "number",
+    "default": 2.2,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "manufacturer-spec",
+    "editable": false,
+    "noteTr": null
+   },
+   {
+    "id": "stallTorque",
+    "name": {
+     "tr": "Kilitli rotor torku (1,5 V)",
+     "en": "Stall torque (1.5 V)"
+    },
+    "unit": "N.m",
+    "unitSymbol": "N·m",
+    "valueType": "number",
+    "default": 0.00255,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "manufacturer-spec",
+    "editable": false,
+    "noteTr": null
+   }
+  ],
+  "simulation": {
+   "modelRef": "notreda.sim.motor-dc-brushed",
+   "deviceHint": null,
+   "status": "reference-only"
+  }
+ },
+ "schematic": {
+  "symbolRef": "notreda.sym.motor-dc",
+  "status": "reference-only"
+ },
+ "pcb": {
+  "footprintRef": null,
+  "kicadEquivalent": null,
+  "packageName": "130 gövde, lehim kulaklı",
+  "footprintVerified": false,
+  "status": "not-applicable"
+ },
+ "assets": {
+  "model": "assets/models/motor-dc-130.glb",
+  "thumbnail": "assets/thumbnails/motor-dc-130.png",
+  "metadata": "assets/metadata/motor-dc-130.json",
+  "blendSource": "blender/source/motor-dc-130.blend"
+ },
+ "materials": [
+  "NL_ink_red",
+  "NL_metal_brass",
+  "NL_metal_steel",
+  "NL_plastic_white"
+ ],
+ "dynamicMaterials": [],
+ "interactiveParts": [
+  {
+   "node": "PART__shaft",
+   "kind": "rotary-continuous",
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "pivot": [
+    14.2,
+    7.55,
+    0.0
+   ],
+   "limits": [
+    0.0,
+    360.0
+   ],
+   "parameter": "angularVelocity",
+   "noteTr": "Mil sürekli döner; yön uygulanan gerilimin kutbuna bağlıdır."
+  }
+ ],
+ "attachPoints": [
+  {
+   "id": "shaft_tip",
+   "node": "ATTACH__shaft_tip",
+   "kind": "shaft-output",
+   "position": [
+    21.9,
+    7.55,
+    0.0
+   ],
+   "direction": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "parentNode": "PART__shaft"
+  }
+ ],
+ "extensions": {},
+ "modelStats": {
+  "triangles": 416,
+  "vertices": 430,
+  "meshes": 2,
+  "nodes": 6,
+  "instancedNodes": 0,
+  "materials": 4,
+  "textures": 0,
+  "glbBytes": 18608,
+  "generationSeconds": 0.237,
+  "exportSeconds": 0.0845,
+  "thumbnailSeconds": 2.1431,
+  "usesGpuInstancing": false,
+  "glbVertices": 462,
+  "glbDrawCalls": 5,
+  "worstAnchorDistanceMm": 0.2
+ },
+ "capabilities": {
+  "visualModel": "available",
+  "physicalMetadata": "validated",
+  "electricalPins": "validated",
+  "simulationModel": "reference-only",
+  "schematicSymbol": "reference-only",
+  "pcbFootprint": "not-applicable"
+ },
+ "validation": {
+  "status": "validated",
+  "pinMappingSource": "by-construction",
+  "checks": {
+   "requiredFields": {
+    "ok": true
+   },
+   "schemaVersion": {
+    "ok": true
+   },
+   "assetPathsPortable": {
+    "ok": true
+   },
+   "assetFilesExist": {
+    "ok": true
+   },
+   "thumbnail": {
+    "ok": true
+   },
+   "thumbnailMetadataFree": {
+    "ok": true
+   },
+   "blendSource": {
+    "ok": true
+   },
+   "pinDefinitions": {
+    "ok": true
+   },
+   "internalConnections": {
+    "ok": true
+   },
+   "electricalParameters": {
+    "ok": true
+   },
+   "materialsKnown": {
+    "ok": true
+   },
+   "glbContainer": {
+    "ok": true
+   },
+   "rootNode": {
+    "ok": true,
+    "detail": "scene roots: ['NL_ROOT__motor-dc-130']"
+   },
+   "noTextures": {
+    "ok": true
+   },
+   "materialsMatch": {
+    "ok": true
+   },
+   "triangleCount": {
+    "ok": true
+   },
+   "unitScaleMetres": {
+    "ok": true,
+    "detail": "largest dimension 40.000 mm"
+   },
+   "boundingBox": {
+    "ok": true
+   },
+   "anchorPositions": {
+    "ok": true
+   },
+   "interactiveAndAttachNodes": {
+    "ok": true
+   },
+   "anchorGeometry": {
+    "ok": true
+   }
+  },
+  "validatedAt": "2026-12-10T06:24:15Z",
+  "validatorVersion": "1.0.0"
+ },
+ "notes": {
+  "tr": []
+ },
+ "references": [
+  {
+   "title": "FA-130RA-2270 product data (carbon-brush motor)",
+   "publisher": "Mabuchi Motor",
+   "url": "https://product.mabuchi-motor.com/detail.html?id=9",
+   "document": null,
+   "usedFor": [
+    "dimensions",
+    "ratings",
+    "characteristics"
+   ],
+   "verification": "web-crosscheck",
+   "accessed": "2026-12-12",
+   "redistributed": false
+  }
+ ],
+ "provenance": {
+  "geometry": "original-procedural",
+  "generator": "nlgen 1.0.0",
+  "template": "electromech.dc_motor",
+  "blenderVersion": "5.3.0",
+  "generatedAt": "2026-12-02T13:15:16Z",
+  "thirdPartyAssets": [],
+  "license": "unassigned - pending NOTREDA Labs licensing decision"
+ }
+}

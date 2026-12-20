@@ -1,0 +1,191 @@
+{
+  "schemaVersion": "1.0.0",
+  "format": "notreda-netlist",
+  "purpose": "full",
+  "projectId": "div_project1",
+  "projectName": "Gerilim Bölücü",
+  "components": [
+    {
+      "id": "div_cmp1",
+      "reference": "J1",
+      "value": "GİRİŞ",
+      "definitionId": "conn_01x02",
+      "category": "connector",
+      "role": "part",
+      "footprintId": "pinheader_1x02",
+      "parameters": {},
+      "pins": [
+        {
+          "pinId": "1",
+          "name": "1",
+          "number": "1",
+          "electricalType": "passive",
+          "netId": "div_net1"
+        },
+        {
+          "pinId": "2",
+          "name": "2",
+          "number": "2",
+          "electricalType": "passive",
+          "netId": "div_net3"
+        }
+      ]
+    },
+    {
+      "id": "div_cmp4",
+      "reference": "J2",
+      "value": "ÇIKIŞ",
+      "definitionId": "conn_01x02",
+      "category": "connector",
+      "role": "part",
+      "footprintId": "pinheader_1x02",
+      "parameters": {},
+      "pins": [
+        {
+          "pinId": "1",
+          "name": "1",
+          "number": "1",
+          "electricalType": "passive",
+          "netId": "div_net2"
+        },
+        {
+          "pinId": "2",
+          "name": "2",
+          "number": "2",
+          "electricalType": "passive",
+          "netId": "div_net3"
+        }
+      ]
+    },
+    {
+      "id": "div_cmp2",
+      "reference": "R1",
+      "value": "10k",
+      "definitionId": "resistor",
+      "category": "passive",
+      "role": "part",
+      "footprintId": "r_axial_p10.16",
+      "parameters": {
+        "resistance": 10000
+      },
+      "pins": [
+        {
+          "pinId": "1",
+          "name": "1",
+          "number": "1",
+          "electricalType": "passive",
+          "netId": "div_net1"
+        },
+        {
+          "pinId": "2",
+          "name": "2",
+          "number": "2",
+          "electricalType": "passive",
+          "netId": "div_net2"
+        }
+      ]
+    },
+    {
+      "id": "div_cmp3",
+      "reference": "R2",
+      "value": "10k",
+      "definitionId": "resistor",
+      "category": "passive",
+      "role": "part",
+      "footprintId": "r_axial_p10.16",
+      "parameters": {
+        "resistance": 10000
+      },
+      "pins": [
+        {
+          "pinId": "1",
+          "name": "1",
+          "number": "1",
+          "electricalType": "passive",
+          "netId": "div_net2"
+        },
+        {
+          "pinId": "2",
+          "name": "2",
+          "number": "2",
+          "electricalType": "passive",
+          "netId": "div_net3"
+        }
+      ]
+    }
+  ],
+  "nets": [
+    {
+      "id": "div_net3",
+      "name": "GND",
+      "kind": "ground",
+      "nodes": [
+        {
+          "componentId": "div_cmp1",
+          "reference": "J1",
+          "pinId": "2",
+          "pinNumber": "2"
+        },
+        {
+          "componentId": "div_cmp4",
+          "reference": "J2",
+          "pinId": "2",
+          "pinNumber": "2"
+        },
+        {
+          "componentId": "div_cmp3",
+          "reference": "R2",
+          "pinId": "2",
+          "pinNumber": "2"
+        }
+      ]
+    },
+    {
+      "id": "div_net1",
+      "name": "VIN",
+      "kind": "power",
+      "nodes": [
+        {
+          "componentId": "div_cmp1",
+          "reference": "J1",
+          "pinId": "1",
+          "pinNumber": "1"
+        },
+        {
+          "componentId": "div_cmp2",
+          "reference": "R1",
+          "pinId": "1",
+          "pinNumber": "1"
+        }
+      ]
+    },
+    {
+      "id": "div_net2",
+      "name": "VOUT",
+      "kind": "signal",
+      "nodes": [
+        {
+          "componentId": "div_cmp4",
+          "reference": "J2",
+          "pinId": "1",
+          "pinNumber": "1"
+        },
+        {
+          "componentId": "div_cmp2",
+          "reference": "R1",
+          "pinId": "2",
+          "pinNumber": "2"
+        },
+        {
+          "componentId": "div_cmp3",
+          "reference": "R2",
+          "pinId": "1",
+          "pinNumber": "1"
+        }
+      ]
+    }
+  ],
+  "unconnectedPins": [],
+  "groundNetId": "div_net3",
+  "excluded": []
+}

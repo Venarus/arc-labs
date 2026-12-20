@@ -1,0 +1,391 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "ntc.dsc.bta41-600b.to-3p",
+ "typeNumber": 1920,
+ "category": "discrete",
+ "classification": {
+  "contractCategory": "transistors",
+  "group": {
+   "id": "triacs",
+   "names": {
+    "tr": "Triyaklar",
+    "en": "TRIACs"
+   }
+  }
+ },
+ "names": {
+  "tr": "BTA41-600B triyak (40 A, 600 V), yalıtımlı TOP3 kılıf",
+  "en": "BTA41-600B triac (40 A, 600 V), insulated TOP3 package"
+ },
+ "description": {
+  "tr": "BTA41-600B triyak (40 A, 600 V), yalıtımlı TOP3 kılıf. Kılıf/yapı: 3 bacaklı TO-3P yüksek güç kılıfı. Başlıca değerler: RMS iletim akımı IT(RMS) 40 A; Tekrarlı tepe kapama gerilimi VDRM 600 V; Geçit tetikleme akımı IGT 50 mA.",
+  "en": "BTA41-600B triac (40 A, 600 V), insulated TOP3 package. Package: TO-3P. Key values: RMS on-state current 40 A; Repetitive peak off-state voltage 600 V; Gate trigger current 50 mA."
+ },
+ "keywords": [
+  "bta41-600b",
+  "to-3p",
+  "stmicroelectronics",
+  "triac",
+  "triyaklar"
+ ],
+ "referenceDesignatorPrefix": "Q",
+ "variant": {
+  "package": "TO-3P",
+  "manufacturer": "STMicroelectronics",
+  "partNumber": "BTA41-600B"
+ },
+ "mounting": {
+  "type": "tht",
+  "breadboardCompatible": false,
+  "pinPitchMm": 5.45,
+  "rowSpacingMm": null,
+  "placement": {
+   "hosts": [
+    "pcb"
+   ],
+   "snap": "none",
+   "rotationStepDeg": 90,
+   "straddlesCentreChannel": false,
+   "insertion": "downward-plugs",
+   "notesTr": null
+  }
+ },
+ "physical": {
+  "units": "mm",
+  "frame": "right-handed, +Y up, seating plane Y = 0",
+  "boundingBox": {
+   "min": [
+    -7.8,
+    -3.0,
+    -2.42
+   ],
+   "max": [
+    7.8,
+    23.9,
+    2.42
+   ]
+  },
+  "size": {
+   "x": 15.6,
+   "y": 26.9,
+   "z": 4.84
+  },
+  "nominalBody": {
+   "length": 15.6,
+   "width": 4.8,
+   "height": 19.9
+  },
+  "dimensionSource": "nominal değerler; kaynak: EIAJ SC-65 (TO-3P)",
+  "dimensionVerification": "nominal-generic"
+ },
+ "pins": [
+  {
+   "id": "p1",
+   "number": "1",
+   "name": "MT1",
+   "displayName": {
+    "tr": "MT1",
+    "en": "MT1"
+   },
+   "electricalType": "passive",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_000_1",
+     "position": [
+      -5.45,
+      0.0,
+      0.0
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "tht-lead",
+     "contact": {
+      "shape": "flat",
+      "sizeMm": [
+       1.0,
+       0.6
+      ],
+      "lengthMm": 3.0
+     },
+     "anchorOffsetMm": [
+      0.0,
+      3.0,
+      0.0
+     ]
+    }
+   ],
+   "noteTr": "Ana uç 1"
+  },
+  {
+   "id": "p2",
+   "number": "2",
+   "name": "MT2",
+   "displayName": {
+    "tr": "MT2",
+    "en": "MT2"
+   },
+   "electricalType": "passive",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_001_2",
+     "position": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "tht-lead",
+     "contact": {
+      "shape": "flat",
+      "sizeMm": [
+       1.0,
+       0.6
+      ],
+      "lengthMm": 3.0
+     },
+     "anchorOffsetMm": [
+      0.0,
+      3.0,
+      0.0
+     ]
+    }
+   ],
+   "noteTr": "Ana uç 2"
+  },
+  {
+   "id": "p3",
+   "number": "3",
+   "name": "G",
+   "displayName": {
+    "tr": "G",
+    "en": "G"
+   },
+   "electricalType": "passive",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_002_3",
+     "position": [
+      5.45,
+      0.0,
+      0.0
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "tht-lead",
+     "contact": {
+      "shape": "flat",
+      "sizeMm": [
+       1.0,
+       0.6
+      ],
+      "lengthMm": 3.0
+     },
+     "anchorOffsetMm": [
+      0.0,
+      3.0,
+      0.0
+     ]
+    }
+   ],
+   "noteTr": "Geçit"
+  }
+ ],
+ "internalConnections": [],
+ "electrical": {
+  "parameters": [
+   {
+    "id": "it_rms",
+    "name": {
+     "tr": "RMS iletim akımı IT(RMS)",
+     "en": "RMS on-state current"
+    },
+    "unit": "A",
+    "unitSymbol": "A",
+    "valueType": "number",
+    "default": 40.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": null
+   },
+   {
+    "id": "vdrm",
+    "name": {
+     "tr": "Tekrarlı tepe kapama gerilimi VDRM",
+     "en": "Repetitive peak off-state voltage"
+    },
+    "unit": "V",
+    "unitSymbol": "V",
+    "valueType": "number",
+    "default": 600.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": null
+   },
+   {
+    "id": "igt",
+    "name": {
+     "tr": "Geçit tetikleme akımı IGT",
+     "en": "Gate trigger current"
+    },
+    "unit": "A",
+    "unitSymbol": "A",
+    "valueType": "number",
+    "default": 0.05,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "rating",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": null
+   }
+  ],
+  "simulation": {
+   "modelRef": null,
+   "deviceHint": "triac",
+   "status": "not-available"
+  }
+ },
+ "schematic": {
+  "symbolRef": null,
+  "status": "generated-block"
+ },
+ "pcb": {
+  "footprintRef": "ntc.fp.to-3p.70b62009",
+  "kicadEquivalent": null,
+  "packageName": "TO-3P",
+  "footprintVerified": false,
+  "status": "available"
+ },
+ "assets": {
+  "model": "models/ntc.dsc.bta41-600b.to-3p.glb",
+  "thumbnail": "thumbnails/ntc.dsc.bta41-600b.to-3p.webp",
+  "metadata": "metadata/ntc.dsc.bta41-600b.to-3p.json",
+  "blendSource": ""
+ },
+ "materials": [
+  "pin_tin",
+  "epoxy_black",
+  "hole_dark",
+  "marking"
+ ],
+ "dynamicMaterials": [],
+ "interactiveParts": [],
+ "attachPoints": [],
+ "extensions": {
+  "source": {
+   "package": "notreda-labs-yeni-bilesenler-0.1.0-20261203",
+   "libraryVersion": "0.1.0",
+   "category": "discrete",
+   "subcategory": "triac",
+   "family": "BTA41-600B",
+   "geometryId": "ga48721299b0ca4c7",
+   "template": "to220",
+   "technicalVerification": "pending_review"
+  },
+  "marking": [
+   "BTA41-600B"
+  ]
+ },
+ "modelStats": {
+  "triangles": 269,
+  "vertices": 371,
+  "meshes": 1,
+  "nodes": 4,
+  "instancedNodes": 0,
+  "materials": 4,
+  "textures": 0,
+  "glbBytes": 14804,
+  "generationSeconds": 0,
+  "exportSeconds": 0,
+  "thumbnailSeconds": 0,
+  "usesGpuInstancing": false,
+  "glbDrawCalls": 4
+ },
+ "capabilities": {
+  "visualModel": "available",
+  "physicalMetadata": "validated",
+  "electricalPins": "requires-validation",
+  "simulationModel": "not-applicable",
+  "schematicSymbol": "not-available",
+  "pcbFootprint": "available"
+ },
+ "validation": {
+  "status": "validated",
+  "pinMappingSource": "requires-validation",
+  "checks": {
+   "sourceGeometryValidation": {
+    "ok": true,
+    "detail": "automatic geometry validation of the source package"
+   },
+   "anchorPositions": {
+    "ok": true,
+    "detail": "every pin anchor of the GLB within 0.02 mm of the metadata position"
+   },
+   "glbContainer": {
+    "ok": true
+   },
+   "noTextures": {
+    "ok": true
+   }
+  },
+  "validatedAt": "2026-12-02T23:42:55Z",
+  "validatorVersion": "import_expansion 1.0.0"
+ },
+ "notes": {
+  "tr": [
+   "Teknik veriler (pin adları, anma değerleri, ölçüler) atıf yapılan belgelere dayanılarak derlenmiştir; üretici belgesiyle karşılaştırılarak doğrulanmamıştır."
+  ]
+ },
+ "references": [
+  {
+   "title": "BTA41 datasheet",
+   "publisher": "STMicroelectronics",
+   "url": "https://www.st.com/resource/en/datasheet/bta41.pdf",
+   "document": null,
+   "usedFor": [
+    "pinout",
+    "ratings",
+    "package"
+   ],
+   "verification": "engineering-knowledge",
+   "accessed": "2026-12-02",
+   "redistributed": false
+  }
+ ],
+ "provenance": {
+  "geometry": "Bu proje için üretilmiş özgün parametrik model (şablon: to220)",
+  "data": "Belirtilen üretici belgeleri ve standartlardan yapay zekâ destekli derleme",
+  "authoring": "ai_assisted",
+  "generator": "notreda_gen",
+  "sourcePackage": "notreda-labs-yeni-bilesenler-0.1.0-20261203",
+  "license": {
+   "model_3d": "Özgün geometri; üçüncü taraf CAD verisi kullanılmamıştır. Hak sahibi: proje sahibi.",
+   "metadata": "Olgusal teknik veriler; atıf yapılan belgeler yayıncılarına aittir.",
+   "generator": "GPL-3.0-or-later (Blender bpy betikleri)",
+   "trademarks": "Üretici adları ve parça numaraları yalnızca tanımlama amacıyla kullanılır."
+  },
+  "thirdPartyAssets": []
+ }
+}

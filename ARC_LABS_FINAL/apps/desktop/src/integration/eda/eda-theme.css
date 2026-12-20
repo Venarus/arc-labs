@@ -1,0 +1,135 @@
+/*
+ * The schematic and PCB workspaces inside Arc Labs.
+ *
+ * Loaded inside the shadow root of the workspaces, after the stylesheet of
+ * @notreda/pcb-schematic: it gives the workspaces the surfaces, type and accent of the
+ * application (styles/tokens.css) and styles the few elements the application adds around them.
+ */
+:where(.nl-theme, .nl-workspace, .nl-panel, .nl-stage, .nl-viewer3d, .nl-toolbar) {
+  --nl-bg: #0b0b0c;
+  --nl-surface: #111113;
+  --nl-surface-2: #17171a;
+  --nl-surface-3: #1f1f23;
+  --nl-border: #2a2a2f;
+  --nl-border-strong: #3b3b42;
+  --nl-text: #f3f3f4;
+  --nl-text-muted: #8c8e95;
+  --nl-accent: #c79a6b;
+  --nl-accent-soft: rgba(199, 154, 107, 0.13);
+  --nl-ok: #63aa80;
+  --nl-warn: #d1a548;
+  --nl-error: #d9695f;
+  --nl-radius: 4px;
+  --nl-font: 'Inter Variable', 'Segoe UI Variable Text', 'Segoe UI', system-ui, sans-serif;
+  --nl-mono: 'JetBrains Mono Variable', 'Cascadia Mono', Consolas, monospace;
+  font-size: 12px;
+}
+
+.nl-eda-root {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  background: var(--nl-bg);
+  color: var(--nl-text);
+  font-family: var(--nl-font);
+}
+
+.nl-eda-tabs {
+  display: flex;
+  flex: none;
+  gap: 2px;
+  padding: 0 8px;
+  border-bottom: 1px solid var(--nl-border);
+  background: var(--nl-surface);
+}
+
+.nl-eda-tabs > button {
+  height: 30px;
+  padding: 0 12px;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: none;
+  color: var(--nl-text-muted);
+  font: inherit;
+  cursor: pointer;
+}
+
+.nl-eda-tabs > button:hover {
+  color: var(--nl-text);
+}
+
+.nl-eda-tabs > button[aria-selected='true'] {
+  border-bottom-color: var(--nl-accent);
+  color: var(--nl-text);
+}
+
+.nl-eda-tabs > button:focus-visible {
+  outline: 1px solid var(--nl-accent);
+  outline-offset: -2px;
+}
+
+.nl-eda-notice {
+  display: flex;
+  flex: none;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  padding: 5px 12px;
+  border-bottom: 1px solid var(--nl-border);
+  background: var(--nl-surface-2);
+  color: var(--nl-text-muted);
+  font-size: 11px;
+  line-height: 1.45;
+}
+
+.nl-eda-notice[data-tone='warn'] {
+  color: var(--nl-warn);
+}
+
+/* A notice with something to do: the text and one button. */
+.nl-eda-notice[data-tone='action'] {
+  align-items: center;
+  justify-content: space-between;
+  color: var(--nl-text);
+  border-left: 2px solid var(--nl-accent);
+}
+
+.nl-eda-notice > button {
+  flex: none;
+  height: 24px;
+  padding: 0 12px;
+  border: 1px solid var(--nl-accent);
+  border-radius: var(--nl-radius);
+  background: var(--nl-accent-soft);
+  color: var(--nl-text);
+  font: inherit;
+  font-weight: 550;
+  cursor: pointer;
+}
+
+.nl-eda-notice > button:hover {
+  background: rgba(199, 154, 107, 0.24);
+}
+
+.nl-eda-notice > button:focus-visible {
+  outline: 1px solid var(--nl-accent);
+  outline-offset: 1px;
+}
+
+.nl-eda-body {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+.nl-eda-body > .nl-workspace {
+  position: absolute;
+  inset: 0;
+}
+
+/* Lists and inputs of the workspaces on the application's surfaces. */
+.nl-input,
+.nl-button {
+  font-family: var(--nl-font);
+}

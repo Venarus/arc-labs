@@ -1,0 +1,375 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "inductor-radial",
+ "typeNumber": 13,
+ "category": "passive",
+ "names": {
+  "tr": "Radyal Bobin (Tambur Çekirdek)",
+  "en": "Radial Inductor (Drum Core)"
+ },
+ "description": {
+  "tr": "Ferrit tambur çekirdekli, siyah makaronlu radyal güç bobini. Çap yaklaşık 9 mm, bacak aralığı 5 mm."
+ },
+ "keywords": [
+  "bobin",
+  "endüktör",
+  "inductor",
+  "radyal",
+  "ferrit"
+ ],
+ "referenceDesignatorPrefix": "L",
+ "variant": {
+  "manufacturer": "Bourns",
+  "partNumber": "RLB0914 serisi",
+  "package": "L Radial D9.0mm P5.00mm"
+ },
+ "mounting": {
+  "type": "tht",
+  "breadboardCompatible": true,
+  "pinPitchMm": 5.0,
+  "rowSpacingMm": null,
+  "placement": {
+   "hosts": [
+    "breadboard",
+    "pcb"
+   ],
+   "snap": "breadboard-grid",
+   "rotationStepDeg": 90,
+   "straddlesCentreChannel": false,
+   "notesTr": "Bacaklar 2,54 mm ızgaraya oturur; breadboard'da iki ucu farklı şeritlere gelmelidir."
+  }
+ },
+ "physical": {
+  "units": "mm",
+  "frame": "right-handed, +Y up, seating plane Y = 0",
+  "boundingBox": {
+   "min": [
+    -4.5,
+    -5.0,
+    -4.5
+   ],
+   "max": [
+    4.5,
+    12.82,
+    4.5
+   ]
+  },
+  "size": {
+   "x": 9.0,
+   "y": 17.82,
+   "z": 9.0
+  },
+  "nominalBody": {
+   "diameter": 9.0,
+   "height": 12.5,
+   "leadPitch": 5.0
+  },
+  "dimensionSource": "manufacturer-datasheet",
+  "dimensionVerification": "engineering-knowledge"
+ },
+ "pins": [
+  {
+   "id": "1",
+   "number": "1",
+   "name": "1",
+   "electricalType": "passive",
+   "displayName": {
+    "tr": "Uç 1",
+    "en": "Terminal 1"
+   },
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "CP__1__main",
+     "position": [
+      -2.5,
+      0.0,
+      0.0
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "tht-lead",
+     "contact": {
+      "shape": "round",
+      "sizeMm": [
+       0.65
+      ],
+      "lengthMm": 5.0
+     }
+    }
+   ]
+  },
+  {
+   "id": "2",
+   "number": "2",
+   "name": "2",
+   "electricalType": "passive",
+   "displayName": {
+    "tr": "Uç 2",
+    "en": "Terminal 2"
+   },
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "CP__2__main",
+     "position": [
+      2.5,
+      0.0,
+      0.0
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "tht-lead",
+     "contact": {
+      "shape": "round",
+      "sizeMm": [
+       0.65
+      ],
+      "lengthMm": 5.0
+     }
+    }
+   ]
+  }
+ ],
+ "internalConnections": [],
+ "electrical": {
+  "parameters": [
+   {
+    "id": "inductance",
+    "name": {
+     "tr": "Endüktans",
+     "en": "Inductance"
+    },
+    "unit": "H",
+    "unitSymbol": "H",
+    "valueType": "number",
+    "default": 0.001,
+    "min": 1e-09,
+    "max": 1.0,
+    "options": null,
+    "kind": "configurable",
+    "source": "generic-default",
+    "editable": true,
+    "noteTr": null
+   },
+   {
+    "id": "tolerance",
+    "name": {
+     "tr": "Tolerans",
+     "en": "Tolerance"
+    },
+    "unit": "percent",
+    "unitSymbol": "%",
+    "valueType": "number",
+    "default": 10.0,
+    "min": 0.05,
+    "max": 20.0,
+    "options": null,
+    "kind": "configurable",
+    "source": "generic-default",
+    "editable": true,
+    "noteTr": null
+   },
+   {
+    "id": "dcResistance",
+    "name": {
+     "tr": "DC direnci (model)",
+     "en": "DC resistance (model)"
+    },
+    "unit": "ohm",
+    "unitSymbol": "Ω",
+    "valueType": "number",
+    "default": 2.0,
+    "min": 0.0,
+    "max": 500.0,
+    "options": null,
+    "kind": "configurable",
+    "source": "generic-default",
+    "editable": true,
+    "noteTr": null
+   },
+   {
+    "id": "ratedCurrent",
+    "name": {
+     "tr": "Anma akımı",
+     "en": "Rated current"
+    },
+    "unit": "A",
+    "unitSymbol": "A",
+    "valueType": "number",
+    "default": 0.3,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "rating",
+    "source": "generic-default",
+    "editable": false,
+    "noteTr": null
+   }
+  ],
+  "simulation": {
+   "modelRef": "notreda.sim.inductor",
+   "deviceHint": null,
+   "status": "reference-only"
+  }
+ },
+ "schematic": {
+  "symbolRef": "notreda.sym.inductor",
+  "status": "reference-only"
+ },
+ "pcb": {
+  "footprintRef": "notreda.fp.L_Radial_D9.0mm_P5.00mm",
+  "kicadEquivalent": "Inductor_THT:L_Radial_D9.0mm_P5.00mm",
+  "packageName": "L Radial D9.0mm P5.00mm",
+  "footprintVerified": false,
+  "status": "reference-only"
+ },
+ "assets": {
+  "model": "assets/models/inductor-radial.glb",
+  "thumbnail": "assets/thumbnails/inductor-radial.png",
+  "metadata": "assets/metadata/inductor-radial.json",
+  "blendSource": "blender/source/inductor-radial.blend"
+ },
+ "materials": [
+  "NL_ferrite",
+  "NL_ink_white",
+  "NL_metal_tin",
+  "NL_plastic_black"
+ ],
+ "dynamicMaterials": [],
+ "interactiveParts": [],
+ "attachPoints": [],
+ "extensions": {},
+ "modelStats": {
+  "triangles": 315,
+  "vertices": 329,
+  "meshes": 1,
+  "nodes": 4,
+  "instancedNodes": 0,
+  "materials": 4,
+  "textures": 0,
+  "glbBytes": 13860,
+  "generationSeconds": 0.1324,
+  "exportSeconds": 0.0293,
+  "thumbnailSeconds": 2.4981,
+  "usesGpuInstancing": false,
+  "glbVertices": 329,
+  "glbDrawCalls": 4,
+  "worstAnchorDistanceMm": 0.2815
+ },
+ "capabilities": {
+  "visualModel": "available",
+  "physicalMetadata": "validated",
+  "electricalPins": "validated",
+  "simulationModel": "reference-only",
+  "schematicSymbol": "reference-only",
+  "pcbFootprint": "reference-only"
+ },
+ "validation": {
+  "status": "validated",
+  "pinMappingSource": "by-construction",
+  "checks": {
+   "requiredFields": {
+    "ok": true
+   },
+   "schemaVersion": {
+    "ok": true
+   },
+   "assetPathsPortable": {
+    "ok": true
+   },
+   "assetFilesExist": {
+    "ok": true
+   },
+   "thumbnail": {
+    "ok": true
+   },
+   "thumbnailMetadataFree": {
+    "ok": true
+   },
+   "blendSource": {
+    "ok": true
+   },
+   "pinDefinitions": {
+    "ok": true
+   },
+   "internalConnections": {
+    "ok": true
+   },
+   "electricalParameters": {
+    "ok": true
+   },
+   "materialsKnown": {
+    "ok": true
+   },
+   "glbContainer": {
+    "ok": true
+   },
+   "rootNode": {
+    "ok": true,
+    "detail": "scene roots: ['NL_ROOT__inductor-radial']"
+   },
+   "noTextures": {
+    "ok": true
+   },
+   "materialsMatch": {
+    "ok": true
+   },
+   "triangleCount": {
+    "ok": true
+   },
+   "unitScaleMetres": {
+    "ok": true,
+    "detail": "largest dimension 17.820 mm"
+   },
+   "boundingBox": {
+    "ok": true
+   },
+   "anchorPositions": {
+    "ok": true
+   },
+   "interactiveAndAttachNodes": {
+    "ok": true
+   },
+   "anchorGeometry": {
+    "ok": true
+   }
+  },
+  "validatedAt": "2026-12-10T06:24:15Z",
+  "validatorVersion": "1.0.0"
+ },
+ "notes": {
+  "tr": [
+   "Çap ve yükseklik seri aralığına göre nominaldir."
+  ]
+ },
+ "references": [
+  {
+   "title": "RLB series radial lead inductors",
+   "publisher": "Bourns",
+   "url": "https://www.bourns.com",
+   "document": null,
+   "usedFor": [
+    "dimensions"
+   ],
+   "verification": "engineering-knowledge",
+   "accessed": "2026-12-02",
+   "redistributed": false
+  }
+ ],
+ "provenance": {
+  "geometry": "original-procedural",
+  "generator": "nlgen 1.0.0",
+  "template": "leaded.inductor_radial",
+  "blenderVersion": "5.3.0",
+  "generatedAt": "2026-12-02T13:10:52Z",
+  "thirdPartyAssets": [],
+  "license": "unassigned - pending NOTREDA Labs licensing decision"
+ }
+}

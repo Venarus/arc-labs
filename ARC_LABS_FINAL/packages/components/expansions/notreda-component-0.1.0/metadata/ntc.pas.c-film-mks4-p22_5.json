@@ -1,0 +1,356 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "ntc.pas.c-film-mks4-p22_5",
+ "typeNumber": 2352,
+ "category": "passive",
+ "classification": {
+  "contractCategory": "capacitors",
+  "group": {
+   "id": "film-capacitors",
+   "names": {
+    "tr": "Film Kondansatörler",
+    "en": "Film Capacitors"
+   }
+  }
+ },
+ "names": {
+  "tr": "Polyester film kutu kondansatör, 22,5 mm bacak aralığı (WIMA MKS 4)",
+  "en": "Polyester film box capacitor, 22.5 mm pitch (WIMA MKS 4)"
+ },
+ "description": {
+  "tr": "Polyester film kutu kondansatör, 22,5 mm bacak aralığı (WIMA MKS 4). Kılıf/yapı: radyal bacaklı kutu gövde, 26.5 × 6.0 × 15.0 mm, bacak aralığı 22.5 mm. Başlıca değerler: Anma gerilimi 630 V (DC, yaygın değer); Tolerans 10 %.",
+  "en": "Polyester film box capacitor, 22.5 mm pitch (WIMA MKS 4). Package: Radyal kutu 26.5x6.0x15.0. Key values: Rated voltage 630 V; Tolerance 10 %."
+ },
+ "keywords": [
+  "c-film-mks4-p22.5",
+  "radyal kutu 26.5x6.0x15.0",
+  "capacitor film",
+  "film kondansatörler"
+ ],
+ "referenceDesignatorPrefix": "C",
+ "variant": {
+  "package": "Radyal kutu 26.5x6.0x15.0"
+ },
+ "mounting": {
+  "type": "tht",
+  "breadboardCompatible": false,
+  "pinPitchMm": 22.5,
+  "rowSpacingMm": null,
+  "placement": {
+   "hosts": [
+    "pcb"
+   ],
+   "snap": "none",
+   "rotationStepDeg": 90,
+   "straddlesCentreChannel": false,
+   "insertion": "downward-plugs",
+   "notesTr": null
+  }
+ },
+ "physical": {
+  "units": "mm",
+  "frame": "right-handed, +Y up, seating plane Y = 0",
+  "boundingBox": {
+   "min": [
+    -13.25,
+    -3.0,
+    -3.0
+   ],
+   "max": [
+    13.25,
+    15.3,
+    3.02
+   ]
+  },
+  "size": {
+   "x": 26.5,
+   "y": 18.3,
+   "z": 6.02
+  },
+  "nominalBody": {
+   "length": 26.5,
+   "thickness": 6.0,
+   "height": 15.0
+  },
+  "dimensionSource": "nominal değerler; kaynak: IEC 60384 / üretici kılıf çizimi",
+  "dimensionVerification": "nominal-generic"
+ },
+ "pins": [
+  {
+   "id": "p1",
+   "number": "1",
+   "name": "1",
+   "displayName": {
+    "tr": "1",
+    "en": "1"
+   },
+   "electricalType": "passive",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_000_1",
+     "position": [
+      -11.25,
+      0.0,
+      0.0
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "tht-lead",
+     "contact": {
+      "shape": "round",
+      "sizeMm": [
+       0.6,
+       0.6
+      ],
+      "lengthMm": 3.0
+     },
+     "anchorOffsetMm": [
+      0.0,
+      3.0,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2",
+   "number": "2",
+   "name": "2",
+   "displayName": {
+    "tr": "2",
+    "en": "2"
+   },
+   "electricalType": "passive",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_001_2",
+     "position": [
+      11.25,
+      0.0,
+      0.0
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "tht-lead",
+     "contact": {
+      "shape": "round",
+      "sizeMm": [
+       0.6,
+       0.6
+      ],
+      "lengthMm": 3.0
+     },
+     "anchorOffsetMm": [
+      0.0,
+      3.0,
+      0.0
+     ]
+    }
+   ]
+  }
+ ],
+ "internalConnections": [],
+ "electrical": {
+  "parameters": [
+   {
+    "id": "capacitance",
+    "name": {
+     "tr": "Kapasite",
+     "en": "Capacitance"
+    },
+    "unit": "F",
+    "unitSymbol": "F",
+    "valueType": "number",
+    "default": 1e-07,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "configurable",
+    "source": "generic-default",
+    "editable": true,
+    "noteTr": "Tasarımda seçilen değer: şematikte ve malzeme listesinde yazılır."
+   },
+   {
+    "id": "v_rated",
+    "name": {
+     "tr": "Anma gerilimi",
+     "en": "Rated voltage"
+    },
+    "unit": "V",
+    "unitSymbol": "V",
+    "valueType": "number",
+    "default": 630.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": "DC, yaygın değer"
+   },
+   {
+    "id": "tolerance",
+    "name": {
+     "tr": "Tolerans",
+     "en": "Tolerance"
+    },
+    "unit": "%",
+    "unitSymbol": "%",
+    "valueType": "number",
+    "default": 10.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": null
+   }
+  ],
+  "simulation": {
+   "modelRef": null,
+   "deviceHint": "capacitor",
+   "status": "not-available"
+  }
+ },
+ "schematic": {
+  "symbolRef": "capacitor",
+  "status": "available"
+ },
+ "pcb": {
+  "footprintRef": "ntc.fp.radyal-kutu-26.5x6.0x15.0.7b39f8d1",
+  "kicadEquivalent": null,
+  "packageName": "Radyal kutu 26.5x6.0x15.0",
+  "footprintVerified": false,
+  "status": "available"
+ },
+ "assets": {
+  "model": "models/ntc.pas.c-film-mks4-p22_5.glb",
+  "thumbnail": "thumbnails/ntc.pas.c-film-mks4-p22_5.webp",
+  "metadata": "metadata/ntc.pas.c-film-mks4-p22_5.json",
+  "blendSource": ""
+ },
+ "materials": [
+  "plastic_red",
+  "pin_tin",
+  "marking"
+ ],
+ "dynamicMaterials": [],
+ "interactiveParts": [],
+ "attachPoints": [],
+ "extensions": {
+  "source": {
+   "package": "notreda-labs-yeni-bilesenler-0.1.0-20261203",
+   "libraryVersion": "0.1.0",
+   "category": "passive",
+   "subcategory": "capacitor_film",
+   "family": "C-FILM-MKS4-P22.5",
+   "geometryId": "ge9b0882c02105ead",
+   "template": "radial_box",
+   "technicalVerification": "pending_review"
+  },
+  "marking": [
+   "104"
+  ]
+ },
+ "modelStats": {
+  "triangles": 101,
+  "vertices": 123,
+  "meshes": 1,
+  "nodes": 3,
+  "instancedNodes": 0,
+  "materials": 3,
+  "textures": 0,
+  "glbBytes": 6852,
+  "generationSeconds": 0,
+  "exportSeconds": 0,
+  "thumbnailSeconds": 0,
+  "usesGpuInstancing": false,
+  "glbDrawCalls": 3
+ },
+ "capabilities": {
+  "visualModel": "available",
+  "physicalMetadata": "validated",
+  "electricalPins": "requires-validation",
+  "simulationModel": "not-applicable",
+  "schematicSymbol": "available",
+  "pcbFootprint": "available"
+ },
+ "validation": {
+  "status": "validated",
+  "pinMappingSource": "requires-validation",
+  "checks": {
+   "sourceGeometryValidation": {
+    "ok": true,
+    "detail": "automatic geometry validation of the source package"
+   },
+   "anchorPositions": {
+    "ok": true,
+    "detail": "every pin anchor of the GLB within 0.02 mm of the metadata position"
+   },
+   "glbContainer": {
+    "ok": true
+   },
+   "noTextures": {
+    "ok": true
+   }
+  },
+  "validatedAt": "2026-12-02T23:45:03Z",
+  "validatorVersion": "import_expansion 1.0.0"
+ },
+ "notes": {
+  "tr": [
+   "Teknik veriler (pin adları, anma değerleri, ölçüler) atıf yapılan belgelere dayanılarak derlenmiştir; üretici belgesiyle karşılaştırılarak doğrulanmamıştır."
+  ]
+ },
+ "references": [
+  {
+   "title": "Kondansatör seri veri sayfaları",
+   "publisher": "çok kaynaklı (ör. Murata, Samsung, TDK, Nichicon, Panasonic, WIMA)",
+   "url": null,
+   "document": null,
+   "usedFor": [
+    "pinout",
+    "ratings",
+    "package"
+   ],
+   "verification": "engineering-knowledge",
+   "accessed": "",
+   "redistributed": false
+  },
+  {
+   "title": "Fixed capacitors for use in electronic equipment",
+   "publisher": "IEC",
+   "url": null,
+   "document": "IEC 60384",
+   "usedFor": [
+    "package"
+   ],
+   "verification": "engineering-knowledge",
+   "accessed": "",
+   "redistributed": false
+  }
+ ],
+ "provenance": {
+  "geometry": "Bu proje için üretilmiş özgün parametrik model (şablon: radial_box)",
+  "data": "Belirtilen üretici belgeleri ve standartlardan yapay zekâ destekli derleme",
+  "authoring": "ai_assisted",
+  "generator": "notreda_gen",
+  "sourcePackage": "notreda-labs-yeni-bilesenler-0.1.0-20261203",
+  "license": {
+   "model_3d": "Özgün geometri; üçüncü taraf CAD verisi kullanılmamıştır. Hak sahibi: proje sahibi.",
+   "metadata": "Olgusal teknik veriler; atıf yapılan belgeler yayıncılarına aittir.",
+   "generator": "GPL-3.0-or-later (Blender bpy betikleri)",
+   "trademarks": "Üretici adları ve parça numaraları yalnızca tanımlama amacıyla kullanılır."
+  },
+  "thirdPartyAssets": []
+ }
+}

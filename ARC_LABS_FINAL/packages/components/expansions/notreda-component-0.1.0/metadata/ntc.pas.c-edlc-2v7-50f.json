@@ -1,0 +1,353 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "ntc.pas.c-edlc-2v7-50f",
+ "typeNumber": 2325,
+ "category": "passive",
+ "classification": {
+  "contractCategory": "capacitors",
+  "group": {
+   "id": "supercapacitors",
+   "names": {
+    "tr": "Süperkapasitörler",
+    "en": "Supercapacitors"
+   }
+  }
+ },
+ "names": {
+  "tr": "Süperkapasitör (EDLC), 2,7 V, 50 F, radyal ø18.0 × 40.0 mm",
+  "en": "Supercapacitor (EDLC), 2.7 V, 50 F, radial 18.0 x 40.0 mm"
+ },
+ "description": {
+  "tr": "Süperkapasitör (EDLC), 2,7 V, 50 F, radyal ø18.0 × 40.0 mm. Kılıf/yapı: radyal silindirik gövde; şerit eksi ucu gösterir. Başlıca değerler: Kapasite 50 F; Anma gerilimi 2,7 V; Çalışma sıcaklığı (en çok) 65 °C.",
+  "en": "Supercapacitor (EDLC), 2.7 V, 50 F, radial 18.0 x 40.0 mm. Package: Radyal ø18.0x40.0. Key values: Capacitance 50 F; Rated voltage 2,7 V; Operating temperature (max) 65 °C."
+ },
+ "keywords": [
+  "c-edlc-2v7-50f",
+  "radyal ø18.0x40.0",
+  "supercapacitor",
+  "süperkapasitörler"
+ ],
+ "referenceDesignatorPrefix": "C",
+ "variant": {
+  "package": "Radyal ø18.0x40.0"
+ },
+ "mounting": {
+  "type": "tht",
+  "breadboardCompatible": true,
+  "pinPitchMm": 7.5,
+  "rowSpacingMm": null,
+  "placement": {
+   "hosts": [
+    "breadboard",
+    "pcb"
+   ],
+   "snap": "breadboard-grid",
+   "rotationStepDeg": 90,
+   "straddlesCentreChannel": false,
+   "insertion": "downward-plugs",
+   "notesTr": null
+  }
+ },
+ "physical": {
+  "units": "mm",
+  "frame": "right-handed, +Y up, seating plane Y = 0",
+  "boundingBox": {
+   "min": [
+    -9.0,
+    -3.0,
+    -9.0
+   ],
+   "max": [
+    9.0,
+    40.0,
+    9.0
+   ]
+  },
+  "size": {
+   "x": 18.0,
+   "y": 43.0,
+   "z": 18.0
+  },
+  "nominalBody": {
+   "diameter": 18.0,
+   "height": 40.0
+  },
+  "dimensionSource": "nominal değerler; kaynak: üretici gövde boyutu",
+  "dimensionVerification": "nominal-generic"
+ },
+ "pins": [
+  {
+   "id": "p1",
+   "number": "1",
+   "name": "+",
+   "displayName": {
+    "tr": "+",
+    "en": "+"
+   },
+   "electricalType": "passive",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_000_1",
+     "position": [
+      -3.75,
+      0.0,
+      0.0
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "tht-lead",
+     "contact": {
+      "shape": "round",
+      "sizeMm": [
+       0.8,
+       0.8
+      ],
+      "lengthMm": 3.0
+     },
+     "anchorOffsetMm": [
+      0.0,
+      3.0,
+      0.0
+     ]
+    }
+   ],
+   "noteTr": "Pozitif uç",
+   "polarity": "positive"
+  },
+  {
+   "id": "p2",
+   "number": "2",
+   "name": "-",
+   "displayName": {
+    "tr": "-",
+    "en": "-"
+   },
+   "electricalType": "passive",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_001_2",
+     "position": [
+      3.75,
+      0.0,
+      0.0
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "tht-lead",
+     "contact": {
+      "shape": "round",
+      "sizeMm": [
+       0.8,
+       0.8
+      ],
+      "lengthMm": 3.0
+     },
+     "anchorOffsetMm": [
+      0.0,
+      3.0,
+      0.0
+     ]
+    }
+   ],
+   "noteTr": "Negatif uç",
+   "polarity": "negative"
+  }
+ ],
+ "internalConnections": [],
+ "electrical": {
+  "parameters": [
+   {
+    "id": "capacitance",
+    "name": {
+     "tr": "Kapasite",
+     "en": "Capacitance"
+    },
+    "unit": "F",
+    "unitSymbol": "F",
+    "valueType": "number",
+    "default": 50.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "configurable",
+    "source": "reference-cited",
+    "editable": true,
+    "noteTr": "Tasarımda seçilen değer: şematikte ve malzeme listesinde yazılır."
+   },
+   {
+    "id": "v_rated",
+    "name": {
+     "tr": "Anma gerilimi",
+     "en": "Rated voltage"
+    },
+    "unit": "V",
+    "unitSymbol": "V",
+    "valueType": "number",
+    "default": 2.7,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": null
+   },
+   {
+    "id": "t_op_max",
+    "name": {
+     "tr": "Çalışma sıcaklığı (en çok)",
+     "en": "Operating temperature (max)"
+    },
+    "unit": "degC",
+    "unitSymbol": "°C",
+    "valueType": "number",
+    "default": 65.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": null
+   }
+  ],
+  "simulation": {
+   "modelRef": null,
+   "deviceHint": "capacitor",
+   "status": "not-available"
+  }
+ },
+ "schematic": {
+  "symbolRef": "capacitor_polarized",
+  "status": "available"
+ },
+ "pcb": {
+  "footprintRef": "ntc.fp.radyal-d18.0x40.0.e4db9642",
+  "kicadEquivalent": null,
+  "packageName": "Radyal ø18.0x40.0",
+  "footprintVerified": false,
+  "status": "available"
+ },
+ "assets": {
+  "model": "models/ntc.pas.c-edlc-2v7-50f.glb",
+  "thumbnail": "thumbnails/ntc.pas.c-edlc-2v7-50f.webp",
+  "metadata": "metadata/ntc.pas.c-edlc-2v7-50f.json",
+  "blendSource": ""
+ },
+ "materials": [
+  "sleeve_blue",
+  "sleeve_stripe",
+  "metal_alu",
+  "rubber_black",
+  "metal_dark",
+  "pin_tin"
+ ],
+ "dynamicMaterials": [],
+ "interactiveParts": [],
+ "attachPoints": [],
+ "extensions": {
+  "source": {
+   "package": "notreda-labs-yeni-bilesenler-0.1.0-20261203",
+   "libraryVersion": "0.1.0",
+   "category": "passive",
+   "subcategory": "supercapacitor",
+   "family": "C-EDLC-2V7-50F",
+   "geometryId": "gfe42956656f87551",
+   "template": "radial_can",
+   "technicalVerification": "pending_review"
+  },
+  "polarity": {
+   "polarized": true,
+   "positive_pin": "1",
+   "negative_pin": "2"
+  }
+ },
+ "modelStats": {
+  "triangles": 296,
+  "vertices": 328,
+  "meshes": 1,
+  "nodes": 3,
+  "instancedNodes": 0,
+  "materials": 6,
+  "textures": 0,
+  "glbBytes": 14944,
+  "generationSeconds": 0,
+  "exportSeconds": 0,
+  "thumbnailSeconds": 0,
+  "usesGpuInstancing": false,
+  "glbDrawCalls": 6
+ },
+ "capabilities": {
+  "visualModel": "available",
+  "physicalMetadata": "validated",
+  "electricalPins": "requires-validation",
+  "simulationModel": "not-applicable",
+  "schematicSymbol": "available",
+  "pcbFootprint": "available"
+ },
+ "validation": {
+  "status": "validated",
+  "pinMappingSource": "requires-validation",
+  "checks": {
+   "sourceGeometryValidation": {
+    "ok": true,
+    "detail": "automatic geometry validation of the source package"
+   },
+   "anchorPositions": {
+    "ok": true,
+    "detail": "every pin anchor of the GLB within 0.02 mm of the metadata position"
+   },
+   "glbContainer": {
+    "ok": true
+   },
+   "noTextures": {
+    "ok": true
+   }
+  },
+  "validatedAt": "2026-12-02T23:45:21Z",
+  "validatorVersion": "import_expansion 1.0.0"
+ },
+ "notes": {
+  "tr": [
+   "Teknik veriler (pin adları, anma değerleri, ölçüler) atıf yapılan belgelere dayanılarak derlenmiştir; üretici belgesiyle karşılaştırılarak doğrulanmamıştır."
+  ]
+ },
+ "references": [
+  {
+   "title": "2,7 V radyal EDLC seri veri sayfaları",
+   "publisher": "çok kaynaklı (ör. Maxwell, Eaton, Vinatech)",
+   "url": null,
+   "document": null,
+   "usedFor": [
+    "pinout",
+    "ratings",
+    "package"
+   ],
+   "verification": "engineering-knowledge",
+   "accessed": "",
+   "redistributed": false
+  }
+ ],
+ "provenance": {
+  "geometry": "Bu proje için üretilmiş özgün parametrik model (şablon: radial_can)",
+  "data": "Belirtilen üretici belgeleri ve standartlardan yapay zekâ destekli derleme",
+  "authoring": "ai_assisted",
+  "generator": "notreda_gen",
+  "sourcePackage": "notreda-labs-yeni-bilesenler-0.1.0-20261203",
+  "license": {
+   "model_3d": "Özgün geometri; üçüncü taraf CAD verisi kullanılmamıştır. Hak sahibi: proje sahibi.",
+   "metadata": "Olgusal teknik veriler; atıf yapılan belgeler yayıncılarına aittir.",
+   "generator": "GPL-3.0-or-later (Blender bpy betikleri)",
+   "trademarks": "Üretici adları ve parça numaraları yalnızca tanımlama amacıyla kullanılır."
+  },
+  "thirdPartyAssets": []
+ }
+}

@@ -1,0 +1,62 @@
+{
+  "name": "@notreda/components",
+  "version": "1.2.0",
+  "description": "Arc Labs - 3D elektronik bileşen kütüphanesi (PC 3/5): katalog, metadata, GLB varlıkları ve TypeScript API",
+  "private": true,
+  "type": "module",
+  "license": "UNLICENSED",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./node": {
+      "types": "./dist/node.d.ts",
+      "import": "./dist/node.js"
+    },
+    "./catalog.json": "./COMPONENT_CATALOG.json",
+    "./contracts/*": "./contracts/*"
+  },
+  "files": [
+    "dist",
+    "assets",
+    "expansions",
+    "contracts",
+    "COMPONENT_CATALOG.json",
+    "README.md",
+    "LICENSE_NOTICES.md"
+  ],
+  "sideEffects": false,
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run",
+    "test:report": "node scripts/run_tests_with_report.mjs",
+    "viewer:dev": "vite --config vite.config.ts",
+    "viewer:build": "vite build --config vite.config.ts",
+    "viewer:preview": "vite preview --config vite.config.ts",
+    "check": "npm run typecheck && npm run build && npm run test && npm run viewer:build"
+  },
+  "dependencies": {
+    "@notreda/shared": "1.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "24.19.4",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "@types/three": "0.187.0",
+    "@vitejs/plugin-react": "6.3.1",
+    "ajv": "8.20.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "three": "0.187.0",
+    "typescript": "7.0.2",
+    "vite": "8.4.1",
+    "vitest": "5.1.2"
+  }
+}

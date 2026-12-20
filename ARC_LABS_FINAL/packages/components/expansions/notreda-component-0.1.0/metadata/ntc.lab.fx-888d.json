@@ -1,0 +1,270 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "ntc.lab.fx-888d",
+ "typeNumber": 2209,
+ "category": "lab-instrument",
+ "classification": {
+  "contractCategory": "instruments",
+  "group": {
+   "id": "soldering-equipment",
+   "names": {
+    "tr": "Lehimleme Ekipmanı",
+    "en": "Soldering Equipment"
+   }
+  }
+ },
+ "names": {
+  "tr": "Hakko FX-888D dijital lehimleme istasyonu (70 W)",
+  "en": "Hakko FX-888D digital soldering station (70 W)"
+ },
+ "description": {
+  "tr": "Hakko FX-888D dijital lehimleme istasyonu (70 W). Kılıf/yapı: Masa tipi cihaz, 100 × 120 × 120 mm (G×Y×D). Başlıca değerler: Uç sıcaklığı (en az) 200 °C; Uç sıcaklığı (en çok) 480 °C; Anma gücü 70 W. Yalnızca istasyon gövdesi modellenmiştir; havya kalemi ve sehpası dahil değildir.",
+  "en": "Hakko FX-888D digital soldering station (70 W). Package: Bench instrument 100x120x120 mm (WxHxD). Key values: Tip temperature (min) 200 °C; Tip temperature (max) 480 °C; Rated power 70 W."
+ },
+ "keywords": [
+  "fx-888d",
+  "bench instrument 100x120x120 mm (wxhxd)",
+  "hakko corporation",
+  "soldering",
+  "lehimleme ekipmanı"
+ ],
+ "referenceDesignatorPrefix": "SOL",
+ "variant": {
+  "package": "Bench instrument 100x120x120 mm (WxHxD)",
+  "manufacturer": "Hakko Corporation",
+  "partNumber": "FX-888D"
+ },
+ "mounting": {
+  "type": "free",
+  "breadboardCompatible": false,
+  "pinPitchMm": null,
+  "rowSpacingMm": null,
+  "placement": {
+   "hosts": [
+    "bench"
+   ],
+   "snap": "none",
+   "rotationStepDeg": 90,
+   "straddlesCentreChannel": false,
+   "insertion": "downward-plugs",
+   "notesTr": null
+  }
+ },
+ "physical": {
+  "units": "mm",
+  "frame": "right-handed, +Y up, seating plane Y = 0",
+  "boundingBox": {
+   "min": [
+    -50.0,
+    0.0,
+    -60.0
+   ],
+   "max": [
+    50.0,
+    126.0,
+    64.0
+   ]
+  },
+  "size": {
+   "x": 100.0,
+   "y": 126.0,
+   "z": 124.0
+  },
+  "nominalBody": {
+   "width": 100.0,
+   "height": 120.0,
+   "depth": 120.0
+  },
+  "dimensionSource": "nominal değerler; kaynak: üretici belgesi",
+  "dimensionVerification": "nominal-generic"
+ },
+ "pins": [],
+ "internalConnections": [],
+ "electrical": {
+  "parameters": [
+   {
+    "id": "t_tip_min",
+    "name": {
+     "tr": "Uç sıcaklığı (en az)",
+     "en": "Tip temperature (min)"
+    },
+    "unit": "degC",
+    "unitSymbol": "°C",
+    "valueType": "number",
+    "default": 200.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "rating",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": null
+   },
+   {
+    "id": "t_tip_max",
+    "name": {
+     "tr": "Uç sıcaklığı (en çok)",
+     "en": "Tip temperature (max)"
+    },
+    "unit": "degC",
+    "unitSymbol": "°C",
+    "valueType": "number",
+    "default": 480.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "rating",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": null
+   },
+   {
+    "id": "p_rated",
+    "name": {
+     "tr": "Anma gücü",
+     "en": "Rated power"
+    },
+    "unit": "W",
+    "unitSymbol": "W",
+    "valueType": "number",
+    "default": 70.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": null
+   }
+  ],
+  "simulation": {
+   "modelRef": null,
+   "deviceHint": null,
+   "status": "not-available"
+  }
+ },
+ "schematic": {
+  "symbolRef": null,
+  "status": "not-applicable"
+ },
+ "pcb": {
+  "footprintRef": null,
+  "kicadEquivalent": null,
+  "packageName": "Bench instrument 100x120x120 mm (WxHxD)",
+  "footprintVerified": false,
+  "status": "not-applicable"
+ },
+ "assets": {
+  "model": "models/ntc.lab.fx-888d.glb",
+  "thumbnail": "thumbnails/ntc.lab.fx-888d.webp",
+  "metadata": "metadata/ntc.lab.fx-888d.json",
+  "blendSource": ""
+ },
+ "materials": [
+  "rubber_black",
+  "instrument_blue",
+  "plastic_black",
+  "display_glass",
+  "plastic_yellow",
+  "seg_red",
+  "marking"
+ ],
+ "dynamicMaterials": [],
+ "interactiveParts": [],
+ "attachPoints": [],
+ "extensions": {
+  "source": {
+   "package": "notreda-labs-yeni-bilesenler-0.1.0-20261203",
+   "libraryVersion": "0.1.0",
+   "category": "lab_instrument",
+   "subcategory": "soldering",
+   "family": "FX-888D",
+   "geometryId": "gd45320b98d9459d0",
+   "template": "instrument",
+   "technicalVerification": "pending_review"
+  },
+  "marking": [
+   "FX-888D"
+  ]
+ },
+ "modelStats": {
+  "triangles": 293,
+  "vertices": 406,
+  "meshes": 1,
+  "nodes": 1,
+  "instancedNodes": 0,
+  "materials": 7,
+  "textures": 0,
+  "glbBytes": 17524,
+  "generationSeconds": 0,
+  "exportSeconds": 0,
+  "thumbnailSeconds": 0,
+  "usesGpuInstancing": false,
+  "glbDrawCalls": 7
+ },
+ "capabilities": {
+  "visualModel": "available",
+  "physicalMetadata": "validated",
+  "electricalPins": "not-applicable",
+  "simulationModel": "not-applicable",
+  "schematicSymbol": "not-available",
+  "pcbFootprint": "not-applicable"
+ },
+ "validation": {
+  "status": "validated",
+  "pinMappingSource": "requires-validation",
+  "checks": {
+   "sourceGeometryValidation": {
+    "ok": true,
+    "detail": "automatic geometry validation of the source package"
+   },
+   "anchorPositions": {
+    "ok": true,
+    "detail": "every pin anchor of the GLB within 0.02 mm of the metadata position"
+   },
+   "glbContainer": {
+    "ok": true
+   },
+   "noTextures": {
+    "ok": true
+   }
+  },
+  "validatedAt": "2026-12-02T23:44:31Z",
+  "validatorVersion": "import_expansion 1.0.0"
+ },
+ "notes": {
+  "tr": [
+   "Teknik veriler (pin adları, anma değerleri, ölçüler) atıf yapılan belgelere dayanılarak derlenmiştir; üretici belgesiyle karşılaştırılarak doğrulanmamıştır."
+  ]
+ },
+ "references": [
+  {
+   "title": "FX-888D Soldering Station Instruction Manual",
+   "publisher": "Hakko Corporation",
+   "url": null,
+   "document": null,
+   "usedFor": [
+    "pinout",
+    "ratings",
+    "package"
+   ],
+   "verification": "engineering-knowledge",
+   "accessed": "",
+   "redistributed": false
+  }
+ ],
+ "provenance": {
+  "geometry": "Bu proje için üretilmiş özgün parametrik model (şablon: instrument)",
+  "data": "Belirtilen üretici belgeleri ve standartlardan yapay zekâ destekli derleme",
+  "authoring": "ai_assisted",
+  "generator": "notreda_gen",
+  "sourcePackage": "notreda-labs-yeni-bilesenler-0.1.0-20261203",
+  "license": {
+   "model_3d": "Özgün geometri; üçüncü taraf CAD verisi kullanılmamıştır. Hak sahibi: proje sahibi.",
+   "metadata": "Olgusal teknik veriler; atıf yapılan belgeler yayıncılarına aittir.",
+   "generator": "GPL-3.0-or-later (Blender bpy betikleri)",
+   "trademarks": "Üretici adları ve parça numaraları yalnızca tanımlama amacıyla kullanılır."
+  },
+  "thirdPartyAssets": []
+ }
+}

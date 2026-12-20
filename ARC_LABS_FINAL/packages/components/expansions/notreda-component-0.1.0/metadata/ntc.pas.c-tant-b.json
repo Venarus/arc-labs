@@ -1,0 +1,377 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "ntc.pas.c-tant-b",
+ "typeNumber": 2367,
+ "category": "passive",
+ "classification": {
+  "contractCategory": "capacitors",
+  "group": {
+   "id": "tantalum-capacitors",
+   "names": {
+    "tr": "Tantal Kondansatörler",
+    "en": "Tantalum Capacitors"
+   }
+  }
+ },
+ "names": {
+  "tr": "Tantal çip kondansatör, B kılıfı (EIA 3528-21)",
+  "en": "Tantalum chip capacitor, case B (EIA 3528-21)"
+ },
+ "description": {
+  "tr": "Tantal çip kondansatör, B kılıfı (EIA 3528-21). Kılıf/yapı: kalıplı tantal gövde; bant artı (+) ucu gösterir. Başlıca değerler: Tolerans 10 %; Anma gerilimi 35 V (yaygın en yüksek değer); Çalışma sıcaklığı (en çok) 125 °C.",
+  "en": "Tantalum chip capacitor, case B (EIA 3528-21). Package: Tantal B (EIA 3528-21). Key values: Tolerance 10 %; Rated voltage 35 V; Operating temperature (max) 125 °C."
+ },
+ "keywords": [
+  "c-tant-b",
+  "tantal b (eia 3528-21)",
+  "capacitor tantalum",
+  "tantal kondansatörler"
+ ],
+ "referenceDesignatorPrefix": "C",
+ "variant": {
+  "package": "Tantal B (EIA 3528-21)"
+ },
+ "mounting": {
+  "type": "smd",
+  "breadboardCompatible": false,
+  "pinPitchMm": null,
+  "rowSpacingMm": null,
+  "placement": {
+   "hosts": [
+    "pcb"
+   ],
+   "snap": "none",
+   "rotationStepDeg": 90,
+   "straddlesCentreChannel": false,
+   "insertion": "downward-plugs",
+   "notesTr": null
+  }
+ },
+ "physical": {
+  "units": "mm",
+  "frame": "right-handed, +Y up, seating plane Y = 0",
+  "boundingBox": {
+   "min": [
+    -1.9,
+    0.0,
+    -1.4
+   ],
+   "max": [
+    1.9,
+    1.97,
+    1.4
+   ]
+  },
+  "size": {
+   "x": 3.8,
+   "y": 1.97,
+   "z": 2.8
+  },
+  "nominalBody": {
+   "length": 3.5,
+   "width": 2.8,
+   "height": 1.9
+  },
+  "dimensionSource": "nominal değerler; kaynak: EIA-535-BAAC kılıf kodu 3528-21",
+  "dimensionVerification": "nominal-generic"
+ },
+ "pins": [
+  {
+   "id": "p1",
+   "number": "1",
+   "name": "+",
+   "displayName": {
+    "tr": "+",
+    "en": "+"
+   },
+   "electricalType": "passive",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_000_1",
+     "position": [
+      -1.39,
+      0.0,
+      0.0
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "smd-pad",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [
+       2.2,
+       0.83
+      ],
+      "lengthMm": null
+     }
+    }
+   ],
+   "noteTr": "Pozitif uç",
+   "polarity": "positive"
+  },
+  {
+   "id": "p2",
+   "number": "2",
+   "name": "-",
+   "displayName": {
+    "tr": "-",
+    "en": "-"
+   },
+   "electricalType": "passive",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_001_2",
+     "position": [
+      1.39,
+      0.0,
+      0.0
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "smd-pad",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [
+       2.2,
+       0.83
+      ],
+      "lengthMm": null
+     }
+    }
+   ],
+   "noteTr": "Negatif uç",
+   "polarity": "negative"
+  }
+ ],
+ "internalConnections": [],
+ "electrical": {
+  "parameters": [
+   {
+    "id": "capacitance",
+    "name": {
+     "tr": "Kapasite",
+     "en": "Capacitance"
+    },
+    "unit": "F",
+    "unitSymbol": "F",
+    "valueType": "number",
+    "default": 1e-05,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "configurable",
+    "source": "generic-default",
+    "editable": true,
+    "noteTr": "Tasarımda seçilen değer: şematikte ve malzeme listesinde yazılır."
+   },
+   {
+    "id": "tolerance",
+    "name": {
+     "tr": "Tolerans",
+     "en": "Tolerance"
+    },
+    "unit": "%",
+    "unitSymbol": "%",
+    "valueType": "number",
+    "default": 10.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": null
+   },
+   {
+    "id": "v_rated",
+    "name": {
+     "tr": "Anma gerilimi",
+     "en": "Rated voltage"
+    },
+    "unit": "V",
+    "unitSymbol": "V",
+    "valueType": "number",
+    "default": 35.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": "yaygın en yüksek değer"
+   },
+   {
+    "id": "t_op_max",
+    "name": {
+     "tr": "Çalışma sıcaklığı (en çok)",
+     "en": "Operating temperature (max)"
+    },
+    "unit": "degC",
+    "unitSymbol": "°C",
+    "valueType": "number",
+    "default": 125.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": null
+   }
+  ],
+  "simulation": {
+   "modelRef": null,
+   "deviceHint": "capacitor",
+   "status": "not-available"
+  }
+ },
+ "schematic": {
+  "symbolRef": "capacitor_polarized",
+  "status": "available"
+ },
+ "pcb": {
+  "footprintRef": "ntc.fp.tantal-b-eia-3528-21.719aa9cd",
+  "kicadEquivalent": null,
+  "packageName": "Tantal B (EIA 3528-21)",
+  "footprintVerified": false,
+  "status": "available"
+ },
+ "assets": {
+  "model": "models/ntc.pas.c-tant-b.glb",
+  "thumbnail": "thumbnails/ntc.pas.c-tant-b.webp",
+  "metadata": "metadata/ntc.pas.c-tant-b.json",
+  "blendSource": ""
+ },
+ "materials": [
+  "tantalum_yellow",
+  "pin_tin",
+  "tantalum_band",
+  "marking_dark"
+ ],
+ "dynamicMaterials": [],
+ "interactiveParts": [],
+ "attachPoints": [],
+ "extensions": {
+  "source": {
+   "package": "notreda-labs-yeni-bilesenler-0.1.0-20261203",
+   "libraryVersion": "0.1.0",
+   "category": "passive",
+   "subcategory": "capacitor_tantalum",
+   "family": "C-TANT-B",
+   "geometryId": "gf89dc78ea86068f9",
+   "template": "molded2",
+   "technicalVerification": "pending_review"
+  },
+  "polarity": {
+   "polarized": true,
+   "positive_pin": "1",
+   "negative_pin": "2",
+   "marking": "Bant artı (+) ucu gösterir"
+  },
+  "marking": [
+   "106",
+   "16V"
+  ]
+ },
+ "modelStats": {
+  "triangles": 137,
+  "vertices": 213,
+  "meshes": 1,
+  "nodes": 3,
+  "instancedNodes": 0,
+  "materials": 4,
+  "textures": 0,
+  "glbBytes": 9932,
+  "generationSeconds": 0,
+  "exportSeconds": 0,
+  "thumbnailSeconds": 0,
+  "usesGpuInstancing": false,
+  "glbDrawCalls": 4
+ },
+ "capabilities": {
+  "visualModel": "available",
+  "physicalMetadata": "validated",
+  "electricalPins": "requires-validation",
+  "simulationModel": "not-applicable",
+  "schematicSymbol": "available",
+  "pcbFootprint": "available"
+ },
+ "validation": {
+  "status": "validated",
+  "pinMappingSource": "requires-validation",
+  "checks": {
+   "sourceGeometryValidation": {
+    "ok": true,
+    "detail": "automatic geometry validation of the source package"
+   },
+   "anchorPositions": {
+    "ok": true,
+    "detail": "every pin anchor of the GLB within 0.02 mm of the metadata position"
+   },
+   "glbContainer": {
+    "ok": true
+   },
+   "noTextures": {
+    "ok": true
+   }
+  },
+  "validatedAt": "2026-12-02T23:45:17Z",
+  "validatorVersion": "import_expansion 1.0.0"
+ },
+ "notes": {
+  "tr": [
+   "Bant artı (+) ucu gösterir",
+   "Teknik veriler (pin adları, anma değerleri, ölçüler) atıf yapılan belgelere dayanılarak derlenmiştir; üretici belgesiyle karşılaştırılarak doğrulanmamıştır."
+  ]
+ },
+ "references": [
+  {
+   "title": "Kondansatör seri veri sayfaları",
+   "publisher": "çok kaynaklı (ör. Murata, Samsung, TDK, Nichicon, Panasonic, WIMA)",
+   "url": null,
+   "document": null,
+   "usedFor": [
+    "pinout",
+    "ratings",
+    "package"
+   ],
+   "verification": "engineering-knowledge",
+   "accessed": "",
+   "redistributed": false
+  },
+  {
+   "title": "Fixed capacitors for use in electronic equipment",
+   "publisher": "IEC",
+   "url": null,
+   "document": "IEC 60384",
+   "usedFor": [
+    "package"
+   ],
+   "verification": "engineering-knowledge",
+   "accessed": "",
+   "redistributed": false
+  }
+ ],
+ "provenance": {
+  "geometry": "Bu proje için üretilmiş özgün parametrik model (şablon: molded2)",
+  "data": "Belirtilen üretici belgeleri ve standartlardan yapay zekâ destekli derleme",
+  "authoring": "ai_assisted",
+  "generator": "notreda_gen",
+  "sourcePackage": "notreda-labs-yeni-bilesenler-0.1.0-20261203",
+  "license": {
+   "model_3d": "Özgün geometri; üçüncü taraf CAD verisi kullanılmamıştır. Hak sahibi: proje sahibi.",
+   "metadata": "Olgusal teknik veriler; atıf yapılan belgeler yayıncılarına aittir.",
+   "generator": "GPL-3.0-or-later (Blender bpy betikleri)",
+   "trademarks": "Üretici adları ve parça numaraları yalnızca tanımlama amacıyla kullanılır."
+  },
+  "thirdPartyAssets": []
+ }
+}

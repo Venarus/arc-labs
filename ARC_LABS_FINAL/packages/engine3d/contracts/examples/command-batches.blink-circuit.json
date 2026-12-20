@@ -1,0 +1,630 @@
+[
+  {
+    "id": "batch_000004",
+    "origin": "@notreda/engine3d",
+    "action": "addComponent",
+    "label": "Bileşen ekle",
+    "commands": [
+      {
+        "type": "component.add",
+        "component": {
+          "id": "cmp_000003",
+          "definitionId": "notreda.test.breadboard-830",
+          "name": "BB1",
+          "transform": {
+            "position": {
+              "x": 0,
+              "y": 0,
+              "z": 0
+            },
+            "rotation": {
+              "x": 0,
+              "y": 0,
+              "z": 0
+            }
+          }
+        }
+      }
+    ],
+    "undoable": true,
+    "timestamp": 1796217587914
+  },
+  {
+    "id": "batch_000006",
+    "origin": "@notreda/engine3d",
+    "action": "addComponent",
+    "label": "Bileşen ekle",
+    "commands": [
+      {
+        "type": "component.add",
+        "component": {
+          "id": "cmp_000005",
+          "definitionId": "notreda.test.arduino-compatible-uno",
+          "name": "U1",
+          "transform": {
+            "position": {
+              "x": 0,
+              "y": 0,
+              "z": -78.74
+            },
+            "rotation": {
+              "x": 0,
+              "y": 0,
+              "z": 0
+            }
+          }
+        }
+      }
+    ],
+    "undoable": true,
+    "timestamp": 1796217587915
+  },
+  {
+    "id": "batch_000008",
+    "origin": "@notreda/engine3d",
+    "action": "addComponent",
+    "label": "Bileşen ekle",
+    "commands": [
+      {
+        "type": "component.add",
+        "component": {
+          "id": "cmp_000007",
+          "definitionId": "notreda.test.resistor-axial",
+          "name": "R1",
+          "transform": {
+            "position": {
+              "x": -50.8,
+              "y": 8.5,
+              "z": 13.97
+            },
+            "rotation": {
+              "x": 0,
+              "y": 0,
+              "z": 0
+            }
+          },
+          "properties": {
+            "resistance": 220
+          },
+          "contacts": [
+            {
+              "pinId": "1",
+              "target": {
+                "componentId": "cmp_000003",
+                "pinId": "A10"
+              }
+            },
+            {
+              "pinId": "2",
+              "target": {
+                "componentId": "cmp_000003",
+                "pinId": "A14"
+              }
+            }
+          ]
+        }
+      }
+    ],
+    "undoable": true,
+    "timestamp": 1796217587917
+  },
+  {
+    "id": "batch_000012",
+    "origin": "@notreda/engine3d",
+    "action": "addComponent",
+    "label": "Bileşen ekle",
+    "commands": [
+      {
+        "type": "component.add",
+        "component": {
+          "id": "cmp_000011",
+          "definitionId": "notreda.test.led-5mm-red",
+          "name": "D1",
+          "transform": {
+            "position": {
+              "x": -54.61,
+              "y": 8.5,
+              "z": 6.35
+            },
+            "rotation": {
+              "x": 0,
+              "y": 0,
+              "z": 0
+            }
+          },
+          "properties": {
+            "color": "red",
+            "forwardVoltage": 2
+          },
+          "contacts": [
+            {
+              "pinId": "A",
+              "target": {
+                "componentId": "cmp_000003",
+                "pinId": "D10"
+              }
+            },
+            {
+              "pinId": "K",
+              "target": {
+                "componentId": "cmp_000003",
+                "pinId": "D11"
+              }
+            }
+          ]
+        }
+      }
+    ],
+    "undoable": true,
+    "timestamp": 1796217587919
+  },
+  {
+    "id": "batch_000015",
+    "origin": "@notreda/engine3d",
+    "action": "addWire",
+    "label": "Kablo bağla",
+    "commands": [
+      {
+        "type": "wire.add",
+        "wire": {
+          "id": "wire_000014",
+          "start": {
+            "pin": {
+              "componentId": "cmp_000005",
+              "pinId": "D13"
+            }
+          },
+          "end": {
+            "pin": {
+              "componentId": "cmp_000003",
+              "pinId": "C14"
+            }
+          },
+          "netId": null,
+          "color": "#2e9e4f",
+          "route": {
+            "points": [],
+            "curvature": 0.45
+          },
+          "diameter": 1.4
+        }
+      }
+    ],
+    "undoable": true,
+    "timestamp": 1796217587920
+  },
+  {
+    "id": "batch_000017",
+    "origin": "@notreda/engine3d",
+    "action": "addWire",
+    "label": "Kablo bağla",
+    "commands": [
+      {
+        "type": "wire.add",
+        "wire": {
+          "id": "wire_000016",
+          "start": {
+            "pin": {
+              "componentId": "cmp_000003",
+              "pinId": "C11"
+            }
+          },
+          "end": {
+            "pin": {
+              "componentId": "cmp_000005",
+              "pinId": "GND1"
+            }
+          },
+          "netId": null,
+          "color": "#26272a",
+          "route": {
+            "points": [],
+            "curvature": 0.45
+          },
+          "diameter": 1.4
+        }
+      }
+    ],
+    "undoable": true,
+    "timestamp": 1796217587922
+  },
+  {
+    "id": "batch_000018",
+    "origin": "@notreda/engine3d",
+    "action": "editWireRoute",
+    "label": "Kablo yolunu düzenle",
+    "commands": [
+      {
+        "type": "wire.update",
+        "wireId": "wire_000014",
+        "patch": {
+          "route": {
+            "points": [
+              {
+                "x": -30,
+                "y": 30,
+                "z": -30
+              }
+            ],
+            "curvature": 0.45
+          }
+        }
+      }
+    ],
+    "undoable": true,
+    "timestamp": 1796217587922
+  },
+  {
+    "id": "batch_000019",
+    "origin": "@notreda/engine3d",
+    "action": "editWireRoute",
+    "label": "Kablo yolunu düzenle",
+    "commands": [
+      {
+        "type": "wire.update",
+        "wireId": "wire_000016",
+        "patch": {
+          "route": {
+            "points": [],
+            "curvature": 0.6
+          }
+        }
+      }
+    ],
+    "undoable": true,
+    "timestamp": 1796217587923
+  },
+  {
+    "id": "batch_000020",
+    "origin": "@notreda/engine3d",
+    "action": "moveComponents",
+    "label": "Bileşenleri taşı",
+    "commands": [
+      {
+        "type": "pin.disconnect",
+        "pin": {
+          "componentId": "cmp_000007",
+          "pinId": "1"
+        },
+        "target": {
+          "componentId": "cmp_000003",
+          "pinId": "A10"
+        }
+      },
+      {
+        "type": "pin.disconnect",
+        "pin": {
+          "componentId": "cmp_000007",
+          "pinId": "2"
+        },
+        "target": {
+          "componentId": "cmp_000003",
+          "pinId": "A14"
+        }
+      },
+      {
+        "type": "component.transform",
+        "componentId": "cmp_000007",
+        "transform": {
+          "position": {
+            "x": -50.8,
+            "y": 8.5,
+            "z": 11.43
+          },
+          "rotation": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          }
+        }
+      },
+      {
+        "type": "pin.connect",
+        "pin": {
+          "componentId": "cmp_000007",
+          "pinId": "1"
+        },
+        "target": {
+          "componentId": "cmp_000003",
+          "pinId": "B10"
+        }
+      },
+      {
+        "type": "pin.connect",
+        "pin": {
+          "componentId": "cmp_000007",
+          "pinId": "2"
+        },
+        "target": {
+          "componentId": "cmp_000003",
+          "pinId": "B14"
+        }
+      }
+    ],
+    "undoable": true,
+    "timestamp": 1796217587924
+  },
+  {
+    "id": "batch_000021",
+    "origin": "@notreda/engine3d",
+    "action": "moveComponents",
+    "label": "Bileşenleri taşı",
+    "commands": [
+      {
+        "type": "pin.disconnect",
+        "pin": {
+          "componentId": "cmp_000007",
+          "pinId": "1"
+        },
+        "target": {
+          "componentId": "cmp_000003",
+          "pinId": "B10"
+        }
+      },
+      {
+        "type": "pin.disconnect",
+        "pin": {
+          "componentId": "cmp_000007",
+          "pinId": "2"
+        },
+        "target": {
+          "componentId": "cmp_000003",
+          "pinId": "B14"
+        }
+      },
+      {
+        "type": "component.transform",
+        "componentId": "cmp_000007",
+        "transform": {
+          "position": {
+            "x": -50.8,
+            "y": 8.5,
+            "z": 13.97
+          },
+          "rotation": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          }
+        }
+      },
+      {
+        "type": "pin.connect",
+        "pin": {
+          "componentId": "cmp_000007",
+          "pinId": "1"
+        },
+        "target": {
+          "componentId": "cmp_000003",
+          "pinId": "A10"
+        }
+      },
+      {
+        "type": "pin.connect",
+        "pin": {
+          "componentId": "cmp_000007",
+          "pinId": "2"
+        },
+        "target": {
+          "componentId": "cmp_000003",
+          "pinId": "A14"
+        }
+      }
+    ],
+    "undoable": true,
+    "timestamp": 1796217587924
+  },
+  {
+    "id": "batch_000022",
+    "origin": "@notreda/engine3d",
+    "action": "updateComponent",
+    "label": "Bileşeni güncelle",
+    "commands": [
+      {
+        "type": "component.update",
+        "componentId": "cmp_000003",
+        "patch": {
+          "links": {
+            "bridge-TP": false
+          }
+        }
+      }
+    ],
+    "undoable": true,
+    "timestamp": 1796217587925
+  },
+  {
+    "id": "batch_000023",
+    "origin": "@notreda/engine3d",
+    "action": "updateComponent",
+    "label": "Bileşeni güncelle",
+    "commands": [
+      {
+        "type": "component.update",
+        "componentId": "cmp_000003",
+        "patch": {
+          "links": {
+            "bridge-TP": true
+          }
+        }
+      }
+    ],
+    "undoable": true,
+    "timestamp": 1796217587925
+  },
+  {
+    "id": "batch_000024",
+    "origin": "@notreda/engine3d",
+    "action": "recolorWire",
+    "label": "Kablo rengini değiştir",
+    "commands": [
+      {
+        "type": "wire.update",
+        "wireId": "wire_000016",
+        "patch": {
+          "color": "#2b6fd6"
+        }
+      }
+    ],
+    "undoable": true,
+    "timestamp": 1796217587925
+  },
+  {
+    "id": "batch_000025",
+    "origin": "@notreda/engine3d",
+    "action": "recolorWire",
+    "label": "Kablo rengini değiştir",
+    "commands": [
+      {
+        "type": "wire.update",
+        "wireId": "wire_000016",
+        "patch": {
+          "color": "#26272a"
+        }
+      }
+    ],
+    "undoable": true,
+    "timestamp": 1796217587925
+  },
+  {
+    "id": "batch_000027",
+    "origin": "@notreda/engine3d",
+    "action": "addComponent",
+    "label": "Bileşen ekle",
+    "commands": [
+      {
+        "type": "component.add",
+        "component": {
+          "id": "cmp_000026",
+          "definitionId": "notreda.test.capacitor-electrolytic",
+          "name": "C1",
+          "transform": {
+            "position": {
+              "x": 46.99,
+              "y": 8.5,
+              "z": 11.43
+            },
+            "rotation": {
+              "x": 0,
+              "y": 0,
+              "z": 0
+            }
+          },
+          "properties": {
+            "capacitance": 0.0001,
+            "ratedVoltage": 25
+          },
+          "contacts": [
+            {
+              "pinId": "P",
+              "target": {
+                "componentId": "cmp_000003",
+                "pinId": "B50"
+              }
+            },
+            {
+              "pinId": "N",
+              "target": {
+                "componentId": "cmp_000003",
+                "pinId": "B51"
+              }
+            }
+          ]
+        }
+      }
+    ],
+    "undoable": true,
+    "timestamp": 1796217587926
+  },
+  {
+    "id": "batch_000031",
+    "origin": "@notreda/engine3d",
+    "action": "addWire",
+    "label": "Kablo bağla",
+    "commands": [
+      {
+        "type": "wire.add",
+        "wire": {
+          "id": "wire_000030",
+          "start": {
+            "pin": {
+              "componentId": "cmp_000003",
+              "pinId": "A50"
+            }
+          },
+          "end": {
+            "pin": {
+              "componentId": "cmp_000003",
+              "pinId": "TN40"
+            }
+          },
+          "netId": null,
+          "color": "#26272a",
+          "route": {
+            "points": [],
+            "curvature": 0.45
+          },
+          "diameter": 1.4
+        }
+      }
+    ],
+    "undoable": true,
+    "timestamp": 1796217587926
+  },
+  {
+    "id": "batch_000032",
+    "origin": "@notreda/engine3d",
+    "action": "removeWire",
+    "label": "Kabloyu sil",
+    "commands": [
+      {
+        "type": "wire.remove",
+        "wireId": "wire_000030"
+      }
+    ],
+    "undoable": true,
+    "timestamp": 1796217587926
+  },
+  {
+    "id": "batch_000033",
+    "origin": "@notreda/engine3d",
+    "action": "removeSelection",
+    "label": "Seçimi sil",
+    "commands": [
+      {
+        "type": "component.remove",
+        "componentId": "cmp_000026"
+      }
+    ],
+    "undoable": true,
+    "timestamp": 1796217587927
+  },
+  {
+    "id": "batch_000034",
+    "origin": "@notreda/engine3d",
+    "action": "updateSettings",
+    "label": "Görünüm ayarlarını kaydet",
+    "commands": [
+      {
+        "type": "settings.update",
+        "patch": {
+          "camera": {
+            "projection": "perspective",
+            "target": {
+              "x": 0,
+              "y": 8,
+              "z": 0
+            },
+            "distance": 430,
+            "azimuth": 28,
+            "polar": 54
+          },
+          "gridSnap": true,
+          "gridSize": 2.54
+        }
+      }
+    ],
+    "undoable": false,
+    "timestamp": 1796217587927
+  }
+]

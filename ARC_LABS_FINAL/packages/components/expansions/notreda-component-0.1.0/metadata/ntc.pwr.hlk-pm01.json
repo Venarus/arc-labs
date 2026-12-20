@@ -1,0 +1,493 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "ntc.pwr.hlk-pm01",
+ "typeNumber": 2504,
+ "category": "power",
+ "classification": {
+  "contractCategory": "power-sources",
+  "group": {
+   "id": "ac-dc-power-modules",
+   "names": {
+    "tr": "AC-DC Güç Modülleri",
+    "en": "AC-DC Power Modules"
+   }
+  }
+ },
+ "names": {
+  "tr": "HLK-PM01 AC-DC güç modülü (5 V, 3 W)",
+  "en": "HLK-PM01 AC-DC power module (5 V, 3 W)"
+ },
+ "description": {
+  "tr": "HLK-PM01 AC-DC güç modülü (5 V, 3 W). Kılıf/yapı: Kapalı (reçineli) modül, 34 × 20,2 × 15 mm. Başlıca değerler: AC giriş gerilimi (en az) 90 V (AC); AC giriş gerilimi (en çok) 264 V (AC); Çıkış gerilimi 5 V; Çıkış akımı (en çok) 600 mA; Anma gücü 3 W. Şebeke gerilimine bağlanır; yalıtım mesafelerine ve sigorta kullanımına dikkat edilmelidir.",
+  "en": "HLK-PM01 AC-DC power module (5 V, 3 W). Package: Encapsulated module 34x20.2x15 mm. Key values: AC input voltage (min) 90 V; AC input voltage (max) 264 V; Output voltage 5 V; Output current (max) 600 mA; Rated power 3 W."
+ },
+ "keywords": [
+  "hlk-pm01",
+  "encapsulated module 34x20.2x15 mm",
+  "shenzhen hi-link electronic",
+  "ac dc module",
+  "ac-dc güç modülleri",
+  "hlk-pm03",
+  "hlk-pm12"
+ ],
+ "referenceDesignatorPrefix": "PS",
+ "variant": {
+  "package": "Encapsulated module 34x20.2x15 mm",
+  "manufacturer": "Shenzhen Hi-Link Electronic",
+  "partNumber": "HLK-PM01"
+ },
+ "mounting": {
+  "type": "tht",
+  "breadboardCompatible": false,
+  "pinPitchMm": 5.08,
+  "rowSpacingMm": 29.4,
+  "placement": {
+   "hosts": [
+    "pcb"
+   ],
+   "snap": "none",
+   "rotationStepDeg": 90,
+   "straddlesCentreChannel": false,
+   "insertion": "downward-plugs",
+   "notesTr": null
+  }
+ },
+ "physical": {
+  "units": "mm",
+  "frame": "right-handed, +Y up, seating plane Y = 0",
+  "boundingBox": {
+   "min": [
+    -17.0,
+    -3.3,
+    -10.1
+   ],
+   "max": [
+    17.0,
+    15.32,
+    10.1
+   ]
+  },
+  "size": {
+   "x": 34.0,
+   "y": 18.62,
+   "z": 20.2
+  },
+  "nominalBody": {
+   "length": 34.0,
+   "width": 20.2,
+   "height": 15.0
+  },
+  "dimensionSource": "nominal değerler; kaynak: üretici belgesi",
+  "dimensionVerification": "nominal-generic"
+ },
+ "pins": [
+  {
+   "id": "p1",
+   "number": "1",
+   "name": "AC",
+   "displayName": {
+    "tr": "AC",
+    "en": "AC"
+   },
+   "electricalType": "passive",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_000_1",
+     "position": [
+      -14.7,
+      0.0,
+      2.54
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "tht-lead",
+     "contact": {
+      "shape": "round",
+      "sizeMm": [
+       1.0,
+       1.0
+      ],
+      "lengthMm": 3.3
+     },
+     "anchorOffsetMm": [
+      0.0,
+      3.3,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2",
+   "number": "2",
+   "name": "AC",
+   "displayName": {
+    "tr": "AC",
+    "en": "AC"
+   },
+   "electricalType": "passive",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_001_2",
+     "position": [
+      -14.7,
+      0.0,
+      -2.54
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "tht-lead",
+     "contact": {
+      "shape": "round",
+      "sizeMm": [
+       1.0,
+       1.0
+      ],
+      "lengthMm": 3.3
+     },
+     "anchorOffsetMm": [
+      0.0,
+      3.3,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p3",
+   "number": "3",
+   "name": "-Vo",
+   "displayName": {
+    "tr": "-Vo",
+    "en": "-Vo"
+   },
+   "electricalType": "ground",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_002_3",
+     "position": [
+      14.7,
+      0.0,
+      7.62
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "tht-lead",
+     "contact": {
+      "shape": "round",
+      "sizeMm": [
+       1.0,
+       1.0
+      ],
+      "lengthMm": 3.3
+     },
+     "anchorOffsetMm": [
+      0.0,
+      3.3,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p4",
+   "number": "4",
+   "name": "+Vo",
+   "displayName": {
+    "tr": "+Vo",
+    "en": "+Vo"
+   },
+   "electricalType": "power-out",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_003_4",
+     "position": [
+      14.7,
+      0.0,
+      -7.62
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "tht-lead",
+     "contact": {
+      "shape": "round",
+      "sizeMm": [
+       1.0,
+       1.0
+      ],
+      "lengthMm": 3.3
+     },
+     "anchorOffsetMm": [
+      0.0,
+      3.3,
+      0.0
+     ]
+    }
+   ]
+  }
+ ],
+ "internalConnections": [],
+ "electrical": {
+  "parameters": [
+   {
+    "id": "vac_min",
+    "name": {
+     "tr": "AC giriş gerilimi (en az)",
+     "en": "AC input voltage (min)"
+    },
+    "unit": "V",
+    "unitSymbol": "V",
+    "valueType": "number",
+    "default": 90.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "rating",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": "AC"
+   },
+   {
+    "id": "vac_max",
+    "name": {
+     "tr": "AC giriş gerilimi (en çok)",
+     "en": "AC input voltage (max)"
+    },
+    "unit": "V",
+    "unitSymbol": "V",
+    "valueType": "number",
+    "default": 264.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "rating",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": "AC"
+   },
+   {
+    "id": "vout",
+    "name": {
+     "tr": "Çıkış gerilimi",
+     "en": "Output voltage"
+    },
+    "unit": "V",
+    "unitSymbol": "V",
+    "valueType": "number",
+    "default": 5.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": null
+   },
+   {
+    "id": "iout_max",
+    "name": {
+     "tr": "Çıkış akımı (en çok)",
+     "en": "Output current (max)"
+    },
+    "unit": "A",
+    "unitSymbol": "A",
+    "valueType": "number",
+    "default": 0.6,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": null
+   },
+   {
+    "id": "p_rated",
+    "name": {
+     "tr": "Anma gücü",
+     "en": "Rated power"
+    },
+    "unit": "W",
+    "unitSymbol": "W",
+    "valueType": "number",
+    "default": 3.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": null
+   },
+   {
+    "id": "v_iso",
+    "name": {
+     "tr": "Yalıtım gerilimi",
+     "en": "Isolation voltage"
+    },
+    "unit": "V",
+    "unitSymbol": "V",
+    "valueType": "number",
+    "default": 3000.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": "AC"
+   }
+  ],
+  "simulation": {
+   "modelRef": null,
+   "deviceHint": null,
+   "status": "not-available"
+  }
+ },
+ "schematic": {
+  "symbolRef": null,
+  "status": "generated-block"
+ },
+ "pcb": {
+  "footprintRef": "ntc.fp.encapsulated-module-34x20.2x15-mm.1fe466cb",
+  "kicadEquivalent": null,
+  "packageName": "Encapsulated module 34x20.2x15 mm",
+  "footprintVerified": false,
+  "status": "available"
+ },
+ "assets": {
+  "model": "models/ntc.pwr.hlk-pm01.glb",
+  "thumbnail": "thumbnails/ntc.pwr.hlk-pm01.webp",
+  "metadata": "metadata/ntc.pwr.hlk-pm01.json",
+  "blendSource": ""
+ },
+ "materials": [
+  "plastic_black",
+  "pin_tin",
+  "marking"
+ ],
+ "dynamicMaterials": [],
+ "interactiveParts": [],
+ "attachPoints": [],
+ "extensions": {
+  "source": {
+   "package": "notreda-labs-yeni-bilesenler-0.1.0-20261203",
+   "libraryVersion": "0.1.0",
+   "category": "power",
+   "subcategory": "ac_dc_module",
+   "family": "HLK-PM01",
+   "geometryId": "gd16164410ef0e02a",
+   "template": "box_tht",
+   "technicalVerification": "pending_review"
+  },
+  "variants": [
+   {
+    "part_number": "HLK-PM03",
+    "vout_V": 3.3
+   },
+   {
+    "part_number": "HLK-PM12",
+    "vout_V": 12.0
+   }
+  ],
+  "marking": [
+   "HLK-PM01"
+  ]
+ },
+ "modelStats": {
+  "triangles": 196,
+  "vertices": 236,
+  "meshes": 1,
+  "nodes": 5,
+  "instancedNodes": 0,
+  "materials": 3,
+  "textures": 0,
+  "glbBytes": 10576,
+  "generationSeconds": 0,
+  "exportSeconds": 0,
+  "thumbnailSeconds": 0,
+  "usesGpuInstancing": false,
+  "glbDrawCalls": 3
+ },
+ "capabilities": {
+  "visualModel": "available",
+  "physicalMetadata": "validated",
+  "electricalPins": "requires-validation",
+  "simulationModel": "not-applicable",
+  "schematicSymbol": "not-available",
+  "pcbFootprint": "available"
+ },
+ "validation": {
+  "status": "validated",
+  "pinMappingSource": "requires-validation",
+  "checks": {
+   "sourceGeometryValidation": {
+    "ok": true,
+    "detail": "automatic geometry validation of the source package"
+   },
+   "anchorPositions": {
+    "ok": true,
+    "detail": "every pin anchor of the GLB within 0.02 mm of the metadata position"
+   },
+   "glbContainer": {
+    "ok": true
+   },
+   "noTextures": {
+    "ok": true
+   }
+  },
+  "validatedAt": "2026-12-02T23:44:26Z",
+  "validatorVersion": "import_expansion 1.0.0"
+ },
+ "notes": {
+  "tr": [
+   "Teknik veriler (pin adları, anma değerleri, ölçüler) atıf yapılan belgelere dayanılarak derlenmiştir; üretici belgesiyle karşılaştırılarak doğrulanmamıştır."
+  ]
+ },
+ "references": [
+  {
+   "title": "HLK-PM01 data sheet",
+   "publisher": "Shenzhen Hi-Link Electronic",
+   "url": null,
+   "document": null,
+   "usedFor": [
+    "pinout",
+    "ratings",
+    "package"
+   ],
+   "verification": "engineering-knowledge",
+   "accessed": "",
+   "redistributed": false
+  }
+ ],
+ "provenance": {
+  "geometry": "Bu proje için üretilmiş özgün parametrik model (şablon: box_tht)",
+  "data": "Belirtilen üretici belgeleri ve standartlardan yapay zekâ destekli derleme",
+  "authoring": "ai_assisted",
+  "generator": "notreda_gen",
+  "sourcePackage": "notreda-labs-yeni-bilesenler-0.1.0-20261203",
+  "license": {
+   "model_3d": "Özgün geometri; üçüncü taraf CAD verisi kullanılmamıştır. Hak sahibi: proje sahibi.",
+   "metadata": "Olgusal teknik veriler; atıf yapılan belgeler yayıncılarına aittir.",
+   "generator": "GPL-3.0-or-later (Blender bpy betikleri)",
+   "trademarks": "Üretici adları ve parça numaraları yalnızca tanımlama amacıyla kullanılır."
+  },
+  "thirdPartyAssets": []
+ }
+}

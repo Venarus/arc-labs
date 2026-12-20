@@ -1,0 +1,92 @@
+{
+  "id": "switch_spdt",
+  "componentDefinitionId": "switch_spdt",
+  "name": {
+    "tr": "Anahtar (SPDT)",
+    "en": "Switch (SPDT)"
+  },
+  "category": "switch",
+  "referencePrefix": "SW",
+  "units": [
+    {
+      "name": "",
+      "graphics": [
+        {
+          "type": "circle",
+          "cx": -2.5,
+          "cy": 0,
+          "r": 0.6,
+          "fill": "none"
+        },
+        {
+          "type": "circle",
+          "cx": 2.5,
+          "cy": -2.5,
+          "r": 0.6,
+          "fill": "none"
+        },
+        {
+          "type": "circle",
+          "cx": 2.5,
+          "cy": 2.5,
+          "r": 0.6,
+          "fill": "none"
+        },
+        {
+          "type": "line",
+          "x1": -1.9,
+          "y1": -0.2,
+          "x2": 2.2,
+          "y2": -2
+        }
+      ],
+      "pins": [
+        {
+          "id": "2",
+          "name": "COM",
+          "number": "2",
+          "x": -7.5,
+          "y": 0,
+          "side": "left",
+          "length": 4.4,
+          "electricalType": "passive",
+          "hideName": true
+        },
+        {
+          "id": "1",
+          "name": "1",
+          "number": "1",
+          "x": 7.5,
+          "y": -2.5,
+          "side": "right",
+          "length": 4.4,
+          "electricalType": "passive",
+          "hideName": true
+        },
+        {
+          "id": "3",
+          "name": "3",
+          "number": "3",
+          "x": 7.5,
+          "y": 2.5,
+          "side": "right",
+          "length": 4.4,
+          "electricalType": "passive",
+          "hideName": true
+        }
+      ]
+    }
+  ],
+  "parameters": [],
+  "defaultValue": "SPDT",
+  "keywords": [
+    "anahtar",
+    "sürgülü",
+    "spdt"
+  ],
+  "verification": {
+    "status": "generic",
+    "sources": [],
+    "note": "Pin 2 is the common contact (centre pin of a 3-pin slide switch)."
+  }
+}

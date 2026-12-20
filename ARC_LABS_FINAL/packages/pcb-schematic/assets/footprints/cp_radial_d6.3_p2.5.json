@@ -1,0 +1,94 @@
+{
+  "id": "cp_radial_d6.3_p2.5",
+  "name": {
+    "tr": "Elektrolitik Kondansatör Ø6.3 (2.5 mm)",
+    "en": "Electrolytic Capacitor D6.3 (2.5 mm)"
+  },
+  "packageName": "CP-Radial-D6.3-P2.5",
+  "mounting": "through_hole",
+  "compatibleComponents": [
+    "capacitor_polarized"
+  ],
+  "pads": [
+    {
+      "number": "1",
+      "type": "through_hole",
+      "shape": "rect",
+      "x": -1.25,
+      "y": 0,
+      "width": 1.6,
+      "height": 1.6,
+      "drill": {
+        "diameter": 0.8
+      }
+    },
+    {
+      "number": "2",
+      "type": "through_hole",
+      "shape": "circle",
+      "x": 1.25,
+      "y": 0,
+      "width": 1.6,
+      "height": 1.6,
+      "drill": {
+        "diameter": 0.8
+      }
+    }
+  ],
+  "graphics": [
+    {
+      "type": "circle",
+      "layer": "silk",
+      "cx": 0,
+      "cy": 0,
+      "r": 3.15,
+      "width": 0.15
+    },
+    {
+      "type": "line",
+      "layer": "silk",
+      "x1": -4.15,
+      "y1": -1.2,
+      "x2": -3.35,
+      "y2": -1.2,
+      "width": 0.15
+    },
+    {
+      "type": "line",
+      "layer": "silk",
+      "x1": -3.75,
+      "y1": -1.6,
+      "x2": -3.75,
+      "y2": -0.8,
+      "width": 0.15
+    }
+  ],
+  "courtyard": {
+    "minX": -3.4,
+    "minY": -3.4,
+    "maxX": 3.4,
+    "maxY": 3.4
+  },
+  "origin": "centre",
+  "orientation": "Pin 1 at the left (two-pin and in-line parts) or top-left (dual row parts).",
+  "body": {
+    "shape": "cylinder_vertical",
+    "width": 6.3,
+    "length": 6.3,
+    "height": 11.2
+  },
+  "verification": {
+    "status": "verified",
+    "sources": [
+      {
+        "title": "Panasonic aluminium electrolytic capacitors, FR series (lead spacing F and lead diameter d per case size)",
+        "url": "https://media.digikey.com/pdf/Data%20Sheets/Panasonic%20Electronic%20Components/EEU-FR_Series.pdf"
+      }
+    ],
+    "note": "RESEARCH: Case diameter 6.3 mm: lead spacing 2.5 mm, lead 0.5 mm -> 0.8 mm hole. Pad 1 (square) = positive. Can height varies."
+  },
+  "keywords": [
+    "elektrolitik",
+    "kondansatör"
+  ]
+}

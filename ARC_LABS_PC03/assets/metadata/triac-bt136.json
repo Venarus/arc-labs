@@ -1,0 +1,439 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "triac-bt136",
+ "typeNumber": 29,
+ "category": "semiconductor",
+ "names": {
+  "tr": "Triyak (BT136-600E)",
+  "en": "TRIAC (BT136-600E)"
+ },
+ "description": {
+  "tr": "600 V, 4 A hassas kapılı triyak, TO-220AB kılıf. Bacak sırası: MT1, MT2, G."
+ },
+ "keywords": [
+  "to-220",
+  "triyak",
+  "triac",
+  "ac anahtar",
+  "bt136"
+ ],
+ "referenceDesignatorPrefix": "Q",
+ "variant": {
+  "manufacturer": "WeEn Semiconductors (NXP)",
+  "partNumber": "BT136-600E",
+  "package": "TO-220AB"
+ },
+ "mounting": {
+  "type": "tht",
+  "breadboardCompatible": true,
+  "pinPitchMm": 2.54,
+  "rowSpacingMm": null,
+  "placement": {
+   "hosts": [
+    "breadboard",
+    "pcb"
+   ],
+   "snap": "breadboard-grid",
+   "rotationStepDeg": 90,
+   "straddlesCentreChannel": false,
+   "notesTr": "Üç bacak ardışık üç ayrı şeride takılır; yüksek akımda soğutucu gerekir."
+  }
+ },
+ "physical": {
+  "units": "mm",
+  "frame": "right-handed, +Y up, seating plane Y = 0",
+  "boundingBox": {
+   "min": [
+    -5.0,
+    -5.0,
+    -2.55
+   ],
+   "max": [
+    5.0,
+    19.2,
+    1.97
+   ]
+  },
+  "size": {
+   "x": 10.0,
+   "y": 24.2,
+   "z": 4.52
+  },
+  "nominalBody": {
+   "width": 10.0,
+   "depth": 4.5,
+   "height": 15.6,
+   "leadPitch": 2.54
+  },
+  "dimensionSource": "standard-outline",
+  "dimensionVerification": "engineering-knowledge"
+ },
+ "pins": [
+  {
+   "id": "mt1",
+   "number": "1",
+   "name": "MT1",
+   "electricalType": "passive",
+   "displayName": {
+    "tr": "Ana uç 1 (MT1)",
+    "en": "Main terminal 1"
+   },
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "CP__mt1__main",
+     "position": [
+      -2.54,
+      0.0,
+      0.0
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "tht-lead",
+     "contact": {
+      "shape": "flat",
+      "sizeMm": [
+       0.8,
+       0.5
+      ],
+      "lengthMm": 5.0
+     }
+    }
+   ]
+  },
+  {
+   "id": "mt2",
+   "number": "2",
+   "name": "MT2",
+   "electricalType": "passive",
+   "displayName": {
+    "tr": "Ana uç 2 (MT2)",
+    "en": "Main terminal 2"
+   },
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "CP__mt2__main",
+     "position": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "tht-lead",
+     "contact": {
+      "shape": "flat",
+      "sizeMm": [
+       0.8,
+       0.5
+      ],
+      "lengthMm": 5.0
+     }
+    },
+    {
+     "id": "tab",
+     "node": "CP__mt2__tab",
+     "position": [
+      0.0,
+      16.4,
+      -2.55
+     ],
+     "direction": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "connector": "mounting-tab",
+     "contact": {
+      "shape": "flat",
+      "sizeMm": [
+       10.0,
+       1.27
+      ],
+      "lengthMm": null
+     },
+     "noteTr": "Metal soğutucu sekmesi orta bacağa elektriksel olarak bağlıdır."
+    }
+   ]
+  },
+  {
+   "id": "g",
+   "number": "3",
+   "name": "G",
+   "electricalType": "input",
+   "displayName": {
+    "tr": "Kapı (Gate)",
+    "en": "Gate"
+   },
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "CP__g__main",
+     "position": [
+      2.54,
+      0.0,
+      0.0
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "tht-lead",
+     "contact": {
+      "shape": "flat",
+      "sizeMm": [
+       0.8,
+       0.5
+      ],
+      "lengthMm": 5.0
+     }
+    }
+   ]
+  }
+ ],
+ "internalConnections": [],
+ "electrical": {
+  "parameters": [
+   {
+    "id": "gateTriggerCurrent",
+    "name": {
+     "tr": "Kapı tetikleme akımı (model)",
+     "en": "Gate trigger current (model)"
+    },
+    "unit": "A",
+    "unitSymbol": "A",
+    "valueType": "number",
+    "default": 0.005,
+    "min": 0.001,
+    "max": 0.025,
+    "options": null,
+    "kind": "configurable",
+    "source": "generic-default",
+    "editable": true,
+    "noteTr": null
+   },
+   {
+    "id": "holdingCurrent",
+    "name": {
+     "tr": "Tutma akımı (model)",
+     "en": "Holding current (model)"
+    },
+    "unit": "A",
+    "unitSymbol": "A",
+    "valueType": "number",
+    "default": 0.01,
+    "min": 0.001,
+    "max": 0.03,
+    "options": null,
+    "kind": "configurable",
+    "source": "generic-default",
+    "editable": true,
+    "noteTr": null
+   },
+   {
+    "id": "vdrm",
+    "name": {
+     "tr": "Tekrarlı tepe kapama gerilimi",
+     "en": "Repetitive peak off-state voltage"
+    },
+    "unit": "V",
+    "unitSymbol": "V",
+    "valueType": "number",
+    "default": 600.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "rating",
+    "source": "manufacturer-spec",
+    "editable": false,
+    "noteTr": null
+   },
+   {
+    "id": "itRms",
+    "name": {
+     "tr": "Azami etkin akım",
+     "en": "RMS on-state current"
+    },
+    "unit": "A",
+    "unitSymbol": "A",
+    "valueType": "number",
+    "default": 4.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "rating",
+    "source": "manufacturer-spec",
+    "editable": false,
+    "noteTr": null
+   }
+  ],
+  "simulation": {
+   "modelRef": "notreda.sim.triac",
+   "deviceHint": "BT136-600E",
+   "status": "reference-only"
+  }
+ },
+ "schematic": {
+  "symbolRef": "notreda.sym.triac",
+  "status": "reference-only"
+ },
+ "pcb": {
+  "footprintRef": "notreda.fp.TO-220-3_Vertical",
+  "kicadEquivalent": "Package_TO_SOT_THT:TO-220-3_Vertical",
+  "packageName": "TO-220AB",
+  "footprintVerified": false,
+  "status": "reference-only"
+ },
+ "assets": {
+  "model": "assets/models/triac-bt136.glb",
+  "thumbnail": "assets/thumbnails/triac-bt136.png",
+  "metadata": "assets/metadata/triac-bt136.json",
+  "blendSource": "blender/source/triac-bt136.blend"
+ },
+ "materials": [
+  "NL_epoxy_black",
+  "NL_ink_laser",
+  "NL_metal_steel",
+  "NL_metal_tin"
+ ],
+ "dynamicMaterials": [],
+ "interactiveParts": [],
+ "attachPoints": [],
+ "extensions": {},
+ "modelStats": {
+  "triangles": 313,
+  "vertices": 321,
+  "meshes": 1,
+  "nodes": 6,
+  "instancedNodes": 0,
+  "materials": 4,
+  "textures": 0,
+  "glbBytes": 16368,
+  "generationSeconds": 0.1628,
+  "exportSeconds": 0.0416,
+  "thumbnailSeconds": 2.9093,
+  "usesGpuInstancing": false,
+  "glbVertices": 417,
+  "glbDrawCalls": 4,
+  "worstAnchorDistanceMm": 1.8036
+ },
+ "capabilities": {
+  "visualModel": "available",
+  "physicalMetadata": "validated",
+  "electricalPins": "validated",
+  "simulationModel": "reference-only",
+  "schematicSymbol": "reference-only",
+  "pcbFootprint": "reference-only"
+ },
+ "validation": {
+  "status": "validated",
+  "pinMappingSource": "web-crosscheck",
+  "checks": {
+   "requiredFields": {
+    "ok": true
+   },
+   "schemaVersion": {
+    "ok": true
+   },
+   "assetPathsPortable": {
+    "ok": true
+   },
+   "assetFilesExist": {
+    "ok": true
+   },
+   "thumbnail": {
+    "ok": true
+   },
+   "thumbnailMetadataFree": {
+    "ok": true
+   },
+   "blendSource": {
+    "ok": true
+   },
+   "pinDefinitions": {
+    "ok": true
+   },
+   "internalConnections": {
+    "ok": true
+   },
+   "electricalParameters": {
+    "ok": true
+   },
+   "materialsKnown": {
+    "ok": true
+   },
+   "glbContainer": {
+    "ok": true
+   },
+   "rootNode": {
+    "ok": true,
+    "detail": "scene roots: ['NL_ROOT__triac-bt136']"
+   },
+   "noTextures": {
+    "ok": true
+   },
+   "materialsMatch": {
+    "ok": true
+   },
+   "triangleCount": {
+    "ok": true
+   },
+   "unitScaleMetres": {
+    "ok": true,
+    "detail": "largest dimension 24.200 mm"
+   },
+   "boundingBox": {
+    "ok": true
+   },
+   "anchorPositions": {
+    "ok": true
+   },
+   "interactiveAndAttachNodes": {
+    "ok": true
+   },
+   "anchorGeometry": {
+    "ok": true
+   }
+  },
+  "validatedAt": "2026-12-02T13:19:16Z",
+  "validatorVersion": "1.0.0"
+ },
+ "notes": {
+  "tr": [
+   "Pin 1, yazılı ön yüz size bakarken soldadır. Metal sekme orta bacağa bağlıdır."
+  ]
+ },
+ "references": [
+  {
+   "title": "BT136-600E datasheet",
+   "publisher": "WeEn Semiconductors (NXP)",
+   "url": "https://www.ween-semi.com",
+   "document": null,
+   "usedFor": [
+    "pinout",
+    "ratings",
+    "package"
+   ],
+   "verification": "web-crosscheck",
+   "accessed": "2026-12-02",
+   "redistributed": false
+  }
+ ],
+ "provenance": {
+  "geometry": "original-procedural",
+  "generator": "nlgen 1.0.0",
+  "template": "leaded.to220",
+  "blenderVersion": "5.3.0",
+  "generatedAt": "2026-12-02T13:12:02Z",
+  "thirdPartyAssets": [],
+  "license": "unassigned - pending NOTREDA Labs licensing decision"
+ }
+}

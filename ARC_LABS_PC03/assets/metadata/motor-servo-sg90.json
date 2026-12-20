@@ -1,0 +1,542 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "motor-servo-sg90",
+ "typeNumber": 77,
+ "category": "output",
+ "names": {
+  "tr": "Servo Motor (SG90 Mikro)",
+  "en": "Servo Motor (SG90 Micro)"
+ },
+ "description": {
+  "tr": "9 g sınıfı mikro RC servo. Gövde yaklaşık 22,8 × 12,2 × 22,7 mm, kulaklarla 32,3 mm. Üç telli kablo: kahverengi GND, kırmızı VCC, turuncu sinyal."
+ },
+ "keywords": [
+  "servo",
+  "sg90",
+  "motor",
+  "pwm"
+ ],
+ "referenceDesignatorPrefix": "M",
+ "variant": {
+  "manufacturer": "Tower Pro",
+  "partNumber": "SG90",
+  "package": "9 g mikro servo, 3 pin dişi fiş"
+ },
+ "mounting": {
+  "type": "free",
+  "breadboardCompatible": false,
+  "pinPitchMm": null,
+  "rowSpacingMm": null,
+  "placement": {
+   "hosts": [
+    "workbench"
+   ],
+   "snap": "free",
+   "rotationStepDeg": 0,
+   "straddlesCentreChannel": false,
+   "notesTr": "Dişi fiş 2,54 mm erkek pin başlığına veya atlama kablolarına takılır."
+  }
+ },
+ "physical": {
+  "units": "mm",
+  "frame": "right-handed, +Y up, seating plane Y = 0",
+  "boundingBox": {
+   "min": [
+    -16.15,
+    0.0,
+    -16.2
+   ],
+   "max": [
+    29.81,
+    29.9,
+    6.12
+   ]
+  },
+  "size": {
+   "x": 45.96,
+   "y": 29.9,
+   "z": 22.32
+  },
+  "nominalBody": {
+   "length": 22.8,
+   "width": 12.2,
+   "height": 22.7,
+   "tabSpan": 32.3
+  },
+  "dimensionSource": "manufacturer-datasheet",
+  "dimensionVerification": "web-crosscheck"
+ },
+ "pins": [
+  {
+   "id": "gnd",
+   "number": "1",
+   "name": "GND",
+   "electricalType": "ground",
+   "displayName": {
+    "tr": "Toprak (kahverengi)",
+    "en": "Ground (brown)"
+   },
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "CP__gnd__main",
+     "position": [
+      23.46,
+      0.0,
+      0.0
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "dupont-female",
+     "contact": {
+      "shape": "square",
+      "sizeMm": [
+       0.9
+      ],
+      "lengthMm": 6.5
+     },
+     "parentNode": "PART__plug"
+    }
+   ]
+  },
+  {
+   "id": "vcc",
+   "number": "2",
+   "name": "VCC",
+   "electricalType": "power-in",
+   "displayName": {
+    "tr": "Besleme (kırmızı)",
+    "en": "Supply (red)"
+   },
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "CP__vcc__main",
+     "position": [
+      26.0,
+      0.0,
+      0.0
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "dupont-female",
+     "contact": {
+      "shape": "square",
+      "sizeMm": [
+       0.9
+      ],
+      "lengthMm": 6.5
+     },
+     "parentNode": "PART__plug"
+    }
+   ]
+  },
+  {
+   "id": "signal",
+   "number": "3",
+   "name": "PWM",
+   "electricalType": "input",
+   "displayName": {
+    "tr": "Kontrol sinyali (turuncu)",
+    "en": "Control signal (orange)"
+   },
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "CP__signal__main",
+     "position": [
+      28.54,
+      0.0,
+      0.0
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "dupont-female",
+     "contact": {
+      "shape": "square",
+      "sizeMm": [
+       0.9
+      ],
+      "lengthMm": 6.5
+     },
+     "parentNode": "PART__plug"
+    }
+   ]
+  }
+ ],
+ "internalConnections": [],
+ "electrical": {
+  "parameters": [
+   {
+    "id": "supplyVoltage",
+    "name": {
+     "tr": "Besleme gerilimi",
+     "en": "Supply voltage"
+    },
+    "unit": "V",
+    "unitSymbol": "V",
+    "valueType": "number",
+    "default": 5.0,
+    "min": 4.8,
+    "max": 6.0,
+    "options": null,
+    "kind": "configurable",
+    "source": "generic-default",
+    "editable": true,
+    "noteTr": null
+   },
+   {
+    "id": "angle",
+    "name": {
+     "tr": "Mil açısı",
+     "en": "Shaft angle"
+    },
+    "unit": "deg",
+    "unitSymbol": "°",
+    "valueType": "number",
+    "default": 0.0,
+    "min": -90.0,
+    "max": 90.0,
+    "options": null,
+    "kind": "configurable",
+    "source": "generic-default",
+    "editable": true,
+    "noteTr": null
+   },
+   {
+    "id": "pulseMin",
+    "name": {
+     "tr": "En kısa darbe genişliği (model)",
+     "en": "Minimum pulse width (model)"
+    },
+    "unit": "s",
+    "unitSymbol": "s",
+    "valueType": "number",
+    "default": 0.0005,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "generic-default",
+    "editable": false,
+    "noteTr": null
+   },
+   {
+    "id": "pulseMax",
+    "name": {
+     "tr": "En uzun darbe genişliği (model)",
+     "en": "Maximum pulse width (model)"
+    },
+    "unit": "s",
+    "unitSymbol": "s",
+    "valueType": "number",
+    "default": 0.0024,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "generic-default",
+    "editable": false,
+    "noteTr": null
+   },
+   {
+    "id": "pulsePeriod",
+    "name": {
+     "tr": "Darbe periyodu",
+     "en": "Pulse period"
+    },
+    "unit": "s",
+    "unitSymbol": "s",
+    "valueType": "number",
+    "default": 0.02,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "generic-default",
+    "editable": false,
+    "noteTr": null
+   },
+   {
+    "id": "stallTorque",
+    "name": {
+     "tr": "Kilitli rotor torku (4,8 V)",
+     "en": "Stall torque (4.8 V)"
+    },
+    "unit": "N.m",
+    "unitSymbol": "N·m",
+    "valueType": "number",
+    "default": 0.176,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "generic-default",
+    "editable": false,
+    "noteTr": null
+   }
+  ],
+  "simulation": {
+   "modelRef": "notreda.sim.motor-servo-rc",
+   "deviceHint": null,
+   "status": "reference-only"
+  }
+ },
+ "schematic": {
+  "symbolRef": "notreda.sym.servo",
+  "status": "reference-only"
+ },
+ "pcb": {
+  "footprintRef": null,
+  "kicadEquivalent": null,
+  "packageName": "9 g mikro servo, 3 pin dişi fiş",
+  "footprintVerified": false,
+  "status": "not-applicable"
+ },
+ "assets": {
+  "model": "assets/models/motor-servo-sg90.glb",
+  "thumbnail": "assets/thumbnails/motor-servo-sg90.png",
+  "metadata": "assets/metadata/motor-servo-sg90.json",
+  "blendSource": "blender/source/motor-servo-sg90.blend"
+ },
+ "materials": [
+  "NL_ink_white",
+  "NL_plastic_blue",
+  "NL_plastic_brown",
+  "NL_plastic_white",
+  "NL_rubber_black",
+  "NL_wire_brown",
+  "NL_wire_orange",
+  "NL_wire_red"
+ ],
+ "dynamicMaterials": [],
+ "interactiveParts": [
+  {
+   "node": "PART__horn",
+   "kind": "rotary",
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "pivot": [
+    -5.4,
+    26.7,
+    0.0
+   ],
+   "limits": [
+    -90.0,
+    90.0
+   ],
+   "parameter": "angle",
+   "noteTr": "Çıkış mili ±90° döner; 0° darbe genişliği 1,5 ms'ye karşılık gelir."
+  },
+  {
+   "node": "PART__plug",
+   "kind": "free-end",
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "pivot": [
+    26.0,
+    0.0,
+    0.0
+   ],
+   "limits": [
+    0.0,
+    0.0
+   ],
+   "parameter": null,
+   "noteTr": "3 pinli dişi fiş bağımsız konumlandırılır; kablo 3B motor tarafından üretilir."
+  }
+ ],
+ "attachPoints": [
+  {
+   "id": "cable_plug",
+   "node": "ATTACH__cable_plug",
+   "kind": "cable-exit",
+   "position": [
+    26.0,
+    15.5,
+    0.0
+   ],
+   "direction": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "parentNode": "PART__plug"
+  },
+  {
+   "id": "cable_body",
+   "node": "ATTACH__cable_body",
+   "kind": "cable-exit",
+   "position": [
+    12.0,
+    3.0,
+    0.0
+   ],
+   "direction": [
+    1.0,
+    0.0,
+    0.0
+   ]
+  }
+ ],
+ "extensions": {
+  "cable": {
+   "lengthMm": 250.0,
+   "wireColours": [
+    "brown",
+    "red",
+    "orange"
+   ],
+   "previewNode": "PART__cable_preview",
+   "plugNode": "PART__plug",
+   "attachPoints": [
+    "cable_body",
+    "cable_plug"
+   ],
+   "dynamicBody": true
+  }
+ },
+ "modelStats": {
+  "triangles": 1071,
+  "vertices": 976,
+  "meshes": 4,
+  "nodes": 10,
+  "instancedNodes": 0,
+  "materials": 8,
+  "textures": 0,
+  "glbBytes": 40148,
+  "generationSeconds": 0.1969,
+  "exportSeconds": 0.088,
+  "thumbnailSeconds": 2.2097,
+  "usesGpuInstancing": false,
+  "glbVertices": 1068,
+  "glbDrawCalls": 11,
+  "worstAnchorDistanceMm": 0.4743
+ },
+ "capabilities": {
+  "visualModel": "available",
+  "physicalMetadata": "validated",
+  "electricalPins": "validated",
+  "simulationModel": "reference-only",
+  "schematicSymbol": "reference-only",
+  "pcbFootprint": "not-applicable"
+ },
+ "validation": {
+  "status": "validated",
+  "pinMappingSource": "web-crosscheck",
+  "checks": {
+   "requiredFields": {
+    "ok": true
+   },
+   "schemaVersion": {
+    "ok": true
+   },
+   "assetPathsPortable": {
+    "ok": true
+   },
+   "assetFilesExist": {
+    "ok": true
+   },
+   "thumbnail": {
+    "ok": true
+   },
+   "thumbnailMetadataFree": {
+    "ok": true
+   },
+   "blendSource": {
+    "ok": true
+   },
+   "pinDefinitions": {
+    "ok": true
+   },
+   "internalConnections": {
+    "ok": true
+   },
+   "electricalParameters": {
+    "ok": true
+   },
+   "materialsKnown": {
+    "ok": true
+   },
+   "glbContainer": {
+    "ok": true
+   },
+   "rootNode": {
+    "ok": true,
+    "detail": "scene roots: ['NL_ROOT__motor-servo-sg90']"
+   },
+   "noTextures": {
+    "ok": true
+   },
+   "materialsMatch": {
+    "ok": true
+   },
+   "triangleCount": {
+    "ok": true
+   },
+   "unitScaleMetres": {
+    "ok": true,
+    "detail": "largest dimension 45.960 mm"
+   },
+   "boundingBox": {
+    "ok": true
+   },
+   "anchorPositions": {
+    "ok": true
+   },
+   "interactiveAndAttachNodes": {
+    "ok": true
+   },
+   "anchorGeometry": {
+    "ok": true
+   }
+  },
+  "validatedAt": "2026-12-02T13:19:00Z",
+  "validatorVersion": "1.0.0"
+ },
+ "notes": {
+  "tr": [
+   "Kablo ucundaki fiş (PART__plug) ayrı bir düğümdür ve bağımsız konumlandırılır; kablo gövdesi (PART__cable_preview) yalnızca önizlemedir, 3B motor kendi dinamik kablosunu üretir."
+  ]
+ },
+ "references": [
+  {
+   "title": "SG90 9 g micro servo data sheet",
+   "publisher": "Tower Pro",
+   "url": null,
+   "document": null,
+   "usedFor": [
+    "pinout",
+    "dimensions",
+    "ratings"
+   ],
+   "verification": "web-crosscheck",
+   "accessed": "2026-12-02",
+   "redistributed": false
+  }
+ ],
+ "provenance": {
+  "geometry": "original-procedural",
+  "generator": "nlgen 1.0.0",
+  "template": "electromech.servo",
+  "blenderVersion": "5.3.0",
+  "generatedAt": "2026-12-02T13:15:18Z",
+  "thirdPartyAssets": [],
+  "license": "unassigned - pending NOTREDA Labs licensing decision"
+ }
+}

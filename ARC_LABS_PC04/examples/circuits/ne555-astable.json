@@ -1,0 +1,287 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "ne555-astable",
+  "title": "NE555 osilatör (kararsız çalışma)",
+  "description": "NE555, R1 = 10 kΩ, R2 = 100 kΩ, C = 10 nF, 5 V. f = 1/(ln2·(R1 + 2·R2)·C) ≈ 687 Hz, görev oranı (R1+R2)/(R1+2·R2) ≈ %52,4.",
+  "category": "mixed",
+  "project": {
+    "schemaVersion": "1.0.0",
+    "id": "ex-ne555-astable",
+    "name": "NE555 osilatör",
+    "revision": 1,
+    "components": [
+      {
+        "id": "V1",
+        "definitionId": "dc-voltage-source",
+        "reference": "V1",
+        "parameters": {
+          "voltage": 5
+        }
+      },
+      {
+        "id": "R1",
+        "definitionId": "resistor",
+        "reference": "R1",
+        "parameters": {
+          "resistance": 10000
+        }
+      },
+      {
+        "id": "R2",
+        "definitionId": "resistor",
+        "reference": "R2",
+        "parameters": {
+          "resistance": 100000
+        }
+      },
+      {
+        "id": "C1",
+        "definitionId": "capacitor",
+        "reference": "C1",
+        "parameters": {
+          "capacitance": 1e-8,
+          "initialVoltage": 0
+        }
+      },
+      {
+        "id": "RL",
+        "definitionId": "resistor",
+        "reference": "RL",
+        "parameters": {
+          "resistance": 10000
+        }
+      },
+      {
+        "id": "U1",
+        "definitionId": "ne555",
+        "reference": "U1",
+        "parameters": {}
+      },
+      {
+        "id": "GND",
+        "definitionId": "ground",
+        "reference": "GND",
+        "parameters": {}
+      }
+    ],
+    "nets": [
+      {
+        "id": "vcc",
+        "pins": [
+          {
+            "componentId": "V1",
+            "pinId": "pos"
+          },
+          {
+            "componentId": "R1",
+            "pinId": "a"
+          },
+          {
+            "componentId": "U1",
+            "pinId": "vcc"
+          },
+          {
+            "componentId": "U1",
+            "pinId": "reset"
+          }
+        ]
+      },
+      {
+        "id": "dis",
+        "pins": [
+          {
+            "componentId": "R1",
+            "pinId": "b"
+          },
+          {
+            "componentId": "R2",
+            "pinId": "a"
+          },
+          {
+            "componentId": "U1",
+            "pinId": "dis"
+          }
+        ]
+      },
+      {
+        "id": "cap",
+        "pins": [
+          {
+            "componentId": "R2",
+            "pinId": "b"
+          },
+          {
+            "componentId": "C1",
+            "pinId": "pos"
+          },
+          {
+            "componentId": "U1",
+            "pinId": "thr"
+          },
+          {
+            "componentId": "U1",
+            "pinId": "trig"
+          }
+        ]
+      },
+      {
+        "id": "out",
+        "pins": [
+          {
+            "componentId": "U1",
+            "pinId": "out"
+          },
+          {
+            "componentId": "RL",
+            "pinId": "a"
+          }
+        ]
+      },
+      {
+        "id": "gnd",
+        "pins": [
+          {
+            "componentId": "GND",
+            "pinId": "gnd"
+          },
+          {
+            "componentId": "V1",
+            "pinId": "neg"
+          },
+          {
+            "componentId": "C1",
+            "pinId": "neg"
+          },
+          {
+            "componentId": "RL",
+            "pinId": "b"
+          },
+          {
+            "componentId": "U1",
+            "pinId": "gnd"
+          }
+        ],
+        "role": "ground"
+      }
+    ],
+    "wires": [],
+    "schematic": null,
+    "pcb": null,
+    "settings": {}
+  },
+  "request": {
+    "schemaVersion": "1.0.0",
+    "analysis": {
+      "type": "transient",
+      "stopTime": 0.012,
+      "maxStep": 0.000005,
+      "startMode": "initial-conditions"
+    },
+    "probes": [
+      {
+        "kind": "node-voltage",
+        "nodeId": "out",
+        "id": "vout"
+      },
+      {
+        "kind": "node-voltage",
+        "nodeId": "cap",
+        "id": "vcap"
+      }
+    ]
+  },
+  "expected": [
+    {
+      "name": "Salınım frekansı",
+      "unit": "Hz",
+      "value": 686.997638518554,
+      "source": "f = 1/(ln2·(R1 + 2·R2)·C)",
+      "tolerance": 0.005,
+      "toleranceKind": "relative"
+    },
+    {
+      "name": "Görev oranı",
+      "unit": "",
+      "value": 0.5238095238095238,
+      "source": "(R1 + R2)/(R1 + 2·R2)",
+      "tolerance": 0.005,
+      "toleranceKind": "relative"
+    },
+    {
+      "name": "Kondansatör üst eşiği",
+      "unit": "V",
+      "value": 3.333333333333333,
+      "source": "2/3·VCC",
+      "tolerance": 0.005,
+      "toleranceKind": "relative"
+    },
+    {
+      "name": "Kondansatör alt eşiği",
+      "unit": "V",
+      "value": 1.6666666666666665,
+      "source": "1/3·VCC",
+      "tolerance": 0.005,
+      "toleranceKind": "relative"
+    }
+  ],
+  "actual": {
+    "status": "completed",
+    "analysis": "transient",
+    "simulationTime": 0.012,
+    "checks": [
+      {
+        "name": "Salınım frekansı",
+        "value": 686.1852712825989,
+        "absoluteError": 0.8123672359550937,
+        "relativeError": 0.001182489124281253,
+        "passed": true
+      },
+      {
+        "name": "Görev oranı",
+        "value": 0.5232947836202834,
+        "absoluteError": 0.0005147401892404702,
+        "relativeError": 0.0009826858158227157,
+        "passed": true
+      },
+      {
+        "name": "Kondansatör üst eşiği",
+        "value": 3.333333334248536,
+        "absoluteError": 9.152030244763409e-10,
+        "relativeError": 2.745609073429023e-10,
+        "passed": true
+      },
+      {
+        "name": "Kondansatör alt eşiği",
+        "value": 1.6665034043689688,
+        "absoluteError": 0.00016326229769769718,
+        "relativeError": 0.00009795737861861832,
+        "passed": true
+      }
+    ],
+    "convergence": {
+      "converged": true,
+      "method": "newton",
+      "solver": "dense",
+      "unknowns": 6,
+      "iterations": 8048,
+      "acceptedSteps": 3276,
+      "rejectedSteps": 248
+    },
+    "diagnostics": [
+      {
+        "code": "CONN_UNCONNECTED_PIN",
+        "severity": "info",
+        "message": "Bağlanmamış bacak: \"U1\" bileşeninin 1 bacağı hiçbir yere bağlı değil (ctrl)."
+      }
+    ]
+  },
+  "validation": {
+    "status": "doğrulandı",
+    "passedChecks": 4,
+    "totalChecks": 4
+  },
+  "limitations": [
+    "NE555 davranışsal modeldir (iç bölücü, iki karşılaştırıcı, SR tutucu, boşaltma anahtarı); iç transistör düzeyi modellenmez.",
+    "Boşaltma anahtarı 10 Ω iletim dirençli modellenir: boşalma sırasında DIS düğümü 0 V yerine VCC·Rd/(R1 + Rd) olur. Bu nedenle R1 küçüldükçe ideal formülden sapma büyür (R1 = 1 kΩ için periyot ≈ %1 uzar; bu örnekte ≈ %0,1)."
+  ]
+}

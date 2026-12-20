@@ -1,0 +1,223 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "pwm-signal",
+  "title": "PWM sinyali ve RC süzgeç",
+  "description": "0–5 V, 1 kHz, %25 görev oranlı PWM kaynağı; R = 1 kΩ, C = 1 µF süzgeç (τ = T). Ortalama = D·V; dalgacık kararlı durum formülüyle karşılaştırılır.",
+  "category": "transient",
+  "project": {
+    "schemaVersion": "1.0.0",
+    "id": "ex-pwm-signal",
+    "name": "PWM sinyali",
+    "revision": 1,
+    "components": [
+      {
+        "id": "V1",
+        "definitionId": "voltage-source",
+        "reference": "V1",
+        "parameters": {
+          "waveform": "square",
+          "offset": 2.5,
+          "amplitude": 2.5,
+          "frequency": 1000,
+          "dutyCycle": 0.25
+        }
+      },
+      {
+        "id": "R1",
+        "definitionId": "resistor",
+        "reference": "R1",
+        "parameters": {
+          "resistance": 1000
+        }
+      },
+      {
+        "id": "C1",
+        "definitionId": "capacitor",
+        "reference": "C1",
+        "parameters": {
+          "capacitance": 0.000001,
+          "initialVoltage": 0
+        }
+      },
+      {
+        "id": "GND",
+        "definitionId": "ground",
+        "reference": "GND",
+        "parameters": {}
+      }
+    ],
+    "nets": [
+      {
+        "id": "pwm",
+        "pins": [
+          {
+            "componentId": "V1",
+            "pinId": "pos"
+          },
+          {
+            "componentId": "R1",
+            "pinId": "a"
+          }
+        ]
+      },
+      {
+        "id": "out",
+        "pins": [
+          {
+            "componentId": "R1",
+            "pinId": "b"
+          },
+          {
+            "componentId": "C1",
+            "pinId": "pos"
+          }
+        ]
+      },
+      {
+        "id": "gnd",
+        "pins": [
+          {
+            "componentId": "GND",
+            "pinId": "gnd"
+          },
+          {
+            "componentId": "V1",
+            "pinId": "neg"
+          },
+          {
+            "componentId": "C1",
+            "pinId": "neg"
+          }
+        ],
+        "role": "ground"
+      }
+    ],
+    "wires": [],
+    "schematic": null,
+    "pcb": null,
+    "settings": {}
+  },
+  "request": {
+    "schemaVersion": "1.0.0",
+    "analysis": {
+      "type": "transient",
+      "stopTime": 0.02,
+      "maxStep": 0.000005,
+      "startMode": "initial-conditions"
+    },
+    "probes": [
+      {
+        "kind": "node-voltage",
+        "nodeId": "pwm",
+        "id": "vpwm"
+      },
+      {
+        "kind": "node-voltage",
+        "nodeId": "out",
+        "id": "vout"
+      }
+    ]
+  },
+  "expected": [
+    {
+      "name": "PWM frekansı",
+      "unit": "Hz",
+      "value": 1000,
+      "source": "kaynak ayarı",
+      "tolerance": 0.0001,
+      "toleranceKind": "relative"
+    },
+    {
+      "name": "PWM görev oranı",
+      "unit": "",
+      "value": 0.25,
+      "source": "kaynak ayarı (%50 geçiş noktaları)",
+      "tolerance": 0.002,
+      "toleranceKind": "relative"
+    },
+    {
+      "name": "Süzgeç çıkışı ortalaması (kararlı durum)",
+      "unit": "V",
+      "value": 1.25,
+      "source": "ortalama = D·V",
+      "tolerance": 0.002,
+      "toleranceKind": "relative"
+    },
+    {
+      "name": "Süzgeç çıkışı en büyük değeri",
+      "unit": "V",
+      "value": 1.7496600437938632,
+      "source": "V·(1 − e^(−DT/τ))/(1 − e^(−T/τ))",
+      "tolerance": 0.002,
+      "toleranceKind": "relative"
+    },
+    {
+      "name": "Süzgeç çıkışı en küçük değeri",
+      "unit": "V",
+      "value": 0.8264808833556,
+      "source": "Vmaks·e^(−(1−D)T/τ)",
+      "tolerance": 0.002,
+      "toleranceKind": "relative"
+    }
+  ],
+  "actual": {
+    "status": "completed",
+    "analysis": "transient",
+    "simulationTime": 0.02,
+    "checks": [
+      {
+        "name": "PWM frekansı",
+        "value": 1000,
+        "absoluteError": 0,
+        "relativeError": 0,
+        "passed": true
+      },
+      {
+        "name": "PWM görev oranı",
+        "value": 0.25000000000000017,
+        "absoluteError": 1.6653345369377348e-16,
+        "relativeError": 6.661338147750939e-16,
+        "passed": true
+      },
+      {
+        "name": "Süzgeç çıkışı ortalaması (kararlı durum)",
+        "value": 1.2499999441239633,
+        "absoluteError": 5.587603668644192e-8,
+        "relativeError": 4.470082934915354e-8,
+        "passed": true
+      },
+      {
+        "name": "Süzgeç çıkışı en büyük değeri",
+        "value": 1.7490432637428113,
+        "absoluteError": 0.0006167800510519239,
+        "relativeError": 0.00035251422311418463,
+        "passed": true
+      },
+      {
+        "name": "Süzgeç çıkışı en küçük değeri",
+        "value": 0.8268287382467435,
+        "absoluteError": 0.00034785489114352863,
+        "relativeError": 0.00042088679623320614,
+        "passed": true
+      }
+    ],
+    "convergence": {
+      "converged": true,
+      "method": "linear",
+      "solver": "dense",
+      "unknowns": 3,
+      "iterations": 9362,
+      "acceptedSteps": 4680,
+      "rejectedSteps": 0
+    },
+    "diagnostics": []
+  },
+  "validation": {
+    "status": "doğrulandı",
+    "passedChecks": 5,
+    "totalChecks": 5
+  },
+  "limitations": [
+    "Kaynağın yükselme/düşme süresi periyodun binde biridir (1 µs); ideal PWM formülüne göre küçük sapma oluşturur."
+  ]
+}

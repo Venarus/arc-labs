@@ -1,0 +1,405 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "ntc.lab.panel-voltmeter-0_56in",
+ "typeNumber": 2212,
+ "category": "lab-instrument",
+ "classification": {
+  "contractCategory": "instruments",
+  "group": {
+   "id": "panel-meters",
+   "names": {
+    "tr": "Panel Ölçü Aletleri",
+    "en": "Panel Meters"
+   }
+  }
+ },
+ "names": {
+  "tr": "0,56 inç 3 telli dijital DC panel voltmetresi (0–100 V)",
+  "en": "0.56 inch three-wire digital DC panel voltmeter (0–100 V)"
+ },
+ "description": {
+  "tr": "0,56 inç 3 telli dijital DC panel voltmetresi (0–100 V). Kılıf/yapı: Masa tipi cihaz, 48 × 29 × 21 mm (G×Y×D). Başlıca değerler: Besleme gerilimi (en az) 4,5 V; Besleme gerilimi (en çok) 30 V; Ölçüm aralığı (en az) 0 V; Ölçüm aralığı (en çok) 100 V; Hane sayısı 3. Tel renkleri (yaygın): kırmızı besleme, siyah GND, sarı/beyaz ölçüm girişi.",
+  "en": "0.56 inch three-wire digital DC panel voltmeter (0–100 V). Package: Bench instrument 48x29x21 mm (WxHxD). Key values: Supply voltage (min) 4,5 V; Supply voltage (max) 30 V; Measuring range (min) 0 V; Measuring range (max) 100 V; Digits 3."
+ },
+ "keywords": [
+  "0.56in 3-wire dc voltmeter",
+  "panel voltmeter 0.56in",
+  "bench instrument 48x29x21 mm (wxhxd)",
+  "çeşitli üreticiler",
+  "panel meter",
+  "panel ölçü aletleri"
+ ],
+ "referenceDesignatorPrefix": "PM",
+ "variant": {
+  "package": "Bench instrument 48x29x21 mm (WxHxD)",
+  "manufacturer": "Çeşitli üreticiler",
+  "partNumber": "0.56in 3-wire DC voltmeter"
+ },
+ "mounting": {
+  "type": "free",
+  "breadboardCompatible": false,
+  "pinPitchMm": null,
+  "rowSpacingMm": null,
+  "placement": {
+   "hosts": [
+    "bench"
+   ],
+   "snap": "none",
+   "rotationStepDeg": 90,
+   "straddlesCentreChannel": false,
+   "insertion": "downward-plugs",
+   "notesTr": null
+  }
+ },
+ "physical": {
+  "units": "mm",
+  "frame": "right-handed, +Y up, seating plane Y = 0",
+  "boundingBox": {
+   "min": [
+    -24.0,
+    0.0,
+    -43.0
+   ],
+   "max": [
+    24.0,
+    29.0,
+    10.532
+   ]
+  },
+  "size": {
+   "x": 48.0,
+   "y": 29.0,
+   "z": 53.532
+  },
+  "nominalBody": {
+   "width": 48.0,
+   "height": 29.0,
+   "depth": 21.0
+  },
+  "dimensionSource": "nominal değerler; kaynak: üretici belgesi",
+  "dimensionVerification": "nominal-generic"
+ },
+ "pins": [
+  {
+   "id": "p1",
+   "number": "1",
+   "name": "V+",
+   "displayName": {
+    "tr": "V+",
+    "en": "V+"
+   },
+   "electricalType": "power-in",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_000_1",
+     "position": [
+      -2.0,
+      20.5,
+      -43.0
+     ],
+     "direction": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "connector": "wire-tail",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p2",
+   "number": "2",
+   "name": "GND",
+   "displayName": {
+    "tr": "GND",
+    "en": "GND"
+   },
+   "electricalType": "ground",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_001_2",
+     "position": [
+      0.0,
+      20.5,
+      -43.0
+     ],
+     "direction": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "connector": "wire-tail",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p3",
+   "number": "3",
+   "name": "IN",
+   "displayName": {
+    "tr": "IN",
+    "en": "IN"
+   },
+   "electricalType": "analog-in",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_002_3",
+     "position": [
+      2.0,
+      20.5,
+      -43.0
+     ],
+     "direction": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "connector": "wire-tail",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [],
+      "lengthMm": null
+     }
+    }
+   ]
+  }
+ ],
+ "internalConnections": [],
+ "electrical": {
+  "parameters": [
+   {
+    "id": "vcc_min",
+    "name": {
+     "tr": "Besleme gerilimi (en az)",
+     "en": "Supply voltage (min)"
+    },
+    "unit": "V",
+    "unitSymbol": "V",
+    "valueType": "number",
+    "default": 4.5,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "rating",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": null
+   },
+   {
+    "id": "vcc_max",
+    "name": {
+     "tr": "Besleme gerilimi (en çok)",
+     "en": "Supply voltage (max)"
+    },
+    "unit": "V",
+    "unitSymbol": "V",
+    "valueType": "number",
+    "default": 30.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "rating",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": null
+   },
+   {
+    "id": "range_min",
+    "name": {
+     "tr": "Ölçüm aralığı (en az)",
+     "en": "Measuring range (min)"
+    },
+    "unit": "V",
+    "unitSymbol": "V",
+    "valueType": "number",
+    "default": 0.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "rating",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": null
+   },
+   {
+    "id": "range_max",
+    "name": {
+     "tr": "Ölçüm aralığı (en çok)",
+     "en": "Measuring range (max)"
+    },
+    "unit": "V",
+    "unitSymbol": "V",
+    "valueType": "number",
+    "default": 100.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "rating",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": null
+   },
+   {
+    "id": "digits",
+    "name": {
+     "tr": "Hane sayısı",
+     "en": "Digits"
+    },
+    "unit": null,
+    "unitSymbol": "",
+    "valueType": "number",
+    "default": 3.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": null
+   }
+  ],
+  "simulation": {
+   "modelRef": null,
+   "deviceHint": null,
+   "status": "not-available"
+  }
+ },
+ "schematic": {
+  "symbolRef": null,
+  "status": "generated-block"
+ },
+ "pcb": {
+  "footprintRef": "pinheader_1x03",
+  "kicadEquivalent": null,
+  "packageName": "Bench instrument 48x29x21 mm (WxHxD)",
+  "footprintVerified": false,
+  "status": "available"
+ },
+ "assets": {
+  "model": "models/ntc.lab.panel-voltmeter-0_56in.glb",
+  "thumbnail": "thumbnails/ntc.lab.panel-voltmeter-0_56in.webp",
+  "metadata": "metadata/ntc.lab.panel-voltmeter-0_56in.json",
+  "blendSource": ""
+ },
+ "materials": [
+  "plastic_black",
+  "display_glass",
+  "wire_red",
+  "pin_tin",
+  "wire_black",
+  "wire_yellow",
+  "seg_red"
+ ],
+ "dynamicMaterials": [],
+ "interactiveParts": [],
+ "attachPoints": [],
+ "extensions": {
+  "source": {
+   "package": "notreda-labs-yeni-bilesenler-0.1.0-20261203",
+   "libraryVersion": "0.1.0",
+   "category": "lab_instrument",
+   "subcategory": "panel_meter",
+   "family": "Panel voltmeter 0.56in",
+   "geometryId": "g688dae36a1045c55",
+   "template": "instrument",
+   "technicalVerification": "pending_review"
+  },
+  "marking": [
+   "0.56in 3-wire DC voltmeter"
+  ]
+ },
+ "modelStats": {
+  "triangles": 177,
+  "vertices": 225,
+  "meshes": 1,
+  "nodes": 4,
+  "instancedNodes": 0,
+  "materials": 7,
+  "textures": 0,
+  "glbBytes": 12620,
+  "generationSeconds": 0,
+  "exportSeconds": 0,
+  "thumbnailSeconds": 0,
+  "usesGpuInstancing": false,
+  "glbDrawCalls": 7
+ },
+ "capabilities": {
+  "visualModel": "available",
+  "physicalMetadata": "validated",
+  "electricalPins": "requires-validation",
+  "simulationModel": "not-applicable",
+  "schematicSymbol": "not-available",
+  "pcbFootprint": "available"
+ },
+ "validation": {
+  "status": "validated",
+  "pinMappingSource": "requires-validation",
+  "checks": {
+   "sourceGeometryValidation": {
+    "ok": true,
+    "detail": "automatic geometry validation of the source package"
+   },
+   "anchorPositions": {
+    "ok": true,
+    "detail": "every pin anchor of the GLB within 0.02 mm of the metadata position"
+   },
+   "glbContainer": {
+    "ok": true
+   },
+   "noTextures": {
+    "ok": true
+   }
+  },
+  "validatedAt": "2026-12-02T23:40:52Z",
+  "validatorVersion": "import_expansion 1.0.0"
+ },
+ "notes": {
+  "tr": [
+   "Şablonda işaretleme alanı yok; işaret yalnızca üst veride tutulur.",
+   "Teknik veriler (pin adları, anma değerleri, ölçüler) atıf yapılan belgelere dayanılarak derlenmiştir; üretici belgesiyle karşılaştırılarak doğrulanmamıştır."
+  ]
+ },
+ "references": [
+  {
+   "title": "0.56 inch three-wire DC digital voltmeter description",
+   "publisher": "Çeşitli üreticiler",
+   "url": null,
+   "document": null,
+   "usedFor": [
+    "pinout",
+    "ratings",
+    "package"
+   ],
+   "verification": "engineering-knowledge",
+   "accessed": "",
+   "redistributed": false
+  }
+ ],
+ "provenance": {
+  "geometry": "Bu proje için üretilmiş özgün parametrik model (şablon: instrument)",
+  "data": "Belirtilen üretici belgeleri ve standartlardan yapay zekâ destekli derleme",
+  "authoring": "ai_assisted",
+  "generator": "notreda_gen",
+  "sourcePackage": "notreda-labs-yeni-bilesenler-0.1.0-20261203",
+  "license": {
+   "model_3d": "Özgün geometri; üçüncü taraf CAD verisi kullanılmamıştır. Hak sahibi: proje sahibi.",
+   "metadata": "Olgusal teknik veriler; atıf yapılan belgeler yayıncılarına aittir.",
+   "generator": "GPL-3.0-or-later (Blender bpy betikleri)",
+   "trademarks": "Üretici adları ve parça numaraları yalnızca tanımlama amacıyla kullanılır."
+  },
+  "thirdPartyAssets": []
+ }
+}

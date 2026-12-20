@@ -1,0 +1,83 @@
+{
+  "id": "chip_0603",
+  "name": {
+    "tr": "Çip 0603 (1608 metrik)",
+    "en": "Chip 0603 (1608 metric)"
+  },
+  "packageName": "0603",
+  "mounting": "smd",
+  "compatibleComponents": [
+    "resistor",
+    "capacitor"
+  ],
+  "pads": [
+    {
+      "number": "1",
+      "type": "smd",
+      "shape": "roundrect",
+      "x": -0.75,
+      "y": 0,
+      "width": 0.75,
+      "height": 1,
+      "cornerRatio": 0.2
+    },
+    {
+      "number": "2",
+      "type": "smd",
+      "shape": "roundrect",
+      "x": 0.75,
+      "y": 0,
+      "width": 0.75,
+      "height": 1,
+      "cornerRatio": 0.2
+    }
+  ],
+  "graphics": [
+    {
+      "type": "line",
+      "layer": "silk",
+      "x1": -0.225,
+      "y1": -0.75,
+      "x2": 0.225,
+      "y2": -0.75,
+      "width": 0.15
+    },
+    {
+      "type": "line",
+      "layer": "silk",
+      "x1": -0.225,
+      "y1": 0.75,
+      "x2": 0.225,
+      "y2": 0.75,
+      "width": 0.15
+    }
+  ],
+  "courtyard": {
+    "minX": -1.375,
+    "minY": -0.75,
+    "maxX": 1.375,
+    "maxY": 0.75
+  },
+  "origin": "centre",
+  "orientation": "Pin 1 at the left (two-pin and in-line parts) or top-left (dual row parts).",
+  "body": {
+    "shape": "box",
+    "width": 1.55,
+    "length": 0.85,
+    "height": 0.45
+  },
+  "verification": {
+    "status": "verified",
+    "sources": [
+      {
+        "title": "Vishay D/CRCW e3 thick film chip resistors (doc. 20035): dimensions and \"Recommended solder pad dimensions\", reflow",
+        "url": "https://www.vishay.com/docs/20035/dcrcwe3.pdf"
+      }
+    ],
+    "note": "PDF: Reflow pattern G 0.75 / Y 0.75 / X 1.00 / Z 2.25 mm for a 1.55 x 0.85 mm chip resistor. Capacitors of the same size code use the same pattern here; check the capacitor datasheet for tall parts."
+  },
+  "keywords": [
+    "smd",
+    "chip"
+  ]
+}

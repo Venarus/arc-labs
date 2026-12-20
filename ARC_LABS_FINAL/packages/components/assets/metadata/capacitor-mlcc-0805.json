@@ -1,0 +1,354 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "capacitor-mlcc-0805",
+ "typeNumber": 7,
+ "category": "passive",
+ "names": {
+  "tr": "Çok Katmanlı Seramik SMD Kondansatör (0805)",
+  "en": "Multilayer Ceramic SMD Capacitor (0805)"
+ },
+ "description": {
+  "tr": "0805 (2012 metrik) çok katmanlı seramik çip kondansatör. Ölçüler 2,0 × 1,25 × 0,85 mm; işaretsiz gövde."
+ },
+ "keywords": [
+  "kondansatör",
+  "mlcc",
+  "smd",
+  "0805",
+  "seramik"
+ ],
+ "referenceDesignatorPrefix": "C",
+ "variant": {
+  "manufacturer": "Murata",
+  "partNumber": "GRM21 serisi",
+  "package": "0805 (2012 metrik)"
+ },
+ "mounting": {
+  "type": "smd",
+  "breadboardCompatible": false,
+  "pinPitchMm": null,
+  "rowSpacingMm": null,
+  "placement": {
+   "hosts": [
+    "pcb"
+   ],
+   "snap": "free",
+   "rotationStepDeg": 90,
+   "straddlesCentreChannel": false,
+   "notesTr": "Yüzey montaj bileşenidir; breadboard'a takılamaz, yalnızca PCB lehim adalarına yerleştirilir."
+  }
+ },
+ "physical": {
+  "units": "mm",
+  "frame": "right-handed, +Y up, seating plane Y = 0",
+  "boundingBox": {
+   "min": [
+    -1.0,
+    0.0,
+    -0.635
+   ],
+   "max": [
+    1.0,
+    0.85,
+    0.635
+   ]
+  },
+  "size": {
+   "x": 2.0,
+   "y": 0.85,
+   "z": 1.27
+  },
+  "nominalBody": {
+   "length": 2.0,
+   "width": 1.25,
+   "height": 0.85
+  },
+  "dimensionSource": "manufacturer-datasheet",
+  "dimensionVerification": "engineering-knowledge"
+ },
+ "pins": [
+  {
+   "id": "1",
+   "number": "1",
+   "name": "1",
+   "electricalType": "passive",
+   "displayName": {
+    "tr": "Uç 1",
+    "en": "Terminal 1"
+   },
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "CP__1__main",
+     "position": [
+      -0.75,
+      0.0,
+      0.0
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "smd-pad",
+     "contact": {
+      "shape": "rect",
+      "sizeMm": [
+       0.5,
+       1.25
+      ],
+      "lengthMm": 0.0
+     }
+    }
+   ]
+  },
+  {
+   "id": "2",
+   "number": "2",
+   "name": "2",
+   "electricalType": "passive",
+   "displayName": {
+    "tr": "Uç 2",
+    "en": "Terminal 2"
+   },
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "CP__2__main",
+     "position": [
+      0.75,
+      0.0,
+      0.0
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "smd-pad",
+     "contact": {
+      "shape": "rect",
+      "sizeMm": [
+       0.5,
+       1.25
+      ],
+      "lengthMm": 0.0
+     }
+    }
+   ]
+  }
+ ],
+ "internalConnections": [],
+ "electrical": {
+  "parameters": [
+   {
+    "id": "capacitance",
+    "name": {
+     "tr": "Kapasite",
+     "en": "Capacitance"
+    },
+    "unit": "F",
+    "unitSymbol": "F",
+    "valueType": "number",
+    "default": 1e-07,
+    "min": 1e-12,
+    "max": 0.01,
+    "options": null,
+    "kind": "configurable",
+    "source": "generic-default",
+    "editable": true,
+    "noteTr": null
+   },
+   {
+    "id": "tolerance",
+    "name": {
+     "tr": "Tolerans",
+     "en": "Tolerance"
+    },
+    "unit": "percent",
+    "unitSymbol": "%",
+    "valueType": "number",
+    "default": 10.0,
+    "min": 0.05,
+    "max": 20.0,
+    "options": null,
+    "kind": "configurable",
+    "source": "generic-default",
+    "editable": true,
+    "noteTr": null
+   },
+   {
+    "id": "ratedVoltage",
+    "name": {
+     "tr": "Anma gerilimi",
+     "en": "Rated voltage"
+    },
+    "unit": "V",
+    "unitSymbol": "V",
+    "valueType": "number",
+    "default": 50.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "rating",
+    "source": "generic-default",
+    "editable": false,
+    "noteTr": null
+   }
+  ],
+  "simulation": {
+   "modelRef": "notreda.sim.capacitor",
+   "deviceHint": null,
+   "status": "reference-only"
+  }
+ },
+ "schematic": {
+  "symbolRef": "notreda.sym.capacitor",
+  "status": "reference-only"
+ },
+ "pcb": {
+  "footprintRef": "notreda.fp.C_0805_2012Metric",
+  "kicadEquivalent": "Capacitor_SMD:C_0805_2012Metric",
+  "packageName": "0805 (2012 metrik)",
+  "footprintVerified": false,
+  "status": "reference-only"
+ },
+ "assets": {
+  "model": "assets/models/capacitor-mlcc-0805.glb",
+  "thumbnail": "assets/thumbnails/capacitor-mlcc-0805.png",
+  "metadata": "assets/metadata/capacitor-mlcc-0805.json",
+  "blendSource": "blender/source/capacitor-mlcc-0805.blend"
+ },
+ "materials": [
+  "NL_ceramic_mlcc",
+  "NL_metal_tin"
+ ],
+ "dynamicMaterials": [],
+ "interactiveParts": [],
+ "attachPoints": [],
+ "extensions": {},
+ "modelStats": {
+  "triangles": 36,
+  "vertices": 24,
+  "meshes": 1,
+  "nodes": 4,
+  "instancedNodes": 0,
+  "materials": 2,
+  "textures": 0,
+  "glbBytes": 4436,
+  "generationSeconds": 0.1198,
+  "exportSeconds": 0.0228,
+  "thumbnailSeconds": 2.5121,
+  "usesGpuInstancing": false,
+  "glbVertices": 72,
+  "glbDrawCalls": 2,
+  "worstAnchorDistanceMm": 0.0
+ },
+ "capabilities": {
+  "visualModel": "available",
+  "physicalMetadata": "validated",
+  "electricalPins": "validated",
+  "simulationModel": "reference-only",
+  "schematicSymbol": "reference-only",
+  "pcbFootprint": "reference-only"
+ },
+ "validation": {
+  "status": "validated",
+  "pinMappingSource": "by-construction",
+  "checks": {
+   "requiredFields": {
+    "ok": true
+   },
+   "schemaVersion": {
+    "ok": true
+   },
+   "assetPathsPortable": {
+    "ok": true
+   },
+   "assetFilesExist": {
+    "ok": true
+   },
+   "thumbnail": {
+    "ok": true
+   },
+   "thumbnailMetadataFree": {
+    "ok": true
+   },
+   "blendSource": {
+    "ok": true
+   },
+   "pinDefinitions": {
+    "ok": true
+   },
+   "internalConnections": {
+    "ok": true
+   },
+   "electricalParameters": {
+    "ok": true
+   },
+   "materialsKnown": {
+    "ok": true
+   },
+   "glbContainer": {
+    "ok": true
+   },
+   "rootNode": {
+    "ok": true,
+    "detail": "scene roots: ['NL_ROOT__capacitor-mlcc-0805']"
+   },
+   "noTextures": {
+    "ok": true
+   },
+   "materialsMatch": {
+    "ok": true
+   },
+   "triangleCount": {
+    "ok": true
+   },
+   "unitScaleMetres": {
+    "ok": true,
+    "detail": "largest dimension 2.000 mm"
+   },
+   "boundingBox": {
+    "ok": true
+   },
+   "anchorPositions": {
+    "ok": true
+   },
+   "interactiveAndAttachNodes": {
+    "ok": true
+   },
+   "anchorGeometry": {
+    "ok": true
+   }
+  },
+  "validatedAt": "2026-12-10T06:24:15Z",
+  "validatorVersion": "1.0.0"
+ },
+ "notes": {
+  "tr": []
+ },
+ "references": [
+  {
+   "title": "GRM series chip multilayer ceramic capacitors",
+   "publisher": "Murata",
+   "url": "https://www.murata.com",
+   "document": null,
+   "usedFor": [
+    "dimensions"
+   ],
+   "verification": "engineering-knowledge",
+   "accessed": "2026-12-02",
+   "redistributed": false
+  }
+ ],
+ "provenance": {
+  "geometry": "original-procedural",
+  "generator": "nlgen 1.0.0",
+  "template": "ic_packages.chip",
+  "blenderVersion": "5.3.0",
+  "generatedAt": "2026-12-02T13:10:28Z",
+  "thirdPartyAssets": [],
+  "license": "unassigned - pending NOTREDA Labs licensing decision"
+ }
+}

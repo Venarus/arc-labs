@@ -1,0 +1,212 @@
+{
+  "formatVersion": "1.0.0",
+  "generator": "scripts/build-example-firmware.mjs (assembler of @notreda/simulation)",
+  "clockHz": 16000000,
+  "boards": [
+    "arduino-uno",
+    "arduino-nano"
+  ],
+  "programs": [
+    {
+      "id": "blink-1hz",
+      "name": {
+        "tr": "Yanıp sönen LED (D13, yaklaşık 1 Hz)",
+        "en": "Blinking LED (D13, about 1 Hz)"
+      },
+      "description": {
+        "tr": "D13 pinini yarım saniyede bir tersler; kart üzerindeki L LED’i ve D13’e bağlı LED saniyede bir yanıp söner.",
+        "en": "Toggles pin D13 every half second; the on-board L LED and an LED on D13 blink once per second."
+      },
+      "pins": [
+        "d13"
+      ],
+      "hex": "blink-1hz.hex",
+      "source": "blink-1hz.asm",
+      "bytes": 22
+    },
+    {
+      "id": "blink-fast",
+      "name": {
+        "tr": "Hızlı kare dalga (D13, yaklaşık 1 kHz)",
+        "en": "Fast square wave (D13, about 1 kHz)"
+      },
+      "description": {
+        "tr": "D13 pinini yaklaşık 0,5 ms aralıkla tersler. Osiloskop ve lojik analizörle incelemek için uygundur.",
+        "en": "Toggles pin D13 about every 0.5 ms. Suited for the oscilloscope and the logic analyzer."
+      },
+      "pins": [
+        "d13"
+      ],
+      "hex": "blink-fast.hex",
+      "source": "blink-fast.asm",
+      "bytes": 16
+    },
+    {
+      "id": "button-led",
+      "name": {
+        "tr": "Buton ile LED (D4 girişi, D13 çıkışı)",
+        "en": "Button and LED (input D4, output D13)"
+      },
+      "description": {
+        "tr": "D4 pini iç çekme dirençli giriştir. Buton D4’ü GND’ye bağladığında D13 söner, bırakıldığında yanar.",
+        "en": "Pin D4 is an input with the internal pull-up. D13 goes low while a button connects D4 to GND and high when it is released."
+      },
+      "pins": [
+        "d4",
+        "d13"
+      ],
+      "hex": "button-led.hex",
+      "source": "button-led.asm",
+      "bytes": 18
+    },
+    {
+      "id": "pwm-d6",
+      "name": {
+        "tr": "PWM çıkışı (D6, %25 görev oranı)",
+        "en": "PWM output (D6, 25 % duty cycle)"
+      },
+      "description": {
+        "tr": "Timer0 hızlı PWM kipinde D6 pininden 62,5 kHz, %25 görev oranlı kare dalga üretir.",
+        "en": "Timer0 in fast PWM mode drives pin D6 with a 62.5 kHz square wave of 25 % duty cycle."
+      },
+      "pins": [
+        "d6"
+      ],
+      "hex": "pwm-d6.hex",
+      "source": "pwm-d6.asm",
+      "bytes": 18
+    },
+    {
+      "id": "adc-threshold",
+      "name": {
+        "tr": "Analog eşik (A0 > 2,5 V ise D13 yanar)",
+        "en": "Analog threshold (D13 on when A0 > 2.5 V)"
+      },
+      "description": {
+        "tr": "A0 gerilimini sürekli ölçer; 2,5 V üzerindeyse D13’ü yüksek yapar. Potansiyometre veya sensör bölücüsüyle denenebilir.",
+        "en": "Measures the voltage on A0 continuously and drives D13 high above 2.5 V. Try it with a potentiometer or a sensor divider."
+      },
+      "pins": [
+        "a0",
+        "d13"
+      ],
+      "hex": "adc-threshold.hex",
+      "source": "adc-threshold.asm",
+      "bytes": 40
+    },
+    {
+      "id": "traffic-light",
+      "name": {
+        "tr": "Trafik ışığı (D8 kırmızı, D9 sarı, D10 yeşil)",
+        "en": "Traffic light (D8 red, D9 yellow, D10 green)"
+      },
+      "description": {
+        "tr": "Kırmızı 1 s, kırmızı + sarı 0,25 s, yeşil 1 s, sarı 0,25 s: 2,5 saniyelik çevrim sürekli yinelenir. Bekleme bir alt programdır.",
+        "en": "Red 1 s, red + yellow 0.25 s, green 1 s, yellow 0.25 s: the 2.5 second cycle repeats. The delay is a subroutine."
+      },
+      "pins": [
+        "d8",
+        "d9",
+        "d10"
+      ],
+      "hex": "traffic-light.hex",
+      "source": "traffic-light.asm",
+      "bytes": 66
+    },
+    {
+      "id": "binary-counter",
+      "name": {
+        "tr": "İkili sayıcı (D8–D11, 0,1 s’de bir artar)",
+        "en": "Binary counter (D8-D11, one count every 0.1 s)"
+      },
+      "description": {
+        "tr": "D8–D11 pinlerine bağlı dört LED 0’dan 15’e ikili olarak sayar; D8 en düşük anlamlı bittir.",
+        "en": "Four LEDs on pins D8-D11 count from 0 to 15 in binary; D8 is the least significant bit."
+      },
+      "pins": [
+        "d8",
+        "d9",
+        "d10",
+        "d11"
+      ],
+      "hex": "binary-counter.hex",
+      "source": "binary-counter.asm",
+      "bytes": 28
+    },
+    {
+      "id": "running-light",
+      "name": {
+        "tr": "Yürüyen ışık (D2–D7)",
+        "en": "Running light (D2-D7)"
+      },
+      "description": {
+        "tr": "D2–D7 pinlerindeki altı LED’den biri yanar; ışık 0,1 saniyede bir yana kayar ve uçlardan geri döner.",
+        "en": "One of six LEDs on pins D2-D7 is lit; the light moves one place every 0.1 s and turns round at the ends."
+      },
+      "pins": [
+        "d2",
+        "d3",
+        "d4",
+        "d5",
+        "d6",
+        "d7"
+      ],
+      "hex": "running-light.hex",
+      "source": "running-light.asm",
+      "bytes": 52
+    },
+    {
+      "id": "tone-440",
+      "name": {
+        "tr": "Ton üretme (D6, 440 Hz)",
+        "en": "Tone (D6, 440 Hz)"
+      },
+      "description": {
+        "tr": "Timer0, karşılaştırma eşleşmesinde D6 pinini tersler: 16 MHz / (2 · 256 · 71) = 440,1 Hz. Pasif buzzer ya da hoparlörle dinlenir.",
+        "en": "Timer0 toggles pin D6 on compare match: 16 MHz / (2 x 256 x 71) = 440.1 Hz. For a passive buzzer or a speaker."
+      },
+      "pins": [
+        "d6"
+      ],
+      "hex": "tone-440.hex",
+      "source": "tone-440.asm",
+      "bytes": 18
+    },
+    {
+      "id": "servo-button",
+      "name": {
+        "tr": "Servo kontrolü (D9 işaret, D4 buton)",
+        "en": "Servo control (signal D9, button D4)"
+      },
+      "description": {
+        "tr": "Timer1 D9 pininden 20 ms’de bir darbe üretir: buton bırakılmışken 1,0 ms, D4 GND’ye bağlıyken 2,0 ms. Servo iki konum arasında döner.",
+        "en": "Timer1 drives pin D9 with one pulse every 20 ms: 1.0 ms while the button is released, 2.0 ms while D4 is connected to GND. The servo turns between two positions."
+      },
+      "pins": [
+        "d4",
+        "d9"
+      ],
+      "hex": "servo-button.hex",
+      "source": "servo-button.asm",
+      "bytes": 54
+    },
+    {
+      "id": "adc-to-pwm",
+      "name": {
+        "tr": "Analog okuma ile PWM (A0 → D6)",
+        "en": "Analog input to PWM (A0 -> D6)"
+      },
+      "description": {
+        "tr": "A0 gerilimini 8 bit olarak okur ve D6 pinindeki PWM’in görev oranı yapar: potansiyometre LED parlaklığını ayarlar. PWM frekansı 977 Hz.",
+        "en": "Reads the voltage on A0 with 8 bits and makes it the duty cycle of the PWM on pin D6: a potentiometer dims an LED. The PWM frequency is 977 Hz."
+      },
+      "pins": [
+        "a0",
+        "d6"
+      ],
+      "hex": "adc-to-pwm.hex",
+      "source": "adc-to-pwm.asm",
+      "bytes": 40
+    }
+  ]
+}

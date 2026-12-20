@@ -1,0 +1,72 @@
+{
+  "id": "resistor",
+  "componentDefinitionId": "resistor",
+  "name": {
+    "tr": "Direnç",
+    "en": "Resistor"
+  },
+  "category": "passive",
+  "referencePrefix": "R",
+  "units": [
+    {
+      "name": "",
+      "graphics": [
+        {
+          "type": "rect",
+          "x": -3.75,
+          "y": -1.5,
+          "width": 7.5,
+          "height": 3,
+          "fill": "body"
+        }
+      ],
+      "pins": [
+        {
+          "id": "1",
+          "name": "1",
+          "number": "1",
+          "x": -7.5,
+          "y": 0,
+          "side": "left",
+          "length": 3.75,
+          "electricalType": "passive",
+          "hideName": true
+        },
+        {
+          "id": "2",
+          "name": "2",
+          "number": "2",
+          "x": 7.5,
+          "y": 0,
+          "side": "right",
+          "length": 3.75,
+          "electricalType": "passive",
+          "hideName": true
+        }
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "id": "resistance",
+      "name": {
+        "tr": "Direnç",
+        "en": "Resistance"
+      },
+      "type": "number",
+      "unit": "Ω",
+      "default": 10000,
+      "min": 0
+    }
+  ],
+  "defaultValue": "10k",
+  "keywords": [
+    "direnç",
+    "resistor",
+    "ohm"
+  ],
+  "verification": {
+    "status": "generic",
+    "sources": []
+  }
+}

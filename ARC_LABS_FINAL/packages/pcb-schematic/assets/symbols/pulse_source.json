@@ -1,0 +1,100 @@
+{
+  "id": "pulse_source",
+  "componentDefinitionId": "pulse_source",
+  "name": {
+    "tr": "Darbe Kaynağı",
+    "en": "Pulse Source"
+  },
+  "category": "source",
+  "referencePrefix": "V",
+  "units": [
+    {
+      "name": "",
+      "graphics": [
+        {
+          "type": "circle",
+          "cx": 0,
+          "cy": 0,
+          "r": 5,
+          "fill": "body"
+        },
+        {
+          "type": "polyline",
+          "points": [
+            -3,
+            1.5,
+            -1.5,
+            1.5,
+            -1.5,
+            -1.5,
+            1.5,
+            -1.5,
+            1.5,
+            1.5,
+            3,
+            1.5
+          ],
+          "closed": false,
+          "fill": "none"
+        }
+      ],
+      "pins": [
+        {
+          "id": "POS",
+          "name": "+",
+          "number": "1",
+          "x": 0,
+          "y": -7.5,
+          "side": "up",
+          "length": 2.5,
+          "electricalType": "power_out",
+          "hideName": true
+        },
+        {
+          "id": "NEG",
+          "name": "-",
+          "number": "2",
+          "x": 0,
+          "y": 7.5,
+          "side": "down",
+          "length": 2.5,
+          "electricalType": "passive",
+          "hideName": true
+        }
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "id": "voltage",
+      "name": {
+        "tr": "Gerilim",
+        "en": "Voltage"
+      },
+      "type": "number",
+      "unit": "V",
+      "default": 5
+    },
+    {
+      "id": "frequency",
+      "name": {
+        "tr": "Frekans",
+        "en": "Frequency"
+      },
+      "type": "number",
+      "unit": "Hz",
+      "default": 1000,
+      "min": 0
+    }
+  ],
+  "defaultValue": "5V 1kHz",
+  "keywords": [
+    "darbe",
+    "kare dalga",
+    "pulse"
+  ],
+  "verification": {
+    "status": "generic",
+    "sources": []
+  }
+}

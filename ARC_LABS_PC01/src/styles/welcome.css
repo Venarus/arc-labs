@@ -1,0 +1,240 @@
+.nl-welcome {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+}
+
+.nl-welcome__side {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  width: 372px;
+  padding: 44px 32px 24px;
+  border-right: 1px solid var(--nl-line-1);
+  background: var(--nl-bg-1);
+}
+
+.nl-welcome__brand {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 40px;
+}
+
+.nl-welcome__brand p {
+  margin-top: 5px;
+  color: var(--nl-fg-2);
+}
+
+.nl-welcome__actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.nl-welcome__action {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid var(--nl-line-2);
+  border-radius: var(--nl-radius-large);
+  background: var(--nl-bg-2);
+  color: var(--nl-fg-1);
+  text-align: left;
+  transition: border-color 90ms ease, background-color 90ms ease;
+}
+
+.nl-welcome__action:hover {
+  border-color: var(--nl-line-3);
+  background: var(--nl-bg-3);
+}
+
+.nl-welcome__action--primary {
+  border-color: var(--nl-line-3);
+}
+
+.nl-welcome__action--primary svg {
+  color: var(--nl-accent-strong);
+}
+
+.nl-welcome__action > span {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.nl-welcome__action strong {
+  color: var(--nl-fg-0);
+  font-size: 13px;
+  font-weight: 550;
+}
+
+.nl-welcome__action small {
+  color: var(--nl-fg-2);
+  font-size: var(--nl-text-small);
+}
+
+.nl-welcome__links {
+  display: flex;
+  gap: 4px;
+  margin-top: 14px;
+  margin-left: -4px;
+}
+
+.nl-welcome__modules {
+  margin-top: auto;
+  padding-top: 24px;
+}
+
+.nl-welcome__modules-title {
+  margin-bottom: 6px;
+  color: var(--nl-fg-3);
+  font-size: var(--nl-text-caption);
+  font-weight: 650;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.nl-welcome__modules-title:hover {
+  color: var(--nl-fg-0);
+}
+
+.nl-welcome__modules li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 22px;
+  color: var(--nl-fg-1);
+  font-size: var(--nl-text-small);
+}
+
+.nl-welcome__modules li em {
+  margin-left: auto;
+  color: var(--nl-fg-3);
+  font-style: normal;
+}
+
+.nl-welcome__modules li[data-status='active'] em {
+  color: var(--nl-ok);
+}
+
+.nl-welcome__version {
+  margin-top: 14px;
+  color: var(--nl-fg-3);
+  font-family: var(--nl-font-mono);
+  font-size: 10.5px;
+}
+
+.nl-welcome__content {
+  flex: 1;
+  min-width: 0;
+  padding: 44px 56px 32px;
+  overflow-y: auto;
+}
+
+.nl-welcome__block {
+  max-width: 780px;
+  margin-bottom: 36px;
+}
+
+.nl-welcome__block header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 26px;
+  margin-bottom: 8px;
+  border-bottom: 1px solid var(--nl-line-1);
+  padding-bottom: 6px;
+}
+
+.nl-welcome__block h2 {
+  color: var(--nl-fg-2);
+  font-size: var(--nl-text-caption);
+  font-weight: 650;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.nl-welcome__empty,
+.nl-welcome__note {
+  padding: 8px 0;
+  color: var(--nl-fg-3);
+  line-height: 1.55;
+}
+
+.nl-welcome__note {
+  max-width: 620px;
+  font-size: var(--nl-text-small);
+}
+
+.nl-welcome__list li {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.nl-welcome__row {
+  display: flex;
+  align-items: center;
+  flex: 1;
+  gap: 12px;
+  min-width: 0;
+  padding: 8px 10px;
+  border-radius: var(--nl-radius);
+  color: var(--nl-fg-2);
+  text-align: left;
+}
+
+.nl-welcome__row:hover:not(:disabled) {
+  background: var(--nl-bg-2);
+}
+
+.nl-welcome__row svg {
+  flex: none;
+}
+
+.nl-welcome__row-main {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.nl-welcome__row-main strong {
+  overflow: hidden;
+  color: var(--nl-fg-0);
+  font-weight: 500;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.nl-welcome__row-main small {
+  overflow: hidden;
+  color: var(--nl-fg-3);
+  font-size: var(--nl-text-small);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.nl-welcome__row time {
+  flex: none;
+  color: var(--nl-fg-3);
+  font-size: var(--nl-text-small);
+}
+
+.nl-welcome__list li.is-missing strong {
+  color: var(--nl-fg-3);
+  text-decoration: line-through;
+}
+
+.nl-welcome__list li .nl-iconbutton {
+  opacity: 0;
+}
+
+.nl-welcome__list li:hover .nl-iconbutton,
+.nl-welcome__list li .nl-iconbutton:focus-visible {
+  opacity: 1;
+}

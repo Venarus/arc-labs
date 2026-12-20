@@ -1,0 +1,287 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "dupont-female-end",
+ "typeNumber": 0,
+ "category": "prototyping",
+ "names": {
+  "tr": "Atlama Kablosu Ucu (Dişi)",
+  "en": "Jumper Connector End (Female)"
+ },
+ "description": {
+  "tr": "Dinamik kablo üreten 3B motorlar için tek başına konnektör ucu geometrisi."
+ },
+ "keywords": [
+  "dupont",
+  "female"
+ ],
+ "referenceDesignatorPrefix": "W",
+ "variant": {
+  "manufacturer": "generic",
+  "partNumber": "Dupont 2.54 mm female crimp end",
+  "package": "2,54 mm tekli krimp yuva"
+ },
+ "mounting": {
+  "type": "free",
+  "breadboardCompatible": false,
+  "pinPitchMm": null,
+  "rowSpacingMm": null,
+  "placement": {
+   "hosts": [
+    "breadboard",
+    "workbench"
+   ],
+   "snap": "connector",
+   "rotationStepDeg": 0,
+   "straddlesCentreChannel": false,
+   "notesTr": null
+  }
+ },
+ "physical": {
+  "units": "mm",
+  "frame": "right-handed, +Y up, seating plane Y = 0",
+  "boundingBox": {
+   "min": [
+    -1.25,
+    0.0,
+    -1.25
+   ],
+   "max": [
+    1.25,
+    15.2,
+    1.265
+   ]
+  },
+  "size": {
+   "x": 2.5,
+   "y": 15.2,
+   "z": 2.515
+  },
+  "nominalBody": null,
+  "dimensionSource": "generic-nominal",
+  "dimensionVerification": "nominal-generic"
+ },
+ "pins": [
+  {
+   "id": "contact",
+   "number": "1",
+   "name": "contact",
+   "electricalType": "passive",
+   "displayName": {
+    "tr": "Kontak",
+    "en": "Contact"
+   },
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "CP__contact__main",
+     "position": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "dupont-female",
+     "contact": {
+      "shape": "square",
+      "sizeMm": [
+       0.9
+      ],
+      "lengthMm": 6.5
+     },
+     "parentNode": "PART__body"
+    }
+   ]
+  }
+ ],
+ "internalConnections": [],
+ "electrical": {
+  "parameters": [],
+  "simulation": {
+   "modelRef": null,
+   "deviceHint": null,
+   "status": "not-applicable"
+  }
+ },
+ "schematic": {
+  "symbolRef": null,
+  "status": "not-available"
+ },
+ "pcb": {
+  "footprintRef": null,
+  "kicadEquivalent": null,
+  "packageName": "2,54 mm tekli krimp yuva",
+  "footprintVerified": false,
+  "status": "not-applicable"
+ },
+ "assets": {
+  "model": "assets/connectors/dupont-female-end.glb",
+  "thumbnail": "assets/connectors/dupont-female-end.png",
+  "metadata": "assets/connectors/dupont-female-end.json",
+  "blendSource": "blender/source/connectors/dupont-female-end.blend"
+ },
+ "materials": [
+  "NL_dyn_wire_insulation",
+  "NL_plastic_black",
+  "NL_rubber_black"
+ ],
+ "dynamicMaterials": [],
+ "interactiveParts": [],
+ "attachPoints": [
+  {
+   "id": "wire_contact",
+   "node": "ATTACH__wire_contact",
+   "kind": "wire-exit",
+   "position": [
+    0.0,
+    15.2,
+    0.0
+   ],
+   "direction": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "parentNode": "PART__body"
+  }
+ ],
+ "extensions": {
+  "connectorEnd": {
+   "gender": "female",
+   "housingMm": [
+    2.5,
+    2.5,
+    14.0
+   ],
+   "wireExitHeightMm": 15.2,
+   "insulationDiameterMm": 1.4
+  }
+ },
+ "modelStats": {
+  "triangles": 70,
+  "vertices": 68,
+  "meshes": 1,
+  "nodes": 4,
+  "instancedNodes": 0,
+  "materials": 3,
+  "textures": 0,
+  "glbBytes": 6412,
+  "generationSeconds": 0.4316,
+  "exportSeconds": 0.1632,
+  "thumbnailSeconds": 4.1652,
+  "usesGpuInstancing": false,
+  "glbVertices": 112,
+  "glbDrawCalls": 3,
+  "worstAnchorDistanceMm": 0.4743
+ },
+ "capabilities": {
+  "visualModel": "available",
+  "physicalMetadata": "validated",
+  "electricalPins": "validated",
+  "simulationModel": "not-applicable",
+  "schematicSymbol": "not-available",
+  "pcbFootprint": "not-applicable"
+ },
+ "validation": {
+  "status": "validated",
+  "pinMappingSource": "by-construction",
+  "checks": {
+   "requiredFields": {
+    "ok": true
+   },
+   "schemaVersion": {
+    "ok": true
+   },
+   "assetPathsPortable": {
+    "ok": true
+   },
+   "assetFilesExist": {
+    "ok": true
+   },
+   "thumbnail": {
+    "ok": true
+   },
+   "thumbnailMetadataFree": {
+    "ok": true
+   },
+   "blendSource": {
+    "ok": true
+   },
+   "pinDefinitions": {
+    "ok": true
+   },
+   "internalConnections": {
+    "ok": true
+   },
+   "electricalParameters": {
+    "ok": true
+   },
+   "materialsKnown": {
+    "ok": true
+   },
+   "glbContainer": {
+    "ok": true
+   },
+   "rootNode": {
+    "ok": true,
+    "detail": "scene roots: ['NL_ROOT__dupont-female-end']"
+   },
+   "noTextures": {
+    "ok": true
+   },
+   "materialsMatch": {
+    "ok": true
+   },
+   "triangleCount": {
+    "ok": true
+   },
+   "unitScaleMetres": {
+    "ok": true,
+    "detail": "largest dimension 15.200 mm"
+   },
+   "boundingBox": {
+    "ok": true
+   },
+   "anchorPositions": {
+    "ok": true
+   },
+   "interactiveAndAttachNodes": {
+    "ok": true
+   },
+   "anchorGeometry": {
+    "ok": true
+   }
+  },
+  "validatedAt": "2026-12-02T13:19:16Z",
+  "validatorVersion": "1.0.0"
+ },
+ "notes": {
+  "tr": []
+ },
+ "references": [
+  {
+   "title": "2.54 mm crimp housing and jumper lead - generic industry practice",
+   "publisher": "generic",
+   "url": null,
+   "document": null,
+   "usedFor": [
+    "dimensions"
+   ],
+   "verification": "engineering-knowledge",
+   "accessed": "2026-12-02",
+   "redistributed": false
+  }
+ ],
+ "provenance": {
+  "geometry": "original-procedural",
+  "generator": "nlgen 1.0.0",
+  "template": "prototyping.jumper_end",
+  "blenderVersion": "5.3.0",
+  "generatedAt": "2026-12-02T13:18:13Z",
+  "thirdPartyAssets": [],
+  "license": "unassigned - pending NOTREDA Labs licensing decision"
+ }
+}

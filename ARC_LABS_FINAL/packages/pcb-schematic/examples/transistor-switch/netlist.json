@@ -1,0 +1,304 @@
+{
+  "schemaVersion": "1.0.0",
+  "format": "notreda-netlist",
+  "purpose": "full",
+  "projectId": "npn_project1",
+  "projectName": "Transistörlü Anahtarlama Devresi",
+  "components": [
+    {
+      "id": "npn_cmp5",
+      "reference": "D1",
+      "value": "Kırmızı",
+      "definitionId": "led",
+      "category": "diode",
+      "role": "part",
+      "footprintId": "led_5mm",
+      "parameters": {
+        "color": "red",
+        "forwardVoltage": 2
+      },
+      "pins": [
+        {
+          "pinId": "A",
+          "name": "A",
+          "number": "2",
+          "electricalType": "passive",
+          "netId": "npn_net1"
+        },
+        {
+          "pinId": "K",
+          "name": "K",
+          "number": "1",
+          "electricalType": "passive",
+          "netId": "npn_net2"
+        }
+      ]
+    },
+    {
+      "id": "npn_cmp1",
+      "reference": "J1",
+      "value": "5V GİRİŞ",
+      "definitionId": "screw_terminal_2",
+      "category": "connector",
+      "role": "part",
+      "footprintId": "screw_terminal_1x02_p5.08",
+      "parameters": {},
+      "pins": [
+        {
+          "pinId": "1",
+          "name": "1",
+          "number": "1",
+          "electricalType": "passive",
+          "netId": "npn_net5"
+        },
+        {
+          "pinId": "2",
+          "name": "2",
+          "number": "2",
+          "electricalType": "passive",
+          "netId": "npn_net6"
+        }
+      ]
+    },
+    {
+      "id": "npn_cmp2",
+      "reference": "J2",
+      "value": "KONTROL",
+      "definitionId": "conn_01x02",
+      "category": "connector",
+      "role": "part",
+      "footprintId": "pinheader_1x02",
+      "parameters": {},
+      "pins": [
+        {
+          "pinId": "1",
+          "name": "1",
+          "number": "1",
+          "electricalType": "passive",
+          "netId": "npn_net3"
+        },
+        {
+          "pinId": "2",
+          "name": "2",
+          "number": "2",
+          "electricalType": "passive",
+          "netId": "npn_net6"
+        }
+      ]
+    },
+    {
+      "id": "npn_cmp4",
+      "reference": "Q1",
+      "value": "BC547",
+      "definitionId": "bc547",
+      "category": "transistor",
+      "role": "part",
+      "footprintId": "to92_wide_p2.54",
+      "parameters": {},
+      "pins": [
+        {
+          "pinId": "B",
+          "name": "B",
+          "number": "2",
+          "electricalType": "input",
+          "netId": "npn_net4"
+        },
+        {
+          "pinId": "C",
+          "name": "C",
+          "number": "1",
+          "electricalType": "passive",
+          "netId": "npn_net2"
+        },
+        {
+          "pinId": "E",
+          "name": "E",
+          "number": "3",
+          "electricalType": "passive",
+          "netId": "npn_net6"
+        }
+      ]
+    },
+    {
+      "id": "npn_cmp3",
+      "reference": "R1",
+      "value": "4.7k",
+      "definitionId": "resistor",
+      "category": "passive",
+      "role": "part",
+      "footprintId": "r_axial_p10.16",
+      "parameters": {
+        "resistance": 4700
+      },
+      "pins": [
+        {
+          "pinId": "1",
+          "name": "1",
+          "number": "1",
+          "electricalType": "passive",
+          "netId": "npn_net3"
+        },
+        {
+          "pinId": "2",
+          "name": "2",
+          "number": "2",
+          "electricalType": "passive",
+          "netId": "npn_net4"
+        }
+      ]
+    },
+    {
+      "id": "npn_cmp6",
+      "reference": "R2",
+      "value": "330",
+      "definitionId": "resistor",
+      "category": "passive",
+      "role": "part",
+      "footprintId": "r_axial_p10.16",
+      "parameters": {
+        "resistance": 330
+      },
+      "pins": [
+        {
+          "pinId": "1",
+          "name": "1",
+          "number": "1",
+          "electricalType": "passive",
+          "netId": "npn_net5"
+        },
+        {
+          "pinId": "2",
+          "name": "2",
+          "number": "2",
+          "electricalType": "passive",
+          "netId": "npn_net1"
+        }
+      ]
+    }
+  ],
+  "nets": [
+    {
+      "id": "npn_net5",
+      "name": "+5V",
+      "kind": "power",
+      "nodes": [
+        {
+          "componentId": "npn_cmp1",
+          "reference": "J1",
+          "pinId": "1",
+          "pinNumber": "1"
+        },
+        {
+          "componentId": "npn_cmp6",
+          "reference": "R2",
+          "pinId": "1",
+          "pinNumber": "1"
+        }
+      ]
+    },
+    {
+      "id": "npn_net6",
+      "name": "GND",
+      "kind": "ground",
+      "nodes": [
+        {
+          "componentId": "npn_cmp1",
+          "reference": "J1",
+          "pinId": "2",
+          "pinNumber": "2"
+        },
+        {
+          "componentId": "npn_cmp2",
+          "reference": "J2",
+          "pinId": "2",
+          "pinNumber": "2"
+        },
+        {
+          "componentId": "npn_cmp4",
+          "reference": "Q1",
+          "pinId": "E",
+          "pinNumber": "3"
+        }
+      ]
+    },
+    {
+      "id": "npn_net3",
+      "name": "KONTROL",
+      "kind": "signal",
+      "nodes": [
+        {
+          "componentId": "npn_cmp2",
+          "reference": "J2",
+          "pinId": "1",
+          "pinNumber": "1"
+        },
+        {
+          "componentId": "npn_cmp3",
+          "reference": "R1",
+          "pinId": "1",
+          "pinNumber": "1"
+        }
+      ]
+    },
+    {
+      "id": "npn_net1",
+      "name": "N$1",
+      "kind": "signal",
+      "nodes": [
+        {
+          "componentId": "npn_cmp5",
+          "reference": "D1",
+          "pinId": "A",
+          "pinNumber": "2"
+        },
+        {
+          "componentId": "npn_cmp6",
+          "reference": "R2",
+          "pinId": "2",
+          "pinNumber": "2"
+        }
+      ]
+    },
+    {
+      "id": "npn_net2",
+      "name": "N$2",
+      "kind": "signal",
+      "nodes": [
+        {
+          "componentId": "npn_cmp5",
+          "reference": "D1",
+          "pinId": "K",
+          "pinNumber": "1"
+        },
+        {
+          "componentId": "npn_cmp4",
+          "reference": "Q1",
+          "pinId": "C",
+          "pinNumber": "1"
+        }
+      ]
+    },
+    {
+      "id": "npn_net4",
+      "name": "N$4",
+      "kind": "signal",
+      "nodes": [
+        {
+          "componentId": "npn_cmp4",
+          "reference": "Q1",
+          "pinId": "B",
+          "pinNumber": "2"
+        },
+        {
+          "componentId": "npn_cmp3",
+          "reference": "R1",
+          "pinId": "2",
+          "pinNumber": "2"
+        }
+      ]
+    }
+  ],
+  "unconnectedPins": [],
+  "groundNetId": "npn_net6",
+  "excluded": []
+}

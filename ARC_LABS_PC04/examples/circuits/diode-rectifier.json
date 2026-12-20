@@ -1,0 +1,189 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "diode-rectifier",
+  "title": "Diyot doğrultucu (yarım dalga)",
+  "description": "10 V tepe, 50 Hz sinüs kaynağı, 1N4007 diyot ve 1 kΩ yük. Çıkış yalnızca pozitif alternansta iletir.",
+  "category": "transient",
+  "project": {
+    "schemaVersion": "1.0.0",
+    "id": "ex-diode-rectifier",
+    "name": "Diyot doğrultucu",
+    "revision": 1,
+    "components": [
+      {
+        "id": "V1",
+        "definitionId": "ac-voltage-source",
+        "reference": "V1",
+        "parameters": {
+          "amplitude": 10,
+          "frequency": 50
+        }
+      },
+      {
+        "id": "D1",
+        "definitionId": "diode-rectifier",
+        "reference": "D1",
+        "parameters": {
+          "preset": "1n4007"
+        }
+      },
+      {
+        "id": "RL",
+        "definitionId": "resistor",
+        "reference": "RL",
+        "parameters": {
+          "resistance": 1000
+        }
+      },
+      {
+        "id": "GND",
+        "definitionId": "ground",
+        "reference": "GND",
+        "parameters": {}
+      }
+    ],
+    "nets": [
+      {
+        "id": "in",
+        "pins": [
+          {
+            "componentId": "V1",
+            "pinId": "pos"
+          },
+          {
+            "componentId": "D1",
+            "pinId": "anode"
+          }
+        ]
+      },
+      {
+        "id": "out",
+        "pins": [
+          {
+            "componentId": "D1",
+            "pinId": "cathode"
+          },
+          {
+            "componentId": "RL",
+            "pinId": "a"
+          }
+        ]
+      },
+      {
+        "id": "gnd",
+        "pins": [
+          {
+            "componentId": "GND",
+            "pinId": "gnd"
+          },
+          {
+            "componentId": "V1",
+            "pinId": "neg"
+          },
+          {
+            "componentId": "RL",
+            "pinId": "b"
+          }
+        ],
+        "role": "ground"
+      }
+    ],
+    "wires": [],
+    "schematic": null,
+    "pcb": null,
+    "settings": {}
+  },
+  "request": {
+    "schemaVersion": "1.0.0",
+    "analysis": {
+      "type": "transient",
+      "stopTime": 0.04,
+      "maxStep": 0.00002
+    },
+    "probes": [
+      {
+        "kind": "node-voltage",
+        "nodeId": "out",
+        "id": "vout"
+      },
+      {
+        "kind": "node-voltage",
+        "nodeId": "in",
+        "id": "vin"
+      }
+    ]
+  },
+  "expected": [
+    {
+      "name": "Çıkış tepe gerilimi",
+      "unit": "V",
+      "value": 9.382334726007358,
+      "source": "tepe anında Shockley denkleminin ikiye bölme çözümü (Vp = 10 V)",
+      "tolerance": 0.0005,
+      "toleranceKind": "relative"
+    },
+    {
+      "name": "Negatif alternansta çıkış (t = 15 ms)",
+      "unit": "V",
+      "value": 0,
+      "source": "ters kutuplu diyot: |V| ≤ Is·RL",
+      "tolerance": 0.001,
+      "toleranceKind": "absolute"
+    },
+    {
+      "name": "Çıkış frekansı",
+      "unit": "Hz",
+      "value": 50,
+      "source": "yarım dalga doğrultma: f_çıkış = f_giriş",
+      "tolerance": 0.001,
+      "toleranceKind": "relative"
+    }
+  ],
+  "actual": {
+    "status": "completed",
+    "analysis": "transient",
+    "simulationTime": 0.04,
+    "checks": [
+      {
+        "name": "Çıkış tepe gerilimi",
+        "value": 9.382333204996014,
+        "absoluteError": 0.000001521011343541545,
+        "relativeError": 1.6211437642758348e-7,
+        "passed": true
+      },
+      {
+        "name": "Negatif alternansta çıkış (t = 15 ms)",
+        "value": -0.00003051269426920212,
+        "absoluteError": 0.00003051269426920212,
+        "relativeError": 0.00003051269426920212,
+        "passed": true
+      },
+      {
+        "name": "Çıkış frekansı",
+        "value": 49.999997872731,
+        "absoluteError": 0.000002127268999174703,
+        "relativeError": 4.254537998349406e-8,
+        "passed": true
+      }
+    ],
+    "convergence": {
+      "converged": true,
+      "method": "newton",
+      "solver": "dense",
+      "unknowns": 4,
+      "iterations": 5839,
+      "acceptedSteps": 2142,
+      "rejectedSteps": 43
+    },
+    "diagnostics": []
+  },
+  "validation": {
+    "status": "doğrulandı",
+    "passedChecks": 3,
+    "totalChecks": 3
+  },
+  "limitations": [
+    "1N4007 parametreleri tipik eğitim değerleridir; üretici onaylı SPICE modeli değildir.",
+    "Süzgeç kondansatörü yoktur; dalgacık gerilimi bu örneğin kapsamı dışındadır."
+  ]
+}

@@ -1,0 +1,383 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "ntc.pwr.lm323k.to-3",
+ "typeNumber": 2552,
+ "category": "power",
+ "classification": {
+  "contractCategory": "integrated-circuits",
+  "group": {
+   "id": "linear-regulators",
+   "names": {
+    "tr": "Doğrusal Regülatörler",
+    "en": "Linear Regulators"
+   }
+  }
+ },
+ "names": {
+  "tr": "LM323 3 A, 5 V pozitif gerilim regülatörü (TO-3)",
+  "en": "LM323 3 A, 5 V positive voltage regulator (TO-3)"
+ },
+ "description": {
+  "tr": "LM323 3 A, 5 V pozitif gerilim regülatörü (TO-3). Kılıf/yapı: 2 bacak + gövde bağlantılı TO-3 metal güç kılıfı. Başlıca değerler: Çıkış gerilimi 5 V; Çıkış akımı (en çok) 3 A; Giriş gerilimi (en çok) 20 V.",
+  "en": "LM323 3 A, 5 V positive voltage regulator (TO-3). Package: TO-3. Key values: Output voltage 5 V; Output current (max) 3 A; Input voltage (max) 20 V."
+ },
+ "keywords": [
+  "lm323k",
+  "to-3",
+  "texas instruments",
+  "linear regulator",
+  "doğrusal regülatörler"
+ ],
+ "referenceDesignatorPrefix": "U",
+ "variant": {
+  "package": "TO-3",
+  "manufacturer": "Texas Instruments",
+  "partNumber": "LM323K"
+ },
+ "mounting": {
+  "type": "tht",
+  "breadboardCompatible": false,
+  "pinPitchMm": 10.92,
+  "rowSpacingMm": null,
+  "placement": {
+   "hosts": [
+    "pcb"
+   ],
+   "snap": "none",
+   "rotationStepDeg": 90,
+   "straddlesCentreChannel": false,
+   "insertion": "downward-plugs",
+   "notesTr": null
+  }
+ },
+ "physical": {
+  "units": "mm",
+  "frame": "right-handed, +Y up, seating plane Y = 0",
+  "boundingBox": {
+   "min": [
+    -19.475,
+    -9.0,
+    -13.35
+   ],
+   "max": [
+    19.475,
+    8.72,
+    13.35
+   ]
+  },
+  "size": {
+   "x": 38.95,
+   "y": 17.72,
+   "z": 26.7
+  },
+  "nominalBody": {
+   "length": 39.4,
+   "width": 26.7,
+   "height": 8.7
+  },
+  "dimensionSource": "nominal değerler; kaynak: JEDEC TO-204AA (TO-3)",
+  "dimensionVerification": "nominal-generic"
+ },
+ "pins": [
+  {
+   "id": "p1",
+   "number": "1",
+   "name": "INPUT",
+   "displayName": {
+    "tr": "INPUT",
+    "en": "INPUT"
+   },
+   "electricalType": "power-in",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_000_1",
+     "position": [
+      1.8,
+      0.0,
+      -5.46
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "tht-lead",
+     "contact": {
+      "shape": "round",
+      "sizeMm": [
+       1.0,
+       0.952
+      ],
+      "lengthMm": 9.0
+     },
+     "anchorOffsetMm": [
+      0.0,
+      9.0,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2",
+   "number": "2",
+   "name": "OUTPUT",
+   "displayName": {
+    "tr": "OUTPUT",
+    "en": "OUTPUT"
+   },
+   "electricalType": "power-out",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_001_2",
+     "position": [
+      1.8,
+      0.0,
+      5.46
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "tht-lead",
+     "contact": {
+      "shape": "round",
+      "sizeMm": [
+       1.0,
+       0.952
+      ],
+      "lengthMm": 9.0
+     },
+     "anchorOffsetMm": [
+      0.0,
+      9.0,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pcase",
+   "number": "CASE",
+   "name": "GND",
+   "displayName": {
+    "tr": "GND",
+    "en": "GND"
+   },
+   "electricalType": "ground",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_002_CASE",
+     "position": [
+      -15.075,
+      0.0,
+      0.0
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "mounting-tab",
+     "contact": {
+      "shape": "round",
+      "sizeMm": [
+       4.0,
+       3.9
+      ],
+      "lengthMm": null
+     }
+    }
+   ]
+  }
+ ],
+ "internalConnections": [],
+ "electrical": {
+  "parameters": [
+   {
+    "id": "vout",
+    "name": {
+     "tr": "Çıkış gerilimi",
+     "en": "Output voltage"
+    },
+    "unit": "V",
+    "unitSymbol": "V",
+    "valueType": "number",
+    "default": 5.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": null
+   },
+   {
+    "id": "iout_max",
+    "name": {
+     "tr": "Çıkış akımı (en çok)",
+     "en": "Output current (max)"
+    },
+    "unit": "A",
+    "unitSymbol": "A",
+    "valueType": "number",
+    "default": 3.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": null
+   },
+   {
+    "id": "vin_max",
+    "name": {
+     "tr": "Giriş gerilimi (en çok)",
+     "en": "Input voltage (max)"
+    },
+    "unit": "V",
+    "unitSymbol": "V",
+    "valueType": "number",
+    "default": 20.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": null
+   }
+  ],
+  "simulation": {
+   "modelRef": null,
+   "deviceHint": "regulator",
+   "status": "not-available"
+  }
+ },
+ "schematic": {
+  "symbolRef": null,
+  "status": "generated-block"
+ },
+ "pcb": {
+  "footprintRef": "ntc.fp.to-3.1aa14579",
+  "kicadEquivalent": null,
+  "packageName": "TO-3",
+  "footprintVerified": false,
+  "status": "available"
+ },
+ "assets": {
+  "model": "models/ntc.pwr.lm323k.to-3.glb",
+  "thumbnail": "thumbnails/ntc.pwr.lm323k.to-3.webp",
+  "metadata": "metadata/ntc.pwr.lm323k.to-3.json",
+  "blendSource": ""
+ },
+ "materials": [
+  "metal_can",
+  "hole_dark",
+  "pin_tin",
+  "marking_dark"
+ ],
+ "dynamicMaterials": [],
+ "interactiveParts": [],
+ "attachPoints": [],
+ "extensions": {
+  "source": {
+   "package": "notreda-labs-yeni-bilesenler-0.1.0-20261203",
+   "libraryVersion": "0.1.0",
+   "category": "power",
+   "subcategory": "linear_regulator",
+   "family": "LM323K",
+   "geometryId": "gaff06e6e20a582f9",
+   "template": "to3",
+   "technicalVerification": "pending_review"
+  },
+  "marking": [
+   "LM323K"
+  ]
+ },
+ "modelStats": {
+  "triangles": 477,
+  "vertices": 574,
+  "meshes": 1,
+  "nodes": 4,
+  "instancedNodes": 0,
+  "materials": 4,
+  "textures": 0,
+  "glbBytes": 20932,
+  "generationSeconds": 0,
+  "exportSeconds": 0,
+  "thumbnailSeconds": 0,
+  "usesGpuInstancing": false,
+  "glbDrawCalls": 4
+ },
+ "capabilities": {
+  "visualModel": "available",
+  "physicalMetadata": "validated",
+  "electricalPins": "requires-validation",
+  "simulationModel": "not-applicable",
+  "schematicSymbol": "not-available",
+  "pcbFootprint": "available"
+ },
+ "validation": {
+  "status": "validated",
+  "pinMappingSource": "requires-validation",
+  "checks": {
+   "sourceGeometryValidation": {
+    "ok": true,
+    "detail": "automatic geometry validation of the source package"
+   },
+   "anchorPositions": {
+    "ok": true,
+    "detail": "every pin anchor of the GLB within 0.02 mm of the metadata position"
+   },
+   "glbContainer": {
+    "ok": true
+   },
+   "noTextures": {
+    "ok": true
+   }
+  },
+  "validatedAt": "2026-12-02T23:43:31Z",
+  "validatorVersion": "import_expansion 1.0.0"
+ },
+ "notes": {
+  "tr": [
+   "Teknik veriler (pin adları, anma değerleri, ölçüler) atıf yapılan belgelere dayanılarak derlenmiştir; üretici belgesiyle karşılaştırılarak doğrulanmamıştır."
+  ]
+ },
+ "references": [
+  {
+   "title": "LM323-N data sheet",
+   "publisher": "Texas Instruments",
+   "url": "https://www.ti.com/lit/ds/symlink/lm323-n.pdf",
+   "document": null,
+   "usedFor": [
+    "pinout",
+    "ratings",
+    "package"
+   ],
+   "verification": "engineering-knowledge",
+   "accessed": "2026-12-02",
+   "redistributed": false
+  }
+ ],
+ "provenance": {
+  "geometry": "Bu proje için üretilmiş özgün parametrik model (şablon: to3)",
+  "data": "Belirtilen üretici belgeleri ve standartlardan yapay zekâ destekli derleme",
+  "authoring": "ai_assisted",
+  "generator": "notreda_gen",
+  "sourcePackage": "notreda-labs-yeni-bilesenler-0.1.0-20261203",
+  "license": {
+   "model_3d": "Özgün geometri; üçüncü taraf CAD verisi kullanılmamıştır. Hak sahibi: proje sahibi.",
+   "metadata": "Olgusal teknik veriler; atıf yapılan belgeler yayıncılarına aittir.",
+   "generator": "GPL-3.0-or-later (Blender bpy betikleri)",
+   "trademarks": "Üretici adları ve parça numaraları yalnızca tanımlama amacıyla kullanılır."
+  },
+  "thirdPartyAssets": []
+ }
+}

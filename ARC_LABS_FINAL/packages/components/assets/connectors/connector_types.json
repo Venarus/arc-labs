@@ -1,0 +1,335 @@
+{
+ "schemaVersion": "1.0.0",
+ "directionConvention": "outward unit vector; mating requires opposite directions",
+ "advisoryFit": {
+  "breadboard-tie-point": {
+   "acceptedLeadDiameterMm": [
+    0.4,
+    0.7
+   ],
+   "note": "0.64 mm square header pins are accepted in practice"
+  }
+ },
+ "types": [
+  {
+   "id": "tht-lead",
+   "gender": "male",
+   "names": {
+    "tr": "Delikten geçen bacak",
+    "en": "Through-hole lead"
+   },
+   "matesWith": [
+    "breadboard-tie-point",
+    "header-socket-2.54",
+    "pcb-through-hole"
+   ],
+   "providedByLibrary": true
+  },
+  {
+   "id": "ic-lead",
+   "gender": "male",
+   "names": {
+    "tr": "Entegre bacağı",
+    "en": "IC lead"
+   },
+   "matesWith": [
+    "breadboard-tie-point",
+    "ic-socket",
+    "pcb-through-hole"
+   ],
+   "providedByLibrary": true
+  },
+  {
+   "id": "header-pin-0.64",
+   "gender": "male",
+   "names": {
+    "tr": "0,64 mm kare başlık pini",
+    "en": "0.64 mm square header pin"
+   },
+   "matesWith": [
+    "breadboard-tie-point",
+    "dupont-female",
+    "header-socket-2.54",
+    "pcb-through-hole"
+   ],
+   "providedByLibrary": true
+  },
+  {
+   "id": "dupont-male",
+   "gender": "male",
+   "names": {
+    "tr": "Atlama kablosu erkek ucu",
+    "en": "Jumper wire male end"
+   },
+   "matesWith": [
+    "breadboard-tie-point",
+    "dupont-female",
+    "header-socket-2.54"
+   ],
+   "providedByLibrary": true
+  },
+  {
+   "id": "dupont-female",
+   "gender": "female",
+   "names": {
+    "tr": "Atlama kablosu dişi ucu",
+    "en": "Jumper wire female end"
+   },
+   "matesWith": [
+    "dupont-male",
+    "header-pin-0.64"
+   ],
+   "providedByLibrary": true
+  },
+  {
+   "id": "header-socket-2.54",
+   "gender": "female",
+   "names": {
+    "tr": "2,54 mm dişi başlık yuvası",
+    "en": "2.54 mm header socket"
+   },
+   "matesWith": [
+    "dupont-male",
+    "header-pin-0.64",
+    "tht-lead",
+    "wire-end"
+   ],
+   "providedByLibrary": true
+  },
+  {
+   "id": "breadboard-tie-point",
+   "gender": "female",
+   "names": {
+    "tr": "Breadboard bağlantı noktası",
+    "en": "Breadboard tie point"
+   },
+   "matesWith": [
+    "dupont-male",
+    "header-pin-0.64",
+    "ic-lead",
+    "tht-lead",
+    "wire-end"
+   ],
+   "providedByLibrary": true
+  },
+  {
+   "id": "smd-pad",
+   "gender": "surface",
+   "names": {
+    "tr": "SMD lehim ucu",
+    "en": "SMD termination"
+   },
+   "matesWith": [
+    "pcb-smd-land"
+   ],
+   "providedByLibrary": true
+  },
+  {
+   "id": "solder-lug",
+   "gender": "surface",
+   "names": {
+    "tr": "Lehim kulağı / bıçak uç",
+    "en": "Solder lug / blade terminal"
+   },
+   "matesWith": [
+    "alligator-clip",
+    "wire-end"
+   ],
+   "providedByLibrary": true
+  },
+  {
+   "id": "wire-end",
+   "gender": "male",
+   "names": {
+    "tr": "Soyulmuş kablo ucu",
+    "en": "Stripped wire end"
+   },
+   "matesWith": [
+    "binding-post-4mm",
+    "breadboard-tie-point",
+    "header-socket-2.54",
+    "screw-terminal",
+    "solder-lug"
+   ],
+   "providedByLibrary": true
+  },
+  {
+   "id": "mounting-tab",
+   "gender": "surface",
+   "names": {
+    "tr": "Metal montaj sekmesi",
+    "en": "Metal mounting tab"
+   },
+   "matesWith": [
+    "alligator-clip"
+   ],
+   "providedByLibrary": true
+  },
+  {
+   "id": "battery-terminal",
+   "gender": "surface",
+   "names": {
+    "tr": "Pil kutup yüzeyi",
+    "en": "Battery terminal face"
+   },
+   "matesWith": [
+    "alligator-clip",
+    "battery-holder-contact"
+   ],
+   "providedByLibrary": true
+  },
+  {
+   "id": "battery-holder-contact",
+   "gender": "surface",
+   "names": {
+    "tr": "Pil yuvası kontağı",
+    "en": "Battery holder contact"
+   },
+   "matesWith": [
+    "battery-terminal"
+   ],
+   "providedByLibrary": true
+  },
+  {
+   "id": "battery-snap-9v",
+   "gender": "surface",
+   "names": {
+    "tr": "9 V çıtçıt kutup",
+    "en": "9 V snap terminal"
+   },
+   "matesWith": [
+    "alligator-clip",
+    "battery-snap-clip-9v"
+   ],
+   "providedByLibrary": true
+  },
+  {
+   "id": "binding-post-4mm",
+   "gender": "female",
+   "names": {
+    "tr": "4 mm bağlama direği",
+    "en": "4 mm binding post"
+   },
+   "matesWith": [
+    "alligator-clip",
+    "banana-plug-4mm",
+    "wire-end"
+   ],
+   "providedByLibrary": true
+  },
+  {
+   "id": "jst-ph-header-2.0",
+   "gender": "male",
+   "names": {
+    "tr": "JST PH 2,0 mm kart konnektörü",
+    "en": "JST PH 2.0 mm board header"
+   },
+   "matesWith": [
+    "jst-ph-plug-2.0"
+   ],
+   "providedByLibrary": true
+  },
+  {
+   "id": "pcb-through-hole",
+   "gender": "female",
+   "names": {
+    "tr": "PCB kaplamalı delik",
+    "en": "PCB plated through hole"
+   },
+   "matesWith": [
+    "header-pin-0.64",
+    "ic-lead",
+    "tht-lead"
+   ],
+   "providedByLibrary": false
+  },
+  {
+   "id": "pcb-smd-land",
+   "gender": "surface",
+   "names": {
+    "tr": "PCB SMD lehim adası",
+    "en": "PCB SMD land"
+   },
+   "matesWith": [
+    "smd-pad"
+   ],
+   "providedByLibrary": false
+  },
+  {
+   "id": "ic-socket",
+   "gender": "female",
+   "names": {
+    "tr": "Entegre soketi",
+    "en": "IC socket"
+   },
+   "matesWith": [
+    "ic-lead"
+   ],
+   "providedByLibrary": false
+  },
+  {
+   "id": "alligator-clip",
+   "gender": "clamp",
+   "names": {
+    "tr": "Krokodil kıskaç",
+    "en": "Alligator clip"
+   },
+   "matesWith": [
+    "battery-snap-9v",
+    "battery-terminal",
+    "binding-post-4mm",
+    "mounting-tab",
+    "solder-lug"
+   ],
+   "providedByLibrary": false
+  },
+  {
+   "id": "banana-plug-4mm",
+   "gender": "male",
+   "names": {
+    "tr": "4 mm banana fiş",
+    "en": "4 mm banana plug"
+   },
+   "matesWith": [
+    "binding-post-4mm"
+   ],
+   "providedByLibrary": false
+  },
+  {
+   "id": "battery-snap-clip-9v",
+   "gender": "surface",
+   "names": {
+    "tr": "9 V pil başlığı",
+    "en": "9 V battery snap clip"
+   },
+   "matesWith": [
+    "battery-snap-9v"
+   ],
+   "providedByLibrary": false
+  },
+  {
+   "id": "screw-terminal",
+   "gender": "female",
+   "names": {
+    "tr": "Vidalı klemens",
+    "en": "Screw terminal"
+   },
+   "matesWith": [
+    "wire-end"
+   ],
+   "providedByLibrary": false
+  },
+  {
+   "id": "jst-ph-plug-2.0",
+   "gender": "female",
+   "names": {
+    "tr": "JST PH 2,0 mm fiş",
+    "en": "JST PH 2.0 mm plug"
+   },
+   "matesWith": [
+    "jst-ph-header-2.0"
+   ],
+   "providedByLibrary": false
+  }
+ ]
+}

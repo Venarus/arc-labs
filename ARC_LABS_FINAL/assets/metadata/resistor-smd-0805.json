@@ -1,0 +1,357 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "resistor-smd-0805",
+ "typeNumber": 2,
+ "category": "passive",
+ "names": {
+  "tr": "SMD Direnç (0805)",
+  "en": "SMD Chip Resistor (0805)"
+ },
+ "description": {
+  "tr": "0805 (2012 metrik) kalın film çip direnç. Ölçüler 2,0 × 1,25 × 0,5 mm; üst yüzeyde üç haneli değer kodu."
+ },
+ "keywords": [
+  "direnç",
+  "resistor",
+  "smd",
+  "0805",
+  "çip"
+ ],
+ "referenceDesignatorPrefix": "R",
+ "variant": {
+  "manufacturer": "Yageo",
+  "partNumber": "RC0805 serisi",
+  "package": "0805 (2012 metrik)"
+ },
+ "mounting": {
+  "type": "smd",
+  "breadboardCompatible": false,
+  "pinPitchMm": null,
+  "rowSpacingMm": null,
+  "placement": {
+   "hosts": [
+    "pcb"
+   ],
+   "snap": "free",
+   "rotationStepDeg": 90,
+   "straddlesCentreChannel": false,
+   "notesTr": "Yüzey montaj bileşenidir; breadboard'a takılamaz, yalnızca PCB lehim adalarına yerleştirilir."
+  }
+ },
+ "physical": {
+  "units": "mm",
+  "frame": "right-handed, +Y up, seating plane Y = 0",
+  "boundingBox": {
+   "min": [
+    -1.0,
+    0.0,
+    -0.635
+   ],
+   "max": [
+    1.0,
+    0.525,
+    0.635
+   ]
+  },
+  "size": {
+   "x": 2.0,
+   "y": 0.525,
+   "z": 1.27
+  },
+  "nominalBody": {
+   "length": 2.0,
+   "width": 1.25,
+   "height": 0.5,
+   "termination": 0.35
+  },
+  "dimensionSource": "manufacturer-datasheet",
+  "dimensionVerification": "web-crosscheck"
+ },
+ "pins": [
+  {
+   "id": "1",
+   "number": "1",
+   "name": "1",
+   "electricalType": "passive",
+   "displayName": {
+    "tr": "Uç 1",
+    "en": "Terminal 1"
+   },
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "CP__1__main",
+     "position": [
+      -0.825,
+      0.0,
+      0.0
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "smd-pad",
+     "contact": {
+      "shape": "rect",
+      "sizeMm": [
+       0.35,
+       1.25
+      ],
+      "lengthMm": 0.0
+     }
+    }
+   ]
+  },
+  {
+   "id": "2",
+   "number": "2",
+   "name": "2",
+   "electricalType": "passive",
+   "displayName": {
+    "tr": "Uç 2",
+    "en": "Terminal 2"
+   },
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "CP__2__main",
+     "position": [
+      0.825,
+      0.0,
+      0.0
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "smd-pad",
+     "contact": {
+      "shape": "rect",
+      "sizeMm": [
+       0.35,
+       1.25
+      ],
+      "lengthMm": 0.0
+     }
+    }
+   ]
+  }
+ ],
+ "internalConnections": [],
+ "electrical": {
+  "parameters": [
+   {
+    "id": "resistance",
+    "name": {
+     "tr": "Direnç",
+     "en": "Resistance"
+    },
+    "unit": "ohm",
+    "unitSymbol": "Ω",
+    "valueType": "number",
+    "default": 1000.0,
+    "min": 0.1,
+    "max": 10000000.0,
+    "options": null,
+    "kind": "configurable",
+    "source": "generic-default",
+    "editable": true,
+    "noteTr": null
+   },
+   {
+    "id": "tolerance",
+    "name": {
+     "tr": "Tolerans",
+     "en": "Tolerance"
+    },
+    "unit": "percent",
+    "unitSymbol": "%",
+    "valueType": "number",
+    "default": 1.0,
+    "min": 0.05,
+    "max": 20.0,
+    "options": null,
+    "kind": "configurable",
+    "source": "generic-default",
+    "editable": true,
+    "noteTr": null
+   },
+   {
+    "id": "powerRating",
+    "name": {
+     "tr": "Güç sınırı",
+     "en": "Power rating"
+    },
+    "unit": "W",
+    "unitSymbol": "W",
+    "valueType": "number",
+    "default": 0.125,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "rating",
+    "source": "manufacturer-spec",
+    "editable": false,
+    "noteTr": null
+   }
+  ],
+  "simulation": {
+   "modelRef": "notreda.sim.resistor",
+   "deviceHint": null,
+   "status": "reference-only"
+  }
+ },
+ "schematic": {
+  "symbolRef": "notreda.sym.resistor",
+  "status": "reference-only"
+ },
+ "pcb": {
+  "footprintRef": "notreda.fp.R_0805_2012Metric",
+  "kicadEquivalent": "Resistor_SMD:R_0805_2012Metric",
+  "packageName": "0805 (2012 metrik)",
+  "footprintVerified": false,
+  "status": "reference-only"
+ },
+ "assets": {
+  "model": "assets/models/resistor-smd-0805.glb",
+  "thumbnail": "assets/thumbnails/resistor-smd-0805.png",
+  "metadata": "assets/metadata/resistor-smd-0805.json",
+  "blendSource": "blender/source/resistor-smd-0805.blend"
+ },
+ "materials": [
+  "NL_ceramic_white",
+  "NL_ink_white",
+  "NL_metal_tin",
+  "NL_rubber_black"
+ ],
+ "dynamicMaterials": [],
+ "interactiveParts": [],
+ "attachPoints": [],
+ "extensions": {},
+ "modelStats": {
+  "triangles": 83,
+  "vertices": 71,
+  "meshes": 1,
+  "nodes": 4,
+  "instancedNodes": 0,
+  "materials": 4,
+  "textures": 0,
+  "glbBytes": 7604,
+  "generationSeconds": 0.1898,
+  "exportSeconds": 0.0562,
+  "thumbnailSeconds": 2.4963,
+  "usesGpuInstancing": false,
+  "glbVertices": 135,
+  "glbDrawCalls": 4,
+  "worstAnchorDistanceMm": 0.0
+ },
+ "capabilities": {
+  "visualModel": "available",
+  "physicalMetadata": "validated",
+  "electricalPins": "validated",
+  "simulationModel": "reference-only",
+  "schematicSymbol": "reference-only",
+  "pcbFootprint": "reference-only"
+ },
+ "validation": {
+  "status": "validated",
+  "pinMappingSource": "by-construction",
+  "checks": {
+   "requiredFields": {
+    "ok": true
+   },
+   "schemaVersion": {
+    "ok": true
+   },
+   "assetPathsPortable": {
+    "ok": true
+   },
+   "assetFilesExist": {
+    "ok": true
+   },
+   "thumbnail": {
+    "ok": true
+   },
+   "thumbnailMetadataFree": {
+    "ok": true
+   },
+   "blendSource": {
+    "ok": true
+   },
+   "pinDefinitions": {
+    "ok": true
+   },
+   "internalConnections": {
+    "ok": true
+   },
+   "electricalParameters": {
+    "ok": true
+   },
+   "materialsKnown": {
+    "ok": true
+   },
+   "glbContainer": {
+    "ok": true
+   },
+   "rootNode": {
+    "ok": true,
+    "detail": "scene roots: ['NL_ROOT__resistor-smd-0805']"
+   },
+   "noTextures": {
+    "ok": true
+   },
+   "materialsMatch": {
+    "ok": true
+   },
+   "triangleCount": {
+    "ok": true
+   },
+   "unitScaleMetres": {
+    "ok": true,
+    "detail": "largest dimension 2.000 mm"
+   },
+   "boundingBox": {
+    "ok": true
+   },
+   "anchorPositions": {
+    "ok": true
+   },
+   "interactiveAndAttachNodes": {
+    "ok": true
+   },
+   "anchorGeometry": {
+    "ok": true
+   }
+  },
+  "validatedAt": "2026-12-10T06:24:15Z",
+  "validatorVersion": "1.0.0"
+ },
+ "notes": {
+  "tr": []
+ },
+ "references": [
+  {
+   "title": "RC series general purpose chip resistors (RC0805)",
+   "publisher": "Yageo",
+   "url": "https://www.yageo.com",
+   "document": null,
+   "usedFor": [
+    "dimensions"
+   ],
+   "verification": "web-crosscheck",
+   "accessed": "2026-12-02",
+   "redistributed": false
+  }
+ ],
+ "provenance": {
+  "geometry": "original-procedural",
+  "generator": "nlgen 1.0.0",
+  "template": "ic_packages.chip",
+  "blenderVersion": "5.3.0",
+  "generatedAt": "2026-12-02T13:10:14Z",
+  "thirdPartyAssets": [],
+  "license": "unassigned - pending NOTREDA Labs licensing decision"
+ }
+}

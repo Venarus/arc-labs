@@ -1,0 +1,237 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "rlc-resonance",
+  "title": "Seri RLC rezonans devresi",
+  "description": "R = 50 Ω, L = 10 mH, C = 100 nF; çıkış direnç üzerinden. f0 = 1/(2π√(LC)) ≈ 5033 Hz, Q = (1/R)·√(L/C) ≈ 6,32.",
+  "category": "ac",
+  "project": {
+    "schemaVersion": "1.0.0",
+    "id": "ex-rlc-resonance",
+    "name": "Seri RLC rezonans devresi",
+    "revision": 1,
+    "components": [
+      {
+        "id": "V1",
+        "definitionId": "ac-voltage-source",
+        "reference": "V1",
+        "parameters": {
+          "amplitude": 1,
+          "frequency": 5000,
+          "acMagnitude": 1
+        }
+      },
+      {
+        "id": "L1",
+        "definitionId": "inductor",
+        "reference": "L1",
+        "parameters": {
+          "inductance": 0.01
+        }
+      },
+      {
+        "id": "C1",
+        "definitionId": "capacitor",
+        "reference": "C1",
+        "parameters": {
+          "capacitance": 1e-7
+        }
+      },
+      {
+        "id": "R1",
+        "definitionId": "resistor",
+        "reference": "R1",
+        "parameters": {
+          "resistance": 50
+        }
+      },
+      {
+        "id": "GND",
+        "definitionId": "ground",
+        "reference": "GND",
+        "parameters": {}
+      }
+    ],
+    "nets": [
+      {
+        "id": "in",
+        "pins": [
+          {
+            "componentId": "V1",
+            "pinId": "pos"
+          },
+          {
+            "componentId": "L1",
+            "pinId": "a"
+          }
+        ]
+      },
+      {
+        "id": "lc",
+        "pins": [
+          {
+            "componentId": "L1",
+            "pinId": "b"
+          },
+          {
+            "componentId": "C1",
+            "pinId": "pos"
+          }
+        ]
+      },
+      {
+        "id": "out",
+        "pins": [
+          {
+            "componentId": "C1",
+            "pinId": "neg"
+          },
+          {
+            "componentId": "R1",
+            "pinId": "a"
+          }
+        ]
+      },
+      {
+        "id": "gnd",
+        "pins": [
+          {
+            "componentId": "GND",
+            "pinId": "gnd"
+          },
+          {
+            "componentId": "V1",
+            "pinId": "neg"
+          },
+          {
+            "componentId": "R1",
+            "pinId": "b"
+          }
+        ],
+        "role": "ground"
+      }
+    ],
+    "wires": [],
+    "schematic": null,
+    "pcb": null,
+    "settings": {}
+  },
+  "request": {
+    "schemaVersion": "1.0.0",
+    "analysis": {
+      "type": "ac",
+      "sweep": "decade",
+      "startFrequency": 503.2921210448703,
+      "stopFrequency": 50329.21210448703,
+      "points": 100,
+      "inputSourceComponentId": "V1",
+      "output": {
+        "pin": {
+          "componentId": "R1",
+          "pinId": "a"
+        }
+      }
+    }
+  },
+  "expected": [
+    {
+      "name": "Rezonansta kazanç",
+      "unit": "",
+      "value": 1,
+      "source": "|H(f0)| = 1 (XL = XC)",
+      "tolerance": 1e-9,
+      "toleranceKind": "relative"
+    },
+    {
+      "name": "Rezonansta faz",
+      "unit": "°",
+      "value": 0,
+      "source": "faz(f0) = 0",
+      "tolerance": 0.000001,
+      "toleranceKind": "absolute"
+    },
+    {
+      "name": "Motorun bulduğu rezonans frekansı",
+      "unit": "Hz",
+      "value": 5032.921210448703,
+      "source": "f0 = 1/(2π√(LC))",
+      "tolerance": 0.000001,
+      "toleranceKind": "relative"
+    },
+    {
+      "name": "Kalite faktörü",
+      "unit": "",
+      "value": 6.324555320336759,
+      "source": "Q = (1/R)·√(L/C)",
+      "tolerance": 0.005,
+      "toleranceKind": "relative"
+    },
+    {
+      "name": "−3 dB bant genişliği",
+      "unit": "Hz",
+      "value": 795.7747154594766,
+      "source": "BW = R/(2πL)",
+      "tolerance": 0.005,
+      "toleranceKind": "relative"
+    }
+  ],
+  "actual": {
+    "status": "completed",
+    "analysis": "ac",
+    "simulationTime": 0,
+    "checks": [
+      {
+        "name": "Rezonansta kazanç",
+        "value": 1.0000000000000002,
+        "absoluteError": 2.220446049250313e-16,
+        "relativeError": 2.220446049250313e-16,
+        "passed": true
+      },
+      {
+        "name": "Rezonansta faz",
+        "value": 7.954416957737928e-14,
+        "absoluteError": 7.954416957737928e-14,
+        "relativeError": 7.954416957737928e-14,
+        "passed": true
+      },
+      {
+        "name": "Motorun bulduğu rezonans frekansı",
+        "value": 5032.9212069816185,
+        "absoluteError": 0.0000034670847526285797,
+        "relativeError": 6.888811899996893e-10,
+        "passed": true
+      },
+      {
+        "name": "Kalite faktörü",
+        "value": 6.324555318977728,
+        "absoluteError": 1.3590311098710117e-9,
+        "relativeError": 2.1488168591094691e-10,
+        "passed": true
+      },
+      {
+        "name": "−3 dB bant genişliği",
+        "value": 795.7747150822797,
+        "absoluteError": 3.7719689771620324e-7,
+        "relativeError": 4.739996011288339e-10,
+        "passed": true
+      }
+    ],
+    "convergence": {
+      "converged": true,
+      "method": "linear",
+      "solver": "dense",
+      "unknowns": 5,
+      "iterations": 2,
+      "acceptedSteps": null,
+      "rejectedSteps": null
+    },
+    "diagnostics": []
+  },
+  "validation": {
+    "status": "doğrulandı",
+    "passedChecks": 5,
+    "totalChecks": 5
+  },
+  "limitations": [
+    "İdeal L ve C (kayıpsız). Bant genişliği, frekans ızgarası noktaları arasında ara değerleme ile bulunur."
+  ]
+}

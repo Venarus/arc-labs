@@ -1,0 +1,462 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "potentiometer-rotary-9mm",
+ "typeNumber": 5,
+ "category": "passive",
+ "names": {
+  "tr": "Döner Potansiyometre (9 mm, Milli)",
+  "en": "Rotary Potentiometer (9 mm, Shafted)"
+ },
+ "description": {
+  "tr": "Kart üstü montajlı 9 mm karbon döner potansiyometre; 6 mm mil, üç uç ve iki montaj tırnağı. Orta uç süpürgedir."
+ },
+ "keywords": [
+  "potansiyometre",
+  "pot",
+  "potentiometer",
+  "ayar",
+  "döner"
+ ],
+ "referenceDesignatorPrefix": "RV",
+ "variant": {
+  "manufacturer": "Bourns",
+  "partNumber": "PTV09A-4020F-B103",
+  "package": "PTV09A-4 (9 mm)"
+ },
+ "mounting": {
+  "type": "tht",
+  "breadboardCompatible": false,
+  "pinPitchMm": 2.5,
+  "rowSpacingMm": null,
+  "placement": {
+   "hosts": [
+    "pcb",
+    "panel"
+   ],
+   "snap": "free",
+   "rotationStepDeg": 90,
+   "straddlesCentreChannel": false,
+   "notesTr": "Uç aralığı 2,5 mm'dir ve montaj tırnakları vardır; breadboard için tasarlanmamıştır."
+  }
+ },
+ "physical": {
+  "units": "mm",
+  "frame": "right-handed, +Y up, seating plane Y = 0",
+  "boundingBox": {
+   "min": [
+    -5.5,
+    -3.8,
+    -9.05
+   ],
+   "max": [
+    5.5,
+    20.0,
+    4.4
+   ]
+  },
+  "size": {
+   "x": 11.0,
+   "y": 23.8,
+   "z": 13.45
+  },
+  "nominalBody": {
+   "width": 10.0,
+   "height": 6.8,
+   "shaftDiameter": 6.0,
+   "shaftLength": 20.0,
+   "terminalPitch": 2.5,
+   "terminalRowToLugLine": 7.0,
+   "lugSpacing": 10.6,
+   "bodyBehindShaftAxis": 5.5
+  },
+  "dimensionSource": "manufacturer-datasheet",
+  "dimensionVerification": "datasheet-read"
+ },
+ "pins": [
+  {
+   "id": "p1",
+   "number": "1",
+   "name": "1",
+   "electricalType": "passive",
+   "displayName": {
+    "tr": "Uç 1",
+    "en": "End 1"
+   },
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "CP__p1__main",
+     "position": [
+      -2.5,
+      0.0,
+      3.5
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "tht-lead",
+     "contact": {
+      "shape": "flat",
+      "sizeMm": [
+       1.0,
+       0.3
+      ],
+      "lengthMm": 3.8
+     }
+    }
+   ]
+  },
+  {
+   "id": "p2",
+   "number": "2",
+   "name": "W",
+   "electricalType": "passive",
+   "displayName": {
+    "tr": "Süpürge",
+    "en": "Wiper"
+   },
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "CP__p2__main",
+     "position": [
+      0.0,
+      0.0,
+      3.5
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "tht-lead",
+     "contact": {
+      "shape": "flat",
+      "sizeMm": [
+       1.0,
+       0.3
+      ],
+      "lengthMm": 3.8
+     }
+    }
+   ]
+  },
+  {
+   "id": "p3",
+   "number": "3",
+   "name": "3",
+   "electricalType": "passive",
+   "displayName": {
+    "tr": "Uç 3",
+    "en": "End 3"
+   },
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "CP__p3__main",
+     "position": [
+      2.5,
+      0.0,
+      3.5
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "tht-lead",
+     "contact": {
+      "shape": "flat",
+      "sizeMm": [
+       1.0,
+       0.3
+      ],
+      "lengthMm": 3.8
+     }
+    }
+   ]
+  }
+ ],
+ "internalConnections": [],
+ "electrical": {
+  "parameters": [
+   {
+    "id": "resistance",
+    "name": {
+     "tr": "Direnç",
+     "en": "Resistance"
+    },
+    "unit": "ohm",
+    "unitSymbol": "Ω",
+    "valueType": "number",
+    "default": 10000.0,
+    "min": 100.0,
+    "max": 1000000.0,
+    "options": null,
+    "kind": "configurable",
+    "source": "generic-default",
+    "editable": true,
+    "noteTr": null
+   },
+   {
+    "id": "position",
+    "name": {
+     "tr": "Mil konumu",
+     "en": "Shaft position"
+    },
+    "unit": "ratio",
+    "unitSymbol": "",
+    "valueType": "number",
+    "default": 0.5,
+    "min": 0.0,
+    "max": 1.0,
+    "options": null,
+    "kind": "configurable",
+    "source": "generic-default",
+    "editable": true,
+    "noteTr": null
+   },
+   {
+    "id": "taper",
+    "name": {
+     "tr": "Eğri tipi",
+     "en": "Taper"
+    },
+    "unit": null,
+    "unitSymbol": "",
+    "valueType": "enum",
+    "default": "linear",
+    "min": null,
+    "max": null,
+    "options": [
+     "linear",
+     "audio"
+    ],
+    "kind": "configurable",
+    "source": "generic-default",
+    "editable": true,
+    "noteTr": null
+   },
+   {
+    "id": "powerRating",
+    "name": {
+     "tr": "Güç sınırı",
+     "en": "Power rating"
+    },
+    "unit": "W",
+    "unitSymbol": "W",
+    "valueType": "number",
+    "default": 0.05,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "rating",
+    "source": "manufacturer-spec",
+    "editable": false,
+    "noteTr": null
+   },
+   {
+    "id": "mechanicalAngle",
+    "name": {
+     "tr": "Mekanik dönme açısı",
+     "en": "Mechanical angle"
+    },
+    "unit": "deg",
+    "unitSymbol": "°",
+    "valueType": "number",
+    "default": 280.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "manufacturer-spec",
+    "editable": false,
+    "noteTr": null
+   }
+  ],
+  "simulation": {
+   "modelRef": "notreda.sim.potentiometer",
+   "deviceHint": null,
+   "status": "reference-only"
+  }
+ },
+ "schematic": {
+  "symbolRef": "notreda.sym.potentiometer",
+  "status": "reference-only"
+ },
+ "pcb": {
+  "footprintRef": "notreda.fp.Potentiometer_Bourns_PTV09A-1_Single_Vertical",
+  "kicadEquivalent": "Potentiometer_THT:Potentiometer_Bourns_PTV09A-1_Single_Vertical",
+  "packageName": "PTV09A-4 (9 mm)",
+  "footprintVerified": false,
+  "status": "reference-only"
+ },
+ "assets": {
+  "model": "assets/models/potentiometer-rotary-9mm.glb",
+  "thumbnail": "assets/thumbnails/potentiometer-rotary-9mm.png",
+  "metadata": "assets/metadata/potentiometer-rotary-9mm.json",
+  "blendSource": "blender/source/potentiometer-rotary-9mm.blend"
+ },
+ "materials": [
+  "NL_metal_aluminium",
+  "NL_metal_steel",
+  "NL_metal_tin",
+  "NL_plastic_black"
+ ],
+ "dynamicMaterials": [],
+ "interactiveParts": [
+  {
+   "node": "PART__shaft",
+   "kind": "rotary",
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "pivot": [
+    0.0,
+    8.0,
+    -3.5
+   ],
+   "limits": [
+    -140.0,
+    140.0
+   ],
+   "parameter": "position",
+   "noteTr": "Mil -140°..+140° döner (mekanik açı 280°); düz yüzey orta konumda arkaya bakar."
+  }
+ ],
+ "attachPoints": [],
+ "extensions": {},
+ "modelStats": {
+  "triangles": 300,
+  "vertices": 280,
+  "meshes": 2,
+  "nodes": 6,
+  "instancedNodes": 0,
+  "materials": 4,
+  "textures": 0,
+  "glbBytes": 16044,
+  "generationSeconds": 0.1359,
+  "exportSeconds": 0.0403,
+  "thumbnailSeconds": 2.5658,
+  "usesGpuInstancing": false,
+  "glbVertices": 408,
+  "glbDrawCalls": 4,
+  "worstAnchorDistanceMm": 0.15
+ },
+ "capabilities": {
+  "visualModel": "available",
+  "physicalMetadata": "validated",
+  "electricalPins": "validated",
+  "simulationModel": "reference-only",
+  "schematicSymbol": "reference-only",
+  "pcbFootprint": "reference-only"
+ },
+ "validation": {
+  "status": "validated",
+  "pinMappingSource": "datasheet-read",
+  "checks": {
+   "requiredFields": {
+    "ok": true
+   },
+   "schemaVersion": {
+    "ok": true
+   },
+   "assetPathsPortable": {
+    "ok": true
+   },
+   "assetFilesExist": {
+    "ok": true
+   },
+   "thumbnail": {
+    "ok": true
+   },
+   "thumbnailMetadataFree": {
+    "ok": true
+   },
+   "blendSource": {
+    "ok": true
+   },
+   "pinDefinitions": {
+    "ok": true
+   },
+   "internalConnections": {
+    "ok": true
+   },
+   "electricalParameters": {
+    "ok": true
+   },
+   "materialsKnown": {
+    "ok": true
+   },
+   "glbContainer": {
+    "ok": true
+   },
+   "rootNode": {
+    "ok": true,
+    "detail": "scene roots: ['NL_ROOT__potentiometer-rotary-9mm']"
+   },
+   "noTextures": {
+    "ok": true
+   },
+   "materialsMatch": {
+    "ok": true
+   },
+   "triangleCount": {
+    "ok": true
+   },
+   "unitScaleMetres": {
+    "ok": true,
+    "detail": "largest dimension 23.800 mm"
+   },
+   "boundingBox": {
+    "ok": true
+   },
+   "anchorPositions": {
+    "ok": true
+   },
+   "interactiveAndAttachNodes": {
+    "ok": true
+   },
+   "anchorGeometry": {
+    "ok": true
+   }
+  },
+  "validatedAt": "2026-12-10T06:24:15Z",
+  "validatorVersion": "1.0.0"
+ },
+ "notes": {
+  "tr": [
+   "Uç numaraları (1-2-3, orta uç süpürge), 2,5 mm uç aralığı, tırnakların konumu (uç sırasının 7,0 mm gerisinde, 10,6 mm aralıklı) ve gövde ölçüleri Bourns veri sayfasındaki çizim ile önerilen kart yerleşiminden okunmuştur. Mil tarafından bakışta uçlar size dönükken soldan 1, 2, 3'tür."
+  ]
+ },
+ "references": [
+  {
+   "title": "PTV09 series - 9 mm potentiometer",
+   "publisher": "Bourns",
+   "url": "https://bourns.com/docs/product-datasheets/PTV09.pdf",
+   "document": null,
+   "usedFor": [
+    "dimensions",
+    "pinout",
+    "pcb-layout",
+    "ratings"
+   ],
+   "verification": "datasheet-read",
+   "accessed": "2026-12-02",
+   "redistributed": false
+  }
+ ],
+ "provenance": {
+  "geometry": "original-procedural",
+  "generator": "nlgen 1.0.0",
+  "template": "electromech.rotary_pot",
+  "blenderVersion": "5.3.0",
+  "generatedAt": "2026-12-02T13:10:22Z",
+  "thirdPartyAssets": [],
+  "license": "unassigned - pending NOTREDA Labs licensing decision"
+ }
+}

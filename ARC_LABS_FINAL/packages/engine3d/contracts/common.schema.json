@@ -1,0 +1,446 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "common.schema.json",
+  "title": "NOTREDA Labs engine3d - shared definitions (local assumption of PC 2)",
+  "description": "Building blocks of the contract documents of @notreda/engine3d, schemaVersion 1.0.0. Lengths are millimetres, angles are degrees, electrical quantities are SI units. Maintained by PC 2; the final shared contract is owned by @notreda/core (PC 1).",
+  "$defs": {
+    "id": {
+      "description": "Stable identifier: a short printable token that is safe in file names, DOM attributes and logs.",
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_][A-Za-z0-9_.:-]{0,127}$"
+    },
+    "vec3": {
+      "type": "object",
+      "required": [
+        "x",
+        "y",
+        "z"
+      ],
+      "properties": {
+        "x": {
+          "type": "number"
+        },
+        "y": {
+          "type": "number"
+        },
+        "z": {
+          "type": "number"
+        }
+      },
+      "additionalProperties": false
+    },
+    "color": {
+      "description": "Colour as #rrggbb.",
+      "type": "string",
+      "pattern": "^#[0-9a-fA-F]{6}$"
+    },
+    "transform3d": {
+      "description": "World-space pose. Position in millimetres; rotation in degrees with Euler order YXZ (R = Ry * Rx * Rz); optional positive scale.",
+      "type": "object",
+      "required": [
+        "position",
+        "rotation"
+      ],
+      "properties": {
+        "position": {
+          "$ref": "common.schema.json#/$defs/vec3"
+        },
+        "rotation": {
+          "$ref": "common.schema.json#/$defs/vec3"
+        },
+        "scale": {
+          "type": "object",
+          "required": [
+            "x",
+            "y",
+            "z"
+          ],
+          "properties": {
+            "x": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "y": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "z": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "pinReference": {
+      "description": "One electrical pin of one component instance. Every electrical connection is expressed with these two identifiers.",
+      "type": "object",
+      "required": [
+        "componentId",
+        "pinId"
+      ],
+      "properties": {
+        "componentId": {
+          "$ref": "common.schema.json#/$defs/id"
+        },
+        "pinId": {
+          "$ref": "common.schema.json#/$defs/id"
+        }
+      },
+      "additionalProperties": false
+    },
+    "net": {
+      "description": "Pins that are electrically common.",
+      "type": "object",
+      "required": [
+        "id",
+        "name",
+        "pins"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "common.schema.json#/$defs/id"
+        },
+        "name": {
+          "type": "string"
+        },
+        "pins": {
+          "type": "array",
+          "items": {
+            "$ref": "common.schema.json#/$defs/pinReference"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "pinContact": {
+      "description": "Pin `pinId` of the owning instance is seated in pin `target` of another instance.",
+      "type": "object",
+      "required": [
+        "pinId",
+        "target"
+      ],
+      "properties": {
+        "pinId": {
+          "$ref": "common.schema.json#/$defs/id"
+        },
+        "target": {
+          "$ref": "common.schema.json#/$defs/pinReference"
+        }
+      },
+      "additionalProperties": false
+    },
+    "componentInstance": {
+      "type": "object",
+      "required": [
+        "id",
+        "definitionId",
+        "name",
+        "transform"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "common.schema.json#/$defs/id"
+        },
+        "definitionId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "name": {
+          "description": "Reference designator, e.g. R1.",
+          "type": "string"
+        },
+        "transform": {
+          "$ref": "common.schema.json#/$defs/transform3d"
+        },
+        "properties": {
+          "description": "Component parameters in SI units. Opaque to the 3D engine.",
+          "type": "object"
+        },
+        "contacts": {
+          "type": "array",
+          "items": {
+            "$ref": "common.schema.json#/$defs/pinContact"
+          }
+        },
+        "links": {
+          "description": "State of the definition's configurable links, keyed by link ID.",
+          "type": "object",
+          "additionalProperties": {
+            "type": "boolean"
+          }
+        },
+        "locked": {
+          "type": "boolean"
+        }
+      },
+      "additionalProperties": false
+    },
+    "wireEndpoint": {
+      "description": "A wire end is either attached to a pin or loose at a world position.",
+      "oneOf": [
+        {
+          "title": "Attached end",
+          "type": "object",
+          "required": [
+            "pin"
+          ],
+          "properties": {
+            "pin": {
+              "$ref": "common.schema.json#/$defs/pinReference"
+            },
+            "position": {
+              "$ref": "common.schema.json#/$defs/vec3"
+            }
+          },
+          "additionalProperties": false
+        },
+        {
+          "title": "Loose end",
+          "type": "object",
+          "required": [
+            "pin",
+            "position"
+          ],
+          "properties": {
+            "pin": {
+              "type": "null"
+            },
+            "position": {
+              "$ref": "common.schema.json#/$defs/vec3"
+            }
+          },
+          "additionalProperties": false
+        }
+      ]
+    },
+    "wireRoute": {
+      "type": "object",
+      "required": [
+        "points",
+        "curvature"
+      ],
+      "properties": {
+        "points": {
+          "type": "array",
+          "maxItems": 64,
+          "items": {
+            "$ref": "common.schema.json#/$defs/vec3"
+          }
+        },
+        "curvature": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "wire": {
+      "type": "object",
+      "required": [
+        "id",
+        "start",
+        "end",
+        "netId",
+        "color",
+        "route"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "common.schema.json#/$defs/id"
+        },
+        "name": {
+          "type": "string"
+        },
+        "start": {
+          "$ref": "common.schema.json#/$defs/wireEndpoint"
+        },
+        "end": {
+          "$ref": "common.schema.json#/$defs/wireEndpoint"
+        },
+        "netId": {
+          "description": "Net of the wire, or null when it does not connect two pins.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "color": {
+          "$ref": "common.schema.json#/$defs/color"
+        },
+        "route": {
+          "$ref": "common.schema.json#/$defs/wireRoute"
+        },
+        "diameter": {
+          "description": "Outer diameter in millimetres.",
+          "type": "number",
+          "minimum": 0.2,
+          "maximum": 10
+        }
+      },
+      "additionalProperties": false
+    },
+    "cameraState": {
+      "type": "object",
+      "required": [
+        "projection",
+        "target",
+        "distance",
+        "azimuth",
+        "polar"
+      ],
+      "properties": {
+        "projection": {
+          "enum": [
+            "perspective",
+            "orthographic"
+          ]
+        },
+        "target": {
+          "$ref": "common.schema.json#/$defs/vec3"
+        },
+        "distance": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "azimuth": {
+          "description": "Degrees around +Y. 0 looks from +Z towards -Z.",
+          "type": "number"
+        },
+        "polar": {
+          "description": "Degrees from +Y. 0 looks straight down.",
+          "type": "number"
+        }
+      },
+      "additionalProperties": false
+    },
+    "engine3dSettings": {
+      "description": "Settings of the 3D workspace, stored under settings.engine3d.",
+      "type": "object",
+      "properties": {
+        "camera": {
+          "$ref": "common.schema.json#/$defs/cameraState"
+        },
+        "gridSnap": {
+          "type": "boolean"
+        },
+        "gridSize": {
+          "description": "Grid step in millimetres.",
+          "type": "number",
+          "exclusiveMinimum": 0
+        }
+      },
+      "additionalProperties": false
+    },
+    "componentVisualState": {
+      "description": "State of one component as computed by the simulation module. The 3D engine only displays it.",
+      "type": "object",
+      "properties": {
+        "brightness": {
+          "description": "Luminous output, 0..1.",
+          "type": "number"
+        },
+        "color": {
+          "$ref": "common.schema.json#/$defs/color"
+        },
+        "angleDeg": {
+          "type": "number"
+        },
+        "energized": {
+          "type": "boolean"
+        },
+        "closed": {
+          "type": "boolean"
+        },
+        "displayText": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 240
+          }
+        },
+        "channels": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "number"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "simulationWarning": {
+      "type": "object",
+      "required": [
+        "id",
+        "severity",
+        "message"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "severity": {
+          "enum": [
+            "info",
+            "warning",
+            "error"
+          ]
+        },
+        "message": {
+          "type": "string",
+          "maxLength": 240
+        },
+        "componentId": {
+          "type": "string"
+        },
+        "pin": {
+          "$ref": "common.schema.json#/$defs/pinReference"
+        },
+        "netId": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "simulationMeasurement": {
+      "type": "object",
+      "required": [
+        "id",
+        "quantity",
+        "value",
+        "unit"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "quantity": {
+          "description": "For example voltage or current.",
+          "type": "string"
+        },
+        "value": {
+          "description": "Value in SI units.",
+          "type": "number"
+        },
+        "unit": {
+          "description": "SI unit symbol, for example V or A.",
+          "type": "string",
+          "maxLength": 12
+        },
+        "componentId": {
+          "type": "string"
+        },
+        "pin": {
+          "$ref": "common.schema.json#/$defs/pinReference"
+        },
+        "netId": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

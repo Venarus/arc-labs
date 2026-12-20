@@ -1,0 +1,438 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "ntc.lab.ds1054z",
+ "typeNumber": 2204,
+ "category": "lab-instrument",
+ "classification": {
+  "contractCategory": "instruments",
+  "group": {
+   "id": "oscilloscopes",
+   "names": {
+    "tr": "Osiloskoplar",
+    "en": "Oscilloscopes"
+   }
+  }
+ },
+ "names": {
+  "tr": "Rigol DS1054Z 4 kanallı 50 MHz dijital osiloskop",
+  "en": "Rigol DS1054Z 4-channel 50 MHz digital oscilloscope"
+ },
+ "description": {
+  "tr": "Rigol DS1054Z 4 kanallı 50 MHz dijital osiloskop. Kılıf/yapı: Masa tipi cihaz, 313.1 × 160.8 × 122.4 mm (G×Y×D). Başlıca değerler: Analog bant genişliği 50 MHz; Örnekleme hızı 1000 MSPS (tek kanal); Kanal sayısı 4; Bellek derinliği 12 Mpts (standart); En yüksek giriş gerilimi 300 V (RMS, 1 MΩ giriş). Ön panel yerleşimi temsilidir; yalnızca BNC girişleri bağlantı ucudur. BNC dış iletkenleri şasi ve koruma toprağına bağlıdır.",
+  "en": "Rigol DS1054Z 4-channel 50 MHz digital oscilloscope. Package: Bench instrument 313.1x160.8x122.4 mm (WxHxD). Key values: Analog bandwidth 50 MHz; Sample rate 1000 MSPS; Channels 4; Memory depth 12 Mpts; Maximum input voltage 300 V."
+ },
+ "keywords": [
+  "ds1054z",
+  "bench instrument 313.1x160.8x122.4 mm (wxhxd)",
+  "rigol technologies",
+  "oscilloscope",
+  "osiloskoplar"
+ ],
+ "referenceDesignatorPrefix": "OSC",
+ "variant": {
+  "package": "Bench instrument 313.1x160.8x122.4 mm (WxHxD)",
+  "manufacturer": "RIGOL Technologies",
+  "partNumber": "DS1054Z"
+ },
+ "mounting": {
+  "type": "free",
+  "breadboardCompatible": false,
+  "pinPitchMm": null,
+  "rowSpacingMm": null,
+  "placement": {
+   "hosts": [
+    "bench"
+   ],
+   "snap": "none",
+   "rotationStepDeg": 90,
+   "straddlesCentreChannel": false,
+   "insertion": "downward-plugs",
+   "notesTr": null
+  }
+ },
+ "physical": {
+  "units": "mm",
+  "frame": "right-handed, +Y up, seating plane Y = 0",
+  "boundingBox": {
+   "min": [
+    -156.55,
+    0.0,
+    -61.2
+   ],
+   "max": [
+    156.55,
+    166.8,
+    72.24
+   ]
+  },
+  "size": {
+   "x": 313.1,
+   "y": 166.8,
+   "z": 133.44
+  },
+  "nominalBody": {
+   "width": 313.1,
+   "height": 160.8,
+   "depth": 122.4
+  },
+  "dimensionSource": "nominal değerler; kaynak: üretici belgesi",
+  "dimensionVerification": "nominal-generic"
+ },
+ "pins": [
+  {
+   "id": "p1",
+   "number": "1",
+   "name": "CH1",
+   "displayName": {
+    "tr": "CH1",
+    "en": "CH1"
+   },
+   "electricalType": "analog-in",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_000_1",
+     "position": [
+      56.358,
+      22.08,
+      72.24
+     ],
+     "direction": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "connector": "bnc-socket",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p2",
+   "number": "2",
+   "name": "CH2",
+   "displayName": {
+    "tr": "CH2",
+    "en": "CH2"
+   },
+   "electricalType": "analog-in",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_001_2",
+     "position": [
+      81.406,
+      22.08,
+      72.24
+     ],
+     "direction": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "connector": "bnc-socket",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p3",
+   "number": "3",
+   "name": "CH3",
+   "displayName": {
+    "tr": "CH3",
+    "en": "CH3"
+   },
+   "electricalType": "analog-in",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_002_3",
+     "position": [
+      106.454,
+      22.08,
+      72.24
+     ],
+     "direction": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "connector": "bnc-socket",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p4",
+   "number": "4",
+   "name": "CH4",
+   "displayName": {
+    "tr": "CH4",
+    "en": "CH4"
+   },
+   "electricalType": "analog-in",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_003_4",
+     "position": [
+      131.502,
+      22.08,
+      72.24
+     ],
+     "direction": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "connector": "bnc-socket",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [],
+      "lengthMm": null
+     }
+    }
+   ]
+  }
+ ],
+ "internalConnections": [],
+ "electrical": {
+  "parameters": [
+   {
+    "id": "bandwidth_scope",
+    "name": {
+     "tr": "Analog bant genişliği",
+     "en": "Analog bandwidth"
+    },
+    "unit": "Hz",
+    "unitSymbol": "Hz",
+    "valueType": "number",
+    "default": 50000000.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": null
+   },
+   {
+    "id": "sample_rate",
+    "name": {
+     "tr": "Örnekleme hızı",
+     "en": "Sample rate"
+    },
+    "unit": "Sa/s",
+    "unitSymbol": "Sa/s",
+    "valueType": "number",
+    "default": 1000000000.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": "tek kanal"
+   },
+   {
+    "id": "channels",
+    "name": {
+     "tr": "Kanal sayısı",
+     "en": "Channels"
+    },
+    "unit": null,
+    "unitSymbol": "",
+    "valueType": "number",
+    "default": 4.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": null
+   },
+   {
+    "id": "memory_depth",
+    "name": {
+     "tr": "Bellek derinliği",
+     "en": "Memory depth"
+    },
+    "unit": "pts",
+    "unitSymbol": "pts",
+    "valueType": "number",
+    "default": 12000000.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": "standart"
+   },
+   {
+    "id": "v_in_max",
+    "name": {
+     "tr": "En yüksek giriş gerilimi",
+     "en": "Maximum input voltage"
+    },
+    "unit": "V",
+    "unitSymbol": "V",
+    "valueType": "number",
+    "default": 300.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": "RMS, 1 MΩ giriş"
+   }
+  ],
+  "simulation": {
+   "modelRef": null,
+   "deviceHint": null,
+   "status": "not-available"
+  }
+ },
+ "schematic": {
+  "symbolRef": null,
+  "status": "generated-block"
+ },
+ "pcb": {
+  "footprintRef": "pinheader_1x04",
+  "kicadEquivalent": null,
+  "packageName": "Bench instrument 313.1x160.8x122.4 mm (WxHxD)",
+  "footprintVerified": false,
+  "status": "available"
+ },
+ "assets": {
+  "model": "models/ntc.lab.ds1054z.glb",
+  "thumbnail": "thumbnails/ntc.lab.ds1054z.webp",
+  "metadata": "metadata/ntc.lab.ds1054z.json",
+  "blendSource": ""
+ },
+ "materials": [
+  "rubber_black",
+  "instrument_grey",
+  "plastic_black",
+  "screen_blue",
+  "plastic_dark",
+  "marking",
+  "plastic_grey",
+  "nickel",
+  "plastic_white",
+  "pin_gold"
+ ],
+ "dynamicMaterials": [],
+ "interactiveParts": [],
+ "attachPoints": [],
+ "extensions": {
+  "source": {
+   "package": "notreda-labs-yeni-bilesenler-0.1.0-20261203",
+   "libraryVersion": "0.1.0",
+   "category": "lab_instrument",
+   "subcategory": "oscilloscope",
+   "family": "DS1054Z",
+   "geometryId": "gff675623aca04ca0",
+   "template": "instrument",
+   "technicalVerification": "pending_review"
+  },
+  "marking": [
+   "DS1054Z"
+  ]
+ },
+ "modelStats": {
+  "triangles": 1352,
+  "vertices": 1714,
+  "meshes": 1,
+  "nodes": 5,
+  "instancedNodes": 0,
+  "materials": 10,
+  "textures": 0,
+  "glbBytes": 58312,
+  "generationSeconds": 0,
+  "exportSeconds": 0,
+  "thumbnailSeconds": 0,
+  "usesGpuInstancing": false,
+  "glbDrawCalls": 10
+ },
+ "capabilities": {
+  "visualModel": "available",
+  "physicalMetadata": "validated",
+  "electricalPins": "requires-validation",
+  "simulationModel": "not-applicable",
+  "schematicSymbol": "not-available",
+  "pcbFootprint": "available"
+ },
+ "validation": {
+  "status": "validated",
+  "pinMappingSource": "requires-validation",
+  "checks": {
+   "sourceGeometryValidation": {
+    "ok": true,
+    "detail": "automatic geometry validation of the source package"
+   },
+   "anchorPositions": {
+    "ok": true,
+    "detail": "every pin anchor of the GLB within 0.02 mm of the metadata position"
+   },
+   "glbContainer": {
+    "ok": true
+   },
+   "noTextures": {
+    "ok": true
+   }
+  },
+  "validatedAt": "2026-12-02T23:45:25Z",
+  "validatorVersion": "import_expansion 1.0.0"
+ },
+ "notes": {
+  "tr": [
+   "Teknik veriler (pin adları, anma değerleri, ölçüler) atıf yapılan belgelere dayanılarak derlenmiştir; üretici belgesiyle karşılaştırılarak doğrulanmamıştır."
+  ]
+ },
+ "references": [
+  {
+   "title": "MSO1000Z/DS1000Z Series Digital Oscilloscope Data Sheet",
+   "publisher": "RIGOL Technologies",
+   "url": null,
+   "document": null,
+   "usedFor": [
+    "pinout",
+    "ratings",
+    "package"
+   ],
+   "verification": "engineering-knowledge",
+   "accessed": "",
+   "redistributed": false
+  }
+ ],
+ "provenance": {
+  "geometry": "Bu proje için üretilmiş özgün parametrik model (şablon: instrument)",
+  "data": "Belirtilen üretici belgeleri ve standartlardan yapay zekâ destekli derleme",
+  "authoring": "ai_assisted",
+  "generator": "notreda_gen",
+  "sourcePackage": "notreda-labs-yeni-bilesenler-0.1.0-20261203",
+  "license": {
+   "model_3d": "Özgün geometri; üçüncü taraf CAD verisi kullanılmamıştır. Hak sahibi: proje sahibi.",
+   "metadata": "Olgusal teknik veriler; atıf yapılan belgeler yayıncılarına aittir.",
+   "generator": "GPL-3.0-or-later (Blender bpy betikleri)",
+   "trademarks": "Üretici adları ve parça numaraları yalnızca tanımlama amacıyla kullanılır."
+  },
+  "thirdPartyAssets": []
+ }
+}

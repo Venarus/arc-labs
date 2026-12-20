@@ -1,0 +1,1014 @@
+{
+ "schemaVersion": "1.0.0",
+ "generatedBy": "scripts/generate_fixtures.py",
+ "units": {
+  "length": "mm",
+  "rotation": "deg"
+ },
+ "toleranceMm": 0.06,
+ "breadboardInstance": {
+  "id": "BB1",
+  "transform": {
+   "position": {
+    "x": 0,
+    "y": 0,
+    "z": 0
+   },
+   "rotation": {
+    "x": 0,
+    "y": 0,
+    "z": 0
+   }
+  }
+ },
+ "exampleCircuit": {
+  "descriptionTr": "Üst + hattından dirence, dirençten LED'e ve LED'den alt − hattına giden basit LED devresi.",
+  "breadboard": "breadboard-half-400",
+  "fixtures": [
+   {
+    "name": "resistor",
+    "descriptionTr": "Eksenel direnç c5–c9 deliklerine (4 delik aralıkla) oturur.",
+    "breadboard": "breadboard-half-400",
+    "component": "resistor-axial",
+    "instanceId": "R1",
+    "transform": {
+     "position": {
+      "x": -21.59,
+      "y": 8.5,
+      "z": 8.89
+     },
+     "rotation": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+     }
+    },
+    "connections": [
+     {
+      "pin": "1",
+      "connectionPoint": "main",
+      "tiePoint": "c5",
+      "breadboardPin": "r05_ae"
+     },
+     {
+      "pin": "2",
+      "connectionPoint": "main",
+      "tiePoint": "c9",
+      "breadboardPin": "r09_ae"
+     }
+    ],
+    "maxResidualMm": 0.0
+   },
+   {
+    "name": "led",
+    "descriptionTr": "5 mm LED: anot d9, katot d10.",
+    "breadboard": "breadboard-half-400",
+    "component": "led-5mm",
+    "instanceId": "D1",
+    "transform": {
+     "position": {
+      "x": -15.24,
+      "y": 8.5,
+      "z": 6.35
+     },
+     "rotation": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+     }
+    },
+    "connections": [
+     {
+      "pin": "anode",
+      "connectionPoint": "main",
+      "tiePoint": "d9",
+      "breadboardPin": "r09_ae"
+     },
+     {
+      "pin": "cathode",
+      "connectionPoint": "main",
+      "tiePoint": "d10",
+      "breadboardPin": "r10_ae"
+     }
+    ],
+    "maxResidualMm": 0.0
+   },
+   {
+    "name": "jumper-supply",
+    "descriptionTr": "Erkek–erkek atlama kablosu: üst + hattı (tp1) ile a5 arasında.",
+    "breadboard": "breadboard-half-400",
+    "component": "jumper-wire-mm",
+    "instanceId": "W1",
+    "transform": {
+     "position": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+     },
+     "rotation": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+     }
+    },
+    "partTransforms": {
+     "PART__end_a": {
+      "position": {
+       "x": -35.56,
+       "y": 8.5,
+       "z": -20.65
+      },
+      "rotation": {
+       "x": 0,
+       "y": 0,
+       "z": 0
+      }
+     },
+     "PART__end_b": {
+      "position": {
+       "x": -26.67,
+       "y": 8.5,
+       "z": 13.97
+      },
+      "rotation": {
+       "x": 0,
+       "y": 0,
+       "z": 0
+      }
+     }
+    },
+    "connections": [
+     {
+      "pin": "a",
+      "connectionPoint": "main",
+      "tiePoint": "tp1",
+      "breadboardPin": "rail_tp"
+     },
+     {
+      "pin": "b",
+      "connectionPoint": "main",
+      "tiePoint": "a5",
+      "breadboardPin": "r05_ae"
+     }
+    ],
+    "maxResidualMm": 0.0
+   },
+   {
+    "name": "jumper-return",
+    "descriptionTr": "Erkek–erkek atlama kablosu: a10 ile alt − hattı (bn1) arasında.",
+    "breadboard": "breadboard-half-400",
+    "component": "jumper-wire-mm",
+    "instanceId": "W2",
+    "transform": {
+     "position": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+     },
+     "rotation": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+     }
+    },
+    "partTransforms": {
+     "PART__end_a": {
+      "position": {
+       "x": -13.97,
+       "y": 8.5,
+       "z": 13.97
+      },
+      "rotation": {
+       "x": 0,
+       "y": 0,
+       "z": 0
+      }
+     },
+     "PART__end_b": {
+      "position": {
+       "x": -35.56,
+       "y": 8.5,
+       "z": 20.65
+      },
+      "rotation": {
+       "x": 0,
+       "y": 0,
+       "z": 0
+      }
+     }
+    },
+    "connections": [
+     {
+      "pin": "a",
+      "connectionPoint": "main",
+      "tiePoint": "a10",
+      "breadboardPin": "r10_ae"
+     },
+     {
+      "pin": "b",
+      "connectionPoint": "main",
+      "tiePoint": "bn1",
+      "breadboardPin": "rail_bn"
+     }
+    ],
+    "maxResidualMm": 0.0
+   }
+  ],
+  "expectedNets": [
+   [
+    "BB1:r05_ae",
+    "BB1:rail_tp",
+    "R1:1",
+    "W1:a",
+    "W1:b"
+   ],
+   [
+    "BB1:r09_ae",
+    "D1:anode",
+    "R1:2"
+   ],
+   [
+    "BB1:r10_ae",
+    "BB1:rail_bn",
+    "D1:cathode",
+    "W2:a",
+    "W2:b"
+   ]
+  ]
+ },
+ "alignmentFixtures": [
+  {
+   "name": "ic-dip8",
+   "descriptionTr": "NE555 (DIP-8) orta kanalı e15–e18 / f15–f18 deliklerinde ortalar.",
+   "breadboard": "breadboard-half-400",
+   "component": "ic-ne555-dip8",
+   "instanceId": "U1",
+   "transform": {
+    "position": {
+     "x": 2.54,
+     "y": 8.5,
+     "z": 0.0
+    },
+    "rotation": {
+     "x": 0,
+     "y": 0,
+     "z": 0
+    }
+   },
+   "connections": [
+    {
+     "pin": "p1",
+     "connectionPoint": "main",
+     "tiePoint": "e15",
+     "breadboardPin": "r15_ae"
+    },
+    {
+     "pin": "p2",
+     "connectionPoint": "main",
+     "tiePoint": "e16",
+     "breadboardPin": "r16_ae"
+    },
+    {
+     "pin": "p3",
+     "connectionPoint": "main",
+     "tiePoint": "e17",
+     "breadboardPin": "r17_ae"
+    },
+    {
+     "pin": "p4",
+     "connectionPoint": "main",
+     "tiePoint": "e18",
+     "breadboardPin": "r18_ae"
+    },
+    {
+     "pin": "p5",
+     "connectionPoint": "main",
+     "tiePoint": "f18",
+     "breadboardPin": "r18_fj"
+    },
+    {
+     "pin": "p6",
+     "connectionPoint": "main",
+     "tiePoint": "f17",
+     "breadboardPin": "r17_fj"
+    },
+    {
+     "pin": "p7",
+     "connectionPoint": "main",
+     "tiePoint": "f16",
+     "breadboardPin": "r16_fj"
+    },
+    {
+     "pin": "p8",
+     "connectionPoint": "main",
+     "tiePoint": "f15",
+     "breadboardPin": "r15_fj"
+    }
+   ],
+   "maxResidualMm": 0.0
+  },
+  {
+   "name": "ic-dip16",
+   "descriptionTr": "74HC595 (DIP-16) e20–e27 / f20–f27 deliklerine oturur.",
+   "breadboard": "breadboard-half-400",
+   "component": "ic-74hc595-dip16",
+   "instanceId": "U2",
+   "transform": {
+    "position": {
+     "x": 20.32,
+     "y": 8.5,
+     "z": 0.0
+    },
+    "rotation": {
+     "x": 0,
+     "y": 0,
+     "z": 0
+    }
+   },
+   "connections": [
+    {
+     "pin": "p1",
+     "connectionPoint": "main",
+     "tiePoint": "e20",
+     "breadboardPin": "r20_ae"
+    },
+    {
+     "pin": "p2",
+     "connectionPoint": "main",
+     "tiePoint": "e21",
+     "breadboardPin": "r21_ae"
+    },
+    {
+     "pin": "p3",
+     "connectionPoint": "main",
+     "tiePoint": "e22",
+     "breadboardPin": "r22_ae"
+    },
+    {
+     "pin": "p4",
+     "connectionPoint": "main",
+     "tiePoint": "e23",
+     "breadboardPin": "r23_ae"
+    },
+    {
+     "pin": "p5",
+     "connectionPoint": "main",
+     "tiePoint": "e24",
+     "breadboardPin": "r24_ae"
+    },
+    {
+     "pin": "p6",
+     "connectionPoint": "main",
+     "tiePoint": "e25",
+     "breadboardPin": "r25_ae"
+    },
+    {
+     "pin": "p7",
+     "connectionPoint": "main",
+     "tiePoint": "e26",
+     "breadboardPin": "r26_ae"
+    },
+    {
+     "pin": "p8",
+     "connectionPoint": "main",
+     "tiePoint": "e27",
+     "breadboardPin": "r27_ae"
+    },
+    {
+     "pin": "p9",
+     "connectionPoint": "main",
+     "tiePoint": "f27",
+     "breadboardPin": "r27_fj"
+    },
+    {
+     "pin": "p10",
+     "connectionPoint": "main",
+     "tiePoint": "f26",
+     "breadboardPin": "r26_fj"
+    },
+    {
+     "pin": "p11",
+     "connectionPoint": "main",
+     "tiePoint": "f25",
+     "breadboardPin": "r25_fj"
+    },
+    {
+     "pin": "p12",
+     "connectionPoint": "main",
+     "tiePoint": "f24",
+     "breadboardPin": "r24_fj"
+    },
+    {
+     "pin": "p13",
+     "connectionPoint": "main",
+     "tiePoint": "f23",
+     "breadboardPin": "r23_fj"
+    },
+    {
+     "pin": "p14",
+     "connectionPoint": "main",
+     "tiePoint": "f22",
+     "breadboardPin": "r22_fj"
+    },
+    {
+     "pin": "p15",
+     "connectionPoint": "main",
+     "tiePoint": "f21",
+     "breadboardPin": "r21_fj"
+    },
+    {
+     "pin": "p16",
+     "connectionPoint": "main",
+     "tiePoint": "f20",
+     "breadboardPin": "r20_fj"
+    }
+   ],
+   "maxResidualMm": 0.0
+  },
+  {
+   "name": "push-button",
+   "descriptionTr": "6 mm buton orta kanalı aşar: 1–2 uçları e12/f12, 3–4 uçları e14/f14 deliklerine oturur.",
+   "breadboard": "breadboard-half-400",
+   "component": "button-tactile-6mm",
+   "instanceId": "SW1",
+   "transform": {
+    "position": {
+     "x": -6.35,
+     "y": 8.5,
+     "z": 0.0
+    },
+    "rotation": {
+     "x": 0,
+     "y": 90,
+     "z": 0
+    }
+   },
+   "connections": [
+    {
+     "pin": "p1",
+     "connectionPoint": "main",
+     "tiePoint": "e12",
+     "breadboardPin": "r12_ae"
+    },
+    {
+     "pin": "p2",
+     "connectionPoint": "main",
+     "tiePoint": "f12",
+     "breadboardPin": "r12_fj"
+    },
+    {
+     "pin": "p3",
+     "connectionPoint": "main",
+     "tiePoint": "e14",
+     "breadboardPin": "r14_ae"
+    },
+    {
+     "pin": "p4",
+     "connectionPoint": "main",
+     "tiePoint": "f14",
+     "breadboardPin": "r14_fj"
+    }
+   ],
+   "maxResidualMm": 0.0
+  },
+  {
+   "name": "electrolytic",
+   "descriptionTr": "Radyal elektrolitik kondansatör (2,5 mm aralık) g2–g3 deliklerine 0,02 mm sapmayla oturur.",
+   "breadboard": "breadboard-half-400",
+   "component": "capacitor-electrolytic-radial",
+   "instanceId": "C1",
+   "transform": {
+    "position": {
+     "x": -33.04,
+     "y": 8.5,
+     "z": -6.35
+    },
+    "rotation": {
+     "x": 0,
+     "y": 0,
+     "z": 0
+    }
+   },
+   "connections": [
+    {
+     "pin": "pos",
+     "connectionPoint": "main",
+     "tiePoint": "g2",
+     "breadboardPin": "r02_fj"
+    },
+    {
+     "pin": "neg",
+     "connectionPoint": "main",
+     "tiePoint": "g3",
+     "breadboardPin": "r03_fj"
+    }
+   ],
+   "maxResidualMm": 0.04
+  },
+  {
+   "name": "transistor",
+   "descriptionTr": "2N3904 (TO-92) bacakları h5, h6, h7 deliklerine oturur.",
+   "breadboard": "breadboard-half-400",
+   "component": "transistor-npn-2n3904",
+   "instanceId": "Q1",
+   "transform": {
+    "position": {
+     "x": -24.13,
+     "y": 8.5,
+     "z": -8.89
+    },
+    "rotation": {
+     "x": 0,
+     "y": 0,
+     "z": 0
+    }
+   },
+   "connections": [
+    {
+     "pin": "e",
+     "connectionPoint": "main",
+     "tiePoint": "h5",
+     "breadboardPin": "r05_fj"
+    },
+    {
+     "pin": "b",
+     "connectionPoint": "main",
+     "tiePoint": "h6",
+     "breadboardPin": "r06_fj"
+    },
+    {
+     "pin": "c",
+     "connectionPoint": "main",
+     "tiePoint": "h7",
+     "breadboardPin": "r07_fj"
+    }
+   ],
+   "maxResidualMm": 0.0
+  },
+  {
+   "name": "pico",
+   "descriptionTr": "Raspberry Pi Pico 40 pini tam boy breadboard'da c1–c20 / h20–h1 deliklerine oturur.",
+   "breadboard": "breadboard-full-830",
+   "component": "board-raspberry-pi-pico",
+   "instanceId": "A1",
+   "transform": {
+    "position": {
+     "x": -54.61,
+     "y": 8.5,
+     "z": 0.0
+    },
+    "rotation": {
+     "x": 0,
+     "y": 0,
+     "z": 0
+    }
+   },
+   "connections": [
+    {
+     "pin": "gp0",
+     "connectionPoint": "pin1",
+     "tiePoint": "c1",
+     "breadboardPin": "r01_ae"
+    },
+    {
+     "pin": "gp1",
+     "connectionPoint": "pin2",
+     "tiePoint": "c2",
+     "breadboardPin": "r02_ae"
+    },
+    {
+     "pin": "gnd",
+     "connectionPoint": "pin3",
+     "tiePoint": "c3",
+     "breadboardPin": "r03_ae"
+    },
+    {
+     "pin": "gp2",
+     "connectionPoint": "pin4",
+     "tiePoint": "c4",
+     "breadboardPin": "r04_ae"
+    },
+    {
+     "pin": "gp3",
+     "connectionPoint": "pin5",
+     "tiePoint": "c5",
+     "breadboardPin": "r05_ae"
+    },
+    {
+     "pin": "gp4",
+     "connectionPoint": "pin6",
+     "tiePoint": "c6",
+     "breadboardPin": "r06_ae"
+    },
+    {
+     "pin": "gp5",
+     "connectionPoint": "pin7",
+     "tiePoint": "c7",
+     "breadboardPin": "r07_ae"
+    },
+    {
+     "pin": "gnd",
+     "connectionPoint": "pin8",
+     "tiePoint": "c8",
+     "breadboardPin": "r08_ae"
+    },
+    {
+     "pin": "gp6",
+     "connectionPoint": "pin9",
+     "tiePoint": "c9",
+     "breadboardPin": "r09_ae"
+    },
+    {
+     "pin": "gp7",
+     "connectionPoint": "pin10",
+     "tiePoint": "c10",
+     "breadboardPin": "r10_ae"
+    },
+    {
+     "pin": "gp8",
+     "connectionPoint": "pin11",
+     "tiePoint": "c11",
+     "breadboardPin": "r11_ae"
+    },
+    {
+     "pin": "gp9",
+     "connectionPoint": "pin12",
+     "tiePoint": "c12",
+     "breadboardPin": "r12_ae"
+    },
+    {
+     "pin": "gnd",
+     "connectionPoint": "pin13",
+     "tiePoint": "c13",
+     "breadboardPin": "r13_ae"
+    },
+    {
+     "pin": "gp10",
+     "connectionPoint": "pin14",
+     "tiePoint": "c14",
+     "breadboardPin": "r14_ae"
+    },
+    {
+     "pin": "gp11",
+     "connectionPoint": "pin15",
+     "tiePoint": "c15",
+     "breadboardPin": "r15_ae"
+    },
+    {
+     "pin": "gp12",
+     "connectionPoint": "pin16",
+     "tiePoint": "c16",
+     "breadboardPin": "r16_ae"
+    },
+    {
+     "pin": "gp13",
+     "connectionPoint": "pin17",
+     "tiePoint": "c17",
+     "breadboardPin": "r17_ae"
+    },
+    {
+     "pin": "gnd",
+     "connectionPoint": "pin18",
+     "tiePoint": "c18",
+     "breadboardPin": "r18_ae"
+    },
+    {
+     "pin": "gp14",
+     "connectionPoint": "pin19",
+     "tiePoint": "c19",
+     "breadboardPin": "r19_ae"
+    },
+    {
+     "pin": "gp15",
+     "connectionPoint": "pin20",
+     "tiePoint": "c20",
+     "breadboardPin": "r20_ae"
+    },
+    {
+     "pin": "gp16",
+     "connectionPoint": "pin21",
+     "tiePoint": "h20",
+     "breadboardPin": "r20_fj"
+    },
+    {
+     "pin": "gp17",
+     "connectionPoint": "pin22",
+     "tiePoint": "h19",
+     "breadboardPin": "r19_fj"
+    },
+    {
+     "pin": "gnd",
+     "connectionPoint": "pin23",
+     "tiePoint": "h18",
+     "breadboardPin": "r18_fj"
+    },
+    {
+     "pin": "gp18",
+     "connectionPoint": "pin24",
+     "tiePoint": "h17",
+     "breadboardPin": "r17_fj"
+    },
+    {
+     "pin": "gp19",
+     "connectionPoint": "pin25",
+     "tiePoint": "h16",
+     "breadboardPin": "r16_fj"
+    },
+    {
+     "pin": "gp20",
+     "connectionPoint": "pin26",
+     "tiePoint": "h15",
+     "breadboardPin": "r15_fj"
+    },
+    {
+     "pin": "gp21",
+     "connectionPoint": "pin27",
+     "tiePoint": "h14",
+     "breadboardPin": "r14_fj"
+    },
+    {
+     "pin": "gnd",
+     "connectionPoint": "pin28",
+     "tiePoint": "h13",
+     "breadboardPin": "r13_fj"
+    },
+    {
+     "pin": "gp22",
+     "connectionPoint": "pin29",
+     "tiePoint": "h12",
+     "breadboardPin": "r12_fj"
+    },
+    {
+     "pin": "run",
+     "connectionPoint": "pin30",
+     "tiePoint": "h11",
+     "breadboardPin": "r11_fj"
+    },
+    {
+     "pin": "gp26",
+     "connectionPoint": "pin31",
+     "tiePoint": "h10",
+     "breadboardPin": "r10_fj"
+    },
+    {
+     "pin": "gp27",
+     "connectionPoint": "pin32",
+     "tiePoint": "h9",
+     "breadboardPin": "r09_fj"
+    },
+    {
+     "pin": "agnd",
+     "connectionPoint": "pin33",
+     "tiePoint": "h8",
+     "breadboardPin": "r08_fj"
+    },
+    {
+     "pin": "gp28",
+     "connectionPoint": "pin34",
+     "tiePoint": "h7",
+     "breadboardPin": "r07_fj"
+    },
+    {
+     "pin": "adc_vref",
+     "connectionPoint": "pin35",
+     "tiePoint": "h6",
+     "breadboardPin": "r06_fj"
+    },
+    {
+     "pin": "3v3",
+     "connectionPoint": "pin36",
+     "tiePoint": "h5",
+     "breadboardPin": "r05_fj"
+    },
+    {
+     "pin": "3v3_en",
+     "connectionPoint": "pin37",
+     "tiePoint": "h4",
+     "breadboardPin": "r04_fj"
+    },
+    {
+     "pin": "gnd",
+     "connectionPoint": "pin38",
+     "tiePoint": "h3",
+     "breadboardPin": "r03_fj"
+    },
+    {
+     "pin": "vsys",
+     "connectionPoint": "pin39",
+     "tiePoint": "h2",
+     "breadboardPin": "r02_fj"
+    },
+    {
+     "pin": "vbus",
+     "connectionPoint": "pin40",
+     "tiePoint": "h1",
+     "breadboardPin": "r01_fj"
+    }
+   ],
+   "maxResidualMm": 0.0
+  },
+  {
+   "name": "nano",
+   "descriptionTr": "Arduino Nano d5–d19 / h5–h19 sütunlarına oturur (0,6 inç sıra aralığı).",
+   "breadboard": "breadboard-full-830",
+   "component": "board-arduino-nano",
+   "instanceId": "A2",
+   "transform": {
+    "position": {
+     "x": -50.8,
+     "y": 8.5,
+     "z": -1.27
+    },
+    "rotation": {
+     "x": 0,
+     "y": 0,
+     "z": 0
+    }
+   },
+   "connections": [
+    {
+     "pin": "d13",
+     "connectionPoint": "row_a",
+     "tiePoint": "d5",
+     "breadboardPin": "r05_ae"
+    },
+    {
+     "pin": "3v3",
+     "connectionPoint": "row_a",
+     "tiePoint": "d6",
+     "breadboardPin": "r06_ae"
+    },
+    {
+     "pin": "aref",
+     "connectionPoint": "row_a",
+     "tiePoint": "d7",
+     "breadboardPin": "r07_ae"
+    },
+    {
+     "pin": "a0",
+     "connectionPoint": "row_a",
+     "tiePoint": "d8",
+     "breadboardPin": "r08_ae"
+    },
+    {
+     "pin": "a1",
+     "connectionPoint": "row_a",
+     "tiePoint": "d9",
+     "breadboardPin": "r09_ae"
+    },
+    {
+     "pin": "a2",
+     "connectionPoint": "row_a",
+     "tiePoint": "d10",
+     "breadboardPin": "r10_ae"
+    },
+    {
+     "pin": "a3",
+     "connectionPoint": "row_a",
+     "tiePoint": "d11",
+     "breadboardPin": "r11_ae"
+    },
+    {
+     "pin": "a4",
+     "connectionPoint": "row_a",
+     "tiePoint": "d12",
+     "breadboardPin": "r12_ae"
+    },
+    {
+     "pin": "a5",
+     "connectionPoint": "row_a",
+     "tiePoint": "d13",
+     "breadboardPin": "r13_ae"
+    },
+    {
+     "pin": "a6",
+     "connectionPoint": "row_a",
+     "tiePoint": "d14",
+     "breadboardPin": "r14_ae"
+    },
+    {
+     "pin": "a7",
+     "connectionPoint": "row_a",
+     "tiePoint": "d15",
+     "breadboardPin": "r15_ae"
+    },
+    {
+     "pin": "5v",
+     "connectionPoint": "row_a",
+     "tiePoint": "d16",
+     "breadboardPin": "r16_ae"
+    },
+    {
+     "pin": "reset",
+     "connectionPoint": "row_a",
+     "tiePoint": "d17",
+     "breadboardPin": "r17_ae"
+    },
+    {
+     "pin": "gnd",
+     "connectionPoint": "row_a",
+     "tiePoint": "d18",
+     "breadboardPin": "r18_ae"
+    },
+    {
+     "pin": "vin",
+     "connectionPoint": "row_a",
+     "tiePoint": "d19",
+     "breadboardPin": "r19_ae"
+    },
+    {
+     "pin": "d12",
+     "connectionPoint": "row_b",
+     "tiePoint": "h5",
+     "breadboardPin": "r05_fj"
+    },
+    {
+     "pin": "d11",
+     "connectionPoint": "row_b",
+     "tiePoint": "h6",
+     "breadboardPin": "r06_fj"
+    },
+    {
+     "pin": "d10",
+     "connectionPoint": "row_b",
+     "tiePoint": "h7",
+     "breadboardPin": "r07_fj"
+    },
+    {
+     "pin": "d9",
+     "connectionPoint": "row_b",
+     "tiePoint": "h8",
+     "breadboardPin": "r08_fj"
+    },
+    {
+     "pin": "d8",
+     "connectionPoint": "row_b",
+     "tiePoint": "h9",
+     "breadboardPin": "r09_fj"
+    },
+    {
+     "pin": "d7",
+     "connectionPoint": "row_b",
+     "tiePoint": "h10",
+     "breadboardPin": "r10_fj"
+    },
+    {
+     "pin": "d6",
+     "connectionPoint": "row_b",
+     "tiePoint": "h11",
+     "breadboardPin": "r11_fj"
+    },
+    {
+     "pin": "d5",
+     "connectionPoint": "row_b",
+     "tiePoint": "h12",
+     "breadboardPin": "r12_fj"
+    },
+    {
+     "pin": "d4",
+     "connectionPoint": "row_b",
+     "tiePoint": "h13",
+     "breadboardPin": "r13_fj"
+    },
+    {
+     "pin": "d3",
+     "connectionPoint": "row_b",
+     "tiePoint": "h14",
+     "breadboardPin": "r14_fj"
+    },
+    {
+     "pin": "d2",
+     "connectionPoint": "row_b",
+     "tiePoint": "h15",
+     "breadboardPin": "r15_fj"
+    },
+    {
+     "pin": "gnd",
+     "connectionPoint": "row_b",
+     "tiePoint": "h16",
+     "breadboardPin": "r16_fj"
+    },
+    {
+     "pin": "reset",
+     "connectionPoint": "row_b",
+     "tiePoint": "h17",
+     "breadboardPin": "r17_fj"
+    },
+    {
+     "pin": "d0",
+     "connectionPoint": "row_b",
+     "tiePoint": "h18",
+     "breadboardPin": "r18_fj"
+    },
+    {
+     "pin": "d1",
+     "connectionPoint": "row_b",
+     "tiePoint": "h19",
+     "breadboardPin": "r19_fj"
+    }
+   ],
+   "maxResidualMm": 0.0
+  }
+ ],
+ "topSurfaceHeightMm": 8.5
+}

@@ -1,0 +1,401 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "ntc.pas.3590s",
+ "typeNumber": 2319,
+ "category": "passive",
+ "classification": {
+  "contractCategory": "resistors",
+  "group": {
+   "id": "potentiometers",
+   "names": {
+    "tr": "Potansiyometreler",
+    "en": "Potentiometers"
+   }
+  }
+ },
+ "names": {
+  "tr": "Bourns 3590S 10 turlu hassas tel sargılı potansiyometre",
+  "en": "Bourns 3590S 10-turn precision wirewound potentiometer"
+ },
+ "description": {
+  "tr": "Bourns 3590S 10 turlu hassas tel sargılı potansiyometre. Kılıf/yapı: ø22,2 mm gövde, 3/8 inç burç, 6,35 mm mil. Başlıca değerler: Anma gücü 2 W; Tur sayısı 10; Tolerans 5 %.",
+  "en": "Bourns 3590S 10-turn precision wirewound potentiometer. Package: 3590S. Key values: Rated power 2 W; Turns 10; Tolerance 5 %."
+ },
+ "keywords": [
+  "3590s",
+  "3590s-2-103l",
+  "bourns",
+  "potentiometer",
+  "potansiyometreler"
+ ],
+ "referenceDesignatorPrefix": "RV",
+ "variant": {
+  "package": "3590S",
+  "manufacturer": "Bourns",
+  "partNumber": "3590S-2-103L"
+ },
+ "mounting": {
+  "type": "panel",
+  "breadboardCompatible": false,
+  "pinPitchMm": null,
+  "rowSpacingMm": null,
+  "placement": {
+   "hosts": [
+    "bench"
+   ],
+   "snap": "none",
+   "rotationStepDeg": 90,
+   "straddlesCentreChannel": false,
+   "insertion": "downward-plugs",
+   "notesTr": null
+  }
+ },
+ "physical": {
+  "units": "mm",
+  "frame": "right-handed, +Y up, seating plane Y = 0",
+  "boundingBox": {
+   "min": [
+    -11.1,
+    1.0,
+    -9.5
+   ],
+   "max": [
+    11.1,
+    28.2,
+    30.5
+   ]
+  },
+  "size": {
+   "x": 22.2,
+   "y": 27.2,
+   "z": 40.0
+  },
+  "nominalBody": null,
+  "dimensionSource": "nominal değerler; kaynak: Bourns 3590 kılıf çizimi",
+  "dimensionVerification": "nominal-generic"
+ },
+ "pins": [
+  {
+   "id": "p1",
+   "number": "1",
+   "name": "CCW",
+   "displayName": {
+    "tr": "CCW",
+    "en": "CCW"
+   },
+   "electricalType": "passive",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_000_1",
+     "position": [
+      -6.0,
+      1.0,
+      -8.0
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "solder-lug",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [],
+      "lengthMm": null
+     }
+    }
+   ],
+   "noteTr": "Saat yönü tersi uç"
+  },
+  {
+   "id": "p2",
+   "number": "2",
+   "name": "WIPER",
+   "displayName": {
+    "tr": "WIPER",
+    "en": "WIPER"
+   },
+   "electricalType": "passive",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_001_2",
+     "position": [
+      0.0,
+      1.0,
+      -8.0
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "solder-lug",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [],
+      "lengthMm": null
+     }
+    }
+   ],
+   "noteTr": "Orta uç (sürgü)"
+  },
+  {
+   "id": "p3",
+   "number": "3",
+   "name": "CW",
+   "displayName": {
+    "tr": "CW",
+    "en": "CW"
+   },
+   "electricalType": "passive",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_002_3",
+     "position": [
+      6.0,
+      1.0,
+      -8.0
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "solder-lug",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [],
+      "lengthMm": null
+     }
+    }
+   ],
+   "noteTr": "Saat yönü uç"
+  }
+ ],
+ "internalConnections": [],
+ "electrical": {
+  "parameters": [
+   {
+    "id": "resistance",
+    "name": {
+     "tr": "Toplam direnç",
+     "en": "Total resistance"
+    },
+    "unit": "ohm",
+    "unitSymbol": "Ω",
+    "valueType": "number",
+    "default": 10000.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "configurable",
+    "source": "generic-default",
+    "editable": true,
+    "noteTr": "Tasarımda seçilen değer: şematikte ve malzeme listesinde yazılır."
+   },
+   {
+    "id": "p_rated",
+    "name": {
+     "tr": "Anma gücü",
+     "en": "Rated power"
+    },
+    "unit": "W",
+    "unitSymbol": "W",
+    "valueType": "number",
+    "default": 2.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": null
+   },
+   {
+    "id": "turns",
+    "name": {
+     "tr": "Tur sayısı",
+     "en": "Turns"
+    },
+    "unit": null,
+    "unitSymbol": "",
+    "valueType": "number",
+    "default": 10.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": null
+   },
+   {
+    "id": "tolerance",
+    "name": {
+     "tr": "Tolerans",
+     "en": "Tolerance"
+    },
+    "unit": "%",
+    "unitSymbol": "%",
+    "valueType": "number",
+    "default": 5.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": null
+   }
+  ],
+  "simulation": {
+   "modelRef": null,
+   "deviceHint": "potentiometer",
+   "status": "not-available"
+  }
+ },
+ "schematic": {
+  "symbolRef": "potentiometer",
+  "status": "available"
+ },
+ "pcb": {
+  "footprintRef": "pinheader_1x03",
+  "kicadEquivalent": null,
+  "packageName": "3590S",
+  "footprintVerified": false,
+  "status": "available"
+ },
+ "assets": {
+  "model": "models/ntc.pas.3590s.glb",
+  "thumbnail": "thumbnails/ntc.pas.3590s.webp",
+  "metadata": "metadata/ntc.pas.3590s.json",
+  "blendSource": ""
+ },
+ "materials": [
+  "plastic_blue",
+  "metal_brass",
+  "metal_alu",
+  "metal_dark",
+  "pin_tin",
+  "hole_dark"
+ ],
+ "dynamicMaterials": [],
+ "interactiveParts": [
+  {
+   "node": "PART__shaft",
+   "kind": "rotary",
+   "axis": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "pivot": [
+    0.0,
+    17.1,
+    17.5
+   ],
+   "limits": [
+    1800.0,
+    -1800.0
+   ],
+   "parameter": "position",
+   "noteTr": "Mil 10 tur döner (3600°). Konum 0: saat yönünün tersine dayalı (CCW ucu, +1800°); konum 1: saat yönüne dayalı (CW ucu, -1800°). Önden (milin ucundan) bakışta saat yönü, eksen etrafında negatif açıdır."
+  }
+ ],
+ "attachPoints": [],
+ "extensions": {
+  "source": {
+   "package": "notreda-labs-yeni-bilesenler-0.1.0-20261203",
+   "libraryVersion": "0.1.0",
+   "category": "passive",
+   "subcategory": "potentiometer",
+   "family": "3590S",
+   "geometryId": "g70fe39bcc4e042ad",
+   "template": "pot_rotary",
+   "technicalVerification": "pending_review"
+  }
+ },
+ "modelStats": {
+  "triangles": 300,
+  "vertices": 356,
+  "meshes": 2,
+  "nodes": 5,
+  "instancedNodes": 0,
+  "materials": 6,
+  "textures": 0,
+  "glbBytes": 15752,
+  "generationSeconds": 0,
+  "exportSeconds": 0,
+  "thumbnailSeconds": 0,
+  "usesGpuInstancing": false,
+  "glbDrawCalls": 6
+ },
+ "capabilities": {
+  "visualModel": "available",
+  "physicalMetadata": "validated",
+  "electricalPins": "requires-validation",
+  "simulationModel": "not-applicable",
+  "schematicSymbol": "available",
+  "pcbFootprint": "available"
+ },
+ "validation": {
+  "status": "validated",
+  "pinMappingSource": "requires-validation",
+  "checks": {
+   "sourceGeometryValidation": {
+    "ok": true,
+    "detail": "automatic geometry validation of the source package"
+   },
+   "anchorPositions": {
+    "ok": true,
+    "detail": "every pin anchor of the GLB within 0.02 mm of the metadata position"
+   },
+   "glbContainer": {
+    "ok": true
+   },
+   "noTextures": {
+    "ok": true
+   }
+  },
+  "validatedAt": "2026-12-02T23:41:17Z",
+  "validatorVersion": "import_expansion 1.0.0"
+ },
+ "notes": {
+  "tr": [
+   "Teknik veriler (pin adları, anma değerleri, ölçüler) atıf yapılan belgelere dayanılarak derlenmiştir; üretici belgesiyle karşılaştırılarak doğrulanmamıştır."
+  ]
+ },
+ "references": [
+  {
+   "title": "3590 precision potentiometer data sheet",
+   "publisher": "Bourns",
+   "url": null,
+   "document": null,
+   "usedFor": [
+    "pinout",
+    "ratings",
+    "package"
+   ],
+   "verification": "engineering-knowledge",
+   "accessed": "",
+   "redistributed": false
+  }
+ ],
+ "provenance": {
+  "geometry": "Bu proje için üretilmiş özgün parametrik model (şablon: pot_rotary)",
+  "data": "Belirtilen üretici belgeleri ve standartlardan yapay zekâ destekli derleme",
+  "authoring": "ai_assisted",
+  "generator": "notreda_gen",
+  "sourcePackage": "notreda-labs-yeni-bilesenler-0.1.0-20261203",
+  "license": {
+   "model_3d": "Özgün geometri; üçüncü taraf CAD verisi kullanılmamıştır. Hak sahibi: proje sahibi.",
+   "metadata": "Olgusal teknik veriler; atıf yapılan belgeler yayıncılarına aittir.",
+   "generator": "GPL-3.0-or-later (Blender bpy betikleri)",
+   "trademarks": "Üretici adları ve parça numaraları yalnızca tanımlama amacıyla kullanılır."
+  },
+  "thirdPartyAssets": []
+ }
+}

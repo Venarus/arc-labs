@@ -1,0 +1,418 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "ntc.sen.mq-5-module",
+ "typeNumber": 2665,
+ "category": "sensor-module",
+ "classification": {
+  "contractCategory": "sensors",
+  "group": {
+   "id": "gas-sensors",
+   "names": {
+    "tr": "Gaz Sensörleri",
+    "en": "Gas Sensors"
+   }
+  }
+ },
+ "names": {
+  "tr": "MQ-5 LPG ve doğal gaz gaz sensörü modülü",
+  "en": "MQ-5 LPG and natural gas gas sensor module"
+ },
+ "description": {
+  "tr": "MQ-5 LPG ve doğal gaz gaz sensörü modülü. Kılıf/yapı: Baskılı devre kartı, 32 × 20 mm. Başlıca değerler: Anma besleme gerilimi 5 V (ısıtıcı ve devre gerilimi); Algılama aralığı (en az) 200 ppm; Algılama aralığı (en çok) 10000 ppm. Isıtıcı sürekli yaklaşık 150 mA çeker; kararlı ölçüm için ön ısıtma gerekir.",
+  "en": "MQ-5 LPG and natural gas gas sensor module. Package: PCB 32x20 mm. Key values: Nominal supply voltage 5 V; Detection range (min) 200 ppm; Detection range (max) 10000 ppm."
+ },
+ "keywords": [
+  "fc-22 (mq-5)",
+  "mq-5 module",
+  "pcb 32x20 mm",
+  "çeşitli üreticiler",
+  "gas",
+  "gaz sensörleri"
+ ],
+ "referenceDesignatorPrefix": "A",
+ "variant": {
+  "package": "PCB 32x20 mm",
+  "manufacturer": "Çeşitli üreticiler",
+  "partNumber": "FC-22 (MQ-5)"
+ },
+ "mounting": {
+  "type": "module",
+  "breadboardCompatible": false,
+  "pinPitchMm": null,
+  "rowSpacingMm": null,
+  "placement": {
+   "hosts": [
+    "bench"
+   ],
+   "snap": "none",
+   "rotationStepDeg": 90,
+   "straddlesCentreChannel": false,
+   "insertion": "downward-plugs",
+   "notesTr": null
+  }
+ },
+ "physical": {
+  "units": "mm",
+  "frame": "right-handed, +Y up, seating plane Y = 0",
+  "boundingBox": {
+   "min": [
+    -24.54,
+    -4.4,
+    -10.0
+   ],
+   "max": [
+    16.0,
+    17.6,
+    10.0
+   ]
+  },
+  "size": {
+   "x": 40.54,
+   "y": 22.0,
+   "z": 20.0
+  },
+  "nominalBody": {
+   "length": 32.0,
+   "width": 20.0,
+   "height": 1.6
+  },
+  "dimensionSource": "nominal değerler; kaynak: üretici belgesi",
+  "dimensionVerification": "nominal-generic"
+ },
+ "pins": [
+  {
+   "id": "p1",
+   "number": "1",
+   "name": "VCC",
+   "displayName": {
+    "tr": "VCC",
+    "en": "VCC"
+   },
+   "electricalType": "power-in",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_000_1",
+     "position": [
+      -24.54,
+      2.87,
+      -3.81
+     ],
+     "direction": [
+      -1.0,
+      0.0,
+      0.0
+     ],
+     "connector": "header-pin-0.64",
+     "contact": {
+      "shape": "square",
+      "sizeMm": [
+       0.64,
+       0.64
+      ],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p2",
+   "number": "2",
+   "name": "GND",
+   "displayName": {
+    "tr": "GND",
+    "en": "GND"
+   },
+   "electricalType": "ground",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_001_2",
+     "position": [
+      -24.54,
+      2.87,
+      -1.27
+     ],
+     "direction": [
+      -1.0,
+      0.0,
+      0.0
+     ],
+     "connector": "header-pin-0.64",
+     "contact": {
+      "shape": "square",
+      "sizeMm": [
+       0.64,
+       0.64
+      ],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p3",
+   "number": "3",
+   "name": "DO",
+   "displayName": {
+    "tr": "DO",
+    "en": "DO"
+   },
+   "electricalType": "output",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_002_3",
+     "position": [
+      -24.54,
+      2.87,
+      1.27
+     ],
+     "direction": [
+      -1.0,
+      0.0,
+      0.0
+     ],
+     "connector": "header-pin-0.64",
+     "contact": {
+      "shape": "square",
+      "sizeMm": [
+       0.64,
+       0.64
+      ],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p4",
+   "number": "4",
+   "name": "AO",
+   "displayName": {
+    "tr": "AO",
+    "en": "AO"
+   },
+   "electricalType": "analog-out",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_003_4",
+     "position": [
+      -24.54,
+      2.87,
+      3.81
+     ],
+     "direction": [
+      -1.0,
+      0.0,
+      0.0
+     ],
+     "connector": "header-pin-0.64",
+     "contact": {
+      "shape": "square",
+      "sizeMm": [
+       0.64,
+       0.64
+      ],
+      "lengthMm": null
+     }
+    }
+   ]
+  }
+ ],
+ "internalConnections": [],
+ "electrical": {
+  "parameters": [
+   {
+    "id": "vcc_nom",
+    "name": {
+     "tr": "Anma besleme gerilimi",
+     "en": "Nominal supply voltage"
+    },
+    "unit": "V",
+    "unitSymbol": "V",
+    "valueType": "number",
+    "default": 5.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": "ısıtıcı ve devre gerilimi"
+   },
+   {
+    "id": "gas_min",
+    "name": {
+     "tr": "Algılama aralığı (en az)",
+     "en": "Detection range (min)"
+    },
+    "unit": "ppm",
+    "unitSymbol": "ppm",
+    "valueType": "number",
+    "default": 200.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "rating",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": null
+   },
+   {
+    "id": "gas_max",
+    "name": {
+     "tr": "Algılama aralığı (en çok)",
+     "en": "Detection range (max)"
+    },
+    "unit": "ppm",
+    "unitSymbol": "ppm",
+    "valueType": "number",
+    "default": 10000.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "rating",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": null
+   }
+  ],
+  "simulation": {
+   "modelRef": null,
+   "deviceHint": null,
+   "status": "not-available"
+  }
+ },
+ "schematic": {
+  "symbolRef": null,
+  "status": "generated-block"
+ },
+ "pcb": {
+  "footprintRef": "pinheader_1x04",
+  "kicadEquivalent": null,
+  "packageName": "PCB 32x20 mm",
+  "footprintVerified": false,
+  "status": "available"
+ },
+ "assets": {
+  "model": "models/ntc.sen.mq-5-module.glb",
+  "thumbnail": "thumbnails/ntc.sen.mq-5-module.webp",
+  "metadata": "metadata/ntc.sen.mq-5-module.json",
+  "blendSource": ""
+ },
+ "materials": [
+  "pcb_blue",
+  "plastic_black",
+  "pin_gold",
+  "metal_can",
+  "metal_dark",
+  "pin_tin",
+  "plastic_blue",
+  "metal_brass",
+  "epoxy_black",
+  "epoxy_mark",
+  "led_red",
+  "silk_white"
+ ],
+ "dynamicMaterials": [],
+ "interactiveParts": [],
+ "attachPoints": [],
+ "extensions": {
+  "source": {
+   "package": "notreda-labs-yeni-bilesenler-0.1.0-20261203",
+   "libraryVersion": "0.1.0",
+   "category": "sensor_module",
+   "subcategory": "gas",
+   "family": "MQ-5 module",
+   "geometryId": "g220d779ee6812c0c",
+   "template": "board",
+   "technicalVerification": "pending_review"
+  },
+  "marking": [
+   "MQ-5 module"
+  ]
+ },
+ "modelStats": {
+  "triangles": 988,
+  "vertices": 1376,
+  "meshes": 1,
+  "nodes": 5,
+  "instancedNodes": 0,
+  "materials": 12,
+  "textures": 0,
+  "glbBytes": 49676,
+  "generationSeconds": 0,
+  "exportSeconds": 0,
+  "thumbnailSeconds": 0,
+  "usesGpuInstancing": false,
+  "glbDrawCalls": 12
+ },
+ "capabilities": {
+  "visualModel": "available",
+  "physicalMetadata": "validated",
+  "electricalPins": "requires-validation",
+  "simulationModel": "not-applicable",
+  "schematicSymbol": "not-available",
+  "pcbFootprint": "available"
+ },
+ "validation": {
+  "status": "validated",
+  "pinMappingSource": "requires-validation",
+  "checks": {
+   "sourceGeometryValidation": {
+    "ok": true,
+    "detail": "automatic geometry validation of the source package"
+   },
+   "anchorPositions": {
+    "ok": true,
+    "detail": "every pin anchor of the GLB within 0.02 mm of the metadata position"
+   },
+   "glbContainer": {
+    "ok": true
+   },
+   "noTextures": {
+    "ok": true
+   }
+  },
+  "validatedAt": "2026-12-02T23:38:19Z",
+  "validatorVersion": "import_expansion 1.0.0"
+ },
+ "notes": {
+  "tr": [
+   "Şablonda işaretleme alanı yok; işaret yalnızca üst veride tutulur.",
+   "Teknik veriler (pin adları, anma değerleri, ölçüler) atıf yapılan belgelere dayanılarak derlenmiştir; üretici belgesiyle karşılaştırılarak doğrulanmamıştır."
+  ]
+ },
+ "references": [
+  {
+   "title": "MQ-5 data sheet",
+   "publisher": "Hanwei Electronics",
+   "url": null,
+   "document": null,
+   "usedFor": [
+    "pinout",
+    "ratings",
+    "package"
+   ],
+   "verification": "engineering-knowledge",
+   "accessed": "",
+   "redistributed": false
+  }
+ ],
+ "provenance": {
+  "geometry": "Bu proje için üretilmiş özgün parametrik model (şablon: board)",
+  "data": "Belirtilen üretici belgeleri ve standartlardan yapay zekâ destekli derleme",
+  "authoring": "ai_assisted",
+  "generator": "notreda_gen",
+  "sourcePackage": "notreda-labs-yeni-bilesenler-0.1.0-20261203",
+  "license": {
+   "model_3d": "Özgün geometri; üçüncü taraf CAD verisi kullanılmamıştır. Hak sahibi: proje sahibi.",
+   "metadata": "Olgusal teknik veriler; atıf yapılan belgeler yayıncılarına aittir.",
+   "generator": "GPL-3.0-or-later (Blender bpy betikleri)",
+   "trademarks": "Üretici adları ve parça numaraları yalnızca tanımlama amacıyla kullanılır."
+  },
+  "thirdPartyAssets": []
+ }
+}

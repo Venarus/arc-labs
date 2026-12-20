@@ -1,0 +1,431 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "ntc.dmr.kcd4-201",
+ "typeNumber": 1724,
+ "category": "display-motor-relay",
+ "classification": {
+  "contractCategory": "basic",
+  "group": {
+   "id": "rocker-switches",
+   "names": {
+    "tr": "Rocker Anahtarlar",
+    "en": "Rocker Switches"
+   }
+  }
+ },
+ "names": {
+  "tr": "KCD4-201 rocker (basmalı) anahtar, DPST, 4 uçlu",
+  "en": "KCD4-201 rocker switch, DPST, 4 terminals"
+ },
+ "description": {
+  "tr": "KCD4-201 rocker (basmalı) anahtar, DPST, 4 uçlu. Kılıf/yapı: 31 × 25,5 mm rocker anahtar, bıçak uçlu. Başlıca değerler: Kontak akımı 16 A (250 V AC); Kontak gerilimi 250 V (AC); Kutup sayısı 2; Yol sayısı 1.",
+  "en": "KCD4-201 rocker switch, DPST, 4 terminals. Package: Rocker switch 31x25.5 mm. Key values: Contact current 16 A; Contact voltage 250 V; Poles 2; Throws 1."
+ },
+ "keywords": [
+  "kcd4-201",
+  "rocker switch 31x25.5 mm",
+  "çeşitli üreticiler",
+  "rocker switch",
+  "rocker anahtarlar"
+ ],
+ "referenceDesignatorPrefix": "SW",
+ "variant": {
+  "package": "Rocker switch 31x25.5 mm",
+  "manufacturer": "Çeşitli üreticiler",
+  "partNumber": "KCD4-201"
+ },
+ "mounting": {
+  "type": "panel",
+  "breadboardCompatible": false,
+  "pinPitchMm": null,
+  "rowSpacingMm": null,
+  "placement": {
+   "hosts": [
+    "bench"
+   ],
+   "snap": "none",
+   "rotationStepDeg": 90,
+   "straddlesCentreChannel": false,
+   "insertion": "downward-plugs",
+   "notesTr": null
+  }
+ },
+ "physical": {
+  "units": "mm",
+  "frame": "right-handed, +Y up, seating plane Y = 0",
+  "boundingBox": {
+   "min": [
+    -15.5,
+    0.0,
+    -12.75
+   ],
+   "max": [
+    15.5,
+    34.2,
+    12.75
+   ]
+  },
+  "size": {
+   "x": 31.0,
+   "y": 34.2,
+   "z": 25.5
+  },
+  "nominalBody": {
+   "length": 31.0,
+   "width": 25.5,
+   "height": 31.0
+  },
+  "dimensionSource": "nominal değerler; kaynak: üretici belgesi",
+  "dimensionVerification": "nominal-generic"
+ },
+ "pins": [
+  {
+   "id": "p1",
+   "number": "1",
+   "name": "1A",
+   "displayName": {
+    "tr": "1A",
+    "en": "1A"
+   },
+   "electricalType": "passive",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_000_1",
+     "position": [
+      -5.0,
+      0.0,
+      -5.5
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "solder-lug",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p2",
+   "number": "2",
+   "name": "1B",
+   "displayName": {
+    "tr": "1B",
+    "en": "1B"
+   },
+   "electricalType": "passive",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_001_2",
+     "position": [
+      5.0,
+      0.0,
+      -5.5
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "solder-lug",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p3",
+   "number": "3",
+   "name": "2A",
+   "displayName": {
+    "tr": "2A",
+    "en": "2A"
+   },
+   "electricalType": "passive",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_002_3",
+     "position": [
+      -5.0,
+      0.0,
+      5.5
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "solder-lug",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p4",
+   "number": "4",
+   "name": "2B",
+   "displayName": {
+    "tr": "2B",
+    "en": "2B"
+   },
+   "electricalType": "passive",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_003_4",
+     "position": [
+      5.0,
+      0.0,
+      5.5
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "solder-lug",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [],
+      "lengthMm": null
+     }
+    }
+   ]
+  }
+ ],
+ "internalConnections": [],
+ "electrical": {
+  "parameters": [
+   {
+    "id": "i_contact",
+    "name": {
+     "tr": "Kontak akımı",
+     "en": "Contact current"
+    },
+    "unit": "A",
+    "unitSymbol": "A",
+    "valueType": "number",
+    "default": 16.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": "250 V AC"
+   },
+   {
+    "id": "v_contact",
+    "name": {
+     "tr": "Kontak gerilimi",
+     "en": "Contact voltage"
+    },
+    "unit": "V",
+    "unitSymbol": "V",
+    "valueType": "number",
+    "default": 250.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": "AC"
+   },
+   {
+    "id": "poles",
+    "name": {
+     "tr": "Kutup sayısı",
+     "en": "Poles"
+    },
+    "unit": null,
+    "unitSymbol": "",
+    "valueType": "number",
+    "default": 2.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": null
+   },
+   {
+    "id": "throws",
+    "name": {
+     "tr": "Yol sayısı",
+     "en": "Throws"
+    },
+    "unit": null,
+    "unitSymbol": "",
+    "valueType": "number",
+    "default": 1.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": null
+   }
+  ],
+  "simulation": {
+   "modelRef": null,
+   "deviceHint": null,
+   "status": "not-available"
+  }
+ },
+ "schematic": {
+  "symbolRef": null,
+  "status": "generated-block"
+ },
+ "pcb": {
+  "footprintRef": "pinheader_1x04",
+  "kicadEquivalent": null,
+  "packageName": "Rocker switch 31x25.5 mm",
+  "footprintVerified": false,
+  "status": "available"
+ },
+ "assets": {
+  "model": "models/ntc.dmr.kcd4-201.glb",
+  "thumbnail": "thumbnails/ntc.dmr.kcd4-201.webp",
+  "metadata": "metadata/ntc.dmr.kcd4-201.json",
+  "blendSource": ""
+ },
+ "materials": [
+  "plastic_black",
+  "plastic_red",
+  "metal_brass"
+ ],
+ "dynamicMaterials": [],
+ "interactiveParts": [
+  {
+   "node": "PART__rocker",
+   "kind": "rotary",
+   "axis": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "pivot": [
+    0.0,
+    31.0,
+    0.0
+   ],
+   "limits": [
+    -10.0,
+    10.0
+   ],
+   "parameter": "closed",
+   "noteTr": "Basılan taraf 10° devrilir; iki kararlı konum (açık: -X tarafı basılı, kapalı: +X tarafı basılı). Model kapağı ortada (düz) gösterir."
+  }
+ ],
+ "attachPoints": [],
+ "extensions": {
+  "source": {
+   "package": "notreda-labs-yeni-bilesenler-0.1.0-20261203",
+   "libraryVersion": "0.1.0",
+   "category": "display_motor_relay",
+   "subcategory": "rocker_switch",
+   "family": "KCD4-201",
+   "geometryId": "gf12d2a44c89e058c",
+   "template": "rocker_switch",
+   "technicalVerification": "pending_review"
+  }
+ },
+ "modelStats": {
+  "triangles": 84,
+  "vertices": 168,
+  "meshes": 2,
+  "nodes": 6,
+  "instancedNodes": 0,
+  "materials": 3,
+  "textures": 0,
+  "glbBytes": 8276,
+  "generationSeconds": 0,
+  "exportSeconds": 0,
+  "thumbnailSeconds": 0,
+  "usesGpuInstancing": false,
+  "glbDrawCalls": 3
+ },
+ "capabilities": {
+  "visualModel": "available",
+  "physicalMetadata": "validated",
+  "electricalPins": "requires-validation",
+  "simulationModel": "not-applicable",
+  "schematicSymbol": "not-available",
+  "pcbFootprint": "available"
+ },
+ "validation": {
+  "status": "validated",
+  "pinMappingSource": "requires-validation",
+  "checks": {
+   "sourceGeometryValidation": {
+    "ok": true,
+    "detail": "automatic geometry validation of the source package"
+   },
+   "anchorPositions": {
+    "ok": true,
+    "detail": "every pin anchor of the GLB within 0.02 mm of the metadata position"
+   },
+   "glbContainer": {
+    "ok": true
+   },
+   "noTextures": {
+    "ok": true
+   }
+  },
+  "validatedAt": "2026-12-02T23:45:10Z",
+  "validatorVersion": "import_expansion 1.0.0"
+ },
+ "notes": {
+  "tr": [
+   "Teknik veriler (pin adları, anma değerleri, ölçüler) atıf yapılan belgelere dayanılarak derlenmiştir; üretici belgesiyle karşılaştırılarak doğrulanmamıştır."
+  ]
+ },
+ "references": [
+  {
+   "title": "KCD4 series rocker switch data sheet",
+   "publisher": "Çeşitli üreticiler",
+   "url": null,
+   "document": null,
+   "usedFor": [
+    "pinout",
+    "ratings",
+    "package"
+   ],
+   "verification": "engineering-knowledge",
+   "accessed": "",
+   "redistributed": false
+  }
+ ],
+ "provenance": {
+  "geometry": "Bu proje için üretilmiş özgün parametrik model (şablon: rocker_switch)",
+  "data": "Belirtilen üretici belgeleri ve standartlardan yapay zekâ destekli derleme",
+  "authoring": "ai_assisted",
+  "generator": "notreda_gen",
+  "sourcePackage": "notreda-labs-yeni-bilesenler-0.1.0-20261203",
+  "license": {
+   "model_3d": "Özgün geometri; üçüncü taraf CAD verisi kullanılmamıştır. Hak sahibi: proje sahibi.",
+   "metadata": "Olgusal teknik veriler; atıf yapılan belgeler yayıncılarına aittir.",
+   "generator": "GPL-3.0-or-later (Blender bpy betikleri)",
+   "trademarks": "Üretici adları ve parça numaraları yalnızca tanımlama amacıyla kullanılır."
+  },
+  "thirdPartyAssets": []
+ }
+}

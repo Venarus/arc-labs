@@ -1,0 +1,469 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "ntc.pas.3386p",
+ "typeNumber": 2318,
+ "category": "passive",
+ "classification": {
+  "contractCategory": "resistors",
+  "group": {
+   "id": "trimmer-potentiometers",
+   "names": {
+    "tr": "Trimpotlar",
+    "en": "Trimmer Potentiometers"
+   }
+  }
+ },
+ "names": {
+  "tr": "Bourns 3386P tek turlu kare trimpot, üstten ayarlı",
+  "en": "Bourns 3386P single-turn square trimmer, top adjust"
+ },
+ "description": {
+  "tr": "Bourns 3386P tek turlu kare trimpot, üstten ayarlı. Kılıf/yapı: 9.53 × 9.53 × 4.83 mm gövde, 2,54 mm ızgara. Başlıca değerler: Anma gücü 0,5 W; Tur sayısı 1; Tolerans 10 %; Direnç aralığı (en az) 10 Ω; Direnç aralığı (en çok) 2 MΩ.",
+  "en": "Bourns 3386P single-turn square trimmer, top adjust. Package: 3386P. Key values: Rated power 0,5 W; Turns 1; Tolerance 10 %; Resistance range (min) 10 Ω; Resistance range (max) 2 MΩ."
+ },
+ "keywords": [
+  "3386p",
+  "3386p-1-103lf",
+  "bourns",
+  "trimmer",
+  "trimpotlar"
+ ],
+ "referenceDesignatorPrefix": "RV",
+ "variant": {
+  "package": "3386P",
+  "manufacturer": "Bourns",
+  "partNumber": "3386P-1-103LF"
+ },
+ "mounting": {
+  "type": "tht",
+  "breadboardCompatible": true,
+  "pinPitchMm": 5.08,
+  "rowSpacingMm": 5.08,
+  "placement": {
+   "hosts": [
+    "breadboard",
+    "pcb"
+   ],
+   "snap": "breadboard-grid",
+   "rotationStepDeg": 90,
+   "straddlesCentreChannel": false,
+   "insertion": "downward-plugs",
+   "notesTr": null
+  }
+ },
+ "physical": {
+  "units": "mm",
+  "frame": "right-handed, +Y up, seating plane Y = 0",
+  "boundingBox": {
+   "min": [
+    -4.765,
+    -3.0,
+    -4.765
+   ],
+   "max": [
+    4.765,
+    5.85,
+    4.785
+   ]
+  },
+  "size": {
+   "x": 9.53,
+   "y": 8.85,
+   "z": 9.55
+  },
+  "nominalBody": {
+   "length": 9.53,
+   "width": 9.53,
+   "height": 4.83
+  },
+  "dimensionSource": "nominal değerler; kaynak: Bourns 3386P kılıf çizimi",
+  "dimensionVerification": "nominal-generic"
+ },
+ "pins": [
+  {
+   "id": "p1",
+   "number": "1",
+   "name": "CCW",
+   "displayName": {
+    "tr": "CCW",
+    "en": "CCW"
+   },
+   "electricalType": "passive",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_000_1",
+     "position": [
+      -2.54,
+      0.0,
+      2.54
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "tht-lead",
+     "contact": {
+      "shape": "round",
+      "sizeMm": [
+       0.5,
+       0.5
+      ],
+      "lengthMm": 3.0
+     },
+     "anchorOffsetMm": [
+      0.0,
+      3.0,
+      0.0
+     ]
+    }
+   ],
+   "noteTr": "Saat yönü tersi uç"
+  },
+  {
+   "id": "p2",
+   "number": "2",
+   "name": "WIPER",
+   "displayName": {
+    "tr": "WIPER",
+    "en": "WIPER"
+   },
+   "electricalType": "passive",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_001_2",
+     "position": [
+      0.0,
+      0.0,
+      -2.54
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "tht-lead",
+     "contact": {
+      "shape": "round",
+      "sizeMm": [
+       0.5,
+       0.5
+      ],
+      "lengthMm": 3.0
+     },
+     "anchorOffsetMm": [
+      0.0,
+      3.0,
+      0.0
+     ]
+    }
+   ],
+   "noteTr": "Orta uç (sürgü)"
+  },
+  {
+   "id": "p3",
+   "number": "3",
+   "name": "CW",
+   "displayName": {
+    "tr": "CW",
+    "en": "CW"
+   },
+   "electricalType": "passive",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_002_3",
+     "position": [
+      2.54,
+      0.0,
+      2.54
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "tht-lead",
+     "contact": {
+      "shape": "round",
+      "sizeMm": [
+       0.5,
+       0.5
+      ],
+      "lengthMm": 3.0
+     },
+     "anchorOffsetMm": [
+      0.0,
+      3.0,
+      0.0
+     ]
+    }
+   ],
+   "noteTr": "Saat yönü uç"
+  }
+ ],
+ "internalConnections": [],
+ "electrical": {
+  "parameters": [
+   {
+    "id": "resistance",
+    "name": {
+     "tr": "Toplam direnç",
+     "en": "Total resistance"
+    },
+    "unit": "ohm",
+    "unitSymbol": "Ω",
+    "valueType": "number",
+    "default": 10000.0,
+    "min": 10.0,
+    "max": 2000000.0,
+    "options": null,
+    "kind": "configurable",
+    "source": "generic-default",
+    "editable": true,
+    "noteTr": "Tasarımda seçilen değer: şematikte ve malzeme listesinde yazılır."
+   },
+   {
+    "id": "p_rated",
+    "name": {
+     "tr": "Anma gücü",
+     "en": "Rated power"
+    },
+    "unit": "W",
+    "unitSymbol": "W",
+    "valueType": "number",
+    "default": 0.5,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": null
+   },
+   {
+    "id": "turns",
+    "name": {
+     "tr": "Tur sayısı",
+     "en": "Turns"
+    },
+    "unit": null,
+    "unitSymbol": "",
+    "valueType": "number",
+    "default": 1.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": null
+   },
+   {
+    "id": "tolerance",
+    "name": {
+     "tr": "Tolerans",
+     "en": "Tolerance"
+    },
+    "unit": "%",
+    "unitSymbol": "%",
+    "valueType": "number",
+    "default": 10.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": null
+   },
+   {
+    "id": "r_range_min",
+    "name": {
+     "tr": "Direnç aralığı (en az)",
+     "en": "Resistance range (min)"
+    },
+    "unit": "ohm",
+    "unitSymbol": "Ω",
+    "valueType": "number",
+    "default": 10.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": null
+   },
+   {
+    "id": "r_range_max",
+    "name": {
+     "tr": "Direnç aralığı (en çok)",
+     "en": "Resistance range (max)"
+    },
+    "unit": "ohm",
+    "unitSymbol": "Ω",
+    "valueType": "number",
+    "default": 2000000.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": null
+   }
+  ],
+  "simulation": {
+   "modelRef": null,
+   "deviceHint": "potentiometer",
+   "status": "not-available"
+  }
+ },
+ "schematic": {
+  "symbolRef": "potentiometer",
+  "status": "available"
+ },
+ "pcb": {
+  "footprintRef": "ntc.fp.3386p.fdf73bc1",
+  "kicadEquivalent": null,
+  "packageName": "3386P",
+  "footprintVerified": false,
+  "status": "available"
+ },
+ "assets": {
+  "model": "models/ntc.pas.3386p.glb",
+  "thumbnail": "thumbnails/ntc.pas.3386p.webp",
+  "metadata": "metadata/ntc.pas.3386p.json",
+  "blendSource": ""
+ },
+ "materials": [
+  "plastic_blue",
+  "metal_brass",
+  "metal_dark",
+  "pin_tin",
+  "marking"
+ ],
+ "dynamicMaterials": [],
+ "interactiveParts": [
+  {
+   "node": "PART__screw",
+   "kind": "rotary",
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "pivot": [
+    0.0,
+    5.23,
+    0.0
+   ],
+   "limits": [
+    155.0,
+    -155.0
+   ],
+   "parameter": "position",
+   "noteTr": "Tek tur ayar: mekanik açı 310° (Bourns 3386 veri sayfası). Konum 0: saat yönünün tersine dayalı (CCW ucu, +155°); konum 1: saat yönüne dayalı (CW ucu, -155°). Üstten bakışta saat yönü, eksen etrafında negatif açıdır."
+  }
+ ],
+ "attachPoints": [],
+ "extensions": {
+  "source": {
+   "package": "notreda-labs-yeni-bilesenler-0.1.0-20261203",
+   "libraryVersion": "0.1.0",
+   "category": "passive",
+   "subcategory": "trimmer",
+   "family": "3386P",
+   "geometryId": "gf031f3509a949bab",
+   "template": "trimmer",
+   "technicalVerification": "pending_review"
+  },
+  "marking": [
+   "3386P",
+   "103"
+  ]
+ },
+ "modelStats": {
+  "triangles": 316,
+  "vertices": 354,
+  "meshes": 2,
+  "nodes": 5,
+  "instancedNodes": 0,
+  "materials": 5,
+  "textures": 0,
+  "glbBytes": 15540,
+  "generationSeconds": 0,
+  "exportSeconds": 0,
+  "thumbnailSeconds": 0,
+  "usesGpuInstancing": false,
+  "glbDrawCalls": 5
+ },
+ "capabilities": {
+  "visualModel": "available",
+  "physicalMetadata": "validated",
+  "electricalPins": "requires-validation",
+  "simulationModel": "not-applicable",
+  "schematicSymbol": "available",
+  "pcbFootprint": "available"
+ },
+ "validation": {
+  "status": "validated",
+  "pinMappingSource": "requires-validation",
+  "checks": {
+   "sourceGeometryValidation": {
+    "ok": true,
+    "detail": "automatic geometry validation of the source package"
+   },
+   "anchorPositions": {
+    "ok": true,
+    "detail": "every pin anchor of the GLB within 0.02 mm of the metadata position"
+   },
+   "glbContainer": {
+    "ok": true
+   },
+   "noTextures": {
+    "ok": true
+   }
+  },
+  "validatedAt": "2026-12-02T23:45:10Z",
+  "validatorVersion": "import_expansion 1.0.0"
+ },
+ "notes": {
+  "tr": [
+   "Teknik veriler (pin adları, anma değerleri, ölçüler) atıf yapılan belgelere dayanılarak derlenmiştir; üretici belgesiyle karşılaştırılarak doğrulanmamıştır."
+  ]
+ },
+ "references": [
+  {
+   "title": "3386 trimming potentiometer data sheet",
+   "publisher": "Bourns",
+   "url": null,
+   "document": null,
+   "usedFor": [
+    "pinout",
+    "ratings",
+    "package"
+   ],
+   "verification": "engineering-knowledge",
+   "accessed": "",
+   "redistributed": false
+  }
+ ],
+ "provenance": {
+  "geometry": "Bu proje için üretilmiş özgün parametrik model (şablon: trimmer)",
+  "data": "Belirtilen üretici belgeleri ve standartlardan yapay zekâ destekli derleme",
+  "authoring": "ai_assisted",
+  "generator": "notreda_gen",
+  "sourcePackage": "notreda-labs-yeni-bilesenler-0.1.0-20261203",
+  "license": {
+   "model_3d": "Özgün geometri; üçüncü taraf CAD verisi kullanılmamıştır. Hak sahibi: proje sahibi.",
+   "metadata": "Olgusal teknik veriler; atıf yapılan belgeler yayıncılarına aittir.",
+   "generator": "GPL-3.0-or-later (Blender bpy betikleri)",
+   "trademarks": "Üretici adları ve parça numaraları yalnızca tanımlama amacıyla kullanılır."
+  },
+  "thirdPartyAssets": []
+ }
+}

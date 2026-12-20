@@ -1,0 +1,318 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "ntc.pas.fuse-5x20",
+ "typeNumber": 2380,
+ "category": "passive",
+ "classification": {
+  "contractCategory": "basic",
+  "group": {
+   "id": "fuses",
+   "names": {
+    "tr": "Sigortalar",
+    "en": "Fuses"
+   }
+  }
+ },
+ "names": {
+  "tr": "5 × 20 mm cam / seramik tüp sigorta",
+  "en": "5 x 20 mm glass / ceramic cartridge fuse"
+ },
+ "description": {
+  "tr": "5 × 20 mm cam / seramik tüp sigorta. Kılıf/yapı: eksenel bacaklı gövde, 20,0 × ø5,2 mm, bacak aralığı 28,0 mm. Başlıca değerler: Anma gerilimi 250 V (AC); Anma akımı 1 A (örnek; 32 mA–10 A arası üretilir). Hızlı (F) ve gecikmeli (T) tipleri vardır; seramik gövdeli tipler yüksek kesme kapasitelidir.",
+  "en": "5 x 20 mm glass / ceramic cartridge fuse. Package: Eksenel 20,0x5,2. Key values: Rated voltage 250 V; Rated current 1 A."
+ },
+ "keywords": [
+  "fuse-5x20",
+  "eksenel 20,0x5,2",
+  "fuse",
+  "sigortalar"
+ ],
+ "referenceDesignatorPrefix": "F",
+ "variant": {
+  "package": "Eksenel 20,0x5,2"
+ },
+ "mounting": {
+  "type": "tht",
+  "breadboardCompatible": false,
+  "pinPitchMm": null,
+  "rowSpacingMm": null,
+  "placement": {
+   "hosts": [
+    "bench"
+   ],
+   "snap": "none",
+   "rotationStepDeg": 90,
+   "straddlesCentreChannel": false,
+   "insertion": "downward-plugs",
+   "notesTr": null
+  }
+ },
+ "physical": {
+  "units": "mm",
+  "frame": "right-handed, +Y up, seating plane Y = 0",
+  "boundingBox": {
+   "min": [
+    -10.0,
+    0.0,
+    -2.6
+   ],
+   "max": [
+    10.0,
+    5.2,
+    2.6
+   ]
+  },
+  "size": {
+   "x": 20.0,
+   "y": 5.2,
+   "z": 5.2
+  },
+  "nominalBody": {
+   "length": 20.0,
+   "diameter": 5.2
+  },
+  "dimensionSource": "nominal değerler; kaynak: IEC 60127-2",
+  "dimensionVerification": "nominal-generic"
+ },
+ "pins": [
+  {
+   "id": "p1",
+   "number": "1",
+   "name": "F1",
+   "displayName": {
+    "tr": "F1",
+    "en": "F1"
+   },
+   "electricalType": "passive",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_000_1",
+     "position": [
+      -7.5,
+      0.0,
+      0.0
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "fuse-cap",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p2",
+   "number": "2",
+   "name": "F2",
+   "displayName": {
+    "tr": "F2",
+    "en": "F2"
+   },
+   "electricalType": "passive",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_001_2",
+     "position": [
+      7.5,
+      0.0,
+      0.0
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "fuse-cap",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [],
+      "lengthMm": null
+     }
+    }
+   ]
+  }
+ ],
+ "internalConnections": [],
+ "electrical": {
+  "parameters": [
+   {
+    "id": "v_rated",
+    "name": {
+     "tr": "Anma gerilimi",
+     "en": "Rated voltage"
+    },
+    "unit": "V",
+    "unitSymbol": "V",
+    "valueType": "number",
+    "default": 250.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": "AC"
+   },
+   {
+    "id": "i_rated",
+    "name": {
+     "tr": "Anma akımı",
+     "en": "Rated current"
+    },
+    "unit": "A",
+    "unitSymbol": "A",
+    "valueType": "number",
+    "default": 1.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": "örnek; 32 mA–10 A arası üretilir"
+   }
+  ],
+  "simulation": {
+   "modelRef": null,
+   "deviceHint": "fuse",
+   "status": "not-available"
+  }
+ },
+ "schematic": {
+  "symbolRef": "fuse",
+  "status": "available"
+ },
+ "pcb": {
+  "footprintRef": "pinheader_1x02",
+  "kicadEquivalent": null,
+  "packageName": "Eksenel 20,0x5,2",
+  "footprintVerified": false,
+  "status": "available"
+ },
+ "assets": {
+  "model": "models/ntc.pas.fuse-5x20.glb",
+  "thumbnail": "thumbnails/ntc.pas.fuse-5x20.webp",
+  "metadata": "metadata/ntc.pas.fuse-5x20.json",
+  "blendSource": ""
+ },
+ "materials": [
+  "nickel",
+  "glass_clear",
+  "metal_steel"
+ ],
+ "dynamicMaterials": [],
+ "interactiveParts": [],
+ "attachPoints": [],
+ "extensions": {
+  "source": {
+   "package": "notreda-labs-yeni-bilesenler-0.1.0-20261203",
+   "libraryVersion": "0.1.0",
+   "category": "passive",
+   "subcategory": "fuse",
+   "family": "FUSE-5x20",
+   "geometryId": "g82e59b57683a7abc",
+   "template": "axial",
+   "technicalVerification": "pending_review"
+  }
+ },
+ "modelStats": {
+  "triangles": 164,
+  "vertices": 172,
+  "meshes": 1,
+  "nodes": 3,
+  "instancedNodes": 0,
+  "materials": 3,
+  "textures": 0,
+  "glbBytes": 8320,
+  "generationSeconds": 0,
+  "exportSeconds": 0,
+  "thumbnailSeconds": 0,
+  "usesGpuInstancing": false,
+  "glbDrawCalls": 3
+ },
+ "capabilities": {
+  "visualModel": "available",
+  "physicalMetadata": "validated",
+  "electricalPins": "requires-validation",
+  "simulationModel": "not-applicable",
+  "schematicSymbol": "available",
+  "pcbFootprint": "available"
+ },
+ "validation": {
+  "status": "validated",
+  "pinMappingSource": "requires-validation",
+  "checks": {
+   "sourceGeometryValidation": {
+    "ok": true,
+    "detail": "automatic geometry validation of the source package"
+   },
+   "anchorPositions": {
+    "ok": true,
+    "detail": "every pin anchor of the GLB within 0.02 mm of the metadata position"
+   },
+   "glbContainer": {
+    "ok": true
+   },
+   "noTextures": {
+    "ok": true
+   }
+  },
+  "validatedAt": "2026-12-02T23:41:39Z",
+  "validatorVersion": "import_expansion 1.0.0"
+ },
+ "notes": {
+  "tr": [
+   "Teknik veriler (pin adları, anma değerleri, ölçüler) atıf yapılan belgelere dayanılarak derlenmiştir; üretici belgesiyle karşılaştırılarak doğrulanmamıştır."
+  ]
+ },
+ "references": [
+  {
+   "title": "Minyatür sigorta seri veri sayfaları",
+   "publisher": "çok kaynaklı (ör. Littelfuse, Schurter, Bel)",
+   "url": null,
+   "document": null,
+   "usedFor": [
+    "pinout",
+    "ratings",
+    "package"
+   ],
+   "verification": "engineering-knowledge",
+   "accessed": "",
+   "redistributed": false
+  },
+  {
+   "title": "Miniature fuses",
+   "publisher": "IEC",
+   "url": null,
+   "document": "IEC 60127",
+   "usedFor": [
+    "package"
+   ],
+   "verification": "engineering-knowledge",
+   "accessed": "",
+   "redistributed": false
+  }
+ ],
+ "provenance": {
+  "geometry": "Bu proje için üretilmiş özgün parametrik model (şablon: axial)",
+  "data": "Belirtilen üretici belgeleri ve standartlardan yapay zekâ destekli derleme",
+  "authoring": "ai_assisted",
+  "generator": "notreda_gen",
+  "sourcePackage": "notreda-labs-yeni-bilesenler-0.1.0-20261203",
+  "license": {
+   "model_3d": "Özgün geometri; üçüncü taraf CAD verisi kullanılmamıştır. Hak sahibi: proje sahibi.",
+   "metadata": "Olgusal teknik veriler; atıf yapılan belgeler yayıncılarına aittir.",
+   "generator": "GPL-3.0-or-later (Blender bpy betikleri)",
+   "trademarks": "Üretici adları ve parça numaraları yalnızca tanımlama amacıyla kullanılır."
+  },
+  "thirdPartyAssets": []
+ }
+}

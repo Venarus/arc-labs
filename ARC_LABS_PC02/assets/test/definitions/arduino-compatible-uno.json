@@ -1,0 +1,732 @@
+{
+  "id": "notreda.test.arduino-compatible-uno",
+  "version": "1.0.0",
+  "name": "Arduino uyumlu kart (test)",
+  "names": {
+    "tr": "Arduino uyumlu kart (test)",
+    "en": "Arduino-compatible board (test)"
+  },
+  "category": "microcontroller",
+  "description": "Geçici mühendislik test varlığı. UNO biçim ölçülerine sahip özgün, basitleştirilmiş model; resmî bir Arduino ürünü değildir.",
+  "designatorPrefix": "U",
+  "asset": {
+    "uri": "test/models/arduino-compatible-uno.glb",
+    "format": "glb",
+    "units": "m",
+    "lodDistances": [
+      800
+    ]
+  },
+  "dimensions": {
+    "x": 74.89,
+    "y": 14.4,
+    "z": 53.34
+  },
+  "bounds": {
+    "min": {
+      "x": -40.6,
+      "y": 0,
+      "z": -26.67
+    },
+    "max": {
+      "x": 34.29,
+      "y": 14.4,
+      "z": 26.67
+    }
+  },
+  "collision": [
+    {
+      "role": "body",
+      "min": {
+        "x": -34.29,
+        "y": 0,
+        "z": -26.67
+      },
+      "max": {
+        "x": 34.29,
+        "y": 3.4,
+        "z": 26.67
+      },
+      "id": "pcb"
+    },
+    {
+      "role": "body",
+      "min": {
+        "x": 10.16,
+        "y": 3.4,
+        "z": -25.38
+      },
+      "max": {
+        "x": 30.48,
+        "y": 11.9,
+        "z": -22.88
+      },
+      "id": "header-digital-low"
+    },
+    {
+      "role": "body",
+      "min": {
+        "x": -16.764,
+        "y": 3.4,
+        "z": -25.38
+      },
+      "max": {
+        "x": 8.636,
+        "y": 11.9,
+        "z": -22.88
+      },
+      "id": "header-digital-high"
+    },
+    {
+      "role": "body",
+      "min": {
+        "x": -7.62,
+        "y": 3.4,
+        "z": 22.88
+      },
+      "max": {
+        "x": 12.7,
+        "y": 11.9,
+        "z": 25.38
+      },
+      "id": "header-power"
+    },
+    {
+      "role": "body",
+      "min": {
+        "x": 15.24,
+        "y": 3.4,
+        "z": 22.88
+      },
+      "max": {
+        "x": 30.48,
+        "y": 11.9,
+        "z": 25.38
+      },
+      "id": "header-analog"
+    },
+    {
+      "role": "body",
+      "min": {
+        "x": -40.6,
+        "y": 3.4,
+        "z": -13.3
+      },
+      "max": {
+        "x": -24.6,
+        "y": 14.3,
+        "z": -1.3
+      },
+      "id": "usb"
+    },
+    {
+      "role": "body",
+      "min": {
+        "x": -36.1,
+        "y": 3.4,
+        "z": 13.3
+      },
+      "max": {
+        "x": -22.1,
+        "y": 14.4,
+        "z": 22.3
+      },
+      "id": "dc-jack"
+    },
+    {
+      "role": "body",
+      "min": {
+        "x": -6.87,
+        "y": 3.4,
+        "z": 4.19
+      },
+      "max": {
+        "x": 29.73,
+        "y": 8.4,
+        "z": 13.59
+      },
+      "id": "mcu"
+    }
+  ],
+  "pins": [
+    {
+      "id": "D0",
+      "name": "Dijital 0 (RX)",
+      "label": "0",
+      "contact": "female-socket",
+      "position": {
+        "x": 29.21,
+        "y": 11.9,
+        "z": -24.13
+      },
+      "direction": {
+        "x": 0,
+        "y": -1,
+        "z": 0
+      },
+      "electricalType": "bidirectional"
+    },
+    {
+      "id": "D1",
+      "name": "Dijital 1 (TX)",
+      "label": "1",
+      "contact": "female-socket",
+      "position": {
+        "x": 26.67,
+        "y": 11.9,
+        "z": -24.13
+      },
+      "direction": {
+        "x": 0,
+        "y": -1,
+        "z": 0
+      },
+      "electricalType": "bidirectional"
+    },
+    {
+      "id": "D2",
+      "name": "Dijital 2",
+      "label": "2",
+      "contact": "female-socket",
+      "position": {
+        "x": 24.13,
+        "y": 11.9,
+        "z": -24.13
+      },
+      "direction": {
+        "x": 0,
+        "y": -1,
+        "z": 0
+      },
+      "electricalType": "bidirectional"
+    },
+    {
+      "id": "D3",
+      "name": "Dijital 3 (PWM)",
+      "label": "3",
+      "contact": "female-socket",
+      "position": {
+        "x": 21.59,
+        "y": 11.9,
+        "z": -24.13
+      },
+      "direction": {
+        "x": 0,
+        "y": -1,
+        "z": 0
+      },
+      "electricalType": "bidirectional"
+    },
+    {
+      "id": "D4",
+      "name": "Dijital 4",
+      "label": "4",
+      "contact": "female-socket",
+      "position": {
+        "x": 19.05,
+        "y": 11.9,
+        "z": -24.13
+      },
+      "direction": {
+        "x": 0,
+        "y": -1,
+        "z": 0
+      },
+      "electricalType": "bidirectional"
+    },
+    {
+      "id": "D5",
+      "name": "Dijital 5 (PWM)",
+      "label": "5",
+      "contact": "female-socket",
+      "position": {
+        "x": 16.51,
+        "y": 11.9,
+        "z": -24.13
+      },
+      "direction": {
+        "x": 0,
+        "y": -1,
+        "z": 0
+      },
+      "electricalType": "bidirectional"
+    },
+    {
+      "id": "D6",
+      "name": "Dijital 6 (PWM)",
+      "label": "6",
+      "contact": "female-socket",
+      "position": {
+        "x": 13.97,
+        "y": 11.9,
+        "z": -24.13
+      },
+      "direction": {
+        "x": 0,
+        "y": -1,
+        "z": 0
+      },
+      "electricalType": "bidirectional"
+    },
+    {
+      "id": "D7",
+      "name": "Dijital 7",
+      "label": "7",
+      "contact": "female-socket",
+      "position": {
+        "x": 11.43,
+        "y": 11.9,
+        "z": -24.13
+      },
+      "direction": {
+        "x": 0,
+        "y": -1,
+        "z": 0
+      },
+      "electricalType": "bidirectional"
+    },
+    {
+      "id": "D8",
+      "name": "Dijital 8",
+      "label": "8",
+      "contact": "female-socket",
+      "position": {
+        "x": 7.366,
+        "y": 11.9,
+        "z": -24.13
+      },
+      "direction": {
+        "x": 0,
+        "y": -1,
+        "z": 0
+      },
+      "electricalType": "bidirectional"
+    },
+    {
+      "id": "D9",
+      "name": "Dijital 9 (PWM)",
+      "label": "9",
+      "contact": "female-socket",
+      "position": {
+        "x": 4.826,
+        "y": 11.9,
+        "z": -24.13
+      },
+      "direction": {
+        "x": 0,
+        "y": -1,
+        "z": 0
+      },
+      "electricalType": "bidirectional"
+    },
+    {
+      "id": "D10",
+      "name": "Dijital 10 (PWM)",
+      "label": "10",
+      "contact": "female-socket",
+      "position": {
+        "x": 2.286,
+        "y": 11.9,
+        "z": -24.13
+      },
+      "direction": {
+        "x": 0,
+        "y": -1,
+        "z": 0
+      },
+      "electricalType": "bidirectional"
+    },
+    {
+      "id": "D11",
+      "name": "Dijital 11 (PWM)",
+      "label": "11",
+      "contact": "female-socket",
+      "position": {
+        "x": -0.254,
+        "y": 11.9,
+        "z": -24.13
+      },
+      "direction": {
+        "x": 0,
+        "y": -1,
+        "z": 0
+      },
+      "electricalType": "bidirectional"
+    },
+    {
+      "id": "D12",
+      "name": "Dijital 12",
+      "label": "12",
+      "contact": "female-socket",
+      "position": {
+        "x": -2.794,
+        "y": 11.9,
+        "z": -24.13
+      },
+      "direction": {
+        "x": 0,
+        "y": -1,
+        "z": 0
+      },
+      "electricalType": "bidirectional"
+    },
+    {
+      "id": "D13",
+      "name": "Dijital 13",
+      "label": "13",
+      "contact": "female-socket",
+      "position": {
+        "x": -5.334,
+        "y": 11.9,
+        "z": -24.13
+      },
+      "direction": {
+        "x": 0,
+        "y": -1,
+        "z": 0
+      },
+      "electricalType": "bidirectional"
+    },
+    {
+      "id": "GND1",
+      "name": "Toprak (GND)",
+      "label": "GND",
+      "contact": "female-socket",
+      "position": {
+        "x": -7.874,
+        "y": 11.9,
+        "z": -24.13
+      },
+      "direction": {
+        "x": 0,
+        "y": -1,
+        "z": 0
+      },
+      "electricalType": "ground"
+    },
+    {
+      "id": "AREF",
+      "name": "Analog referans",
+      "label": "AREF",
+      "contact": "female-socket",
+      "position": {
+        "x": -10.414,
+        "y": 11.9,
+        "z": -24.13
+      },
+      "direction": {
+        "x": 0,
+        "y": -1,
+        "z": 0
+      },
+      "electricalType": "input"
+    },
+    {
+      "id": "SDA",
+      "name": "I2C veri (SDA)",
+      "label": "SDA",
+      "contact": "female-socket",
+      "position": {
+        "x": -12.954,
+        "y": 11.9,
+        "z": -24.13
+      },
+      "direction": {
+        "x": 0,
+        "y": -1,
+        "z": 0
+      },
+      "electricalType": "bidirectional"
+    },
+    {
+      "id": "SCL",
+      "name": "I2C saat (SCL)",
+      "label": "SCL",
+      "contact": "female-socket",
+      "position": {
+        "x": -15.494,
+        "y": 11.9,
+        "z": -24.13
+      },
+      "direction": {
+        "x": 0,
+        "y": -1,
+        "z": 0
+      },
+      "electricalType": "bidirectional"
+    },
+    {
+      "id": "NC",
+      "name": "Bağlı değil",
+      "label": "NC",
+      "contact": "female-socket",
+      "position": {
+        "x": -6.35,
+        "y": 11.9,
+        "z": 24.13
+      },
+      "direction": {
+        "x": 0,
+        "y": -1,
+        "z": 0
+      },
+      "electricalType": "unspecified"
+    },
+    {
+      "id": "IOREF",
+      "name": "G/Ç referans gerilimi",
+      "label": "IOREF",
+      "contact": "female-socket",
+      "position": {
+        "x": -3.81,
+        "y": 11.9,
+        "z": 24.13
+      },
+      "direction": {
+        "x": 0,
+        "y": -1,
+        "z": 0
+      },
+      "electricalType": "power"
+    },
+    {
+      "id": "RESET",
+      "name": "Reset",
+      "label": "RST",
+      "contact": "female-socket",
+      "position": {
+        "x": -1.27,
+        "y": 11.9,
+        "z": 24.13
+      },
+      "direction": {
+        "x": 0,
+        "y": -1,
+        "z": 0
+      },
+      "electricalType": "input"
+    },
+    {
+      "id": "3V3",
+      "name": "3,3 V çıkış",
+      "label": "3V3",
+      "contact": "female-socket",
+      "position": {
+        "x": 1.27,
+        "y": 11.9,
+        "z": 24.13
+      },
+      "direction": {
+        "x": 0,
+        "y": -1,
+        "z": 0
+      },
+      "electricalType": "power"
+    },
+    {
+      "id": "5V",
+      "name": "5 V çıkış",
+      "label": "5V",
+      "contact": "female-socket",
+      "position": {
+        "x": 3.81,
+        "y": 11.9,
+        "z": 24.13
+      },
+      "direction": {
+        "x": 0,
+        "y": -1,
+        "z": 0
+      },
+      "electricalType": "power"
+    },
+    {
+      "id": "GND2",
+      "name": "Toprak (GND)",
+      "label": "GND",
+      "contact": "female-socket",
+      "position": {
+        "x": 6.35,
+        "y": 11.9,
+        "z": 24.13
+      },
+      "direction": {
+        "x": 0,
+        "y": -1,
+        "z": 0
+      },
+      "electricalType": "ground"
+    },
+    {
+      "id": "GND3",
+      "name": "Toprak (GND)",
+      "label": "GND",
+      "contact": "female-socket",
+      "position": {
+        "x": 8.89,
+        "y": 11.9,
+        "z": 24.13
+      },
+      "direction": {
+        "x": 0,
+        "y": -1,
+        "z": 0
+      },
+      "electricalType": "ground"
+    },
+    {
+      "id": "VIN",
+      "name": "Giriş gerilimi",
+      "label": "VIN",
+      "contact": "female-socket",
+      "position": {
+        "x": 11.43,
+        "y": 11.9,
+        "z": 24.13
+      },
+      "direction": {
+        "x": 0,
+        "y": -1,
+        "z": 0
+      },
+      "electricalType": "power"
+    },
+    {
+      "id": "A0",
+      "name": "Analog 0",
+      "label": "A0",
+      "contact": "female-socket",
+      "position": {
+        "x": 16.51,
+        "y": 11.9,
+        "z": 24.13
+      },
+      "direction": {
+        "x": 0,
+        "y": -1,
+        "z": 0
+      },
+      "electricalType": "bidirectional"
+    },
+    {
+      "id": "A1",
+      "name": "Analog 1",
+      "label": "A1",
+      "contact": "female-socket",
+      "position": {
+        "x": 19.05,
+        "y": 11.9,
+        "z": 24.13
+      },
+      "direction": {
+        "x": 0,
+        "y": -1,
+        "z": 0
+      },
+      "electricalType": "bidirectional"
+    },
+    {
+      "id": "A2",
+      "name": "Analog 2",
+      "label": "A2",
+      "contact": "female-socket",
+      "position": {
+        "x": 21.59,
+        "y": 11.9,
+        "z": 24.13
+      },
+      "direction": {
+        "x": 0,
+        "y": -1,
+        "z": 0
+      },
+      "electricalType": "bidirectional"
+    },
+    {
+      "id": "A3",
+      "name": "Analog 3",
+      "label": "A3",
+      "contact": "female-socket",
+      "position": {
+        "x": 24.13,
+        "y": 11.9,
+        "z": 24.13
+      },
+      "direction": {
+        "x": 0,
+        "y": -1,
+        "z": 0
+      },
+      "electricalType": "bidirectional"
+    },
+    {
+      "id": "A4",
+      "name": "Analog 4 (SDA)",
+      "label": "A4",
+      "contact": "female-socket",
+      "position": {
+        "x": 26.67,
+        "y": 11.9,
+        "z": 24.13
+      },
+      "direction": {
+        "x": 0,
+        "y": -1,
+        "z": 0
+      },
+      "electricalType": "bidirectional"
+    },
+    {
+      "id": "A5",
+      "name": "Analog 5 (SCL)",
+      "label": "A5",
+      "contact": "female-socket",
+      "position": {
+        "x": 29.21,
+        "y": 11.9,
+        "z": 24.13
+      },
+      "direction": {
+        "x": 0,
+        "y": -1,
+        "z": 0
+      },
+      "electricalType": "bidirectional"
+    }
+  ],
+  "connectionGroups": [
+    {
+      "id": "GND",
+      "name": "Toprak",
+      "pinIds": [
+        "GND1",
+        "GND2",
+        "GND3"
+      ]
+    },
+    {
+      "id": "I2C-SDA",
+      "name": "SDA / A4",
+      "pinIds": [
+        "SDA",
+        "A4"
+      ]
+    },
+    {
+      "id": "I2C-SCL",
+      "name": "SCL / A5",
+      "pinIds": [
+        "SCL",
+        "A5"
+      ]
+    }
+  ],
+  "placement": {
+    "mounting": "free",
+    "rotationStep": 90,
+    "allowTilt": false
+  },
+  "simulationModel": "arduino-uno-compatible",
+  "schematicSymbol": "arduino-uno-compatible",
+  "temporaryTestAsset": true
+}

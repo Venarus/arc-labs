@@ -1,0 +1,152 @@
+/**
+ * Expected public APIs of the four independently developed modules.
+ *
+ * A module registers itself with the host by exporting a `NotredaModule`
+ * (see `moduleTypes.ts`). Its `activate()` function returns the API object
+ * described here. Only DOM elements, plain data and the shared contract
+ * types cross this boundary — no Three.js, React or Electron objects.
+ */
+import type {
+  ComponentDefinition,
+  Id,
+  Project,
+  SimulationAnalysisType,
+  SimulationRequest,
+  SimulationResult,
+  Vec2,
+} from '../shared/contract/types';
+
+export type Unsubscribe = () => void;
+
+/** Performance figures measured by a view. The host never invents these values. */
+export interface ViewStats {
+  fps?: number;
+  frameTimeMs?: number;
+  drawCalls?: number;
+  triangles?: number;
+}
+
+/** A view mounted by a module into a container element owned by the host. */
+export interface MountedView {
+  /** Releases every resource (GPU memory, listeners, workers). Called exactly once. */
+  dispose(): void;
+  /** Pauses/resumes rendering when the view is hidden/shown. */
+  setActive?(active: boolean): void;
+  /** Returns measured figures, or null when nothing has been measured yet. */
+  getStats?(): ViewStats | null;
+}
+
+/* ------------------------------------------------------------------ */
+/* PC 2 — @notreda/engine3d                                            */
+/* ------------------------------------------------------------------ */
+
+export const VIEW_ORIENTATIONS = ['isometric', 'top', 'front', 'right', 'back', 'left', 'bottom'] as const;
+export type ViewOrientation = (typeof VIEW_ORIENTATIONS)[number];
+
+export const VIEWPORT_TOOLS = ['select', 'move', 'rotate', 'wire', 'pan', 'orbit'] as const;
+export type ViewportTool = (typeof VIEWPORT_TOOLS)[number];
+
+export interface Engine3DViewportOptions {
+  gridVisible: boolean;
+  /** Grid pitch in millimeters (project setting). */
+  gridSize: number;
+  tool: ViewportTool;
+  orientation: ViewOrientation;
+  /** WebGL power preference chosen in the application settings. */
+  powerPreference: 'default' | 'high-performance' | 'low-power';
+  /** Upper bound for `devicePixelRatio` to limit GPU load. */
+  maxPixelRatio: number;
+}
+
+export interface Engine3DViewport extends MountedView {
+  setView(orientation: ViewOrientation): void;
+  zoom(direction: 'in' | 'out'): void;
+  zoomToFit(): void;
+  setTool(tool: ViewportTool): void;
+  setGridVisible(visible: boolean): void;
+  /** Starts interactive placement of a library component (capability `engine3d.placement`). */
+  beginPlacement?(definitionId: Id): void;
+}
+
+export interface Engine3DApi {
+  /**
+   * Creates the interactive 3D viewport inside `container`. The engine reads
+   * the project and the selection through its `ModuleContext` and changes the
+   * project exclusively by dispatching commands.
+   */
+  createViewport(container: HTMLElement, options: Engine3DViewportOptions): Engine3DViewport | Promise<Engine3DViewport>;
+}
+
+/* ------------------------------------------------------------------ */
+/* PC 3 — @notreda/components                                          */
+/* ------------------------------------------------------------------ */
+
+export interface ComponentLibraryApi {
+  /** Every available definition. Each one is validated against the contract schema by the host. */
+  listDefinitions(): readonly ComponentDefinition[] | Promise<readonly ComponentDefinition[]>;
+  /**
+   * Maps a relative asset path (`ComponentAssets`) to a URL the renderer can
+   * load. When omitted the host serves the path from its asset root.
+   */
+  resolveAssetUrl?(relativePath: string): string;
+  /** Notifies the host when the set of definitions changes. */
+  onDidChange?(listener: () => void): Unsubscribe;
+}
+
+/* ------------------------------------------------------------------ */
+/* PC 4 — @notreda/simulation                                          */
+/* ------------------------------------------------------------------ */
+
+export type SimulationSessionState = 'running' | 'paused' | 'stopped' | 'completed' | 'failed';
+
+export interface SimulationObserver {
+  onStateChange?(state: SimulationSessionState): void;
+  /** `fraction` in [0, 1] for bounded analyses; `simulatedTime` in seconds. */
+  onProgress?(progress: { fraction?: number; simulatedTime?: number }): void;
+  /** Final result, or successive results for the `interactive` analysis. */
+  onResult(result: SimulationResult): void;
+  onError(error: { code: string; message: string }): void;
+}
+
+export interface SimulationSession {
+  pause(): void;
+  resume(): void;
+  stop(): void;
+  getState(): SimulationSessionState;
+}
+
+export interface SimulationApi {
+  getSupportedAnalyses(): readonly SimulationAnalysisType[];
+  /** Starts a simulation off the UI thread and reports through the observer. */
+  start(request: SimulationRequest, observer: SimulationObserver): SimulationSession;
+  /** Optional instrument/plot workbench for the "Simülasyon" workspace (capability `simulation.workbench`). */
+  createWorkbench?(container: HTMLElement): MountedView | Promise<MountedView>;
+}
+
+/* ------------------------------------------------------------------ */
+/* PC 5 — @notreda/pcb-schematic                                       */
+/* ------------------------------------------------------------------ */
+
+export interface DesignRuleViolation {
+  severity: 'info' | 'warning' | 'error';
+  code: string;
+  message: string;
+  netId?: Id;
+  componentId?: Id;
+  /** Board position in millimeters. */
+  position?: Vec2;
+}
+
+export interface PcbSchematicApi {
+  createSchematicEditor?(container: HTMLElement): MountedView | Promise<MountedView>;
+  createPcbEditor?(container: HTMLElement): MountedView | Promise<MountedView>;
+  createPcb3DView?(container: HTMLElement): MountedView | Promise<MountedView>;
+  runDesignRuleCheck?(project: Project): DesignRuleViolation[] | Promise<DesignRuleViolation[]>;
+}
+
+export interface ModuleApiMap {
+  '@notreda/engine3d': Engine3DApi;
+  '@notreda/components': ComponentLibraryApi;
+  '@notreda/simulation': SimulationApi;
+  '@notreda/pcb-schematic': PcbSchematicApi;
+}

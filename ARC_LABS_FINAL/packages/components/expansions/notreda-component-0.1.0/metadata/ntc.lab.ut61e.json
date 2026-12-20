@@ -1,0 +1,439 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "ntc.lab.ut61e",
+ "typeNumber": 2221,
+ "category": "lab-instrument",
+ "classification": {
+  "contractCategory": "instruments",
+  "group": {
+   "id": "multimeters",
+   "names": {
+    "tr": "Multimetreler",
+    "en": "Multimeters"
+   }
+  }
+ },
+ "names": {
+  "tr": "UNI-T UT61E 22000 sayımlı dijital multimetre",
+  "en": "UNI-T UT61E 22000-count digital multimeter"
+ },
+ "description": {
+  "tr": "UNI-T UT61E 22000 sayımlı dijital multimetre. Kılıf/yapı: El tipi ölçü aleti, 87 × 180 × 47 mm. Başlıca değerler: Sayım 22000; DC gerilim ölçüm aralığı (en çok) 1000 V; AC gerilim ölçüm aralığı (en çok) 750 V; DC akım ölçüm aralığı (en çok) 10 A; Direnç ölçüm aralığı (en çok) 220 MΩ. Ölçüm uçları 4 mm banana girişleridir; ön panel yerleşimi temsilidir. Sigorta ve CAT değerleri için üretici kılavuzuna bakınız.",
+  "en": "UNI-T UT61E 22000-count digital multimeter. Package: Hand-held instrument 87x180x47 mm. Key values: Counts 22000; DC voltage range (max) 1000 V; AC voltage range (max) 750 V; DC current range (max) 10 A; Resistance range (max) 220 MΩ."
+ },
+ "keywords": [
+  "ut61e",
+  "hand-held instrument 87x180x47 mm",
+  "uni-trend technology (uni-t)",
+  "multimeter",
+  "multimetreler"
+ ],
+ "referenceDesignatorPrefix": "MM",
+ "variant": {
+  "package": "Hand-held instrument 87x180x47 mm",
+  "manufacturer": "Uni-Trend Technology (UNI-T)",
+  "partNumber": "UT61E"
+ },
+ "mounting": {
+  "type": "free",
+  "breadboardCompatible": false,
+  "pinPitchMm": null,
+  "rowSpacingMm": null,
+  "placement": {
+   "hosts": [
+    "bench"
+   ],
+   "snap": "none",
+   "rotationStepDeg": 90,
+   "straddlesCentreChannel": false,
+   "insertion": "downward-plugs",
+   "notesTr": null
+  }
+ },
+ "physical": {
+  "units": "mm",
+  "frame": "right-handed, +Y up, seating plane Y = 0",
+  "boundingBox": {
+   "min": [
+    -46.5,
+    0.0,
+    -93.0
+   ],
+   "max": [
+    46.5,
+    55.02,
+    93.0
+   ]
+  },
+  "size": {
+   "x": 93.0,
+   "y": 55.02,
+   "z": 186.0
+  },
+  "nominalBody": {
+   "length": 180.0,
+   "width": 87.0,
+   "height": 47.0
+  },
+  "dimensionSource": "nominal değerler; kaynak: üretici belgesi",
+  "dimensionVerification": "nominal-generic"
+ },
+ "pins": [
+  {
+   "id": "p1",
+   "number": "1",
+   "name": "A",
+   "displayName": {
+    "tr": "A",
+    "en": "A"
+   },
+   "electricalType": "passive",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_000_1",
+     "position": [
+      -32.625,
+      48.21,
+      71.1
+     ],
+     "direction": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "connector": "binding-post-4mm",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p2",
+   "number": "2",
+   "name": "µAmA",
+   "displayName": {
+    "tr": "µAmA",
+    "en": "µAmA"
+   },
+   "electricalType": "passive",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_001_2",
+     "position": [
+      -10.875,
+      48.21,
+      71.1
+     ],
+     "direction": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "connector": "binding-post-4mm",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p3",
+   "number": "3",
+   "name": "COM",
+   "displayName": {
+    "tr": "COM",
+    "en": "COM"
+   },
+   "electricalType": "passive",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_002_3",
+     "position": [
+      10.875,
+      48.21,
+      71.1
+     ],
+     "direction": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "connector": "binding-post-4mm",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p4",
+   "number": "4",
+   "name": "VΩHz",
+   "displayName": {
+    "tr": "VΩHz",
+    "en": "VΩHz"
+   },
+   "electricalType": "passive",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_003_4",
+     "position": [
+      32.625,
+      48.21,
+      71.1
+     ],
+     "direction": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "connector": "binding-post-4mm",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [],
+      "lengthMm": null
+     }
+    }
+   ]
+  }
+ ],
+ "internalConnections": [],
+ "electrical": {
+  "parameters": [
+   {
+    "id": "counts",
+    "name": {
+     "tr": "Sayım",
+     "en": "Counts"
+    },
+    "unit": null,
+    "unitSymbol": "",
+    "valueType": "number",
+    "default": 22000.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": null
+   },
+   {
+    "id": "dc_v_max",
+    "name": {
+     "tr": "DC gerilim ölçüm aralığı (en çok)",
+     "en": "DC voltage range (max)"
+    },
+    "unit": "V",
+    "unitSymbol": "V",
+    "valueType": "number",
+    "default": 1000.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": null
+   },
+   {
+    "id": "ac_v_max",
+    "name": {
+     "tr": "AC gerilim ölçüm aralığı (en çok)",
+     "en": "AC voltage range (max)"
+    },
+    "unit": "V",
+    "unitSymbol": "V",
+    "valueType": "number",
+    "default": 750.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": null
+   },
+   {
+    "id": "dc_i_max",
+    "name": {
+     "tr": "DC akım ölçüm aralığı (en çok)",
+     "en": "DC current range (max)"
+    },
+    "unit": "A",
+    "unitSymbol": "A",
+    "valueType": "number",
+    "default": 10.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": null
+   },
+   {
+    "id": "r_max",
+    "name": {
+     "tr": "Direnç ölçüm aralığı (en çok)",
+     "en": "Resistance range (max)"
+    },
+    "unit": "ohm",
+    "unitSymbol": "Ω",
+    "valueType": "number",
+    "default": 220000000.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": null
+   }
+  ],
+  "simulation": {
+   "modelRef": null,
+   "deviceHint": null,
+   "status": "not-available"
+  }
+ },
+ "schematic": {
+  "symbolRef": null,
+  "status": "generated-block"
+ },
+ "pcb": {
+  "footprintRef": "pinheader_1x04",
+  "kicadEquivalent": null,
+  "packageName": "Hand-held instrument 87x180x47 mm",
+  "footprintVerified": false,
+  "status": "available"
+ },
+ "assets": {
+  "model": "models/ntc.lab.ut61e.glb",
+  "thumbnail": "thumbnails/ntc.lab.ut61e.webp",
+  "metadata": "metadata/ntc.lab.ut61e.json",
+  "blendSource": ""
+ },
+ "materials": [
+  "instrument_red",
+  "instrument_dark",
+  "plastic_black",
+  "lcd_grey",
+  "plastic_dark",
+  "marking",
+  "plastic_grey",
+  "plastic_red",
+  "metal_brass",
+  "hole_dark",
+  "marking_dark"
+ ],
+ "dynamicMaterials": [],
+ "interactiveParts": [],
+ "attachPoints": [],
+ "extensions": {
+  "source": {
+   "package": "notreda-labs-yeni-bilesenler-0.1.0-20261203",
+   "libraryVersion": "0.1.0",
+   "category": "lab_instrument",
+   "subcategory": "multimeter",
+   "family": "UT61E",
+   "geometryId": "g79ddc1b5e809469b",
+   "template": "instrument",
+   "technicalVerification": "pending_review"
+  },
+  "marking": [
+   "UNI-T UT61E"
+  ]
+ },
+ "modelStats": {
+  "triangles": 921,
+  "vertices": 1127,
+  "meshes": 1,
+  "nodes": 5,
+  "instancedNodes": 0,
+  "materials": 11,
+  "textures": 0,
+  "glbBytes": 42136,
+  "generationSeconds": 0,
+  "exportSeconds": 0,
+  "thumbnailSeconds": 0,
+  "usesGpuInstancing": false,
+  "glbDrawCalls": 11
+ },
+ "capabilities": {
+  "visualModel": "available",
+  "physicalMetadata": "validated",
+  "electricalPins": "requires-validation",
+  "simulationModel": "not-applicable",
+  "schematicSymbol": "not-available",
+  "pcbFootprint": "available"
+ },
+ "validation": {
+  "status": "validated",
+  "pinMappingSource": "requires-validation",
+  "checks": {
+   "sourceGeometryValidation": {
+    "ok": true,
+    "detail": "automatic geometry validation of the source package"
+   },
+   "anchorPositions": {
+    "ok": true,
+    "detail": "every pin anchor of the GLB within 0.02 mm of the metadata position"
+   },
+   "glbContainer": {
+    "ok": true
+   },
+   "noTextures": {
+    "ok": true
+   }
+  },
+  "validatedAt": "2026-12-02T23:41:22Z",
+  "validatorVersion": "import_expansion 1.0.0"
+ },
+ "notes": {
+  "tr": [
+   "Teknik veriler (pin adları, anma değerleri, ölçüler) atıf yapılan belgelere dayanılarak derlenmiştir; üretici belgesiyle karşılaştırılarak doğrulanmamıştır."
+  ]
+ },
+ "references": [
+  {
+   "title": "UT61 Series Modern Digital Multimeters Operating Manual",
+   "publisher": "Uni-Trend Technology",
+   "url": null,
+   "document": null,
+   "usedFor": [
+    "pinout",
+    "ratings",
+    "package"
+   ],
+   "verification": "engineering-knowledge",
+   "accessed": "",
+   "redistributed": false
+  }
+ ],
+ "provenance": {
+  "geometry": "Bu proje için üretilmiş özgün parametrik model (şablon: instrument)",
+  "data": "Belirtilen üretici belgeleri ve standartlardan yapay zekâ destekli derleme",
+  "authoring": "ai_assisted",
+  "generator": "notreda_gen",
+  "sourcePackage": "notreda-labs-yeni-bilesenler-0.1.0-20261203",
+  "license": {
+   "model_3d": "Özgün geometri; üçüncü taraf CAD verisi kullanılmamıştır. Hak sahibi: proje sahibi.",
+   "metadata": "Olgusal teknik veriler; atıf yapılan belgeler yayıncılarına aittir.",
+   "generator": "GPL-3.0-or-later (Blender bpy betikleri)",
+   "trademarks": "Üretici adları ve parça numaraları yalnızca tanımlama amacıyla kullanılır."
+  },
+  "thirdPartyAssets": []
+ }
+}

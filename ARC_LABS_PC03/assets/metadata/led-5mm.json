@@ -1,0 +1,390 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "led-5mm",
+ "typeNumber": 71,
+ "category": "output",
+ "names": {
+  "tr": "Standart LED (5 mm)",
+  "en": "Standard LED (5 mm)"
+ },
+ "description": {
+  "tr": "5 mm (T-1¾) yuvarlak gövdeli ışık yayan diyot. Uzun bacak anot, flanşın düz kenarı ve gövde içindeki büyük parça katottur. Renk ayarlanabilir."
+ },
+ "keywords": [
+  "led",
+  "ışık",
+  "diyot",
+  "lamba",
+  "gösterge"
+ ],
+ "referenceDesignatorPrefix": "D",
+ "variant": {
+  "manufacturer": "generic",
+  "partNumber": "5 mm difüz LED (T-1¾)",
+  "package": "LED D5.0mm P2.54mm"
+ },
+ "mounting": {
+  "type": "tht",
+  "breadboardCompatible": true,
+  "pinPitchMm": 2.54,
+  "rowSpacingMm": null,
+  "placement": {
+   "hosts": [
+    "breadboard",
+    "pcb"
+   ],
+   "snap": "breadboard-grid",
+   "rotationStepDeg": 90,
+   "straddlesCentreChannel": false,
+   "notesTr": "Kutupludur; seri akım sınırlama direnci ile kullanılmalıdır."
+  }
+ },
+ "physical": {
+  "units": "mm",
+  "frame": "right-handed, +Y up, seating plane Y = 0",
+  "boundingBox": {
+   "min": [
+    -2.9,
+    -5.0,
+    -2.9
+   ],
+   "max": [
+    2.5,
+    10.6,
+    2.9
+   ]
+  },
+  "size": {
+   "x": 5.4,
+   "y": 15.6,
+   "z": 5.8
+  },
+  "nominalBody": {
+   "diameter": 5.0,
+   "height": 8.6,
+   "flangeDiameter": 5.8,
+   "leadPitch": 2.54
+  },
+  "dimensionSource": "standard-outline",
+  "dimensionVerification": "web-crosscheck"
+ },
+ "pins": [
+  {
+   "id": "anode",
+   "number": "A",
+   "name": "A",
+   "electricalType": "passive",
+   "displayName": {
+    "tr": "Anot",
+    "en": "Anode"
+   },
+   "polarity": "anode",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "CP__anode__main",
+     "position": [
+      -1.27,
+      0.0,
+      0.0
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "tht-lead",
+     "contact": {
+      "shape": "square",
+      "sizeMm": [
+       0.5
+      ],
+      "lengthMm": 5.0
+     }
+    }
+   ]
+  },
+  {
+   "id": "cathode",
+   "number": "K",
+   "name": "K",
+   "electricalType": "passive",
+   "displayName": {
+    "tr": "Katot",
+    "en": "Cathode"
+   },
+   "polarity": "cathode",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "CP__cathode__main",
+     "position": [
+      1.27,
+      0.0,
+      0.0
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "tht-lead",
+     "contact": {
+      "shape": "square",
+      "sizeMm": [
+       0.5
+      ],
+      "lengthMm": 5.0
+     }
+    }
+   ]
+  }
+ ],
+ "internalConnections": [],
+ "electrical": {
+  "parameters": [
+   {
+    "id": "color",
+    "name": {
+     "tr": "Işık rengi",
+     "en": "Light colour"
+    },
+    "unit": null,
+    "unitSymbol": "",
+    "valueType": "color",
+    "default": "#e0261c",
+    "min": null,
+    "max": null,
+    "options": [
+     "#e0261c",
+     "#2fbf4a",
+     "#2463ff",
+     "#f2c31f",
+     "#f5f5f0",
+     "#ff7a1a"
+    ],
+    "kind": "configurable",
+    "source": "generic-default",
+    "editable": true,
+    "noteTr": null
+   },
+   {
+    "id": "forwardVoltage",
+    "name": {
+     "tr": "İleri gerilim",
+     "en": "Forward voltage"
+    },
+    "unit": "V",
+    "unitSymbol": "V",
+    "valueType": "number",
+    "default": 2.0,
+    "min": 1.6,
+    "max": 3.6,
+    "options": null,
+    "kind": "configurable",
+    "source": "generic-default",
+    "editable": true,
+    "noteTr": "Renge bağlıdır: kırmızı ≈ 2,0 V, yeşil/mavi/beyaz ≈ 3,0–3,3 V."
+   },
+   {
+    "id": "maxForwardCurrent",
+    "name": {
+     "tr": "Azami sürekli ileri akım",
+     "en": "Maximum continuous forward current"
+    },
+    "unit": "A",
+    "unitSymbol": "A",
+    "valueType": "number",
+    "default": 0.02,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "rating",
+    "source": "generic-default",
+    "editable": false,
+    "noteTr": null
+   },
+   {
+    "id": "reverseVoltage",
+    "name": {
+     "tr": "Azami ters gerilim",
+     "en": "Maximum reverse voltage"
+    },
+    "unit": "V",
+    "unitSymbol": "V",
+    "valueType": "number",
+    "default": 5.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "rating",
+    "source": "generic-default",
+    "editable": false,
+    "noteTr": null
+   }
+  ],
+  "simulation": {
+   "modelRef": "notreda.sim.led",
+   "deviceHint": null,
+   "status": "reference-only"
+  }
+ },
+ "schematic": {
+  "symbolRef": "notreda.sym.led",
+  "status": "reference-only"
+ },
+ "pcb": {
+  "footprintRef": "notreda.fp.LED_D5.0mm",
+  "kicadEquivalent": "LED_THT:LED_D5.0mm",
+  "packageName": "LED D5.0mm P2.54mm",
+  "footprintVerified": false,
+  "status": "reference-only"
+ },
+ "assets": {
+  "model": "assets/models/led-5mm.glb",
+  "thumbnail": "assets/thumbnails/led-5mm.png",
+  "metadata": "assets/metadata/led-5mm.json",
+  "blendSource": "blender/source/led-5mm.blend"
+ },
+ "materials": [
+  "NL_dyn_led_lens",
+  "NL_metal_tin"
+ ],
+ "dynamicMaterials": [
+  {
+   "material": "NL_dyn_led_lens",
+   "role": "light-emitter",
+   "parameter": "color"
+  }
+ ],
+ "interactiveParts": [],
+ "attachPoints": [],
+ "extensions": {},
+ "modelStats": {
+  "triangles": 332,
+  "vertices": 241,
+  "meshes": 1,
+  "nodes": 4,
+  "instancedNodes": 0,
+  "materials": 2,
+  "textures": 0,
+  "glbBytes": 11480,
+  "generationSeconds": 0.0558,
+  "exportSeconds": 0.0082,
+  "thumbnailSeconds": 2.0496,
+  "usesGpuInstancing": false,
+  "glbVertices": 289,
+  "glbDrawCalls": 2,
+  "worstAnchorDistanceMm": 0.25
+ },
+ "capabilities": {
+  "visualModel": "available",
+  "physicalMetadata": "validated",
+  "electricalPins": "validated",
+  "simulationModel": "reference-only",
+  "schematicSymbol": "reference-only",
+  "pcbFootprint": "reference-only"
+ },
+ "validation": {
+  "status": "validated",
+  "pinMappingSource": "by-construction",
+  "checks": {
+   "requiredFields": {
+    "ok": true
+   },
+   "schemaVersion": {
+    "ok": true
+   },
+   "assetPathsPortable": {
+    "ok": true
+   },
+   "assetFilesExist": {
+    "ok": true
+   },
+   "thumbnail": {
+    "ok": true
+   },
+   "thumbnailMetadataFree": {
+    "ok": true
+   },
+   "blendSource": {
+    "ok": true
+   },
+   "pinDefinitions": {
+    "ok": true
+   },
+   "internalConnections": {
+    "ok": true
+   },
+   "electricalParameters": {
+    "ok": true
+   },
+   "materialsKnown": {
+    "ok": true
+   },
+   "glbContainer": {
+    "ok": true
+   },
+   "rootNode": {
+    "ok": true,
+    "detail": "scene roots: ['NL_ROOT__led-5mm']"
+   },
+   "noTextures": {
+    "ok": true
+   },
+   "materialsMatch": {
+    "ok": true
+   },
+   "triangleCount": {
+    "ok": true
+   },
+   "unitScaleMetres": {
+    "ok": true,
+    "detail": "largest dimension 15.600 mm"
+   },
+   "boundingBox": {
+    "ok": true
+   },
+   "anchorPositions": {
+    "ok": true
+   },
+   "interactiveAndAttachNodes": {
+    "ok": true
+   },
+   "anchorGeometry": {
+    "ok": true
+   }
+  },
+  "validatedAt": "2026-12-02T13:18:59Z",
+  "validatorVersion": "1.0.0"
+ },
+ "notes": {
+  "tr": [
+   "Mercek malzemesi NL_dyn_led_lens'tir; renk ve parlaklık 3B motor tarafından ayarlanır."
+  ]
+ },
+ "references": [
+  {
+   "title": "T-1 3/4 (5 mm) LED lamp - standard industry outline",
+   "publisher": "generic",
+   "url": null,
+   "document": null,
+   "usedFor": [
+    "dimensions",
+    "polarity"
+   ],
+   "verification": "web-crosscheck",
+   "accessed": "2026-12-02",
+   "redistributed": false
+  }
+ ],
+ "provenance": {
+  "geometry": "original-procedural",
+  "generator": "nlgen 1.0.0",
+  "template": "leaded.led",
+  "blenderVersion": "5.3.0",
+  "generatedAt": "2026-12-02T13:14:52Z",
+  "thirdPartyAssets": [],
+  "license": "unassigned - pending NOTREDA Labs licensing decision"
+ }
+}

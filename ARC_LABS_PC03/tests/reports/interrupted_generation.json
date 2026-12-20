@@ -1,0 +1,44 @@
+{
+ "test": "interrupted generation recovery",
+ "executedAt": "2026-12-02T13:23:35Z",
+ "components": [
+  "resistor-axial",
+  "led-5mm",
+  "button-tactile-6mm",
+  "ic-ne555-dip8",
+  "breadboard-mini-170"
+ ],
+ "afterInterruption": {
+  "resistor-axial": "exported",
+  "led-5mm": "exported",
+  "button-tactile-6mm": "pending",
+  "ic-ne555-dip8": "pending",
+  "breadboard-mini-170": "pending"
+ },
+ "afterResume": {
+  "resistor-axial": "validated",
+  "led-5mm": "validated",
+  "button-tactile-6mm": "validated",
+  "ic-ne555-dip8": "validated",
+  "breadboard-mini-170": "validated"
+ },
+ "secondsInterruptedRun": 17.23,
+ "secondsResumeRun": 17.3,
+ "secondsNoOpRun": 2.2,
+ "exitCodes": [
+  0,
+  0,
+  0
+ ],
+ "checks": {
+  "workerInterruptedAfterTwo": true,
+  "finishedOutputsPreserved": true,
+  "pendingHaveNoModel": true,
+  "allValidatedAfterResume": true,
+  "finishedNotRegenerated": true,
+  "onlyMissingRegenerated": true,
+  "resumeExitCodeZero": true,
+  "thirdRunIsNoOp": true
+ },
+ "passed": true
+}

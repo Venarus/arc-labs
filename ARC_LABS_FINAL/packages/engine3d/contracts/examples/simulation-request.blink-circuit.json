@@ -1,0 +1,103 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "sim_000035",
+  "projectId": "prj_000002",
+  "components": [
+    {
+      "id": "cmp_000003",
+      "definitionId": "notreda.test.breadboard-830",
+      "properties": {}
+    },
+    {
+      "id": "cmp_000005",
+      "definitionId": "notreda.test.arduino-compatible-uno",
+      "properties": {},
+      "simulationModel": "arduino-uno-compatible"
+    },
+    {
+      "id": "cmp_000007",
+      "definitionId": "notreda.test.resistor-axial",
+      "properties": {
+        "resistance": 220
+      },
+      "simulationModel": "resistor"
+    },
+    {
+      "id": "cmp_000011",
+      "definitionId": "notreda.test.led-5mm-red",
+      "properties": {
+        "color": "red",
+        "forwardVoltage": 2
+      },
+      "simulationModel": "led"
+    }
+  ],
+  "nets": [
+    {
+      "id": "net_000009",
+      "name": "NET1",
+      "pins": [
+        {
+          "componentId": "cmp_000003",
+          "pinId": "A10"
+        },
+        {
+          "componentId": "cmp_000003",
+          "pinId": "D10"
+        },
+        {
+          "componentId": "cmp_000007",
+          "pinId": "1"
+        },
+        {
+          "componentId": "cmp_000011",
+          "pinId": "A"
+        }
+      ]
+    },
+    {
+      "id": "net_000010",
+      "name": "NET2",
+      "pins": [
+        {
+          "componentId": "cmp_000003",
+          "pinId": "A14"
+        },
+        {
+          "componentId": "cmp_000003",
+          "pinId": "C14"
+        },
+        {
+          "componentId": "cmp_000005",
+          "pinId": "D13"
+        },
+        {
+          "componentId": "cmp_000007",
+          "pinId": "2"
+        }
+      ]
+    },
+    {
+      "id": "net_000013",
+      "name": "NET3",
+      "pins": [
+        {
+          "componentId": "cmp_000003",
+          "pinId": "C11"
+        },
+        {
+          "componentId": "cmp_000003",
+          "pinId": "D11"
+        },
+        {
+          "componentId": "cmp_000005",
+          "pinId": "GND1"
+        },
+        {
+          "componentId": "cmp_000011",
+          "pinId": "K"
+        }
+      ]
+    }
+  ]
+}

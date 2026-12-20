@@ -1,0 +1,414 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "ntc.pwr.l78mxx.dpak",
+ "typeNumber": 2523,
+ "category": "power",
+ "classification": {
+  "contractCategory": "integrated-circuits",
+  "group": {
+   "id": "linear-regulators",
+   "names": {
+    "tr": "Doğrusal Regülatörler",
+    "en": "Linear Regulators"
+   }
+  }
+ },
+ "names": {
+  "tr": "L78Mxx serisi pozitif sabit gerilim regülatörü (0,5 A), DPAK",
+  "en": "L78Mxx series positive fixed voltage regulator (0.5 A), DPAK"
+ },
+ "description": {
+  "tr": "L78Mxx serisi pozitif sabit gerilim regülatörü (0,5 A), DPAK. Kılıf/yapı: DPAK (TO-252) yüzey montaj güç kılıfı, 2 bacak + sekme. Başlıca değerler: Çıkış akımı (en çok) 0,5 A; Giriş gerilimi (en çok) 35 V; Çıkış gerilimi 5 V (L78M05; seri 5–24 V). Sekme (2 numaralı ped) GND'dir.",
+  "en": "L78Mxx series positive fixed voltage regulator (0.5 A), DPAK. Package: DPAK. Key values: Output current (max) 0,5 A; Input voltage (max) 35 V; Output voltage 5 V."
+ },
+ "keywords": [
+  "l78mxx",
+  "dpak",
+  "stmicroelectronics",
+  "linear regulator",
+  "doğrusal regülatörler",
+  "l78m05cdt",
+  "l78m06cdt",
+  "l78m08cdt",
+  "l78m09cdt",
+  "l78m12cdt",
+  "l78m15cdt",
+  "l78m18cdt",
+  "l78m24cdt"
+ ],
+ "referenceDesignatorPrefix": "U",
+ "variant": {
+  "package": "DPAK",
+  "manufacturer": "STMicroelectronics",
+  "partNumber": "L78Mxx"
+ },
+ "mounting": {
+  "type": "smd",
+  "breadboardCompatible": false,
+  "pinPitchMm": null,
+  "rowSpacingMm": null,
+  "placement": {
+   "hosts": [
+    "pcb"
+   ],
+   "snap": "none",
+   "rotationStepDeg": 90,
+   "straddlesCentreChannel": false,
+   "insertion": "downward-plugs",
+   "notesTr": null
+  }
+ },
+ "physical": {
+  "units": "mm",
+  "frame": "right-handed, +Y up, seating plane Y = 0",
+  "boundingBox": {
+   "min": [
+    -4.95,
+    0.0,
+    -3.3
+   ],
+   "max": [
+    4.95,
+    2.32,
+    3.3
+   ]
+  },
+  "size": {
+   "x": 9.9,
+   "y": 2.32,
+   "z": 6.6
+  },
+  "nominalBody": {
+   "length": 6.1,
+   "width": 6.6,
+   "height": 2.3
+  },
+  "dimensionSource": "nominal değerler; kaynak: JEDEC TO-252AA (DPAK)",
+  "dimensionVerification": "nominal-generic"
+ },
+ "pins": [
+  {
+   "id": "p1",
+   "number": "1",
+   "name": "INPUT",
+   "displayName": {
+    "tr": "INPUT",
+    "en": "INPUT"
+   },
+   "electricalType": "power-in",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_000_1",
+     "position": [
+      -4.4,
+      0.0,
+      -2.28
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "smd-pad",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [
+       1.174,
+       0.76
+      ],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p2",
+   "number": "2",
+   "name": "GND",
+   "displayName": {
+    "tr": "GND",
+    "en": "GND"
+   },
+   "electricalType": "ground",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_002_2",
+     "position": [
+      1.8575,
+      0.0,
+      0.0
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "smd-pad",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [
+       6.185,
+       5.3
+      ],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p3",
+   "number": "3",
+   "name": "OUTPUT",
+   "displayName": {
+    "tr": "OUTPUT",
+    "en": "OUTPUT"
+   },
+   "electricalType": "power-out",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_001_3",
+     "position": [
+      -4.4,
+      0.0,
+      2.28
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "smd-pad",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [
+       1.174,
+       0.76
+      ],
+      "lengthMm": null
+     }
+    }
+   ]
+  }
+ ],
+ "internalConnections": [],
+ "electrical": {
+  "parameters": [
+   {
+    "id": "iout_max",
+    "name": {
+     "tr": "Çıkış akımı (en çok)",
+     "en": "Output current (max)"
+    },
+    "unit": "A",
+    "unitSymbol": "A",
+    "valueType": "number",
+    "default": 0.5,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": null
+   },
+   {
+    "id": "vin_max",
+    "name": {
+     "tr": "Giriş gerilimi (en çok)",
+     "en": "Input voltage (max)"
+    },
+    "unit": "V",
+    "unitSymbol": "V",
+    "valueType": "number",
+    "default": 35.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": null
+   },
+   {
+    "id": "vout",
+    "name": {
+     "tr": "Çıkış gerilimi",
+     "en": "Output voltage"
+    },
+    "unit": "V",
+    "unitSymbol": "V",
+    "valueType": "number",
+    "default": 5.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": "L78M05; seri 5–24 V"
+   }
+  ],
+  "simulation": {
+   "modelRef": null,
+   "deviceHint": "regulator",
+   "status": "not-available"
+  }
+ },
+ "schematic": {
+  "symbolRef": null,
+  "status": "generated-block"
+ },
+ "pcb": {
+  "footprintRef": "ntc.fp.dpak.ba318e43",
+  "kicadEquivalent": null,
+  "packageName": "DPAK",
+  "footprintVerified": false,
+  "status": "available"
+ },
+ "assets": {
+  "model": "models/ntc.pwr.l78mxx.dpak.glb",
+  "thumbnail": "thumbnails/ntc.pwr.l78mxx.dpak.webp",
+  "metadata": "metadata/ntc.pwr.l78mxx.dpak.json",
+  "blendSource": ""
+ },
+ "materials": [
+  "pin_tin",
+  "epoxy_black",
+  "marking"
+ ],
+ "dynamicMaterials": [],
+ "interactiveParts": [],
+ "attachPoints": [],
+ "extensions": {
+  "source": {
+   "package": "notreda-labs-yeni-bilesenler-0.1.0-20261203",
+   "libraryVersion": "0.1.0",
+   "category": "power",
+   "subcategory": "linear_regulator",
+   "family": "L78Mxx",
+   "geometryId": "g95bb30720f00ff7b",
+   "template": "dpak",
+   "technicalVerification": "pending_review"
+  },
+  "variants": [
+   {
+    "part_number": "L78M05CDT",
+    "vout_V": 5.0
+   },
+   {
+    "part_number": "L78M06CDT",
+    "vout_V": 6.0
+   },
+   {
+    "part_number": "L78M08CDT",
+    "vout_V": 8.0
+   },
+   {
+    "part_number": "L78M09CDT",
+    "vout_V": 9.0
+   },
+   {
+    "part_number": "L78M12CDT",
+    "vout_V": 12.0
+   },
+   {
+    "part_number": "L78M15CDT",
+    "vout_V": 15.0
+   },
+   {
+    "part_number": "L78M18CDT",
+    "vout_V": 18.0
+   },
+   {
+    "part_number": "L78M24CDT",
+    "vout_V": 24.0
+   }
+  ],
+  "marking": [
+   "78M05"
+  ]
+ },
+ "modelStats": {
+  "triangles": 183,
+  "vertices": 271,
+  "meshes": 1,
+  "nodes": 4,
+  "instancedNodes": 0,
+  "materials": 3,
+  "textures": 0,
+  "glbBytes": 11072,
+  "generationSeconds": 0,
+  "exportSeconds": 0,
+  "thumbnailSeconds": 0,
+  "usesGpuInstancing": false,
+  "glbDrawCalls": 3
+ },
+ "capabilities": {
+  "visualModel": "available",
+  "physicalMetadata": "validated",
+  "electricalPins": "requires-validation",
+  "simulationModel": "not-applicable",
+  "schematicSymbol": "not-available",
+  "pcbFootprint": "available"
+ },
+ "validation": {
+  "status": "validated",
+  "pinMappingSource": "requires-validation",
+  "checks": {
+   "sourceGeometryValidation": {
+    "ok": true,
+    "detail": "automatic geometry validation of the source package"
+   },
+   "anchorPositions": {
+    "ok": true,
+    "detail": "every pin anchor of the GLB within 0.02 mm of the metadata position"
+   },
+   "glbContainer": {
+    "ok": true
+   },
+   "noTextures": {
+    "ok": true
+   }
+  },
+  "validatedAt": "2026-12-02T23:42:12Z",
+  "validatorVersion": "import_expansion 1.0.0"
+ },
+ "notes": {
+  "tr": [
+   "Teknik veriler (pin adları, anma değerleri, ölçüler) atıf yapılan belgelere dayanılarak derlenmiştir; üretici belgesiyle karşılaştırılarak doğrulanmamıştır."
+  ]
+ },
+ "references": [
+  {
+   "title": "L78M series",
+   "publisher": "STMicroelectronics",
+   "url": "https://www.st.com/resource/en/datasheet/l78m.pdf",
+   "document": null,
+   "usedFor": [
+    "pinout",
+    "ratings",
+    "package"
+   ],
+   "verification": "engineering-knowledge",
+   "accessed": "2026-12-02",
+   "redistributed": false
+  }
+ ],
+ "provenance": {
+  "geometry": "Bu proje için üretilmiş özgün parametrik model (şablon: dpak)",
+  "data": "Belirtilen üretici belgeleri ve standartlardan yapay zekâ destekli derleme",
+  "authoring": "ai_assisted",
+  "generator": "notreda_gen",
+  "sourcePackage": "notreda-labs-yeni-bilesenler-0.1.0-20261203",
+  "license": {
+   "model_3d": "Özgün geometri; üçüncü taraf CAD verisi kullanılmamıştır. Hak sahibi: proje sahibi.",
+   "metadata": "Olgusal teknik veriler; atıf yapılan belgeler yayıncılarına aittir.",
+   "generator": "GPL-3.0-or-later (Blender bpy betikleri)",
+   "trademarks": "Üretici adları ve parça numaraları yalnızca tanımlama amacıyla kullanılır."
+  },
+  "thirdPartyAssets": []
+ }
+}

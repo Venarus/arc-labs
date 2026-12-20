@@ -1,0 +1,168 @@
+{
+  "generator": "scripts/e2e-core-app.mjs",
+  "finishedAt": "2026-12-02T14:08:08.241Z",
+  "durationMs": 18230,
+  "total": 15,
+  "passed": 15,
+  "failed": 0,
+  "notRun": 0,
+  "filter": null,
+  "core": {
+    "name": "@notreda/core",
+    "version": "0.1.0",
+    "build": "dist-e2e (the build with the test hook of the core)",
+    "builtAt": "2026-12-02T14:07:48.884Z"
+  },
+  "engine": {
+    "name": "@notreda/engine3d",
+    "installedVersion": "0.2.0",
+    "packageVersion": "0.2.0",
+    "installedAs": "file:../notreda-engine3d-0.2.0.tgz",
+    "installedAt": "2026-12-02T14:06:34.023Z"
+  },
+  "environment": {
+    "electron": "45.6.0",
+    "chromium": "156.0.8078.114",
+    "node": "24.23.0",
+    "packaged": false,
+    "os": "Windows_NT 10.0.19045 x64",
+    "cpu": "12th Gen Intel(R) Core(TM) i5-12400",
+    "window": {
+      "width": 1440,
+      "height": 900
+    },
+    "contentSecurityPolicy": "default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' blob: data:; worker-src 'self' blob:; media-src 'self' blob:; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
+  },
+  "screenshots": [
+    "docs/screenshots/cekirdek-uygulama-01-modul-yoneticisi.png",
+    "docs/screenshots/cekirdek-uygulama-02-devre.png",
+    "docs/screenshots/cekirdek-uygulama-03-yeniden-acilan-proje.png",
+    "docs/screenshots/cekirdek-uygulama-04-ornek-proje.png"
+  ],
+  "consoleErrors": [],
+  "tests": [
+    {
+      "name": "01 Modüller: uygulama açılışında 3D motoru ve geçici test kütüphanesi etkinleşir",
+      "status": "passed",
+      "durationMs": 192,
+      "detail": {
+        "engine": "0.2.0, etkinleştirme 2 ms",
+        "library": "9 tanım, 0 reddedilen"
+      }
+    },
+    {
+      "name": "02 Yeni proje: 3D çalışma alanı motorla açılır (WebGL 2), yedek ızgara kalkar, durum çubuğu \"Modüller 2/4\"",
+      "status": "passed",
+      "durationMs": 953,
+      "detail": {
+        "canvas": "872 x 771",
+        "webgl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)"
+      }
+    },
+    {
+      "name": "03 Modül Yöneticisi: çekirdeğin penceresi motoru \"Etkin\" ve sürümüyle listeler",
+      "status": "passed",
+      "durationMs": 1273,
+      "detail": {
+        "statuses": [
+          "Etkin",
+          "Etkin",
+          "Yüklü değil",
+          "Yüklü değil"
+        ]
+      }
+    },
+    {
+      "name": "04 Kütüphaneden yerleştirme: çekirdeğin kütüphane paneli yerleştirmeyi motora devreder; breadboard tezgâha konur",
+      "status": "passed",
+      "durationMs": 825
+    },
+    {
+      "name": "05 Kart, direnç ve LED: deliklere oturan bacaklar çekirdekte temas bağlantısı ve ağ olur",
+      "status": "passed",
+      "durationMs": 1210,
+      "detail": {
+        "seats": [
+          "D1.A>BB1.D10",
+          "D1.K>BB1.D11",
+          "R1.1>BB1.A10",
+          "R1.2>BB1.A14"
+        ]
+      }
+    },
+    {
+      "name": "06 Kablo aracı: çekirdeğin araç düğmesiyle iki bağlantı noktası arasına jumper çekilir",
+      "status": "passed",
+      "durationMs": 1456
+    },
+    {
+      "name": "07 Seçim: 3D'de tıklanan parça çekirdeğin özellik panelinde; proje ağacında seçilen parça 3D'de seçilir",
+      "status": "passed",
+      "durationMs": 306
+    },
+    {
+      "name": "08 Geri al / yinele: 3D görünümde Ctrl+Z tam bir adım geri alır; çekirdeğin düğmeleri aynı geçmişi kullanır",
+      "status": "passed",
+      "durationMs": 324
+    },
+    {
+      "name": "09 Sil: 3D görünümde Delete seçili parçayı tek adımda siler; çekirdeğin genel kısayolu ikinci kez çalışmaz",
+      "status": "passed",
+      "durationMs": 279
+    },
+    {
+      "name": "10 Görünüm, yakınlaştırma ve ızgara: çekirdeğin düğmeleri motorun kamerasını ve ızgarasını yönetir",
+      "status": "passed",
+      "durationMs": 2093
+    },
+    {
+      "name": "11 Durum çubuğu: kare hızı yalnızca motor çizerken görünür, dururken sayı uydurulmaz",
+      "status": "passed",
+      "durationMs": 4601,
+      "detail": {
+        "whileOrbiting": "FPS 25",
+        "atRest": "gösterilmiyor"
+      }
+    },
+    {
+      "name": "12 Çalışma alanı değişimi: Şematik sekmesinde görünüm bırakılır; dönünce sahne ve kamera geri gelir",
+      "status": "passed",
+      "durationMs": 744
+    },
+    {
+      "name": "13 Kaydet, kapat, yeniden aç: çekirdeğin dosyasından aynı sahne; çekirdeğin doğrulayıcısı hata bulmaz",
+      "status": "passed",
+      "durationMs": 1385,
+      "detail": {
+        "bytes": 249643,
+        "components": 4,
+        "wires": 10,
+        "nets": 7
+      }
+    },
+    {
+      "name": "14 Çekirdeğin örnek projesi (motor uzantısı ve modeli olmayan tanımlar): parçalar kutu olarak çizilir, hata olmaz",
+      "status": "passed",
+      "durationMs": 1296,
+      "detail": {
+        "components": [
+          "V1",
+          "R1",
+          "D1"
+        ],
+        "wiresOfTheCore": 3,
+        "drawnWires": 3,
+        "triangles": 650
+      }
+    },
+    {
+      "name": "15 Sayfa temiz: konsol hatası yok, modül hatası (fault) yok, hata tanılaması yok",
+      "status": "passed",
+      "durationMs": 14,
+      "detail": {
+        "warnings": [],
+        "engineMessages": 0
+      }
+    }
+  ]
+}

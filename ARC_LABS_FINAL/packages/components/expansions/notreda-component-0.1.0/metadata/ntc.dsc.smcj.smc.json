@@ -1,0 +1,369 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "ntc.dsc.smcj.smc",
+ "typeNumber": 2151,
+ "category": "discrete",
+ "classification": {
+  "contractCategory": "diodes",
+  "group": {
+   "id": "tvs-diodes",
+   "names": {
+    "tr": "TVS Diyotlar",
+    "en": "TVS Diodes"
+   }
+  }
+ },
+ "names": {
+  "tr": "SMCJ serisi geçici gerilim bastırıcı (TVS) diyot, 1500 W",
+  "en": "SMCJ series transient voltage suppressor (TVS) diode, 1500 W"
+ },
+ "description": {
+  "tr": "SMCJ serisi geçici gerilim bastırıcı (TVS) diyot, 1500 W. Kılıf/yapı: SMC yüzey montaj diyot kılıfı, katot bantlı. Başlıca değerler: Darbe gücü 1500 W (10/1000 µs darbe); Seri gerilim aralığı 170 V (seri 5,0–170 V). Tam gerilim listesi için üretici veri sayfasına bakın.",
+  "en": "SMCJ series transient voltage suppressor (TVS) diode, 1500 W. Package: SMC. Key values: Peak pulse power 1500 W; Series voltage range 170 V."
+ },
+ "keywords": [
+  "smcj",
+  "smc",
+  "tvs",
+  "tvs diyotlar",
+  "smcj5.0a",
+  "smcj12a",
+  "smcj24a",
+  "smcj58a",
+  "smcj170a"
+ ],
+ "referenceDesignatorPrefix": "D",
+ "variant": {
+  "package": "SMC",
+  "partNumber": "SMCJ"
+ },
+ "mounting": {
+  "type": "smd",
+  "breadboardCompatible": false,
+  "pinPitchMm": null,
+  "rowSpacingMm": null,
+  "placement": {
+   "hosts": [
+    "pcb"
+   ],
+   "snap": "none",
+   "rotationStepDeg": 90,
+   "straddlesCentreChannel": false,
+   "insertion": "downward-plugs",
+   "notesTr": null
+  }
+ },
+ "physical": {
+  "units": "mm",
+  "frame": "right-handed, +Y up, seating plane Y = 0",
+  "boundingBox": {
+   "min": [
+    -3.96,
+    0.0,
+    -2.95
+   ],
+   "max": [
+    3.96,
+    2.37,
+    2.95
+   ]
+  },
+  "size": {
+   "x": 7.92,
+   "y": 2.37,
+   "z": 5.9
+  },
+  "nominalBody": {
+   "length": 6.9,
+   "width": 5.9,
+   "height": 2.3
+  },
+  "dimensionSource": "nominal değerler; kaynak: JEDEC DO-214AB (SMC)",
+  "dimensionVerification": "nominal-generic"
+ },
+ "pins": [
+  {
+   "id": "p1",
+   "number": "1",
+   "name": "K",
+   "displayName": {
+    "tr": "K",
+    "en": "K"
+   },
+   "electricalType": "passive",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_000_1",
+     "position": [
+      -3.1,
+      0.0,
+      0.0
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "smd-pad",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [
+       3.0,
+       1.71
+      ],
+      "lengthMm": null
+     }
+    }
+   ],
+   "noteTr": "Katot (tek yönlü tiplerde bantlı uç)",
+   "polarity": "cathode"
+  },
+  {
+   "id": "p2",
+   "number": "2",
+   "name": "A",
+   "displayName": {
+    "tr": "A",
+    "en": "A"
+   },
+   "electricalType": "passive",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_001_2",
+     "position": [
+      3.1,
+      0.0,
+      0.0
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "smd-pad",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [
+       3.0,
+       1.71
+      ],
+      "lengthMm": null
+     }
+    }
+   ],
+   "noteTr": "Anot",
+   "polarity": "anode"
+  }
+ ],
+ "internalConnections": [],
+ "electrical": {
+  "parameters": [
+   {
+    "id": "p_pulse",
+    "name": {
+     "tr": "Darbe gücü",
+     "en": "Peak pulse power"
+    },
+    "unit": "W",
+    "unitSymbol": "W",
+    "valueType": "number",
+    "default": 1500.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": "10/1000 µs darbe"
+   },
+   {
+    "id": "v_range_series",
+    "name": {
+     "tr": "Seri gerilim aralığı",
+     "en": "Series voltage range"
+    },
+    "unit": "V",
+    "unitSymbol": "V",
+    "valueType": "number",
+    "default": 170.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": "seri 5,0–170 V"
+   }
+  ],
+  "simulation": {
+   "modelRef": null,
+   "deviceHint": "tvs",
+   "status": "not-available"
+  }
+ },
+ "schematic": {
+  "symbolRef": "diode_zener",
+  "status": "available"
+ },
+ "pcb": {
+  "footprintRef": "ntc.fp.smc.5e7fcf16",
+  "kicadEquivalent": null,
+  "packageName": "SMC",
+  "footprintVerified": false,
+  "status": "available"
+ },
+ "assets": {
+  "model": "models/ntc.dsc.smcj.smc.glb",
+  "thumbnail": "thumbnails/ntc.dsc.smcj.smc.webp",
+  "metadata": "metadata/ntc.dsc.smcj.smc.json",
+  "blendSource": ""
+ },
+ "materials": [
+  "epoxy_black",
+  "pin_tin",
+  "marking"
+ ],
+ "dynamicMaterials": [],
+ "interactiveParts": [],
+ "attachPoints": [],
+ "extensions": {
+  "source": {
+   "package": "notreda-labs-yeni-bilesenler-0.1.0-20261203",
+   "libraryVersion": "0.1.0",
+   "category": "discrete",
+   "subcategory": "tvs",
+   "family": "SMCJ",
+   "geometryId": "gce949e9b8f2785b8",
+   "template": "molded2",
+   "technicalVerification": "pending_review"
+  },
+  "variants": [
+   {
+    "part_number": "SMCJ5.0A",
+    "note_tr": "tek yönlü; çift yönlü için CA soneki"
+   },
+   {
+    "part_number": "SMCJ12A",
+    "note_tr": "tek yönlü; çift yönlü için CA soneki"
+   },
+   {
+    "part_number": "SMCJ24A",
+    "note_tr": "tek yönlü; çift yönlü için CA soneki"
+   },
+   {
+    "part_number": "SMCJ58A",
+    "note_tr": "tek yönlü; çift yönlü için CA soneki"
+   },
+   {
+    "part_number": "SMCJ170A",
+    "note_tr": "tek yönlü; çift yönlü için CA soneki"
+   }
+  ],
+  "polarity": {
+   "polarized": true,
+   "cathode_pin": "1",
+   "anode_pin": "2",
+   "marking": "Bant katot ucunu gösterir"
+  },
+  "marking": [
+   "SMCJ12A"
+  ]
+ },
+ "modelStats": {
+  "triangles": 158,
+  "vertices": 240,
+  "meshes": 1,
+  "nodes": 3,
+  "instancedNodes": 0,
+  "materials": 3,
+  "textures": 0,
+  "glbBytes": 9920,
+  "generationSeconds": 0,
+  "exportSeconds": 0,
+  "thumbnailSeconds": 0,
+  "usesGpuInstancing": false,
+  "glbDrawCalls": 3
+ },
+ "capabilities": {
+  "visualModel": "available",
+  "physicalMetadata": "validated",
+  "electricalPins": "requires-validation",
+  "simulationModel": "not-applicable",
+  "schematicSymbol": "available",
+  "pcbFootprint": "available"
+ },
+ "validation": {
+  "status": "validated",
+  "pinMappingSource": "requires-validation",
+  "checks": {
+   "sourceGeometryValidation": {
+    "ok": true,
+    "detail": "automatic geometry validation of the source package"
+   },
+   "anchorPositions": {
+    "ok": true,
+    "detail": "every pin anchor of the GLB within 0.02 mm of the metadata position"
+   },
+   "glbContainer": {
+    "ok": true
+   },
+   "noTextures": {
+    "ok": true
+   }
+  },
+  "validatedAt": "2026-12-02T23:44:23Z",
+  "validatorVersion": "import_expansion 1.0.0"
+ },
+ "notes": {
+  "tr": [
+   "Bant katot ucunu gösterir",
+   "Teknik veriler (pin adları, anma değerleri, ölçüler) atıf yapılan belgelere dayanılarak derlenmiştir; üretici belgesiyle karşılaştırılarak doğrulanmamıştır."
+  ]
+ },
+ "references": [
+  {
+   "title": "SMCJ series data sheet",
+   "publisher": "Littelfuse",
+   "url": null,
+   "document": null,
+   "usedFor": [
+    "pinout",
+    "ratings",
+    "package"
+   ],
+   "verification": "engineering-knowledge",
+   "accessed": "",
+   "redistributed": false
+  },
+  {
+   "title": "SMCJ series TransZorb",
+   "publisher": "Vishay",
+   "url": null,
+   "document": null,
+   "usedFor": [
+    "pinout",
+    "ratings",
+    "package"
+   ],
+   "verification": "engineering-knowledge",
+   "accessed": "",
+   "redistributed": false
+  }
+ ],
+ "provenance": {
+  "geometry": "Bu proje için üretilmiş özgün parametrik model (şablon: molded2)",
+  "data": "Belirtilen üretici belgeleri ve standartlardan yapay zekâ destekli derleme",
+  "authoring": "ai_assisted",
+  "generator": "notreda_gen",
+  "sourcePackage": "notreda-labs-yeni-bilesenler-0.1.0-20261203",
+  "license": {
+   "model_3d": "Özgün geometri; üçüncü taraf CAD verisi kullanılmamıştır. Hak sahibi: proje sahibi.",
+   "metadata": "Olgusal teknik veriler; atıf yapılan belgeler yayıncılarına aittir.",
+   "generator": "GPL-3.0-or-later (Blender bpy betikleri)",
+   "trademarks": "Üretici adları ve parça numaraları yalnızca tanımlama amacıyla kullanılır."
+  },
+  "thirdPartyAssets": []
+ }
+}

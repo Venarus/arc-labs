@@ -1,0 +1,423 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "ntc.dmr.sg92r",
+ "typeNumber": 1752,
+ "category": "display-motor-relay",
+ "classification": {
+  "contractCategory": "motors",
+  "group": {
+   "id": "servo-motors",
+   "names": {
+    "tr": "Servo Motorlar",
+    "en": "Servo Motors"
+   }
+  }
+ },
+ "names": {
+  "tr": "SG92R RC servo motor",
+  "en": "SG92R RC servo motor"
+ },
+ "description": {
+  "tr": "SG92R RC servo motor. Kılıf/yapı: RC servo gövdesi, 3 telli kablo ve 2,54 mm dişi fiş. Başlıca değerler: Besleme gerilimi (en az) 4,8 V; Besleme gerilimi (en çok) 6 V; Kilitleme torku 2,5 kg·cm (4,8–5 V); Hız (60° için) 0,1 s (60° için); Dönüş açısı 180 ° (yaklaşık). Kablo renkleri: turuncu/sarı sinyal, kırmızı besleme, kahverengi/siyah GND.",
+  "en": "SG92R RC servo motor. Package: RC servo 23x12.2x22.5 mm. Key values: Supply voltage (min) 4,8 V; Supply voltage (max) 6 V; Stall torque 2,5 kg·cm; Speed (per 60°) 0,1 s; Rotation range 180 °."
+ },
+ "keywords": [
+  "sg92r",
+  "rc servo 23x12.2x22.5 mm",
+  "tower pro",
+  "servo",
+  "servo motorlar"
+ ],
+ "referenceDesignatorPrefix": "M",
+ "variant": {
+  "package": "RC servo 23x12.2x22.5 mm",
+  "manufacturer": "Tower Pro",
+  "partNumber": "SG92R"
+ },
+ "mounting": {
+  "type": "free",
+  "breadboardCompatible": false,
+  "pinPitchMm": null,
+  "rowSpacingMm": null,
+  "placement": {
+   "hosts": [
+    "bench"
+   ],
+   "snap": "none",
+   "rotationStepDeg": 90,
+   "straddlesCentreChannel": false,
+   "insertion": "downward-plugs",
+   "notesTr": null
+  }
+ },
+ "physical": {
+  "units": "mm",
+  "frame": "right-handed, +Y up, seating plane Y = 0",
+  "boundingBox": {
+   "min": [
+    -16.1,
+    0.0,
+    -6.1
+   ],
+   "max": [
+    55.54,
+    29.72,
+    6.12
+   ]
+  },
+  "size": {
+   "x": 71.64,
+   "y": 29.72,
+   "z": 12.22
+  },
+  "nominalBody": {
+   "length": 23.0,
+   "width": 12.2,
+   "height": 22.5
+  },
+  "dimensionSource": "nominal değerler; kaynak: üretici belgesi",
+  "dimensionVerification": "nominal-generic"
+ },
+ "pins": [
+  {
+   "id": "p1",
+   "number": "1",
+   "name": "PWM",
+   "displayName": {
+    "tr": "PWM",
+    "en": "PWM"
+   },
+   "electricalType": "input",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_000_1",
+     "position": [
+      55.54,
+      4.0,
+      -2.54
+     ],
+     "direction": [
+      1.0,
+      0.0,
+      0.0
+     ],
+     "connector": "header-socket-2.54",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p2",
+   "number": "2",
+   "name": "VCC",
+   "displayName": {
+    "tr": "VCC",
+    "en": "VCC"
+   },
+   "electricalType": "power-in",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_001_2",
+     "position": [
+      55.54,
+      4.0,
+      0.0
+     ],
+     "direction": [
+      1.0,
+      0.0,
+      0.0
+     ],
+     "connector": "header-socket-2.54",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p3",
+   "number": "3",
+   "name": "GND",
+   "displayName": {
+    "tr": "GND",
+    "en": "GND"
+   },
+   "electricalType": "ground",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_002_3",
+     "position": [
+      55.54,
+      4.0,
+      2.54
+     ],
+     "direction": [
+      1.0,
+      0.0,
+      0.0
+     ],
+     "connector": "header-socket-2.54",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [],
+      "lengthMm": null
+     }
+    }
+   ]
+  }
+ ],
+ "internalConnections": [],
+ "electrical": {
+  "parameters": [
+   {
+    "id": "vcc_min",
+    "name": {
+     "tr": "Besleme gerilimi (en az)",
+     "en": "Supply voltage (min)"
+    },
+    "unit": "V",
+    "unitSymbol": "V",
+    "valueType": "number",
+    "default": 4.8,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "rating",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": null
+   },
+   {
+    "id": "vcc_max",
+    "name": {
+     "tr": "Besleme gerilimi (en çok)",
+     "en": "Supply voltage (max)"
+    },
+    "unit": "V",
+    "unitSymbol": "V",
+    "valueType": "number",
+    "default": 6.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "rating",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": null
+   },
+   {
+    "id": "stall_torque",
+    "name": {
+     "tr": "Kilitleme torku",
+     "en": "Stall torque"
+    },
+    "unit": "N·m",
+    "unitSymbol": "N·m",
+    "valueType": "number",
+    "default": 0.24516625,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": "4,8–5 V"
+   },
+   {
+    "id": "servo_speed",
+    "name": {
+     "tr": "Hız (60° için)",
+     "en": "Speed (per 60°)"
+    },
+    "unit": "s",
+    "unitSymbol": "s",
+    "valueType": "number",
+    "default": 0.1,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": "60° için"
+   },
+   {
+    "id": "rotation",
+    "name": {
+     "tr": "Dönüş açısı",
+     "en": "Rotation range"
+    },
+    "unit": "deg",
+    "unitSymbol": "°",
+    "valueType": "number",
+    "default": 180.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": "yaklaşık"
+   },
+   {
+    "id": "mass",
+    "name": {
+     "tr": "Kütle",
+     "en": "Mass"
+    },
+    "unit": "kg",
+    "unitSymbol": "kg",
+    "valueType": "number",
+    "default": 0.009,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": null
+   }
+  ],
+  "simulation": {
+   "modelRef": null,
+   "deviceHint": null,
+   "status": "not-available"
+  }
+ },
+ "schematic": {
+  "symbolRef": null,
+  "status": "generated-block"
+ },
+ "pcb": {
+  "footprintRef": "pinheader_1x03",
+  "kicadEquivalent": null,
+  "packageName": "RC servo 23x12.2x22.5 mm",
+  "footprintVerified": false,
+  "status": "available"
+ },
+ "assets": {
+  "model": "models/ntc.dmr.sg92r.glb",
+  "thumbnail": "thumbnails/ntc.dmr.sg92r.webp",
+  "metadata": "metadata/ntc.dmr.sg92r.json",
+  "blendSource": ""
+ },
+ "materials": [
+  "plastic_lightblue",
+  "hole_dark",
+  "plastic_white",
+  "wire_orange",
+  "wire_red",
+  "wire_brown",
+  "plastic_black",
+  "pin_gold",
+  "marking"
+ ],
+ "dynamicMaterials": [],
+ "interactiveParts": [],
+ "attachPoints": [],
+ "extensions": {
+  "source": {
+   "package": "notreda-labs-yeni-bilesenler-0.1.0-20261203",
+   "libraryVersion": "0.1.0",
+   "category": "display_motor_relay",
+   "subcategory": "servo",
+   "family": "SG92R",
+   "geometryId": "g3c7473fcc08a0993",
+   "template": "servo",
+   "technicalVerification": "pending_review"
+  },
+  "marking": [
+   "SG92R"
+  ]
+ },
+ "modelStats": {
+  "triangles": 414,
+  "vertices": 498,
+  "meshes": 1,
+  "nodes": 4,
+  "instancedNodes": 0,
+  "materials": 9,
+  "textures": 0,
+  "glbBytes": 22172,
+  "generationSeconds": 0,
+  "exportSeconds": 0,
+  "thumbnailSeconds": 0,
+  "usesGpuInstancing": false,
+  "glbDrawCalls": 9
+ },
+ "capabilities": {
+  "visualModel": "available",
+  "physicalMetadata": "validated",
+  "electricalPins": "requires-validation",
+  "simulationModel": "not-applicable",
+  "schematicSymbol": "not-available",
+  "pcbFootprint": "available"
+ },
+ "validation": {
+  "status": "validated",
+  "pinMappingSource": "requires-validation",
+  "checks": {
+   "sourceGeometryValidation": {
+    "ok": true,
+    "detail": "automatic geometry validation of the source package"
+   },
+   "anchorPositions": {
+    "ok": true,
+    "detail": "every pin anchor of the GLB within 0.02 mm of the metadata position"
+   },
+   "glbContainer": {
+    "ok": true
+   },
+   "noTextures": {
+    "ok": true
+   }
+  },
+  "validatedAt": "2026-12-02T23:39:07Z",
+  "validatorVersion": "import_expansion 1.0.0"
+ },
+ "notes": {
+  "tr": [
+   "Teknik veriler (pin adları, anma değerleri, ölçüler) atıf yapılan belgelere dayanılarak derlenmiştir; üretici belgesiyle karşılaştırılarak doğrulanmamıştır."
+  ]
+ },
+ "references": [
+  {
+   "title": "SG92R data sheet",
+   "publisher": "Tower Pro",
+   "url": null,
+   "document": null,
+   "usedFor": [
+    "pinout",
+    "ratings",
+    "package"
+   ],
+   "verification": "engineering-knowledge",
+   "accessed": "",
+   "redistributed": false
+  }
+ ],
+ "provenance": {
+  "geometry": "Bu proje için üretilmiş özgün parametrik model (şablon: servo)",
+  "data": "Belirtilen üretici belgeleri ve standartlardan yapay zekâ destekli derleme",
+  "authoring": "ai_assisted",
+  "generator": "notreda_gen",
+  "sourcePackage": "notreda-labs-yeni-bilesenler-0.1.0-20261203",
+  "license": {
+   "model_3d": "Özgün geometri; üçüncü taraf CAD verisi kullanılmamıştır. Hak sahibi: proje sahibi.",
+   "metadata": "Olgusal teknik veriler; atıf yapılan belgeler yayıncılarına aittir.",
+   "generator": "GPL-3.0-or-later (Blender bpy betikleri)",
+   "trademarks": "Üretici adları ve parça numaraları yalnızca tanımlama amacıyla kullanılır."
+  },
+  "thirdPartyAssets": []
+ }
+}

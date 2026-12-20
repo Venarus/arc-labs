@@ -1,0 +1,1106 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "ntc.mcu.esp-12f",
+ "typeNumber": 2269,
+ "category": "mcu-board",
+ "classification": {
+  "contractCategory": "microcontrollers",
+  "group": {
+   "id": "wireless-mcu-modules",
+   "names": {
+    "tr": "Kablosuz Mikrodenetleyici Modülleri",
+    "en": "Wireless MCU Modules"
+   }
+  }
+ },
+ "names": {
+  "tr": "ESP-12F Wi-Fi modülü (ESP8266EX)",
+  "en": "ESP-12F Wi-Fi module (ESP8266EX)"
+ },
+ "description": {
+  "tr": "ESP-12F Wi-Fi modülü (ESP8266EX). Kılıf/yapı: Baskılı devre kartı, 16 × 24 mm. Başlıca değerler: Besleme gerilimi (en az) 3 V (modül beslemesi); Besleme gerilimi (en çok) 3,6 V (modül beslemesi); Flash bellek 4 MB; Saat frekansı (en çok) 80 MHz; Wi-Fi frekans bandı 2,4 GHz (802.11 b/g/n). Kart üzerindeki eleman yerleşimi temsilidir; kart ölçüleri ile bağlantı uçlarının konumu ve etiketleri esas alınmıştır. G/Ç uçları 3,3 V düzeyindedir; 5 V uygulanmamalıdır.",
+  "en": "ESP-12F Wi-Fi module (ESP8266EX). Package: PCB 16x24 mm. Key values: Supply voltage (min) 3 V; Supply voltage (max) 3,6 V; Flash memory 4 MB; Clock frequency (max) 80 MHz; Wi-Fi frequency band 2,4 GHz."
+ },
+ "keywords": [
+  "esp-12f",
+  "pcb 16x24 mm",
+  "ai-thinker",
+  "wireless module",
+  "kablosuz mikrodenetleyici modülleri"
+ ],
+ "referenceDesignatorPrefix": "U",
+ "variant": {
+  "package": "PCB 16x24 mm",
+  "manufacturer": "Ai-Thinker",
+  "partNumber": "ESP-12F"
+ },
+ "mounting": {
+  "type": "smd",
+  "breadboardCompatible": false,
+  "pinPitchMm": null,
+  "rowSpacingMm": null,
+  "placement": {
+   "hosts": [
+    "pcb"
+   ],
+   "snap": "none",
+   "rotationStepDeg": 90,
+   "straddlesCentreChannel": false,
+   "insertion": "downward-plugs",
+   "notesTr": null
+  }
+ },
+ "physical": {
+  "units": "mm",
+  "frame": "right-handed, +Y up, seating plane Y = 0",
+  "boundingBox": {
+   "min": [
+    -8.0,
+    -0.01,
+    -12.0
+   ],
+   "max": [
+    8.0,
+    3.0,
+    12.0
+   ]
+  },
+  "size": {
+   "x": 16.0,
+   "y": 3.01,
+   "z": 24.0
+  },
+  "nominalBody": {
+   "length": 16.0,
+   "width": 24.0,
+   "height": 0.8
+  },
+  "dimensionSource": "nominal değerler; kaynak: üretici belgesi",
+  "dimensionVerification": "nominal-generic"
+ },
+ "pins": [
+  {
+   "id": "p1",
+   "number": "1",
+   "name": "RST",
+   "displayName": {
+    "tr": "RST",
+    "en": "RST"
+   },
+   "electricalType": "input",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_000_1",
+     "position": [
+      -7.4,
+      0.81,
+      -3.5
+     ],
+     "direction": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "connector": "castellated-pad",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [
+       1.2,
+       1.2
+      ],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p2",
+   "number": "2",
+   "name": "ADC",
+   "displayName": {
+    "tr": "ADC",
+    "en": "ADC"
+   },
+   "electricalType": "analog-in",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_001_2",
+     "position": [
+      -7.4,
+      0.81,
+      -1.5
+     ],
+     "direction": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "connector": "castellated-pad",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [
+       1.2,
+       1.2
+      ],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p3",
+   "number": "3",
+   "name": "EN",
+   "displayName": {
+    "tr": "EN",
+    "en": "EN"
+   },
+   "electricalType": "input",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_002_3",
+     "position": [
+      -7.4,
+      0.81,
+      0.5
+     ],
+     "direction": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "connector": "castellated-pad",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [
+       1.2,
+       1.2
+      ],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p4",
+   "number": "4",
+   "name": "IO16",
+   "displayName": {
+    "tr": "IO16",
+    "en": "IO16"
+   },
+   "electricalType": "bidirectional",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_003_4",
+     "position": [
+      -7.4,
+      0.81,
+      2.5
+     ],
+     "direction": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "connector": "castellated-pad",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [
+       1.2,
+       1.2
+      ],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p5",
+   "number": "5",
+   "name": "IO14",
+   "displayName": {
+    "tr": "IO14",
+    "en": "IO14"
+   },
+   "electricalType": "bidirectional",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_004_5",
+     "position": [
+      -7.4,
+      0.81,
+      4.5
+     ],
+     "direction": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "connector": "castellated-pad",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [
+       1.2,
+       1.2
+      ],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p6",
+   "number": "6",
+   "name": "IO12",
+   "displayName": {
+    "tr": "IO12",
+    "en": "IO12"
+   },
+   "electricalType": "bidirectional",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_005_6",
+     "position": [
+      -7.4,
+      0.81,
+      6.5
+     ],
+     "direction": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "connector": "castellated-pad",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [
+       1.2,
+       1.2
+      ],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p7",
+   "number": "7",
+   "name": "IO13",
+   "displayName": {
+    "tr": "IO13",
+    "en": "IO13"
+   },
+   "electricalType": "bidirectional",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_006_7",
+     "position": [
+      -7.4,
+      0.81,
+      8.5
+     ],
+     "direction": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "connector": "castellated-pad",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [
+       1.2,
+       1.2
+      ],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p8",
+   "number": "8",
+   "name": "VCC",
+   "displayName": {
+    "tr": "VCC",
+    "en": "VCC"
+   },
+   "electricalType": "power-in",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_007_8",
+     "position": [
+      -7.4,
+      0.81,
+      10.5
+     ],
+     "direction": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "connector": "castellated-pad",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [
+       1.2,
+       1.2
+      ],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p9",
+   "number": "9",
+   "name": "CS0",
+   "displayName": {
+    "tr": "CS0",
+    "en": "CS0"
+   },
+   "electricalType": "bidirectional",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_008_9",
+     "position": [
+      -5.0,
+      0.81,
+      11.4
+     ],
+     "direction": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "connector": "castellated-pad",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [
+       1.2,
+       1.2
+      ],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p10",
+   "number": "10",
+   "name": "MISO",
+   "displayName": {
+    "tr": "MISO",
+    "en": "MISO"
+   },
+   "electricalType": "bidirectional",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_009_10",
+     "position": [
+      -3.0,
+      0.81,
+      11.4
+     ],
+     "direction": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "connector": "castellated-pad",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [
+       1.2,
+       1.2
+      ],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p11",
+   "number": "11",
+   "name": "IO9",
+   "displayName": {
+    "tr": "IO9",
+    "en": "IO9"
+   },
+   "electricalType": "bidirectional",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_010_11",
+     "position": [
+      -1.0,
+      0.81,
+      11.4
+     ],
+     "direction": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "connector": "castellated-pad",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [
+       1.2,
+       1.2
+      ],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p12",
+   "number": "12",
+   "name": "IO10",
+   "displayName": {
+    "tr": "IO10",
+    "en": "IO10"
+   },
+   "electricalType": "bidirectional",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_011_12",
+     "position": [
+      1.0,
+      0.81,
+      11.4
+     ],
+     "direction": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "connector": "castellated-pad",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [
+       1.2,
+       1.2
+      ],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p13",
+   "number": "13",
+   "name": "MOSI",
+   "displayName": {
+    "tr": "MOSI",
+    "en": "MOSI"
+   },
+   "electricalType": "bidirectional",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_012_13",
+     "position": [
+      3.0,
+      0.81,
+      11.4
+     ],
+     "direction": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "connector": "castellated-pad",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [
+       1.2,
+       1.2
+      ],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p14",
+   "number": "14",
+   "name": "SCLK",
+   "displayName": {
+    "tr": "SCLK",
+    "en": "SCLK"
+   },
+   "electricalType": "bidirectional",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_013_14",
+     "position": [
+      5.0,
+      0.81,
+      11.4
+     ],
+     "direction": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "connector": "castellated-pad",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [
+       1.2,
+       1.2
+      ],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p15",
+   "number": "15",
+   "name": "GND",
+   "displayName": {
+    "tr": "GND",
+    "en": "GND"
+   },
+   "electricalType": "ground",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_014_15",
+     "position": [
+      7.4,
+      0.81,
+      10.5
+     ],
+     "direction": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "connector": "castellated-pad",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [
+       1.2,
+       1.2
+      ],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p16",
+   "number": "16",
+   "name": "IO15",
+   "displayName": {
+    "tr": "IO15",
+    "en": "IO15"
+   },
+   "electricalType": "bidirectional",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_015_16",
+     "position": [
+      7.4,
+      0.81,
+      8.5
+     ],
+     "direction": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "connector": "castellated-pad",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [
+       1.2,
+       1.2
+      ],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p17",
+   "number": "17",
+   "name": "IO2",
+   "displayName": {
+    "tr": "IO2",
+    "en": "IO2"
+   },
+   "electricalType": "bidirectional",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_016_17",
+     "position": [
+      7.4,
+      0.81,
+      6.5
+     ],
+     "direction": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "connector": "castellated-pad",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [
+       1.2,
+       1.2
+      ],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p18",
+   "number": "18",
+   "name": "IO0",
+   "displayName": {
+    "tr": "IO0",
+    "en": "IO0"
+   },
+   "electricalType": "bidirectional",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_017_18",
+     "position": [
+      7.4,
+      0.81,
+      4.5
+     ],
+     "direction": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "connector": "castellated-pad",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [
+       1.2,
+       1.2
+      ],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p19",
+   "number": "19",
+   "name": "IO4",
+   "displayName": {
+    "tr": "IO4",
+    "en": "IO4"
+   },
+   "electricalType": "bidirectional",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_018_19",
+     "position": [
+      7.4,
+      0.81,
+      2.5
+     ],
+     "direction": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "connector": "castellated-pad",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [
+       1.2,
+       1.2
+      ],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p20",
+   "number": "20",
+   "name": "IO5",
+   "displayName": {
+    "tr": "IO5",
+    "en": "IO5"
+   },
+   "electricalType": "bidirectional",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_019_20",
+     "position": [
+      7.4,
+      0.81,
+      0.5
+     ],
+     "direction": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "connector": "castellated-pad",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [
+       1.2,
+       1.2
+      ],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p21",
+   "number": "21",
+   "name": "RXD/IO3",
+   "displayName": {
+    "tr": "RXD/IO3",
+    "en": "RXD/IO3"
+   },
+   "electricalType": "bidirectional",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_020_21",
+     "position": [
+      7.4,
+      0.81,
+      -1.5
+     ],
+     "direction": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "connector": "castellated-pad",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [
+       1.2,
+       1.2
+      ],
+      "lengthMm": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p22",
+   "number": "22",
+   "name": "TXD/IO1",
+   "displayName": {
+    "tr": "TXD/IO1",
+    "en": "TXD/IO1"
+   },
+   "electricalType": "bidirectional",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_021_22",
+     "position": [
+      7.4,
+      0.81,
+      -3.5
+     ],
+     "direction": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "connector": "castellated-pad",
+     "contact": {
+      "shape": "pad",
+      "sizeMm": [
+       1.2,
+       1.2
+      ],
+      "lengthMm": null
+     }
+    }
+   ]
+  }
+ ],
+ "internalConnections": [],
+ "electrical": {
+  "parameters": [
+   {
+    "id": "vcc_min",
+    "name": {
+     "tr": "Besleme gerilimi (en az)",
+     "en": "Supply voltage (min)"
+    },
+    "unit": "V",
+    "unitSymbol": "V",
+    "valueType": "number",
+    "default": 3.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "rating",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": "modül beslemesi"
+   },
+   {
+    "id": "vcc_max",
+    "name": {
+     "tr": "Besleme gerilimi (en çok)",
+     "en": "Supply voltage (max)"
+    },
+    "unit": "V",
+    "unitSymbol": "V",
+    "valueType": "number",
+    "default": 3.6,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "rating",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": "modül beslemesi"
+   },
+   {
+    "id": "flash",
+    "name": {
+     "tr": "Flash bellek",
+     "en": "Flash memory"
+    },
+    "unit": "bit",
+    "unitSymbol": "bit",
+    "valueType": "number",
+    "default": 33554432.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": null
+   },
+   {
+    "id": "clock",
+    "name": {
+     "tr": "Saat frekansı (en çok)",
+     "en": "Clock frequency (max)"
+    },
+    "unit": "Hz",
+    "unitSymbol": "Hz",
+    "valueType": "number",
+    "default": 80000000.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": null
+   },
+   {
+    "id": "wifi_band",
+    "name": {
+     "tr": "Wi-Fi frekans bandı",
+     "en": "Wi-Fi frequency band"
+    },
+    "unit": "Hz",
+    "unitSymbol": "Hz",
+    "valueType": "number",
+    "default": 2400000000.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": "802.11 b/g/n"
+   },
+   {
+    "id": "adc_bits",
+    "name": {
+     "tr": "ADC çözünürlüğü",
+     "en": "ADC resolution"
+    },
+    "unit": "bit",
+    "unitSymbol": "bit",
+    "valueType": "number",
+    "default": 10.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": null
+   }
+  ],
+  "simulation": {
+   "modelRef": null,
+   "deviceHint": null,
+   "status": "not-available"
+  }
+ },
+ "schematic": {
+  "symbolRef": null,
+  "status": "generated-block"
+ },
+ "pcb": {
+  "footprintRef": "ntc.fp.pcb-16x24-mm.934acdb1",
+  "kicadEquivalent": null,
+  "packageName": "PCB 16x24 mm",
+  "footprintVerified": false,
+  "status": "available"
+ },
+ "assets": {
+  "model": "models/ntc.mcu.esp-12f.glb",
+  "thumbnail": "thumbnails/ntc.mcu.esp-12f.webp",
+  "metadata": "metadata/ntc.mcu.esp-12f.json",
+  "blendSource": ""
+ },
+ "materials": [
+  "pcb_black",
+  "pad_gold",
+  "metal_shell",
+  "silk_white"
+ ],
+ "dynamicMaterials": [],
+ "interactiveParts": [],
+ "attachPoints": [],
+ "extensions": {
+  "source": {
+   "package": "notreda-labs-yeni-bilesenler-0.1.0-20261203",
+   "libraryVersion": "0.1.0",
+   "category": "mcu_board",
+   "subcategory": "wireless_module",
+   "family": "ESP-12F",
+   "geometryId": "gb6471142abf6d145",
+   "template": "board",
+   "technicalVerification": "pending_review"
+  },
+  "marking": [
+   "ESP-12F"
+  ]
+ },
+ "modelStats": {
+  "triangles": 217,
+  "vertices": 371,
+  "meshes": 1,
+  "nodes": 23,
+  "instancedNodes": 0,
+  "materials": 4,
+  "textures": 0,
+  "glbBytes": 18808,
+  "generationSeconds": 0,
+  "exportSeconds": 0,
+  "thumbnailSeconds": 0,
+  "usesGpuInstancing": false,
+  "glbDrawCalls": 4
+ },
+ "capabilities": {
+  "visualModel": "available",
+  "physicalMetadata": "validated",
+  "electricalPins": "requires-validation",
+  "simulationModel": "not-applicable",
+  "schematicSymbol": "not-available",
+  "pcbFootprint": "available"
+ },
+ "validation": {
+  "status": "validated",
+  "pinMappingSource": "requires-validation",
+  "checks": {
+   "sourceGeometryValidation": {
+    "ok": true,
+    "detail": "automatic geometry validation of the source package"
+   },
+   "anchorPositions": {
+    "ok": true,
+    "detail": "every pin anchor of the GLB within 0.02 mm of the metadata position"
+   },
+   "glbContainer": {
+    "ok": true
+   },
+   "noTextures": {
+    "ok": true
+   }
+  },
+  "validatedAt": "2026-12-02T23:44:00Z",
+  "validatorVersion": "import_expansion 1.0.0"
+ },
+ "notes": {
+  "tr": [
+   "Teknik veriler (pin adları, anma değerleri, ölçüler) atıf yapılan belgelere dayanılarak derlenmiştir; üretici belgesiyle karşılaştırılarak doğrulanmamıştır."
+  ]
+ },
+ "references": [
+  {
+   "title": "ESP-12F product specification",
+   "publisher": "Ai-Thinker",
+   "url": null,
+   "document": null,
+   "usedFor": [
+    "pinout",
+    "ratings",
+    "package"
+   ],
+   "verification": "engineering-knowledge",
+   "accessed": "",
+   "redistributed": false
+  },
+  {
+   "title": "ESP8266EX Datasheet",
+   "publisher": "Espressif Systems",
+   "url": "https://www.espressif.com/sites/default/files/documentation/0a-esp8266ex_datasheet_en.pdf",
+   "document": null,
+   "usedFor": [
+    "pinout",
+    "ratings",
+    "package"
+   ],
+   "verification": "engineering-knowledge",
+   "accessed": "2026-12-02",
+   "redistributed": false
+  }
+ ],
+ "provenance": {
+  "geometry": "Bu proje için üretilmiş özgün parametrik model (şablon: board)",
+  "data": "Belirtilen üretici belgeleri ve standartlardan yapay zekâ destekli derleme",
+  "authoring": "ai_assisted",
+  "generator": "notreda_gen",
+  "sourcePackage": "notreda-labs-yeni-bilesenler-0.1.0-20261203",
+  "license": {
+   "model_3d": "Özgün geometri; üçüncü taraf CAD verisi kullanılmamıştır. Hak sahibi: proje sahibi.",
+   "metadata": "Olgusal teknik veriler; atıf yapılan belgeler yayıncılarına aittir.",
+   "generator": "GPL-3.0-or-later (Blender bpy betikleri)",
+   "trademarks": "Üretici adları ve parça numaraları yalnızca tanımlama amacıyla kullanılır."
+  },
+  "thirdPartyAssets": []
+ }
+}

@@ -1,0 +1,33 @@
+@import './fonts.css';
+@import './tokens.css';
+@import './base.css';
+@import './controls.css';
+@import './shell.css';
+@import './panels.css';
+@import './viewport.css';
+@import './welcome.css';
+@import './dialogs.css';
+
+/* Narrow windows: toolbar commands keep their icons and tooltips, labels are dropped. */
+@media (max-width: 1260px) {
+  .nl-toolbutton .nl-button__label {
+    display: none;
+  }
+
+  .nl-tabs__tab {
+    padding: 0 10px;
+  }
+}
+
+@media (max-width: 1100px) {
+  .nl-welcome__side {
+    width: 320px;
+    padding-right: 24px;
+    padding-left: 24px;
+  }
+
+  .nl-welcome__content {
+    padding-right: 32px;
+    padding-left: 32px;
+  }
+}

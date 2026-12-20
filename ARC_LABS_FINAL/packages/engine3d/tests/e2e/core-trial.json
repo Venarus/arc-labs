@@ -1,0 +1,79 @@
+{
+  "generator": "scripts/core-trial.mjs",
+  "finishedAt": "2026-12-02T13:55:25.514Z",
+  "ok": false,
+  "core": {
+    "name": "@notreda/core",
+    "version": "0.1.0",
+    "folder": "NOTREDA_LABS_PC01",
+    "modified": false
+  },
+  "engine": {
+    "name": "@notreda/engine3d",
+    "version": "0.2.0",
+    "installedFrom": "notreda-engine3d-0.2.0.tgz"
+  },
+  "environment": {
+    "node": "v26.7.0",
+    "os": "Windows_NT 10.0.19045 x64",
+    "cpu": "12th Gen Intel(R) Core(TM) i5-12400"
+  },
+  "coreChecks": {
+    "typecheckWithEngine": "no errors"
+  },
+  "steps": [
+    {
+      "step": "copy the core",
+      "ok": true,
+      "durationMs": 530,
+      "detail": {
+        "entries": 249
+      }
+    },
+    {
+      "step": "npm ci in the copy",
+      "ok": true,
+      "durationMs": 12103,
+      "detail": {
+        "summary": "added 329 packages in 12s"
+      }
+    },
+    {
+      "step": "npm pack of this package",
+      "ok": true,
+      "durationMs": 1801,
+      "detail": {
+        "tarball": "notreda-engine3d-0.2.0.tgz"
+      }
+    },
+    {
+      "step": "install the adapter file into the copy",
+      "ok": true,
+      "durationMs": 71,
+      "detail": {
+        "actions": [
+          "NOTREDA_LABS_PC01/src/integration/adapters/engine3d.adapter.ts"
+        ]
+      }
+    },
+    {
+      "step": "npm install <tarball> in the copy",
+      "ok": true,
+      "durationMs": 8108,
+      "detail": {
+        "dependency": "file:../notreda-engine3d-0.2.0.tgz"
+      }
+    },
+    {
+      "step": "type check of the core with the engine adapter",
+      "ok": true,
+      "durationMs": 1995
+    },
+    {
+      "step": "unit tests of the core with the engine installed",
+      "ok": false,
+      "durationMs": 8838,
+      "detail": "the unit tests of the core wrote no report\nJSON report written to C:/Users/127/AppData/Local/Temp/notreda-core-trial-hZu1Ss/NOTREDA_LABS_PC01/tests/results/unit-results.json\n"
+    }
+  ]
+}

@@ -1,0 +1,177 @@
+/*
+ * Styles of the optional React bindings of @notreda/engine3d.
+ * Import once in the host application:  import '@notreda/engine3d/style.css';
+ * Every selector is prefixed with "notreda-" and can be themed through the custom properties.
+ */
+
+.notreda-viewport-frame {
+  --notreda-bg: #131417;
+  --notreda-panel: rgba(27, 29, 33, 0.94);
+  --notreda-border: rgba(255, 255, 255, 0.09);
+  --notreda-text: #dfe4ea;
+  --notreda-muted: #8d96a3;
+  --notreda-accent: #4da3ff;
+  --notreda-hover: rgba(255, 255, 255, 0.07);
+  --notreda-active: rgba(77, 163, 255, 0.2);
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  background: var(--notreda-bg);
+}
+
+.notreda-viewport {
+  position: absolute;
+  inset: 0;
+  outline: none;
+}
+
+.notreda-viewport:focus-visible {
+  box-shadow: inset 0 0 0 1px rgba(77, 163, 255, 0.45);
+}
+
+.notreda-toolbar {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  border: 1px solid var(--notreda-border);
+  border-radius: 7px;
+  background: var(--notreda-panel);
+  color: var(--notreda-text);
+  font: 500 12px/1 'Segoe UI', system-ui, sans-serif;
+  user-select: none;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+}
+
+.notreda-toolbar--navigation {
+  top: 10px;
+  right: 10px;
+}
+
+.notreda-toolbar--edit {
+  top: 10px;
+  left: 10px;
+}
+
+.notreda-toolbar--vertical {
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.notreda-toolbar__group {
+  display: flex;
+  align-items: center;
+  gap: 1px;
+}
+
+.notreda-toolbar--vertical .notreda-toolbar__group {
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.notreda-toolbar__separator {
+  align-self: stretch;
+  width: 1px;
+  margin: 3px 3px;
+  background: var(--notreda-border);
+}
+
+.notreda-toolbar--vertical .notreda-toolbar__separator {
+  width: auto;
+  height: 1px;
+  margin: 3px 3px;
+}
+
+.notreda-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-width: 28px;
+  height: 28px;
+  padding: 0 7px;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.notreda-button:hover:not(:disabled) {
+  background: var(--notreda-hover);
+}
+
+.notreda-button:focus-visible {
+  outline: 1px solid var(--notreda-accent);
+  outline-offset: -1px;
+}
+
+.notreda-button:disabled {
+  color: var(--notreda-muted);
+  opacity: 0.55;
+  cursor: default;
+}
+
+.notreda-button[aria-pressed='true'] {
+  background: var(--notreda-active);
+  color: #ffffff;
+  box-shadow: inset 0 0 0 1px rgba(77, 163, 255, 0.55);
+}
+
+.notreda-button--danger:hover:not(:disabled) {
+  background: rgba(240, 85, 79, 0.2);
+}
+
+.notreda-button--attention {
+  background: rgba(224, 160, 48, 0.2);
+  box-shadow: inset 0 0 0 1px rgba(224, 160, 48, 0.55);
+}
+
+.notreda-button svg {
+  width: 16px;
+  height: 16px;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.notreda-popover {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  width: 220px;
+  padding: 10px;
+  border: 1px solid var(--notreda-border);
+  border-radius: 7px;
+  background: var(--notreda-panel);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.4);
+}
+
+.notreda-popover label {
+  display: block;
+  margin-bottom: 6px;
+  color: var(--notreda-muted);
+  font-weight: 500;
+}
+
+.notreda-popover input[type='range'] {
+  width: 100%;
+  accent-color: var(--notreda-accent);
+}
+
+.notreda-popover__hint {
+  margin-top: 8px;
+  color: var(--notreda-muted);
+  font-weight: 400;
+  line-height: 1.4;
+  white-space: normal;
+}

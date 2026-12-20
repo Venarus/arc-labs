@@ -1,0 +1,193 @@
+/* Shell of the standalone development application (not part of the reusable module). */
+html,
+body,
+#root {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+  background: #131416;
+}
+
+.nlp-app {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  background: var(--nl-bg);
+}
+
+.nlp-header {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 14px;
+  height: 40px;
+  padding: 0 10px;
+  background: #0e0f10;
+  border-bottom: 1px solid var(--nl-border);
+}
+
+.nlp-brand {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+}
+
+.nlp-brand__mark {
+  display: inline-flex;
+  color: var(--nl-accent);
+}
+
+.nlp-brand__name {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.nlp-brand__subtitle {
+  display: none;
+  color: var(--nl-text-muted);
+  font-size: 11px;
+}
+
+@media (min-width: 1760px) {
+  .nlp-brand__subtitle {
+    display: inline;
+  }
+}
+
+.nlp-tabs {
+  display: flex;
+  flex: 0 0 auto;
+  align-self: stretch;
+  gap: 2px;
+}
+
+.nlp-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 11px;
+  color: var(--nl-text-muted);
+  font: inherit;
+  white-space: nowrap;
+  background: none;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  cursor: pointer;
+}
+
+.nlp-tab:hover {
+  color: var(--nl-text);
+}
+
+.nlp-tab:focus-visible {
+  outline: 1px solid var(--nl-accent);
+  outline-offset: -2px;
+}
+
+.nlp-tab--active {
+  color: var(--nl-text);
+  border-bottom-color: var(--nl-accent);
+}
+
+.nlp-actions {
+  display: flex;
+  flex: 1 1 auto;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 4px;
+  min-width: 0;
+}
+
+.nlp-actions .nl-field {
+  flex: 0 1 150px;
+  flex-direction: row;
+  align-items: center;
+  gap: 6px;
+  min-width: 70px;
+  margin: 0 4px 0 0;
+}
+
+.nlp-actions .nl-field__label {
+  display: none;
+}
+
+.nlp-actions .nl-field__control {
+  width: 100%;
+}
+
+.nlp-examples {
+  flex: 0 1 160px;
+  width: 160px;
+  min-width: 90px;
+}
+
+@media (max-width: 1180px) {
+  .nlp-tab span {
+    display: none;
+  }
+}
+
+.nlp-main {
+  display: flex;
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+.nlp-toast {
+  position: absolute;
+  bottom: 34px;
+  left: 50%;
+  z-index: 10;
+  max-width: 70%;
+  padding: 6px 14px;
+  font-size: 12px;
+  background: #24262b;
+  border: 1px solid var(--nl-border-strong);
+  border-radius: 4px;
+  transform: translateX(-50%);
+}
+
+.nlp-info {
+  position: absolute;
+  top: 46px;
+  right: 10px;
+  z-index: 11;
+  width: 340px;
+  max-height: 80%;
+  padding: 10px 14px 12px;
+  overflow-y: auto;
+  background: #1b1c1f;
+  border: 1px solid var(--nl-border-strong);
+  border-radius: 4px;
+}
+
+.nlp-info header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.nlp-info ul {
+  margin: 4px 0 10px;
+  padding: 0 0 0 4px;
+  list-style: none;
+}
+
+.nlp-info li {
+  padding: 2px 0;
+}
+
+.nlp-info p {
+  margin: 4px 0;
+}
+
+.nlp-loading {
+  margin: 24px;
+}

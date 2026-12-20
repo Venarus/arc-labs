@@ -1,0 +1,395 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "inductor-axial",
+ "typeNumber": 12,
+ "category": "passive",
+ "names": {
+  "tr": "Eksenel Bobin",
+  "en": "Axial Inductor"
+ },
+ "description": {
+  "tr": "Renk bantlı kalıplı eksenel RF şok bobini. Gövde yaklaşık 9,2 × 4,0 mm, bacak aralığı 12,7 mm."
+ },
+ "keywords": [
+  "bobin",
+  "endüktör",
+  "inductor",
+  "şok",
+  "eksenel"
+ ],
+ "referenceDesignatorPrefix": "L",
+ "variant": {
+  "manufacturer": "generic",
+  "partNumber": "1 mH eksenel şok bobini",
+  "package": "L Axial L9.2mm D4.0mm"
+ },
+ "mounting": {
+  "type": "tht",
+  "breadboardCompatible": true,
+  "pinPitchMm": 12.7,
+  "rowSpacingMm": null,
+  "placement": {
+   "hosts": [
+    "breadboard",
+    "pcb"
+   ],
+   "snap": "breadboard-grid",
+   "rotationStepDeg": 90,
+   "straddlesCentreChannel": false,
+   "notesTr": "Bacaklar 2,54 mm ızgaraya oturur; breadboard'da iki ucu farklı şeritlere gelmelidir."
+  }
+ },
+ "physical": {
+  "units": "mm",
+  "frame": "right-handed, +Y up, seating plane Y = 0",
+  "boundingBox": {
+   "min": [
+    -6.65,
+    -5.0,
+    -1.9499
+   ],
+   "max": [
+    6.65,
+    4.25,
+    1.9499
+   ]
+  },
+  "size": {
+   "x": 13.3,
+   "y": 9.25,
+   "z": 3.8997
+  },
+  "nominalBody": {
+   "length": 9.2,
+   "diameter": 4.0
+  },
+  "dimensionSource": "generic-nominal",
+  "dimensionVerification": "nominal-generic"
+ },
+ "pins": [
+  {
+   "id": "1",
+   "number": "1",
+   "name": "1",
+   "electricalType": "passive",
+   "displayName": {
+    "tr": "Uç 1",
+    "en": "Terminal 1"
+   },
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "CP__1__main",
+     "position": [
+      -6.35,
+      0.0,
+      0.0
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "tht-lead",
+     "contact": {
+      "shape": "round",
+      "sizeMm": [
+       0.6
+      ],
+      "lengthMm": 5.0
+     }
+    }
+   ]
+  },
+  {
+   "id": "2",
+   "number": "2",
+   "name": "2",
+   "electricalType": "passive",
+   "displayName": {
+    "tr": "Uç 2",
+    "en": "Terminal 2"
+   },
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "CP__2__main",
+     "position": [
+      6.35,
+      0.0,
+      0.0
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "tht-lead",
+     "contact": {
+      "shape": "round",
+      "sizeMm": [
+       0.6
+      ],
+      "lengthMm": 5.0
+     }
+    }
+   ]
+  }
+ ],
+ "internalConnections": [],
+ "electrical": {
+  "parameters": [
+   {
+    "id": "inductance",
+    "name": {
+     "tr": "Endüktans",
+     "en": "Inductance"
+    },
+    "unit": "H",
+    "unitSymbol": "H",
+    "valueType": "number",
+    "default": 0.001,
+    "min": 1e-09,
+    "max": 1.0,
+    "options": null,
+    "kind": "configurable",
+    "source": "generic-default",
+    "editable": true,
+    "noteTr": null
+   },
+   {
+    "id": "tolerance",
+    "name": {
+     "tr": "Tolerans",
+     "en": "Tolerance"
+    },
+    "unit": "percent",
+    "unitSymbol": "%",
+    "valueType": "number",
+    "default": 10.0,
+    "min": 0.05,
+    "max": 20.0,
+    "options": null,
+    "kind": "configurable",
+    "source": "generic-default",
+    "editable": true,
+    "noteTr": null
+   },
+   {
+    "id": "dcResistance",
+    "name": {
+     "tr": "DC direnci (model)",
+     "en": "DC resistance (model)"
+    },
+    "unit": "ohm",
+    "unitSymbol": "Ω",
+    "valueType": "number",
+    "default": 10.0,
+    "min": 0.0,
+    "max": 1000.0,
+    "options": null,
+    "kind": "configurable",
+    "source": "generic-default",
+    "editable": true,
+    "noteTr": null
+   },
+   {
+    "id": "ratedCurrent",
+    "name": {
+     "tr": "Anma akımı",
+     "en": "Rated current"
+    },
+    "unit": "A",
+    "unitSymbol": "A",
+    "valueType": "number",
+    "default": 0.1,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "rating",
+    "source": "generic-default",
+    "editable": false,
+    "noteTr": null
+   }
+  ],
+  "simulation": {
+   "modelRef": "notreda.sim.inductor",
+   "deviceHint": null,
+   "status": "reference-only"
+  }
+ },
+ "schematic": {
+  "symbolRef": "notreda.sym.inductor",
+  "status": "reference-only"
+ },
+ "pcb": {
+  "footprintRef": "notreda.fp.L_Axial_L9.5mm_D4.0mm_P12.70mm_Horizontal",
+  "kicadEquivalent": "Inductor_THT:L_Axial_L9.5mm_D4.0mm_P12.70mm_Horizontal",
+  "packageName": "L Axial L9.2mm D4.0mm",
+  "footprintVerified": false,
+  "status": "reference-only"
+ },
+ "assets": {
+  "model": "assets/models/inductor-axial.glb",
+  "thumbnail": "assets/thumbnails/inductor-axial.png",
+  "metadata": "assets/metadata/inductor-axial.json",
+  "blendSource": "blender/source/inductor-axial.blend"
+ },
+ "materials": [
+  "NL_coat_inductor_green",
+  "NL_dyn_band_1",
+  "NL_dyn_band_2",
+  "NL_dyn_band_3",
+  "NL_dyn_band_tolerance",
+  "NL_metal_tin"
+ ],
+ "dynamicMaterials": [
+  {
+   "material": "NL_dyn_band_1",
+   "role": "value-colour-band",
+   "parameter": "inductance"
+  },
+  {
+   "material": "NL_dyn_band_2",
+   "role": "value-colour-band",
+   "parameter": "inductance"
+  },
+  {
+   "material": "NL_dyn_band_3",
+   "role": "value-colour-band",
+   "parameter": "inductance"
+  },
+  {
+   "material": "NL_dyn_band_tolerance",
+   "role": "value-colour-band",
+   "parameter": "inductance"
+  }
+ ],
+ "interactiveParts": [],
+ "attachPoints": [],
+ "extensions": {},
+ "modelStats": {
+  "triangles": 472,
+  "vertices": 330,
+  "meshes": 1,
+  "nodes": 4,
+  "instancedNodes": 0,
+  "materials": 6,
+  "textures": 0,
+  "glbBytes": 15496,
+  "generationSeconds": 0.1055,
+  "exportSeconds": 0.0323,
+  "thumbnailSeconds": 2.6266,
+  "usesGpuInstancing": false,
+  "glbVertices": 330,
+  "glbDrawCalls": 6,
+  "worstAnchorDistanceMm": 0.259
+ },
+ "capabilities": {
+  "visualModel": "available",
+  "physicalMetadata": "validated",
+  "electricalPins": "validated",
+  "simulationModel": "reference-only",
+  "schematicSymbol": "reference-only",
+  "pcbFootprint": "reference-only"
+ },
+ "validation": {
+  "status": "validated",
+  "pinMappingSource": "by-construction",
+  "checks": {
+   "requiredFields": {
+    "ok": true
+   },
+   "schemaVersion": {
+    "ok": true
+   },
+   "assetPathsPortable": {
+    "ok": true
+   },
+   "assetFilesExist": {
+    "ok": true
+   },
+   "thumbnail": {
+    "ok": true
+   },
+   "thumbnailMetadataFree": {
+    "ok": true
+   },
+   "blendSource": {
+    "ok": true
+   },
+   "pinDefinitions": {
+    "ok": true
+   },
+   "internalConnections": {
+    "ok": true
+   },
+   "electricalParameters": {
+    "ok": true
+   },
+   "materialsKnown": {
+    "ok": true
+   },
+   "glbContainer": {
+    "ok": true
+   },
+   "rootNode": {
+    "ok": true,
+    "detail": "scene roots: ['NL_ROOT__inductor-axial']"
+   },
+   "noTextures": {
+    "ok": true
+   },
+   "materialsMatch": {
+    "ok": true
+   },
+   "triangleCount": {
+    "ok": true
+   },
+   "unitScaleMetres": {
+    "ok": true,
+    "detail": "largest dimension 13.300 mm"
+   },
+   "boundingBox": {
+    "ok": true
+   },
+   "anchorPositions": {
+    "ok": true
+   },
+   "interactiveAndAttachNodes": {
+    "ok": true
+   },
+   "anchorGeometry": {
+    "ok": true
+   }
+  },
+  "validatedAt": "2026-12-02T13:18:58Z",
+  "validatorVersion": "1.0.0"
+ },
+ "notes": {
+  "tr": []
+ },
+ "references": [
+  {
+   "title": "Axial leaded RF choke - generic outline",
+   "publisher": "generic",
+   "url": null,
+   "document": null,
+   "usedFor": [
+    "dimensions"
+   ],
+   "verification": "engineering-knowledge",
+   "accessed": "2026-12-02",
+   "redistributed": false
+  }
+ ],
+ "provenance": {
+  "geometry": "original-procedural",
+  "generator": "nlgen 1.0.0",
+  "template": "leaded.axial",
+  "blenderVersion": "5.3.0",
+  "generatedAt": "2026-12-02T13:10:49Z",
+  "thirdPartyAssets": [],
+  "license": "unassigned - pending NOTREDA Labs licensing decision"
+ }
+}

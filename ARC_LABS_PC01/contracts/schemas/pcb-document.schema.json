@@ -1,0 +1,343 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:notreda:contract:1.0.0:pcb-document",
+  "title": "NOTREDA PcbDocument",
+  "$ref": "#/$defs/PcbDocument",
+  "$defs": {
+    "Id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_][A-Za-z0-9_.-]{0,127}$",
+      "description": "Stable identifier."
+    },
+    "Vec2": {
+      "type": "object",
+      "properties": {
+        "x": {
+          "type": "number",
+          "minimum": -1000000,
+          "maximum": 1000000
+        },
+        "y": {
+          "type": "number",
+          "minimum": -1000000,
+          "maximum": 1000000
+        }
+      },
+      "required": [
+        "x",
+        "y"
+      ],
+      "additionalProperties": false
+    },
+    "Extensions": {
+      "type": "object",
+      "description": "Module-owned JSON data keyed by owner namespace.",
+      "propertyNames": {
+        "type": "string",
+        "pattern": "^[@A-Za-z0-9_][A-Za-z0-9_./@-]{0,127}$"
+      }
+    },
+    "PcbLayer": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/Id"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "type": {
+          "enum": [
+            "copper",
+            "silkscreen",
+            "soldermask",
+            "paste",
+            "mechanical",
+            "edge-cuts"
+          ]
+        },
+        "side": {
+          "enum": [
+            "top",
+            "bottom",
+            "inner"
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "type"
+      ],
+      "additionalProperties": false
+    },
+    "PcbFootprint": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/Id"
+        },
+        "componentId": {
+          "$ref": "#/$defs/Id"
+        },
+        "footprintId": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 120
+        },
+        "position": {
+          "$ref": "#/$defs/Vec2"
+        },
+        "rotation": {
+          "type": "number",
+          "minimum": -1000000,
+          "maximum": 1000000
+        },
+        "side": {
+          "enum": [
+            "top",
+            "bottom"
+          ]
+        },
+        "locked": {
+          "type": "boolean"
+        },
+        "extensions": {
+          "$ref": "#/$defs/Extensions"
+        }
+      },
+      "required": [
+        "id",
+        "componentId",
+        "position",
+        "rotation",
+        "side"
+      ],
+      "additionalProperties": false
+    },
+    "PcbTrace": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/Id"
+        },
+        "netId": {
+          "$ref": "#/$defs/Id"
+        },
+        "layerId": {
+          "$ref": "#/$defs/Id"
+        },
+        "width": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 1000
+        },
+        "points": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Vec2"
+          },
+          "minItems": 2,
+          "maxItems": 4096
+        }
+      },
+      "required": [
+        "id",
+        "netId",
+        "layerId",
+        "width",
+        "points"
+      ],
+      "additionalProperties": false
+    },
+    "PcbVia": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/Id"
+        },
+        "netId": {
+          "$ref": "#/$defs/Id"
+        },
+        "position": {
+          "$ref": "#/$defs/Vec2"
+        },
+        "diameter": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 1000
+        },
+        "drill": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 1000
+        }
+      },
+      "required": [
+        "id",
+        "netId",
+        "position",
+        "diameter",
+        "drill"
+      ],
+      "additionalProperties": false
+    },
+    "PcbZone": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/Id"
+        },
+        "netId": {
+          "$ref": "#/$defs/Id"
+        },
+        "layerId": {
+          "$ref": "#/$defs/Id"
+        },
+        "outline": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Vec2"
+          },
+          "minItems": 3,
+          "maxItems": 4096
+        }
+      },
+      "required": [
+        "id",
+        "netId",
+        "layerId",
+        "outline"
+      ],
+      "additionalProperties": false
+    },
+    "PcbDesignRules": {
+      "type": "object",
+      "description": "All values in millimeters.",
+      "properties": {
+        "minTraceWidth": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 1000
+        },
+        "minClearance": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 1000
+        },
+        "minViaDiameter": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 1000
+        },
+        "minViaDrill": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 1000
+        }
+      },
+      "required": [
+        "minTraceWidth",
+        "minClearance",
+        "minViaDiameter",
+        "minViaDrill"
+      ],
+      "additionalProperties": false
+    },
+    "PcbDocument": {
+      "type": "object",
+      "properties": {
+        "schemaVersion": {
+          "const": "1.0.0"
+        },
+        "board": {
+          "type": "object",
+          "properties": {
+            "outline": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Vec2"
+              },
+              "minItems": 0,
+              "maxItems": 4096
+            },
+            "thickness": {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "maximum": 100
+            },
+            "copperLayers": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 64
+            }
+          },
+          "required": [
+            "outline",
+            "thickness",
+            "copperLayers"
+          ],
+          "additionalProperties": false
+        },
+        "layers": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/PcbLayer"
+          },
+          "minItems": 0,
+          "maxItems": 256
+        },
+        "footprints": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/PcbFootprint"
+          },
+          "minItems": 0,
+          "maxItems": 100000
+        },
+        "traces": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/PcbTrace"
+          },
+          "minItems": 0,
+          "maxItems": 400000
+        },
+        "vias": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/PcbVia"
+          },
+          "minItems": 0,
+          "maxItems": 400000
+        },
+        "zones": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/PcbZone"
+          },
+          "minItems": 0,
+          "maxItems": 10000
+        },
+        "designRules": {
+          "$ref": "#/$defs/PcbDesignRules"
+        },
+        "extensions": {
+          "$ref": "#/$defs/Extensions"
+        }
+      },
+      "required": [
+        "schemaVersion",
+        "board",
+        "layers",
+        "footprints",
+        "traces",
+        "vias",
+        "designRules"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

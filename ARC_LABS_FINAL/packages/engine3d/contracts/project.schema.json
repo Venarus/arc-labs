@@ -1,0 +1,84 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "project.schema.json",
+  "title": "NOTREDA Labs project document, schemaVersion 1.0.0 (local assumption of PC 2)",
+  "description": "The authoritative project owned by @notreda/core. The 3D engine renders snapshots of this document and never edits it. `schematic` and `pcb` belong to @notreda/pcb-schematic and are preserved verbatim.",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "id",
+    "name",
+    "components",
+    "nets",
+    "wires",
+    "schematic",
+    "pcb",
+    "settings"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "description": "1.0.x documents are read by this module.",
+      "type": "string",
+      "pattern": "^1\\.0\\.\\d+$"
+    },
+    "id": {
+      "$ref": "common.schema.json#/$defs/id"
+    },
+    "name": {
+      "type": "string"
+    },
+    "components": {
+      "type": "array",
+      "maxItems": 20000,
+      "items": {
+        "$ref": "common.schema.json#/$defs/componentInstance"
+      }
+    },
+    "nets": {
+      "type": "array",
+      "maxItems": 50000,
+      "items": {
+        "$ref": "common.schema.json#/$defs/net"
+      }
+    },
+    "wires": {
+      "type": "array",
+      "maxItems": 50000,
+      "items": {
+        "$ref": "common.schema.json#/$defs/wire"
+      }
+    },
+    "schematic": {
+      "description": "Owned by @notreda/pcb-schematic. Opaque to the 3D engine.",
+      "type": "object"
+    },
+    "pcb": {
+      "description": "Owned by @notreda/pcb-schematic. Opaque to the 3D engine.",
+      "type": "object"
+    },
+    "settings": {
+      "type": "object",
+      "required": [
+        "lengthUnit",
+        "angleUnit",
+        "locale"
+      ],
+      "properties": {
+        "lengthUnit": {
+          "const": "mm"
+        },
+        "angleUnit": {
+          "const": "deg"
+        },
+        "locale": {
+          "type": "string"
+        },
+        "engine3d": {
+          "$ref": "common.schema.json#/$defs/engine3dSettings"
+        }
+      },
+      "additionalProperties": true
+    }
+  },
+  "additionalProperties": true
+}

@@ -1,0 +1,402 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "ntc.dsc.1n493x.do-41",
+ "typeNumber": 1778,
+ "category": "discrete",
+ "classification": {
+  "contractCategory": "diodes",
+  "group": {
+   "id": "fast-rectifier-diodes",
+   "names": {
+    "tr": "Hızlı Doğrultucu Diyotlar",
+    "en": "Fast Rectifier Diodes"
+   }
+  }
+ },
+ "names": {
+  "tr": "1N4933–1N4937 hızlı toparlanmalı doğrultucu diyot serisi (1 A)",
+  "en": "1N4933-1N4937 fast-recovery rectifier series (1 A)"
+ },
+ "description": {
+  "tr": "1N4933–1N4937 hızlı toparlanmalı doğrultucu diyot serisi (1 A). Kılıf/yapı: DO-41 eksenel diyot kılıfı, katot bantlı. Başlıca değerler: Ortalama ileri akım IF(AV) 1 A; Tekrarlı tepe ters gerilim VRRM 600 V (serinin en yüksek değeri); Darbe ileri akımı IFSM 30 A; Ters toparlanma süresi trr 200 ns (seriye göre değişir).",
+  "en": "1N4933-1N4937 fast-recovery rectifier series (1 A). Package: DO-41. Key values: Average forward current IF(AV) 1 A; Repetitive peak reverse voltage VRRM 600 V; Surge forward current IFSM 30 A; Reverse recovery time trr 200 ns."
+ },
+ "keywords": [
+  "1n493x",
+  "do-41",
+  "fast rectifier",
+  "hızlı doğrultucu diyotlar",
+  "1n4933",
+  "1n4934",
+  "1n4935",
+  "1n4936",
+  "1n4937"
+ ],
+ "referenceDesignatorPrefix": "D",
+ "variant": {
+  "package": "DO-41"
+ },
+ "mounting": {
+  "type": "tht",
+  "breadboardCompatible": true,
+  "pinPitchMm": 10.16,
+  "rowSpacingMm": null,
+  "placement": {
+   "hosts": [
+    "breadboard",
+    "pcb"
+   ],
+   "snap": "breadboard-grid",
+   "rotationStepDeg": 90,
+   "straddlesCentreChannel": false,
+   "insertion": "downward-plugs",
+   "notesTr": null
+  }
+ },
+ "physical": {
+  "units": "mm",
+  "frame": "right-handed, +Y up, seating plane Y = 0",
+  "boundingBox": {
+   "min": [
+    -5.48,
+    -3.0,
+    -1.33
+   ],
+   "max": [
+    5.48,
+    2.78,
+    1.33
+   ]
+  },
+  "size": {
+   "x": 10.96,
+   "y": 5.78,
+   "z": 2.66
+  },
+  "nominalBody": {
+   "length": 4.7,
+   "width": 2.6,
+   "height": 2.6
+  },
+  "dimensionSource": "nominal değerler; kaynak: JEDEC DO-204AL (DO-41)",
+  "dimensionVerification": "nominal-generic"
+ },
+ "pins": [
+  {
+   "id": "p1",
+   "number": "1",
+   "name": "K",
+   "displayName": {
+    "tr": "K",
+    "en": "K"
+   },
+   "electricalType": "passive",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_000_1",
+     "position": [
+      -5.08,
+      0.0,
+      0.0
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "tht-lead",
+     "contact": {
+      "shape": "round",
+      "sizeMm": [
+       0.8,
+       0.8
+      ],
+      "lengthMm": 3.0
+     },
+     "anchorOffsetMm": [
+      0.0,
+      3.0,
+      0.0
+     ]
+    }
+   ],
+   "noteTr": "Katot",
+   "polarity": "cathode"
+  },
+  {
+   "id": "p2",
+   "number": "2",
+   "name": "A",
+   "displayName": {
+    "tr": "A",
+    "en": "A"
+   },
+   "electricalType": "passive",
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "ANCHOR_001_2",
+     "position": [
+      5.08,
+      0.0,
+      0.0
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "tht-lead",
+     "contact": {
+      "shape": "round",
+      "sizeMm": [
+       0.8,
+       0.8
+      ],
+      "lengthMm": 3.0
+     },
+     "anchorOffsetMm": [
+      0.0,
+      3.0,
+      0.0
+     ]
+    }
+   ],
+   "noteTr": "Anot",
+   "polarity": "anode"
+  }
+ ],
+ "internalConnections": [],
+ "electrical": {
+  "parameters": [
+   {
+    "id": "if_avg",
+    "name": {
+     "tr": "Ortalama ileri akım IF(AV)",
+     "en": "Average forward current IF(AV)"
+    },
+    "unit": "A",
+    "unitSymbol": "A",
+    "valueType": "number",
+    "default": 1.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": null
+   },
+   {
+    "id": "vrrm",
+    "name": {
+     "tr": "Tekrarlı tepe ters gerilim VRRM",
+     "en": "Repetitive peak reverse voltage VRRM"
+    },
+    "unit": "V",
+    "unitSymbol": "V",
+    "valueType": "number",
+    "default": 600.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": "serinin en yüksek değeri"
+   },
+   {
+    "id": "ifsm",
+    "name": {
+     "tr": "Darbe ileri akımı IFSM",
+     "en": "Surge forward current IFSM"
+    },
+    "unit": "A",
+    "unitSymbol": "A",
+    "valueType": "number",
+    "default": 30.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "characteristic",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": null
+   },
+   {
+    "id": "trr",
+    "name": {
+     "tr": "Ters toparlanma süresi trr",
+     "en": "Reverse recovery time trr"
+    },
+    "unit": "s",
+    "unitSymbol": "s",
+    "valueType": "number",
+    "default": 2e-07,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "rating",
+    "source": "reference-cited",
+    "editable": false,
+    "noteTr": "seriye göre değişir"
+   }
+  ],
+  "simulation": {
+   "modelRef": null,
+   "deviceHint": "diode",
+   "status": "not-available"
+  }
+ },
+ "schematic": {
+  "symbolRef": "diode",
+  "status": "available"
+ },
+ "pcb": {
+  "footprintRef": "d_do41_p10.16",
+  "kicadEquivalent": null,
+  "packageName": "DO-41",
+  "footprintVerified": true,
+  "status": "available"
+ },
+ "assets": {
+  "model": "models/ntc.dsc.1n493x.do-41.glb",
+  "thumbnail": "thumbnails/ntc.dsc.1n493x.do-41.webp",
+  "metadata": "metadata/ntc.dsc.1n493x.do-41.json",
+  "blendSource": ""
+ },
+ "materials": [
+  "epoxy_black",
+  "band_silver",
+  "pin_tin"
+ ],
+ "dynamicMaterials": [],
+ "interactiveParts": [],
+ "attachPoints": [],
+ "extensions": {
+  "source": {
+   "package": "notreda-labs-yeni-bilesenler-0.1.0-20261203",
+   "libraryVersion": "0.1.0",
+   "category": "discrete",
+   "subcategory": "fast_rectifier",
+   "family": "1N493x",
+   "geometryId": "g8e2b397327d3e255",
+   "template": "axial",
+   "technicalVerification": "pending_review"
+  },
+  "variants": [
+   {
+    "part_number": "1N4933",
+    "voltage_V": 50
+   },
+   {
+    "part_number": "1N4934",
+    "voltage_V": 100
+   },
+   {
+    "part_number": "1N4935",
+    "voltage_V": 200
+   },
+   {
+    "part_number": "1N4936",
+    "voltage_V": 400
+   },
+   {
+    "part_number": "1N4937",
+    "voltage_V": 600
+   }
+  ],
+  "polarity": {
+   "polarized": true,
+   "cathode_pin": "1",
+   "anode_pin": "2",
+   "marking": "Bant katot ucunu gösterir"
+  },
+  "marking": [
+   "1N4937"
+  ]
+ },
+ "modelStats": {
+  "triangles": 280,
+  "vertices": 226,
+  "meshes": 1,
+  "nodes": 3,
+  "instancedNodes": 0,
+  "materials": 3,
+  "textures": 0,
+  "glbBytes": 10424,
+  "generationSeconds": 0,
+  "exportSeconds": 0,
+  "thumbnailSeconds": 0,
+  "usesGpuInstancing": false,
+  "glbDrawCalls": 3
+ },
+ "capabilities": {
+  "visualModel": "available",
+  "physicalMetadata": "validated",
+  "electricalPins": "requires-validation",
+  "simulationModel": "not-applicable",
+  "schematicSymbol": "available",
+  "pcbFootprint": "available"
+ },
+ "validation": {
+  "status": "validated",
+  "pinMappingSource": "requires-validation",
+  "checks": {
+   "sourceGeometryValidation": {
+    "ok": true,
+    "detail": "automatic geometry validation of the source package"
+   },
+   "anchorPositions": {
+    "ok": true,
+    "detail": "every pin anchor of the GLB within 0.02 mm of the metadata position"
+   },
+   "glbContainer": {
+    "ok": true
+   },
+   "noTextures": {
+    "ok": true
+   }
+  },
+  "validatedAt": "2026-12-02T23:41:52Z",
+  "validatorVersion": "import_expansion 1.0.0"
+ },
+ "notes": {
+  "tr": [
+   "Şablonda işaretleme alanı yok; işaret yalnızca üst veride tutulur.",
+   "Bant katot ucunu gösterir",
+   "Teknik veriler (pin adları, anma değerleri, ölçüler) atıf yapılan belgelere dayanılarak derlenmiştir; üretici belgesiyle karşılaştırılarak doğrulanmamıştır."
+  ]
+ },
+ "references": [
+  {
+   "title": "1N493x data sheet",
+   "publisher": "çok kaynaklı (ör. Vishay, Diodes Inc.)",
+   "url": null,
+   "document": null,
+   "usedFor": [
+    "pinout",
+    "ratings",
+    "package"
+   ],
+   "verification": "engineering-knowledge",
+   "accessed": "",
+   "redistributed": false
+  }
+ ],
+ "provenance": {
+  "geometry": "Bu proje için üretilmiş özgün parametrik model (şablon: axial)",
+  "data": "Belirtilen üretici belgeleri ve standartlardan yapay zekâ destekli derleme",
+  "authoring": "ai_assisted",
+  "generator": "notreda_gen",
+  "sourcePackage": "notreda-labs-yeni-bilesenler-0.1.0-20261203",
+  "license": {
+   "model_3d": "Özgün geometri; üçüncü taraf CAD verisi kullanılmamıştır. Hak sahibi: proje sahibi.",
+   "metadata": "Olgusal teknik veriler; atıf yapılan belgeler yayıncılarına aittir.",
+   "generator": "GPL-3.0-or-later (Blender bpy betikleri)",
+   "trademarks": "Üretici adları ve parça numaraları yalnızca tanımlama amacıyla kullanılır."
+  },
+  "thirdPartyAssets": []
+ }
+}

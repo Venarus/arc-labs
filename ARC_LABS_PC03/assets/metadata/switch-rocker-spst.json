@@ -1,0 +1,384 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "switch-rocker-spst",
+ "typeNumber": 88,
+ "category": "switch-relay",
+ "names": {
+  "tr": "SPST Işıksız Rocker Anahtar",
+  "en": "SPST Rocker Switch"
+ },
+ "description": {
+  "tr": "Panele geçmeli tek kutuplu aç-kapa rocker anahtar. Çerçeve 21 × 15 mm, panel açıklığı yaklaşık 19 × 13 mm; iki adet 4,8 mm bıçak uç."
+ },
+ "keywords": [
+  "rocker",
+  "anahtar",
+  "aç kapa",
+  "spst",
+  "güç anahtarı"
+ ],
+ "referenceDesignatorPrefix": "SW",
+ "variant": {
+  "manufacturer": "generic",
+  "partNumber": "KCD1-101",
+  "package": "KCD1, 2 pin geçmeli"
+ },
+ "mounting": {
+  "type": "panel",
+  "breadboardCompatible": false,
+  "pinPitchMm": null,
+  "rowSpacingMm": null,
+  "placement": {
+   "hosts": [
+    "panel",
+    "workbench"
+   ],
+   "snap": "free",
+   "rotationStepDeg": 0,
+   "straddlesCentreChannel": false,
+   "notesTr": "19 × 13 mm panel açıklığına geçer; uçlara faston veya lehim ile bağlanır."
+  }
+ },
+ "physical": {
+  "units": "mm",
+  "frame": "right-handed, +Y up, seating plane Y = 0",
+  "boundingBox": {
+   "min": [
+    -10.5,
+    -20.0,
+    -7.5
+   ],
+   "max": [
+    10.5,
+    4.7527,
+    7.5
+   ]
+  },
+  "size": {
+   "x": 21.0,
+   "y": 24.7527,
+   "z": 15.0
+  },
+  "nominalBody": {
+   "bezel": [
+    21.0,
+    15.0
+   ],
+   "panelCutout": [
+    19.0,
+    13.0
+   ],
+   "depthBelowPanel": 12.5
+  },
+  "dimensionSource": "manufacturer-datasheet",
+  "dimensionVerification": "engineering-knowledge"
+ },
+ "pins": [
+  {
+   "id": "p1",
+   "number": "1",
+   "name": "1",
+   "electricalType": "passive",
+   "displayName": {
+    "tr": "Uç 1",
+    "en": "Terminal 1"
+   },
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "CP__p1__main",
+     "position": [
+      -3.6,
+      -17.0,
+      0.0
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "solder-lug",
+     "contact": {
+      "shape": "flat",
+      "sizeMm": [
+       4.8,
+       0.8
+      ],
+      "lengthMm": 7.5
+     }
+    }
+   ]
+  },
+  {
+   "id": "p2",
+   "number": "2",
+   "name": "2",
+   "electricalType": "passive",
+   "displayName": {
+    "tr": "Uç 2",
+    "en": "Terminal 2"
+   },
+   "connectionPoints": [
+    {
+     "id": "main",
+     "node": "CP__p2__main",
+     "position": [
+      3.6,
+      -17.0,
+      0.0
+     ],
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "connector": "solder-lug",
+     "contact": {
+      "shape": "flat",
+      "sizeMm": [
+       4.8,
+       0.8
+      ],
+      "lengthMm": 7.5
+     }
+    }
+   ]
+  }
+ ],
+ "internalConnections": [],
+ "electrical": {
+  "parameters": [
+   {
+    "id": "closed",
+    "name": {
+     "tr": "Kapalı (I konumu)",
+     "en": "Closed (I position)"
+    },
+    "unit": null,
+    "unitSymbol": "",
+    "valueType": "boolean",
+    "default": false,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "configurable",
+    "source": "generic-default",
+    "editable": true,
+    "noteTr": null
+   },
+   {
+    "id": "maxCurrent",
+    "name": {
+     "tr": "Azami akım (250 VAC)",
+     "en": "Maximum current (250 VAC)"
+    },
+    "unit": "A",
+    "unitSymbol": "A",
+    "valueType": "number",
+    "default": 6.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "rating",
+    "source": "generic-default",
+    "editable": false,
+    "noteTr": null
+   },
+   {
+    "id": "maxVoltage",
+    "name": {
+     "tr": "Azami gerilim (AC)",
+     "en": "Maximum voltage (AC)"
+    },
+    "unit": "V",
+    "unitSymbol": "V",
+    "valueType": "number",
+    "default": 250.0,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "rating",
+    "source": "generic-default",
+    "editable": false,
+    "noteTr": null
+   }
+  ],
+  "simulation": {
+   "modelRef": "notreda.sim.switch-spst",
+   "deviceHint": null,
+   "status": "reference-only"
+  }
+ },
+ "schematic": {
+  "symbolRef": "notreda.sym.switch-spst",
+  "status": "reference-only"
+ },
+ "pcb": {
+  "footprintRef": null,
+  "kicadEquivalent": null,
+  "packageName": "KCD1, 2 pin geçmeli",
+  "footprintVerified": false,
+  "status": "not-applicable"
+ },
+ "assets": {
+  "model": "assets/models/switch-rocker-spst.glb",
+  "thumbnail": "assets/thumbnails/switch-rocker-spst.png",
+  "metadata": "assets/metadata/switch-rocker-spst.json",
+  "blendSource": "blender/source/switch-rocker-spst.blend"
+ },
+ "materials": [
+  "NL_metal_brass",
+  "NL_plastic_black",
+  "NL_plastic_red",
+  "NL_rubber_black"
+ ],
+ "dynamicMaterials": [],
+ "interactiveParts": [
+  {
+   "node": "PART__rocker",
+   "kind": "rotary",
+   "axis": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "pivot": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "limits": [
+    0.0,
+    -20.0
+   ],
+   "parameter": "closed",
+   "noteTr": "Basılan taraf 20° devrilir; iki kararlı konum (açık/kapalı)."
+  }
+ ],
+ "attachPoints": [],
+ "extensions": {},
+ "modelStats": {
+  "triangles": 134,
+  "vertices": 146,
+  "meshes": 2,
+  "nodes": 5,
+  "instancedNodes": 0,
+  "materials": 4,
+  "textures": 0,
+  "glbBytes": 9728,
+  "generationSeconds": 0.1373,
+  "exportSeconds": 0.0685,
+  "thumbnailSeconds": 1.9784,
+  "usesGpuInstancing": false,
+  "glbVertices": 194,
+  "glbDrawCalls": 4,
+  "worstAnchorDistanceMm": 0.4
+ },
+ "capabilities": {
+  "visualModel": "available",
+  "physicalMetadata": "validated",
+  "electricalPins": "validated",
+  "simulationModel": "reference-only",
+  "schematicSymbol": "reference-only",
+  "pcbFootprint": "not-applicable"
+ },
+ "validation": {
+  "status": "validated",
+  "pinMappingSource": "by-construction",
+  "checks": {
+   "requiredFields": {
+    "ok": true
+   },
+   "schemaVersion": {
+    "ok": true
+   },
+   "assetPathsPortable": {
+    "ok": true
+   },
+   "assetFilesExist": {
+    "ok": true
+   },
+   "thumbnail": {
+    "ok": true
+   },
+   "thumbnailMetadataFree": {
+    "ok": true
+   },
+   "blendSource": {
+    "ok": true
+   },
+   "pinDefinitions": {
+    "ok": true
+   },
+   "internalConnections": {
+    "ok": true
+   },
+   "electricalParameters": {
+    "ok": true
+   },
+   "materialsKnown": {
+    "ok": true
+   },
+   "glbContainer": {
+    "ok": true
+   },
+   "rootNode": {
+    "ok": true,
+    "detail": "scene roots: ['NL_ROOT__switch-rocker-spst']"
+   },
+   "noTextures": {
+    "ok": true
+   },
+   "materialsMatch": {
+    "ok": true
+   },
+   "triangleCount": {
+    "ok": true
+   },
+   "unitScaleMetres": {
+    "ok": true,
+    "detail": "largest dimension 24.753 mm"
+   },
+   "boundingBox": {
+    "ok": true
+   },
+   "anchorPositions": {
+    "ok": true
+   },
+   "interactiveAndAttachNodes": {
+    "ok": true
+   },
+   "anchorGeometry": {
+    "ok": true
+   }
+  },
+  "validatedAt": "2026-12-02T13:19:13Z",
+  "validatorVersion": "1.0.0"
+ },
+ "notes": {
+  "tr": []
+ },
+ "references": [
+  {
+   "title": "KCD1-101 rocker switch specification",
+   "publisher": "generic",
+   "url": null,
+   "document": null,
+   "usedFor": [
+    "dimensions"
+   ],
+   "verification": "engineering-knowledge",
+   "accessed": "2026-12-02",
+   "redistributed": false
+  }
+ ],
+ "provenance": {
+  "geometry": "original-procedural",
+  "generator": "nlgen 1.0.0",
+  "template": "electromech.rocker_switch",
+  "blenderVersion": "5.3.0",
+  "generatedAt": "2026-12-02T13:15:53Z",
+  "thirdPartyAssets": [],
+  "license": "unassigned - pending NOTREDA Labs licensing decision"
+ }
+}

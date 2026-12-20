@@ -1,0 +1,97 @@
+{
+  "id": "potentiometer",
+  "componentDefinitionId": "potentiometer",
+  "name": {
+    "tr": "Potansiyometre",
+    "en": "Potentiometer"
+  },
+  "category": "passive",
+  "referencePrefix": "RV",
+  "units": [
+    {
+      "name": "",
+      "graphics": [
+        {
+          "type": "rect",
+          "x": -3.75,
+          "y": -1.5,
+          "width": 7.5,
+          "height": 3,
+          "fill": "body"
+        },
+        {
+          "type": "polyline",
+          "points": [
+            0,
+            -1.5,
+            -0.585,
+            -2.8,
+            0.585,
+            -2.8
+          ],
+          "closed": true,
+          "fill": "solid"
+        }
+      ],
+      "pins": [
+        {
+          "id": "1",
+          "name": "1",
+          "number": "1",
+          "x": -7.5,
+          "y": 0,
+          "side": "left",
+          "length": 3.75,
+          "electricalType": "passive",
+          "hideName": true
+        },
+        {
+          "id": "2",
+          "name": "W",
+          "number": "2",
+          "x": 0,
+          "y": -5,
+          "side": "up",
+          "length": 2.4,
+          "electricalType": "passive",
+          "hideName": true
+        },
+        {
+          "id": "3",
+          "name": "3",
+          "number": "3",
+          "x": 7.5,
+          "y": 0,
+          "side": "right",
+          "length": 3.75,
+          "electricalType": "passive",
+          "hideName": true
+        }
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "id": "resistance",
+      "name": {
+        "tr": "Direnç",
+        "en": "Resistance"
+      },
+      "type": "number",
+      "unit": "Ω",
+      "default": 10000,
+      "min": 0
+    }
+  ],
+  "defaultValue": "10k",
+  "keywords": [
+    "potansiyometre",
+    "pot",
+    "ayarlı direnç"
+  ],
+  "verification": {
+    "status": "generic",
+    "sources": [],
+    "note": "Pin 2 is the wiper. Package pin order depends on the part."
+  }
+}

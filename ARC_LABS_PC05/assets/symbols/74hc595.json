@@ -1,0 +1,217 @@
+{
+  "id": "74hc595",
+  "componentDefinitionId": "74hc595",
+  "name": {
+    "tr": "74HC595 Kaydırmalı Kaydedici",
+    "en": "74HC595 Shift Register"
+  },
+  "category": "logic",
+  "referencePrefix": "U",
+  "units": [
+    {
+      "name": "",
+      "graphics": [
+        {
+          "type": "rect",
+          "x": -7.5,
+          "y": -15,
+          "width": 15,
+          "height": 30,
+          "fill": "body"
+        }
+      ],
+      "pins": [
+        {
+          "id": "SER",
+          "name": "SER",
+          "number": "14",
+          "x": -12.5,
+          "y": -10,
+          "side": "left",
+          "length": 5,
+          "electricalType": "input"
+        },
+        {
+          "id": "SRCLK",
+          "name": "SRCLK",
+          "number": "11",
+          "x": -12.5,
+          "y": -7.5,
+          "side": "left",
+          "length": 5,
+          "electricalType": "input",
+          "decoration": "clock"
+        },
+        {
+          "id": "RCLK",
+          "name": "RCLK",
+          "number": "12",
+          "x": -12.5,
+          "y": -5,
+          "side": "left",
+          "length": 5,
+          "electricalType": "input",
+          "decoration": "clock"
+        },
+        {
+          "id": "SRCLR",
+          "name": "SRCLR",
+          "number": "10",
+          "x": -12.5,
+          "y": -2.5,
+          "side": "left",
+          "length": 5,
+          "electricalType": "input",
+          "decoration": "invert"
+        },
+        {
+          "id": "OE",
+          "name": "OE",
+          "number": "13",
+          "x": -12.5,
+          "y": 0,
+          "side": "left",
+          "length": 5,
+          "electricalType": "input",
+          "decoration": "invert"
+        },
+        {
+          "id": "QA",
+          "name": "QA",
+          "number": "15",
+          "x": 12.5,
+          "y": -10,
+          "side": "right",
+          "length": 5,
+          "electricalType": "tri_state",
+          "required": false
+        },
+        {
+          "id": "QB",
+          "name": "QB",
+          "number": "1",
+          "x": 12.5,
+          "y": -7.5,
+          "side": "right",
+          "length": 5,
+          "electricalType": "tri_state",
+          "required": false
+        },
+        {
+          "id": "QC",
+          "name": "QC",
+          "number": "2",
+          "x": 12.5,
+          "y": -5,
+          "side": "right",
+          "length": 5,
+          "electricalType": "tri_state",
+          "required": false
+        },
+        {
+          "id": "QD",
+          "name": "QD",
+          "number": "3",
+          "x": 12.5,
+          "y": -2.5,
+          "side": "right",
+          "length": 5,
+          "electricalType": "tri_state",
+          "required": false
+        },
+        {
+          "id": "QE",
+          "name": "QE",
+          "number": "4",
+          "x": 12.5,
+          "y": 0,
+          "side": "right",
+          "length": 5,
+          "electricalType": "tri_state",
+          "required": false
+        },
+        {
+          "id": "QF",
+          "name": "QF",
+          "number": "5",
+          "x": 12.5,
+          "y": 2.5,
+          "side": "right",
+          "length": 5,
+          "electricalType": "tri_state",
+          "required": false
+        },
+        {
+          "id": "QG",
+          "name": "QG",
+          "number": "6",
+          "x": 12.5,
+          "y": 5,
+          "side": "right",
+          "length": 5,
+          "electricalType": "tri_state",
+          "required": false
+        },
+        {
+          "id": "QH",
+          "name": "QH",
+          "number": "7",
+          "x": 12.5,
+          "y": 7.5,
+          "side": "right",
+          "length": 5,
+          "electricalType": "tri_state",
+          "required": false
+        },
+        {
+          "id": "QHS",
+          "name": "QH'",
+          "number": "9",
+          "x": 12.5,
+          "y": 10,
+          "side": "right",
+          "length": 5,
+          "electricalType": "output",
+          "required": false
+        },
+        {
+          "id": "VCC",
+          "name": "VCC",
+          "number": "16",
+          "x": 0,
+          "y": -20,
+          "side": "up",
+          "length": 5,
+          "electricalType": "power_in"
+        },
+        {
+          "id": "GND",
+          "name": "GND",
+          "number": "8",
+          "x": 0,
+          "y": 20,
+          "side": "down",
+          "length": 5,
+          "electricalType": "power_in"
+        }
+      ]
+    }
+  ],
+  "parameters": [],
+  "defaultValue": "74HC595",
+  "keywords": [
+    "shift register",
+    "kaydırmalı",
+    "595"
+  ],
+  "verification": {
+    "status": "datasheet",
+    "sources": [
+      {
+        "title": "Texas Instruments SN74HC595 datasheet (SCLS041)",
+        "url": "https://www.ti.com/lit/ds/symlink/sn74hc595.pdf"
+      }
+    ],
+    "note": "16-pin D / N package."
+  }
+}

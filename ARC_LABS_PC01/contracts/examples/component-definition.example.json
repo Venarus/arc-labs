@@ -1,0 +1,71 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "sample.resistor",
+  "version": "1.0.0",
+  "name": {
+    "tr": "Direnç",
+    "en": "Resistor"
+  },
+  "description": {
+    "tr": "Eksenel bacaklı direnç (örnek veri tanımı).",
+    "en": "Axial resistor (sample data definition)."
+  },
+  "category": "resistors",
+  "referencePrefix": "R",
+  "pins": [
+    {
+      "id": "p1",
+      "name": "1",
+      "number": "1",
+      "electricalType": "passive",
+      "position": {
+        "x": -5.08,
+        "y": 0,
+        "z": 0
+      }
+    },
+    {
+      "id": "p2",
+      "name": "2",
+      "number": "2",
+      "electricalType": "passive",
+      "position": {
+        "x": 5.08,
+        "y": 0,
+        "z": 0
+      }
+    }
+  ],
+  "parameters": [
+    {
+      "id": "resistance",
+      "name": {
+        "tr": "Direnç",
+        "en": "Resistance"
+      },
+      "kind": "number",
+      "unit": "Ω",
+      "default": 1000,
+      "min": 0.001,
+      "max": 1000000000.0
+    },
+    {
+      "id": "powerRating",
+      "name": {
+        "tr": "Güç sınırı",
+        "en": "Power rating"
+      },
+      "kind": "number",
+      "unit": "W",
+      "default": 0.25,
+      "min": 0.01,
+      "max": 100
+    }
+  ],
+  "dimensions": {
+    "width": 10.16,
+    "height": 2.3,
+    "depth": 2.3
+  },
+  "assets": {}
+}

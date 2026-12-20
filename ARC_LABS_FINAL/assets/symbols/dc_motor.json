@@ -1,0 +1,66 @@
+{
+  "id": "dc_motor",
+  "componentDefinitionId": "dc_motor",
+  "name": {
+    "tr": "DC Motor",
+    "en": "DC Motor"
+  },
+  "category": "motor",
+  "referencePrefix": "M",
+  "units": [
+    {
+      "name": "",
+      "graphics": [
+        {
+          "type": "circle",
+          "cx": 0,
+          "cy": 0,
+          "r": 5,
+          "fill": "body"
+        },
+        {
+          "type": "text",
+          "x": 0,
+          "y": 0,
+          "text": "M",
+          "size": 3,
+          "anchor": "middle"
+        }
+      ],
+      "pins": [
+        {
+          "id": "1",
+          "name": "+",
+          "number": "1",
+          "x": 0,
+          "y": -7.5,
+          "side": "up",
+          "length": 2.5,
+          "electricalType": "passive",
+          "hideName": true
+        },
+        {
+          "id": "2",
+          "name": "-",
+          "number": "2",
+          "x": 0,
+          "y": 7.5,
+          "side": "down",
+          "length": 2.5,
+          "electricalType": "passive",
+          "hideName": true
+        }
+      ]
+    }
+  ],
+  "parameters": [],
+  "defaultValue": "DC",
+  "keywords": [
+    "motor",
+    "dc motor"
+  ],
+  "verification": {
+    "status": "generic",
+    "sources": []
+  }
+}
