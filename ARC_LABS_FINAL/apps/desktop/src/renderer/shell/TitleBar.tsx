@@ -64,6 +64,8 @@ function AppMenuBar() {
           item('save-as', t('menu.saveAs'), actions.saveAs, { shortcut: 'Ctrl+Shift+S', disabled: !hasDocument }),
           separator,
           item('import', t('menu.importProject'), actions.importProject),
+          item('compare-saved', t('menu.compareSaved'), actions.compareWithSaved, { disabled: !hasDocument }),
+          item('compare-file', t('menu.compareFile'), actions.compareWithFile, { disabled: !hasDocument }),
           { kind: 'heading', label: t('menu.exportProject') },
           ...exportEntries,
           separator,

@@ -37,8 +37,8 @@ olarak kullanılır.
 | GPIO: D0–D13 (PD0–PD7, PB0–PB5), A0–A5 (PC0–PC5) | ✓ çıkış (itme-çekme), giriş, iç çekme dirençli giriş | giriş/çıkış testleri |
 | Zamanlayıcı 0 / 1 / 2 | ✓ (avr8js) | Timer0 hızlı PWM (periyot ve görev oranı), Timer1 CTC tersleme frekansı |
 | PWM | ✓ zamanlayıcı çıkış karşılaştırma bacakları | 62,5 kHz, %25 ve %75 |
-| ADC (A0–A5) | ✓ karma analizde bacağın analog gerilimi örneklenir | eşik karşılaştırma yazılımı |
-| USART0 | ✓ **bayt düzeyinde**: gönderilen baytlar bileşen durumunda (`serialOutput`), alınan baytlar `serialInput` durum alanıyla | gönderme ve yankı testleri |
+| ADC (A0–A5) | ✓ karma analizde bacağın analog gerilimi örneklenir; giriş, veri sayfasındaki örnekle-tut anında (ilk dönüşümde başlangıçtan 13,5, sonrakilerde 1,5 ADC saati sonra) okunur | eşik karşılaştırma yazılımı, `tests/mcu/adc-timing.test.ts` |
+| USART0 | ✓ **bayt düzeyinde**: gönderilen son 4096 bayt bileşen durumunda (`serialOutput`, halka tampon), gönderilenlerin toplamı `serialBytes`; yazılımın kurduğu hat ayarı `serialBaud`, `serialFormat`, `serialMode`, `serialReceiver`; alınan baytlar `serialInput` durum alanıyla (en çok 4096 bayt kuyrukta bekler, `serialPending`, `serialInputDropped`) | gönderme ve yankı testleri, `tests/mcu/serial.test.ts` |
 | Dış kesme INT0 | ✓ | kenar → tepki gecikmesi |
 | Sıfırlama (RESET bacağı, etkin alçak) | ✓ işlemci ve çevre birimleri açılış durumuna döner; bacaklar yüksek empedans | sıfırlama testi |
 | Saat frekansı | ✓ `clockFrequency` parametresi (varsayılan 16 MHz) | 8 MHz testi |
@@ -51,6 +51,8 @@ Zamanlayıcı 2, zamanlayıcı kesmeleri, PCINT ve INT1 avr8js tarafından sağl
 - **EEPROM, SPI, I²C (TWI), gözetim zamanlayıcısı (watchdog) sıfırlaması, uyku kipleri, analog karşılaştırıcı, sigortalar ve
   önyükleyici** emüle edilmez.
 - **USART bit düzeyinde değildir:** D1 (TX) bacağında seri dalga biçimi üretilmez; D0 (RX) bacağındaki gerilim okunmaz.
+  Bayt süresi yazılımın kurduğu bit hızından hesaplanır (avr8js). Gönderme tamponu tek katlıdır: UDRE0 bayrağı bayt süresi
+  dolunca kurulur, bu yüzden sürekli yazan bir program gerçek aygıttan (çift tamponlu) birkaç çevrim/bayt daha yavaş gönderir.
   Seri iletişim bileşen durumu üzerinden yapılır.
 - **Giriş gecikmesi:** bacak girişleri ve ADC, eşzamanlama aralığında (`syncInterval`, varsayılan 20 µs) örneklenir; bir giriş
   değişikliği en fazla bu kadar geç görülür. Çıkış kenarları işlemci çevrimine tam oturur. Aralık küçültülürse gecikme azalır,
@@ -89,8 +91,9 @@ const project = new ProjectBuilder('uno')
   `vilRatio`, `vihRatio`, `minSupply`, `nominalSupply`.
 - Bacak adları: `D0`–`D13` (takma adlar `0`–`13`, `RX`, `TX`), `A0`–`A5` (`D14`–`D19`), `5V`, `3V3`, `GND`, `GND2`, `GND3`,
   `VIN`, `RESET`, `AREF`, `IOREF`.
-- Bileşen durumu (sonuçta `components[id].state`): `running`, `cycles`, `programCounter`, `serialOutput`, `serialBytes`, `inReset`,
-  `powered`; görsel çıktı: `visual.digitalLevels`.
+- Bileşen durumu (sonuçta `components[id].state`): `running`, `cycles`, `programCounter`, `serialOutput`, `serialBytes`,
+  `serialPending`, `inReset`, `powered`; seri port açıkken `serialBaud`, `serialFormat`, `serialMode`, `serialReceiver`;
+  kuyruk taştıysa `serialInputDropped`; görsel çıktı: `visual.digitalLevels`.
 
 ### Derleme araç zinciri
 

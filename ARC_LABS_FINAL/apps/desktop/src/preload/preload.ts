@@ -38,6 +38,7 @@ const bridge: NotredaBridge = {
     save: (request) => invoke(IPC_CHANNELS.projectSave, request),
     release: (handle) => ipcRenderer.send(IPC_CHANNELS.projectRelease, handle),
     importFile: (extensions) => invoke(IPC_CHANNELS.projectImport, extensions),
+    readForCompare: () => invoke(IPC_CHANNELS.projectCompareRead),
     exportFile: (request) => invoke(IPC_CHANNELS.projectExport, request),
   },
   recent: {

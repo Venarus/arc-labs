@@ -15,6 +15,7 @@ const HelpDialog = lazy(() => import('./HelpDialog'));
 const ModuleManagerDialog = lazy(() => import('./ModuleManagerDialog'));
 const AboutDialog = lazy(() => import('./AboutDialog'));
 const CircuitLibraryDialog = lazy(() => import('./CircuitLibraryDialog'));
+const CompareDialog = lazy(() => import('./CompareDialog'));
 
 function ProjectNameDialog({ mode }: { mode: 'new' | 'rename' }) {
   const { t } = useT();
@@ -246,6 +247,12 @@ export function DialogHost() {
       return (
         <Suspense fallback={null}>
           <CircuitLibraryDialog />
+        </Suspense>
+      );
+    case 'compare':
+      return (
+        <Suspense fallback={null}>
+          <CompareDialog dialog={dialog} />
         </Suspense>
       );
     case 'help':

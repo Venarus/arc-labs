@@ -2443,7 +2443,7 @@ Takma adlar: `arduino-uno-r3`, `uno`, `uno-r3`
 Doğrulama: Özgün AVR aygıt yazılımlarının yürütülmesi: çevrim-kesin G/Ç zamanlaması, Timer0 PWM, USART, ADC, INT0 kesmesi
 
 - ATmega328P çekirdeği ve çevre birimleri avr8js ile emüle edilir: AVR komut kümesi, kesmeler, G/Ç (D0–D13, A0–A5), zamanlayıcı 0/1/2 (PWM), USART0 (bayt düzeyinde) ve ADC. EEPROM, SPI, I²C, gözetim zamanlayıcısı, uyku kipleri ve önyükleyici emüle EDİLMEZ.
-- USART bayt düzeyindedir: gönderilen baytlar bileşen durumunda (serialOutput) raporlanır; D1 (TX) bacağında bit düzeyinde dalga biçimi üretilmez. Alınan baytlar "serialInput" durum alanıyla verilir.
+- USART bayt düzeyindedir: gönderilen son 4096 bayt bileşen durumunda (serialOutput), gönderilen baytların toplamı serialBytes ile raporlanır; D1 (TX) bacağında bit düzeyinde dalga biçimi üretilmez. Bayt süresi yazılımın kurduğu bit hızından hesaplanır. Alınan baytlar "serialInput" durum alanıyla verilir (en çok 4096 bayt kuyrukta bekler).
 - Giriş bacakları ve ADC, eşzamanlama aralığında (varsayılan 20 µs) örneklenir; çıkış kenarları çevrim hassasiyetindedir.
 - Kart üzeri bileşenler (LED, kristal, USB–seri dönüştürücü, gerilim düzenleyiciler) modellenmez: USB beslemede 5V ve 3V3 bacakları ideal kaynak + küçük seri dirençtir; VIN girişi kullanılmaz.
 - G/Ç elektriksel modeli basitleştirilmiştir (sabit çıkış direnci, ideal eşikler); koruma diyotları ve bacak başına akım sınırı (40 mA) modellenmez.
@@ -2456,7 +2456,7 @@ Takma adlar: `arduino-nano-classic`, `nano`, `arduino-nano-v3`
 Doğrulama: Özgün AVR aygıt yazılımlarının yürütülmesi: çevrim-kesin G/Ç zamanlaması, Timer0 PWM, USART, ADC, INT0 kesmesi
 
 - ATmega328P çekirdeği ve çevre birimleri avr8js ile emüle edilir: AVR komut kümesi, kesmeler, G/Ç (D0–D13, A0–A5), zamanlayıcı 0/1/2 (PWM), USART0 (bayt düzeyinde) ve ADC. EEPROM, SPI, I²C, gözetim zamanlayıcısı, uyku kipleri ve önyükleyici emüle EDİLMEZ.
-- USART bayt düzeyindedir: gönderilen baytlar bileşen durumunda (serialOutput) raporlanır; D1 (TX) bacağında bit düzeyinde dalga biçimi üretilmez. Alınan baytlar "serialInput" durum alanıyla verilir.
+- USART bayt düzeyindedir: gönderilen son 4096 bayt bileşen durumunda (serialOutput), gönderilen baytların toplamı serialBytes ile raporlanır; D1 (TX) bacağında bit düzeyinde dalga biçimi üretilmez. Bayt süresi yazılımın kurduğu bit hızından hesaplanır. Alınan baytlar "serialInput" durum alanıyla verilir (en çok 4096 bayt kuyrukta bekler).
 - Giriş bacakları ve ADC, eşzamanlama aralığında (varsayılan 20 µs) örneklenir; çıkış kenarları çevrim hassasiyetindedir.
 - Kart üzeri bileşenler (LED, kristal, USB–seri dönüştürücü, gerilim düzenleyiciler) modellenmez: USB beslemede 5V ve 3V3 bacakları ideal kaynak + küçük seri dirençtir; VIN girişi kullanılmaz.
 - G/Ç elektriksel modeli basitleştirilmiştir (sabit çıkış direnci, ideal eşikler); koruma diyotları ve bacak başına akım sınırı (40 mA) modellenmez.

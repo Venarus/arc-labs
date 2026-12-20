@@ -361,3 +361,58 @@
 .nl-dialog .nl-field {
   grid-template-columns: 180px minmax(0, 1fr);
 }
+
+/* Project comparison ------------------------------------------------------ */
+.nl-compare {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 12px;
+  max-height: 52vh;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+.nl-compare__section h4 {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0 0 4px;
+  color: var(--nl-fg-2);
+  font-size: var(--nl-text-small);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.nl-compare__section ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nl-compare__section li {
+  display: flex;
+  gap: 8px;
+  padding: 2px 0;
+  overflow-wrap: anywhere;
+}
+
+.nl-compare__mark {
+  flex: none;
+  width: 1ch;
+  font-family: var(--nl-font-mono);
+  font-weight: 600;
+}
+
+.nl-compare__section li[data-tone='added'] .nl-compare__mark {
+  color: var(--nl-ok);
+}
+
+.nl-compare__section li[data-tone='removed'] .nl-compare__mark {
+  color: var(--nl-err);
+}
+
+.nl-compare__section li[data-tone='changed'] .nl-compare__mark {
+  color: var(--nl-warn);
+}

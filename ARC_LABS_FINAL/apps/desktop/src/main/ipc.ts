@@ -323,6 +323,23 @@ export function registerIpcHandlers(deps: IpcDependencies): void {
     return { fileName: path.basename(filePath), extension, text };
   });
 
+  // A project file chosen for comparison is read, never opened: the open project stays as it is.
+  handle<ImportedFile | null>(IPC_CHANNELS.projectCompareRead, async () => {
+    const result = await dialog.showOpenDialog(requireWindow(), {
+      title: deps.i18n.t('dialogs.compareTitle'),
+      defaultPath: dialogDirectory(),
+      properties: ['openFile'],
+      filters: projectFilters(),
+    });
+    const filePath = result.filePaths[0];
+    if (result.canceled || !filePath) return null;
+    if (!ProjectFileService.hasProjectExtension(filePath)) throw new AppError('FILE_TYPE_UNSUPPORTED', `${path.basename(filePath)} is not a project file`);
+    const { text } = await readTextFileLimited(filePath);
+    lastDirectory = path.dirname(filePath);
+    logger.info('project', `Read ${path.basename(filePath)} for comparison`);
+    return { fileName: path.basename(filePath), extension: path.extname(filePath).slice(1).toLowerCase(), text };
+  });
+
   handle<ExportedFile | null>(IPC_CHANNELS.projectExport, async (payload) => {
     const request = asRecord(payload, 'request');
     const { suggestedName, extension, formatLabel, content } = request;

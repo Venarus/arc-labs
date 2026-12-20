@@ -20,6 +20,7 @@ export * from './core/project/projectSession';
 export * from './core/project/factory';
 export * from './core/project/serialization';
 export * from './core/project/exchange';
+export * from './core/project/compare';
 export * from './core/simulation/buildRequest';
 export * from './core/units/si';
 export * from './integration/moduleApis';

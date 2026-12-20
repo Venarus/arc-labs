@@ -23,6 +23,7 @@ export const IPC_CHANNELS = {
   projectSave: 'notreda:project:save',
   projectRelease: 'notreda:project:release',
   projectImport: 'notreda:project:import',
+  projectCompareRead: 'notreda:project:compare-read',
   projectExport: 'notreda:project:export',
   recentList: 'notreda:recent:list',
   recentRemove: 'notreda:recent:remove',
@@ -203,6 +204,8 @@ export interface NotredaBridge {
     save(request: SaveRequest): Promise<Result<SavedProject | null>>;
     release(handle: string): void;
     importFile(extensions: string[]): Promise<Result<ImportedFile | null>>;
+    /** Lets the user choose a project file to compare with the open project; returns its text (null: cancelled). */
+    readForCompare(): Promise<Result<ImportedFile | null>>;
     exportFile(request: ExportRequest): Promise<Result<ExportedFile | null>>;
   };
   recent: {

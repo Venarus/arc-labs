@@ -3,6 +3,7 @@
  * autosave and crash recovery. File access happens in the main process; the
  * renderer only holds the document and an opaque file handle.
  */
+import { compareProjects } from '@notreda/core/src/core/project/compare';
 import { localize, refreshEmbeddedDefinitions, type DefinitionRefreshResult } from '@notreda/core/src/core/project/definitions';
 import { createEmptyProject } from '@notreda/core/src/core/project/factory';
 import type { ValidationIssue } from '@notreda/core/src/core/validation/projectValidator';
@@ -11,7 +12,8 @@ import type { OpenedProject } from '@notreda/core/src/shared/ipc';
 import { toErrorInfo, type Result } from '@notreda/core/src/shared/result';
 import type { AppSettings } from '@notreda/core/src/shared/settings';
 import { validateInWorker } from '../workers/validationClient';
-import { bridge, closeDialog, exchange, i18n, libraryResolver, log, openDialog, refreshRecents, registry, session, setSelection, showError } from './services';
+import { loadProjectFromText } from '@notreda/core/src/core/project/serialization';
+import { bridge, closeDialog, exchange, i18n, libraryResolver, log, openDialog, refreshRecents, registry, session, setSelection, showError, showNotice } from './services';
 import {
   appInfoStore,
   clearDiagnostics,
@@ -268,6 +270,39 @@ export const projectController = {
       );
     } catch (error) {
       showError(toErrorInfo(error), 'import');
+    }
+  },
+
+  /** Shows what changed in the open project since it was last saved. */
+  compareWithSaved(): void {
+    const document = session.getDocument();
+    if (!document) return;
+    const saved = session.getSavedDocument();
+    if (!saved) {
+      showNotice(i18n.t('compare.title'), i18n.t('compare.noSaved'));
+      return;
+    }
+    openDialog({ kind: 'compare', comparison: compareProjects(saved, document), before: saved, beforeLabel: i18n.t('compare.savedVersion'), afterLabel: i18n.t('compare.currentVersion') });
+  },
+
+  /** Compares the open project with a project file the user chooses; the file is read, not opened. */
+  async compareWithFile(): Promise<void> {
+    const document = session.getDocument();
+    if (!document) return;
+    const picked = await bridge.project.readForCompare();
+    if (!picked.ok) {
+      showError(picked.error, 'compare');
+      return;
+    }
+    if (!picked.value) return;
+    try {
+      const loaded = loadProjectFromText(picked.value.text, { resolver: libraryResolver });
+      // The open project may have changed while the dialog was open.
+      const current = session.getDocument();
+      if (!current) return;
+      openDialog({ kind: 'compare', comparison: compareProjects(loaded.project, current), before: loaded.project, beforeLabel: picked.value.fileName, afterLabel: i18n.t('compare.currentVersion') });
+    } catch (error) {
+      showError(toErrorInfo(error), 'compare');
     }
   },
 

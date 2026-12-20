@@ -6,7 +6,8 @@ import type { CircuitLibraryIndex } from '@notreda/core/src/core/library/circuit
 import { createStore } from '@notreda/core/src/core/store/createStore';
 import type { ViewOrientation, ViewportTool, ViewStats } from '@notreda/core/src/integration/moduleApis';
 import type { Selection } from '@notreda/core/src/integration/moduleTypes';
-import type { ComponentCategoryId, ComponentDefinition, SimulationResult } from '@notreda/shared';
+import type { ProjectComparison } from '@notreda/core/src/core/project/compare';
+import type { ComponentCategoryId, ComponentDefinition, Project, SimulationResult } from '@notreda/shared';
 import type { AppInfo, AppMetrics, RecentProject, RecoveryEntry, SampleInfo } from '@notreda/core/src/shared/ipc';
 import type { ErrorInfo } from '@notreda/core/src/shared/result';
 import { DEFAULT_SETTINGS, type AppSettings } from '@notreda/core/src/shared/settings';
@@ -27,6 +28,8 @@ export type DialogState =
   | { kind: 'modules' }
   | { kind: 'circuits' }
   | { kind: 'recovery'; entries: RecoveryEntry[] }
+  /** Differences between an earlier version (`before`) and the open project. */
+  | { kind: 'compare'; comparison: ProjectComparison; before: Project; beforeLabel: string; afterLabel: string }
   | { kind: 'unsaved'; name: string; resolve: (choice: UnsavedChoice) => void }
   | { kind: 'error'; error: ErrorInfo }
   /** Something the user must know about an action that was not carried out (text already localized). */

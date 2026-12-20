@@ -81,6 +81,12 @@ export class ProjectSession {
 
   getDocument = (): Project | null => this.document;
 
+  /**
+   * The document as it was last saved (or loaded from its file); null for a document that was
+   * never saved, or a recovered or imported one.
+   */
+  getSavedDocument = (): Project | null => this.savedDocument;
+
   subscribe = (listener: () => void): (() => void) => {
     this.listeners.add(listener);
     return () => {
