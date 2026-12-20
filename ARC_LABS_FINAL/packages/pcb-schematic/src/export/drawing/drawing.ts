@@ -10,8 +10,12 @@
  * A board is drawn layer by layer, each layer in its own SVG group, at a scale the user chooses
  * (1:1 for a print that matches the board) or fitted to the paper; a scale that does not fit is
  * reduced and reported. The drill table is taken from the same flattened board as the Excellon
- * export, so the two always agree.
+ * export, so the two always agree. Copper zones are drawn from fills that are up to date (as the
+ * manufacturing export makes them). In black and white every area is solid (the fill of a zone
+ * is copper as it is etched, a mask opening is an opening); in colour areas are tints, so that
+ * the layers below stay readable.
  */
+import { buildZoneFillCommand, fillZonesSync, hasStaleZones } from '../../copper-zones/zoneFill';
 import type { FootprintLibrary } from '../../footprints/registry';
 import { isCopperLayer, LAYERS, LAYER_ORDER, layersForStackup, type LayerKind, type LayerViewState } from '../../layers/layers';
 import { translate, type MessageParams } from '../../locales';
@@ -20,6 +24,7 @@ import { renderPcb } from '../../pcb/render';
 import { freeLayerStrokes, layerStrokes, type Stroke } from '../../pcb/silk';
 import { indexSheet, wirePolyline } from '../../schematic/model';
 import { renderSheet } from '../../schematic/render';
+import { applyCommand } from '../../shared/applyCommand';
 import { DARK_THEME, type EdaTheme } from '../../shared/theme';
 import type { CopperLayerId, PcbLayerId, Project, SchematicSheet } from '../../shared/types';
 import { placedBounds, type SymbolLibrary } from '../../symbols/registry';
@@ -268,6 +273,9 @@ function padded(box: Box, amount: number): Box {
 const FRAME_PADDING = 3;
 const TITLE_BLOCK = { width: 130, height: 28 };
 const FRAME_LINE = 0.35;
+/** The smallest frame and the smallest drawing area (a side) a page may have, millimetres. */
+const MIN_FRAME = { width: 60, height: 40 };
+const MIN_AREA = 20;
 
 interface PageLayout {
   width: number;
@@ -303,11 +311,15 @@ function layoutPage(options: DrawingOptions, content: Box, needs: StripNeeds, ma
   let width: number;
   let height: number;
   if ((options.paper ?? 'A4') === 'auto') {
+    // A page just large enough for the drawing at its scale and the blocks of the strip, and
+    // never smaller than the smallest page: a small board without a title block has a page too.
     const scale = requested === 'fit' ? 1 : requested;
-    width = Math.max(contentWidth * scale + 2 * FRAME_PADDING, stripWidthNeeded + 2 * FRAME_PADDING) + 2 * margin;
-    height = contentHeight * scale + 2 * FRAME_PADDING + (stripHeight > 0 ? stripHeight + FRAME_PADDING : 0) + 2 * margin;
-    width = Math.ceil(width);
-    height = Math.ceil(height);
+    const areaWidth = Math.max(contentWidth * scale, MIN_AREA);
+    const areaHeight = Math.max(contentHeight * scale, MIN_AREA);
+    const frameWidth = Math.max(areaWidth + 2 * FRAME_PADDING, stripWidthNeeded + 2 * FRAME_PADDING, MIN_FRAME.width);
+    const frameHeight = Math.max(areaHeight + 2 * FRAME_PADDING + (stripHeight > 0 ? stripHeight + FRAME_PADDING : 0), MIN_FRAME.height);
+    width = Math.ceil(frameWidth + 2 * margin);
+    height = Math.ceil(frameHeight + 2 * margin);
   } else {
     const paper = PAPER_SIZES[(options.paper ?? 'A4') as PaperName] ?? PAPER_SIZES.A4;
     const portrait = options.orientation === 'portrait';
@@ -316,7 +328,7 @@ function layoutPage(options: DrawingOptions, content: Box, needs: StripNeeds, ma
   }
 
   const frame: DrawingBox = { x: margin, y: margin, width: width - 2 * margin, height: height - 2 * margin };
-  if (frame.width < 60 || frame.height < 40) throw new Error(t('drawing.error.paperTooSmall'));
+  if (frame.width < MIN_FRAME.width || frame.height < MIN_FRAME.height) throw new Error(t('drawing.error.paperTooSmall'));
   // The strip of the title block: blocks that do not fit beside the title block go above it.
   let stripBox: DrawingBox | null = null;
   let stripTotal = stripHeight;
@@ -331,7 +343,7 @@ function layoutPage(options: DrawingOptions, content: Box, needs: StripNeeds, ma
     width: frame.width - 2 * FRAME_PADDING,
     height: frame.height - 2 * FRAME_PADDING - (stripBox ? stripTotal + FRAME_PADDING : 0),
   };
-  if (area.width < 20 || area.height < 20) throw new Error(t('drawing.error.paperTooSmall'));
+  if (area.width < MIN_AREA || area.height < MIN_AREA) throw new Error(t('drawing.error.paperTooSmall'));
 
   const fit = Math.min(area.width / contentWidth, area.height / contentHeight);
   let scale: number;
@@ -390,6 +402,8 @@ interface TitleBlockInfo {
   paper: string;
   date: string;
   page: string;
+  /** Black and white: the secondary line is black too. */
+  monochrome: boolean;
 }
 
 function titleBlockMarkup(layout: PageLayout, info: TitleBlockInfo, t: Translate, prefix: string): string {
@@ -409,7 +423,7 @@ function titleBlockMarkup(layout: PageLayout, info: TitleBlockInfo, t: Translate
     ...cells.map((cellX) => line(cellX, rows[2] as number, cellX, y + TITLE_BLOCK.height)),
     text(x + 2, y + 6.6, 4.4, fitText(info.title, width - 4, 4.4), { bold: true }),
     text(x + 2, y + 13.2, 2.9, fitText(info.drawing, width - 4, 2.9)),
-    text(x + 2, y + 19.1, 2.4, fitText(info.details, width - 4, 2.4), { color: '#333333' }),
+    text(x + 2, y + 19.1, 2.4, fitText(info.details, width - 4, 2.4), { color: info.monochrome ? INK : '#333333' }),
     text(x + 2, y + 25.4, 2.4, fitText(`${t('drawing.scale')} ${info.scale}`, 39, 2.4)),
     text(cells[0] + 2, y + 25.4, 2.4, fitText(info.paper, 21, 2.4)),
     text(cells[1] + 2, y + 25.4, 2.4, fitText(info.date, 23, 2.4)),
@@ -612,6 +626,7 @@ export function exportSchematicDrawing(project: Project, symbols: SymbolLibrary,
             paper: paperLabel(options, layout, t, locale),
             date,
             page: pageLabel,
+            monochrome: options.colorMode === 'monochrome',
           },
           t,
           prefix,
@@ -683,19 +698,43 @@ function drawingOrder(layers: readonly PcbLayerId[], mirrored: boolean): PcbLaye
   return [...layers].sort((a, b) => rank(a) - rank(b));
 }
 
-export function exportPcbDrawing(project: Project, footprints: FootprintLibrary, symbols: SymbolLibrary, options: PcbDrawingOptions = {}): DrawingResult {
+/** Boards whose zone fills were computed again for a drawing: a preview that is drawn again finds them here. */
+const refilled = new WeakMap<Project, Project>();
+
+/**
+ * The board with zone fills that are up to date, as the manufacturing export uses it: the copper
+ * of a drawing is the copper that is checked and exported. The project that was given is not
+ * changed; a board whose fills are fresh is returned as it is.
+ */
+function withFreshZoneFills(project: Project, footprints: FootprintLibrary, symbols: SymbolLibrary): { project: Project; regenerated: boolean } {
+  if (project.pcb.zones.length === 0 || !hasStaleZones(project, footprints, symbols)) return { project, regenerated: false };
+  let fresh = refilled.get(project);
+  if (!fresh) {
+    const outcome = fillZonesSync(project, footprints, symbols);
+    fresh = applyCommand(project, buildZoneFillCommand(project, outcome.fills)).project;
+    refilled.set(project, fresh);
+  }
+  return { project: fresh, regenerated: true };
+}
+
+export function exportPcbDrawing(source: Project, footprints: FootprintLibrary, symbols: SymbolLibrary, options: PcbDrawingOptions = {}): DrawingResult {
   const locale = options.locale ?? 'tr';
   const t: Translate = (key, params) => translate(key, params, locale);
   const warnings: string[] = [];
   const mode = options.colorMode ?? 'color';
   const mirrored = options.mirror === true;
   const padNumbers = options.padNumbers !== false;
-  const available = layersForStackup(project.pcb.stackup);
-  const requested = options.layers ?? defaultPcbLayers(project);
+  const available = layersForStackup(source.pcb.stackup);
+  const requested = options.layers ?? defaultPcbLayers(source);
   const unknown = requested.filter((layer) => !available.includes(layer));
   if (unknown.length > 0) warnings.push(t('drawing.warning.layersSkipped', { layers: unknown.map((layer) => t(LAYERS[layer]?.nameKey ?? layer)).join(', ') }));
   const layers = drawingOrder(requested.filter((layer) => available.includes(layer)), mirrored);
   if (layers.length === 0) throw new Error(t('drawing.error.noLayers'));
+
+  // Zones of the layers that are drawn are drawn from fresh fills (on a copy of the board).
+  const zonesDrawn = source.pcb.zones.some((zone) => layers.includes(zone.layer));
+  const { project, regenerated } = zonesDrawn ? withFreshZoneFills(source, footprints, symbols) : { project: source, regenerated: false };
+  if (regenerated) warnings.push(t('drawing.warning.zonesRefilled'));
 
   const flat = flattenPcb(project, footprints, symbols);
   const content = emptyBox();
@@ -744,6 +783,8 @@ export function exportPcbDrawing(project: Project, footprints: FootprintLibrary,
       showGrid: false,
       gridSize: 0,
       showRatsnest: false,
+      // Black and white is black and white: a zone fill or a mask opening is as black as a track.
+      areaStyle: mode === 'monochrome' ? 'solid' : 'tint',
     });
   };
   canvas.raw(clipDefinition(prefix, layout.area));
@@ -818,6 +859,7 @@ export function exportPcbDrawing(project: Project, footprints: FootprintLibrary,
           paper: paperLabel(options, layout, t, locale),
           date: options.date ?? today(),
           page: t('drawing.page', { page: 1, pages: 1 }),
+          monochrome: mode === 'monochrome',
         },
         t,
         prefix,

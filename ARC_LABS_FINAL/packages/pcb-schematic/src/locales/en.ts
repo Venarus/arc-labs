@@ -165,6 +165,7 @@ const EN_CORE: Record<string, string> = {
   'drawing.warning.emptySheet': 'Sheet "{sheet}" is empty; the whole sheet was drawn.',
   'drawing.warning.layersSkipped': 'Layers that are not in the stackup of the board were not drawn: {layers}.',
   'drawing.warning.noOutline': 'The board has no outline; the drawing shows the area of the footprints.',
+  'drawing.warning.zonesRefilled': 'The fills of the copper zones were out of date; they were computed again for the drawing (the project is unchanged).',
   'export.report.title': 'Manufacturing Export Report',
   'export.report.project': 'Project',
   'export.report.created': 'Created',

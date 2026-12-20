@@ -171,6 +171,7 @@ const TR_CORE = {
   'drawing.warning.emptySheet': '"{sheet}" sayfası boş; sayfanın tamamı çizildi.',
   'drawing.warning.layersSkipped': 'Kartın katman diziliminde olmayan katmanlar çizilmedi: {layers}.',
   'drawing.warning.noOutline': 'Kart sınırı çizilmemiş; çizim ayak izlerinin kapladığı alanı gösteriyor.',
+  'drawing.warning.zonesRefilled': 'Bakır bölgelerin dolgusu güncel değildi; çizim için yeniden hesaplandı (proje değişmedi).',
   'export.report.title': 'Üretim Dosyaları Raporu',
   'export.report.project': 'Proje',
   'export.report.created': 'Oluşturulma',

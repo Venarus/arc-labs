@@ -2,16 +2,17 @@
  * End-to-end: vector drawings of the schematic and of the board (File menu, command palette).
  *
  * The example "led-buton" is opened. Its schematic is exported as SVG and as PDF, its board as a
- * 1:1 PDF with chosen layers and as a mirrored black-and-white SVG. Every file is opened again:
- * an SVG with the XML parser of the browser engine and drawn on a canvas, a PDF with the reader
- * of tests/e2e/pdf.mjs (pages, paper size, embedded fonts, vector operators, text).
+ * 1:1 PDF with chosen layers, as a mirrored black-and-white SVG and as a print of the bottom copper
+ * on a page of the size of the board. Every file is opened again: an SVG with the XML parser of the
+ * browser engine and drawn on a canvas, a PDF with the reader of tests/e2e/pdf.mjs (pages, paper
+ * size, embedded fonts, vector operators, text).
  */
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { after, before, test } from 'node:test';
 import { assert, byId, chooseMenu, closeApp, createUserDataDir, launchApp, openSample, removeDir, screenshot, stubDialogs, waitForModules } from '../harness.mjs';
-import { mmToPt, pathOperatorCount, readPdf } from '../pdf.mjs';
+import { mmToPt, pathOperatorCount, ptToMm, readPdf } from '../pdf.mjs';
 
 let app;
 let page;
@@ -104,6 +105,12 @@ function reopenSvg(svg) {
 }
 
 const messages = () => page.evaluate(() => window.__NOTREDA_TEST_HOOK__.stores.diagnostics.getState().entries.map((entry) => entry.text));
+
+/** Puts a switch of the dialog into the given state. */
+async function setSwitch(id, on) {
+  const control = page.locator(byId(id));
+  if ((await control.getAttribute('aria-checked')) !== String(on)) await control.click();
+}
 const near = (actual, expected, tolerance) => Math.abs(actual - expected) <= tolerance;
 
 test('the schematic is exported as an SVG drawing that opens and draws again', async () => {
@@ -167,6 +174,13 @@ test('the board is exported 1:1 as a PDF with the chosen layers and the drill ta
   const total = lines.indexOf('Toplam');
   assert.ok(total > 0);
   assert.equal(Number(lines[total + 1]), description.holes);
+  // Measured in the file itself: the outline is as wide and as high as the board, the scale bar is 2 × 10 mm long.
+  const shapes = pdf.pages[0].shapes;
+  const outline = shapes.filter((shape) => shape.stroke && !shape.fill && near(ptToMm(shape.width), description.board.width, 0.02) && near(ptToMm(shape.height), description.board.height, 0.02));
+  assert.equal(outline.length, 1, `one outline of ${size} among ${shapes.length} paths`);
+  const bar = shapes.filter((shape) => shape.fill && !shape.stroke && near(ptToMm(shape.width), 10, 0.02) && near(ptToMm(shape.height), 1.2, 0.02));
+  assert.equal(bar.length, 2, 'the two halves of the scale bar');
+  assert.ok(near(ptToMm(Math.abs(bar[0].x - bar[1].x)), 10, 0.02), 'side by side');
 });
 
 test('the board seen from below is exported as a mirrored black-and-white SVG at the true size', async () => {
@@ -193,6 +207,64 @@ test('the board seen from below is exported as a mirrored black-and-white SVG at
   assert.ok(near(Math.max(...ys) - Math.min(...ys), description.board.height * 20, 0.5));
 });
 
+test('the bottom copper is printed on a page of the size of the board, without a title block; a scale that does not fit is said in the dialog', async () => {
+  await openExport('pcb');
+  await page.selectOption(byId('drawing-format'), 'pdf');
+  await page.selectOption(byId('drawing-color'), 'monochrome');
+  await page.selectOption(byId('drawing-paper'), 'auto');
+  await page.selectOption(byId('drawing-scale'), '1');
+  await page.selectOption(byId('drawing-margin'), '5');
+  await setSwitch('drawing-title-block', false);
+  await setSwitch('drawing-mirror', true);
+  await setSwitch('drawing-drill-table', false);
+  await setSwitch('drawing-pad-numbers', false);
+  const layers = await page.locator(`${byId('drawing-layers')} input`).evaluateAll((inputs) => inputs.map((input) => input.dataset.testid));
+  for (const layer of layers) {
+    if (layer === 'drawing-layer-bottom_copper' || layer === 'drawing-layer-outline') await page.check(byId(layer));
+    else await page.uncheck(byId(layer));
+  }
+  await summaryMatches(/^1 sayfa · Çizime göre · ölçek 1:1$/);
+  // A small page is a page too: nothing is refused, nothing is reduced.
+  assert.equal(await page.locator(byId('drawing-error')).count(), 0);
+  assert.equal(await page.locator(byId('drawing-warning')).count(), 0);
+  await screenshot(page, 'urun-62-cizim-alt-bakir-baski');
+  // The drawing the dialog shows, asked from the module with the same choices: its page is the page of the file.
+  const { description, drawn } = await page.evaluate(() => {
+    const api = window.__NOTREDA_TEST_HOOK__.registry.getApi('@notreda/pcb-schematic');
+    const drawing = api.exportDrawing({ kind: 'pcb', paper: 'auto', orientation: 'landscape', margin: 5, scale: 1, colorMode: 'monochrome', titleBlock: false, layers: ['bottom_copper', 'outline'], mirror: true, drillTable: false, padNumbers: false });
+    return { description: api.describeDrawing(), drawn: { width: drawing.pages[0].width, height: drawing.pages[0].height, scale: drawing.pages[0].scale, warnings: drawing.warnings } };
+  });
+  assert.deepEqual([drawn.scale, drawn.warnings], [1, []]);
+  // A page of its own: the board, the frame around it and the margins (5 mm + 3 mm on every side), far smaller than A4.
+  assert.ok(drawn.width >= description.board.width + 16 && drawn.width < 150 && drawn.height >= description.board.height + 16 && drawn.height < 150, `${drawn.width} × ${drawn.height} mm`);
+  const pdf = readPdf(await exportTo(path.join(workDir, 'alt-bakir.pdf')));
+  assert.equal(pdf.pages.length, 1);
+  assert.equal(pdf.pages[0].images, 0);
+  // The browser engine gives the paper whole points (1/72 inch): at most half a point (0,18 mm) off the page of the drawing.
+  const [, , paperWidth, paperHeight] = pdf.pages[0].mediaBox;
+  assert.ok(Number.isInteger(paperWidth) && Number.isInteger(paperHeight), `${paperWidth} × ${paperHeight} pt`);
+  assert.ok(near(paperWidth, mmToPt(drawn.width), 0.5) && near(paperHeight, mmToPt(drawn.height), 0.5), `${ptToMm(paperWidth)} × ${ptToMm(paperHeight)} mm for ${drawn.width} × ${drawn.height} mm`);
+  // The drawing itself is not scaled with the paper: measured in the file, the outline is the board and the frame keeps its 5 mm.
+  const shapes = pdf.pages[0].shapes;
+  const outline = shapes.filter((shape) => shape.stroke && !shape.fill && near(ptToMm(shape.width), description.board.width, 0.02) && near(ptToMm(shape.height), description.board.height, 0.02));
+  assert.equal(outline.length, 1, `one outline of ${description.board.width} × ${description.board.height} mm among ${shapes.length} paths`);
+  const frame = shapes.filter((shape) => shape.stroke && !shape.fill && near(ptToMm(shape.width), drawn.width - 10, 0.02) && near(ptToMm(shape.height), drawn.height - 10, 0.02));
+  assert.equal(frame.length, 1, 'the frame');
+  assert.ok(near(ptToMm(frame[0].x), 5, 0.02) && near(ptToMm(paperHeight - frame[0].y - frame[0].height), 5, 0.02), 'the frame starts 5 mm from the left and from the top edge');
+  const lines = pdf.pages[0].text.split('\n');
+  assert.ok(!lines.includes('Buton ile LED'), 'no title block');
+  assert.ok(lines.includes('20 mm'), 'the scale bar stays');
+
+  // A scale that does not fit the paper is reduced, and the dialog says so before anything is written.
+  await openExport('pcb');
+  await page.selectOption(byId('drawing-paper'), 'A4');
+  await page.selectOption(byId('drawing-scale'), '10');
+  await page.waitForSelector(byId('drawing-warning'));
+  assert.match(await page.locator(byId('drawing-warning')).innerText(), /^10:1 ölçeğinde çizim kâğıda sığmıyor; .+ ölçeğinde çizildi\.$/);
+  await page.keyboard.press('Escape');
+  await page.waitForSelector(byId('dialog-drawing-export'), { state: 'detached' });
+});
+
 test('the palette offers the drawings; a drawing without layers is refused with a reason', async () => {
   await page.keyboard.press('Control+k');
   await page.waitForSelector(byId('command-palette'));
@@ -209,7 +281,7 @@ test('the palette offers the drawings; a drawing without layers is refused with 
   assert.equal(await page.locator(byId('drawing-export')).isDisabled(), true);
   await page.keyboard.press('Escape');
   await page.waitForSelector(byId('dialog-drawing-export'), { state: 'detached' });
-  // Four drawings were exported: the project itself was only read.
+  // Five drawings were exported: the project itself was only read.
   assert.deepEqual(await page.evaluate(() => ({ dirty: window.__NOTREDA_TEST_HOOK__.session.getState().dirty, canUndo: window.__NOTREDA_TEST_HOOK__.session.getState().canUndo })), { dirty: false, canUndo: false });
   assert.deepEqual(consoleErrors, []);
 });

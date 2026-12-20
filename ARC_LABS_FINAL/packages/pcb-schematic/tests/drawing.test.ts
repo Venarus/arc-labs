@@ -327,6 +327,10 @@ describe('schematic drawing', () => {
     const svg = parseXml(page.svg);
     const colours = new Set(all(byId(svg, 'p1-drawing') as XmlElement).flatMap((element) => [element.attributes.fill, element.attributes.stroke]).filter((value): value is string => value !== undefined && value !== 'none'));
     expect([...colours]).toEqual(['#000000']);
+    // The whole page, frame and title block included: black on white, nothing grey, nothing translucent.
+    const everywhere = new Set(all(svg).flatMap((element) => [element.attributes.fill, element.attributes.stroke]).filter((value): value is string => value !== undefined && value !== 'none'));
+    expect([...everywhere].sort()).toEqual(['#000000', '#ffffff']);
+    expect(all(svg).filter((element) => Object.keys(element.attributes).some((name) => name.endsWith('opacity')))).toEqual([]);
     const words = texts(svg);
     expect(words).toContain('Schematic — Sayfa 1');
     expect(words).toContain('Page 1/1');
@@ -344,6 +348,10 @@ describe('schematic drawing', () => {
     expect(page.scale).toBe(1);
     expect(page.width).toBeLessThan(297);
     expect(Number.isInteger(page.width) && Number.isInteger(page.height)).toBe(true);
+    // A much reduced drawing without a title block still gets a page (the smallest one), at its scale.
+    const small = exportSchematicDrawing(project, builder.symbols, { paper: 'auto', scale: 0.1, margin: 0, titleBlock: false });
+    expect(small.warnings).toEqual([]);
+    expect(small.pages[0]).toMatchObject({ scale: 0.1, width: 60, height: 40 });
   });
 
   it('draws the chosen sheets and refuses an empty choice', () => {
@@ -472,6 +480,31 @@ describe('board drawing', () => {
     expect(() => exportPcbDrawing(withoutOutline, empty.footprints, empty.symbols, {})).toThrow('Kartta çizilecek bir şey yok');
   });
 
+  it('gives a small board a page of its own at every scale, with or without title block and drill table', async () => {
+    await ready;
+    for (const titleBlock of [true, false]) {
+      for (const drillTable of [true, false]) {
+        for (const scale of ['fit', 0.5, 1, 2, 5] as const) {
+          for (const margin of [0, 5, 20]) {
+            const label = JSON.stringify({ titleBlock, drillTable, scale, margin });
+            const result = exportPcbDrawing(routed.project, routed.footprints, routed.symbols, { paper: 'auto', scale, margin, titleBlock, drillTable });
+            const page = result.pages[0] as DrawingPage;
+            expect(result.warnings, label).toEqual([]);
+            if (scale !== 'fit') expect(page.scale, label).toBe(scale);
+            expect(Number.isInteger(page.width) && Number.isInteger(page.height), label).toBe(true);
+            // The board lies inside the drawing area, and the area inside the paper.
+            const outline = all(byId(parseXml(page.svg), 'p1-layer-outline') as XmlElement, (element) => element.name === 'path')[0];
+            const box = boxOf(pathPoints(outline?.attributes.d ?? ''));
+            const area = { minX: page.area.x * UNITS_PER_MM, minY: page.area.y * UNITS_PER_MM, maxX: (page.area.x + page.area.width) * UNITS_PER_MM, maxY: (page.area.y + page.area.height) * UNITS_PER_MM };
+            expect(box.minX >= area.minX - 0.02 && box.maxX <= area.maxX + 0.02 && box.minY >= area.minY - 0.02 && box.maxY <= area.maxY + 0.02, label).toBe(true);
+            expect(box.maxX - box.minX, label).toBeCloseTo(36 * page.scale * UNITS_PER_MM, 1);
+            expect(page.area.x >= margin && page.area.y >= margin && page.area.x + page.area.width <= page.width - margin && page.area.y + page.area.height <= page.height - margin, label).toBe(true);
+          }
+        }
+      }
+    }
+  });
+
   it('describes what can be drawn', async () => {
     await ready;
     const description = describeDrawing(routed.project, routed.footprints, routed.symbols, 'en');
@@ -481,5 +514,171 @@ describe('board drawing', () => {
     expect(description.layers.find((layer) => layer.id === 'top_copper')?.name).toBe('Top Copper');
     expect(description.footprints).toBe(3);
     expect(description.holes).toBe(6);
+  });
+});
+
+describe('copper zones, mask and paste in a board drawing', () => {
+  const OUTLINE = [
+    { x: 1, y: 1 },
+    { x: 35, y: 1 },
+    { x: 35, y: 21 },
+    { x: 1, y: 21 },
+  ];
+  const REFILLED = 'Bakır bölgelerin dolgusu güncel değildi; çizim için yeniden hesaplandı (proje değişmedi).';
+
+  /** The routed LED board with a ground zone over the bottom side; the zone is not filled yet. */
+  const build = async (namespace: string): Promise<ProjectBuilder> => {
+    const builder = ledCircuit(namespace);
+    await builder.autoroute();
+    builder.zone('GND', 'bottom_copper', OUTLINE);
+    return builder;
+  };
+  const copperGroup = (page: DrawingPage): XmlElement => byId(parseXml(page.svg), 'p1-layer-bottom_copper') as XmlElement;
+  /** The fills of zones are the only shapes of a copper layer that are filled with the even-odd rule. */
+  const zonePaths = (page: DrawingPage): XmlElement[] => all(copperGroup(page), (element) => element.name === 'path' && element.attributes['fill-rule'] === 'evenodd');
+  /** The rings of a path: the points from one "M" to the next. */
+  const ringsOf = (d: string): Array<Array<{ x: number; y: number }>> => {
+    const rings: Array<Array<{ x: number; y: number }>> = [];
+    for (const point of pathPoints(d)) {
+      if (point.command === 'M') rings.push([]);
+      rings[rings.length - 1]?.push({ x: point.x, y: point.y });
+    }
+    return rings;
+  };
+
+  it.each([false, true])('prints the fill as solid copper in black and white, polygon by polygon (mirrored: %s)', async (mirror) => {
+    const builder = (await build('dwgzone')).fillZones();
+    const fill = builder.project.pcb.zones[0]?.fill;
+    expect(fill?.polygons.length).toBeGreaterThan(0);
+    const result = exportPcbDrawing(builder.project, builder.footprints, builder.symbols, { scale: 1, colorMode: 'monochrome', mirror, layers: ['bottom_copper', 'outline'] });
+    expect(result.warnings).toEqual([]);
+    const page = result.pages[0] as DrawingPage;
+    const paths = zonePaths(page);
+    expect(paths).toHaveLength(fill?.polygons.length ?? 0);
+    paths.forEach((path, index) => {
+      // As black as a track: no tint.
+      expect(path.attributes.fill).toBe('#000000');
+      expect(path.attributes['fill-opacity']).toBeUndefined();
+      // The shape is the fill of the zone, ring by ring and point by point.
+      const polygon = fill?.polygons[index];
+      const expected = [polygon?.outer ?? [], ...(polygon?.holes ?? [])];
+      const drawn = ringsOf(path.attributes.d ?? '');
+      expect(drawn).toHaveLength(expected.length);
+      expected.forEach((ring, ringIndex) => {
+        expect(drawn[ringIndex]).toHaveLength(ring.length);
+        ring.forEach((point, pointIndex) => {
+          const at = toPage(page, point.x, point.y);
+          const got = drawn[ringIndex]?.[pointIndex];
+          expect(close(got?.x ?? NaN, at.x) && close(got?.y ?? NaN, at.y), `polygon ${index}, ring ${ringIndex}, point ${pointIndex}`).toBe(true);
+        });
+      });
+    });
+    // The outline the user drew is not copper: nothing of the layer is dashed, nothing is translucent.
+    expect(all(copperGroup(page), (element) => element.attributes['stroke-dasharray'] !== undefined)).toEqual([]);
+    expect(all(copperGroup(page), (element) => element.attributes['fill-opacity'] !== undefined || element.attributes['stroke-opacity'] !== undefined)).toEqual([]);
+    // The tracks of the layer are drawn as before, above the fill.
+    const tracks = builder.project.pcb.tracks.filter((track) => track.layer === 'bottom_copper');
+    const stroked = all(copperGroup(page), (element) => element.name === 'path' && element.attributes.fill === 'none');
+    expect(stroked.flatMap((element) => pathPoints(element.attributes.d ?? '').filter((point) => point.command === 'M'))).toHaveLength(tracks.length);
+  });
+
+  it('tints the fill and dashes the outline of the zone in colour, as the editor shows it', async () => {
+    const builder = (await build('dwgzone')).fillZones();
+    const result = exportPcbDrawing(builder.project, builder.footprints, builder.symbols, { scale: 1, layers: ['bottom_copper', 'outline'] });
+    const page = result.pages[0] as DrawingPage;
+    const paths = zonePaths(page);
+    expect(paths.length).toBeGreaterThan(0);
+    for (const path of paths) {
+      expect(path.attributes.fill).toBe('#2f5fbf');
+      expect(path.attributes['fill-opacity']).toBe('0.42');
+    }
+    const dashed = all(copperGroup(page), (element) => element.attributes['stroke-dasharray'] !== undefined);
+    expect(dashed).toHaveLength(1);
+    const corners = pathPoints(dashed[0]?.attributes.d ?? '');
+    OUTLINE.forEach((corner, index) => {
+      const at = toPage(page, corner.x, corner.y);
+      expect(close(corners[index]?.x ?? NaN, at.x) && close(corners[index]?.y ?? NaN, at.y), `corner ${index}`).toBe(true);
+    });
+  });
+
+  it('draws a zone that was never filled from a fresh fill and leaves the project as it is', async () => {
+    const builder = await build('dwgzone');
+    const project = builder.project;
+    const before = JSON.stringify(project);
+    expect(project.pcb.zones[0]?.fill).toBeUndefined();
+    const options = { scale: 1, colorMode: 'monochrome', layers: ['bottom_copper'] } as const;
+    const drawn = exportPcbDrawing(project, builder.footprints, builder.symbols, options);
+    expect(drawn.warnings).toEqual([REFILLED]);
+    expect(builder.project).toBe(project);
+    expect(JSON.stringify(project)).toBe(before);
+    // Drawn again (a preview): the same drawing.
+    expect(exportPcbDrawing(project, builder.footprints, builder.symbols, options).pages[0]?.svg).toBe(drawn.pages[0]?.svg);
+
+    // What was drawn is the fill the editor computes for this board.
+    const filled = (await build('dwgzone')).fillZones();
+    const reference = exportPcbDrawing(filled.project, filled.footprints, filled.symbols, options);
+    expect(reference.warnings).toEqual([]);
+    const shapes = (page: DrawingPage | undefined): string[] => zonePaths(page as DrawingPage).map((element) => element.attributes.d ?? '');
+    expect(shapes(drawn.pages[0]).length).toBeGreaterThan(0);
+    expect(shapes(drawn.pages[0])).toEqual(shapes(reference.pages[0]));
+  });
+
+  it('does not draw a fill that is out of date: a track laid after the fill is kept clear', async () => {
+    const builder = (await build('dwgzone')).fillZones();
+    const options = { scale: 1, colorMode: 'monochrome', layers: ['bottom_copper'] } as const;
+    const shapes = (result: ReturnType<typeof exportPcbDrawing>): string[] => zonePaths(result.pages[0] as DrawingPage).map((element) => element.attributes.d ?? '');
+    const original = shapes(exportPcbDrawing(builder.project, builder.footprints, builder.symbols, options));
+    // A track of another net across the zone: the stored fill would short it to ground.
+    const other = builder.netOfPin('R1.2')?.name ?? '';
+    builder.track(other, 'bottom_copper', [
+      { x: 4, y: 3 },
+      { x: 32, y: 3 },
+    ]);
+    const stored = JSON.stringify(builder.project.pcb.zones[0]?.fill);
+    const stale = exportPcbDrawing(builder.project, builder.footprints, builder.symbols, options);
+    expect(stale.warnings).toEqual([REFILLED]);
+    expect(shapes(stale)).not.toEqual(original);
+    expect(JSON.stringify(builder.project.pcb.zones[0]?.fill)).toBe(stored);
+    // The same copper as after "fill the zones again" in the editor.
+    builder.fillZones();
+    const refreshed = exportPcbDrawing(builder.project, builder.footprints, builder.symbols, options);
+    expect(refreshed.warnings).toEqual([]);
+    expect(shapes(stale)).toEqual(shapes(refreshed));
+  });
+
+  it('draws the openings of the solder mask and of the paste stencil solid in black and white, as tints in colour', () => {
+    const builder = ledCircuit('dwgmask');
+    // R1 becomes a surface-mount part: only such a part has paste.
+    builder.apply({ type: 'batch', label: 'SMD', commands: [{ type: 'component.update', componentId: builder.component('R1').id, changes: { footprintId: 'chip_0805' } }] });
+    const resistor = builder.project.pcb.footprints.find((entry) => entry.componentId === builder.component('R1').id);
+    builder.apply({ type: 'batch', label: 'Ayak izi', commands: [{ type: 'pcb.item.update', kind: 'footprint', id: resistor?.id ?? '', changes: { footprintId: 'chip_0805' } }] });
+    const flat = flattenPcb(builder.project, builder.footprints, builder.symbols);
+    const maskOpenings = flat.pads.filter((pad) => pad.shape && (!pad.smd || pad.side === 'top')).length;
+    const pasteOpenings = flat.pads.filter((pad) => pad.shape && pad.smd && pad.side === 'top').length;
+    expect([maskOpenings, pasteOpenings]).toEqual([6, 2]);
+    const painted = (page: DrawingPage, layer: string): XmlElement[] => all(byId(parseXml(page.svg), `p1-layer-${layer}`) as XmlElement, (element) => element.name === 'path');
+
+    const mono = exportPcbDrawing(builder.project, builder.footprints, builder.symbols, { scale: 1, colorMode: 'monochrome', layers: ['top_copper', 'top_mask', 'top_paste', 'outline'] }).pages[0] as DrawingPage;
+    expect(painted(mono, 'top_mask').map((element) => [element.attributes.fill, element.attributes['fill-opacity']])).toEqual(Array.from({ length: maskOpenings }, () => ['#000000', undefined]));
+    expect(painted(mono, 'top_paste').map((element) => [element.attributes.fill, element.attributes['fill-opacity']])).toEqual(Array.from({ length: pasteOpenings }, () => ['#000000', undefined]));
+    // Black and white is black and white: no other colour and nothing translucent on the whole page.
+    const everything = all(parseXml(mono.svg));
+    const colours = new Set(everything.flatMap((element) => [element.attributes.fill, element.attributes.stroke]).filter((value): value is string => value !== undefined && value !== 'none'));
+    expect([...colours].sort()).toEqual(['#000000', '#ffffff']);
+    expect(everything.filter((element) => Object.keys(element.attributes).some((name) => name.endsWith('opacity')))).toEqual([]);
+
+    const colour = exportPcbDrawing(builder.project, builder.footprints, builder.symbols, { scale: 1, layers: ['top_mask', 'top_paste', 'outline'] }).pages[0] as DrawingPage;
+    expect(painted(colour, 'top_mask').map((element) => [element.attributes.fill, element.attributes['fill-opacity']])).toEqual(Array.from({ length: maskOpenings }, () => ['#7a3a8a', '0.35']));
+    expect(painted(colour, 'top_paste').map((element) => [element.attributes.fill, element.attributes['fill-opacity']])).toEqual(Array.from({ length: pasteOpenings }, () => ['#7f7f7f', '0.6']));
+  });
+
+  it('leaves the zones of layers that are not drawn alone', async () => {
+    const builder = await build('dwgzone');
+    const result = exportPcbDrawing(builder.project, builder.footprints, builder.symbols, { layers: ['top_copper', 'outline'] });
+    expect(result.warnings).toEqual([]);
+    const svg = parseXml((result.pages[0] as DrawingPage).svg);
+    expect(byId(svg, 'p1-layer-bottom_copper')).toBeUndefined();
+    const top = byId(svg, 'p1-layer-top_copper') as XmlElement;
+    expect(all(top, (element) => element.attributes['fill-rule'] === 'evenodd' || element.attributes['stroke-dasharray'] !== undefined)).toEqual([]);
   });
 });

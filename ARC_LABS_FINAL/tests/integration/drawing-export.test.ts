@@ -5,13 +5,14 @@
  *
  * Each SVG is read back: it is well-formed, every part drawn in the schematic has its reference
  * on the page, the board has its true size at 1:1, and the drill table of the drawing lists
- * exactly the holes of the Excellon files of the manufacturing export.
+ * exactly the holes of the Excellon files of the manufacturing export. A copper zone added in
+ * the editor is printed in black and white as the copper of the Gerber file, from a fresh fill.
  */
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import type { Project } from '@notreda/shared';
 import { describe, expect, it } from 'vitest';
-import { updateComponent } from '@notreda/pcb-schematic';
+import { addZone, updateComponent } from '@notreda/pcb-schematic';
 import { CircuitLibraryStore } from '../../apps/desktop/src/main/services/circuitLibraryStore';
 import { validatePdfPages } from '../../apps/desktop/src/main/services/printDocument';
 import { createEdaBench } from '../support/eda';
@@ -43,7 +44,7 @@ function assertWellFormed(svg: string): void {
 const textsOf = (svg: string): string[] => [...svg.matchAll(/<text\b[^>]*>([^<]*)<\/text>/g)].map((match) => decode(match[1] as string));
 
 describe.each(CIRCUITS)('drawings of the library circuit %s', (id) => {
-  it('draws the schematic and the routed board; the drill table agrees with the Excellon export', async () => {
+  it('draws the schematic and the routed board; the drill table and a copper zone agree with the manufacturing export', async () => {
     const index = await store.index();
     const entry = index.circuits.find((circuit) => circuit.id === id);
     expect(entry).toBeDefined();
@@ -108,6 +109,57 @@ describe.each(CIRCUITS)('drawings of the library circuit %s', (id) => {
       const total = tableWords.indexOf('Toplam');
       expect(Number(tableWords[total + 1])).toBe(holes);
       for (const [diameter] of tools) expect(tableWords).toContain(String(diameter).replace('.', ','));
+
+      // A copper zone as the PCB editor adds it, not filled yet -------------------------------
+      const routedBoard = bench.project();
+      const cornersX = routedBoard.pcb.board.outline.map((point) => point.x);
+      const cornersY = routedBoard.pcb.board.outline.map((point) => point.y);
+      const [left, right, top, bottom] = [Math.min(...cornersX) + 1, Math.max(...cornersX) - 1, Math.min(...cornersY) + 1, Math.max(...cornersY) - 1];
+      const busiest = [...routedBoard.nets].sort((a, b) => b.pins.length - a.pins.length)[0];
+      bench.module.dispatch(
+        addZone(routedBoard, bench.module.pcbContext(), {
+          netId: busiest?.id ?? null,
+          layer: 'bottom_copper',
+          name: busiest?.name ?? '',
+          outline: [
+            { x: left, y: top },
+            { x: right, y: top },
+            { x: right, y: bottom },
+            { x: left, y: bottom },
+          ],
+        }).command,
+      );
+      expect(bench.project().pcb.zones).toHaveLength(1);
+      expect(bench.project().pcb.zones[0]?.fill).toBeUndefined();
+      const documentBefore = lab.session.getDocument();
+      const revisionBefore = lab.session.getState().revision;
+
+      // The black-and-white print of the bottom copper, seen from below: solid copper from a fresh fill.
+      const artwork = bench.service.exportDrawing({ kind: 'pcb', paper: 'auto', orientation: 'landscape', margin: 5, scale: 1, colorMode: 'monochrome', titleBlock: false, layers: ['bottom_copper', 'outline'], mirror: true, drillTable: false, padNumbers: false, date: DATE });
+      expect(artwork.warnings).toEqual(['Bakır bölgelerin dolgusu güncel değildi; çizim için yeniden hesaplandı (proje değişmedi).']);
+      const artworkSvg = artwork.pages[0]?.svg ?? '';
+      assertWellFormed(artworkSvg);
+      const copper = /<g id="p1-layer-bottom_copper"[\s\S]*?<\/g>/.exec(artworkSvg)?.[0] ?? '';
+      const fills = [...copper.matchAll(/<path d="([^"]+)" fill="([^"]+)"( fill-opacity="[^"]+")? fill-rule="evenodd"\/>/g)];
+      expect(fills.length).toBeGreaterThan(0);
+      for (const fill of fills) {
+        expect(fill[2]).toBe('#000000');
+        expect(fill[3]).toBeUndefined();
+      }
+      expect(copper).not.toContain('stroke-dasharray');
+      expect(copper).not.toContain('opacity');
+      // Making the drawing only read the project: the zone is still unfilled there.
+      expect(lab.session.getDocument()).toBe(documentBefore);
+      expect(lab.session.getState().revision).toBe(revisionBefore);
+      expect(bench.project().pcb.zones[0]?.fill).toBeUndefined();
+
+      // The same copper as the Gerber file of the layer: one region there per ring of the print.
+      const fabrication = await bench.service.exportManufacturing({ creationDate: '2026-12-20T00:00:00Z' });
+      expect(fabrication?.report.zones).toEqual({ count: 1, regenerated: true });
+      const regions = fabrication?.report.layers.find((layer) => layer.function === 'Bottom Copper')?.regions ?? 0;
+      const rings = fills.reduce((sum, fill) => sum + ((fill[1] as string).match(/M/g)?.length ?? 0), 0);
+      expect(regions).toBeGreaterThan(0);
+      expect(rings).toBe(regions);
     } finally {
       bench.dispose();
     }

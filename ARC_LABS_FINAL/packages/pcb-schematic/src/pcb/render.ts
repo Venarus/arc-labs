@@ -35,6 +35,13 @@ export interface PcbRenderOptions {
   ratsnestNetId?: Id | null;
   highlightNetId?: Id | null;
   markers?: readonly PcbMarker[];
+  /**
+   * How areas are drawn: the fills of copper zones and the openings of the solder mask and of
+   * the paste stencil. "tint" (the editors): translucent, so what lies below stays visible, and
+   * a zone has the dashed outline the user drew. "solid" (a print in one colour): an area is as
+   * dark as a track; the outline of a zone is not copper and is left out.
+   */
+  areaStyle?: 'tint' | 'solid';
 }
 
 export interface PcbRenderStats {
@@ -220,8 +227,9 @@ export function renderPcb(
         continue;
       }
       const selected = options.selection.has(`zone:${zone.id}`);
+      const solid = options.areaStyle === 'solid';
       if (zone.fill && zone.fill.polygons.length > 0) {
-        ctx.fillStyle = withAlpha(color, dim(zone.netId) ? 0.14 : 0.42);
+        ctx.fillStyle = solid ? color : withAlpha(color, dim(zone.netId) ? 0.14 : 0.42);
         for (const polygon of zone.fill.polygons) {
           ctx.beginPath();
           for (const ring of [polygon.outer, ...polygon.holes]) {
@@ -236,6 +244,9 @@ export function renderPcb(
           }
           ctx.fill('evenodd');
         }
+      }
+      if (solid && !selected) {
+        continue;
       }
       ctx.strokeStyle = selected ? theme.selection : withAlpha(color, 0.9);
       ctx.lineWidth = Math.max(0.1, pixel * (selected ? 2 : 1));
@@ -372,11 +383,11 @@ export function renderPcb(
         continue;
       }
       if (layers.visible[maskLayer]) {
-        ctx.fillStyle = withAlpha(layers.colors[maskLayer], 0.35);
+        ctx.fillStyle = options.areaStyle === 'solid' ? layers.colors[maskLayer] : withAlpha(layers.colors[maskLayer], 0.35);
         drawPadShape(ctx, pad, pad.pad.maskMargin ?? 0.05);
       }
       if (layers.visible[pasteLayer] && pad.smd) {
-        ctx.fillStyle = withAlpha(layers.colors[pasteLayer], 0.6);
+        ctx.fillStyle = options.areaStyle === 'solid' ? layers.colors[pasteLayer] : withAlpha(layers.colors[pasteLayer], 0.6);
         drawPadShape(ctx, pad, -(pad.pad.pasteMargin ?? 0));
       }
     }
