@@ -29,6 +29,8 @@ export type DialogState =
   | { kind: 'circuits' }
   | { kind: 'command-palette' }
   | { kind: 'save-layout' }
+  /** Vector drawing of the schematic sheets or of the board (SVG / PDF). */
+  | { kind: 'drawing-export'; drawing: 'schematic' | 'pcb' }
   | { kind: 'recovery'; entries: RecoveryEntry[] }
   /** Differences between an earlier version (`before`) and the open project. */
   | { kind: 'compare'; comparison: ProjectComparison; before: Project; beforeLabel: string; afterLabel: string }

@@ -70,6 +70,8 @@ function AppMenuBar() {
           item('compare-file', t('menu.compareFile'), actions.compareWithFile, { disabled: !hasDocument }),
           { kind: 'heading', label: t('menu.exportProject') },
           ...exportEntries,
+          item('export-drawing-schematic', t('menu.exportSchematicDrawing'), actions.exportSchematicDrawing, { disabled: !hasDocument }),
+          item('export-drawing-pcb', t('menu.exportPcbDrawing'), actions.exportPcbDrawing, { disabled: !hasDocument }),
           separator,
           item('close', t('menu.closeProject'), actions.closeProject, { disabled: !hasDocument }),
           item('settings', t('menu.settings'), actions.settings, { shortcut: 'Ctrl+,' }),

@@ -21,6 +21,7 @@ export const CAPABILITIES = {
   pcbDesignRuleCheck: 'pcb.drc',
   pcbRouting: 'pcb.routing',
   pcbManufacturingExport: 'pcb.manufacturing-export',
+  pcbDrawingExport: 'pcb.drawing-export',
 } as const;
 export type Capability = (typeof CAPABILITIES)[keyof typeof CAPABILITIES];
 
@@ -51,6 +52,7 @@ export const CAPABILITY_RULES: Record<Capability, CapabilityRule> = {
   'pcb.drc': { module: '@notreda/pcb-schematic', requiredApi: ['runDesignRuleCheck'] },
   'pcb.routing': { module: '@notreda/pcb-schematic', requiredApi: ['createPcbEditor'] },
   'pcb.manufacturing-export': { module: '@notreda/pcb-schematic', requiredApi: [] },
+  'pcb.drawing-export': { module: '@notreda/pcb-schematic', requiredApi: ['describeDrawing', 'exportDrawing'] },
 };
 
 export function isKnownCapability(value: string): value is Capability {

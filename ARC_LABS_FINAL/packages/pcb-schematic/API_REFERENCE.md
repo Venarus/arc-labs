@@ -204,6 +204,10 @@ switches the layer —, `undoStep`, `setWidth`, `toggleCorner`, `result`), `rout
 | `computeSyncPlan`, `applySyncPlan`, `pcbNeedsSync` | Schematic → PCB update |
 | `exportManufacturing(project, footprints, symbols, settings)` | Manufacturing package; `reportToText(report, locale)` |
 | `buildBom`, `bomToCsv`, `buildPlacement`, `placementToCsv`, `buildExcellon`, `collectDrills`, `GerberWriter` | Individual exporters |
+| `exportSchematicDrawing(project, symbols, options)` | Vector drawing of the schematic: one SVG page per sheet (paper `A4`/`A3`/`A2`/`Letter`/`Tabloid`/`auto`, orientation, margin, scale `fit` or paper mm per sheet mm, colour or monochrome, frame and title block). Drawn by the editor's renderer into an `SvgCanvas` with a print theme |
+| `exportPcbDrawing(project, footprints, symbols, options)` | Vector drawing of the board: chosen layers (one SVG group each, the far side first), view from the bottom (`mirror`), scale (1:1 for a print of the true size; a scale that does not fit is reduced and reported in `warnings`), drill table (same holes as `collectDrills`), scale bar, pad numbers |
+| `describeDrawing(project, footprints, symbols, locale)`, `drillTable(flat)`, `scaleLabel(scale, locale)` | What can be drawn (sheets, layers of the stackup, board size, holes); the rows of the drill table |
+| `SvgCanvas`, `parseColor`, `parseFont`, `escapeXml`, `svgNumber` | A Canvas 2D context that writes SVG (paths in page units, text kept as text, transparent paint left out) |
 | `verifyGerber(text)`, `verifyExcellon(text)` | Structural re-verification of generated files |
 | `validateProject`, `parseProjectJson`, `serializeProject` | Document validation and canonical JSON |
 | `validateSymbolDefinition`, `validateFootprintDefinition` | Library validation |

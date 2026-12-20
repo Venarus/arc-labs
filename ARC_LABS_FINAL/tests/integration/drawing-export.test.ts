@@ -1,0 +1,113 @@
+/**
+ * Vector drawings of circuits of the educational library, made through the application's EDA
+ * service the way the export dialog makes them: the schematic drawn from the nets of the project,
+ * the board after the automatic steps of the PCB workspace (transfer, placement, routing).
+ *
+ * Each SVG is read back: it is well-formed, every part drawn in the schematic has its reference
+ * on the page, the board has its true size at 1:1, and the drill table of the drawing lists
+ * exactly the holes of the Excellon files of the manufacturing export.
+ */
+import path from 'node:path';
+import { describe, expect, it } from 'vitest';
+import { updateComponent } from '@notreda/pcb-schematic';
+import { CircuitLibraryStore } from '../../apps/desktop/src/main/services/circuitLibraryStore';
+import { validatePdfPages } from '../../apps/desktop/src/main/services/printDocument';
+import { createEdaBench } from '../support/eda';
+import { Lab } from '../support/lab';
+import { workspaceRoot } from '../support/library';
+
+const store = new CircuitLibraryStore(path.join(workspaceRoot, 'apps', 'desktop', 'assets', 'circuits'));
+const CIRCUITS = ['npn-anahtar-led', 'ne555-kararsiz-flasor', 've-kapisi-74hc08'];
+const DATE = '2026-12-20';
+
+const decode = (value: string): string => value.replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&amp;/g, '&');
+
+/** Tag balance of an SVG document (the drawings have no comments, CDATA or entities beyond the five). */
+function assertWellFormed(svg: string): void {
+  const stack: string[] = [];
+  const body = svg.replace(/^<\?xml[^>]*\?>\s*/, '');
+  for (const match of body.matchAll(/<(\/?)([A-Za-z][\w:-]*)((?:\s+[\w:-]+="[^"<]*")*)\s*(\/?)>/g)) {
+    const [, closing, name, , selfClosing] = match as unknown as [string, string, string, string, string];
+    if (closing) expect(stack.pop(), `</${name}>`).toBe(name);
+    else if (!selfClosing) stack.push(name);
+  }
+  expect(stack).toEqual([]);
+  // Nothing that looks like a tag was left unparsed (an unquoted attribute, a stray "<").
+  const tags = body.match(/</g)?.length ?? 0;
+  const parsed = [...body.matchAll(/<(\/?)([A-Za-z][\w:-]*)((?:\s+[\w:-]+="[^"<]*")*)\s*(\/?)>/g)].length;
+  expect(parsed).toBe(tags);
+}
+
+const textsOf = (svg: string): string[] => [...svg.matchAll(/<text\b[^>]*>([^<]*)<\/text>/g)].map((match) => decode(match[1] as string));
+
+describe.each(CIRCUITS)('drawings of the library circuit %s', (id) => {
+  it('draws the schematic and the routed board; the drill table agrees with the Excellon export', async () => {
+    const index = await store.index();
+    const entry = index.circuits.find((circuit) => circuit.id === id);
+    expect(entry).toBeDefined();
+    const loaded = await store.open(id);
+    const lab = await Lab.create(entry?.title ?? id, { expansions: true });
+    lab.session.load(loaded.project);
+    const bench = createEdaBench(lab);
+    try {
+      // Schematic ---------------------------------------------------------------------------
+      const description = bench.service.describeDrawing();
+      expect(description?.sheets.length).toBeGreaterThan(0);
+      const schematic = bench.service.exportDrawing({ kind: 'schematic', paper: 'A4', orientation: 'landscape', margin: 10, scale: 'fit', colorMode: 'color', titleBlock: true, date: DATE });
+      expect(schematic.warnings).toEqual([]);
+      expect(schematic.pages).toHaveLength(description?.sheets.length ?? 0);
+      const sheetSvg = schematic.pages[0]?.svg ?? '';
+      assertWellFormed(sheetSvg);
+      const words = textsOf(sheetSvg);
+      const drawn = new Set(bench.project().schematic.sheets.flatMap((sheet) => sheet.symbols.map((symbol) => symbol.componentId)));
+      expect(drawn.size).toBeGreaterThan(0);
+      for (const componentId of drawn) {
+        const reference = lab.project.components.find((component) => component.id === componentId)?.reference ?? '';
+        // A part with several units is labelled per unit ("U1A", "U1B").
+        expect(words.some((word) => word === reference || word.startsWith(reference)), `${id}: ${reference}`).toBe(true);
+      }
+      expect(words).toContain(loaded.project.name);
+      // The pages pass the checks of the PDF printer of the main process.
+      expect(validatePdfPages(schematic.pages.map((page) => ({ svg: page.svg, width: page.width, height: page.height })))).toHaveLength(schematic.pages.length);
+
+      // Board: the automatic steps of the PCB workspace ---------------------------------------
+      const first = bench.module.computeSyncPlan();
+      for (const change of first.changes) {
+        if (change.type !== 'decision_required' || !change.recommended) continue;
+        bench.module.dispatch(updateComponent(bench.project(), bench.module.schematicContext(), { componentId: change.componentId, changes: { footprintId: change.recommended, pcbPolicy: 'include' } }));
+      }
+      bench.module.applySyncPlan(bench.module.computeSyncPlan());
+      bench.module.autoPlace();
+      const routed = await bench.module.autoRoute({}).promise;
+      bench.module.applyAutoroute(routed);
+
+      const board = bench.service.describeDrawing()?.board;
+      expect(board).not.toBeNull();
+      const pcb = bench.service.exportDrawing({ kind: 'pcb', paper: 'auto', orientation: 'landscape', margin: 5, scale: 1, colorMode: 'color', titleBlock: true, date: DATE });
+      expect(pcb.warnings).toEqual([]);
+      const pcbSvg = pcb.pages[0]?.svg ?? '';
+      assertWellFormed(pcbSvg);
+      expect(pcb.pages[0]?.scale).toBe(1);
+      // The outline at 1:1: as wide and as high as the board (20 SVG units per millimetre).
+      const outline = /<g id="p1-layer-outline"[^>]*>\s*<path d="([^"]+)"/.exec(pcbSvg)?.[1] ?? '';
+      const points = [...outline.matchAll(/[ML](-?[\d.]+) (-?[\d.]+)/g)].map((match) => [Number(match[1]), Number(match[2])] as const);
+      const xs = points.map((point) => point[0]);
+      const ys = points.map((point) => point[1]);
+      expect(Math.max(...xs) - Math.min(...xs)).toBeCloseTo((board?.width ?? 0) * 20, 0);
+      expect(Math.max(...ys) - Math.min(...ys)).toBeCloseTo((board?.height ?? 0) * 20, 0);
+
+      // The drill table lists the holes of the Excellon files.
+      const pack = await bench.service.exportManufacturing({ creationDate: '2026-12-20T00:00:00Z' });
+      const tools = (pack?.report.drill.tools ?? []).map((tool) => [tool.diameterMm, tool.count] as const);
+      const holes = tools.reduce((sum, [, count]) => sum + count, 0);
+      const table = /<g id="p1-drill-table"[\s\S]*?<\/g>/.exec(pcbSvg)?.[0] ?? '';
+      const tableWords = textsOf(table);
+      expect(tableWords).toContain('Delik tablosu');
+      const total = tableWords.indexOf('Toplam');
+      expect(Number(tableWords[total + 1])).toBe(holes);
+      for (const [diameter] of tools) expect(tableWords).toContain(String(diameter).replace('.', ','));
+    } finally {
+      bench.dispose();
+    }
+  });
+});

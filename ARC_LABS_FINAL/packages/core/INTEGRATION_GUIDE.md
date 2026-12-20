@@ -71,6 +71,7 @@ Kayıt sırasında denetlenenler ve olası ret kodları:
 | `pcb.view3d` | pcb-schematic | `createPcb3DView` | 3D PCB çalışma alanı |
 | `pcb.drc` | pcb-schematic | `runDesignRuleCheck` | (çekirdek çağrısı entegrasyonda eklenecek) |
 | `pcb.routing`, `pcb.manufacturing-export` | pcb-schematic | — | Bilgi amaçlı; dışa aktarım için §4 `exchange` |
+| `pcb.drawing-export` | pcb-schematic | `describeDrawing`, `exportDrawing` | Şematik ve kart çizimleri (SVG sayfaları; PDF'yi kabuk üretir) |
 
 Tanım: `src/integration/capabilities.ts`.
 

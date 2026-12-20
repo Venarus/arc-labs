@@ -19,6 +19,7 @@ import {
   i18n,
   log,
   openDialog,
+  registry,
   requestPlacement,
   resolveDefinition,
   session,
@@ -171,6 +172,12 @@ commandCatalogue.register('file', (context) => {
     command('file.compare-file', 'file', 'compareFile', actions.compareWithFile, { keywords: ['fark', 'diff', 'sürüm', 'version'] }),
     command('file.close', 'file', 'closeProject', actions.closeProject),
   );
+  if (registry.getApi('@notreda/pcb-schematic')?.exportDrawing) {
+    list.push(
+      command('file.export-drawing:schematic', 'schematic', 'exportSchematic', actions.exportSchematicDrawing, { keywords: ['svg', 'pdf', 'yazdır', 'print', 'çizim', 'drawing', 'şema'] }),
+      command('file.export-drawing:pcb', 'pcb', 'exportPcb', actions.exportPcbDrawing, { keywords: ['svg', 'pdf', 'yazdır', 'print', 'çizim', 'drawing', 'kart', 'board', 'delik', 'drill'] }),
+    );
+  }
   for (const format of exchange.listExporters()) {
     const name = format.label[i18n.getLanguage()] ?? format.label.tr ?? format.id;
     const category: CommandCategory = format.id.startsWith('pcb-') ? 'pcb' : format.id.startsWith('spice') ? 'simulation' : 'file';

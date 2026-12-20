@@ -120,6 +120,28 @@ export {
   type ManufacturingExportSettings,
   type ManufacturingPackage,
 } from './export/manufacturing';
+export {
+  PAPER_CHOICES,
+  PAPER_SIZES,
+  UNITS_PER_MM,
+  describeDrawing,
+  drillTable,
+  exportPcbDrawing,
+  exportSchematicDrawing,
+  scaleLabel,
+  sheetContentBounds,
+  type DrawingBox,
+  type DrawingDescription,
+  type DrawingOptions,
+  type DrawingPage,
+  type DrawingResult,
+  type DrillTableRow,
+  type PaperChoice,
+  type PaperName,
+  type PcbDrawingOptions,
+  type SchematicDrawingOptions,
+} from './export/drawing/drawing';
+export { SvgCanvas, escapeXml, parseColor, parseFont, svgNumber, type SvgCanvasOptions, type SvgCanvasStats } from './export/drawing/svgCanvas';
 export { GerberWriter } from './export/gerber/gerberWriter';
 export { buildExcellon, collectDrills } from './export/excellon/excellon';
 export { bomToCsv, buildBom, type BomLine } from './export/bom/bom';

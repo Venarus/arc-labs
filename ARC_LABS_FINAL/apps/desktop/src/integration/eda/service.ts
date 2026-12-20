@@ -19,7 +19,14 @@
 import type { ProjectCommand } from '@notreda/core/src/core/project/commands';
 import {
   createPcbSchematicModule,
+  describeDrawing,
+  exportPcbDrawing,
+  exportSchematicDrawing,
   SymbolLibrary,
+  type DrawingDescription,
+  type DrawingOptions,
+  type DrawingResult,
+  type PcbLayerId,
   type DrcResult,
   type EditCommand,
   type ErcResult,
@@ -475,6 +482,25 @@ export class EdaService {
   async exportManufacturing(settings: ManufacturingExportSettings = {}): Promise<ManufacturingPackage | null> {
     if (!this.sync()) return null;
     return this.module.exportManufacturing(settings).promise;
+  }
+
+  /** Sheets, layers and board of the current circuit that a drawing can show; null without a project. */
+  describeDrawing(): DrawingDescription | null {
+    const project = this.sync();
+    return project ? describeDrawing(project, this.module.footprints, this.module.symbols, this.module.locale) : null;
+  }
+
+  /**
+   * Vector drawing of the current circuit: the schematic sheets or the board, drawn by the
+   * renderers of the editors. Throws (with a message for the user) when there is nothing to draw.
+   */
+  exportDrawing(request: DrawingOptions & { kind: 'schematic' | 'pcb'; sheetIds?: readonly string[]; layers?: readonly string[]; mirror?: boolean; drillTable?: boolean; padNumbers?: boolean }): DrawingResult {
+    const project = this.sync();
+    if (!project) throw new Error(this.module.locale === 'en' ? 'No project is open.' : 'Açık proje yok.');
+    const { kind, layers, ...options } = request;
+    const common = { ...options, locale: this.module.locale };
+    if (kind === 'schematic') return exportSchematicDrawing(project, this.module.symbols, common);
+    return exportPcbDrawing(project, this.module.footprints, this.module.symbols, { ...common, ...(layers ? { layers: layers as PcbLayerId[] } : {}) });
   }
 
   dispose(): void {

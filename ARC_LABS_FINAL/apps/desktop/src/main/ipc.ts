@@ -22,6 +22,7 @@ import {
   LOG_LEVELS,
   type AppInfo,
   type AppMetrics,
+  type ExportedDrawing,
   type ExportedFile,
   type ImportedFile,
   type LogLevel,
@@ -36,6 +37,7 @@ import type { AppSettings } from '@notreda/core/src/shared/settings';
 import type { AppPaths } from './appPaths';
 import { isTrustedSender } from './security';
 import { writeFileAtomic } from './services/atomicFile';
+import { DrawingPdfRenderer, validatePdfPages, type PdfPage } from './services/drawingPdf';
 import { isHandle, type DocumentHandles } from './services/documentHandles';
 import type { FileLogger } from './services/logger';
 import { ProjectFileService, readTextFileLimited } from './services/projectFileService';
@@ -359,6 +361,35 @@ export function registerIpcHandlers(deps: IpcDependencies): void {
     lastDirectory = path.dirname(filePath);
     logger.info('project', `Exported ${path.basename(filePath)} (${bytes} bytes)`);
     return { filePath, bytes };
+  });
+
+  /* ------------------------------ drawings ------------------------------ */
+
+  const pdfRenderer = new DrawingPdfRenderer((url) => logger.warn('security', `Blocked request of the drawing printer: ${url}`));
+  handle<ExportedDrawing | null>(IPC_CHANNELS.drawingExportPdf, async (payload) => {
+    const request = asRecord(payload, 'request');
+    const { suggestedName, title } = request;
+    if (typeof suggestedName !== 'string' || typeof title !== 'string') throw invalid('suggestedName and title must be strings');
+    let pages: PdfPage[];
+    try {
+      pages = validatePdfPages(request.pages);
+    } catch (error) {
+      throw invalid(error instanceof Error ? error.message : 'Invalid drawing');
+    }
+    const result = await dialog.showSaveDialog(requireWindow(), {
+      title: deps.i18n.t('dialogs.exportTitle'),
+      defaultPath: path.join(dialogDirectory(), `${sanitizeFileName(suggestedName, 'cizim')}.pdf`),
+      filters: [{ name: 'PDF', extensions: ['pdf'] }],
+    });
+    if (result.canceled || !result.filePath) return null;
+    const filePath = path.extname(result.filePath).toLowerCase() === '.pdf' ? result.filePath : `${result.filePath}.pdf`;
+    const started = Date.now();
+    const pdf = await pdfRenderer.render(pages, title.slice(0, 200));
+    if (pdf.byteLength > MAX_EXPORT_BYTES) throw new AppError('FILE_TOO_LARGE', 'The export exceeds the maximum size');
+    const { bytes } = await writeFileAtomic(filePath, pdf);
+    lastDirectory = path.dirname(filePath);
+    logger.info('project', `Exported drawing ${path.basename(filePath)} (${pages.length} page(s), ${bytes} bytes, ${Date.now() - started} ms)`);
+    return { filePath, bytes, pages: pages.length };
   });
 
   /* --------------------------- recent projects --------------------------- */

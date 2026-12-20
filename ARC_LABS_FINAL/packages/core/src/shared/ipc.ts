@@ -25,6 +25,7 @@ export const IPC_CHANNELS = {
   projectImport: 'notreda:project:import',
   projectCompareRead: 'notreda:project:compare-read',
   projectExport: 'notreda:project:export',
+  drawingExportPdf: 'notreda:drawing:export-pdf',
   recentList: 'notreda:recent:list',
   recentRemove: 'notreda:recent:remove',
   recentClear: 'notreda:recent:clear',
@@ -148,6 +149,18 @@ export interface ExportedFile {
   bytes: number;
 }
 
+/** Pages of a vector drawing (SVG documents in paper millimetres) to be written as one PDF. */
+export interface DrawingPdfRequest {
+  suggestedName: string;
+  /** Title of the PDF document. */
+  title: string;
+  pages: { svg: string; width: number; height: number }[];
+}
+
+export interface ExportedDrawing extends ExportedFile {
+  pages: number;
+}
+
 export interface ImportedFile {
   fileName: string;
   extension: string;
@@ -207,6 +220,10 @@ export interface NotredaBridge {
     /** Lets the user choose a project file to compare with the open project; returns its text (null: cancelled). */
     readForCompare(): Promise<Result<ImportedFile | null>>;
     exportFile(request: ExportRequest): Promise<Result<ExportedFile | null>>;
+  };
+  drawing: {
+    /** Asks for a destination and writes the pages as one vector PDF. Resolves with null when the user cancels. */
+    exportPdf(request: DrawingPdfRequest): Promise<Result<ExportedDrawing | null>>;
   };
   recent: {
     list(): Promise<Result<RecentProject[]>>;

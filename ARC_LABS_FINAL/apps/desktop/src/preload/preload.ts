@@ -41,6 +41,9 @@ const bridge: NotredaBridge = {
     readForCompare: () => invoke(IPC_CHANNELS.projectCompareRead),
     exportFile: (request) => invoke(IPC_CHANNELS.projectExport, request),
   },
+  drawing: {
+    exportPdf: (request) => invoke(IPC_CHANNELS.drawingExportPdf, request),
+  },
   recent: {
     list: () => invoke(IPC_CHANNELS.recentList),
     remove: (recentId) => invoke(IPC_CHANNELS.recentRemove, recentId),

@@ -19,6 +19,7 @@ const AboutDialog = lazy(() => import('./AboutDialog'));
 const CircuitLibraryDialog = lazy(() => import('./CircuitLibraryDialog'));
 const CompareDialog = lazy(() => import('./CompareDialog'));
 const CommandPalette = lazy(() => import('./CommandPalette'));
+const DrawingExportDialog = lazy(() => import('./DrawingExportDialog'));
 
 function ProjectNameDialog({ mode }: { mode: 'new' | 'rename' }) {
   const { t } = useT();
@@ -305,6 +306,12 @@ export function DialogHost() {
       );
     case 'save-layout':
       return <SaveLayoutDialog />;
+    case 'drawing-export':
+      return (
+        <Suspense fallback={null}>
+          <DrawingExportDialog dialog={dialog} />
+        </Suspense>
+      );
     case 'compare':
       return (
         <Suspense fallback={null}>

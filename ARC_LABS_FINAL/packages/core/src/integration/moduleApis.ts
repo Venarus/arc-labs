@@ -192,11 +192,69 @@ export interface DesignRuleViolation {
   position?: Vec2;
 }
 
+/** Paper of a drawing; "auto" is a page just large enough for the drawing at its scale. */
+export const DRAWING_PAPERS = ['A4', 'A3', 'A2', 'Letter', 'Tabloid', 'auto'] as const;
+export type DrawingPaper = (typeof DRAWING_PAPERS)[number];
+export type DrawingKind = 'schematic' | 'pcb';
+
+/** A vector drawing of the schematic or of the board (capability `pcb.drawing-export`). Lengths in millimetres. */
+export interface DrawingRequest {
+  kind: DrawingKind;
+  paper: DrawingPaper;
+  orientation: 'landscape' | 'portrait';
+  /** Distance of the frame from the paper edge. */
+  margin: number;
+  /** "fit", or paper millimetres per drawn millimetre (1 = 1:1). A scale that does not fit is reduced and reported. */
+  scale: 'fit' | number;
+  colorMode: 'color' | 'monochrome';
+  titleBlock: boolean;
+  /** Schematic: the sheets to draw, one page each (all when omitted). */
+  sheetIds?: readonly string[];
+  /** Board: the layers to draw (identifiers from `describeDrawing`). */
+  layers?: readonly string[];
+  /** Board: seen from the bottom side, mirrored. */
+  mirror?: boolean;
+  drillTable?: boolean;
+  padNumbers?: boolean;
+  title?: string;
+  /** YYYY-MM-DD; today when omitted. */
+  date?: string;
+}
+
+export interface DrawingPageOutput {
+  name: string;
+  /** A complete SVG document whose width and height are given in millimetres. */
+  svg: string;
+  width: number;
+  height: number;
+  /** Paper millimetres per drawn millimetre. */
+  scale: number;
+}
+
+export interface DrawingOutput {
+  kind: DrawingKind;
+  pages: DrawingPageOutput[];
+  warnings: string[];
+}
+
+/** What can be drawn now. */
+export interface DrawingSources {
+  sheets: { id: string; name: string; symbols: number }[];
+  layers: { id: string; name: string; kind: string; defaultOn: boolean }[];
+  /** Size of the board outline, null without an outline. */
+  board: { width: number; height: number; thickness: number } | null;
+  footprints: number;
+}
+
 export interface PcbSchematicApi {
   createSchematicEditor?(container: HTMLElement): MountedView | Promise<MountedView>;
   createPcbEditor?(container: HTMLElement): MountedView | Promise<MountedView>;
   createPcb3DView?(container: HTMLElement): MountedView | Promise<MountedView>;
   runDesignRuleCheck?(project: Project): DesignRuleViolation[] | Promise<DesignRuleViolation[]>;
+  /** Sheets, layers and board of the open project that a drawing can show; null without a project. */
+  describeDrawing?(): DrawingSources | null;
+  /** Vector drawing pages of the open project, drawn by the module's own renderers. */
+  exportDrawing?(request: DrawingRequest): DrawingOutput | Promise<DrawingOutput>;
 }
 
 export interface ModuleApiMap {

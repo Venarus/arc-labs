@@ -1,6 +1,6 @@
 /**
  * @notreda/pcb-schematic inside the application: schematic editor, PCB editor, 3D PCB view,
- * rule checks and manufacturing export.
+ * rule checks, manufacturing export and vector drawings of the schematic and the board.
  *
  * The editors work on the one circuit of the project. They hold a projection of the core
  * document, their edits become commands of the core, and nothing electrical is stored twice
@@ -66,7 +66,7 @@ const adapter: NotredaModule<'@notreda/pcb-schematic'> = {
     version: pcbSchematicPackage.version,
     contractVersion: CONTRACT_VERSION,
     displayName: { tr: 'Şematik ve PCB', en: 'Schematic and PCB' },
-    capabilities: ['schematic.editor', 'pcb.editor', 'pcb.view3d', 'pcb.drc', 'pcb.routing', 'pcb.manufacturing-export'],
+    capabilities: ['schematic.editor', 'pcb.editor', 'pcb.view3d', 'pcb.drc', 'pcb.routing', 'pcb.manufacturing-export', 'pcb.drawing-export'],
   },
   activate(context) {
     const active = new EdaService(
@@ -161,6 +161,16 @@ const adapter: NotredaModule<'@notreda/pcb-schematic'> = {
       createSchematicEditor: (container) => mount(container, 'schematic'),
       createPcbEditor: (container) => mount(container, 'pcb'),
       createPcb3DView: (container) => mount(container, 'pcb3d'),
+      describeDrawing: () => active.describeDrawing(),
+      /** Drawings are made in this thread: the renderers write SVG text, which takes milliseconds. */
+      exportDrawing(request) {
+        const result = active.exportDrawing(request);
+        return {
+          kind: result.kind,
+          pages: result.pages.map((page) => ({ name: page.name, svg: page.svg, width: page.width, height: page.height, scale: page.scale })),
+          warnings: result.warnings,
+        };
+      },
       /**
        * Electrical rules of the schematic (codes "ERC/…") and, once the board holds footprints,
        * the design rules of the PCB (codes "DRC/…"). A board nobody has started is not checked:
