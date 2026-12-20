@@ -161,6 +161,7 @@ Bileşen başına ayrıntı: `COMPONENT_SUPPORT_MATRIX.json` → `interaction` (
 | Türkçe tanılama: bağlanmamış uç, kısa devre, toprak yok, yakınsama, desteklenmeyen bileşen, sınır aşımı; çalıştırılamayan tarama için gerekçe (giriş ya da taranan kaynak yok) | ✅ / ☑ | e2e/07 (tanılama listesi), e2e/11 (girişsiz AC taraması); int/robustness, int/sweep-requests |
 | İptal edilebilirlik, arayüzün kilitlenmemesi (iş parçacığı) | ✅ | e2e/09 (durdur); paket/simulation |
 | Eskimiş sonucun uygulanmaması | ✅ | e2e/07 |
+| Simülasyon geçmişi (alt panelde “Geçmiş” sekmesi): biten her analizin özeti (ağ gerilimleri ve bacak akımları için ilk, son, en küçük, en büyük, ortalama değer; analiz, durum, devrenin parmak izi) proje başına kullanıcı profilinde saklanır ve yeniden başlatmadan sonra yerindedir; iki çalışmanın karşılaştırılması (fark, yüzde fark, devre değişmiş mi), CSV olarak kaydetme, temizleme | ✅ | e2e/26 (iki çalışma, karşılaştırma, CSV dosyası diskten okunur, yeniden başlatma; yüzlerce noktalı zaman analizi birkaç kB özet olarak); int/simulation-history (gerçek çözümler, ana sürecin deposu); paket/core `simulation.history`. Dalga biçimi saklanmaz; proje başına 50 çalışma |
 | LM386 ses yükselteci modeli | ⚗ | Motorun kaydında “deneysel” |
 | Çekirdek kütüphanenin modeli olmayan 15 bileşeni (ortak mod şok bobini; DHT11, DHT22, DS18B20, BMP280, MPU6050; SSD1306 OLED; sekiz geliştirme kartı: Mega, Leonardo, Micro, ESP32, ESP8266, Nucleo, Pico, Pico W) | ✖ | Kütüphanede “SİM yok” olarak gösterilir; devrede açık devre sayılır ve tanılamada adıyla bildirilir. Liste: `KNOWN_LIMITATIONS.md` |
 | Genişleme paketinin bileşenleri: **1.088’i aile modeliyle simüle edilir** (58 aile; 132 tam, 956 basitleştirilmiş), 112’si yalnızca iletken | ☑ / ◐ | int/expansion-simulation (bağlamalar: her model bacağı parçanın bir bacağına, her parametre modelin aralığında), int/expansion-simulation-passive / -semiconductor / -analog / -logic: 1.088 parçanın her biri ailesinin referans devresinde çözülür (2.122 ölçüm, `ACCURACY_REPORT.md`); paket/components `families`. **Parça değerleri paketin doğrulanmamış verisidir**; arayüzden uçtan uca yalnızca örnek parçalar denendi (e2e/13) |
@@ -202,6 +203,7 @@ Bütün okumalar simüle edilen devre durumundan hesaplanır; alet ayarları ve 
 | Bağlantı listesi (netlist): şematikteki Netlist bölümü (JSON; dosyaya kaydetme) ve Dosya › Dışa Aktar | ✅ | e2e/07 (dosya projeyle pin pin karşılaştırılır); çekirdek dışa aktarımı kabuk/02 |
 | Parça değerlerinin yazımı (direnç, kapasite, endüktans, pil gerilimi; diğerlerinde parça numarası); SI ön ekleri ve ondalık virgül (“100 µF”, “0,55 Ah”), LED renginin adı | ✅ | e2e/07 (ağ listesi); int/eda-library; paket/pcb-schematic (`format`) |
 | 3D’de yapılan değişikliğin şemaya yansıması | ☑ | int/schematic-from-3d |
+| Şematiği çizim olarak dışa aktarma, SVG / PDF (Dosya menüsü, komut paleti): her sayfa bir çizim sayfası; kâğıt (A4, A3, A2, Letter, Tabloid, çizime göre), yön, kenar boşluğu, ölçek, renkli / siyah-beyaz, çerçeve ve antet; önizleme. PDF vektöreldir, yazılar metindir, yazı tipleri gömülüdür | ✅ | e2e/25 (SVG diskten okunur, XML olarak ayrıştırılır ve yeniden çizilir; PDF diskten okunur: sayfa, kâğıt, gömülü yazı tipleri, metin, resim yok); int/drawing-export (üç kütüphane devresi, 0.10.0 ile kaydedilmiş dört proje; proje değişmez); paket/pcb-schematic `drawing` (her hat bacaktan bacağa, bildirilen ölçek ve konumda). Bir SVG tek sayfadır; PDF kâğıdı tam noktaya yuvarlanır (en çok 0,18 mm) |
 
 ## 7. PCB tasarımı
 
@@ -246,6 +248,7 @@ Bütün okumalar simüle edilen devre durumundan hesaplanır; alet ayarları ve 
 | Malzeme listesi (BOM, CSV) | ✅ | e2e/07; int/pcb-workflow |
 | Yerleştirme dosyası (pick-and-place, CSV) | ✅ | e2e/07; int/pcb-workflow |
 | Üretim ZIP paketi + rapor | ✅ | e2e/07 |
+| Kart çizimi, SVG / PDF (belgeleme ve 1:1 baskı için; üretici dosyası değildir): katman seçimi (her katman ayrı SVG grubunda), alttan aynalı görünüm, ped numaraları, ölçek çubuğu, Excellon dosyasıyla aynı delik tablosu; siyah-beyazda bakır bölgeler Gerber dosyasındaki çokgenlerle dolu çizilir ve dolgu güncel değilse çizim için yeniden hesaplanır | ✅ | e2e/25 (1:1 PDF’in **içinde** ölçülen kart sınırı, çerçeve ve ölçek çubuğu 0,02 mm içinde; delik tablosu; kart ölçüsünde sayfaya alt bakır baskısı); int/drawing-export (delik tablosu = Excellon; baskıdaki bölge halkaları = Gerber bölgeleri; proje değişmez); paket/pcb-schematic `drawing` (dolgu çokgenleri nokta nokta; eski dolgu çizilmez). Bir yazıcıda basılarak ölçülmedi |
 | “Üretime hazır” etiketi | ◐ | Doğrulanmamış bir desen ya da DRC hatası varsa rapor `blocked` (“Engellendi”) olur ve hangi parçanın hangi deseni kullandığını yazar; engel yoksa `not_reviewed` (“İncelenmedi”) kalır, kullanıcı raporu ve dosyaları incelediğini işaretlerse `reviewed_by_user` olur. Uygulama hiçbir kartı kendiliğinden “üretime hazır” diye etiketlemez. Bir üreticiye gönderilerek doğrulama yapılmamıştır |
 
 ## 10. Uygulama kabuğu
@@ -254,6 +257,10 @@ Bütün okumalar simüle edilen devre durumundan hesaplanır; alet ayarları ve 
 | --- | --- | --- |
 | Türkçe arayüz (varsayılan), İngilizce seçeneği | ✅ | e2e/06, kabuk/01 |
 | Beş çalışma alanı, Ctrl+1…5 | ✅ | e2e/06 |
+| Komut paleti (Ctrl+K, Ctrl+Shift+P, Görünüm menüsü): o anda çalıştırılabilen komutlar; Türkçe harf ve büyük/küçük harf ayırmayan, baş harfleri ve yazım hatasını kabul eden arama; son kullanılanlar başta; klavyeyle gezinme. Komutlar menülerdeki işlemlerin aynısıdır (paletten silme tek proje komutudur ve geri alınır); projedeki parçalar referansla bulunur, kütüphane parçaları tezgâha konur | ✅ | e2e/24 (yedi test: arama, klavye, seçim, silme ve geri alma, analiz türü, projesiz durumda yalnızca dosya komutları, yeniden başlatmadan sonra son komutlar); birim/command-catalogue. Düzenleyicilerin kendi araçları ve tezgâh sekmeleri komut değildir (`KNOWN_LIMITATIONS.md` §6a) |
+| Sağ tık menüleri: proje gezgininde parça, ağ ve bağlantı satırları (klavyeden menü tuşu / Shift+F10 ile de); kütüphane satırları (tezgâha koy, sık kullanılan) | ✅ | e2e/24 (gezgin: fareyle ve Shift+F10 ile), e2e/27 (kütüphane: fareyle) |
+| Çalışma alanı yerleşimleri: dört hazır yerleşim, adla kaydedilen en çok sekiz yerleşim (çalışma alanı, açık paneller, genişlikler); ayarlarda saklanır | ✅ | e2e/24 (hazır yerleşim, kaydetme, uygulama, yeniden başlatma); paket/core `settings.workspace` (eski ayar dosyası değişmeden okunur; bozuk kayıtlar atılır) |
+| Proje gezgininde süzgeç ve ok tuşlarıyla gezinme; seçimler arasında geri / ileri (Alt+← / Alt+→); Ctrl+F ile arama alanı | ✅ | e2e/27; birim/selection-trail |
 | Katlanabilir paneller, tam ekran çalışma alanı, 1024×640’tan büyük pencereler | ✅ | kabuk/01, e2e/05 |
 | Modül yöneticisi (gerçek sürümler), hakkında, yardım, kısayollar (Genel / 3D tezgâh / Şematik / PCB grupları, fare hareketleri), lisans bildirimleri | ✅ | e2e/06, e2e/18, kabuk/01 |
 | Tanılama paneli ve yerel günlük | ✅ | kabuk/01, e2e/05 |

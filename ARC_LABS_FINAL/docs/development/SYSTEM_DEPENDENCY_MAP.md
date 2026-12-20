@@ -1,4 +1,4 @@
-# System dependency map (increment 2)
+# System dependency map (increments 2 and 3)
 
 This map was written before any increment-2 code. It records which of the ten requested systems
 share infrastructure, which parts of that infrastructure already exist in Arc Labs 0.12.0 +
@@ -110,3 +110,18 @@ probe of S01 (inside `engine3d`, reading values the simulation already reports).
 | S10 compare | Done: File menu entries, comparison dialog, text report, read-only file IPC | `renderer/dialogs/CompareDialog.tsx`, `renderer/app/compareReport.ts`, `main/ipc.ts` |
 | F1 command catalogue, S08 palette | Next (increment 3) | — |
 | F3 SVG/PDF drawing export, S03 | Next (increment 3) | — |
+
+## 7. Status after increment 3
+
+| Item | Status | Where |
+| --- | --- | --- |
+| F1 command catalogue | Done: providers that produce the commands for the current state and language; search and ranking in a pure module | `apps/desktop/src/renderer/app/commandCatalogue.ts`, `commands.ts` |
+| S08 command palette | Done: Ctrl+K palette, context menus of the project explorer and of the library, workspace layouts (four presets, eight saved), explorer filter, selection back / forward, Ctrl+F | `renderer/dialogs/CommandPalette.tsx`, `renderer/ui/ContextMenu.tsx`, `renderer/app/selectionTrail.ts`, `renderer/shell/LeftPanel.tsx` |
+| F3 drawing export (SVG → PDF) | Done: `SvgCanvas` that the editors' renderers draw into; pages with frame, title block, scale; PDF printed by the main process in a hidden window without script | `packages/pcb-schematic/src/export/drawing/`, `apps/desktop/src/main/services/drawingPdf.ts`, `printDocument.ts` |
+| S03 schematic and board drawings | Done: export dialog with preview, schematic sheets, board layers, mirrored view, drill table, black-and-white print with solid, fresh zone fills | `renderer/dialogs/DrawingExportDialog.tsx`, `integration/eda/service.ts` |
+| S10 revision history | First part: summaries of the simulation runs per project, kept in the profile, compared and exported. Revisions of the project itself and project reports are not started | `packages/core/src/core/simulation/history.ts`, `main/services/simulationHistoryStore.ts`, `renderer/shell/SimulationHistory.tsx` |
+| S09 assistant (consumer of F1 + F2) | Not started; the catalogue is the list of actions it would be allowed to run, each with the checks of the application | — |
+| Commands of the editors (S08 follow-up) | Not started: the tools inside the schematic and board editors and the tabs of the simulation workbench are not in the catalogue; they need a command interface of `@notreda/pcb-schematic` in the module contract | — |
+
+Next, in the order of §4: F7 / S04 rip-up and reroute; S07 exercises on F2 (worksheets on F3); project report (S10) on
+F3 + F5; F8 after the licence review. Blocked items of §5 are unchanged.

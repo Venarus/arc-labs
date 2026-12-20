@@ -4,6 +4,137 @@ Unreleased development after Arc Labs 0.12.0. Nothing here has been packaged, in
 the version number stays 0.12.0 until a release is approved. Audit and plan: [DEVELOPMENT_AUDIT.md](DEVELOPMENT_AUDIT.md).
 Component status: [inventory/INVENTORY_SUMMARY.md](inventory/INVENTORY_SUMMARY.md).
 
+## Increment 3 — command system, engineering workspace, drawing export, simulation history (20 December 2026)
+
+Local Git: `increment-2` → `45d7721` (command palette, context menus, layouts) → `61d15fa` (schematic and board drawings) →
+`9f7032e` (simulation history) → `d8acba2` (workspace navigation) → `4957ed7` (drawings of old projects) →
+`446679e` (security and shell tests follow the new surface) → `e64e6bd` (black-and-white print of the copper,
+automatic page, scale measured in the PDF) → this increment.
+In the map ([docs/development/SYSTEM_DEPENDENCY_MAP.md](docs/development/SYSTEM_DEPENDENCY_MAP.md)) this is F1 → S08 and
+F3 → S03, plus a first part of the revision history of S10. The project file format is unchanged (`packages/shared`
+was not touched): what this increment stores goes to the settings and to the user profile, never into the project.
+
+### Command system (`apps/desktop/src/renderer/app`)
+- **Command catalogue** (`commandCatalogue.ts`, pure: no services, no DOM): commands are produced by providers each time
+  the catalogue is read, in the interface language and for the state at that moment; a command that cannot run now is
+  not offered. The search ignores case and Turkish diacritics ("sematik" finds "Şematik"), looks in title, keywords,
+  category and description, accepts the initials of the title words ("fk" → "Farklı Kaydet") and forgives typing errors
+  inside one word of the title ("kydt" → "Kaydet"). Recently used commands come first when nothing is typed.
+- **Commands** (`commands.ts`): file (new, open, circuit library, save, save as, import, every registered export
+  format, compare, close, settings, exit), drawings of the schematic and of the board, edit (undo, redo, delete,
+  duplicate, rotate, select all, rename project, validate project), view (panels, full screen, search, grid, zoom,
+  camera orientations, selection back / forward), the five workspaces, layouts, parts of the project (found by
+  reference and selected), parts of the library (placed on the bench; offered for a search only), simulation (run,
+  pause, resume, stop, analysis type, history), help. **Every command calls an action the application already had**
+  (`actions.ts`, the project controller, validated session commands, module functions through the adapters); none
+  edits the project itself. A change made from the palette is one command of the session and one undo step.
+- **Command palette** (`dialogs/CommandPalette.tsx`): Ctrl+K (also Ctrl+Shift+P, View › Command Palette…); ↑/↓ with
+  wrap-around, Enter, Escape; listbox with active descendant for screen readers; shortcut and category per command.
+- **Context menus** (`ui/ContextMenu.tsx`): the rows of the project explorer (parts, nets, connections) and of the
+  library (place, favourite) offer the commands of the palette for that object; opened with the right mouse button or
+  the context-menu key / Shift+F10, operated with the keyboard.
+- **Workspace layouts**: four presets (design, simulation, electronics, focus) and up to eight named layouts
+  (workspace, which panels are open, their sizes) in the settings (`layouts`); the twelve most recently used commands
+  are kept there too (`recentCommands`). A settings file written before this increment loads unchanged.
+
+### Drawings: SVG and PDF (`packages/pcb-schematic/src/export/drawing`, `apps/desktop/src/main/services`)
+- **Vector drawing in the module** (`drawing.ts`, `svgCanvas.ts`): the renderers of the editors draw into an
+  `SvgCanvas` with a print theme, so the drawing shows what the editors show. Pages are in paper millimetres with a
+  frame and a title block (project, drawing, scale, date, page). Paper: A4, A3, A2, Letter, Tabloid or the size of the
+  drawing; landscape or portrait; margin; colour or black and white; scale "fit" or fixed (1:2 … 10:1). A fixed scale
+  that does not fit the paper is reduced and the result says so.
+- **Schematic**: one page per sheet (all sheets or one).
+- **Board**: layers chosen by the user, each in its own SVG group; view from below (mirrored) for the bottom copper;
+  pad numbers; scale bar; **drill table** made from the same flattened board as the Excellon export.
+- **Copper zones and black and white**: zones of the drawn layers are drawn from fills that are up to date — a
+  missing or stale fill is computed on a copy of the board, as the manufacturing export does, and the drawing says
+  so; the project is not changed. A monochrome page holds black and white only: zone fills are solid (the polygons
+  of the Gerber regions), mask and paste openings are solid, the outline of a zone is left out. In colour, areas are
+  tints with the dashed zone outline, as in the editor (`renderPcb` option `areaStyle`, default: the editor's).
+- **Automatic paper** ("the size of the drawing"): never smaller than a 60 × 40 mm frame with a 20 mm drawing area,
+  so a small board without a title block, or a board at 1:2, gets a page too.
+- **PDF in the main process** (`drawingPdf.ts`, `printDocument.ts`): the pages are checked again (page count, size,
+  paper, no script / foreign content / external reference) and printed by Chromium (`printToPDF`) in a hidden window
+  without JavaScript on an in-memory session that can load only this one document. The result is a vector PDF with
+  embedded font subsets and real text; one PDF page per drawing page.
+- **Contract and application**: `PcbSchematicApi.describeDrawing` / `exportDrawing` (capability `pcb.drawing-export`),
+  `EdaService`, adapter; File menu, under "Export": Export Schematic Drawing (SVG / PDF)… and Export Board Drawing
+  (SVG / PDF)… (`dialogs/DrawingExportDialog.tsx`, with a live preview); both are commands of the palette. An export
+  only reads the project (no undo step, not "modified").
+
+### Simulation history (`packages/core/src/core/simulation/history.ts`, `apps/desktop`)
+- Every analysis that ends (completed, failed, or stopped after it had computed something) is summarised: analysis
+  and sweep range, status, engine times, document revision, a fingerprint of the electrical circuit, and for every
+  net voltage and pin current the first, last, minimum, maximum and mean value and the number of points. No
+  waveforms are stored.
+- The main process keeps the last 50 runs of each project in the user profile
+  (`simulation-history/history-<project id>.json`; `main/services/simulationHistoryStore.ts`: validated project id,
+  sanitised records, atomic queued writes). The history survives closing the application; the project file is not changed.
+- **History tab** of the bottom panel (`shell/SimulationHistory.tsx`): list of the runs; two runs are compared
+  quantity by quantity (before, after, difference, relative difference; "same circuit" / "circuit changed" from the
+  fingerprints); CSV export (RFC 4180); clearing asks for confirmation.
+
+### Workspace (`apps/desktop/src/renderer/shell`, `renderer/app`)
+- Project explorer: filter over parts, nets and connections with a count, arrow-key navigation between rows.
+- Selection history (`selectionTrail.ts`): Alt+← / Alt+→ go back and forward through the last 50 selected objects;
+  objects that no longer exist are skipped.
+- Ctrl+F puts the cursor into the search field of the left panel (library search or explorer filter, whichever tab
+  is shown) and opens the panel when it is folded.
+- Help › Shortcuts lists the new shortcuts.
+
+### Security surface (reviewed; `SECURITY_REPORT.md` §2)
+The bridge gained two name spaces, `drawing` (PDF export) and `history` (run history). Neither accepts a path from
+the page: the PDF is written where the native save dialog says, the history file is addressed by a validated project
+id. Both validate their payloads in the main process.
+
+### Tests
+- New: `tests/unit/command-catalogue.test.ts` (9), `packages/core/tests/unit/settings.workspace.test.ts` (4),
+  `packages/pcb-schematic/tests/drawing.test.ts` (26), `tests/integration/drawing-export.test.ts` (7: three library
+  circuits, four projects saved with 0.10.0), `tests/unit/print-document.test.ts` (4),
+  `packages/core/tests/unit/simulation.history.test.ts` (9), `tests/integration/simulation-history.test.ts` (1),
+  `tests/unit/selection-trail.test.ts` (5); e2e `24-command-palette` (7), `25-drawing-export` (6),
+  `26-simulation-history` (2), `27-workspace-navigation` (4). `tests/e2e/pdf.mjs` reads the exported PDF files in the
+  tests: pages, paper size, fonts, text, images, and the painted paths with their boxes on the page.
+- How the exports are verified: the SVG files are read from disk, parsed as XML and drawn again by the browser; the
+  PDF files are read from disk and their page count, paper size, embedded fonts and text (with Turkish letters) are
+  checked, and that they contain no raster image. **Scale**: at 1:1 the board outline has the size of the board in
+  millimetres in the SVG and, measured in the PDF file itself, within 0.02 mm (outline, frame, both halves of the
+  scale bar). **Agreement with manufacturing**: the drill table lists exactly the holes of the Excellon files; the
+  zone fill of a black-and-white print has one ring per region of the Gerber file of that layer, and its polygons
+  are the fill polygons point by point.
+- **Deliberately changed expectations** (the product surface changed; each with its reason in the test):
+  `tests/e2e/product/05-security-layout.test.mjs` — the allow-list of the bridge gained `drawing` and `history`, and
+  14 rejected requests for the two new name spaces were added; `tests/e2e/shell/01-startup-navigation.test.mjs` — the
+  bottom panel has a fifth tab ("Geçmiş"), whose empty state is now checked. Both were found by the complete
+  end-to-end run after the feature commits (the feature commits had run only their own end-to-end files).
+  No test was deleted or skipped.
+- **Defects found in the final review and fixed before the tag** (`e64e6bd`; each new test fails without its fix):
+  the board drawing showed copper zones as the editor does (a 42 % tint with a dashed outline, from the stored and
+  possibly stale fill) — wrong for the black-and-white 1:1 print the dialog offers; the secondary line of the title
+  block was dark grey on a "black and white" page; paper "auto" refused small drawings ("paper too small").
+- Results on this computer: build and typecheck clean; unit + integration **2,394 / 2,394** (was 2,329: core 144,
+  engine3d 500, components 77, simulation 820, pcb-schematic 350, desktop 45, cross-module 458); end-to-end
+  **149 / 149** (was 130; 508.7 s); TEST_REPORT.md 2,543 passed in 191 files; ACCURACY_REPORT.md 419 / 419 (unchanged);
+  circuits:check (226 circuits, 993 values), inventory:check, firmware:check, assets:check, expansions:check up to date.
+
+### Limits of this increment (also in KNOWN_LIMITATIONS.md)
+- The palette holds the commands of the application shell. The tools inside the schematic and board editors (drawing
+  a wire, routing, placing a symbol, autorouting) and the tabs of the simulation workbench are not commands yet.
+- An SVG file holds one page; several schematic sheets in one file need PDF. Chromium rounds the paper of a PDF to
+  whole points (up to 0.18 mm off the chosen size; the drawing is not scaled with it). No drawing was printed on a
+  printer and measured. A black-and-white board drawing is a print, not a production film (all chosen layers in the
+  same black, no negative, no registration marks); the Gerber package stays the manufacturing output.
+- The history compares the summaries (not waveforms), keeps 50 runs per project and 96 quantities per run, and
+  belongs to the project id: copies of a project file share one history.
+- Context menus exist in the project explorer and in the library, not yet in the 3D view or in the editors.
+- `npm run bench` was not run again: PERFORMANCE_REPORT.md still holds the measurements of 0.12.0 (only the
+  live-simulation speed is from this run). The interface bundle grew from 4.41 MB (0.12.0) to 4.62 MB (increments
+  1–3 together, measured as the benchmark measures it); start-up time and memory were not measured again.
+- The user manual describes the additions in a new §16, marked as not part of the released 0.12.0.
+
+### Not done in this increment
+- F7 rip-up and reroute, S07 exercises, S09 assistant, F8 further microcontrollers, F6 3D sources (map §4, §5).
+
 ## Increment 2 — dependency map, serial port, CSV export, project comparison (20 December 2026)
 
 Local Git: `increment-1` → `8cd08b2` (serial port, ADC timing, CSV export) → `a70a9d0` (project comparison) → this

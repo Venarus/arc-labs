@@ -25,6 +25,25 @@ Ayrıntı, değişen dosyalar ve test sonuçları: [DEVELOPMENT_CHANGELOG.md](DE
 - **Proje karşılaştırma** (Dosya menüsü): açık projeyi kaydedilen sürümüyle ya da bir proje dosyasıyla karşılaştırır —
   değişen bileşenler ve değerler, ağ değişiklikleri, bağlantılar, ayarlar; “elektriksel devre aynı mı” yargısı ve metin
   raporu. Karşılaştırılan dosya açılmaz, açık proje değişmez.
+- **Komut paleti (Ctrl+K):** o anda çalıştırılabilen bütün komutlar tek yerden aranır ve çalıştırılır — dosya, düzenleme,
+  görünüm, çalışma alanları, simülasyon, dışa aktarma, yardım; projedeki parçalar referans adıyla bulunup seçilir,
+  kütüphane parçaları tezgâha konur. Arama Türkçe harf ve büyük/küçük harf ayırmaz (“sematik” → Şematik), baş harfleri
+  (“fk” → Farklı Kaydet) ve yazım hatalarını kabul eder; son kullanılan komutlar başta gelir. Komutlar menülerdeki
+  işlemlerin aynısıdır: paletten yapılan değişiklik tek adımda geri alınır.
+- **Sağ tık menüleri:** proje gezginindeki parça, ağ ve bağlantı satırlarında ve kütüphane satırlarında (klavyeden
+  Shift+F10 ya da menü tuşu).
+- **Çalışma alanı yerleşimleri** (Görünüm menüsü): dört hazır yerleşim (Tasarım, Simülasyon, Şematik ve PCB, Odak) ve adla
+  kaydedilen en çok sekiz yerleşim; uygulama yeniden açıldığında yerindedir.
+- **Şematik ve kart çizimi, SVG / PDF** (Dosya menüsü): kâğıt (A4, A3, A2, Letter, Tabloid ya da çizime göre), yön, kenar
+  boşluğu, ölçek (kâğıda sığdır ya da 1:2 … 10:1), renkli ya da siyah-beyaz, antet. Kartta katman seçimi, alttan
+  (aynalı) görünüm, ped numaraları, ölçek çubuğu ve Excellon dosyasıyla aynı **delik tablosu**; 1:1 çıktı kartın gerçek
+  ölçüsündedir (PDF’in içinde ölçüldü). Siyah-beyaz kart çiziminde bakır bölgeler Gerber dosyasındaki gibi dolu ve
+  güncel çizilir. PDF vektöreldir (yazılar seçilebilir, yazı tipleri gömülü), her şematik sayfası bir PDF sayfasıdır.
+- **Simülasyon geçmişi** (alt paneldeki “Geçmiş” sekmesi): biten her analizin özeti (her ağ gerilimi ve bacak akımı için
+  ilk, son, en küçük, en büyük ve ortalama değer) proje başına saklanır ve uygulama kapansa da kalır. İki çalışma
+  büyüklük büyüklük karşılaştırılır (fark ve yüzde fark; devre değişmiş mi); geçmiş CSV olarak kaydedilir.
+- **Proje gezgini ve gezinme:** gezginde süzgeç (parça, ağ, bağlantı) ve ok tuşlarıyla gezinme; seçimler arasında
+  geri / ileri (Alt+← / Alt+→); Ctrl+F arama alanına gider.
 
 ## 0.12.0 — Devre Kütüphanesi, genişleme paketinin simülasyonu, elle çalışan parçalar (12 Aralık 2026)
 

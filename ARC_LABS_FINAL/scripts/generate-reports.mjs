@@ -235,7 +235,7 @@ function testReport() {
     'npm run build                # paketler, destek matrisi, varlıklar, uygulama',
     'npm run typecheck            # bütün çalışma alanları + tests/',
     'npm run test                 # paket testleri + modüller arası testler',
-    'npm run test:e2e             # uçtan uca (uygulamayı derler, ~7 dk)',
+    'npm run test:e2e             # uçtan uca (uygulamayı derler, ~9 dk)',
     'npm run test:collect         # birim/entegrasyon sonuçlarını tests/results altına yazar',
     'npm run dist && npm run verify:release',
     'npm run reports              # bu raporu yeniden üretir',

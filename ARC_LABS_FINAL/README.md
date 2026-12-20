@@ -82,7 +82,7 @@ Windows’ta çift tıklanabilir kısayollar: `scripts\baslat.cmd`, `scripts\gel
 ```powershell
 npm run typecheck      # bütün çalışma alanları + tests/
 npm run test           # paket testleri + modüller arası testler
-npm run test:e2e       # gerçek uygulamayla uçtan uca testler (≈ 7 dk, pencereler ekran dışında)
+npm run test:e2e       # gerçek uygulamayla uçtan uca testler (≈ 9 dk, pencereler ekran dışında)
 npm run circuits:check # depodaki devre kütüphanesi tariflerden üretilenle aynı mı, 993 değer tolerans içinde mi
 npm run verify         # hepsi birden
 ```

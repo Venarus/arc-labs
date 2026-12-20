@@ -26,6 +26,7 @@ alınmıştır.
 13. [Ayarlar](#13-ayarlar)
 14. [Klavye ve fare](#14-klavye-ve-fare)
 15. [Sık karşılaşılan durumlar](#15-sık-karşılaşılan-durumlar)
+16. [Geliştirme sürümündeki eklemeler](#16-geliştirme-sürümündeki-eklemeler) (0.12.0 kurulumunda yoktur)
 
 ## 1. Kurulum ve başlatma
 
@@ -129,7 +130,7 @@ tezgâhta, şemada ve kartta yaptıklarınız yapıldıkları sırayla geri alı
 | Çalışma alanı sekmeleri | **3D Tasarım**, **Şematik**, **Simülasyon**, **PCB Tasarımı**, **3D PCB** (Ctrl+1…5). Hepsi aynı projenin görünümleridir ve tek bir elektriksel bağlantı modelini paylaşır |
 | Sol panel | **Kütüphane** (bileşenler) ve **Proje** (bileşen, ağ ve bağlantı listesi). Ctrl+B ile açılır/kapanır |
 | Sağ panel | **Özellikler**: seçili bileşenin, kablonun, ağın ya da projenin özellikleri. Ctrl+Alt+B |
-| Alt panel | **Mesajlar**, **Hatalar**, **Uyarılar**, **Simülasyon Sonuçları**. Ctrl+J |
+| Alt panel | **Mesajlar**, **Hatalar**, **Uyarılar**, **Simülasyon Sonuçları** (geliştirme sürümünde ayrıca **Geçmiş**, bkz. §16). Ctrl+J |
 | Durum çubuğu | Proje adı, kayıt durumu, etkin çalışma alanı, modül durumu (4/4), simülasyon durumu, FPS, bellek, CPU |
 
 Çalışma alanını büyütmek için F11 (tam ekran çalışma alanı); çıkmak için Esc.
@@ -626,6 +627,10 @@ Araçlar menüsü: **Projeyi Doğrula** (şema, bütünlük ve kural denetimleri
 | F11 | Tam ekran çalışma alanı |
 | F1 | Yardım |
 | Ctrl+, | Ayarlar |
+| Ctrl+K (ya da Ctrl+Shift+P) | Komut paleti (geliştirme sürümü, §16) |
+| Ctrl+F | Sol paneldeki arama ya da süzgeç alanı (geliştirme sürümü) |
+| Alt+←, Alt+→ | Seçimler arasında geri, ileri (geliştirme sürümü) |
+| Shift+F10 | Proje gezgininde odaktaki satırın sağ tık menüsü (geliştirme sürümü) |
 
 Aynı liste uygulamada Yardım › Klavye Kısayolları penceresindedir (Genel, 3D tezgâh, Şematik, PCB).
 
@@ -674,3 +679,88 @@ Aynı liste uygulamada Yardım › Klavye Kısayolları penceresindedir (Genel, 
 | Bir şey beklenmedik davrandı | Araçlar › Günlük Klasörünü Aç; günlük yalnızca bu bilgisayardadır |
 
 Uygulama içi kısa yardım: Yardım › Yardım (F1).
+
+## 16. Geliştirme sürümündeki eklemeler
+
+Bu bölümdekiler 0.12.0’dan sonra kaynağa eklenmiştir; yayımlanmış 0.12.0 kurulumunda **yoktur**
+([RELEASE_NOTES.md](../RELEASE_NOTES.md), “Yayımlanmamış” bölümü). Kaynaktan derlenen uygulamada
+kullanılır; sınırları [KNOWN_LIMITATIONS.md](../KNOWN_LIMITATIONS.md) §3, §5a ve §6a’dadır.
+
+### Komut paleti
+
+**Ctrl+K** (ya da Görünüm › Komut Paleti…) o anda çalıştırılabilen bütün komutları listeler.
+Yazdıkça liste süzülür; ↑ / ↓ ile gezilir, Enter çalıştırır, Esc kapatır.
+
+![Komut paleti](screenshots/urun-54-komut-paleti.png)
+
+- Türkçe harf ve büyük/küçük harf ayrımı yoktur (“sematik” → Şematik); baş harfler (“fk” → Farklı
+  Kaydet) ve küçük yazım hataları kabul edilir. Son kullandığınız komutlar listenin başındadır.
+- `R1` gibi bir referans yazınca projedeki parça bulunur ve seçilir. 3D tezgâh açıkken bir parça adı
+  yazınca kütüphanedeki parça tezgâha konmak üzere alınır.
+- Seçim gerektiren komutlar (sil, çoğalt, döndür) yalnızca bir şey seçiliyken görünür. Paletten
+  yapılan her değişiklik menüden yapılmış gibidir: Ctrl+Z ile geri alınır.
+
+Proje gezginindeki (sol panel › Proje) bir parça, ağ ya da bağlantı satırına ve kütüphanedeki bir
+parçaya **sağ tıklayınca** o nesnenin komutları açılır.
+
+![Proje gezgininde sağ tık menüsü](screenshots/urun-55-baglam-menusu.png)
+
+### Yerleşimler ve gezinme
+
+Görünüm menüsünün sonundaki dört hazır yerleşim panelleri işe göre dizer: **Tasarım**,
+**Simülasyon**, **Şematik ve PCB**, **Odak** (bütün paneller kapalı). **Geçerli Yerleşimi Kaydet…** o
+andaki düzeni (çalışma alanı, açık paneller, genişlikleri) bir adla saklar; en çok sekiz yerleşim
+tutulur ve hepsi aynı menüde ve palette listelenir.
+
+Proje sekmesinin üstündeki süzgeç parça, ağ ve bağlantı satırlarını yazdığınız metne göre daraltır
+(Ctrl+F doğrudan bu alana gider); satırlar arasında ok tuşlarıyla gezilir. **Alt+←** ve **Alt+→**
+daha önce seçtiğiniz nesnelere geri ve ileri gider.
+
+![Proje gezgininde süzgeç](screenshots/urun-61-proje-gezgini-suzgec.png)
+
+### Şematik ve kart çizimi (SVG / PDF)
+
+Dosya menüsünde **Şematiği Çizim Olarak Dışa Aktar (SVG / PDF)…** ve **Kartı Çizim Olarak Dışa
+Aktar (SVG / PDF)…**. Pencerenin sağındaki önizleme, yazılacak çizimin kendisidir.
+
+![Şematik çizimi penceresi](screenshots/urun-56-cizim-disa-aktarma-sema.png)
+
+| Seçenek | Açıklama |
+| --- | --- |
+| Biçim | PDF (yazdırmaya hazır; her şematik sayfası bir sayfa) ya da SVG (vektörel, tek sayfa) |
+| Kâğıt, yön, kenar boşluğu | A4, A3, A2, Letter, Tabloid ya da “Çizime göre” (çizimin kendi ölçüsünde sayfa) |
+| Ölçek | “Kâğıda sığdır” ya da sabit ölçek (1:2 … 10:1). Kâğıda sığmayan ölçek küçültülür ve pencere bunu söyler |
+| Renk | Renkli ya da siyah-beyaz (sayfada yalnızca siyah ve beyaz) |
+| Antet | Proje adı, çizim, ölçek, kâğıt, tarih ve sayfa numarası |
+| Kartta | Çizilecek katmanlar, alttan (aynalı) görünüm, delik tablosu, ped numaraları |
+
+**Kartın 1:1 baskısı.** Ölçeği 1:1 seçin. Yazdırırken yazıcı penceresinde “gerçek boyut” (%100)
+seçili, “sayfaya sığdır” kapalı olsun; baskıdaki ölçek çubuğunu cetvelle denetleyin. Alt bakır için
+**Alttan görünüm (aynalı)** açıkken yalnızca *Alt Bakır* ve *Kart Sınırı* katmanlarını ve
+*Siyah-beyaz* rengi seçin: bakır bölgeler güncel dolgularıyla, dolu çizilir.
+
+![Alt bakırın kart ölçüsünde sayfaya baskısı](screenshots/urun-62-cizim-alt-bakir-baski.png)
+
+Çizim bir üretici dosyası değildir; üretim için §11’deki Gerber paketi kullanılır.
+
+### Simülasyon geçmişi
+
+Alt paneldeki **Geçmiş** sekmesi, bu projede biten her analizin özetini tutar: zaman, analiz,
+durum ve ölçülen değerler. Uygulama kapatılıp açıldığında liste yerindedir. İki çalışmayı
+işaretleyip **Karşılaştır** deyince her büyüklüğün iki çalışmadaki son değeri, farkı ve yüzde farkı
+yan yana gösterilir; devre arada değişmişse belirtilir. **CSV olarak dışa aktar…** bütün geçmişi
+bir tabloya yazar.
+
+![Simülasyon geçmişi](screenshots/urun-60-simulasyon-gecmisi.png)
+
+Geçmiş proje dosyasına yazılmaz (uygulama verileri klasöründe tutulur) ve dalga biçimlerini içermez.
+
+### Seri port, CSV ve proje karşılaştırma
+
+- Simülasyon tezgâhındaki **Seri Port** sekmesi Arduino Uno / Nano’nun seri porta yazdıklarını
+  gösterir; canlı simülasyonda karta metin gönderilir.
+- Osiloskop ekranındaki örnekler ve Grafik sekmesindeki seriler **CSV olarak kaydedilir**.
+- Dosya › **Kaydedilen Sürümle Karşılaştır** ve **Proje Dosyasıyla Karşılaştır…** açık projeyle bir
+  başka sürümün farklarını listeler; karşılaştırılan dosya açılmaz.
+
+![Seri Port sekmesi](screenshots/urun-30-seri-port.png)

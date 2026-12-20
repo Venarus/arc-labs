@@ -178,6 +178,17 @@ Kaynak: `education/library/index.json`, `education/README.md`, `education/SOURCE
   ve “başka değişiklik var” bilgisi verilir (tek tek iz ve sembol konumları listelenmez). Farklı iki proje referans adı
   ve parça türüyle eşleştirilir; adı değiştirilmiş bir parça bu durumda “çıkarıldı + eklendi” görünür. Breadboard’a
   takılan bacakların temas noktaları da ağ üyesi olduğundan ağ farklarında listelenir.
+- **Simülasyon geçmişi özet tutar, dalga biçimi tutmaz** (geliştirme): her çalışma için her ağ geriliminin ve bacak
+  akımının ilk, son, en küçük, en büyük ve ortalama değeri ile nokta sayısı saklanır; geçmişteki bir çalışmanın grafiği
+  yeniden çizilemez. Karşılaştırma **son değerleri** yan yana koyar (zaman analizinde son andaki, taramada son
+  noktadaki değer); tepe değerlerini ve süreleri karşılaştırmaz. Proje başına son 50 çalışma, çalışma başına ada göre
+  sıralı ilk 96 büyüklük tutulur (daha büyük devrede kalanı kaydedilmez). Geçmiş proje dosyasında değil kullanıcı
+  profilindedir ve proje kimliğine bağlıdır: proje başka bilgisayara taşınınca geçmiş gelmez; bir proje dosyasının
+  kopyaları aynı kimliği taşıdığından aynı geçmişi paylaşır. “Sürüm” sütunu oturum içi belge sürümüdür ve proje her
+  açıldığında yeniden başlar; iki çalışmanın aynı devreye ait olup olmadığını devrenin parmak izi söyler (parçalar,
+  değerleri ve bağlantılar; yerleşim ve adlar girmez — butonun basılı olması ya da potansiyometrenin konumu da bir
+  değerdir, değişince “devre değişmiş” görünür). Canlı (etkileşimli) simülasyonun geçmişe yazılması aynı kod yolundan
+  geçer, ancak arayüzden uçtan uca sınanmadı.
 
 - **Çekirdek kütüphanenin 15 bileşeninin simülasyon modeli yoktur** (genişleme paketinin
   bileşenleri için §2). Devrede açık devre sayılırlar ve tanılamada adlarıyla bildirilirler: ortak
@@ -405,6 +416,33 @@ Kaynak: `COMPONENT_SUPPORT_MATRIX.json` (`interaction` alanı), `tests/integrati
 - Elle yol çizme, via, bakır alan, kart dış hattı düzenleme ve 4 katmanlı kartlar modülün kendi
   testleriyle doğrulanmıştır; bütünleşik uygulamada arayüz üzerinden uçtan uca testleri yoktur.
 
+## 5a. Çizim dışa aktarımı, SVG / PDF (geliştirme, 0.12.0 sonrası)
+
+- **Çizim, düzenleyicinin gösterdiğini kâğıda koyar; bir teknik resim standardına uygunluk iddiası yoktur.** Çerçeve
+  ve antet sabittir (proje adı, çizim adı, ayrıntı satırı, ölçek, kâğıt, tarih, sayfa); çizen / onaylayan / revizyon
+  alanı, şirket logosu ve bölge işaretleri yoktur. Çizgi kalınlıkları düzenleyicininkilerdir.
+- **Bir SVG dosyası tek sayfadır.** Birden çok şematik sayfası tek dosyada yalnızca PDF olarak alınır.
+- **PDF kâğıdı tam noktaya yuvarlanır.** PDF’i uygulamanın tarayıcı motoru yazar ve kâğıt ölçüsünü tam noktaya
+  (1/72 inç) yuvarlar: kâğıt, seçilen ölçüden en çok yarım nokta (0,18 mm) farklı olabilir (A4 için 297,01 × 209,89 mm).
+  **Çizim bununla ölçeklenmez**: uçtan uca testlerde dosyanın içinde ölçülen kart sınırı, çerçeve ve ölçek çubuğu
+  0,02 mm içinde doğrudur. Kâğıda dökülen ölçü ise yazıcıya bağlıdır: yazdırırken “sayfaya sığdır” kapalı (%100)
+  olmalı, 1:1 baskı ölçek çubuğundan cetvelle denetlenmelidir. Bir yazıcıda basılarak doğrulama yapılmamıştır.
+- **Yazı tipi SVG’ye gömülmez.** SVG, yazıları metin olarak ve yazı tipi adıyla taşır (Segoe UI, yoksa Arial /
+  Helvetica); başka bir bilgisayarda ya da programda yazılar başka bir yazı tipiyle çizilebilir ve genişlikleri
+  değişebilir. PDF’te kullanılan harfler dosyaya gömülüdür. Serigrafi yazıları her iki biçimde de çizgidir.
+- **Siyah-beyaz çizim bir üretim filmi değildir.** Siyah-beyaz seçildiğinde sayfada yalnızca siyah ve beyaz vardır;
+  bakır bölgelerin dolgusu Gerber dosyasındaki çokgenlerin aynısıdır ve çizimden önce gerekiyorsa yeniden hesaplanır
+  (proje değişmez, çizim bunu bildirir). Ancak seçilen bütün katmanlar aynı siyahla üst üste çizilir (film için tek
+  bakır katmanı seçilmelidir), delikli pedlerin ortasına matkap deliği beyaz olarak çizilir, lehim maskesi katmanı
+  açıklıkları siyah gösterir (negatif film değildir) ve kenar payı / hizalama işareti eklenmez. Üretici için doğru
+  çıktı Gerber paketidir (§5).
+- **Renkli çizimde bakır bölgeler ve maske / pasta açıklıkları yarı saydamdır** (altındaki katman okunabilsin diye;
+  bölgenin kullanıcının çizdiği sınırı kesikli çizgidir). Üst üste gelen katmanların renkleri bu yüzden karışır.
+- **Çizim seçenekleri projeyle kaydedilmez**; pencere son dışa aktarmanın seçimlerini yalnızca uygulama kapanana
+  kadar hatırlar. Kâğıt ölçüleri A4, A3, A2, Letter, Tabloid ve “çizime göre”dir (en küçük sayfa 60 × 40 mm + kenar
+  boşlukları); özel ölçü yazılamaz. Ölçek seçenekleri sabittir (sığdır, 1:2, 1:1, 2:1, 5:1, 10:1).
+- 3D görünümlerin (tezgâh, 3D PCB) ve simülasyon grafiklerinin çizim olarak dışa aktarımı yoktur.
+
 ## 6. 3D çalışma alanı
 
 - Motor, başka bir parçayla çakışan yerleşimi kabul etmez; parça en yakın serbest konuma kayar.
@@ -460,6 +498,24 @@ Kaynak: `COMPONENT_SUPPORT_MATRIX.json` (`interaction` alanı), `tests/integrati
   (sekiz kenarlı bir gövde, iki basamaklı bir köşe) ve tek bir sığ kenarı olan düz yüzler olduğu
   gibi kalır.
 - 3D PCB görünümü kendi ışıklandırmasını kullanır; 3D tasarım alanındaki yeni görünüm oraya uygulanmadı.
+
+## 6a. Komut paleti, sağ tık menüleri ve yerleşimler (geliştirme, 0.12.0 sonrası)
+
+- **Palet uygulama kabuğunun komutlarını içerir.** Şematik ve PCB düzenleyicilerinin kendi araçları (hat çizme, yol
+  çizme, sembol yerleştirme, otomatik yönlendirme, bölge doldurma) ile simülasyon tezgâhının sekmeleri ve alet
+  ayarları henüz komut değildir; bunlar düzenleyicinin kendi araç çubuğundan kullanılır. Palet bu çalışma alanlarını
+  açar, projeyi doğrular ve dışa aktarımları başlatır.
+- **Kısayollar değiştirilemez**; palet her komutun yanında sabit kısayolunu gösterir. Son kullanılan 12 komut tutulur.
+- **Arama komut adlarında yazım hatasını yalnızca tek bir sözcüğün içinde bağışlar**; eş anlamlılar elle yazılmış
+  anahtar sözcüklerle sınırlıdır. Kütüphane parçaları yalnızca arama yazıldığında ve 3D tezgâh görünürken (3D Tasarım
+  ya da Simülasyon çalışma alanında) sunulur; şematik ve PCB çalışma alanlarında paletten parça eklenemez.
+- **Sağ tık menüsü proje gezgininde ve kütüphane listesinde vardır**; 3D görünümde, şematik ve PCB düzenleyicilerinde
+  yoktur (3D görünümde sağ tuş görünümü döndürür).
+- **Yerleşim, panellerin durumudur**: hangi çalışma alanı, hangi panellerin açık olduğu ve genişlikleri. Paneller
+  yerinden koparılamaz, başka kenara taşınamaz, ikinci pencereye alınamaz. En çok sekiz yerleşim kaydedilir (dokuzuncu
+  en eskisinin yerini alır); yerleşimler projeyle değil kullanıcı ayarlarıyla saklanır.
+- **Seçimler arasında geri / ileri** (Alt+← / Alt+→) son 50 seçimi tutar ve yalnızca seçimi değiştirir; görünümü
+  seçilen parçaya çevirmez. Proje kapatılınca iz silinir.
 
 ## 7. Performans ölçümleri
 
