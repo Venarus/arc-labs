@@ -15,6 +15,7 @@ import { CommandCatalogue, rememberCommand, type Command, type CommandCategory }
 import { projectController } from './projectController';
 import { exportHistoryCsv, historyStore } from './simulationHistory';
 import {
+  canNavigateSelection,
   canRequestPlacement,
   exchange,
   i18n,
@@ -27,6 +28,7 @@ import {
   setOrientation,
   setSelection,
   setWorkspace,
+  toggleFavorite,
   updateSettings,
 } from './services';
 import { isEditorWorkspace, libraryStore, panelOpen, settingsStore, simulationStore, uiStore, WORKSPACES, type SimulationStatus, type WorkspaceId } from './stores';
@@ -203,6 +205,8 @@ commandCatalogue.register('edit', (context) => {
     );
   }
   if (context.laboratory) list.push(command('edit.select-all', 'edit', 'selectAll', actions.selectAll, { shortcut: 'Ctrl+A' }));
+  if (canNavigateSelection(-1)) list.push(command('navigate.back', 'view', 'navigateBack', actions.navigateBack, { shortcut: 'Alt+←', keywords: ['geri', 'önceki', 'previous', 'seçim'] }));
+  if (canNavigateSelection(1)) list.push(command('navigate.forward', 'view', 'navigateForward', actions.navigateForward, { shortcut: 'Alt+→', keywords: ['ileri', 'sonraki', 'next', 'seçim'] }));
   list.push(
     command('project.rename', 'edit', 'renameProject', actions.renameProject, { keywords: ['ad', 'name'] }),
     command('project.validate', 'schematic', 'validateProject', actions.validate, { keywords: ['erc', 'drc', 'kural', 'rule', 'doğrula', 'check'] }),
@@ -217,6 +221,7 @@ commandCatalogue.register('view', (context) => {
     command('view.panel-right', 'view', 'toggleRight', actions.toggleRightPanel, { shortcut: 'Ctrl+Alt+B', keywords: ['özellik', 'inspector'] }),
     command('view.panel-bottom', 'view', 'toggleBottom', actions.toggleBottomPanel, { shortcut: 'Ctrl+J', keywords: ['mesaj', 'hata', 'messages'] }),
     command('view.fullscreen', 'view', 'fullscreen', actions.toggleFullscreen, { shortcut: 'F11' }),
+    command('view.search', 'view', 'focusSearch', actions.focusSearch, { shortcut: 'Ctrl+F', keywords: ['ara', 'bul', 'find', 'search', 'filtre', 'filter', 'gezgin', 'explorer'] }),
   ];
   if (context.laboratory) {
     list.push(
@@ -451,6 +456,19 @@ export function contextMenuEntries(target: NonNullable<Selection>): ContextMenuE
       },
     });
   }
+  return entries;
+}
+
+/**
+ * The actions of the context menu of a part of the library: placing it on the bench (the same
+ * command as in the palette) and keeping it among the favourites.
+ */
+export function libraryContextMenuEntries(definitionId: string): ContextMenuEntry[] {
+  const entries: ContextMenuEntry[] = [];
+  const place = commandCatalogue.find(commandContext(), `component.place:${definitionId}`);
+  if (place) entries.push({ id: 'place', label: t('contextMenu.place'), run: () => runCommand(place) });
+  const favorite = settingsStore.getState().settings.favorites.includes(definitionId);
+  entries.push({ id: 'favorite', label: t(favorite ? 'contextMenu.removeFavorite' : 'contextMenu.addFavorite'), run: () => toggleFavorite(definitionId) });
   return entries;
 }
 

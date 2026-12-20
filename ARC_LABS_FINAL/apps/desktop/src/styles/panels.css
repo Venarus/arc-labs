@@ -701,6 +701,31 @@
 }
 
 /* Project outline -------------------------------------------------------- */
+/* Filter of the project explorer: one field above the groups. */
+.nl-outline__filter {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px 6px;
+}
+
+.nl-outline__filter .nl-input {
+  flex: 1;
+  min-width: 0;
+}
+
+.nl-outline__filtercount {
+  flex: none;
+  color: var(--nl-fg-3);
+  font-family: var(--nl-font-mono);
+  font-size: 11px;
+}
+
+.nl-outline__row:focus-visible {
+  outline: 1px solid var(--nl-accent);
+  outline-offset: -1px;
+}
+
 .nl-outline__group {
   border-bottom: 1px solid var(--nl-line-1);
 }

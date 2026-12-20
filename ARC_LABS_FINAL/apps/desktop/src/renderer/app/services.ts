@@ -19,6 +19,7 @@ import type { LogLevel, NotredaBridge } from '@notreda/core/src/shared/ipc';
 import type { ErrorInfo } from '@notreda/core/src/shared/result';
 import { DEFAULT_SETTINGS, mergeSettings, type AppSettings, type SettingsPatch } from '@notreda/core/src/shared/settings';
 import { withPlacementResolved } from '../../integration/eda/unresolved';
+import { emptyTrail, step, visit, type Trail } from './selectionTrail';
 import {
   appInfoStore,
   catalogStore,
@@ -107,10 +108,53 @@ export function showNotice(title: string, message: string, details?: string): vo
   openDialog({ kind: 'notice', title, message, ...(details ? { details } : {}) });
 }
 
+/* The trail of selections of the open project (Alt+← / Alt+→), see selectionTrail.ts. */
+type Selected = NonNullable<Selection>;
+let selectionTrail: Trail<Selected> = emptyTrail();
+let trailProjectId: string | null = null;
+const sameSelection = (a: Selected, b: Selected): boolean => a.kind === b.kind && a.id === b.id;
+
+function selectionExists(selection: Selected): boolean {
+  const document = session.getDocument();
+  if (!document) return false;
+  if (selection.kind === 'component') return document.components.some((component) => component.id === selection.id);
+  if (selection.kind === 'net') return document.nets.some((net) => net.id === selection.id);
+  return document.wires.some((wire) => wire.id === selection.id);
+}
+
+/** The trail belongs to one project: another project starts a new one. */
+function currentTrail(): Trail<Selected> {
+  const projectId = session.getDocument()?.id ?? null;
+  if (projectId !== trailProjectId) {
+    trailProjectId = projectId;
+    selectionTrail = emptyTrail();
+  }
+  return selectionTrail;
+}
+
 export function setSelection(selection: Selection): void {
   const current = uiStore.getState().selection;
   if (current?.kind === selection?.kind && current?.id === selection?.id) return;
+  if (selection) selectionTrail = visit(currentTrail(), selection, sameSelection);
   uiStore.setState({ selection });
+}
+
+function selectionStep(direction: -1 | 1): { trail: Trail<Selected>; entry: Selected } | null {
+  const trail = currentTrail();
+  const selected = uiStore.getState().selection;
+  const at = trail.entries[trail.index];
+  return step(trail, direction, selectionExists, selected !== null && at !== undefined && sameSelection(selected, at));
+}
+
+export const canNavigateSelection = (direction: -1 | 1): boolean => selectionStep(direction) !== null;
+
+/** Selects the object looked at before (-1) or after (+1) the current one; false when there is none. */
+export function navigateSelection(direction: -1 | 1): boolean {
+  const next = selectionStep(direction);
+  if (!next) return false;
+  selectionTrail = next.trail;
+  uiStore.setState({ selection: next.entry });
+  return true;
 }
 
 export function setWorkspace(workspace: WorkspaceId): void {

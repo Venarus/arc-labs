@@ -30,6 +30,9 @@ const SHORTCUT_GROUPS: { title: TranslationKey; shortcuts: Shortcut[] }[] = [
     title: 'shortcuts.groupGeneral',
     shortcuts: [
       { keys: 'Ctrl+K', label: 'shortcuts.commandPalette' },
+      { keys: 'Ctrl+F', label: 'shortcuts.focusSearch' },
+      { keys: 'Alt+← / Alt+→', label: 'shortcuts.navigateSelection' },
+      { keys: 'Shift+F10', label: 'shortcuts.contextMenu' },
       { keys: 'Ctrl+N', label: 'shortcuts.newProject' },
       { keys: 'Ctrl+O', label: 'shortcuts.openProject' },
       { keys: 'Ctrl+L', label: 'shortcuts.circuitLibrary' },

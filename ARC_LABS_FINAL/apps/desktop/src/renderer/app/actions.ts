@@ -4,8 +4,8 @@
  */
 import { projectController } from './projectController';
 import { simulationController } from './simulationController';
-import { bridge, log, openDialog, session, setGridVisible, setSelection, setWorkspace, setWorkspaceFullscreen, togglePanel, viewportBus } from './services';
-import { reportDiagnostic, uiStore, WORKSPACES } from './stores';
+import { bridge, log, navigateSelection, openDialog, session, setGridVisible, setSelection, setWorkspace, setWorkspaceFullscreen, togglePanel, viewportBus } from './services';
+import { panelOpen, reportDiagnostic, uiStore, WORKSPACES } from './stores';
 import { i18n } from './services';
 
 /** Runs a session command and reports rejected commands instead of throwing into the UI. */
@@ -30,7 +30,27 @@ export function deleteSelection(): void {
   if (done) setSelection(null);
 }
 
+/**
+ * Puts the cursor into the search field of the left panel: the library search or the filter of
+ * the project explorer, whichever tab is shown. The panel is opened first when it is folded.
+ */
+export function focusPanelSearch(): void {
+  const state = uiStore.getState();
+  if (state.screen !== 'workspace') return;
+  if (!panelOpen(state, 'left')) togglePanel('left');
+  const selector = `[data-testid="${state.leftTab === 'project' ? 'outline-filter' : 'library-search'}"]`;
+  // After the panel has been rendered.
+  window.setTimeout(() => {
+    const field = document.querySelector<HTMLInputElement>(selector);
+    field?.focus();
+    field?.select();
+  }, 0);
+}
+
 export const actions = {
+  navigateBack: () => void navigateSelection(-1),
+  navigateForward: () => void navigateSelection(1),
+  focusSearch: focusPanelSearch,
   newProject: () => void projectController.requestNewProject(),
   openProject: () => void projectController.openProject(),
   circuitLibrary: () => openDialog({ kind: 'circuits' }),
@@ -143,6 +163,8 @@ export function handleShortcut(event: KeyboardEvent): boolean {
   }
   const origin = originOf(event);
   const moduleOwnsKeys = insideOwnKeySurface(event);
+  // Search of the left panel; an editor that has a search of its own keeps the key.
+  if (control && !event.shiftKey && !event.altKey && key === 'f' && !moduleOwnsKeys) return run(actions.focusSearch);
   if (event.key === 'Escape') {
     if (workspaceFullscreen) return run(actions.toggleFullscreen);
     // A module surface cancels its own tools with Escape; the shell must not also drop the selection.
@@ -154,6 +176,10 @@ export function handleShortcut(event: KeyboardEvent): boolean {
   // A key the module already handled never reaches this point (it stops propagation);
   // `defaultPrevented` covers modules that only cancel the default action.
   if (event.defaultPrevented) return false;
+  // Back and forward through the selections (the parts, nets and connections looked at before).
+  if (event.altKey && !control && !event.shiftKey && (event.key === 'ArrowLeft' || event.key === 'ArrowRight') && !moduleOwnsKeys) {
+    return run(event.key === 'ArrowLeft' ? actions.navigateBack : actions.navigateForward);
+  }
   // Undo/redo is one project-wide history, so it works from every surface.
   if (control && !event.shiftKey && key === 'z') return run(actions.undo);
   if (control && (key === 'y' || (event.shiftKey && key === 'z'))) return run(actions.redo);

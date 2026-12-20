@@ -1,5 +1,5 @@
 import { ChevronDown, ChevronRight, Plus, Search, Star, X } from 'lucide-react';
-import { lazy, memo, Suspense, useCallback, useMemo, useState, type ReactNode } from 'react';
+import { lazy, memo, Suspense, useCallback, useMemo, useRef, useState, type KeyboardEvent, type ReactNode } from 'react';
 import { readLibraryExtension, readPcbSchematicExtension, type PartValue } from '@notreda/components';
 import { createComponentInstance } from '@notreda/core/src/core/project/factory';
 import { localize } from '@notreda/core/src/core/project/definitions';
@@ -9,7 +9,8 @@ import { CAPABILITY_IDS, describeCapabilities, type CapabilityId, type Capabilit
 import { libraryCatalogStore } from '../../integration/components/libraryCatalog';
 import { buildSearchEntry, scoreEntry, searchTerms } from '../../integration/components/librarySearch';
 import { dispatchSafely } from '../app/actions';
-import { contextMenuEntries } from '../app/commands';
+import { normalizeForSearch } from '../app/commandCatalogue';
+import { contextMenuEntries, libraryContextMenuEntries } from '../app/commands';
 import { useSession, useStore, useT, type Translation } from '../app/hooks';
 import { beginLibraryDrag, endLibraryDrag, registry, requestPlacement, resolveDefinition, session, setSelection, toggleFavorite, togglePanel } from '../app/services';
 import { libraryStore, settingsStore, uiStore } from '../app/stores';
@@ -311,6 +312,10 @@ const LibraryItem = memo(function LibraryItem({
           if (picture) event.dataTransfer.setDragImage(picture, picture.clientWidth / 2, picture.clientHeight / 2);
         }}
         onDragEnd={endLibraryDrag}
+        onContextMenu={(event) => {
+          event.preventDefault();
+          openContextMenu(event.clientX, event.clientY, tx('commands.contextMenu.label', { name }), libraryContextMenuEntries(definition.id));
+        }}
       >
         <span className="nl-libitem__thumb">
           {usableThumbnail ? (
@@ -624,10 +629,83 @@ function ProjectOutline({ document }: { document: Project }) {
   const pinLabel = (pin: { componentId: string; pinId: string }): string => `${references.get(pin.componentId) ?? '?'}.${pin.pinId}`;
   const isSelected = (kind: 'component' | 'wire' | 'net', id: string): boolean => selection?.kind === kind && selection.id === id;
 
+  // The filter: every word typed must be found in the row (reference, name, value, net, pin).
+  const [filter, setFilter] = useState('');
+  const container = useRef<HTMLDivElement>(null);
+  const words = normalizeForSearch(filter).split(/\s+/).filter(Boolean);
+  const filtering = words.length > 0;
+  const matches = (text: string): boolean => {
+    if (!filtering) return true;
+    const normalized = normalizeForSearch(text);
+    return words.every((word) => normalized.includes(word));
+  };
+  const componentText = (component: Project['components'][number]): string => {
+    const definition = resolveDefinition(component.definitionId);
+    const values = Object.values(component.parameters).filter((value) => typeof value === 'number' || typeof value === 'string');
+    return `${component.reference} ${component.label ?? ''} ${definition ? localize(definition.name, language) : ''} ${component.definitionId} ${values.join(' ')}`;
+  };
+  const components = filtering ? document.components.filter((component) => matches(componentText(component))) : document.components;
+  const nets = filtering ? document.nets.filter((net) => matches(`${net.name} ${net.pins.map(pinLabel).join(' ')}`)) : document.nets;
+  const wires = filtering ? document.wires.filter((wire) => matches(`${pinLabel(wire.from)} ${pinLabel(wire.to)}`)) : document.wires;
+  const shown = components.length + nets.length + wires.length;
+  const total = document.components.length + document.nets.length + document.wires.length;
+
+  /** The arrow keys move through the rows; ArrowDown in the filter goes to the first row, ArrowUp on it back. */
+  const onKeyDown = (event: KeyboardEvent<HTMLDivElement>): void => {
+    if (!['ArrowDown', 'ArrowUp', 'Home', 'End'].includes(event.key) || event.altKey || event.ctrlKey || event.metaKey) return;
+    const rows = [...(container.current?.querySelectorAll<HTMLElement>('.nl-outline__row') ?? [])];
+    const field = container.current?.querySelector<HTMLElement>('[data-testid="outline-filter"]') ?? null;
+    const active = window.document.activeElement;
+    const index = rows.indexOf(active as HTMLElement);
+    const inField = active === field;
+    if (rows.length === 0 || (!inField && index < 0) || (inField && event.key !== 'ArrowDown')) return;
+    let target: HTMLElement | null;
+    if (inField) target = rows[0] ?? null;
+    else if (event.key === 'ArrowDown') target = rows[Math.min(rows.length - 1, index + 1)] ?? null;
+    else if (event.key === 'ArrowUp') target = index === 0 ? field : (rows[index - 1] ?? null);
+    else target = (event.key === 'Home' ? rows[0] : rows[rows.length - 1]) ?? null;
+    if (!target) return;
+    event.preventDefault();
+    event.stopPropagation();
+    target.focus();
+  };
+
   return (
-    <div className="nl-outline" data-testid="project-outline">
-      <OutlineGroup title={t('outline.components')} count={document.components.length} emptyText={t('outline.noComponents')}>
-        {document.components.slice(0, MAX_ROWS).map((component) => {
+    <div className="nl-outline" data-testid="project-outline" ref={container} onKeyDown={onKeyDown}>
+      <div className="nl-outline__filter">
+        <span className="nl-input nl-input--search">
+          <Search {...ICON_SMALL} />
+          <input
+            type="search"
+            value={filter}
+            placeholder={t('outline.filter')}
+            aria-label={t('outline.filter')}
+            spellCheck={false}
+            data-testid="outline-filter"
+            onChange={(event) => setFilter(event.target.value)}
+            onKeyDown={(event) => {
+              if (event.key !== 'Escape' || filter === '') return;
+              // Escape empties the filter first; the selection is kept.
+              event.stopPropagation();
+              setFilter('');
+            }}
+          />
+          {filter !== '' && (
+            <button type="button" className="nl-input__clear" aria-label={t('common.clear')} onClick={() => setFilter('')}>
+              <X {...ICON_SMALL} />
+            </button>
+          )}
+        </span>
+        {filtering && (
+          <span className="nl-outline__filtercount" data-testid="outline-filter-count" data-shown={shown}>
+            {t('outline.filterCount', { shown, total })}
+          </span>
+        )}
+      </div>
+      {filtering && shown === 0 && <p className="nl-category__empty">{t('outline.noMatch')}</p>}
+      {(!filtering || components.length > 0) && (
+      <OutlineGroup title={t('outline.components')} count={components.length} emptyText={t('outline.noComponents')}>
+        {components.slice(0, MAX_ROWS).map((component) => {
           const definition = resolveDefinition(component.definitionId);
           return (
             <li key={component.id}>
@@ -655,8 +733,10 @@ function ProjectOutline({ document }: { document: Project }) {
           );
         })}
       </OutlineGroup>
-      <OutlineGroup title={t('outline.nets')} count={document.nets.length} emptyText={t('outline.noNets')}>
-        {document.nets.slice(0, MAX_ROWS).map((net) => (
+      )}
+      {(!filtering || nets.length > 0) && (
+      <OutlineGroup title={t('outline.nets')} count={nets.length} emptyText={t('outline.noNets')}>
+        {nets.slice(0, MAX_ROWS).map((net) => (
           <li key={net.id}>
             <button
               type="button"
@@ -681,8 +761,10 @@ function ProjectOutline({ document }: { document: Project }) {
           </li>
         ))}
       </OutlineGroup>
-      <OutlineGroup title={t('outline.wires')} count={document.wires.length} emptyText={t('outline.noWires')}>
-        {document.wires.slice(0, MAX_ROWS).map((wire) => (
+      )}
+      {(!filtering || wires.length > 0) && (
+      <OutlineGroup title={t('outline.wires')} count={wires.length} emptyText={t('outline.noWires')}>
+        {wires.slice(0, MAX_ROWS).map((wire) => (
           <li key={wire.id}>
             <button
               type="button"
@@ -708,6 +790,7 @@ function ProjectOutline({ document }: { document: Project }) {
           </li>
         ))}
       </OutlineGroup>
+      )}
     </div>
   );
 }
