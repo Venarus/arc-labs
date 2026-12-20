@@ -140,7 +140,8 @@ test('collapses and restores every panel; diagnostics stay collapsed by default'
   assert.equal(await bottom.getAttribute('data-open'), 'false');
   assert.equal(await page.locator(byId('bottom-body')).count(), 0);
   const tabs = await page.locator('.nl-bottom__tab').allInnerTexts();
-  assert.deepEqual(tabs.map((label) => label.replace(/\s*\d+$/, '').trim()), ['Mesajlar', 'Hatalar', 'Uyarılar', 'Simülasyon Sonuçları']);
+  // "Geçmiş" is the simulation history of the project (kept in the profile, shown with or without the simulation module).
+  assert.deepEqual(tabs.map((label) => label.replace(/\s*\d+$/, '').trim()), ['Mesajlar', 'Hatalar', 'Uyarılar', 'Simülasyon Sonuçları', 'Geçmiş']);
 
   await page.click(byId('bottom-tab-messages'));
   assert.equal(await bottom.getAttribute('data-open'), 'true');
@@ -149,6 +150,11 @@ test('collapses and restores every panel; diagnostics stay collapsed by default'
   assert.match(messages, /Uygulama başlatıldı \(pencere \d+ ms içinde hazır\)/);
   await page.click(byId('bottom-tab-simulation'));
   assert.match(await page.locator(byId('bottom-body')).innerText(), /Simülasyon modülü yüklü olmadığından sonuç üretilemez/);
+  // A project that was never simulated has an empty history, and the panel says so.
+  await page.click(byId('bottom-tab-history'));
+  await page.waitForSelector(byId('history-empty'));
+  assert.match(await page.locator(byId('bottom-body')).innerText(), /Bu projede henüz kayıtlı simülasyon yok/);
+  await page.click(byId('bottom-tab-simulation'));
   await screenshot(page, '06-tanilama-paneli-acik');
   await page.click(byId('bottom-toggle'));
   assert.equal(await bottom.getAttribute('data-open'), 'false');

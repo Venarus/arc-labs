@@ -55,7 +55,10 @@ test('the renderer is sandboxed, isolated and has no Node.js access', async () =
     buffer: 'undefined',
     ipcRenderer: 'undefined',
     // "circuits" is the read-only circuit library: an index and "open by identifier" (the identifier is validated in the main process).
-    bridge: ['app', 'circuits', 'licenses', 'log', 'project', 'recent', 'recovery', 'samples', 'settings', 'window'],
+    // "drawing" prints the vector pages of a drawing to a PDF: the pages are checked in the main process and the file is
+    // chosen in the native save dialog. "history" keeps the summaries of the simulation runs of a project in the profile,
+    // by project identifier. Neither takes a path from the page (see the payload test below).
+    bridge: ['app', 'circuits', 'drawing', 'history', 'licenses', 'log', 'project', 'recent', 'recovery', 'samples', 'settings', 'window'],
     origin: 'notreda://app',
     protocol: 'notreda:',
   });
@@ -212,6 +215,22 @@ test('IPC payloads are validated and paths never come from the renderer', async 
       importExtensions: await code(window.notreda.project.importFile(['exe; rm -rf'])),
       exportExtension: await code(window.notreda.project.exportFile({ suggestedName: 'x', extension: '../bat', formatLabel: 'x', content: 'x' })),
       fullScreenType: await code(window.notreda.window.setFullScreen('yes')),
+      // A drawing is refused before any dialog opens when it is not a plain vector drawing.
+      drawingNoPages: await code(window.notreda.drawing.exportPdf({ suggestedName: 'x', title: 'x', pages: [] })),
+      drawingNoTitle: await code(window.notreda.drawing.exportPdf({ suggestedName: 'x', pages: [{ svg: '<svg xmlns="http://www.w3.org/2000/svg"></svg>', width: 210, height: 297 }] })),
+      drawingScript: await code(window.notreda.drawing.exportPdf({ suggestedName: 'x', title: 'x', pages: [{ svg: '<svg xmlns="http://www.w3.org/2000/svg"><script>fetch("https://example.com")</script></svg>', width: 210, height: 297 }] })),
+      drawingRemoteImage: await code(window.notreda.drawing.exportPdf({ suggestedName: 'x', title: 'x', pages: [{ svg: '<svg xmlns="http://www.w3.org/2000/svg"><image href="https://example.com/x.png"/></svg>', width: 210, height: 297 }] })),
+      drawingLocalFile: await code(window.notreda.drawing.exportPdf({ suggestedName: 'x', title: 'x', pages: [{ svg: '<svg xmlns="http://www.w3.org/2000/svg"><rect fill="url(file:///C:/Windows/win.ini)"/></svg>', width: 210, height: 297 }] })),
+      drawingHandler: await code(window.notreda.drawing.exportPdf({ suggestedName: 'x', title: 'x', pages: [{ svg: '<svg xmlns="http://www.w3.org/2000/svg" onload="alert(1)"></svg>', width: 210, height: 297 }] })),
+      drawingNotSvg: await code(window.notreda.drawing.exportPdf({ suggestedName: 'x', title: 'x', pages: [{ svg: '<html><body>x</body></html>', width: 210, height: 297 }] })),
+      drawingPaper: await code(window.notreda.drawing.exportPdf({ suggestedName: 'x', title: 'x', pages: [{ svg: '<svg xmlns="http://www.w3.org/2000/svg"></svg>', width: 1e9, height: 297 }] })),
+      // The history of a project is asked for by the identifier of the project, never by a path.
+      historyTraversal: await code(window.notreda.history.list('..\\..\\settings')),
+      historyPath: await code(window.notreda.history.list('C:\\Windows\\win.ini')),
+      historyNotText: await code(window.notreda.history.list({ projectId: 'prj_x' })),
+      historyClearTraversal: await code(window.notreda.history.clear('../../settings')),
+      historyAppendTraversal: await code(window.notreda.history.append('../../settings', { id: 'run' })),
+      historyAppendNotARun: await code(window.notreda.history.append('prj_0123456789abcdef', { id: 'run', nonsense: true })),
       settings: (await window.notreda.settings.update({ language: 'xx', autosave: { intervalSeconds: -5 }, __proto__: { polluted: true }, unknownKey: 1 })).value,
     };
   });
@@ -233,6 +252,12 @@ test('IPC payloads are validated and paths never come from the renderer', async 
   assert.equal(results.importExtensions, 'INVALID_ARGUMENT');
   assert.equal(results.exportExtension, 'INVALID_ARGUMENT');
   assert.equal(results.fullScreenType, 'INVALID_ARGUMENT');
+  for (const name of ['drawingNoPages', 'drawingNoTitle', 'drawingScript', 'drawingRemoteImage', 'drawingLocalFile', 'drawingHandler', 'drawingNotSvg', 'drawingPaper']) {
+    assert.equal(results[name], 'INVALID_ARGUMENT', name);
+  }
+  for (const name of ['historyTraversal', 'historyPath', 'historyNotText', 'historyClearTraversal', 'historyAppendTraversal', 'historyAppendNotARun']) {
+    assert.equal(results[name], 'INVALID_ARGUMENT', name);
+  }
   assert.equal(results.settings.language, 'tr');
   assert.equal(results.settings.autosave.intervalSeconds, 10);
   assert.equal(results.settings.unknownKey, undefined);
