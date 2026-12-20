@@ -207,6 +207,60 @@
       "hex": "adc-to-pwm.hex",
       "source": "adc-to-pwm.asm",
       "bytes": 40
+    },
+    {
+      "id": "serial-hello",
+      "name": {
+        "tr": "Seri port: selamlama ve sayaç (9600 bit/s)",
+        "en": "Serial port: greeting and counter (9600 bit/s)"
+      },
+      "description": {
+        "tr": "Seri porta 9600 bit/s, 8N1 ile bir selamlama satırı, ardından yaklaşık 0,1 s arayla artan bir sayaç yazar. Metin UTF-8’dir (Türkçe harfler). Seri Port sekmesinde izlenir.",
+        "en": "Writes a greeting line to the serial port at 9600 bit/s, 8N1, then a counter that increases about every 0.1 s. The text is UTF-8 (Turkish letters). Watch it in the Serial Port tab."
+      },
+      "pins": [
+        "d1"
+      ],
+      "hex": "serial-hello.hex",
+      "source": "serial-hello.asm",
+      "bytes": 234
+    },
+    {
+      "id": "serial-echo",
+      "name": {
+        "tr": "Seri yankı: büyük harfe çevirir (9600 bit/s)",
+        "en": "Serial echo: converts to capitals (9600 bit/s)"
+      },
+      "description": {
+        "tr": "Seri porttan aldığı her baytı geri gönderir; a–z küçük harflerini büyük harfe çevirir ve her baytta D13’ü tersler. Seri Port sekmesinden canlı simülasyonda metin gönderin.",
+        "en": "Sends back every byte it receives on the serial port; turns the small letters a–z into capitals and toggles D13 for every byte. Send text from the Serial Port tab during a live simulation."
+      },
+      "pins": [
+        "d0",
+        "d1",
+        "d13"
+      ],
+      "hex": "serial-echo.hex",
+      "source": "serial-echo.asm",
+      "bytes": 148
+    },
+    {
+      "id": "serial-adc",
+      "name": {
+        "tr": "Analog okuma seri porta (A0, 10 bit)",
+        "en": "Analog reading to the serial port (A0, 10 bits)"
+      },
+      "description": {
+        "tr": "A0 gerilimini 10 bit (0–1023) okur ve yaklaşık 0,2 s arayla “A0 = 512” biçiminde seri porta yazar (9600 bit/s). Okuma besleme gerilimine oranlıdır: A0 = V_A0 / V_5V · 1024.",
+        "en": "Reads the voltage on A0 with 10 bits (0–1023) and writes it to the serial port as “A0 = 512” about every 0.2 s (9600 bit/s). The reading is ratiometric: A0 = V_A0 / V_5V · 1024."
+      },
+      "pins": [
+        "a0",
+        "d1"
+      ],
+      "hex": "serial-adc.hex",
+      "source": "serial-adc.asm",
+      "bytes": 198
     }
   ]
 }

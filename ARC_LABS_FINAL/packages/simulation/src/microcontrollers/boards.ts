@@ -53,6 +53,9 @@ export interface AvrBoardOptions {
   onFault(detail: string): void;
 }
 
+/** USART alıcısını bekleyen en çok bayt sayısı. */
+const MAX_RECEIVE_QUEUE = 4096;
+
 /** ATmega328P kartını olay güdümlü çekirdeğe bağlayan aygıt. */
 export class AvrBoardDevice implements DigitalDevice {
   readonly id: string;
@@ -70,8 +73,10 @@ export class AvrBoardDevice implements DigitalDevice {
   private resetButton: boolean;
   private limitReported = false;
   private faultReported = false;
-  /** USART alıcısına verilecek baytlar. */
+  /** USART alıcısına verilecek baytlar (en çok MAX_RECEIVE_QUEUE). */
   readonly receiveQueue: number[] = [];
+  /** Kuyruk dolu olduğu için alınamayan bayt sayısı. */
+  receiveDropped = 0;
 
   constructor(id: string, componentId: string, mcu: Atmega328p, pins: BoardPin[], options: AvrBoardOptions) {
     this.id = id;
@@ -173,16 +178,39 @@ export class AvrBoardDevice implements DigitalDevice {
     }
   }
 
+  /**
+   * Seri hatta gönderilmek üzere alınan metin (her karakter bir bayt). Alıcı meşgulken baytlar
+   * kuyrukta bekler; kuyruk sınırını aşanlar atılır ve sayılır.
+   */
+  queueSerialInput(text: string): void {
+    for (const character of text) {
+      if (this.receiveQueue.length < MAX_RECEIVE_QUEUE) this.receiveQueue.push(character.charCodeAt(0) & 0xff);
+      else this.receiveDropped += 1;
+    }
+  }
+
   describe(): Record<string, string | number | boolean> {
     const mcu = this.mcu;
-    return {
+    const state: Record<string, string | number | boolean> = {
       running: mcu.programLoaded && !this.held && mcu.fault === null && !this.limitReported,
       cycles: this.executed,
       programCounter: mcu.cpu.pc,
+      // Son 4096 bayt; serialBytes ise program başladığından beri gönderilen baytların tamamı.
       serialOutput: mcu.serialText(),
-      serialBytes: mcu.serialOutput.length,
+      serialBytes: mcu.serialTransmitted,
+      serialPending: this.receiveQueue.length,
       inReset: this.held,
     };
+    if (this.receiveDropped > 0) state.serialInputDropped = this.receiveDropped;
+    // Aygıt yazılımının kurduğu hat ayarı: verici ya da alıcı açıkken anlamlıdır.
+    const port = mcu.serialConfig();
+    if (port.transmitter || port.receiver) {
+      state.serialBaud = port.baud;
+      state.serialFormat = `${port.dataBits}${port.parity === 'none' ? 'N' : port.parity === 'even' ? 'E' : 'O'}${port.stopBits}`;
+      state.serialMode = port.mode;
+      state.serialReceiver = port.receiver;
+    }
+    return state;
   }
 }
 
@@ -257,8 +285,9 @@ function boardModel(modelId: string, aliases: string[], name: { tr: string; en: 
       'ATmega328P çekirdeği ve çevre birimleri avr8js ile emüle edilir: AVR komut kümesi, kesmeler, G/Ç (D0–D13, ' +
         'A0–A5), zamanlayıcı 0/1/2 (PWM), USART0 (bayt düzeyinde) ve ADC. EEPROM, SPI, I²C, gözetim zamanlayıcısı, ' +
         'uyku kipleri ve önyükleyici emüle EDİLMEZ.',
-      'USART bayt düzeyindedir: gönderilen baytlar bileşen durumunda (serialOutput) raporlanır; D1 (TX) bacağında bit ' +
-        'düzeyinde dalga biçimi üretilmez. Alınan baytlar "serialInput" durum alanıyla verilir.',
+      'USART bayt düzeyindedir: gönderilen son 4096 bayt bileşen durumunda (serialOutput), gönderilen baytların toplamı ' +
+        'serialBytes ile raporlanır; D1 (TX) bacağında bit düzeyinde dalga biçimi üretilmez. Bayt süresi yazılımın kurduğu ' +
+        'bit hızından hesaplanır. Alınan baytlar "serialInput" durum alanıyla verilir (en çok 4096 bayt kuyrukta bekler).',
       'Giriş bacakları ve ADC, eşzamanlama aralığında (varsayılan 20 µs) örneklenir; çıkış kenarları çevrim hassasiyetindedir.',
       'Kart üzeri bileşenler (LED, kristal, USB–seri dönüştürücü, gerilim düzenleyiciler) modellenmez: USB beslemede 5V ve ' +
         '3V3 bacakları ideal kaynak + küçük seri dirençtir; VIN girişi kullanılmaz.',
@@ -358,7 +387,7 @@ function boardModel(modelId: string, aliases: string[], name: { tr: string; en: 
       ctx.onStateChange((state, kernel, timePs) => {
         const text = state.serialInput;
         if (typeof text === 'string') {
-          for (const character of text) device.receiveQueue.push(character.charCodeAt(0) & 0xff);
+          device.queueSerialInput(text);
           // Alınan metin bir olaydır, kalıcı bir durum değil: bileşenin birleştirilmiş durumunda
           // bırakılırsa sonraki her durum değişikliğinde (ör. sıfırlama düğmesi) yeniden gönderilirdi.
           delete state.serialInput;

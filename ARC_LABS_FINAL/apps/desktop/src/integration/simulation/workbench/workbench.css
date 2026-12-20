@@ -772,3 +772,129 @@
     gap: 4px;
   }
 }
+
+/* Export of plotted and captured data ---------------------------------------------------- */
+.nl-sim-export {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.nl-sim-export .nl-sim-note,
+.nl-sim-serial .nl-sim-note[data-tone='info'] {
+  overflow-wrap: anywhere;
+}
+
+.nl-sim-note[data-tone='error'] {
+  color: var(--nl-err);
+}
+
+/* Serial port ------------------------------------------------------------------------------ */
+.nl-sim-serial {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  height: 100%;
+  min-height: 0;
+  padding: 10px 12px;
+}
+
+.nl-sim-serial__bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 14px;
+}
+
+.nl-sim-serial__bar .nl-sim-field {
+  min-width: 170px;
+}
+
+.nl-sim-serial__actions {
+  display: flex;
+  gap: 6px;
+  margin-left: auto;
+}
+
+.nl-sim-serial__status {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 14px;
+  color: var(--nl-fg-2);
+  font-size: var(--nl-text-small);
+}
+
+.nl-sim-serial__status strong {
+  color: var(--nl-fg-0);
+  font-variant-numeric: tabular-nums;
+}
+
+.nl-sim-serial__warn {
+  color: var(--nl-warn);
+}
+
+.nl-sim-serial__output {
+  flex: 1;
+  min-height: 120px;
+  overflow: auto;
+  padding: 6px 8px;
+  border: 1px solid var(--nl-line-2);
+  border-radius: var(--nl-radius-large);
+  background: var(--nl-bg-0);
+  color: var(--nl-fg-0);
+  font-family: var(--nl-font-mono);
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.nl-sim-serial__line {
+  display: flex;
+  gap: 10px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.nl-sim-serial__line[data-kind='tx'] {
+  color: var(--nl-accent);
+}
+
+.nl-sim-serial__line[data-kind='note'] {
+  color: var(--nl-fg-3);
+  font-style: italic;
+}
+
+.nl-sim-serial__note {
+  margin-bottom: 4px;
+  color: var(--nl-fg-3);
+  font-style: italic;
+}
+
+.nl-sim-serial__time,
+.nl-sim-serial__offset {
+  flex: none;
+  color: var(--nl-fg-3);
+  font-variant-numeric: tabular-nums;
+}
+
+.nl-sim-serial__arrow {
+  flex: none;
+  color: var(--nl-fg-2);
+}
+
+.nl-sim-serial__line--hex .nl-sim-serial__hex {
+  flex: none;
+  min-width: 47ch;
+}
+
+.nl-sim-serial__ascii {
+  color: var(--nl-fg-2);
+}
+
+.nl-sim-serial__send {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 170px auto;
+  gap: 8px;
+  align-items: center;
+}

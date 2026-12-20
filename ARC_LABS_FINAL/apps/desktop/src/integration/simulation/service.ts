@@ -24,6 +24,7 @@ import { isBlocked, type TranslatedCircuit } from './circuitTranslator';
 import type { MeasuredReading, MeasureRequest, MeasureResponse } from './instrument.worker';
 import { createDiagnosticTranslator, failedResult, toContractResult, toLiveResult } from './resultTranslator';
 import { liveUpdateFor, planRun, type RunPlan } from './runPlan';
+import { absorbSerial, clearSerialLog, EMPTY_SERIAL_LOG, markRestart, readSerialPort, recordSent, type SerialLog } from './serialLog';
 import { readSimulationSettings, type MultimeterModeSetting, type SimulationSettings } from './settings';
 import { circuitSignature, parameterSignature, topologySignature } from './signature';
 
@@ -45,6 +46,11 @@ export interface RunSnapshot {
   live: boolean;
   /** A component value or a connection changed after the result was computed. */
   outdated: boolean;
+  /**
+   * Serial line of every board that has one, by component ID: what it sent and what it was sent
+   * during the run (see serialLog.ts). Kept for the whole run, across restarts of a live run.
+   */
+  serial: Readonly<Record<string, SerialLog>>;
 }
 
 /** The worker the multimeter readings are computed in, as far as the service uses it. */
@@ -74,7 +80,7 @@ export interface SimulationServiceOptions {
 const DEFAULT_LOAD_TIMEOUT_MS = 20_000;
 const DEFAULT_STOP_TIMEOUT_MS = 4_000;
 
-const IDLE: RunSnapshot = { status: 'idle', analysisType: null, fraction: null, simulatedTime: null, plan: null, native: null, result: null, live: false, outdated: false };
+const IDLE: RunSnapshot = { status: 'idle', analysisType: null, fraction: null, simulatedTime: null, plan: null, native: null, result: null, live: false, outdated: false, serial: {} };
 
 interface ActiveRun {
   observer: SimulationObserver;
@@ -319,7 +325,30 @@ export class SimulationService {
         run.observer.onResult(live);
       }
     }
+    const serial = this.absorbSerialStates(progress.components, plan, simulatedTime);
+    if (serial) patch.serial = serial;
     this.store.setState(patch);
+  }
+
+  /**
+   * Takes over what the boards of the circuit report about their serial line. Returns the new
+   * logs, or null when no report carried anything new.
+   */
+  private absorbSerialStates(components: Readonly<Record<string, { state?: Record<string, unknown> }>> | undefined, plan: RunPlan, time: number): Record<string, SerialLog> | null {
+    if (!components) return null;
+    const current = this.store.getState().serial;
+    let next: Record<string, SerialLog> | null = null;
+    for (const [componentId, component] of Object.entries(components)) {
+      if (!plan.circuit.components.has(componentId)) continue;
+      const port = readSerialPort(component.state);
+      if (!port) continue;
+      const before = current[componentId] ?? EMPTY_SERIAL_LOG;
+      const after = absorbSerial(before, port, time);
+      if (after === before) continue;
+      next ??= { ...current };
+      next[componentId] = after;
+    }
+    return next;
   }
 
   private onFinished(run: ActiveRun, native: EngineResult): void {
@@ -350,6 +379,8 @@ export class SimulationService {
     const state: SimulationSessionState = result.status === 'completed' ? 'completed' : result.status === 'cancelled' ? 'stopped' : 'failed';
     run.state = state;
     this.resultSignature = run.signature;
+    // The last state of the boards: a bounded run (transient) reports its serial output only here.
+    const serial = native && run.plan ? this.absorbSerialStates(native.components, run.plan, Number.isFinite(native.simulationTime) ? native.simulationTime : 0) : null;
     this.store.setState({
       status: state,
       native,
@@ -359,6 +390,7 @@ export class SimulationService {
       fraction: state === 'completed' && !run.interactive ? 1 : this.store.getState().fraction,
       // The time the run really reached, not the time of its last progress report.
       simulatedTime: native && Number.isFinite(native.simulationTime) ? native.simulationTime : this.store.getState().simulatedTime,
+      ...(serial ? { serial } : {}),
     });
     run.observer.onResult(result);
     run.observer.onStateChange?.(state);
@@ -473,7 +505,39 @@ export class SimulationService {
     const handle = run.handle;
     run.handle = null;
     handle?.cancel();
+    const snapshot = this.store.getState();
+    if (Object.keys(snapshot.serial).length > 0) {
+      const time = snapshot.simulatedTime ?? 0;
+      this.store.setState({ serial: Object.fromEntries(Object.entries(snapshot.serial).map(([componentId, log]) => [componentId, markRestart(log, time)])) });
+    }
     void this.launch(run, this.requestFor(document, { ...run.plan.request, analysis: run.analysis }));
+  }
+
+  /* ---------------------------------------------------------------- */
+  /* Serial monitor                                                   */
+  /* ---------------------------------------------------------------- */
+
+  /**
+   * Sends bytes (one character per byte) to the serial line of a board of the running live
+   * simulation. Returns false when there is no live run or the board is not part of it.
+   */
+  sendSerial(componentId: string, bytes: string): boolean {
+    const run = this.active;
+    if (!run?.interactive || !run.handle || !run.plan?.circuit.components.has(componentId) || bytes.length === 0) return false;
+    if (run.state !== 'running' && run.state !== 'paused') return false;
+    run.handle.setComponentState(componentId, { serialInput: bytes });
+    const snapshot = this.store.getState();
+    const log = snapshot.serial[componentId] ?? EMPTY_SERIAL_LOG;
+    this.store.setState({ serial: { ...snapshot.serial, [componentId]: recordSent(log, bytes, snapshot.simulatedTime ?? 0) } });
+    return true;
+  }
+
+  /** Empties the serial log of a board (what it sent before does not come back). */
+  clearSerial(componentId: string): void {
+    const snapshot = this.store.getState();
+    const log = snapshot.serial[componentId];
+    if (!log) return;
+    this.store.setState({ serial: { ...snapshot.serial, [componentId]: clearSerialLog(log) } });
   }
 
   /**

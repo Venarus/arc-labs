@@ -19,12 +19,13 @@ import { definitionOf, ServiceContext, updateSettings, useProject, useRun, useSe
 import { Field, NumberField, PinPicker } from './fields';
 import { GeneratorPanel, LogicPanel, McuPanel, MultimeterPanel, OscilloscopePanel, SupplyPanel } from './instruments';
 import { ControlsPanel, PlotPanel, ResultsPanel } from './panels';
+import { SerialPanel } from './serial';
 import type { StringKey } from './strings';
 import './workbench.css';
 
 const ANALYSES: readonly SimulationAnalysisType[] = ['dc-operating-point', 'transient', 'ac-sweep', 'dc-sweep', 'interactive'];
 
-const TABS = ['results', 'plot', 'controls', 'multimeter', 'oscilloscope', 'generator', 'supply', 'logic', 'mcu'] as const;
+const TABS = ['results', 'plot', 'controls', 'multimeter', 'oscilloscope', 'generator', 'supply', 'logic', 'mcu', 'serial'] as const;
 type TabId = (typeof TABS)[number];
 
 const PANELS: Record<TabId, () => ReactNode> = {
@@ -37,6 +38,7 @@ const PANELS: Record<TabId, () => ReactNode> = {
   supply: () => <SupplyPanel />,
   logic: () => <LogicPanel />,
   mcu: () => <McuPanel />,
+  serial: () => <SerialPanel />,
 };
 
 /** The tab stays selected while the user visits another workspace. */
@@ -211,7 +213,7 @@ function AnalysisSidebar({ project }: { project: Project }) {
 }
 
 /**
- * The tabs of the workbench. Nine of them do not fit beside the analysis settings on an ordinary
+ * The tabs of the workbench. Ten of them do not fit beside the analysis settings on an ordinary
  * screen: the strip scrolls, and while tabs are hidden on a side an arrow says so and brings them in.
  */
 function TabStrip({ tab, onSelect }: { tab: TabId; onSelect(id: TabId): void }) {

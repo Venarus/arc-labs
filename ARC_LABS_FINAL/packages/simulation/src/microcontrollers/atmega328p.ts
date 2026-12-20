@@ -10,12 +10,13 @@
  * uyku kipleri, analog karşılaştırıcı, sigorta/önyükleyici davranışı, besleme
  * gerilimine bağlı zamanlama.
  *
- * Kitaplığın üzerine iki düzeltme uygulanır: hızlı PWM karşılaştırma çıkışının zamanlaması
- * (`correctFastPwmCompare`) ve ADC'nin AVCC referansının gerçek besleme gerilimine bağlanması
- * (`setAnalogReference`).
+ * Kitaplığın üzerine üç düzeltme uygulanır: hızlı PWM karşılaştırma çıkışının zamanlaması
+ * (`correctFastPwmCompare`), ADC'nin AVCC referansının gerçek besleme gerilimine bağlanması
+ * (`setAnalogReference`) ve ADC girişinin örnekle-tut anında örneklenmesi (`sampleAtHold`).
  */
 
 import {
+  ADCMuxInputType,
   AVRADC,
   AVRIOPort,
   AVRTimer,
@@ -32,6 +33,7 @@ import {
   timer2Config,
   usart0Config,
 } from 'avr8js';
+import type { ADCMuxInput } from 'avr8js';
 
 export const ATMEGA328P_FLASH_BYTES = 32768;
 /** Veri belleği (SRAM) boyutu; RAMEND = 0x08FF. */
@@ -110,6 +112,45 @@ function correctFastPwmCompare(timer: AVRTimer): void {
   };
 }
 
+/** Dönüşüm sonucu: ADC = V_giriş · 1024 / V_ref, kesilerek (avr8js ile aynı hesap, örnekleme anında). */
+function conversionResult(adc: AVRADC, input: ADCMuxInput): number {
+  let voltage = 0;
+  switch (input.type) {
+    case ADCMuxInputType.Constant:
+      voltage = input.voltage;
+      break;
+    case ADCMuxInputType.SingleEnded:
+      voltage = Number(adc.channelValues[input.channel] ?? 0);
+      break;
+    case ADCMuxInputType.Differential:
+      voltage = input.gain * (Number(adc.channelValues[input.positiveChannel] || 0) - Number(adc.channelValues[input.negativeChannel] || 0));
+      break;
+    case ADCMuxInputType.Temperature:
+      voltage = 0.378125;
+      break;
+  }
+  const raw = (voltage / adc.referenceVoltage) * 1024;
+  return Math.min(Math.max(Math.floor(raw), 0), 1023);
+}
+
+/**
+ * avr8js girişi dönüşümün başladığı çevrimde örnekler. ATmega328P ise girişi örnekle-tut anında
+ * örnekler: normal dönüşümde başlangıçtan 1,5, ADC açıldıktan sonraki ilk dönüşümde 13,5 ADC
+ * saati sonra (veri sayfası, "ADC Conversion Time" tablosu; dönüşüm 13 / 25 ADC saati sürer, iki
+ * durumda da örnekleme anı = dönüşüm süresi − 11,5 ADC saati). Bu, sıfırlamadan hemen sonra
+ * başlatılan bir dönüşümün devrenin henüz oturmamış başlangıç durumunu okumasını da önler.
+ */
+function sampleAtHold(adc: AVRADC, cpu: CPU): void {
+  adc.onADCRead = (input: ADCMuxInput) => {
+    const total = adc.sampleCycles;
+    const hold = Math.max(0, Math.min(total, Math.round(total - 11.5 * adc.prescaler)));
+    cpu.addClockEvent(() => {
+      const result = conversionResult(adc, input);
+      cpu.addClockEvent(() => adc.completeADCRead(result), total - hold);
+    }, hold);
+  };
+}
+
 interface Core {
   cpu: CPU;
   ports: Record<AvrPort, AVRIOPort>;
@@ -117,11 +158,91 @@ interface Core {
   adc: AVRADC;
 }
 
+/**
+ * Son `capacity` baytı tutan halka tampon. Seri monitör gibi davranır: tampon dolunca en eski
+ * bayt atılır, yenisi her zaman yazılır; şimdiye kadar yazılan bayt sayısı (`total`) ayrıca
+ * sayılır. Böylece okuyucu iki okuma arasında kaç yeni bayt geldiğini ve kaçının artık
+ * tamponda olmadığını kesin olarak bilir.
+ */
+export class ByteHistory {
+  readonly capacity: number;
+  /** Tampona şimdiye kadar yazılan bayt sayısı (atılanlar dahil). */
+  total = 0;
+  private readonly buffer: Uint8Array;
+  private start = 0;
+  private count = 0;
+
+  constructor(capacity: number) {
+    if (!Number.isInteger(capacity) || capacity < 1) throw new RangeError('Tampon boyutu pozitif bir tam sayı olmalı.');
+    this.capacity = capacity;
+    this.buffer = new Uint8Array(capacity);
+  }
+
+  /** Tamponda tutulan bayt sayısı. */
+  get length(): number {
+    return this.count;
+  }
+
+  /** Tampondan atılmış (artık okunamayan) bayt sayısı. */
+  get dropped(): number {
+    return this.total - this.count;
+  }
+
+  push(value: number): void {
+    this.buffer[(this.start + this.count) % this.capacity] = value & 0xff;
+    if (this.count < this.capacity) this.count += 1;
+    else this.start = (this.start + 1) % this.capacity;
+    this.total += 1;
+  }
+
+  /** Tutulan baytlar, eskiden yeniye. */
+  toArray(): number[] {
+    const bytes: number[] = [];
+    for (let index = 0; index < this.count; index++) bytes.push(this.buffer[(this.start + index) % this.capacity] as number);
+    return bytes;
+  }
+
+  /** Tutulan baytlar metin olarak (her bayt bir karakter, Latin-1). */
+  text(): string {
+    let text = '';
+    for (let index = 0; index < this.count; index++) text += String.fromCharCode(this.buffer[(this.start + index) % this.capacity] as number);
+    return text;
+  }
+}
+
+/** USART0'ın aygıt yazılımınca kurulan ayarı (ATmega328P veri sayfası, USART0 yazmaçları). */
+export interface SerialPortConfig {
+  /** TXEN0: verici açık. */
+  transmitter: boolean;
+  /** RXEN0: alıcı açık. */
+  receiver: boolean;
+  /** UMSEL0: 'async' (00), 'sync' (01) ya da 'spi' (11, ana SPI kipi). */
+  mode: 'async' | 'sync' | 'spi';
+  /** UBRR0 (12 bit). */
+  ubrr: number;
+  /** U2X0: çift hız (yalnızca eşzamansız kipte). */
+  doubleSpeed: boolean;
+  /**
+   * Gerçek bit hızı (bit/s): eşzamansız kipte f_clk / (16·(UBRR0 + 1)), U2X0 ile
+   * f_clk / (8·(UBRR0 + 1)); eşzamanlı kiplerde f_clk / (2·(UBRR0 + 1)).
+   */
+  baud: number;
+  /** Veri biti sayısı (UCSZ0[2:0]). */
+  dataBits: number;
+  parity: 'none' | 'even' | 'odd';
+  stopBits: 1 | 2;
+}
+
+const UCSR0A = 0xc0;
+const UCSR0B = 0xc1;
+const UCSR0C = 0xc2;
+const UBRR0L = 0xc4;
+const UBRR0H = 0xc5;
+
 export class Atmega328p {
   readonly frequencyHz: number;
-  /** USART0 üzerinden gönderilen baytlar (sınırlı tampon). */
-  readonly serialOutput: number[] = [];
-  serialOverflow = false;
+  /** USART0 üzerinden gönderilen son baytlar ve toplam gönderilen bayt sayısı. */
+  readonly serial: ByteHistory;
   /** Bacak sürüş değişiklikleri (yürütme sırasında birikir; çağıran boşaltır). */
   readonly changes: AvrPinChange[] = [];
   /** Yürütme hatası (geçersiz program sayacı vb.); null: hata yok. */
@@ -131,13 +252,13 @@ export class Atmega328p {
   /** Program belleği; sıfırlamalarda korunur. */
   private readonly flash = new Uint16Array(ATMEGA328P_FLASH_BYTES / 2).fill(0xffff);
   private readonly drives: Record<AvrPort, AvrPinDrive[]> = { B: [], C: [], D: [] };
-  private readonly maxSerialBytes: number;
   private core: Core;
 
+  /** `maxSerialBytes`: gönderilen baytlardan en son kaç tanesinin tutulacağı. */
   constructor(frequencyHz = 16e6, maxSerialBytes = 4096) {
     if (!(frequencyHz > 0) || !Number.isFinite(frequencyHz)) throw new RangeError('Saat frekansı pozitif ve sonlu olmalı.');
     this.frequencyHz = frequencyHz;
-    this.maxSerialBytes = maxSerialBytes;
+    this.serial = new ByteHistory(maxSerialBytes);
     for (const port of PORT_NAMES) {
       for (let bit = 0; bit < 8; bit++) this.drives[port].push('input');
     }
@@ -167,11 +288,10 @@ export class Atmega328p {
     correctFastPwmCompare(new AVRTimer(cpu, timer1Config));
     correctFastPwmCompare(new AVRTimer(cpu, timer2Config));
     const usart = new AVRUSART(cpu, usart0Config, this.frequencyHz);
-    usart.onByteTransmit = (value: number) => {
-      if (this.serialOutput.length < this.maxSerialBytes) this.serialOutput.push(value & 0xff);
-      else this.serialOverflow = true;
-    };
+    // Tampon en son baytları tutar: sürekli yazan bir program da baştan sona izlenebilir.
+    usart.onByteTransmit = (value: number) => this.serial.push(value);
     const adc = new AVRADC(cpu, adcConfig);
+    sampleAtHold(adc, cpu);
     for (const port of PORT_NAMES) {
       ports[port].addListener(() => this.scan(port));
       // DDRx / PORTx yazımları dinleyiciyi her zaman tetiklemez (ör. giriş ↔ çekme dirençli giriş):
@@ -276,10 +396,48 @@ export class Atmega328p {
     return cpu.cycles - start;
   }
 
-  /** Gönderilen seri veriyi metin olarak döndürür (Latin-1). */
+  /** USART0 üzerinden gönderilen ve tamponda tutulan son baytlar (eskiden yeniye). */
+  get serialOutput(): number[] {
+    return this.serial.toArray();
+  }
+
+  /** Program yüklendiğinden beri gönderilen bayt sayısı (tampondan atılanlar dahil). */
+  get serialTransmitted(): number {
+    return this.serial.total;
+  }
+
+  /** Tampon taştı: en eski baytlar atıldı. */
+  get serialOverflow(): boolean {
+    return this.serial.dropped > 0;
+  }
+
+  /** Tamponda tutulan seri veriyi metin olarak döndürür (Latin-1). */
   serialText(): string {
-    let text = '';
-    for (const value of this.serialOutput) text += String.fromCharCode(value);
-    return text;
+    return this.serial.text();
+  }
+
+  /** USART0'ın o anki ayarı, doğrudan yazmaçlardan okunur. */
+  serialConfig(): SerialPortConfig {
+    const data = this.core.cpu.data;
+    const control = data[UCSR0C] as number;
+    const ubrr = (((data[UBRR0H] as number) & 0x0f) << 8) | (data[UBRR0L] as number);
+    const umsel = (control >> 6) & 0x03;
+    const mode: SerialPortConfig['mode'] = umsel === 0 ? 'async' : umsel === 3 ? 'spi' : 'sync';
+    const doubleSpeed = mode === 'async' && ((data[UCSR0A] as number) & 0x02) !== 0;
+    const divider = mode === 'async' ? (doubleSpeed ? 8 : 16) : 2;
+    const size = (((control >> 1) & 0x03) | ((data[UCSR0B] as number) & 0x04)) as number;
+    const dataBits = size <= 3 ? size + 5 : 9;
+    const upm = (control >> 4) & 0x03;
+    return {
+      transmitter: ((data[UCSR0B] as number) & 0x08) !== 0,
+      receiver: ((data[UCSR0B] as number) & 0x10) !== 0,
+      mode,
+      ubrr,
+      doubleSpeed,
+      baud: this.frequencyHz / (divider * (ubrr + 1)),
+      dataBits,
+      parity: upm === 2 ? 'even' : upm === 3 ? 'odd' : 'none',
+      stopBits: (control & 0x08) !== 0 ? 2 : 1,
+    };
   }
 }

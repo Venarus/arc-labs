@@ -7,6 +7,7 @@
  * accepts only well-formed values and falls back to the defaults for everything else.
  */
 import type { PinReference, Project, SimulationAnalysis, SimulationAnalysisType } from '@notreda/shared';
+import { SERIAL_LINE_ENDINGS, type SerialLineEnding } from './serialLog';
 
 export const SIMULATION_EXTENSION_KEY = '@notreda/simulation';
 export const SIMULATION_SETTINGS_VERSION = '1.0.0';
@@ -53,6 +54,15 @@ export interface InstrumentSettings {
   };
   powerSupply: { enabled: boolean; voltage: number; currentLimit: number; positive: PinReference | null; negative: PinReference | null };
   logicAnalyzer: { channels: PinReference[] };
+  /** The computer's end of the serial line of a board. */
+  serialMonitor: {
+    /** Board whose port is shown; null = the first emulated board. */
+    componentId: string | null;
+    /** Bit rate of the monitor (bit/s). */
+    baud: number;
+    /** Appended to every line that is sent. */
+    lineEnding: SerialLineEnding;
+  };
 }
 
 export interface FirmwareImage {
@@ -93,6 +103,7 @@ export function defaultSimulationSettings(): SimulationSettings {
       functionGenerator: { enabled: false, waveform: 'sine', frequency: 1000, amplitude: 1, offset: 0, dutyCycle: 0.5, positive: null, negative: null },
       powerSupply: { enabled: false, voltage: 5, currentLimit: 1, positive: null, negative: null },
       logicAnalyzer: { channels: [] },
+      serialMonitor: { componentId: null, baud: 9600, lineEnding: 'lf' },
     },
     firmware: {},
     display: { netVoltages: false, pinCurrents: false },
@@ -154,6 +165,7 @@ export function sanitizeSimulationSettings(raw: unknown): SimulationSettings {
   const generator = isRecord(instruments.functionGenerator) ? instruments.functionGenerator : {};
   const supply = isRecord(instruments.powerSupply) ? instruments.powerSupply : {};
   const logic = isRecord(instruments.logicAnalyzer) ? instruments.logicAnalyzer : {};
+  const monitor = isRecord(instruments.serialMonitor) ? instruments.serialMonitor : {};
   const display = isRecord(raw.display) ? raw.display : {};
   const d = defaults;
 
@@ -244,6 +256,11 @@ export function sanitizeSimulationSettings(raw: unknown): SimulationSettings {
       },
       logicAnalyzer: {
         channels: (Array.isArray(logic.channels) ? logic.channels : []).map(pinOrNull).filter((pin): pin is PinReference => pin !== null).slice(0, LOGIC_CHANNEL_LIMIT),
+      },
+      serialMonitor: {
+        componentId: isId(monitor.componentId) ? monitor.componentId : null,
+        baud: Math.round(numberIn(monitor.baud, d.instruments.serialMonitor.baud, 50, 4_000_000)),
+        lineEnding: oneOf(monitor.lineEnding, SERIAL_LINE_ENDINGS, 'lf'),
       },
     },
     firmware,

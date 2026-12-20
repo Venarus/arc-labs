@@ -1,0 +1,32 @@
+{
+  "suite": "serial-mcu",
+  "title": "Serial example programs on the emulated Arduino Uno R3",
+  "recordedAt": "2026-12-20T11:44:44.838Z",
+  "node": "v26.13.0",
+  "records": [
+    {
+      "circuit": "Arduino Uno R3, program serial-hello",
+      "quantity": "bit rate the firmware configured",
+      "unit": "bit/s",
+      "reference": "16 MHz / (16 · (UBRR0 + 1)), UBRR0 = 103",
+      "expected": 9615.384615384615,
+      "actual": 9615.384615384615,
+      "absoluteError": 0,
+      "relativeError": 0,
+      "tolerance": 1e-9,
+      "absolute": false
+    },
+    {
+      "circuit": "Arduino Uno R3, program serial-adc, 10 kΩ / 4.7 kΩ divider from 5V",
+      "quantity": "ADC code written to the serial port",
+      "unit": "LSB",
+      "reference": "floor(1024 · 4.7 / 14.7) = 327 (datasheet: ADC = V_in · 1024 / V_ref)",
+      "expected": 327,
+      "actual": 327,
+      "absoluteError": 0,
+      "relativeError": 0,
+      "tolerance": 0,
+      "absolute": true
+    }
+  ]
+}

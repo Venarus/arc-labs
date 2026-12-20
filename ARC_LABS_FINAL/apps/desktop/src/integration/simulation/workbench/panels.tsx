@@ -1,12 +1,13 @@
-import { CircleAlert, Info, TriangleAlert } from 'lucide-react';
+import { CircleAlert, FileDown, Info, TriangleAlert } from 'lucide-react';
 import { useMemo, useState } from 'react';
 import { readLibraryExtension, readSimulationExtension } from '@notreda/components';
 import type { ComponentInstance, ParameterDefinition, ParameterValue, Project, SimulationResult } from '@notreda/shared';
 import { session, setSelection } from '../../../renderer/app/services';
-import { EmptyState, Select, Switch } from '../../../renderer/ui/controls';
+import { Button, EmptyState, Select, Switch } from '../../../renderer/ui/controls';
 import { ICON } from '../../../renderer/ui/icons';
 import type { RunSnapshot } from '../service';
-import { definitionOf, useProject, useRun, useTexts, type Texts } from './environment';
+import { csvTable, type CsvColumn } from '../waveformExport';
+import { definitionOf, saveTextFile, useProject, useRun, useTexts, type SaveOutcome, type Texts } from './environment';
 import { Plot, seriesColor, type PlotSeries } from './Plot';
 
 const lastOf = (values: readonly number[]): number | undefined => values[values.length - 1];
@@ -192,6 +193,7 @@ export function PlotPanel() {
   const native = useRun((snapshot) => snapshot.native);
   const plan = useRun((snapshot) => snapshot.plan);
   const [chosen, setChosen] = useState<ReadonlySet<string> | null>(null);
+  const [saved, setSaved] = useState<SaveOutcome | null>(null);
 
   const options = useMemo(() => (project ? signalOptions({ result, native, plan }, project) : []), [project, result, native, plan]);
   const sweep = result?.sweep;
@@ -266,6 +268,21 @@ export function PlotPanel() {
     );
   }
 
+  /** The plotted data as CSV: the sweep variable and every series that is shown. */
+  const exportCsv = (): void => {
+    const columns: CsvColumn[] = [{ header: `${sweep.quantity} (${xUnit})`, values: sweep.values }];
+    if (frequency) {
+      if (transfer) columns.push({ header: '|H| (dB)', values: transfer.magnitudeDb }, { header: 'arg H (deg)', values: transfer.phaseDeg });
+      for (const option of shown) {
+        if (option.magnitudeDb) columns.push({ header: `${option.label} (dB)`, values: option.magnitudeDb });
+        if (option.phase) columns.push({ header: `${option.label} (deg)`, values: option.phase });
+      }
+    } else {
+      for (const option of shown) columns.push({ header: `${option.label} (${option.unit})`, values: option.values });
+    }
+    void saveTextFile(`${project.name} ${sweep.quantity}`, 'csv', s('exportCsvLabel'), csvTable(columns)).then(setSaved);
+  };
+
   const response = native?.frequencyResponse;
   return (
     <div className="nl-sim-plotpanel" data-testid="sim-plot-panel" data-quantity={sweep.quantity} data-points={sweep.values.length}>
@@ -284,6 +301,16 @@ export function PlotPanel() {
         ))}
       </div>
       {plots}
+      <div className="nl-sim-export">
+        <Button icon={<FileDown {...ICON} />} data-testid="sim-plot-export" disabled={shown.length === 0 && !transfer} onClick={exportCsv}>
+          {s('exportCsv')}
+        </Button>
+        {saved && (
+          <span className="nl-sim-note" data-tone={saved.ok ? 'info' : 'error'} data-testid="sim-plot-export-message">
+            {saved.ok ? `${s('saved')}: ${saved.path}` : `${s('saveFailed')}: ${saved.message}`}
+          </span>
+        )}
+      </div>
       {frequency && response && (response.cutoffFrequencies?.length || response.resonance) ? (
         <p className="nl-sim-note" data-testid="sim-ac-summary">
           {response.cutoffFrequencies && response.cutoffFrequencies.length > 0 && (

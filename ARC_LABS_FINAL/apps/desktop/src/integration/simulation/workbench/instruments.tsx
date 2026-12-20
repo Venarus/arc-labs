@@ -1,4 +1,4 @@
-import { Cpu, FileUp, Trash2 } from 'lucide-react';
+import { Cpu, FileDown, FileUp, Trash2 } from 'lucide-react';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { readSimulationExtension } from '@notreda/components';
 import type { PinReference, Project } from '@notreda/shared';
@@ -16,7 +16,8 @@ import { ICON } from '../../../renderer/ui/icons';
 import { logicChannelTraces, POWER_SUPPLY_ID } from '../runPlan';
 import { LOGIC_CHANNEL_LIMIT, MAX_FIRMWARE_CHARACTERS, type GeneratorWaveform, type MultimeterModeSetting, type SimulationSettings } from '../settings';
 import { createSignatureTracker } from '../signature';
-import { definitionOf, pinLabel, samePin, updateSettings, useProject, useRun, useService, useSettings, useTexts } from './environment';
+import { scopeCsv } from '../waveformExport';
+import { definitionOf, pinLabel, samePin, saveTextFile, updateSettings, useProject, useRun, useService, useSettings, useTexts, type SaveOutcome } from './environment';
 import { Field, NumberField, PinPicker } from './fields';
 import { LogicPlot, Plot, seriesColor, type LogicLane, type PlotSeries } from './Plot';
 
@@ -143,6 +144,7 @@ export function OscilloscopePanel() {
   const native = useRun((snapshot) => snapshot.native);
   const plan = useRun((snapshot) => snapshot.plan);
   const scope = settings.instruments.oscilloscope;
+  const [saved, setSaved] = useState<SaveOutcome | null>(null);
 
   const capture = useMemo(() => {
     const waveforms = native?.waveforms;
@@ -294,6 +296,28 @@ export function OscilloscopePanel() {
             <p className="nl-sim-note">
               {s('timePerDivision')}: {format(capture.captured.timePerDivision, 's', 3)} · {capture.captured.triggered ? s('triggered') : s('freeRun')}
             </p>
+            <div className="nl-sim-export">
+              <Button
+                icon={<FileDown {...ICON} />}
+                data-testid="sim-scope-export"
+                onClick={() => {
+                  // What the screen shows: the samples of the window, in volts as each channel shows them.
+                  const traces = capture.captured.channels.map((channel, position) => {
+                    const index = capture.channels[position]?.index ?? position;
+                    const pin = pinLabel(project, scope.channels[index]?.pin ?? null, '');
+                    return { label: `CH${index + 1}${pin ? ` ${pin}` : ''}`, time: channel.time, values: channel.values };
+                  });
+                  void saveTextFile(`${project.name} osiloskop`, 'csv', s('exportCsvLabel'), scopeCsv(traces)).then(setSaved);
+                }}
+              >
+                {s('exportCsv')}
+              </Button>
+              {saved && (
+                <span className="nl-sim-note" data-tone={saved.ok ? 'info' : 'error'} data-testid="sim-scope-export-message">
+                  {saved.ok ? `${s('saved')}: ${saved.path}` : `${s('saveFailed')}: ${saved.message}`}
+                </span>
+              )}
+            </div>
           </>
         ) : (
           <EmptyState title={s('scopeNoData')} text={s('scopeHint')} />
@@ -516,7 +540,8 @@ interface ExampleProgram {
   hex: string;
 }
 
-function boardsOf(project: Project): { id: string; reference: string; name: string; emulated: boolean }[] {
+/** Microcontroller boards of the circuit; `emulated` when their processor runs in the simulation. */
+export function boardsOf(project: Project): { id: string; reference: string; name: string; emulated: boolean }[] {
   return project.components.flatMap((component) => {
     const definition = definitionOf(component);
     if (!definition || definition.category !== 'microcontrollers') return [];

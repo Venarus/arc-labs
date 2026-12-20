@@ -1,7 +1,7 @@
 /**
  * End-to-end: the simulation workbench leaves nothing out of reach on an ordinary window.
  *
- * With both side panels of the application open the workbench is narrow. Its nine tabs do not
+ * With both side panels of the application open the workbench is narrow. Its ten tabs do not
  * fit beside the analysis settings, the result tables are wider than the panel, and the 3D
  * laboratory above it is small. A student must still get at every tab, read every column, give
  * the laboratory more room and be told why a run failed - without knowing where to look.

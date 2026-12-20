@@ -6,9 +6,10 @@ import { createContext, useContext, useMemo } from 'react';
 import type { ComponentDefinition, ComponentInstance, PinReference, Project } from '@notreda/shared';
 import { formatEngineering, parseEngineeringValue } from '@notreda/simulation';
 import { useSession, useStore, useT } from '../../../renderer/app/hooks';
-import { resolveDefinition, session } from '../../../renderer/app/services';
+import { bridge, resolveDefinition, session } from '../../../renderer/app/services';
 import type { RunSnapshot, SimulationService } from '../service';
 import { readSimulationSettings, SIMULATION_EXTENSION_KEY, type SimulationSettings } from '../settings';
+import { fileStem } from '../waveformExport';
 import { STRINGS, type StringKey } from './strings';
 
 export const ServiceContext = createContext<SimulationService | null>(null);
@@ -44,6 +45,19 @@ export function useTexts(): Texts {
 
 /** Parses "4.7k", "100n", "2,2M", "10 ms"; NaN when the text is not a number. */
 export const parseValue = (text: string): number => parseEngineeringValue(text);
+
+/** Outcome of saving a file of the workspace; null when the user closed the save dialog. */
+export type SaveOutcome = { ok: true; path: string } | { ok: false; message: string };
+
+/**
+ * Saves text through the save dialog of the application (the main process writes the file
+ * atomically; the interface never sees a path before the user chose it).
+ */
+export async function saveTextFile(name: string, extension: string, formatLabel: string, content: string): Promise<SaveOutcome | null> {
+  const result = await bridge.project.exportFile({ suggestedName: fileStem(name, 'arc-labs'), extension, formatLabel, content });
+  if (!result.ok) return { ok: false, message: result.error.message };
+  return result.value ? { ok: true, path: result.value.filePath } : null;
+}
 
 export function useProject(): Project | null {
   return useSession((state) => state.document);

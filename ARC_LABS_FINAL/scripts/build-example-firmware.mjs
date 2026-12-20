@@ -322,6 +322,291 @@ wait:   lds   r17, ADCSRA
         rjmp  loop
 `,
   },
+  {
+    id: 'serial-hello',
+    name: { tr: 'Seri port: selamlama ve sayaç (9600 bit/s)', en: 'Serial port: greeting and counter (9600 bit/s)' },
+    description: {
+      tr: 'Seri porta 9600 bit/s, 8N1 ile bir selamlama satırı, ardından yaklaşık 0,1 s arayla artan bir sayaç yazar. Metin UTF-8’dir (Türkçe harfler). Seri Port sekmesinde izlenir.',
+      en: 'Writes a greeting line to the serial port at 9600 bit/s, 8N1, then a counter that increases about every 0.1 s. The text is UTF-8 (Turkish letters). Watch it in the Serial Port tab.',
+    },
+    pins: ['d1'],
+    source: `; Arc Labs — seri port: selamlama ve sayaç (USART0, 9600 bit/s, 8N1, 16 MHz)
+        ldi   r16, high(RAMEND)
+        out   SPH, r16           ; yığın SRAM'in sonunda (alt yordamlar için)
+        ldi   r16, low(RAMEND)
+        out   SPL, r16
+        ldi   r16, 103           ; UBRR0 = 16 MHz / (16 · 9600) − 1 = 103 → 9615 bit/s (+0,16 %)
+        sts   UBRR0L, r16
+        ldi   r16, 0
+        sts   UBRR0H, r16
+        ldi   r16, (1 << 3)      ; TXEN0: verici açık
+        sts   UCSR0B, r16
+        ldi   r16, 0x06          ; 8 veri biti, eşliksiz, 1 dur biti
+        sts   UCSR0C, r16
+        ldi   ZL, low(hello * 2)
+        ldi   ZH, high(hello * 2)
+        rcall puts
+        clr   r28                ; sayaç Y = r29:r28
+        clr   r29
+loop:   ldi   ZL, low(label * 2)
+        ldi   ZH, high(label * 2)
+        rcall puts
+        mov   r24, r28
+        mov   r25, r29
+        rcall print_u16
+        ldi   r17, 13            ; CR LF
+        rcall putc
+        ldi   r17, 10
+        rcall putc
+        adiw  r28, 1
+        rcall wait100ms
+        rjmp  loop
+
+; --- alt yordamlar ---------------------------------------------------------------
+; putc: r17'yi gönderir (gönderme tamponu boşalana kadar bekler)
+putc:   lds   r18, UCSR0A
+        sbrs  r18, 5             ; UDRE0
+        rjmp  putc
+        sts   UDR0, r17
+        ret
+; puts: Z'nin gösterdiği, 0 ile biten metni gönderir (program belleğinden)
+puts:   lpm   r17, Z+
+        cpi   r17, 0
+        breq  puts_end
+        rcall putc
+        rjmp  puts
+puts_end:
+        ret
+; print_u16: r25:r24'teki sayıyı (0–65535) ondalık yazar, baştaki sıfırlar yazılmaz
+print_u16:
+        ldi   r20, 0             ; henüz basamak yazılmadı
+        ldi   r22, low(10000)
+        ldi   r23, high(10000)
+        rcall digit
+        ldi   r22, low(1000)
+        ldi   r23, high(1000)
+        rcall digit
+        ldi   r22, 100
+        ldi   r23, 0
+        rcall digit
+        ldi   r22, 10
+        ldi   r23, 0
+        rcall digit
+        ldi   r20, 1             ; birler basamağı her zaman yazılır
+        ldi   r22, 1
+        ldi   r23, 0
+        rcall digit
+        ret
+; digit: r23:r22, r25:r24'ün içinde kaç kez varsa o basamağı yazar ve çıkarır
+digit:  ldi   r21, '0'
+digit_loop:
+        cp    r24, r22
+        cpc   r25, r23
+        brlo  digit_done
+        sub   r24, r22
+        sbc   r25, r23
+        inc   r21
+        rjmp  digit_loop
+digit_done:
+        cpi   r21, '0'
+        brne  digit_put
+        cpi   r20, 0
+        breq  digit_skip         ; baştaki sıfır
+digit_put:
+        ldi   r20, 1
+        mov   r17, r21
+        rcall putc
+digit_skip:
+        ret
+; wait100ms: 8 × (49 999 × 4 + 4) = 1 600 000 çevrim = 100 ms (16 MHz)
+wait100ms:
+        ldi   r20, 8
+wait_outer:
+        ldi   r24, low(49999)
+        ldi   r25, high(49999)
+wait_inner:
+        sbiw  r24, 1
+        brne  wait_inner
+        dec   r20
+        brne  wait_outer
+        ret
+; metinler (UTF-8: ı = C4 B1, ç = C3 A7)
+hello:  .db "Arc Labs seri port haz", 0xC4, 0xB1, "r (9600 bit/s, 8N1)", 13, 10, 0
+label:  .db "Saya", 0xC3, 0xA7, ": ", 0
+`,
+  },
+  {
+    id: 'serial-echo',
+    name: { tr: 'Seri yankı: büyük harfe çevirir (9600 bit/s)', en: 'Serial echo: converts to capitals (9600 bit/s)' },
+    description: {
+      tr: 'Seri porttan aldığı her baytı geri gönderir; a–z küçük harflerini büyük harfe çevirir ve her baytta D13’ü tersler. Seri Port sekmesinden canlı simülasyonda metin gönderin.',
+      en: 'Sends back every byte it receives on the serial port; turns the small letters a–z into capitals and toggles D13 for every byte. Send text from the Serial Port tab during a live simulation.',
+    },
+    pins: ['d0', 'd1', 'd13'],
+    source: `; Arc Labs — seri yankı (USART0, 9600 bit/s, 8N1): a–z → A–Z, her baytta D13 terslenir
+        ldi   r16, high(RAMEND)
+        out   SPH, r16           ; yığın SRAM'in sonunda (alt yordamlar için)
+        ldi   r16, low(RAMEND)
+        out   SPL, r16
+        ldi   r16, 103           ; UBRR0 = 16 MHz / (16 · 9600) − 1 = 103 → 9615 bit/s (+0,16 %)
+        sts   UBRR0L, r16
+        ldi   r16, 0
+        sts   UBRR0H, r16
+        ldi   r16, (1 << 5)
+        out   DDRB, r16          ; PB5 (D13) çıkış
+        ldi   r16, 0x18          ; RXEN0 | TXEN0: alıcı ve verici açık
+        sts   UCSR0B, r16
+        ldi   r16, 0x06          ; 8N1
+        sts   UCSR0C, r16
+        ldi   ZL, low(hello * 2)
+        ldi   ZH, high(hello * 2)
+        rcall puts
+loop:   lds   r18, UCSR0A
+        sbrs  r18, 7             ; RXC0: bayt alındı mı
+        rjmp  loop
+        lds   r17, UDR0
+        sbi   PINB, 5            ; D13'ü tersle
+        cpi   r17, 'a'
+        brlo  send
+        cpi   r17, 'z' + 1
+        brsh  send
+        subi  r17, 0x20          ; küçük harf → büyük harf (ASCII)
+send:   rcall putc
+        rjmp  loop
+
+; --- alt yordamlar ---------------------------------------------------------------
+; putc: r17'yi gönderir (gönderme tamponu boşalana kadar bekler)
+putc:   lds   r18, UCSR0A
+        sbrs  r18, 5             ; UDRE0
+        rjmp  putc
+        sts   UDR0, r17
+        ret
+; puts: Z'nin gösterdiği, 0 ile biten metni gönderir (program belleğinden)
+puts:   lpm   r17, Z+
+        cpi   r17, 0
+        breq  puts_end
+        rcall putc
+        rjmp  puts
+puts_end:
+        ret
+; metin (UTF-8: ı = C4 B1)
+hello:  .db "Yank", 0xC4, 0xB1, " haz", 0xC4, 0xB1, "r. Yaz", 0xC4, 0xB1, "lan geri gelir (a-z -> A-Z).", 13, 10, 0
+`,
+  },
+  {
+    id: 'serial-adc',
+    name: { tr: 'Analog okuma seri porta (A0, 10 bit)', en: 'Analog reading to the serial port (A0, 10 bits)' },
+    description: {
+      tr: 'A0 gerilimini 10 bit (0–1023) okur ve yaklaşık 0,2 s arayla “A0 = 512” biçiminde seri porta yazar (9600 bit/s). Okuma besleme gerilimine oranlıdır: A0 = V_A0 / V_5V · 1024.',
+      en: 'Reads the voltage on A0 with 10 bits (0–1023) and writes it to the serial port as “A0 = 512” about every 0.2 s (9600 bit/s). The reading is ratiometric: A0 = V_A0 / V_5V · 1024.',
+    },
+    pins: ['a0', 'd1'],
+    source: `; Arc Labs — A0 okuması seri porta (ADC 10 bit, USART0 9600 bit/s, 8N1)
+        ldi   r16, high(RAMEND)
+        out   SPH, r16           ; yığın SRAM'in sonunda (alt yordamlar için)
+        ldi   r16, low(RAMEND)
+        out   SPL, r16
+        ldi   r16, 103           ; UBRR0 = 16 MHz / (16 · 9600) − 1 = 103 → 9615 bit/s (+0,16 %)
+        sts   UBRR0L, r16
+        ldi   r16, 0
+        sts   UBRR0H, r16
+        ldi   r16, (1 << 3)      ; TXEN0
+        sts   UCSR0B, r16
+        ldi   r16, 0x06          ; 8N1
+        sts   UCSR0C, r16
+        ldi   r16, 0x40          ; REFS0 (AVCC), sağa hizalı sonuç, kanal 0
+        sts   ADMUX, r16
+loop:   ldi   r16, 0xC7          ; ADEN | ADSC | ön bölücü 128
+        sts   ADCSRA, r16
+adc_wait:
+        lds   r16, ADCSRA
+        sbrc  r16, 6             ; ADSC temizlenene kadar bekle
+        rjmp  adc_wait
+        lds   r24, ADCL          ; önce ADCL okunur (veri sayfası)
+        lds   r25, ADCH
+        ldi   ZL, low(label * 2)
+        ldi   ZH, high(label * 2)
+        rcall puts
+        rcall print_u16
+        ldi   r17, 13            ; CR LF
+        rcall putc
+        ldi   r17, 10
+        rcall putc
+        rcall wait100ms
+        rcall wait100ms
+        rjmp  loop
+
+; --- alt yordamlar ---------------------------------------------------------------
+; putc: r17'yi gönderir (gönderme tamponu boşalana kadar bekler)
+putc:   lds   r18, UCSR0A
+        sbrs  r18, 5             ; UDRE0
+        rjmp  putc
+        sts   UDR0, r17
+        ret
+; puts: Z'nin gösterdiği, 0 ile biten metni gönderir (program belleğinden)
+puts:   lpm   r17, Z+
+        cpi   r17, 0
+        breq  puts_end
+        rcall putc
+        rjmp  puts
+puts_end:
+        ret
+; print_u16: r25:r24'teki sayıyı (0–65535) ondalık yazar, baştaki sıfırlar yazılmaz
+print_u16:
+        ldi   r20, 0             ; henüz basamak yazılmadı
+        ldi   r22, low(10000)
+        ldi   r23, high(10000)
+        rcall digit
+        ldi   r22, low(1000)
+        ldi   r23, high(1000)
+        rcall digit
+        ldi   r22, 100
+        ldi   r23, 0
+        rcall digit
+        ldi   r22, 10
+        ldi   r23, 0
+        rcall digit
+        ldi   r20, 1             ; birler basamağı her zaman yazılır
+        ldi   r22, 1
+        ldi   r23, 0
+        rcall digit
+        ret
+; digit: r23:r22, r25:r24'ün içinde kaç kez varsa o basamağı yazar ve çıkarır
+digit:  ldi   r21, '0'
+digit_loop:
+        cp    r24, r22
+        cpc   r25, r23
+        brlo  digit_done
+        sub   r24, r22
+        sbc   r25, r23
+        inc   r21
+        rjmp  digit_loop
+digit_done:
+        cpi   r21, '0'
+        brne  digit_put
+        cpi   r20, 0
+        breq  digit_skip         ; baştaki sıfır
+digit_put:
+        ldi   r20, 1
+        mov   r17, r21
+        rcall putc
+digit_skip:
+        ret
+; wait100ms: 8 × (49 999 × 4 + 4) = 1 600 000 çevrim = 100 ms (16 MHz)
+wait100ms:
+        ldi   r20, 8
+wait_outer:
+        ldi   r24, low(49999)
+        ldi   r25, high(49999)
+wait_inner:
+        sbiw  r24, 1
+        brne  wait_inner
+        dec   r20
+        brne  wait_outer
+        ret
+label:  .db "A0 = ", 0
+`,
+  },
 ];
 
 const files = new Map();
