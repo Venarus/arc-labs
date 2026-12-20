@@ -7,7 +7,9 @@
  * on the page, the board has its true size at 1:1, and the drill table of the drawing lists
  * exactly the holes of the Excellon files of the manufacturing export.
  */
+import { readFileSync } from 'node:fs';
 import path from 'node:path';
+import type { Project } from '@notreda/shared';
 import { describe, expect, it } from 'vitest';
 import { updateComponent } from '@notreda/pcb-schematic';
 import { CircuitLibraryStore } from '../../apps/desktop/src/main/services/circuitLibraryStore';
@@ -106,6 +108,44 @@ describe.each(CIRCUITS)('drawings of the library circuit %s', (id) => {
       const total = tableWords.indexOf('Toplam');
       expect(Number(tableWords[total + 1])).toBe(holes);
       for (const [diameter] of tools) expect(tableWords).toContain(String(diameter).replace('.', ','));
+    } finally {
+      bench.dispose();
+    }
+  });
+});
+
+describe('drawings of projects saved with version 0.10.0', () => {
+  const fixtures = path.join(workspaceRoot, 'tests', 'fixtures', 'projects-0.10.0');
+
+  it.each(['led-buton.arclabs', 'gerilim-bolucu.arclabs', 'rc-sarj.arclabs', 'arduino-blink.arclabs'])('%s is drawn as it is, and stays as it is', async (file) => {
+    const project = JSON.parse(readFileSync(path.join(fixtures, file), 'utf8')) as Project;
+    const lab = await Lab.create(project.name, { expansions: true });
+    lab.session.load(project);
+    const before = lab.session.getDocument();
+    const revision = lab.session.getState().revision;
+    const bench = createEdaBench(lab);
+    try {
+      const drawing = bench.service.exportDrawing({ kind: 'schematic', paper: 'A4', orientation: 'landscape', margin: 10, scale: 'fit', colorMode: 'monochrome', titleBlock: true, date: DATE });
+      const svg = drawing.pages[0]?.svg ?? '';
+      assertWellFormed(svg);
+      const words = textsOf(svg);
+      const drawn = new Set(bench.project().schematic.sheets.flatMap((sheet) => sheet.symbols.map((symbol) => symbol.componentId)));
+      expect(drawn.size).toBeGreaterThan(0);
+      for (const componentId of drawn) {
+        const reference = project.components.find((component) => component.id === componentId)?.reference ?? '';
+        expect(words.some((word) => word === reference || word.startsWith(reference)), `${file}: ${reference}`).toBe(true);
+      }
+      expect(words).toContain(project.name);
+      // The board of the example that has one is drawn too.
+      if (project.pcb.footprints.length > 0) {
+        const board = bench.service.exportDrawing({ kind: 'pcb', paper: 'A4', orientation: 'landscape', margin: 10, scale: 'fit', colorMode: 'color', titleBlock: true, date: DATE });
+        assertWellFormed(board.pages[0]?.svg ?? '');
+      }
+      // A drawing reads the project; it never edits it.
+      expect(lab.session.getDocument()).toBe(before);
+      expect(lab.session.getState().revision).toBe(revision);
+      expect(lab.session.getState().dirty).toBe(false);
+      expect(bench.notices).toEqual([]);
     } finally {
       bench.dispose();
     }

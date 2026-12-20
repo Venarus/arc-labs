@@ -209,5 +209,7 @@ test('the palette offers the drawings; a drawing without layers is refused with 
   assert.equal(await page.locator(byId('drawing-export')).isDisabled(), true);
   await page.keyboard.press('Escape');
   await page.waitForSelector(byId('dialog-drawing-export'), { state: 'detached' });
+  // Four drawings were exported: the project itself was only read.
+  assert.deepEqual(await page.evaluate(() => ({ dirty: window.__NOTREDA_TEST_HOOK__.session.getState().dirty, canUndo: window.__NOTREDA_TEST_HOOK__.session.getState().canUndo })), { dirty: false, canUndo: false });
   assert.deepEqual(consoleErrors, []);
 });
