@@ -1,14 +1,14 @@
 {
   "generatedBy": "tests/performance/scaling.test.ts (npm test)",
-  "generatedAt": "2026-12-12T08:45:32.165Z",
+  "generatedAt": "2026-12-20T10:22:13.401Z",
   "note": "Engine logic in Node.js without rendering. Times in milliseconds, measured on this machine. Each timing is the median of 5 repetitions (\"spread\" holds the lowest and the highest one); \"editMs\" describes 12 consecutive edits.",
   "repeats": 5,
   "edits": 12,
   "machine": {
-    "cpu": "Intel(R) Core(TM) 7 240H",
-    "logicalCores": 16,
-    "memoryGb": 23.635,
-    "node": "v24.16.0"
+    "cpu": "12th Gen Intel(R) Core(TM) i5-12400F",
+    "logicalCores": 12,
+    "memoryGb": 15.817,
+    "node": "v26.13.0"
   },
   "scenes": [
     {
@@ -16,49 +16,49 @@
       "wires": 59,
       "nets": 38,
       "breadboards": 2,
-      "generateMs": 1.284,
-      "loadMs": 9.53,
-      "firstFrameMs": 28.895,
-      "netRebuildMs": 2.101,
+      "generateMs": 1.303,
+      "loadMs": 6.662,
+      "firstFrameMs": 35.352,
+      "netRebuildMs": 1.207,
       "editMs": {
-        "median": 18.228,
-        "min": 15.814,
-        "max": 58.112,
+        "median": 25.283,
+        "min": 17.035,
+        "max": 60.746,
         "movedComponents": 31,
         "rebuiltWires": 42
       },
-      "wireRecolorMs": 0.57,
-      "pickMs": 0.018,
-      "collisionSweepMs": 1.756,
+      "wireRecolorMs": 0.71,
+      "pickMs": 0.032,
+      "collisionSweepMs": 0.796,
       "collisionPairTestsPerQuery": 1.88,
       "spread": {
         "generateMs": {
-          "min": 1.033,
-          "max": 1.583
+          "min": 1.19,
+          "max": 1.734
         },
         "loadMs": {
-          "min": 4.207,
-          "max": 20.906
+          "min": 3.43,
+          "max": 33.754
         },
         "firstFrameMs": {
-          "min": 20.334,
-          "max": 77.482
+          "min": 27.858,
+          "max": 116.433
         },
         "netRebuildMs": {
-          "min": 1.004,
-          "max": 11.868
+          "min": 0.969,
+          "max": 11.568
         },
         "wireRecolorMs": {
-          "min": 0.479,
-          "max": 1.441
+          "min": 0.502,
+          "max": 8.46
         },
         "pickMs": {
-          "min": 0.014,
-          "max": 0.062
+          "min": 0.027,
+          "max": 0.106
         },
         "collisionSweepMs": {
-          "min": 0.752,
-          "max": 4.167
+          "min": 0.74,
+          "max": 5.891
         }
       }
     },
@@ -67,49 +67,49 @@
       "wires": 118,
       "nets": 75,
       "breadboards": 4,
-      "generateMs": 2.354,
-      "loadMs": 7.705,
-      "firstFrameMs": 57.694,
-      "netRebuildMs": 2.071,
+      "generateMs": 3.477,
+      "loadMs": 9.421,
+      "firstFrameMs": 60.473,
+      "netRebuildMs": 2.012,
       "editMs": {
-        "median": 46.091,
-        "min": 38.19,
-        "max": 74.559,
+        "median": 52.358,
+        "min": 42.777,
+        "max": 92.455,
         "movedComponents": 31,
         "rebuiltWires": 54
       },
-      "wireRecolorMs": 0.683,
-      "pickMs": 0.021,
-      "collisionSweepMs": 1.325,
+      "wireRecolorMs": 1.184,
+      "pickMs": 0.02,
+      "collisionSweepMs": 1.349,
       "collisionPairTestsPerQuery": 1.88,
       "spread": {
         "generateMs": {
-          "min": 1.908,
-          "max": 3.794
+          "min": 2.382,
+          "max": 5.124
         },
         "loadMs": {
-          "min": 5.719,
-          "max": 15.335
+          "min": 5.872,
+          "max": 12.795
         },
         "firstFrameMs": {
-          "min": 46.81,
-          "max": 82.352
+          "min": 43.307,
+          "max": 76.355
         },
         "netRebuildMs": {
-          "min": 1.886,
-          "max": 2.268
+          "min": 1.908,
+          "max": 3.393
         },
         "wireRecolorMs": {
-          "min": 0.646,
-          "max": 0.899
+          "min": 0.829,
+          "max": 1.691
         },
         "pickMs": {
-          "min": 0.018,
-          "max": 0.024
+          "min": 0.017,
+          "max": 0.022
         },
         "collisionSweepMs": {
-          "min": 1.231,
-          "max": 1.631
+          "min": 1.149,
+          "max": 2.105
         }
       }
     },
@@ -118,49 +118,49 @@
       "wires": 572,
       "nets": 365,
       "breadboards": 16,
-      "generateMs": 8.769,
-      "loadMs": 20.681,
-      "firstFrameMs": 248.841,
-      "netRebuildMs": 7.722,
+      "generateMs": 20.062,
+      "loadMs": 47.918,
+      "firstFrameMs": 352.049,
+      "netRebuildMs": 6.853,
       "editMs": {
-        "median": 73.827,
-        "min": 65.343,
-        "max": 95.361,
+        "median": 63.847,
+        "min": 59.42,
+        "max": 84.594,
         "movedComponents": 31,
         "rebuiltWires": 59
       },
-      "wireRecolorMs": 2.224,
-      "pickMs": 0.025,
-      "collisionSweepMs": 20.889,
+      "wireRecolorMs": 2.845,
+      "pickMs": 0.016,
+      "collisionSweepMs": 14.425,
       "collisionPairTestsPerQuery": 1.904,
       "spread": {
         "generateMs": {
-          "min": 6.044,
-          "max": 10.67
+          "min": 9.542,
+          "max": 26.64
         },
         "loadMs": {
-          "min": 18.483,
-          "max": 32.178
+          "min": 17.437,
+          "max": 62.462
         },
         "firstFrameMs": {
-          "min": 217.309,
-          "max": 279.549
+          "min": 237.691,
+          "max": 427.144
         },
         "netRebuildMs": {
-          "min": 4.815,
-          "max": 8.892
+          "min": 5.635,
+          "max": 9.685
         },
         "wireRecolorMs": {
-          "min": 2.186,
-          "max": 2.932
+          "min": 1.778,
+          "max": 3.071
         },
         "pickMs": {
-          "min": 0.024,
-          "max": 0.026
+          "min": 0.015,
+          "max": 0.019
         },
         "collisionSweepMs": {
-          "min": 13.382,
-          "max": 30.26
+          "min": 11.72,
+          "max": 15.058
         }
       }
     }
