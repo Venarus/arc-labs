@@ -47,6 +47,8 @@ import type { CircuitLibraryStore } from './services/circuitLibraryStore';
 import type { SampleStore } from './services/sampleStore';
 import { sanitizeFileName } from './services/safePath';
 import type { SettingsStore } from './services/settingsStore';
+import type { SimulationHistoryStore } from './services/simulationHistoryStore';
+import type { SimulationRunRecord } from '@notreda/core/src/core/simulation/history';
 
 export interface MainState {
   dirty: boolean;
@@ -65,6 +67,7 @@ export interface IpcDependencies {
   settings: SettingsStore;
   recents: RecentProjectsStore;
   recovery: RecoveryStore;
+  history: SimulationHistoryStore;
   samples: SampleStore;
   circuits: CircuitLibraryStore;
   projectFiles: ProjectFileService;
@@ -391,6 +394,15 @@ export function registerIpcHandlers(deps: IpcDependencies): void {
     logger.info('project', `Exported drawing ${path.basename(filePath)} (${pages.length} page(s), ${bytes} bytes, ${Date.now() - started} ms)`);
     return { filePath, bytes, pages: pages.length };
   });
+
+  /* -------------------------- simulation history -------------------------- */
+
+  handle<SimulationRunRecord[]>(IPC_CHANNELS.historyList, (payload) => deps.history.list(payload));
+  handle<SimulationRunRecord[]>(IPC_CHANNELS.historyAppend, (payload) => {
+    const request = asRecord(payload, 'request');
+    return deps.history.append(request.projectId, request.run);
+  });
+  handle<SimulationRunRecord[]>(IPC_CHANNELS.historyClear, (payload) => deps.history.clear(payload));
 
   /* --------------------------- recent projects --------------------------- */
 

@@ -14,6 +14,8 @@ import {
   type DiagnosticSource,
 } from '../app/stores';
 import { EmptyState } from '../ui/controls';
+import { historyStore } from '../app/simulationHistory';
+import { SimulationHistoryPanel } from './SimulationHistory';
 import { ICON, ICON_SMALL } from '../ui/icons';
 
 const SOURCE_KEYS = {
@@ -30,7 +32,7 @@ const SEVERITY_ICONS: Record<DiagnosticEntry['severity'], ReactNode> = {
   error: <CircleAlert {...ICON_SMALL} />,
 };
 
-const TAB_FILTERS: Record<Exclude<BottomTab, 'simulation'>, (entry: DiagnosticEntry) => boolean> = {
+const TAB_FILTERS: Record<Exclude<BottomTab, 'simulation' | 'history'>, (entry: DiagnosticEntry) => boolean> = {
   messages: (entry) => entry.severity === 'info',
   errors: (entry) => entry.severity === 'error',
   warnings: (entry) => entry.severity === 'warning',
@@ -107,20 +109,23 @@ export function BottomPanel() {
   const entries = useStore(diagnosticsStore, (state) => state.entries);
   const simulationStatus = useStore(simulationStore, (state) => state.status);
   const results = useStore(simulationStore, (state) => state.results);
+  const historyCount = useStore(historyStore, (state) => state.runs.length);
 
   const counts: Record<BottomTab, number> = {
     messages: entries.filter(TAB_FILTERS.messages).length,
     errors: entries.filter(TAB_FILTERS.errors).length,
     warnings: entries.filter(TAB_FILTERS.warnings).length,
     simulation: results.length,
+    history: historyCount,
   };
   const tabs: { id: BottomTab; label: string }[] = [
     { id: 'messages', label: t('diagnostics.messages') },
     { id: 'errors', label: t('diagnostics.errors') },
     { id: 'warnings', label: t('diagnostics.warnings') },
     { id: 'simulation', label: t('diagnostics.simulationResults') },
+    { id: 'history', label: t('runHistory.tab') },
   ];
-  const visible = tab === 'simulation' ? [] : entries.filter(TAB_FILTERS[tab]);
+  const visible = tab === 'simulation' || tab === 'history' ? [] : entries.filter(TAB_FILTERS[tab]);
   const emptyText = { messages: t('diagnostics.noMessages'), errors: t('diagnostics.noErrors'), warnings: t('diagnostics.noWarnings') };
 
   return (
@@ -143,7 +148,7 @@ export function BottomPanel() {
           ))}
         </div>
         <span className="nl-bottom__spacer" />
-        {open && tab !== 'simulation' && visible.length > 0 && (
+        {open && tab !== 'simulation' && tab !== 'history' && visible.length > 0 && (
           <button type="button" className="nl-linkbutton nl-linkbutton--quiet" onClick={() => clearDiagnostics(TAB_FILTERS[tab])}>
             {t('common.clear')}
           </button>
@@ -162,7 +167,9 @@ export function BottomPanel() {
       </header>
       {open && (
         <div className="nl-bottom__body" role="tabpanel" data-testid="bottom-body">
-          {tab === 'simulation' ? (
+          {tab === 'history' ? (
+            <SimulationHistoryPanel />
+          ) : tab === 'simulation' ? (
             results.length > 0 ? (
               <SimulationResults results={results} />
             ) : (

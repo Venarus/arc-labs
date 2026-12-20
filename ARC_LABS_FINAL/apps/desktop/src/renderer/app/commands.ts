@@ -13,6 +13,7 @@ import type { Project, SimulationAnalysisType } from '@notreda/shared';
 import { actions, dispatchSafely } from './actions';
 import { CommandCatalogue, rememberCommand, type Command, type CommandCategory } from './commandCatalogue';
 import { projectController } from './projectController';
+import { exportHistoryCsv, historyStore } from './simulationHistory';
 import {
   canRequestPlacement,
   exchange,
@@ -344,6 +345,20 @@ commandCatalogue.register('simulation', (context) => {
         ),
       );
     }
+  }
+  return list;
+});
+
+/** The simulation history of the project (diagnostics panel); available without the simulation module too. */
+commandCatalogue.register('history', (context) => {
+  if (!inWorkspace(context)) return [];
+  const list: Command[] = [
+    command('simulation.history', 'simulation', 'showHistory', () => uiStore.setState({ bottomTab: 'history', bottomPanelOpen: true }), {
+      keywords: ['geçmiş', 'history', 'karşılaştır', 'compare', 'çalışma', 'run', 'ölçüm'],
+    }),
+  ];
+  if (historyStore.getState().runs.length > 0) {
+    list.push(command('simulation.history-export', 'simulation', 'exportHistory', () => exportHistoryCsv(), { keywords: ['csv', 'geçmiş', 'history', 'export', 'dışa aktar'] }));
   }
   return list;
 });

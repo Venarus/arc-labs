@@ -10,6 +10,7 @@
 import { CONTRACT_VERSION } from '@notreda/shared';
 import { libraryCatalogStore } from '../../integration/components/libraryCatalog';
 import { runAutosave } from './projectController';
+import { historyStore } from './simulationHistory';
 import { registry, session } from './services';
 import { diagnosticsStore, fileStore, libraryStore, metricsStore, settingsStore, simulationStore, uiStore } from './stores';
 
@@ -32,6 +33,7 @@ export function installE2EHook(): void {
         library: libraryStore,
         libraryCatalog: libraryCatalogStore,
         metrics: metricsStore,
+        history: historyStore,
       },
     }),
   });

@@ -4,6 +4,7 @@
  * `window.notreda`; nothing else from Node.js or Electron reaches the renderer.
  */
 import type { CircuitLibraryIndex } from '../core/library/circuitLibrary';
+import type { SimulationRunRecord } from '../core/simulation/history';
 import type { ValidationIssue } from '../core/validation/projectValidator';
 import type { LocalizedText, Project } from '@notreda/shared';
 import type { Result } from './result';
@@ -26,6 +27,9 @@ export const IPC_CHANNELS = {
   projectCompareRead: 'notreda:project:compare-read',
   projectExport: 'notreda:project:export',
   drawingExportPdf: 'notreda:drawing:export-pdf',
+  historyList: 'notreda:history:list',
+  historyAppend: 'notreda:history:append',
+  historyClear: 'notreda:history:clear',
   recentList: 'notreda:recent:list',
   recentRemove: 'notreda:recent:remove',
   recentClear: 'notreda:recent:clear',
@@ -224,6 +228,12 @@ export interface NotredaBridge {
   drawing: {
     /** Asks for a destination and writes the pages as one vector PDF. Resolves with null when the user cancels. */
     exportPdf(request: DrawingPdfRequest): Promise<Result<ExportedDrawing | null>>;
+  };
+  /** Summaries of the simulation runs of a project, kept in the profile of the user. */
+  history: {
+    list(projectId: string): Promise<Result<SimulationRunRecord[]>>;
+    append(projectId: string, run: SimulationRunRecord): Promise<Result<SimulationRunRecord[]>>;
+    clear(projectId: string): Promise<Result<SimulationRunRecord[]>>;
   };
   recent: {
     list(): Promise<Result<RecentProject[]>>;

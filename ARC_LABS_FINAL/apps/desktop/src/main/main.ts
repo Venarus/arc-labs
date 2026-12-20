@@ -19,6 +19,7 @@ import { RecoveryStore } from './services/recoveryStore';
 import { CircuitLibraryStore } from './services/circuitLibraryStore';
 import { SampleStore } from './services/sampleStore';
 import { SettingsStore } from './services/settingsStore';
+import { SimulationHistoryStore } from './services/simulationHistoryStore';
 import { createMainWindow } from './window';
 
 declare const __NOTREDA_E2E__: boolean;
@@ -115,6 +116,7 @@ const dependencies: IpcDependencies = {
   settings: settingsStore,
   recents: new RecentProjectsStore(paths.recentFile),
   recovery: new RecoveryStore(paths.recovery),
+  history: new SimulationHistoryStore(paths.simulationHistory),
   samples: new SampleStore(paths.samplesDir),
   circuits: new CircuitLibraryStore(paths.circuitsDir),
   projectFiles: new ProjectFileService(appVersion),

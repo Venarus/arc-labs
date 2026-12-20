@@ -44,6 +44,11 @@ const bridge: NotredaBridge = {
   drawing: {
     exportPdf: (request) => invoke(IPC_CHANNELS.drawingExportPdf, request),
   },
+  history: {
+    list: (projectId) => invoke(IPC_CHANNELS.historyList, projectId),
+    append: (projectId, run) => invoke(IPC_CHANNELS.historyAppend, { projectId, run }),
+    clear: (projectId) => invoke(IPC_CHANNELS.historyClear, projectId),
+  },
   recent: {
     list: () => invoke(IPC_CHANNELS.recentList),
     remove: (recentId) => invoke(IPC_CHANNELS.recentRemove, recentId),

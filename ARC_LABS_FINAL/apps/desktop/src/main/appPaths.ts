@@ -9,6 +9,8 @@ export interface AppPaths {
   userData: string;
   logs: string;
   recovery: string;
+  /** Summaries of the simulation runs of every project (see simulationHistoryStore.ts). */
+  simulationHistory: string;
   settingsFile: string;
   recentFile: string;
   windowStateFile: string;
@@ -55,6 +57,7 @@ export function resolveAppPaths(): AppPaths {
     userData,
     logs: path.join(userData, 'logs'),
     recovery: path.join(userData, 'recovery'),
+    simulationHistory: path.join(userData, 'simulation-history'),
     settingsFile: path.join(userData, 'settings.json'),
     recentFile: path.join(userData, 'recent-projects.json'),
     windowStateFile: path.join(userData, 'window-state.json'),

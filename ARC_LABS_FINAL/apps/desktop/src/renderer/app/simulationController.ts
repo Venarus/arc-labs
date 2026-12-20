@@ -15,6 +15,7 @@ import { schemaFor } from '@notreda/shared';
 import type { SimulationResult } from '@notreda/shared';
 import { createSignatureTracker } from '../../integration/simulation/signature';
 import { i18n, libraryResolver, log, registry, session } from './services';
+import { recordRun } from './simulationHistory';
 import { reportDiagnostic, simulationStore, uiStore, type SimulationStatus } from './stores';
 
 const MAX_RESULTS = 20;
@@ -66,6 +67,8 @@ function acceptResult(result: SimulationResult, source: SimulationSession | null
     reportDiagnostic(diagnostic.severity, 'simulation', diagnostic.message, diagnostic.code);
   }
   if (live) return;
+  // A run that ended is kept in the history of the project (a summary, not its waveforms).
+  recordRun(result);
   if (result.status === 'failed') {
     // The reason is the first error of the run; the errors themselves are listed above this line.
     const reason = result.diagnostics.find((diagnostic) => diagnostic.severity === 'error')?.message;

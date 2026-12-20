@@ -39,7 +39,7 @@ export type DialogState =
   /** Something the user must know about an action that was not carried out (text already localized). */
   | { kind: 'notice'; title: string; message: string; details?: string };
 
-export type BottomTab = 'messages' | 'errors' | 'warnings' | 'simulation';
+export type BottomTab = 'messages' | 'errors' | 'warnings' | 'simulation' | 'history';
 
 export interface UiState {
   screen: 'welcome' | 'workspace';
