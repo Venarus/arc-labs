@@ -723,7 +723,7 @@ export const characterLcdModel: ComponentSimulationModel = {
   ],
   parameters: [
     numberParam('columns', '', 'Sütun sayısı.', { default: 16, min: 1, max: 40 }),
-    numberParam('rows', '', 'Satır sayısı.', { default: 2, min: 1, max: 2 }),
+    numberParam('rows', '', 'Satır sayısı (20×4 ve 16×4 modüllerde 4).', { default: 2, min: 1, max: 4 }),
     numberParam('supplyCurrent', 'A', 'Lojik besleme akımı.', { default: 1.5e-3, min: 0 }),
     numberParam('nominalSupply', 'V', 'Anma besleme gerilimi.', { default: 5, min: 0, exclusiveMin: true }),
     numberParam('minSupply', 'V', 'Çalışma için en düşük besleme gerilimi.', { default: 2.7, min: 0 }),

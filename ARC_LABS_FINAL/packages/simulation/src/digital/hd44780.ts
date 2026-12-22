@@ -237,17 +237,22 @@ export class Hd44780 implements DigitalDevice {
     return SHORT_BUSY_PS;
   }
 
-  /** Ekranda görünen karakter kodları, satır satır. */
+  /**
+   * Ekranda görünen karakter kodları, satır satır. Dört satırlı modüllerde (20×4, 16×4) üçüncü ve
+   * dördüncü satır, denetleyicinin birinci ve ikinci satırının devamıdır (20×4: 0x14 ve 0x54).
+   */
   visibleCodes(): number[][] {
     const length = this.lineLength();
     const lines: number[][] = [];
     for (let row = 0; row < this.rows; row++) {
       const codes: number[] = [];
+      const line = row % 2;
       // Tek satır kipinde ikinci satır sürülmez (boş görünür).
-      const active = row === 0 || this.twoLines;
+      const active = line === 0 || this.twoLines;
+      const start = row >= 2 ? this.columns : 0;
       for (let column = 0; column < this.columns; column++) {
-        const position = (column + this.shift) % length;
-        codes.push(active && this.displayOn ? (this.ddram[(this.twoLines && row === 1 ? 40 : 0) + position] as number) : 0x20);
+        const position = (start + column + this.shift) % length;
+        codes.push(active && this.displayOn ? (this.ddram[(this.twoLines && line === 1 ? 40 : 0) + position] as number) : 0x20);
       }
       lines.push(codes);
     }
@@ -258,8 +263,12 @@ export class Hd44780 implements DigitalDevice {
   cursorPosition(): number {
     if (this.addressingCgram) return -1;
     const length = this.lineLength();
-    const row = this.twoLines && this.addressCounter >= 0x40 ? 1 : 0;
-    const column = ((this.twoLines ? this.addressCounter & 0x3f : this.addressCounter) - this.shift + length) % length;
+    let row = this.twoLines && this.addressCounter >= 0x40 ? 1 : 0;
+    let column = ((this.twoLines ? this.addressCounter & 0x3f : this.addressCounter) - this.shift + length) % length;
+    if (this.rows > 2 && column >= this.columns) {
+      row += 2;
+      column -= this.columns;
+    }
     if (row >= this.rows || column >= this.columns) return -1;
     return row * this.columns + column;
   }

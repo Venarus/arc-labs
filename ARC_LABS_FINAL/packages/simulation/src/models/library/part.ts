@@ -34,11 +34,16 @@ import { Diode } from '../elements/diode.ts';
 import type { DiodeParameters } from '../elements/diode.ts';
 import { FunctionalElement } from '../elements/functional.ts';
 import type { FunctionalBehavior, FunctionalOptions } from '../elements/functional.ts';
+import { StepperRotor } from '../elements/behavioral.ts';
+import { Relay } from '../elements/hybrid.ts';
+import type { RelayParameters } from '../elements/hybrid.ts';
 import { Mosfet } from '../elements/mosfet.ts';
 import { OpAmp } from '../elements/opamp.ts';
 import type { OpAmpParameters } from '../elements/opamp.ts';
 import { Capacitor, IdealShort, Inductor, Resistor, StateResistor } from '../elements/passive.ts';
 import { CurrentSource, VoltageSource } from '../elements/sources.ts';
+import { CoupledWindings } from '../elements/windings.ts';
+import type { WindingsParameters } from '../elements/windings.ts';
 import type {
   AnalogBuildContext,
   ComponentSimulationModel,
@@ -216,6 +221,30 @@ export class PartBuilder {
 
   l(id: string, a: string, b: string, henry: number, ohms = 0): void {
     this.add(new Inductor(...this.at(id), this.node(a), this.node(b), henry, ohms, null, this.pins([a, b])));
+  }
+
+  /** Bağlaşık sargılar: [noktalı uç, diğer uç] çiftleri. */
+  windings(id: string, pairs: readonly (readonly [string, string])[], parameters: WindingsParameters): void {
+    const names = pairs.flat();
+    this.add(new CoupledWindings(...this.at(id), names.map((name) => this.node(name)), this.pins(names), parameters));
+  }
+
+  /** Tek konumlu röle. Terminaller: [bobin A, bobin B, COM, NO, NC]. */
+  relay(id: string, terminals: readonly [string, string, string, string, string], parameters: RelayParameters): Relay {
+    return this.add(new Relay(...this.at(id), terminals.map((name) => this.node(name)), this.pins(terminals), parameters));
+  }
+
+  /** `l()` ile eklenmiş faz bobinlerinin akımını izleyen adım motoru rotoru (2 bobin: çift kutuplu, 4: tek kutuplu). */
+  rotor(id: string, coils: readonly string[], motor: { halfStepsPerRevolution: number; holdingCurrent: number; maxHalfStepRate: number }): void {
+    this.add(
+      new StepperRotor(...this.at(id), {
+        coilElementIds: coils.map((coil) => this.ctx.elementId(coil)),
+        halfStepsPerRevolution: motor.halfStepsPerRevolution,
+        minimumCurrent: motor.holdingCurrent,
+        maxHalfStepRate: motor.maxHalfStepRate,
+        initialAngle: 0,
+      }),
+    );
   }
 
   short(id: string, a: string, b: string): void {

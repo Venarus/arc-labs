@@ -579,7 +579,7 @@ export class ServoMotor extends StampedElement {
 
 export interface StepperRotorParameters {
   /** Bobin eleman kimlikleri, elektriksel sırayla (0°, 90°, 180°, 270°). */
-  coilElementIds: readonly [string, string, string, string];
+  coilElementIds: readonly string[];
   /** Çıkış mili devri başına yarım adım sayısı (28BYJ-48: 4096). */
   halfStepsPerRevolution: number;
   /** Rotorun alana kilitlenmesi için gereken en küçük bobin akımı (A). */
@@ -590,9 +590,10 @@ export interface StepperRotorParameters {
 }
 
 /**
- * Tek kutuplu adım motorunun rotoru. Elektriksel uçları yoktur: dört faz bobini ayrı `Inductor`
- * elemanlarıdır ve rotor onların dal akımlarını okur. Stator alanının elektriksel açısı faz
- * akımlarının vektör toplamından bulunur; rotor en kısa yoldan bu açıya döner (hız sınırıyla).
+ * Adım motorunun rotoru. Elektriksel uçları yoktur: faz bobinleri ayrı `Inductor` elemanlarıdır ve
+ * rotor onların dal akımlarını okur. Dört bobin tek kutuplu motordur (akımın yönü önemsiz, fazlar 90°
+ * arayla), iki bobin çift kutuplu motordur (akımın işareti alanın yönüdür). Stator alanının elektriksel
+ * açısı faz akımlarının vektör toplamından bulunur; rotor en kısa yoldan bu açıya döner (hız sınırıyla).
  * Alan 180° elektriksel açıdan fazla sıçrarsa (atlanan adımlar) rotor eşzamanlılığı yitirir ve
  * en yakın denge konumuna gider — gerçek motorun adım kaçırması gibi.
  */
@@ -642,9 +643,11 @@ export class StepperRotor implements AnalogElement {
   private field(x: Float64Array): { angle: number; magnitude: number } {
     let fx = 0;
     let fy = 0;
-    for (let phase = 0; phase < 4; phase++) {
+    const bipolar = this.branches.length === 2;
+    for (let phase = 0; phase < this.branches.length; phase++) {
       const branch = this.branches[phase] ?? -1;
-      const current = branch >= 0 ? Math.abs(x[branch] as number) : 0;
+      const signed = branch >= 0 ? (x[branch] as number) : 0;
+      const current = bipolar ? signed : Math.abs(signed);
       const radians = (phase * Math.PI) / 2;
       fx += current * Math.cos(radians);
       fy += current * Math.sin(radians);

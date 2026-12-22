@@ -383,7 +383,7 @@ export const relayModel: ComponentSimulationModel = {
 const SEGMENTS = ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'dp'] as const;
 
 /** Parça deseni (a..g) → karakter. */
-const SEGMENT_PATTERNS: Record<string, string> = {
+export const SEGMENT_PATTERNS: Record<string, string> = {
   abcdef: '0',
   bc: '1',
   abdeg: '2',

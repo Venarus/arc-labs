@@ -504,7 +504,7 @@ describe('karakter LCD (HD44780)', () => {
   const SLOT = 2.5e-3;
 
   /** Yazma dizisini altı hattın (RS, E, D4–D7) parçalı doğrusal gerilimlerine çevirir. */
-  function lcdProject(writes: Write[], options: { groundRw?: boolean; groundContrast?: boolean; slot?: number } = {}): { project: Project; stopTime: number } {
+  function lcdProject(writes: Write[], options: { groundRw?: boolean; groundContrast?: boolean; slot?: number; lcd?: Record<string, number> } = {}): { project: Project; stopTime: number } {
     const slot = options.slot ?? SLOT;
     const lines: Record<string, [number, number][]> = { rs: [[0, 0]], e: [[0, 0]], d4: [[0, 0]], d5: [[0, 0]], d6: [[0, 0]], d7: [[0, 0]] };
     const edge = 1e-6;
@@ -523,7 +523,7 @@ describe('karakter LCD (HD44780)', () => {
     });
     const stopTime = 1e-3 + writes.length * slot + 1e-3;
     for (const points of Object.values(lines)) points.push([stopTime + 1, (points[points.length - 1] as [number, number])[1]]);
-    const builder = new ProjectBuilder('lcd').add('V1', 'dc-voltage-source', { voltage: 5 }).add('LCD1', 'lcd-1602');
+    const builder = new ProjectBuilder('lcd').add('V1', 'dc-voltage-source', { voltage: 5 }).add('LCD1', 'lcd-1602', options.lcd ?? {});
     builder.connect('vcc', ['V1.pos', 'LCD1.vdd']);
     const grounds = ['V1.neg', 'LCD1.vss'];
     if (options.groundRw !== false) grounds.push('LCD1.rw');
@@ -568,6 +568,16 @@ describe('karakter LCD (HD44780)', () => {
     const home = run([...INIT, ...byte(1, 0x00), ...text('BC'), ...byte(0, 0x18), ...byte(0, 0x02)]);
     expect(String(home?.state.displayText).split('\n')[0]).toBe('\u25a1BC'.padEnd(16));
     expect(String(home?.state.displayCodes).slice(0, 6)).toBe('004243');
+  });
+
+  it('20×4 modül: üçüncü ve dördüncü satır, birinci ve ikinci satırın devamıdır (0x14, 0x54)', () => {
+    const component = run(
+      [...INIT, ...text('BIR'), ...byte(0, 0x80 | 0x40), ...text('IKI'), ...byte(0, 0x80 | 0x14), ...text('UC'), ...byte(0, 0x80 | 0x54), ...text('DORT')],
+      { lcd: { columns: 20, rows: 4 } },
+    );
+    expect(String(component?.state.displayText).split('\n')).toEqual(['BIR', 'IKI', 'UC', 'DORT'].map((line) => line.padEnd(20)));
+    // İmleç dördüncü satırın beşinci sütununda.
+    expect(component?.state.cursorPosition).toBe(3 * 20 + 4);
   });
 
   it('R/W toprağa bağlı değilse yazmalar kabul edilmez (iç çekme)', () => {
