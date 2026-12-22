@@ -1076,6 +1076,14 @@ export const COMPONENT_BINDINGS: Readonly<Record<string, ComponentBinding>> = {
   },
   'sensor-dht11': {
     role: 'part',
+    simulation: {
+      kind: 'model',
+      modelId: 'dht11',
+      pinMap: { vdd: 'vdd', data: 'data', nc: 'nc', gnd: 'gnd' },
+      parameters: { humidity: 'humidity', samplingPeriod: 'samplingPeriod' },
+      environment: { temperature: 'temperatureC' },
+      note: { tr: 'Tek telli yanıt bit bit üretilir; DATA hattına çekme direnci (ör. 10 kΩ) bağlanmalıdır.' },
+    },
     schematic: {
       symbolId: 'dht11',
       pinMap: { DATA: 'data', VDD: 'vdd', GND: 'gnd' },
@@ -1088,6 +1096,14 @@ export const COMPONENT_BINDINGS: Readonly<Record<string, ComponentBinding>> = {
   },
   'sensor-dht22': {
     role: 'part',
+    simulation: {
+      kind: 'model',
+      modelId: 'dht22',
+      pinMap: { vdd: 'vdd', data: 'data', nc: 'nc', gnd: 'gnd' },
+      parameters: { humidity: 'humidity', samplingPeriod: 'samplingPeriod' },
+      environment: { temperature: 'temperatureC' },
+      note: { tr: 'Tek telli yanıt bit bit üretilir; DATA hattına çekme direnci (ör. 10 kΩ) bağlanmalıdır.' },
+    },
     schematic: {
       symbolId: 'dht11',
       pinMap: { DATA: 'data', VDD: 'vdd', GND: 'gnd' },
@@ -1101,6 +1117,14 @@ export const COMPONENT_BINDINGS: Readonly<Record<string, ComponentBinding>> = {
   },
   'sensor-ds18b20': {
     role: 'part',
+    simulation: {
+      kind: 'model',
+      modelId: 'ds18b20',
+      pinMap: { vdd: 'vdd', dq: 'dq', gnd: 'gnd' },
+      parameters: { resolution: 'resolution' },
+      environment: { temperature: 'temperatureC' },
+      note: { tr: '1-Wire iletişimi gerçek zamanlamasıyla yürür; DQ hattına 4,7 kΩ çekme direnci bağlanmalıdır.' },
+    },
     schematic: {
       symbolId: 'ds18b20',
       pinMap: { DQ: 'dq', VDD: 'vdd', GND: 'gnd' },
@@ -1149,6 +1173,15 @@ export const COMPONENT_BINDINGS: Readonly<Record<string, ComponentBinding>> = {
   },
   'sensor-bmp280-breakout': {
     role: 'part',
+    simulation: {
+      kind: 'model',
+      modelId: 'bmp280',
+      pinMap: { vdd: 'vcc', gnd: 'gnd', scl: 'scl', sda: 'sda', csb: 'csb', sdo: 'sdo' },
+      parameters: { pressure: 'pressure', i2cAddress: 'i2cAddress' },
+      environment: { temperature: 'temperatureC' },
+      fixed: { busPullUp: 10000 },
+      note: { tr: 'I²C arabirimi modellenir; SDO bağlıysa adresi o bacak belirler. SDA ve SCL çekme dirençleri (10 kΩ) karttadır.' },
+    },
     pcb: {
       footprintId: 'pinheader_1x06',
       match: 'exact',
@@ -1157,6 +1190,19 @@ export const COMPONENT_BINDINGS: Readonly<Record<string, ComponentBinding>> = {
   },
   'sensor-mpu6050-breakout': {
     role: 'part',
+    simulation: {
+      kind: 'model',
+      modelId: 'mpu6050',
+      pinMap: { vcc: 'vcc', gnd: 'gnd', scl: 'scl', sda: 'sda', xda: 'xda', xcl: 'xcl', ad0: 'ad0', int: 'int' },
+      parameters: {
+        i2cAddress: 'i2cAddress',
+        accelerationX: 'accelerationX', accelerationY: 'accelerationY', accelerationZ: 'accelerationZ',
+        rotationX: 'rotationX', rotationY: 'rotationY', rotationZ: 'rotationZ',
+      },
+      environment: { temperature: 'temperatureC' },
+      fixed: { busPullUp: 4700 },
+      note: { tr: 'Ölçüm aralıklarını devredeki program seçer (kayıt 0x1B ve 0x1C). Hareket işlemcisi (DMP) modellenmez.' },
+    },
     schematic: {
       symbolId: 'mpu6050_gy521',
       pinMap: { SCL: 'scl', SDA: 'sda', XDA: 'xda', XCL: 'xcl', AD0: 'ad0', INT: 'int', VCC: 'vcc', GND: 'gnd' },

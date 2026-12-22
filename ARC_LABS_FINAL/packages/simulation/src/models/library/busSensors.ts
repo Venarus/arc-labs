@@ -9,7 +9,8 @@ import type { I2cTarget, SpiTarget } from '../../digital/buses.ts';
 import { registerTarget, serveI2c, type RegisterMap } from '../../digital/protocols/i2c.ts';
 import { serveSpi } from '../../digital/protocols/spi.ts';
 import type { ComponentSimulationModel, ParameterSpec } from '../types.ts';
-import { booleanParam, clamp, live, numberParam } from './helpers.ts';
+import type { ChipIo } from '../../digital/chipDevice.ts';
+import { booleanParam, clamp, enumParam, live, numberParam } from './helpers.ts';
 import { chip, type PartBuilder } from './part.ts';
 import { probe, signed, twos } from './converters.ts';
 import { ACCELERATION_PARAMS } from './modules.ts';
@@ -29,6 +30,13 @@ export function busPulls(p: PartBuilder, rail: string, pins: readonly string[] =
   if (!(ohms > 0) || !p.connected(rail)) return;
   for (const pin of pins) if (p.connected(pin)) p.r(`pull_${pin}`, rail, pin, ohms);
 }
+
+/** Adres bacağı bağlı değilken geçerli olan adres: kart üzerindeki lehim köprüsünün seçimi. */
+const strapAddress = (whenLow: string, whenHigh: string): ParameterSpec =>
+  enumParam('i2cAddress', [whenLow, whenHigh], whenLow, 'Adres bacağı bağlı değilken geçerli adres (bacak bağlıysa adresi bacak belirler).');
+
+const strappedHigh = (io: ChipIo, pin: string, whenHigh: string): boolean =>
+  (io.connected(pin) ? io.high(pin) : io.text('i2cAddress') === whenHigh);
 
 /** Tek yönlü (artan ya da azalan) bir fonksiyonda hedefi veren tam sayı. */
 export function invert(target: number, low: number, high: number, f: (raw: number) => number): number {
@@ -476,7 +484,7 @@ function boschEnvironment(id: 'bmp280' | 'bme280'): ComponentSimulationModel {
     pins: 'vdd=vcc|vin|3v3:p gnd:g scl=sck:c sda=sdi:c csb=cs|ncs:i+ sdo=addr|ad0:i-',
     supply: [1.7, 3.3, 0.35e-3],
     environment: ['temperatureC'],
-    params: [...(humid ? [HUMIDITY] : []), PRESSURE, BUS_PULL],
+    params: [...(humid ? [HUMIDITY] : []), PRESSURE, strapAddress('0x76', '0x77'), BUS_PULL],
     limits: ['Yalnızca I²C arabirimi modellenir; CSB alçaksa yonga yanıt vermez. SDO alçakken adres 0x76, yüksekken 0x77\'dir.', 'IIR süzgeci uygulanmaz.', NOISE],
     check: 'Veri sayfası kalibrasyonu ve sıkıştırma formülleriyle sıcaklık, basınç ve nem',
     tests: TESTS,
@@ -517,7 +525,7 @@ function boschEnvironment(id: 'bmp280' | 'bme280'): ComponentSimulationModel {
         } else if (measuringUntil === 0 && mode === 3) measure();
       };
       serveI2c(io, memoryTarget(memory, {
-        address: () => (io.low('csb') ? -1 : io.high('sdo') ? 0x77 : 0x76),
+        address: () => (io.low('csb') ? -1 : strappedHigh(io, 'sdo', '0x77') ? 0x77 : 0x76),
         start(read) {
           if (read) settle();
         },
@@ -728,7 +736,7 @@ function inertialUnit(id: 'mpu6050' | 'mpu9250'): ComponentSimulationModel {
     pins: `vcc=vdd|vin:p gnd:g scl:c sda:c xda=eda:n? xcl=ecl:n? ad0=addr|sdo:i- int:o${compass ? ' ncs=cs:i+ fsync:i-' : ''}`,
     supply: [2.375, 3.3, 3.8e-3],
     environment: ['temperatureC'],
-    params: [...ACCELERATION_PARAMS, ...ROTATION_PARAMS, ...(compass ? MAGNETIC_PARAMS : []), BUS_PULL],
+    params: [...ACCELERATION_PARAMS, ...ROTATION_PARAMS, ...(compass ? MAGNETIC_PARAMS : []), strapAddress('0x68', '0x69'), BUS_PULL],
     limits: [
       'Hareket işlemcisi (DMP), öz sınama ve sayısal alçak geçiren süzgecin gecikmesi modellenmez. FIFO, etkinleştirilen algılayıcılarla dolmaz.',
       compass ? 'Manyetometreye (AK8963, 0x0C) köprü kipiyle ulaşılır; yonganın kendi I²C ana birimi ve SPI arabirimi modellenmez.' : 'Yardımcı I²C hattı (XDA, XCL) modellenmez.',
@@ -762,7 +770,7 @@ function inertialUnit(id: 'mpu6050' | 'mpu9250'): ComponentSimulationModel {
           ...['rotationX', 'rotationY', 'rotationZ'].map((name) => io.number(name) * gyroScale),
         ]);
       };
-      const address = (): number => (io.high('ad0') ? 0x69 : 0x68);
+      const address = (): number => (strappedHigh(io, 'ad0', '0x69') ? 0x69 : 0x68);
       const motion = memoryTarget(memory, {
         address,
         start(read) {
