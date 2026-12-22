@@ -31,6 +31,18 @@ import type { ResolvedComponent } from './resolve.ts';
 /** Yalıtılmış (kendi kaynağı olan) bir bölümün referans düğümünü devre toprağına bağlayan direnç (Ω). */
 const ISOLATED_REFERENCE_RESISTANCE = 1;
 
+/** Bu değere kadar bir seri direnç veri hattını kesmez (sonlandırma / koruma direnci), Ω. */
+const MAX_BUS_SERIES_RESISTANCE = 1000;
+
+/** Seri veri yolları (I²C, SPI, UART) için hattın nereye uzandığını ve ölçüldüğünü bildirir. */
+function noteBusRole(mixed: MixedBuildHooks, element: AnalogElement): void {
+  if (element instanceof Resistor && element.kind === 'resistor') {
+    if (element.resistance <= MAX_BUS_SERIES_RESISTANCE) mixed.joinNets(element.nodes[0] as number, element.nodes[1] as number);
+  } else if (element.kind === 'oscilloscope') {
+    for (const node of element.nodes) mixed.observeNet(node);
+  }
+}
+
 export interface CompiledComponent {
   resolved: ResolvedComponent;
   elements: AnalogElement[];
@@ -331,6 +343,7 @@ export function compileProject(project: Project, options: CompileOptions): Compi
     for (const element of pending) {
       circuit.addElement(element);
       compiled.elements.push(element);
+      if (mixed !== null) noteBusRole(mixed, element);
     }
     compiled.active = true;
     if (model.sourceTerminals) sourceComponentIds.push(componentId);

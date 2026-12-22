@@ -183,7 +183,12 @@ export interface MixedComponentRequest {
 export interface MixedBuildHooks {
   /** Sayısal modeli çekirdeğe kurar ve bacaklarını analog düğümlere köprüler. */
   buildDigitalComponent(request: MixedComponentRequest): void;
+  /** İki düğüm küçük bir seri dirençle bağlıdır: seri veri yolları açısından aynı hattır. */
+  joinNets(a: number, b: number): void;
+  /** Düğüm bir ölçü aletiyle izleniyor: veri yolu dalga biçimleri eksiksiz çizilir. */
+  observeNet(node: number): void;
 }
+
 export interface ComponentStateContext {
   readonly componentId: string;
   readonly definitionId: string;

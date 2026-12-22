@@ -38,9 +38,11 @@ import type {
   WaveformSet,
 } from '../shared/types.ts';
 import type { DigitalBuildContext, StateChangeHandler } from './buildContext.ts';
+import { busesOf } from './buses.ts';
 import { LogicInput, logicSymbol } from './devices.ts';
 import { DigitalKernel, psToSeconds, secondsToPs } from './kernel.ts';
 import type { DigitalDevice } from './kernel.ts';
+import type { AnalogPort, ResistancePort } from './ports.ts';
 
 /** Sayısal iz kaydedici: sinyal başına sınırlı sayıda (zaman, durum) olayı. */
 export class DigitalTraceRecorder {
@@ -220,6 +222,7 @@ export class DigitalRun implements AnalysisRun {
       const signal = this.signalOfNode[nodeIndex] as number;
       const driver = kernel.addDriver(signal, null, 'strong');
       kernel.addDevice(new LogicInput(`__rail_${railIndex++}`, '__engine__', driver, level));
+      busesOf(kernel).noteRail(signal);
     }
 
     // Bileşenler
@@ -391,6 +394,7 @@ export class DigitalRun implements AnalysisRun {
       input(pin: string): number {
         const signal = signalFor(pin);
         if (!signalOwners.has(signal)) signalOwners.set(signal, ownerOf(pin));
+        busesOf(kernel).noteListener(signal, componentId);
         return signal;
       },
       output(pin: string, options = {}): number {
@@ -418,7 +422,25 @@ export class DigitalRun implements AnalysisRun {
           return value === LOGIC_HIGH ? nominal : value === LOGIC_LOW ? 0 : Number.NaN;
         };
       },
+      analogOutput(pin: string): AnalogPort {
+        // Gerilim yoktur: çıkış, beslemenin yarısına göre en yakın mantık seviyesine yuvarlanır.
+        const driver = kernel.addDriver(signalFor(pin), ownerOf(pin), 'strong', LOGIC_HIGH_Z);
+        return {
+          set(volts: number | null): void {
+            kernel.schedule(driver, volts === null ? LOGIC_HIGH_Z : volts >= nominal / 2 ? LOGIC_HIGH : LOGIC_LOW, 0);
+          },
+        };
+      },
+      link: (): ResistancePort => ({
+        set(): void {
+          /* saf sayısal analizde direnç yoktur */
+        },
+      }),
+      net(pin: string): number {
+        return (this as DigitalBuildContext).isConnected(pin) ? signalFor(pin) : -1;
+      },
       supplyVoltage: () => nominal,
+      powered: () => true,
       elementId: (suffix?: string) => (suffix === undefined ? componentId : `${componentId}:${suffix}`),
       add: (device: DigitalDevice) => kernel.addDevice(device),
       onStateChange(handler: StateChangeHandler): void {

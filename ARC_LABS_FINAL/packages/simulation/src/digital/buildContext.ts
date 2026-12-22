@@ -2,6 +2,7 @@ import type { DiagnosticCollector } from '../diagnostics/collector.ts';
 import type { ParamReader } from '../models/types.ts';
 import type { ParameterMap } from '../shared/types.ts';
 import type { DigitalDevice, DigitalKernel } from './kernel.ts';
+import type { AnalogPort, AnalogPortOptions, ResistancePort, ResistancePortOptions } from './ports.ts';
 
 export type StateChangeHandler = (state: ParameterMap, kernel: DigitalKernel, timePs: number) => void;
 
@@ -32,8 +33,19 @@ export interface DigitalBuildContext {
    * Saf sayısal analizde gerilim yoktur: mantık seviyesinden türetilir (H → besleme, L → 0, diğer → NaN).
    */
   analogInput(pin: string): () => number;
+  /** Bacakta denetimli gerilim çıkışı (DAC, analog sensör çıkışı). Başlangıçta uç açıktır. */
+  analogOutput(pin: string, options?: AnalogPortOptions): AnalogPort;
+  /**
+   * İki bacak arasında denetimli direnç (sayısal potansiyometre, analog anahtar). Başlangıçta
+   * açıktır. Saf sayısal analizde direnç yoktur: çağrı etkisizdir.
+   */
+  link(pinA: string, pinB: string, options?: ResistancePortOptions): ResistancePort;
+  /** Bacağın bağlı olduğu ağın kimliği (aynı ağdaki bacaklar aynı sayıyı verir); bağlı değilse -1. */
+  net(pin: string): number;
   /** Bileşenin besleme gerilimi (V). Saf sayısal analizde anma değeri döner. */
   supplyVoltage(): number;
+  /** Bileşen besleniyor mu (besleme en düşük çalışma geriliminin üstünde mi). */
+  powered(): boolean;
   /** Aygıt kimliği üretir: `<bileşen>` veya `<bileşen>:<sonek>`. */
   elementId(suffix?: string): string;
   add(device: DigitalDevice): void;

@@ -40,6 +40,11 @@ export interface DigitalDevice {
   evaluate(kernel: DigitalKernel): void;
   /** Görselleştirme / sonuç için iç durum. */
   describe?(): Record<string, string | number | boolean>;
+  /**
+   * true: aygıt besleme gerilimine duyarlıdır (açılış sıfırlaması, oransal çıkış). Karma sinyal
+   * analizinde besleme geldiğinde, gittiğinde ya da belirgin biçimde değiştiğinde uyandırılır.
+   */
+  readonly supplySensitive?: boolean;
 }
 
 export interface KernelLimits {

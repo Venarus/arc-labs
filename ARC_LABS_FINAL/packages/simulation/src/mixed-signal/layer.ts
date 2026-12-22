@@ -22,15 +22,20 @@
 import type { CoSimulator } from '../analysis/transient/transientAnalysis.ts';
 import type { DiagnosticCollector } from '../diagnostics/collector.ts';
 import type { DigitalBuildContext, StateChangeHandler } from '../digital/buildContext.ts';
+import { busesOf } from '../digital/buses.ts';
 import { DigitalTraceRecorder } from '../digital/digitalAnalysis.ts';
 import { DigitalKernel, psToSeconds, secondsToPs } from '../digital/kernel.ts';
 import type { DigitalDevice } from '../digital/kernel.ts';
+import type { AnalogPort, AnalogPortOptions, ResistancePort, ResistancePortOptions } from '../digital/ports.ts';
 import type { MixedBuildHooks, MixedComponentRequest } from '../models/types.ts';
 import { LOGIC_HIGH_Z, LOGIC_UNKNOWN } from '../shared/constants.ts';
 import type { DigitalTrace, LogicSymbol, ParameterMap, PinReference, SimulationLimits } from '../shared/types.ts';
 import { formatEngineering } from '../shared/units.ts';
+import { GROUND_NODE } from '../solver/circuit.ts';
 import type { AnalogElement, Circuit, ComponentDescription, ElementProbe } from '../solver/circuit.ts';
 import { AnalogSenseBridge, DigitalAnchor, DigitalInputBridge, DigitalOutputBridge, PowerDomain, symbolOf } from './bridges.ts';
+import { AnalogPortBridge, ResistancePortBridge } from './portBridges.ts';
+import type { PortBridge } from './portBridges.ts';
 
 export interface MixedSignalOptions {
   limits: SimulationLimits;
@@ -51,6 +56,17 @@ interface ComponentRecord {
   state: ParameterMap;
   outputs: DigitalOutputBridge[];
 }
+
+/** Beslemeye duyarlı aygıtların en son haberdar edildiği besleme durumu. */
+interface SupplyWatch {
+  domain: PowerDomain;
+  devices: DigitalDevice[];
+  powered: boolean;
+  voltage: number;
+}
+
+/** Besleme gerilimi bu oranda değişince beslemeye duyarlı aygıtlar uyandırılır. */
+const SUPPLY_STEP = 0.02;
 
 const NO_PROBE: ElementProbe = { currents: [], power: 0 };
 
@@ -104,10 +120,14 @@ export class MixedSignalLayer implements MixedBuildHooks, CoSimulator {
   private circuit: Circuit | null = null;
   private coordinatorAdded = false;
   private readonly components = new Map<string, ComponentRecord>();
+  private readonly supplyWatches: SupplyWatch[] = [];
   private readonly inputs: DigitalInputBridge[] = [];
   private readonly outputs: DigitalOutputBridge[] = [];
   private readonly outputOfSignal = new Map<number, DigitalOutputBridge>();
   private readonly dirtyOutputs = new Set<DigitalOutputBridge>();
+  /** Aygıtların analog uçları (DAC çıkışı, denetimli direnç) ve hedefi değişmiş olanlar. */
+  private readonly ports: PortBridge[] = [];
+  private readonly dirtyPorts = new Set<PortBridge>();
   private readonly powerChanged = new Set<PowerDomain>();
   private readonly dcChanged = new Set<string>();
   private readonly recorders = new Map<number, DigitalTraceRecorder>();
@@ -136,7 +156,18 @@ export class MixedSignalLayer implements MixedBuildHooks, CoSimulator {
   /** Netlist oluşturucu kancası. */
   bind(circuit: Circuit): MixedBuildHooks {
     this.circuit = circuit;
+    busesOf(this.kernel).noteRail(GROUND_NODE);
     return this;
+  }
+
+  /** İki düğüm küçük bir seri dirençle bağlı: aynı veri hattının parçasıdır. */
+  joinNets(a: number, b: number): void {
+    busesOf(this.kernel).join(a, b);
+  }
+
+  /** Düğüm bir ölçü aletiyle izleniyor: veri yolu dalga biçimleri eksiksiz çizilir. */
+  observeNet(node: number): void {
+    busesOf(this.kernel).observe(node);
   }
 
   /** Kurulan sayısal bileşen sayısı. */
@@ -194,8 +225,15 @@ export class MixedSignalLayer implements MixedBuildHooks, CoSimulator {
           }
         : null;
 
+    const buses = busesOf(kernel);
+    if (rails !== null) {
+      buses.noteRail(rails.supply);
+      buses.noteRail(rails.ground);
+    }
+
     const record: ComponentRecord = { domain, pins: [], devices: [], handlers: [], state: request.state, outputs: [] };
     this.components.set(componentId, record);
+    let watch: SupplyWatch | null = null;
     domain.onChange = (changed) => this.powerChanged.add(changed);
 
     request.add(
@@ -213,6 +251,9 @@ export class MixedSignalLayer implements MixedBuildHooks, CoSimulator {
     const outputs = this.outputs;
     const outputOfSignal = this.outputOfSignal;
     const layer = this;
+    const markPort = (port: PortBridge): void => {
+      layer.dirtyPorts.add(port);
+    };
 
     const context: DigitalBuildContext = {
       componentId,
@@ -240,6 +281,7 @@ export class MixedSignalLayer implements MixedBuildHooks, CoSimulator {
         const bridge = new DigitalInputBridge(request.elementId(`in:${pin}`), componentId, request.node(pin), pin, domain, driver);
         request.add(bridge);
         inputs.push(bridge);
+        buses.noteListener(request.node(pin), componentId);
         record.pins.push({ pin, kind: 'input', signal });
         layer.addRecorder(signal, pinReference(pin));
         return signal;
@@ -284,11 +326,49 @@ export class MixedSignalLayer implements MixedBuildHooks, CoSimulator {
         request.add(sense);
         return () => sense.voltage(layer.x);
       },
+      analogOutput(pin: string, options: AnalogPortOptions = {}): AnalogPort {
+        const ground = rails === null ? null : { node: rails.ground, pin: rails.groundPin };
+        const port = new AnalogPortBridge(
+          request.elementId(`port:${pin}`),
+          componentId,
+          pin,
+          request.node(pin),
+          ground,
+          domain,
+          options,
+          markPort,
+        );
+        request.add(port);
+        layer.ports.push(port);
+        return port;
+      },
+      link(pinA: string, pinB: string, options: ResistancePortOptions = {}): ResistancePort {
+        const port = new ResistancePortBridge(
+          request.elementId(`link:${pinA}:${pinB}`),
+          componentId,
+          [pinA, pinB],
+          [request.node(pinA), request.node(pinB)],
+          domain,
+          options,
+          markPort,
+        );
+        request.add(port);
+        layer.ports.push(port);
+        return port;
+      },
+      net: (pin: string) => (request.isConnected(pin) ? request.node(pin) : -1),
       supplyVoltage: () => domain.voltage,
+      powered: () => domain.powered,
       elementId: (suffix?: string) => request.elementId(suffix),
       add(device: DigitalDevice): void {
         kernel.addDevice(device);
         record.devices.push(device);
+        if (device.supplySensitive !== true) return;
+        if (watch === null) {
+          watch = { domain, devices: [], powered: domain.powered, voltage: domain.voltage };
+          layer.supplyWatches.push(watch);
+        }
+        watch.devices.push(device);
       },
       onStateChange(handler: StateChangeHandler): void {
         record.handlers.push(handler);
@@ -400,6 +480,22 @@ export class MixedSignalLayer implements MixedBuildHooks, CoSimulator {
     this.kernel.initialize();
     for (const bridge of this.outputs) bridge.seed(this.kernel.read(bridge.signal));
     this.dirtyOutputs.clear();
+    for (const port of this.ports) port.applyTarget(0, true);
+    this.dirtyPorts.clear();
+  }
+
+  /** Beslemesi değişen, beslemeye duyarlı aygıtları `timePs` anında uyandırır; güç durumu değiştiyse true. */
+  private notifySupplies(timePs: number): boolean {
+    let switched = false;
+    for (const watch of this.supplyWatches) {
+      const { powered, voltage } = watch.domain;
+      if (powered !== watch.powered) switched = true;
+      else if (!powered || Math.abs(voltage - watch.voltage) <= SUPPLY_STEP * Math.abs(watch.voltage)) continue;
+      watch.powered = powered;
+      watch.voltage = voltage;
+      for (const device of watch.devices) this.kernel.scheduleWake(device, timePs);
+    }
+    return switched;
   }
 
   /* ------------------------------------------------------------------ */
@@ -418,6 +514,7 @@ export class MixedSignalLayer implements MixedBuildHooks, CoSimulator {
     const kernel = this.kernel;
     kernel.initialize();
     for (const record of this.components.values()) record.domain.update(x);
+    this.notifySupplies(kernel.timePs);
     for (const bridge of this.inputs) {
       bridge.takeChanged();
       bridge.updateDc(x);
@@ -430,7 +527,11 @@ export class MixedSignalLayer implements MixedBuildHooks, CoSimulator {
     for (const bridge of this.outputs) {
       if (bridge.setTarget(kernel.read(bridge.signal), psToSeconds(kernel.timePs), true)) this.dcChanged.add(bridge.componentId);
     }
+    for (const port of this.ports) {
+      if (port.applyTarget(psToSeconds(kernel.timePs), true)) this.dcChanged.add(port.componentId);
+    }
     this.dirtyOutputs.clear();
+    this.dirtyPorts.clear();
     this.powerChanged.clear();
     this.reportIssues(psToSeconds(kernel.timePs));
   }
@@ -480,6 +581,7 @@ export class MixedSignalLayer implements MixedBuildHooks, CoSimulator {
         kernel.scheduleAt(bridge.driver, bridge.level, timePs);
       }
     }
+    if (this.notifySupplies(timePs)) poweredUp = true;
     if (poweredUp) kernel.settleNow();
     kernel.run(timePs);
     this.reportIssues(time);
@@ -487,6 +589,7 @@ export class MixedSignalLayer implements MixedBuildHooks, CoSimulator {
     if (this.powerChanged.size > 0) {
       // Besleme durumu değişen bileşenlerin tüm çıkışları yeniden hedeflenir.
       for (const bridge of this.outputs) if (this.powerChanged.has(bridge.domain)) this.dirtyOutputs.add(bridge);
+      for (const port of this.ports) if (this.powerChanged.has(port.domain)) this.dirtyPorts.add(port);
       this.powerChanged.clear();
     }
     let changed = false;
@@ -494,6 +597,8 @@ export class MixedSignalLayer implements MixedBuildHooks, CoSimulator {
       if (bridge.setTarget(kernel.read(bridge.signal), time, false)) changed = true;
     }
     this.dirtyOutputs.clear();
+    for (const port of this.dirtyPorts) if (port.applyTarget(time, false)) changed = true;
+    this.dirtyPorts.clear();
     return changed;
   }
 
