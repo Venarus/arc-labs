@@ -1566,6 +1566,42 @@
     "source": "generic-default",
     "editable": false,
     "noteTr": "Katalogdan doğrulanmalıdır."
+   },
+   {
+    "id": "enPressed",
+    "name": {
+     "tr": "EN (reset) düğmesi basılı",
+     "en": "EN (reset) button pressed"
+    },
+    "unit": null,
+    "unitSymbol": "",
+    "valueType": "boolean",
+    "default": false,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "configurable",
+    "source": "generic-default",
+    "editable": true,
+    "noteTr": "Basılıyken işlemci sıfırlamada tutulur; bırakılınca program baştan başlar."
+   },
+   {
+    "id": "bootPressed",
+    "name": {
+     "tr": "BOOT düğmesi basılı",
+     "en": "BOOT button pressed"
+    },
+    "unit": null,
+    "unitSymbol": "",
+    "valueType": "boolean",
+    "default": false,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "configurable",
+    "source": "generic-default",
+    "editable": true,
+    "noteTr": "Basılıyken GPIO0 bacağı GND’ye çekilir; program bunu digitalRead ile okur."
    }
   ],
   "simulation": {

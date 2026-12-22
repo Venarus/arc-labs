@@ -78,6 +78,8 @@ export interface BoardProfile {
   readonly interrupts: readonly number[];
   readonly led: number;
   readonly ledActiveLow: boolean;
+  /** Karttaki kullanıcı düğmesinin GND'ye çektiği bacak; -1: düğme yok. */
+  readonly button: number;
   readonly i2c: readonly (readonly [sda: number, scl: number])[];
   /** SS, MOSI, MISO, SCK. */
   readonly spi: readonly [number, number, number, number] | null;
@@ -224,6 +226,7 @@ interface ProfileSpec {
   interrupts?: string;
   led?: number;
   ledActiveLow?: boolean;
+  button?: number;
   /** SDA SCL çiftleri. */
   i2c?: string;
   spi?: string;
@@ -262,6 +265,7 @@ function profile(id: string, spec: ProfileSpec): BoardProfile {
     interrupts: numbers(spec.interrupts),
     led: spec.led ?? -1,
     ledActiveLow: spec.ledActiveLow ?? false,
+    button: spec.button ?? -1,
     i2c: Array.from({ length: Math.floor(i2c.length / 2) }, (_, index) => [i2c[2 * index] as number, i2c[2 * index + 1] as number] as const),
     spi: spi.length === 4 ? (spi as [number, number, number, number]) : null,
     uarts: (spec.uarts ?? '').split(/\s+/).filter((token) => token !== '').map((token) => {
@@ -509,6 +513,7 @@ export const BOARD_PROFILES: readonly BoardProfile[] = [
     dac: '25 26',
     inputOnly: '34..39',
     led: 2,
+    button: 0,
     i2c: '21 22',
     spi: '5 23 19 18',
     uarts: 'Serial:3,1 Serial1:9,10 Serial2:16,17',
@@ -530,6 +535,7 @@ export const BOARD_PROFILES: readonly BoardProfile[] = [
     i2c: '4 5',
     spi: '15 13 12 14',
     uarts: 'Serial:3,1',
+    button: 0,
     names: { ...range('D', [16, 5, 4, 0, 2, 14, 12, 13, 15]), RX: 3, TX: 1 },
     reset: 'rst',
     power: '3v3=3v|3_3v|vcc:p 5v=vu:p vin:p gnd=g:g en:a? rsv:n sd0..1=s0..1:n cmd=sc:n clk=sk|sclk:n',
@@ -644,6 +650,7 @@ export const BOARD_PROFILES: readonly BoardProfile[] = [
     ...F4_LAYOUT,
     pins: 'pa0..15=0 pb0..10=16 pb12..15=28 pc0..15=32 pd2=50 ph0..1=112',
     led: 5,
+    button: 45,
     i2c: '25 24',
     spi: '22 7 6 5',
     uarts: 'Serial:3,2 Serial1:10,9',
@@ -704,8 +711,9 @@ export const BOARD_PROFILES: readonly BoardProfile[] = [
   profile('mcu-atmega8', {
     tr: 'ATmega8A',
     family: { ...AVR, eepromBytes: 512, supply: [2.7, 5, 0.01], defines: { ...AVR.defines, __AVR_ATmega8__: '1' } },
-    pins: 'pd0..7=0 pb0..5=8 pc0..5=14 pb6..7=20',
+    pins: 'pd0..7=0 pb0..5=8 pc0..5=14 pb6..7=20 adc6..7=22',
     ...UNO_LAYOUT,
+    analog: '14..19 22 23',
     pwm: '9 10 11',
     ports: 'D0..7=0 B0..5=8 B6..7=20 C0..5=14',
     reset: 'pc6',

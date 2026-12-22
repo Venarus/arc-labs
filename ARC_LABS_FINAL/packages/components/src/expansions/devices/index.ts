@@ -1,5 +1,6 @@
 /** The device tables, in the order they are searched. */
 import { ANALOG_DEVICES } from './analog.js';
+import { BOARD_DEVICES } from './boards.js';
 import { DISCRETE_DEVICES } from './discretes.js';
 import type { DeviceRow } from './types.js';
 
@@ -10,4 +11,5 @@ export type { DeviceInput, DeviceRow } from './types.js';
 export const DEVICE_TABLES: Readonly<Record<string, readonly DeviceRow[]>> = {
   discretes: DISCRETE_DEVICES,
   analog: ANALOG_DEVICES,
+  boards: BOARD_DEVICES,
 };

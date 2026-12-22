@@ -91,10 +91,18 @@ describe('controls and screens of the library models', () => {
         .map((definition) => [definition.id, (definition.controls as PartControl[]).map((control) => `${control.property}:${control.action}`)]),
     );
     expect(controls).toEqual({
-      // The reset button of the two boards whose processor is emulated; the buttons of the other
-      // eight boards have nothing behind them and stay out of this list.
+      // The buttons of the boards: reset and, where the board has one, the user button. BOOTSEL of the
+      // Pico only selects the storage mode at power-up; it can be pressed but does nothing to a program.
+      'board-arduino-leonardo': ['resetPressed:momentary'],
+      'board-arduino-mega-2560': ['resetPressed:momentary'],
+      'board-arduino-micro': ['resetPressed:momentary'],
       'board-arduino-nano': ['resetPressed:momentary'],
       'board-arduino-uno-r3': ['resetPressed:momentary'],
+      'board-esp32-devkitc': ['enPressed:momentary', 'bootPressed:momentary'],
+      'board-esp8266-nodemcu': ['rstPressed:momentary', 'flashPressed:momentary'],
+      'board-raspberry-pi-pico': ['bootselPressed:momentary'],
+      'board-raspberry-pi-pico-w': ['bootselPressed:momentary'],
+      'board-stm32-nucleo-f401re': ['userPressed:momentary', 'resetPressed:momentary'],
       'button-tactile-6mm': ['pressed:momentary'],
       'capacitor-variable-trimmer': ['capacitance:adjust'],
       'encoder-rotary-ec11': ['angle:adjust', 'pressed:momentary'],

@@ -8,7 +8,7 @@ import type { ComponentSimulationModel, ParameterSpec } from '../types.ts';
 import { Toggle, smoothStep, softplus, toggling } from '../elements/functional.ts';
 import { SEGMENT_PATTERNS } from './devices.ts';
 import { encoderContacts } from './extended.ts';
-import { booleanParam, enumParam, numberParam } from './helpers.ts';
+import { booleanParam, enumParam, live, numberParam } from './helpers.ts';
 import { ledArray } from './ledArray.ts';
 import type { ArrayLed } from './ledArray.ts';
 import { chip, part } from './part.ts';
@@ -315,7 +315,7 @@ const keypad = part({
   category: 'basic',
   pins: 'r1..4=row1..4:a c1..3=col1..3:a c4=col4:a?',
   params: [
-    enumParam('key', ['none', ...KEY_ROWS.join('')], 'none', 'Basılı tutulan tuş (etkileşimli).'),
+    live(enumParam('key', ['none', ...KEY_ROWS.join('')], 'none', 'Basılı tutulan tuş (etkileşimli).')),
     numberParam('onResistance', 'Ω', 'Basılı tuşun kontak direnci.', { default: 10, min: 0, exclusiveMin: true }),
   ],
   limits: ['Aynı anda tek tuş basılabilir; kontak sıçraması modellenmez.'],
@@ -342,9 +342,9 @@ const joystick = part({
   category: 'sensor',
   pins: 'gnd:g vcc=p5v|5v:p x=vrx:a? y=vry:a? sw:a?',
   params: [
-    numberParam('x', '', 'Yatay konum (−1 … 1, etkileşimli).', { default: 0, min: -1, max: 1 }),
-    numberParam('y', '', 'Dikey konum (−1 … 1, etkileşimli).', { default: 0, min: -1, max: 1 }),
-    booleanParam('pressed', 'Kola basılı mı.', false),
+    live(numberParam('x', '', 'Yatay konum (−1 … 1, etkileşimli).', { default: 0, min: -1, max: 1 })),
+    live(numberParam('y', '', 'Dikey konum (−1 … 1, etkileşimli).', { default: 0, min: -1, max: 1 })),
+    live(booleanParam('pressed', 'Kola basılı mı.', false)),
     numberParam('resistance', 'Ω', 'Eksen potansiyometrelerinin toplam direnci.', { default: 10e3, min: 100 }),
   ],
   limits: ['İki doğrusal potansiyometre ve toprağa kapanan bir butondur; SW ucunda çekme direnci yoktur (mikrodenetleyicide INPUT_PULLUP kullanılmalıdır).'],
@@ -373,8 +373,8 @@ const encoderModule = part({
   category: 'basic',
   pins: 'clk=a:a dt=b:a sw:a? vcc=p:p gnd:g',
   params: [
-    numberParam('angle', '°', 'Milin açısı (etkileşimli).', { default: 0 }),
-    booleanParam('pressed', 'Mile basılı mı.', false),
+    live(numberParam('angle', '°', 'Milin açısı (etkileşimli).', { default: 0 })),
+    live(booleanParam('pressed', 'Mile basılı mı.', false)),
     numberParam('pulsesPerRevolution', '', 'Tur başına darbe sayısı.', { default: 20, min: 1 }),
     numberParam('pullUpResistance', 'Ω', 'CLK ve DT hatlarının çekme direnci.', { default: 10e3, min: 0, exclusiveMin: true }),
   ],
@@ -401,7 +401,7 @@ const touchSwitch = chip({
   pins: 'gnd:g out=i_o|sig|q:o vcc:p',
   supply: [2, 3.3, 3e-6],
   params: [
-    booleanParam('touched', 'Pede dokunuluyor mu (etkileşimli).', false),
+    live(booleanParam('touched', 'Pede dokunuluyor mu (etkileşimli).', false)),
     booleanParam('activeLow', 'A köprüsü: dokununca çıkış alçak.', false),
     booleanParam('toggleMode', 'B köprüsü: her dokunuşta çıkış durum değiştirir.', false),
     numberParam('responseTime', 's', 'Dokunuşun algılanma süresi.', { default: 60e-3, min: 0 }),
@@ -517,8 +517,8 @@ const microphone = part({
   category: 'sensor',
   pins: 'out=p|pos|1:a gnd=n|neg|2:a',
   params: [
-    numberParam('soundLevel', 'dB SPL', 'Ses basıncı düzeyi (etkileşimli); 0 = sessizlik.', { default: 74, min: 0, max: 130 }),
-    numberParam('frequency', 'Hz', 'Sesin frekansı (saf ton).', { default: 1000, min: 20, max: 20e3 }),
+    live(numberParam('soundLevel', 'dB SPL', 'Ses basıncı düzeyi (etkileşimli); 0 = sessizlik.', { default: 74, min: 0, max: 130 })),
+    live(numberParam('frequency', 'Hz', 'Sesin frekansı (saf ton).', { default: 1000, min: 20, max: 20e3 })),
     numberParam('biasCurrent', 'A', 'JFET\'in durgun akımı.', { default: 0.3e-3, min: 0, exclusiveMin: true }),
     numberParam('sensitivity', 'A/Pa', 'Ses basıncı başına etkin akım (2,2 kΩ yükte −44 dBV/Pa ≈ 2,9 µA/Pa).', { default: 2.87e-6, min: 0 }),
   ],

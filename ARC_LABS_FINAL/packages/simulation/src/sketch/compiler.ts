@@ -59,6 +59,8 @@ export interface CompilerOptions {
   register(name: string): number;
   /** Tanınmayan ad için ek açıklama. */
   hint?(name: string): string | null;
+  /** Çağrılmayan işlevleri de derler (kitaplık denetimi). */
+  readonly everything?: boolean;
 }
 
 /** Derleme hatalarının tümü. */
@@ -218,6 +220,7 @@ export class Compiler {
     this.op('POP');
     this.op('JMP', again);
 
+    if (this.options.everything === true) this.requestAll();
     const vtables: number[][] = [];
     for (let classCount = 0; ; ) {
       while (this.queue.length > 0 && this.errors.length < MAX_ERRORS) {
@@ -236,6 +239,13 @@ export class Compiler {
   }
 
   /* ------------------------------ Yardımcılar ------------------------------ */
+
+  private requestAll(): void {
+    const methods = [...this.program.structs.values()].flatMap((def) => [...def.constructors, ...[...def.methods.values()].flat()]);
+    for (const decl of [...[...this.program.functions.values()].flat(), ...methods]) {
+      if (decl.body !== null) this.functionIndex(decl);
+    }
+  }
 
   private attempt(work: () => void): void {
     try {
@@ -646,7 +656,7 @@ export class Compiler {
       const start = out.length;
       for (let i = 0; i < def.slots; i++) out.push(0);
       if (def.classId >= 0) out[start] = def.classId;
-      let known = def.constructors.length === 0 && args === null && (init === null || (init.kind === 'list' && !init.items.some((item) => item.value.kind === 'list' && item.field === null && false)));
+      let known = def.constructors.length === 0 && args === null && (init === null || init.kind === 'list');
       const items = init?.kind === 'list' && def.constructors.length === 0 ? init.items : [];
       const all: Field[] = [];
       for (let at: StructDef | null = def; at !== null; at = at.base) all.unshift(...at.fields);

@@ -1247,9 +1247,11 @@ function matchDevicePins(part: Part, row: DeviceRow, model: FamilyModelInfo): { 
     const key = pinKey(pin.name);
     if (row.skip?.includes(key)) continue;
     const stem = key.replace(/_\d+$/, '');
-    const wanted = row.pins?.[key] ?? (modelPins.has(key) ? key : (row.pins?.[stem] ?? stem));
+    const known = (row.tokens ? pin.name.split(/[/()\s,|]+/).map(pinKey) : []).find((token) => token !== '' && (modelPins.has(token) || row.pins?.[token] !== undefined));
+    const wanted = row.pins?.[key] ?? (modelPins.has(key) ? key : (row.pins?.[stem] ?? (known === undefined ? stem : (row.pins?.[known] ?? known))));
     for (const name of typeof wanted === 'string' ? [wanted] : wanted) {
       const modelPin = modelPins.get(name.toLowerCase());
+      if (modelPin === undefined && row.loose) continue;
       if (modelPin === undefined) {
         throw new FamilyRuleError(`${part.definition.id} (${row.family} -> ${row.model}): pin "${pin.name}" (key "${key}") matches no pin of the model; name it in "pins" or "skip". The model has: ${model.pins.map((candidate) => candidate.id).join(', ')}`);
       }

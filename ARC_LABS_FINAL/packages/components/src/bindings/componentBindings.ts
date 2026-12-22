@@ -25,6 +25,25 @@
  */
 import type { ComponentBinding } from './types.js';
 
+/** Pin map of a model whose pins carry the names of the library pins ("d0..13" stands for d0, d1, … d13). */
+function samePins(list: string, renamed: Readonly<Record<string, string>> = {}): Record<string, string> {
+  const pins: Record<string, string> = {};
+  for (const token of list.trim().split(/\s+/)) {
+    const range = /^(\D+)(\d+)\.\.(\d+)$/.exec(token);
+    if (range === null) {
+      pins[token] = token;
+      continue;
+    }
+    for (let index = Number(range[2]); index <= Number(range[3]); index++) pins[`${range[1]}${index}`] = `${range[1]}${index}`;
+  }
+  return { ...pins, ...renamed };
+}
+
+const SKETCH_NOTE = {
+  tr: 'Kart, Arduino diliyle yazılan programı ("Kod" sekmesi) yorumlayarak çalıştırır; derlenmiş makine kodu (HEX/UF2/BIN) yüklenmez.',
+  en: 'The board runs a program written in the Arduino language (the "Code" tab) through an interpreter; compiled machine code (HEX/UF2/BIN) is not loaded.',
+};
+
 export const COMPONENT_BINDINGS: Readonly<Record<string, ComponentBinding>> = {
   'resistor-axial': {
     role: 'part',
@@ -267,6 +286,14 @@ export const COMPONENT_BINDINGS: Readonly<Record<string, ComponentBinding>> = {
   },
   'choke-common-mode': {
     role: 'part',
+    simulation: {
+      kind: 'model',
+      modelId: 'common-mode-choke',
+      pinMap: { l1in: 'p1', l1out: 'p2', l2in: 'p4', l2out: 'p3' },
+      parameters: { inductance: 'inductance', coupling: 'coupling', dcResistance: 'resistance' },
+      ratings: { maxCurrent: 'ratedCurrent' },
+      note: { tr: 'İki sargı bağlaşık endüktans olarak çözülür; çekirdek doyması ve frekansa bağlı kayıp modellenmez.' },
+    },
   },
   'diode-rectifier-1n4007': {
     role: 'part',
@@ -860,15 +887,44 @@ export const COMPONENT_BINDINGS: Readonly<Record<string, ComponentBinding>> = {
   },
   'board-arduino-mega-2560': {
     role: 'part',
+    simulation: {
+      kind: 'model',
+      modelId: 'arduino-mega-2560',
+      pinMap: samePins('d0..53 a0..15 vin 5v 3v3 gnd reset aref ioref'),
+      parameters: { usbPowered: 'usbPowered', resetPressed: 'resetPressed' },
+      note: SKETCH_NOTE,
+    },
   },
   'board-arduino-leonardo': {
     role: 'part',
+    simulation: {
+      kind: 'model',
+      modelId: 'arduino-leonardo',
+      pinMap: samePins('d0..13 a0..5 miso sck mosi vin 5v 3v3 gnd reset aref ioref'),
+      parameters: { usbPowered: 'usbPowered', resetPressed: 'resetPressed' },
+      note: SKETCH_NOTE,
+    },
   },
   'board-arduino-micro': {
     role: 'part',
+    simulation: {
+      kind: 'model',
+      modelId: 'arduino-micro',
+      pinMap: samePins('d0..13 a0..5 miso sck mosi ss vin 5v 3v3 gnd reset aref'),
+      parameters: { usbPowered: 'usbPowered', resetPressed: 'resetPressed' },
+      note: SKETCH_NOTE,
+    },
   },
   'board-esp32-devkitc': {
     role: 'part',
+    simulation: {
+      kind: 'model',
+      modelId: 'esp32',
+      pinMap: samePins('3v3 5v gnd en gpio0..19 gpio21..23 gpio25..27 gpio32..36 gpio39'),
+      unconnectedModelPins: ['vin'],
+      parameters: { usbPowered: 'usbPowered', enPressed: 'resetPressed', bootPressed: 'buttonPressed' },
+      note: SKETCH_NOTE,
+    },
     schematic: {
       symbolId: 'esp32_devkitc',
       pinMap: { '3V3': '3v3', EN: 'en', VP: 'gpio36', VN: 'gpio39', IO34: 'gpio34', IO35: 'gpio35', IO32: 'gpio32', IO33: 'gpio33', IO25: 'gpio25', IO26: 'gpio26', IO27: 'gpio27', IO14: 'gpio14', IO12: 'gpio12', GND: 'gnd', IO13: 'gpio13', SD2: 'gpio9', SD3: 'gpio10', CMD: 'gpio11', '5V': '5v', IO23: 'gpio23', IO22: 'gpio22', TX: 'gpio1', RX: 'gpio3', IO21: 'gpio21', IO19: 'gpio19', IO18: 'gpio18', IO5: 'gpio5', IO17: 'gpio17', IO16: 'gpio16', IO4: 'gpio4', IO0: 'gpio0', IO2: 'gpio2', IO15: 'gpio15', SD1: 'gpio8', SD0: 'gpio7', CLK: 'gpio6' },
@@ -880,15 +936,45 @@ export const COMPONENT_BINDINGS: Readonly<Record<string, ComponentBinding>> = {
   },
   'board-esp8266-nodemcu': {
     role: 'part',
+    simulation: {
+      kind: 'model',
+      modelId: 'esp8266',
+      pinMap: samePins('3v3 vin gnd en rst a0 d0..8 rx tx sd0 sd1 cmd clk', { s2: 'sd2', s3: 'sd3', rsv: 'rsv1' }),
+      unconnectedModelPins: ['5v'],
+      parameters: { usbPowered: 'usbPowered', rstPressed: 'resetPressed', flashPressed: 'buttonPressed' },
+      note: SKETCH_NOTE,
+    },
   },
   'board-stm32-nucleo-f401re': {
     role: 'part',
+    simulation: {
+      kind: 'model',
+      modelId: 'stm32-nucleo-f401re',
+      pinMap: samePins('3v3 5v vin gnd agnd ioref vdd e5v u5v vbat avdd boot0 nrst pa0..15 pb0..10 pb12..15 pc0..15 pd2 ph0 ph1'),
+      parameters: { usbPowered: 'usbPowered', resetPressed: 'resetPressed', userPressed: 'buttonPressed' },
+      note: SKETCH_NOTE,
+    },
   },
   'board-raspberry-pi-pico': {
     role: 'part',
+    simulation: {
+      kind: 'model',
+      modelId: 'raspberry-pi-pico',
+      pinMap: samePins('3v3 3v3_en vsys vbus gnd agnd adc_vref run gp0..22 gp26..28'),
+      unconnectedModelPins: ['swclk', 'swdio'],
+      parameters: { usbPowered: 'usbPowered' },
+      note: SKETCH_NOTE,
+    },
   },
   'board-raspberry-pi-pico-w': {
     role: 'part',
+    simulation: {
+      kind: 'model',
+      modelId: 'raspberry-pi-pico-w',
+      pinMap: samePins('3v3 3v3_en vsys vbus gnd agnd adc_vref run gp0..22 gp26..28'),
+      parameters: { usbPowered: 'usbPowered' },
+      note: SKETCH_NOTE,
+    },
   },
   'photoresistor-gl5528': {
     role: 'part',

@@ -119,7 +119,8 @@ export class Parser {
   private findType(name: string): Type | undefined {
     for (let i = this.scopes.length - 1; i >= 0; i--) {
       const type = this.scopes[i]?.get(name);
-      if (type !== undefined) return type;
+      // `any` ve `handle` yalnız kitaplıkların türüdür; kullanıcı bu adları değişkenlerinde kullanabilir.
+      if (type !== undefined && !((type === ANY || type === HANDLE) && this.peek().file === '')) return type;
     }
     return undefined;
   }

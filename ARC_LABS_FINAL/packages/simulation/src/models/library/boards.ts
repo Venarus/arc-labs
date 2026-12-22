@@ -15,7 +15,7 @@ import type { BoardPower, BoardProfile } from '../../sketch/profiles.ts';
 import { Toggle, softplus, toggling } from '../elements/functional.ts';
 import type { Flow } from '../elements/functional.ts';
 import type { ComponentSimulationModel, ParameterSpec } from '../types.ts';
-import { booleanParam } from './helpers.ts';
+import { booleanParam, live } from './helpers.ts';
 import { chip } from './part.ts';
 import type { PartBuilder } from './part.ts';
 
@@ -129,6 +129,14 @@ export function boardRails(ctx: DigitalBuildContext, power: BoardPower, ground: 
   if (ctx.isConnected(ground)) ctx.add(new LogicInput(ctx.elementId('rail-ground'), ctx.componentId, ctx.output(ground), LOGIC_LOW));
 }
 
+/** Karttaki kullanıcı düğmesi: bacağı çekme direnciyle yükseltir, basılınca GND'ye bağlar. */
+function userButton(p: PartBuilder, profile: BoardProfile, power: BoardPower, ground: string): void {
+  const pin = profile.pins.find((entry) => entry.number === profile.button);
+  if (pin === undefined || !p.connected(pin.id)) return;
+  p.r('button-pull', pin.id, power.rail, 10e3);
+  p.variable('button', pin.id, ground, () => (p.flag('buttonPressed') ? 100 : 1e9));
+}
+
 function gpioPins(profile: BoardProfile): string {
   const pins = profile.pins.map((pin) => `${pin.id}${pin.aliases.length === 0 ? '' : `=${pin.aliases.join('|')}`}:b*?`);
   // Sıfırlama bacağı aynı zamanda G/Ç olabilir (ATtiny, PIC); o zaman ayrıca bildirilmez.
@@ -151,7 +159,10 @@ export function sketchBoardModel(profile: BoardProfile): ComponentSimulationMode
     pins: `${profile.power} ${gpioPins(profile)}`,
     params: [
       SKETCH_PARAMETER,
-      booleanParam('resetPressed', 'Sıfırlama düğmesi basılı: program durur, bırakılınca baştan başlar.', false),
+      live(booleanParam('resetPressed', 'Sıfırlama düğmesi basılı: program durur, bırakılınca baştan başlar.', false)),
+      ...(profile.button < 0
+        ? []
+        : [live(booleanParam('buttonPressed', 'Karttaki kullanıcı düğmesi basılı: bağlı olduğu bacak GND’ye çekilir.', false))]),
       ...(power === null ? [] : [booleanParam('usbPowered', 'Kart USB üzerinden besleniyor: 5 V ve 3,3 V bacakları besleme çıkışıdır.', true)]),
     ],
     limits: [...profile.notes, ...SKETCH_LIMITS],
@@ -166,7 +177,9 @@ export function sketchBoardModel(profile: BoardProfile): ComponentSimulationMode
       : {
           energized: (p: PartBuilder) => boardEnergized(p, power, 'gnd'),
           build: (p: PartBuilder) => {
-            if (p.connected('gnd')) boardSupply(p, power, 'gnd');
+            if (!p.connected('gnd')) return;
+            boardSupply(p, power, 'gnd');
+            userButton(p, profile, power, 'gnd');
           },
           rails: (ctx: DigitalBuildContext) => boardRails(ctx, power, 'gnd'),
           sourceTerminals: [power.five ?? power.three ?? 'gnd', 'gnd'] as const,

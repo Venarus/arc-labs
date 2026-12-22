@@ -60,6 +60,7 @@ export {
   createDefaultRegistry,
   resolveModelPin,
 } from './models/index.ts';
+export { isLiveParameter } from './models/live.ts';
 export type {
   AnalogBuildContext,
   ComponentSimulationModel,

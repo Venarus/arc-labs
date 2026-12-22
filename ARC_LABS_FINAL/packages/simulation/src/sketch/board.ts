@@ -68,6 +68,8 @@ export class BoardPin {
   /** Kartın dışına çıkmayan bacak (ör. karttaki LED). */
   readonly virtual: boolean;
   readonly connected: boolean;
+  /** Seviyesi dışarıdan değişebilir: devreye bağlı ya da karttaki kullanıcı düğmesinin bacağı. */
+  watched: boolean;
   readonly net: number;
   sense: (() => number) | null = null;
   dac: AnalogPort | null = null;
@@ -93,6 +95,7 @@ export class BoardPin {
     this.number = number;
     this.virtual = io === null;
     this.connected = io?.connected(id) ?? false;
+    this.watched = this.connected;
     this.net = io?.net(id) ?? -1;
   }
 
@@ -179,7 +182,9 @@ export class SketchBoard implements ChipBehavior {
       if (pin.connected) pin.dac = io.source(pin.id, { resistance: 200 });
     }
     this.aref = io.connected('aref') || io.connected('AREF') ? io.sense(io.connected('aref') ? 'aref' : 'AREF') : null;
-    this.inputs = [...this.pins.values()].filter((pin) => pin.connected);
+    const button = this.pins.get(profile.button);
+    if (button !== undefined) button.watched = true;
+    this.inputs = [...this.pins.values()].filter((pin) => pin.watched);
     this.lines = profile.uarts.map((uart) => new SerialLine(this, uart.name, uart.rx, uart.tx));
     this.wires = (profile.i2c.length > 0 ? profile.i2c : [[-1, -1] as const]).map(([sda, scl]) => new WireBus(this, sda, scl));
     this.spi = new SpiBus(this, profile.spi ?? [-1, -1, -1, -1]);
@@ -299,6 +304,8 @@ export class SketchBoard implements ChipBehavior {
   }
 
   private levelOf(pin: BoardPin): 0 | 1 {
+    // Karttaki kullanıcı düğmesi: bacak devreye bağlıysa seviyeyi devre belirler (bkz. library/boards.ts).
+    if (!pin.connected) return this.io.flag('buttonPressed') ? 0 : 1;
     const level = this.io.get(pin.id);
     return level === H ? 1 : level === L ? 0 : pin.seen;
   }
@@ -506,14 +513,14 @@ export class SketchBoard implements ChipBehavior {
   level(number: number): 0 | 1 {
     const pin = this.pin(number);
     if (pin.mode === OUTPUT) return pin.latch ? 1 : 0;
-    if (!pin.connected) return pin.mode === INPUT_PULLUP ? 1 : 0;
+    if (!pin.watched) return pin.mode === INPUT_PULLUP ? 1 : 0;
     return pin.seen;
   }
 
   /** Bir ya da birkaç bacağı aynı anda okur. */
   observe<T>(pins: readonly BoardPin[], value: () => T): T | Pending {
     const vm = this.vm;
-    if (vm.inInterrupt || vm.time <= this.io.timePs || !pins.some((pin) => pin.connected && pin.mode !== OUTPUT)) return value();
+    if (vm.inInterrupt || vm.time <= this.io.timePs || !pins.some((pin) => pin.watched && pin.mode !== OUTPUT)) return value();
     if (this.base === null) {
       this.needsBase = true;
       this.reads++;

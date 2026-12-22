@@ -6,7 +6,7 @@
  * Pure functions without worker or DOM, so the cross-module tests run exactly this code.
  */
 import type { ComponentInstance, ParameterValue, PinReference, SimulationAnalysisType, SimulationRequest } from '@notreda/shared';
-import { functionGeneratorParameters, type ParameterMap } from '@notreda/simulation';
+import { createDefaultRegistry, functionGeneratorParameters, isLiveParameter, type ModelRegistry, type ParameterMap } from '@notreda/simulation';
 import { AC_INPUT_MODELS, engineStateFor, INSTRUMENT_PREFIX, translateCircuit, type InstrumentSource, type TranslatedCircuit, type TranslatedComponent } from './circuitTranslator';
 import { analysisFromSettings, type SimulationSettings } from './settings';
 
@@ -176,23 +176,13 @@ export function logicChannelTraces(digital: readonly RecordedLogicTrace[], circu
 /* Changes while a live simulation runs                                */
 /* ------------------------------------------------------------------ */
 
-/** Model parameters the engine reads from the live state of a component while a simulation runs. */
-const LIVE_STATE_PARAMETERS = new Set(['pressed', 'closed', 'position', 'enabled', 'level']);
-const LIVE_STATE_BY_MODEL: Readonly<Record<string, readonly string[]>> = {
-  'lab-power-supply': ['voltage', 'currentLimit'],
-  'dip-switch-4': ['switch1', 'switch2', 'switch3', 'switch4'],
-  'rotary-encoder': ['angle'],
-  'pir-sensor': ['motionDetected'],
-  'ir-receiver': ['irSignalPresent'],
-  'soil-moisture-sensor': ['soilMoisture'],
-  // Bench instruments: turning the selector or a knob does not restart the run.
-  multimeter: ['mode'],
-  // The generator is a source whose waveform is fixed when the run starts: its controls restart a live run.
-  oscilloscope: ['timeDiv', 'voltsDiv1', 'voltsDiv2', 'triggerLevel', 'triggerSource', 'running'],
-  // The reset button of an emulated board holds the processor in reset while the run goes on.
-  'arduino-uno': ['resetPressed'],
-  'arduino-nano': ['resetPressed'],
-};
+/** Which values a running simulation can take over is a property of the engine's models. */
+let registry: ModelRegistry | null = null;
+
+function takesOverLive(modelId: string, modelParameter: string): boolean {
+  registry ??= createDefaultRegistry();
+  return isLiveParameter(registry, modelId, modelParameter);
+}
 
 export type LiveUpdate = { kind: 'state'; updates: { componentId: string; state: ParameterMap }[] } | { kind: 'restart' };
 
@@ -238,8 +228,7 @@ function liveState(component: TranslatedComponent, changed: Readonly<Record<stri
     const modelParameter = binding.parameterMap[parameterId];
     // A parameter the model does not use (a tolerance, a colour band) leaves the simulation as it is.
     if (modelParameter === undefined) continue;
-    const live = LIVE_STATE_PARAMETERS.has(modelParameter) || (LIVE_STATE_BY_MODEL[binding.modelId] ?? []).includes(modelParameter);
-    if (!live) return null;
+    if (!takesOverLive(binding.modelId, modelParameter)) return null;
     mapped[parameterId] = value;
   }
   return { ...state, ...(engineStateFor(component, mapped) ?? {}) };

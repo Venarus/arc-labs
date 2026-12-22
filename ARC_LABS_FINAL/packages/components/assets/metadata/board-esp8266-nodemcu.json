@@ -1206,6 +1206,42 @@
     "source": "generic-default",
     "editable": false,
     "noteTr": "Katalogdan doğrulanmalıdır."
+   },
+   {
+    "id": "rstPressed",
+    "name": {
+     "tr": "RST düğmesi basılı",
+     "en": "RST button pressed"
+    },
+    "unit": null,
+    "unitSymbol": "",
+    "valueType": "boolean",
+    "default": false,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "configurable",
+    "source": "generic-default",
+    "editable": true,
+    "noteTr": "Basılıyken işlemci sıfırlamada tutulur; bırakılınca program baştan başlar."
+   },
+   {
+    "id": "flashPressed",
+    "name": {
+     "tr": "FLASH düğmesi basılı",
+     "en": "FLASH button pressed"
+    },
+    "unit": null,
+    "unitSymbol": "",
+    "valueType": "boolean",
+    "default": false,
+    "min": null,
+    "max": null,
+    "options": null,
+    "kind": "configurable",
+    "source": "generic-default",
+    "editable": true,
+    "noteTr": "Basılıyken D3 (GPIO0) bacağı GND’ye çekilir; program bunu digitalRead ile okur."
    }
   ],
   "simulation": {

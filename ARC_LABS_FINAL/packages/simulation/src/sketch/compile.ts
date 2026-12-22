@@ -46,6 +46,9 @@ const BUILT_IN_HEADERS = new Set([
   'avr/interrupt.h', 'util/delay.h', 'avr/dtostrf.h', 'esp_system.h', 'pico/stdlib.h',
 ]);
 
+/** Kitaplıkların kendi aralarında kullandığı başlıklar; kullanıcıya gösterilmez. */
+const INTERNAL = 'notreda_';
+
 const CACHE_LIMIT = 24;
 const cache = new Map<string, SketchProgram | SketchErrors>();
 
@@ -56,7 +59,7 @@ function remember(key: string, value: SketchProgram | SketchErrors): void {
 
 /** Desteklenen kitaplık başlıkları (belge ve hata iletileri için). */
 export function headersOf(target: SketchTarget): string[] {
-  const headers = target.libraries.flatMap((library) => library.headers);
+  const headers = target.libraries.flatMap((library) => library.headers).filter((header) => !header.startsWith(INTERNAL));
   return [...new Set(headers)].sort((a, b) => a.localeCompare(b, 'en'));
 }
 
@@ -71,7 +74,7 @@ function nearest(name: string, headers: readonly string[]): string | null {
   }) ?? null;
 }
 
-function build(source: string, target: SketchTarget): SketchProgram {
+function build(source: string, target: SketchTarget, everything = false): SketchProgram {
   const byHeader = new Map<string, SketchLibrary>();
   for (const library of target.libraries) for (const header of library.headers) byHeader.set(header.toLowerCase(), library);
   const used = new Map<SketchLibrary, string>();
@@ -103,6 +106,7 @@ function build(source: string, target: SketchTarget): SketchProgram {
     natives: new Set(Object.keys(natives)),
     register: (name) => target.register?.(name) ?? -1,
     hint: (name) => target.hint?.(name) ?? null,
+    everything,
   }).compile();
   return { compiled, natives, libraries: [...used.values()] };
 }
@@ -124,6 +128,18 @@ export function compileSketch(source: string, target: SketchTarget): SketchProgr
   }
   remember(key, made);
   return made;
+}
+
+/** Bir kitaplığın çağrılmayan işlevleri dahil tamamını derler; geliştirme ve sınama içindir. */
+export function checkLibrary(library: SketchLibrary, target: SketchTarget): readonly SketchError[] {
+  try {
+    build(`#include <${library.headers[0] as string}>\nvoid setup() {}\nvoid loop() {}\n`, target, true);
+    return [];
+  } catch (error) {
+    if (error instanceof SketchErrors) return error.errors;
+    if (error instanceof SketchError) return [error];
+    throw error;
+  }
 }
 
 /** Derleme denetimi: iletilerin listesi (boş: kod derleniyor). */

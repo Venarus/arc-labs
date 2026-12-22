@@ -72,6 +72,11 @@ export interface ParameterSpec {
   exclusiveMin?: boolean;
   values?: string[];
   aliases?: string[];
+  /**
+   * true ise değer, simülasyon sürerken değiştirilebilir (basılan düğme, algılayıcının ölçtüğü büyüklük):
+   * model onu bileşenin canlı durumundan okur ve koşu yeniden başlamaz.
+   */
+  live?: boolean;
   description: string;
 }
 

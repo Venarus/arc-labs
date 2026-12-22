@@ -55,6 +55,10 @@ export interface DeviceRow {
   detail?: string;
   /** The part gives light: the LED material of its model shines. */
   light?: boolean;
+  /** Pins carry several names ("PB5/SCK"): each of them is tried, in the order they are written. */
+  tokens?: boolean;
+  /** Pins the model does not know stay without a counterpart instead of stopping the build. */
+  loose?: boolean;
 }
 
 /**

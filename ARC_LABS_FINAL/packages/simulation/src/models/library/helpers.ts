@@ -59,6 +59,11 @@ export function enumParam(name: string, values: string[], defaultValue: string, 
   return { name, type: 'enum', values, default: defaultValue, description };
 }
 
+/** Simülasyon sürerken değiştirilebilen parametre: model değerini canlı durumdan okur (`p.num`, `io.number` …). */
+export function live(spec: ParameterSpec): ParameterSpec {
+  return { ...spec, live: true };
+}
+
 export function validated(reference: string, ...tests: string[]): ValidationRecord {
   return { reference, tests: Array.from(new Set(tests)) };
 }
