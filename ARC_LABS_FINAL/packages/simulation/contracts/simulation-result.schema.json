@@ -67,7 +67,23 @@
         "segments": { "$ref": "#/definitions/numberMap" },
         "digitalLevels": { "type": "object", "additionalProperties": { "$ref": "#/definitions/logicSymbol" } },
         "buzzerActive": { "type": "boolean" },
-        "buzzerFrequency": { "$ref": "#/definitions/num" }
+        "buzzerFrequency": { "$ref": "#/definitions/num" },
+        "screen": { "$ref": "#/definitions/screenImage" }
+      }
+    },
+    "screenImage": {
+      "type": "object",
+      "description": "Ekranlı parçanın görüntüsü. data base64'tür: mono satır satır 1 bit (MSB solda), gray piksel başına 1 bayt, rgb piksel başına 3 bayt, rle [tekrar−1, RGB565 üst, RGB565 alt] üçlüleri.",
+      "required": ["width", "height", "format", "data", "revision"],
+      "additionalProperties": false,
+      "properties": {
+        "width": { "type": "integer", "minimum": 1 },
+        "height": { "type": "integer", "minimum": 1 },
+        "format": { "enum": ["mono", "gray", "rgb", "rle"] },
+        "data": { "type": "string" },
+        "revision": { "type": "integer", "minimum": 0 },
+        "color": { "type": "string" },
+        "brightness": { "$ref": "#/definitions/num" }
       }
     },
     "componentResult": {

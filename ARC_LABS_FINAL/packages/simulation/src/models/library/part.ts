@@ -25,7 +25,7 @@
 import { NOMINAL_TEMPERATURE_C } from '../../shared/constants.ts';
 import type { ParameterMap } from '../../shared/types.ts';
 import { ChipDevice } from '../../digital/chipDevice.ts';
-import type { ChipPin, ChipPinKind, ChipProgram, ChipPull } from '../../digital/chipDevice.ts';
+import type { ChipBehavior, ChipIo, ChipPin, ChipPinKind, ChipPull } from '../../digital/chipDevice.ts';
 import type { DigitalBuildContext } from '../../digital/buildContext.ts';
 import type { AnalogElement } from '../../solver/circuit.ts';
 import { Bjt } from '../elements/bjt.ts';
@@ -439,7 +439,7 @@ export interface ChipLogic {
   pull?: number;
 }
 
-export interface ChipOptions extends CommonOptions {
+export interface ChipOptions<S = unknown> extends CommonOptions {
   /** Çalışma için en düşük gerilim (V), anma gerilimi (V), anma geriliminde çekilen akım (A). */
   supply: readonly [min: number, nominal: number, current: number];
   /** Verilmezse ilk `p` ve ilk `g` bacağı. */
@@ -454,9 +454,12 @@ export interface ChipOptions extends CommonOptions {
   energized?(p: PartBuilder): boolean;
   /** Saf sayısal analizde besleme çıkışlarını süren aygıtlar. */
   rails?(ctx: DigitalBuildContext): void;
-  /** Analog elemanlar (referans, yük, sensör elemanı). */
-  build?(p: PartBuilder): void;
-  program: ChipProgram;
+  /**
+   * Analog elemanlar (referans, yük, sensör elemanı). Döndürülen nesne `program` işlevine verilir;
+   * işlevsel elemanla sayısal bölüm durumu onun üzerinden paylaşır.
+   */
+  build?(p: PartBuilder): S;
+  program(io: ChipIo, shared: S): ChipBehavior;
 }
 
 /** TTL uyumlu giriş eşikleri (0,8 V / 2,0 V, 5 V beslemede). */
@@ -482,7 +485,7 @@ function chipParameters(options: ChipOptions): ParameterSpec[] {
 }
 
 /** Sayısal ya da karma sinyalli tümdevre / modül modeli. */
-export function chip(options: ChipOptions): ComponentSimulationModel {
+export function chip<S = unknown>(options: ChipOptions<S>): ComponentSimulationModel {
   const pins = parsePins(options.pins);
   const supplyPin = options.supplyPin ?? pins.supply;
   const groundPin = options.groundPin ?? pins.ground;
@@ -499,6 +502,8 @@ export function chip(options: ChipOptions): ComponentSimulationModel {
     ...(logic.dropHigh === undefined ? {} : { outputDropHigh: logic.dropHigh }),
     ...(logic.dropLow === undefined ? {} : { outputDropLow: logic.dropLow }),
   });
+  // Analog bölüm sayısal bölümden hemen önce kurulur; ortak durum bu değişkenle aktarılır.
+  let shared: S | undefined;
   const model: ComponentSimulationModel = {
     ...base(options, pins),
     domain: 'mixed',
@@ -516,7 +521,7 @@ export function chip(options: ChipOptions): ComponentSimulationModel {
       if (isConnected(supplyPin) && isConnected(groundPin)) {
         builder.quiescent(supplyPin, groundPin, ctx.params.num('nominalSupply'), ctx.params.num('supplyCurrent'));
       }
-      options.build?.(builder);
+      shared = options.build?.(builder);
       if (ctx.mixed === null) {
         ctx.diagnostics.add('MODEL_ANALYSIS_UNSUPPORTED', {
           params: { componentId: ctx.componentId, modelId: options.id, analysis: 'karma sinyal katmanı olmadan' },
@@ -542,8 +547,10 @@ export function chip(options: ChipOptions): ComponentSimulationModel {
     },
     buildDigital: (ctx: DigitalBuildContext) => {
       options.rails?.(ctx);
+      const analog = shared as S;
+      shared = undefined;
       // Aygıt kendini bağlama ekler.
-      new ChipDevice(ctx, pins.chip, options.program, ctx.params.num('propagationDelay'));
+      new ChipDevice(ctx, pins.chip, (io) => options.program(io, analog), ctx.params.num('propagationDelay'));
     },
   };
   return model;

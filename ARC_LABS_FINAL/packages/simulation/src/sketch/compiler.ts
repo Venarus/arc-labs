@@ -913,7 +913,8 @@ export class Compiler {
         this.fail(`Tanımsız işlev: "${callee.name}()".${hint === null ? '' : ` ${hint}`}`, callee.at);
       }
       if (found.kind === 'functions') {
-        const decl = this.choose(found.list, args, callee.name, e.at);
+        const scope = found.method ? (callee.scope === null ? this.context.self : this.program.structs.get(callee.scope)) ?? null : null;
+        const decl = scope === null ? this.choose(found.list, args, callee.name, e.at) : this.chooseMethod(scope, callee.name, args, callee.name, e.at);
         const self: Self = found.method && !decl.isStatic ? { kind: 'this' } : { kind: 'none' };
         if (self.kind === 'this' && this.context.self === null) this.fail(`"${callee.name}" bir nesne üzerinden çağrılmalı.`, e.at);
         plan = { decl, self, args, dispatch: callee.scope === null && self.kind === 'this' ? this.dispatch(this.context.self as StructDef, decl) : -1 };
@@ -922,7 +923,7 @@ export class Compiler {
       const def = this.objectStruct(callee);
       const list = this.methods(def, callee.name);
       if (list !== undefined) {
-        const decl = this.choose(list, args, `${def.name.replace(/^__/, '')}::${callee.name}`, e.at);
+        const decl = this.chooseMethod(def, callee.name, args, `${def.name.replace(/^__/, '')}::${callee.name}`, e.at);
         plan = { decl, self: decl.isStatic ? { kind: 'none' } : { kind: 'object', object: callee.object, arrow: callee.arrow }, args, dispatch: this.dispatch(def, decl) };
       } else if (this.field(def, callee.name) === undefined) {
         this.fail(`"${def.name.replace(/^__/, '')}" içinde "${callee.name}()" işlevi yok.`, callee.at);
@@ -989,6 +990,21 @@ export class Compiler {
       total += this.conversionCost(arg, param.type);
     }
     return total;
+  }
+
+  /**
+   * Üye işlevde en yakın sınıfın uyan tanımı kazanır. Orada uyan yoksa tabana bakılır: Arduino sınıfları
+   * `using Print::write;` ile tabandaki öteki `write` biçimlerini açık tutar.
+   */
+  private chooseMethod(def: StructDef, name: string, args: readonly Expr[], label: string, at: SourcePosition): FunctionDecl {
+    let nearest: readonly FunctionDecl[] = [];
+    for (let owner: StructDef | null = def; owner !== null; owner = owner.base) {
+      const list = owner.methods.get(name);
+      if (list === undefined) continue;
+      if (nearest.length === 0) nearest = list;
+      if (list.some((decl) => this.callable(decl, args))) return this.choose(list, args, label, at);
+    }
+    return this.choose(nearest, args, label, at);
   }
 
   private choose(list: readonly FunctionDecl[], args: readonly Expr[], name: string, at: SourcePosition): FunctionDecl {

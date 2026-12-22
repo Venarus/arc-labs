@@ -345,7 +345,7 @@ const adc0809 = chip({
         io.set('eoc', true);
       },
       step() {
-        if (io.rose('ale') || (io.settling && io.high('ale'))) channel = io.num(['add_c', 'add_b', 'add_a']) & 7;
+        if (io.rose('ale') || (io.settling && io.high('ale'))) channel = io.num(['add_a', 'add_b', 'add_c']) & 7;
         if (io.high('start')) {
           armed = true;
           remaining = 0;
@@ -522,7 +522,7 @@ const pcf8591 = chip({
       return channel === 0 ? code(0, 1) : code(2, 3);
     };
     serveI2c(io, {
-      matches: (address) => address === 0x48 + (io.num(['a2', 'a1', 'a0']) & 7),
+      matches: (address) => address === 0x48 + (io.num(['a0', 'a1', 'a2']) & 7),
       start(read) {
         received = 0;
         if (read) channel = control & 3;

@@ -36,5 +36,6 @@ export const serialOf = (run: Outcome, id = 'U1'): string[] =>
     .split('\r\n')
     .filter((line) => line !== '');
 
-/** Bağlantı bilgileri dışındaki tanılamalar. */
-export const problems = (run: Outcome): string[] => codes(run.diagnostics).filter((code) => !code.startsWith('CONN_'));
+/** Bağlantı ve kayıt seyreltme bilgileri dışındaki tanılamalar. */
+export const problems = (run: Outcome): string[] =>
+  codes(run.diagnostics).filter((code) => !code.startsWith('CONN_') && code !== 'WAVEFORM_DECIMATED');

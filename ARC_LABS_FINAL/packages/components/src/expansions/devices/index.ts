@@ -2,6 +2,7 @@
 import { ANALOG_DEVICES } from './analog.js';
 import { BOARD_DEVICES } from './boards.js';
 import { DISCRETE_DEVICES } from './discretes.js';
+import { SENSOR_DEVICES } from './sensors.js';
 import type { DeviceRow } from './types.js';
 
 export { DEVICE_INPUTS } from './inputs.js';
@@ -12,4 +13,5 @@ export const DEVICE_TABLES: Readonly<Record<string, readonly DeviceRow[]>> = {
   discretes: DISCRETE_DEVICES,
   analog: ANALOG_DEVICES,
   boards: BOARD_DEVICES,
+  sensors: SENSOR_DEVICES,
 };

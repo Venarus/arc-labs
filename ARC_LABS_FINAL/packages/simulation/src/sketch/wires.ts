@@ -45,6 +45,8 @@ export class WireBus {
   private bitPs = 10_000_000;
   /** Son aktarımın yapıldığı devre anı: aynı anda iki aktarım birbirini örtmesin. */
   private lastAt = -1;
+  /** Çizilen son aktarım bitiş koşulu olmadan sona erdi: saati bu kart düşük tutar, sıradaki aktarım da çizilmelidir. */
+  private held = false;
   private slave: Slave | null = null;
   private registered = false;
 
@@ -65,6 +67,7 @@ export class WireBus {
     this.started = false;
     this.bitPs = 10_000_000;
     this.lastAt = -1;
+    this.held = false;
     this.slave = null;
   }
 
@@ -110,21 +113,24 @@ export class WireBus {
     const { io, vm } = board;
     const start = Math.max(vm.time, sda.busyUntil, scl.busyUntil);
     let end = start + (frames.length * 9 + (stop ? 2 : 1)) * bitPs;
+    let visible = false;
     if (sda.connected && scl.connected) {
       const known = new Set([io.componentId, ...own.map((endpoint) => endpoint.componentId)]);
       const { buses } = io;
-      const visible = buses.isObserved(sda.net) || buses.isObserved(scl.net) || buses.hasOtherListener(scl.net, known) ||
+      visible = this.held || buses.isObserved(sda.net) || buses.isObserved(scl.net) || buses.hasOtherListener(scl.net, known) ||
         board.budget.take(frames.length, io.timePs);
       if (visible) {
         for (const endpoint of own) endpoint.muteUntil(end + bitPs);
         end = Math.max(end, drawI2c(board.queue, sda.number, scl.number, start, bitPs, frames, stop));
       }
     }
+    this.held = visible && !stop;
     vm.time = end;
   }
 
-  /** Hat boştayken yüksek olmalıdır; düşükte takılı hatta aktarım yapılamaz. */
+  /** Hat boştayken yüksek olmalıdır; başka bir birimin düşükte tuttuğu hatta aktarım yapılamaz. */
   private stuck(sda: BoardPin, scl: BoardPin): boolean {
+    if (this.held) return false;
     return (sda.connected && sda.seen === 0) || (scl.connected && scl.seen === 0);
   }
 

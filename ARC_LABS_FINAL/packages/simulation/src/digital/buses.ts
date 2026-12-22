@@ -85,6 +85,14 @@ export interface SerialEndpoint extends Endpoint {
   receive(byte: number, baud: number, timePs: number): void;
 }
 
+/** Havadan yayılan sinyali (radyo modülleri) dinleyen alıcı. */
+export interface AirListener {
+  readonly componentId: string;
+  readonly channel: string;
+  active(): boolean;
+  receive(signal: unknown, from: string, timePs: number): void;
+}
+
 interface Link {
   readonly to: number;
   readonly active: (() => boolean) | null;
@@ -97,6 +105,7 @@ export class Buses {
   readonly spi: SpiEndpoint[] = [];
   readonly pixels: PixelEndpoint[] = [];
   readonly serial: SerialEndpoint[] = [];
+  readonly air: AirListener[] = [];
 
   private readonly links = new Map<number, Link[]>();
   private readonly rails = new Set<number>();
@@ -117,6 +126,17 @@ export class Buses {
     const existing = this.listeners.get(net);
     if (existing === undefined) this.listeners.set(net, new Set([componentId]));
     else existing.add(componentId);
+  }
+
+  /** Sinyali aynı kanalı dinleyen, beslenen öteki modüllere ulaştırır; kaç alıcının duyduğunu döner. */
+  broadcast(channel: string, from: string, signal: unknown, timePs: number): number {
+    let heard = 0;
+    for (const listener of this.air) {
+      if (listener.channel !== channel || listener.componentId === from || !listener.active()) continue;
+      listener.receive(signal, from, timePs);
+      heard++;
+    }
+    return heard;
   }
 
   /** Bu düğüm bir ölçü aletiyle izleniyor: dalga biçimi her zaman tam çizilir. */

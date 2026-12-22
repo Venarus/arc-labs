@@ -16,11 +16,11 @@ kayıtlardır; elle yazılmış iddia içermez.
 
 ## Özet
 
-- Kayıtlı model: **328**
+- Kayıtlı model: **390**
 - Tam uygulanmış ve doğrulanmış: **23**
-- Basitleştirilmiş ve doğrulanmış: **300**
+- Basitleştirilmiş ve doğrulanmış: **363**
 - Deneysel: **0**
-- Uygulanmadı (yalnızca kayıt arayüzü): **5**
+- Uygulanmadı (yalnızca kayıt arayüzü): **4**
 
 PC 3 bileşen kütüphanesindeki 100 bileşen türünün TAMAMI simülasyona hazır DEĞİLDİR. Bir bileşen tanımı, `simulation.modelId`
 alanıyla (veya tanım kimliği / takma adıyla) aşağıdaki modellerden birine eşlenirse simüle edilir; aksi halde açıkça bildirilir.
@@ -303,6 +303,69 @@ Simülasyon, fiziksel bir devrenin güvenliğini garanti etmez.
 | `multimeter` | Dijital multimetre | instrument | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | — | `tests/models/bench-instruments.test.ts` |
 | `oscilloscope` | Osiloskop (2 kanal) | instrument | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | — | `tests/models/bench-instruments.test.ts` |
 | `bench-function-generator` | Fonksiyon üreteci (tezgâh tipi) | instrument | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | — | `tests/models/bench-instruments.test.ts` |
+| `light-comparator-module` | Işık sensörü modülü (LDR + LM393) | analog | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | — | `tests/models/modules.test.ts` |
+| `line-sensor-module` | Çizgi izleme modülü (TCRT5000 + LM393) | analog | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | — | `tests/models/modules.test.ts` |
+| `gas-sensor-module` | Gaz sensörü modülü (MQ serisi + LM393) | analog | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | — | `tests/models/modules.test.ts` |
+| `flame-sensor-module` | Alev sensörü modülü (IR alıcı + LM393) | analog | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | — | `tests/models/modules.test.ts` |
+| `thermistor-module` | Sıcaklık modülü (NTC + LM393) | analog | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | — | `tests/models/modules.test.ts` |
+| `touch-module` | Metal dokunma modülü (KY-036) | analog | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | — | `tests/models/modules.test.ts` |
+| `hall-comparator-module` | Doğrusal Hall modülü (49E + LM393) | analog | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | — | `tests/models/modules.test.ts` |
+| `sound-module` | Ses sensörü modülü (mikrofon + LM393) | analog | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | — | `tests/models/modules.test.ts` |
+| `soil-comparator-module` | Toprak nemi modülü (çatal prob + LM393) | analog | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | — | `tests/models/modules.test.ts` |
+| `light-divider` | Işık sensörü kartı (LDR bölücü) | analog | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | — | `tests/models/modules.test.ts` |
+| `thermistor-divider` | Sıcaklık kartı (NTC bölücü) | analog | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | — | `tests/models/modules.test.ts` |
+| `linear-hall-sensor` | Doğrusal Hall algılayıcısı | analog | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | — | `tests/models/modules.test.ts` |
+| `water-level-sensor` | Su seviyesi sensörü | analog | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | — | `tests/models/modules.test.ts` |
+| `ir-distance-sensor` | Kızılötesi uzaklık sensörü (10–80 cm) | analog | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | — | `tests/models/modules.test.ts` |
+| `obstacle-sensor-module` | Engel algılama modülü (kızılötesi) | analog | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | — | `tests/models/modules.test.ts` |
+| `hall-switch-module` | Hall anahtarı kartı (KY-003) | analog | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | — | `tests/models/modules.test.ts` |
+| `hall-latch` | Kilitli Hall algılayıcısı (US1881) | analog | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | — | `tests/models/modules.test.ts` |
+| `analog-accelerometer` | Üç eksenli analog ivmeölçer (ADXL335) | analog | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | — | `tests/models/modules.test.ts` |
+| `force-resistor` | Kuvvete duyarlı direnç (FSR) | analog | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | — | `tests/models/modules.test.ts` |
+| `load-cell` | Yük hücresi (tam köprü) | analog | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | — | `tests/models/modules.test.ts` |
+| `zener-thermometer` | Zener türü sıcaklık algılayıcısı (LM335) | analog | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | — | `tests/models/modules.test.ts` |
+| `microwave-motion-sensor` | Mikrodalga hareket algılayıcısı (RCWL-0516) | mixed | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | ✓ | `tests/models/modules.test.ts` |
+| `dht11` | Nem ve sıcaklık algılayıcısı (DHT11) | mixed | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | ✓ | `tests/models/single-wire.test.ts` |
+| `dht22` | Nem ve sıcaklık algılayıcısı (DHT22) | mixed | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | ✓ | `tests/models/single-wire.test.ts` |
+| `ds18b20` | 1-Wire sıcaklık algılayıcısı (DS18B20) | mixed | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | ✓ | `tests/models/single-wire.test.ts` |
+| `ir-remote-receiver` | Kızılötesi kumanda alıcısı (38 kHz) | mixed | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | ✓ | `tests/models/single-wire.test.ts` |
+| `ds1621` | Sayısal termometre ve termostat (DS1621) | mixed | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | ✓ | `tests/models/bus-sensors.test.ts` |
+| `lm75a` | Sayısal sıcaklık algılayıcısı (LM75A) | mixed | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | ✓ | `tests/models/bus-sensors.test.ts` |
+| `mlx90614` | Temassız kızılötesi termometre (MLX90614) | mixed | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | ✓ | `tests/models/bus-sensors.test.ts` |
+| `max6675` | K tipi termoçift çevirici (MAX6675) | mixed | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | ✓ | `tests/models/bus-sensors.test.ts` |
+| `max31855` | K tipi termoçift çevirici (MAX31855) | mixed | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | ✓ | `tests/models/bus-sensors.test.ts` |
+| `aht10` | Nem ve sıcaklık algılayıcısı (AHT10) | mixed | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | ✓ | `tests/models/bus-sensors.test.ts` |
+| `htu21d` | Nem ve sıcaklık algılayıcısı (HTU21D) | mixed | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | ✓ | `tests/models/bus-sensors.test.ts` |
+| `bmp280` | Basınç ve sıcaklık algılayıcısı (BMP280) | mixed | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | ✓ | `tests/models/bus-sensors.test.ts` |
+| `bme280` | Nem, basınç ve sıcaklık algılayıcısı (BME280) | mixed | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | ✓ | `tests/models/bus-sensors.test.ts` |
+| `bmp180` | Basınç ve sıcaklık algılayıcısı (BMP180) | mixed | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | ✓ | `tests/models/bus-sensors.test.ts` |
+| `bme680` | Gaz, nem, basınç ve sıcaklık algılayıcısı (BME680) | mixed | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | ✓ | `tests/models/bus-sensors.test.ts` |
+| `mpu6050` | 6 eksenli ivme ve dönü algılayıcısı (MPU-6050) | mixed | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | ✓ | `tests/models/bus-sensors.test.ts` |
+| `mpu9250` | 9 eksenli ivme, dönü ve manyetik alan algılayıcısı (MPU-9250) | mixed | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | ✓ | `tests/models/bus-sensors.test.ts` |
+| `adxl345` | 3 eksenli ivmeölçer (ADXL345) | mixed | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | ✓ | `tests/models/bus-sensors.test.ts` |
+| `hmc5883l` | 3 eksenli manyetik alan algılayıcısı (HMC5883L) | mixed | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | ✓ | `tests/models/bus-sensors.test.ts` |
+| `bh1750` | Ortam ışığı algılayıcısı (BH1750) | mixed | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | ✓ | `tests/models/bus-sensors.test.ts` |
+| `tcs34725` | Renk algılayıcısı (TCS34725) | mixed | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | ✓ | `tests/models/bus-sensors.test.ts` |
+| `vl53l0x` | Lazerli uzaklık algılayıcısı (VL53L0X) | mixed | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | ✓ | `tests/models/bus-sensors.test.ts` |
+| `vl53l1x` | Lazerli uzaklık algılayıcısı (VL53L1X) | mixed | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | ✓ | `tests/models/bus-sensors.test.ts` |
+| `max30102` | Nabız ve kan oksijeni algılayıcısı (MAX30102) | mixed | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | ✓ | `tests/models/bus-sensors.test.ts` |
+| `ccs811` | Hava kalitesi algılayıcısı (CCS811) | mixed | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | ✓ | `tests/models/bus-sensors.test.ts` |
+| `hc-05` | Bluetooth seri modülü (HC-05) | mixed | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | ✓ | `tests/models/serial-modules.test.ts` |
+| `hc-06` | Bluetooth seri modülü (HC-06) | mixed | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | ✓ | `tests/models/serial-modules.test.ts` |
+| `ftdi-basic` | USB - seri dönüştürücü (FT232RL kartı) | mixed | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | ✓ | `tests/models/serial-modules.test.ts` |
+| `xbee` | XBee radyo modülü (S2C) | mixed | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | ✓ | `tests/models/serial-modules.test.ts` |
+| `sim800l` | GSM/GPRS modülü (SIM800L) | mixed | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | ✓ | `tests/models/serial-modules.test.ts` |
+| `neo-6m` | GPS modülü (NEO-6M) | mixed | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | ✓ | `tests/models/serial-modules.test.ts` |
+| `dfplayer-mini` | MP3 çalar modülü (DFPlayer Mini) | mixed | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | ✓ | `tests/models/serial-modules.test.ts` |
+| `rfm95w` | LoRa radyo modülü (RFM95W / SX1276) | mixed | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | ✓ | `tests/models/wireless.test.ts` |
+| `rf-transmitter-433` | 433 MHz verici modülü (FS1000A) | mixed | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | ✓ | `tests/models/wireless.test.ts` |
+| `rf-receiver-433` | 433 MHz alıcı modülü (XY-MK-5V) | mixed | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | ✓ | `tests/models/wireless.test.ts` |
+| `rc522` | RFID kart okuyucu (RC522) | mixed | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | ✓ | `tests/models/wireless.test.ts` |
+| `microsd-module` | microSD kart modülü | mixed | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | ✓ | `tests/models/wireless.test.ts` |
+| `max98357a` | I²S girişli D sınıfı yükselteç (MAX98357A) | mixed | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | ✓ | `tests/models/wireless.test.ts` |
+| `ad9833` | Programlanabilir sinyal üreteci (AD9833) | mixed | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | ✓ | `tests/models/wireless.test.ts` |
+| `logic-level-converter` | Çift yönlü seviye çevirici (4 kanal, BSS138) | analog | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | — | `tests/models/wireless.test.ts` |
+| `txs0108e` | Çift yönlü seviye çevirici (TXS0108E) | analog | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | — | `tests/models/wireless.test.ts` |
 | `linear-regulator` | Doğrusal gerilim düzenleyici (sabit çıkışlı) | analog | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | — | `tests/models/families.test.ts` |
 | `adjustable-regulator` | Doğrusal gerilim düzenleyici (ayarlı) | analog | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | — | `tests/models/families.test.ts` |
 | `negative-linear-regulator` | Negatif doğrusal gerilim düzenleyici (sabit çıkışlı) | analog | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | — | `tests/models/negative-regulators.test.ts` |
@@ -473,7 +536,6 @@ Simülasyon, fiziksel bir devrenin güvenliğini garanti etmez.
 | `mcu-z80` | Zilog Z80 | mixed | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | ✓ | `tests/sketch/boards.test.ts` |
 | `mcu-65c02` | WDC 65C02 | mixed | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | ✓ | `tests/sketch/boards.test.ts` |
 | `oled-ssd1306` | OLED ekran (SSD1306) | none | Uygulanmadı | — | — | — | — | — | — |
-| `dht11` | DHT11/DHT22 | none | Uygulanmadı | — | — | — | — | — | — |
 | `neopixel` | Adreslenebilir LED (WS2812) | none | Uygulanmadı | — | — | — | — | — | — |
 | `rtc-ds3231` | Gerçek zaman saati | none | Uygulanmadı | — | — | — | — | — | — |
 | `eeprom-24c02` | I²C EEPROM | none | Uygulanmadı | — | — | — | — | — | — |
@@ -1848,6 +1910,608 @@ Doğrulama: Sinüs, kare ve üçgen dalganın tepe, etkin değer ve frekansını
 - İdeal dalga biçimi kaynağı + sabit çıkış direnci (50 Ω): genlik yüksüz tepe değeridir, yük altında bölünür. Bozulma, frekans kararlılığı, bant genişliği ve çıkış akımı sınırı modellenmez.
 - AC (frekans) taramasında giriş kaynağı olarak seçilebilir: tarama, dalga biçimi ve genlik ayarından bağımsız olarak birim genlikli küçük sinyalle yapılır; çıkış direnci (50 Ω) hesaba katılır.
 - Frekans = kadran × kademe. Çıkış kapalıyken uçlar yüksek dirençle ayrılır. Dalga biçimi, frekans, genlik ya da ofset çalışırken değiştirilirse canlı simülasyon yeni değerlerle yeniden başlatılır.
+
+### `light-comparator-module` — Işık sensörü modülü (LDR + LM393)
+
+Takma adlar: `ldr-module`
+
+Doğrulama: Bölücü gerilimi ve eşikte DO
+
+Gerekli çevresel girişler: `illuminanceLux` (verilmezse `ENV_INPUT_MISSING`; değer uydurulmaz)
+
+- DO, LM393'ün 10 kΩ ile beslemeye çekilen açık kollektör çıkışıdır; eşik potansiyometresinin orta ucu beslemenin yüzdesi olarak verilir.
+- Aydınlıkta AO düşer; ışık eşiği aşınca DO alçalır. AO'nun iç direnci 100 lx'teki değerinde sabit alınır.
+
+### `line-sensor-module` — Çizgi izleme modülü (TCRT5000 + LM393)
+
+Takma adlar: `tcrt5000-module`
+
+Doğrulama: Beyaz ve siyah yüzeyde AO ile DO
+
+- DO, LM393'ün 10 kΩ ile beslemeye çekilen açık kollektör çıkışıdır; eşik potansiyometresinin orta ucu beslemenin yüzdesi olarak verilir.
+- Yansıtan yüzeyde AO düşer ve DO alçalır; siyah çizgide ikisi de yükselir. Uzaklığın etkisi yansıtma yüzdesinin içindedir.
+
+### `gas-sensor-module` — Gaz sensörü modülü (MQ serisi + LM393)
+
+Takma adlar: `mq-module`
+
+Doğrulama: Veri sayfası eğrisinden hesaplanan bölücü gerilimi
+
+- DO, LM393'ün 10 kΩ ile beslemeye çekilen açık kollektör çıkışıdır; eşik potansiyometresinin orta ucu beslemenin yüzdesi olarak verilir.
+- Derişim arttıkça sensör direnci düşer, AO yükselir; eşik aşılınca DO alçalır. Eğri: ppm = a·(Rs/R0)^b (veri sayfası eğrisinin üs yasası uyarlaması).
+- Isınma süresi, nem ve sıcaklık etkisi ile öteki gazlara duyarlılık modellenmez. R0 kalibre edilmemiş tipik bir değerdir.
+
+### `flame-sensor-module` — Alev sensörü modülü (IR alıcı + LM393)
+
+Takma adlar: `ky-026`
+
+Doğrulama: Alev yokken ve varken AO ile DO
+
+- DO, LM393'ün 10 kΩ ile beslemeye çekilen açık kollektör çıkışıdır; eşik potansiyometresinin orta ucu beslemenin yüzdesi olarak verilir.
+- KY kartlarında işaret terstir: ölçülen değer büyüdükçe AO gerilimi düşer; eşik aşılınca DO yükselir.
+- Alevin uzaklığı ve açısı ayrıca hesaplanmaz; etki yüzde olarak verilir.
+
+### `thermistor-module` — Sıcaklık modülü (NTC + LM393)
+
+Takma adlar: `ky-028`
+
+Doğrulama: B denklemiyle hesaplanan bölücü gerilimi
+
+Gerekli çevresel girişler: `temperatureC` (verilmezse `ENV_INPUT_MISSING`; değer uydurulmaz)
+
+- DO, LM393'ün 10 kΩ ile beslemeye çekilen açık kollektör çıkışıdır; eşik potansiyometresinin orta ucu beslemenin yüzdesi olarak verilir.
+- KY kartlarında işaret terstir: ölçülen değer büyüdükçe AO gerilimi düşer; eşik aşılınca DO yükselir.
+- AO'nun iç direnci 25 °C'deki değerinde sabit alınır; termistörün kendi ısınması yoktur.
+
+### `touch-module` — Metal dokunma modülü (KY-036)
+
+Takma adlar: `ky-036`
+
+Doğrulama: Dokunulmazken ve dokunulurken AO ile DO
+
+- DO, LM393'ün 10 kΩ ile beslemeye çekilen açık kollektör çıkışıdır; eşik potansiyometresinin orta ucu beslemenin yüzdesi olarak verilir.
+- KY kartlarında işaret terstir: ölçülen değer büyüdükçe AO gerilimi düşer; eşik aşılınca DO yükselir.
+- Gerçek kartta dokunma şebeke uğultusunu büyütür ve AO titreşir; model sabit bir seviye verir.
+
+### `hall-comparator-module` — Doğrusal Hall modülü (49E + LM393)
+
+Takma adlar: `ky-024`
+
+Doğrulama: Alan sıfırken ve eşik aşılırken AO ile DO
+
+Gerekli çevresel girişler: `magneticFieldT` (verilmezse `ENV_INPUT_MISSING`; değer uydurulmaz)
+
+- DO, LM393'ün 10 kΩ ile beslemeye çekilen açık kollektör çıkışıdır; eşik potansiyometresinin orta ucu beslemenin yüzdesi olarak verilir.
+- KY kartlarında işaret terstir: ölçülen değer büyüdükçe AO gerilimi düşer; eşik aşılınca DO yükselir.
+- Çıkış, artı kutupta (pozitif alan) düşer; ±%34 beslemede doyar.
+
+### `sound-module` — Ses sensörü modülü (mikrofon + LM393)
+
+Takma adlar: `ky-037`, `ky-038`
+
+Doğrulama: Eşiğin altında ve üstünde ses düzeyi
+
+- DO, LM393'ün 10 kΩ ile beslemeye çekilen açık kollektör çıkışıdır; eşik potansiyometresinin orta ucu beslemenin yüzdesi olarak verilir.
+- KY kartlarında işaret terstir: ölçülen değer büyüdükçe AO gerilimi düşer; eşik aşılınca DO yükselir.
+- Ses saf bir tondur; frekans tepkisi ve gürültü modellenmez. DO, sesin eşiği geçen her yarım dalgasında yükselir.
+
+### `soil-comparator-module` — Toprak nemi modülü (çatal prob + LM393)
+
+Takma adlar: `yl-38`, `fc-28`
+
+Doğrulama: Kuru ve ıslak toprakta AO ile DO
+
+- DO, LM393'ün 10 kΩ ile beslemeye çekilen açık kollektör çıkışıdır; eşik potansiyometresinin orta ucu beslemenin yüzdesi olarak verilir.
+- Çatal, 10 kΩ ile beslemeye çekilen bir dirençtir: ıslandıkça AO düşer, eşiğin altında DO alçalır. Direnç nemle üstel değişir; elektroliz ve toprak türü modellenmez.
+
+### `light-divider` — Işık sensörü kartı (LDR bölücü)
+
+Takma adlar: `ky-018`
+
+Doğrulama: Bölücü geriliminin LDR eğrisiyle karşılaştırması
+
+Gerekli çevresel girişler: `illuminanceLux` (verilmezse `ENV_INPUT_MISSING`; değer uydurulmaz)
+
+- LDR çıkış ile toprak arasındadır: aydınlıkta çıkış düşer. LDR'nin yavaş tepkisi modellenmez.
+
+### `thermistor-divider` — Sıcaklık kartı (NTC bölücü)
+
+Takma adlar: `ky-013`
+
+Doğrulama: Bölücü geriliminin B denklemiyle karşılaştırması
+
+Gerekli çevresel girişler: `temperatureC` (verilmezse `ENV_INPUT_MISSING`; değer uydurulmaz)
+
+- NTC çıkış ile toprak arasındadır: ısındıkça çıkış düşer. Bazı kopyalarda + ve − yazıları terstir. Kendi ısınması modellenmez.
+
+### `linear-hall-sensor` — Doğrusal Hall algılayıcısı
+
+Takma adlar: `a1302`, `ss49e`, `ss495a`
+
+Doğrulama: V = V_CC/2 + S·B
+
+Gerekli çevresel girişler: `magneticFieldT` (verilmezse `ENV_INPUT_MISSING`; değer uydurulmaz)
+
+- Çıkış beslemeyle orantılıdır: alan sıfırken V_CC/2, artı kutupta yükselir. Sıcaklık kayması ve gürültü modellenmez.
+
+### `water-level-sensor` — Su seviyesi sensörü
+
+Doğrulama: Kuru ve dolu durumda çıkış gerilimi
+
+- Eğri tipiktir ve başta diktir (ilk milimetreler çıkışın çoğunu oluşturur). Suyun iletkenliği gerçek değeri belirler; kartınızda ölçerek kalibre edin.
+
+### `ir-distance-sensor` — Kızılötesi uzaklık sensörü (10–80 cm)
+
+Takma adlar: `gp2y0a21yk0f`, `gp2y0a21`
+
+Doğrulama: Veri sayfası eğrisinde 10, 20 ve 80 cm
+
+Gerekli çevresel girişler: `distanceM` (verilmezse `ENV_INPUT_MISSING`; değer uydurulmaz)
+
+- Çıkış veri sayfasındaki 10–80 cm eğrisinin üs yasası uyarlamasıdır: d[cm] = 27,728·V^−1,2045. 7 cm'den yakında çıkış gerçekte olduğu gibi yeniden düşer (yaklaşık).
+- 38 ms'lik ölçüm aralığı ve yüzeyin yansıtması modellenmez.
+
+### `obstacle-sensor-module` — Engel algılama modülü (kızılötesi)
+
+Takma adlar: `fc-51`
+
+Doğrulama: Engel yakındayken ve uzaktayken çıkış
+
+Gerekli çevresel girişler: `distanceM` (verilmezse `ENV_INPUT_MISSING`; değer uydurulmaz)
+
+- Engel ayarlanan uzaklıktan yakındaysa çıkış alçalır. Yüzeyin rengi ve ortam ışığı modellenmez.
+
+### `hall-switch-module` — Hall anahtarı kartı (KY-003)
+
+Takma adlar: `ky-003`
+
+Doğrulama: Çalışma ve bırakma noktalarında çıkış
+
+Gerekli çevresel girişler: `magneticFieldT` (verilmezse `ENV_INPUT_MISSING`; değer uydurulmaz)
+
+- Karttaki LED ve 680 Ω direnç çıkışı beslemeye çeker: algılama yokken çıkış, LED gerilimi kadar beslemenin altındadır.
+- Akı yoğunluğu (tesla) çevresel giriştir; sıcaklık kayması modellenmez.
+
+### `hall-latch` — Kilitli Hall algılayıcısı (US1881)
+
+Takma adlar: `us1881`
+
+Doğrulama: Çalışma ve bırakma noktalarında çıkış
+
+Gerekli çevresel girişler: `magneticFieldT` (verilmezse `ENV_INPUT_MISSING`; değer uydurulmaz)
+
+- Kilitli anahtar: artı alan (güney kutbu) iletime geçirir, eksi alan bırakır; aradaki alanda durumunu korur. Çıkış için çekme direnci gerekir.
+- Akı yoğunluğu (tesla) çevresel giriştir; sıcaklık kayması modellenmez.
+
+### `analog-accelerometer` — Üç eksenli analog ivmeölçer (ADXL335)
+
+Takma adlar: `adxl335`, `gy-61`
+
+Doğrulama: V = 1,65 V + 0,3 V/g · a
+
+- Karttaki 3,3 V regülatör nedeniyle çıkışlar 1,65 V çevresindedir: V = 1,65 + S·a. Bant genişliği kondansatörleri ve gürültü modellenmez.
+
+### `force-resistor` — Kuvvete duyarlı direnç (FSR)
+
+Takma adlar: `fsr402`, `fsr`
+
+Doğrulama: Bilinen kuvvette direnç
+
+- İletkenlik kuvvetle doğrusaldır: 12,5 N'a kadar 80 µS/N, üstünde 30 µS/N; 0,2 N'un altında açık devre (10 MΩ). Örnekler arası fark (±%25) ve histerezis modellenmez.
+
+### `load-cell` — Yük hücresi (tam köprü)
+
+Takma adlar: `yzc-131`
+
+Doğrulama: V_çıkış = V_uyarma · S · yük/anma yükü
+
+- Köprü tam dengelidir (sıfır kayması yok), doğrusaldır ve anma yükünün %150'sinde sınırlanır. Sünme ve sıcaklık kayması modellenmez.
+
+### `zener-thermometer` — Zener türü sıcaklık algılayıcısı (LM335)
+
+Takma adlar: `lm335`, `lm235`, `lm135`
+
+Doğrulama: V = 10 mV/K · T(K)
+
+Gerekli çevresel girişler: `temperatureC` (verilmezse `ENV_INPUT_MISSING`; değer uydurulmaz)
+
+- Uç gerilimi 10 mV/K · T(K) değerindedir; kutuplama akımı (0,4–5 mA) dışarıdan bir dirençle verilmelidir. ADJ ile ayar modellenmez.
+
+### `microwave-motion-sensor` — Mikrodalga hareket algılayıcısı (RCWL-0516)
+
+Takma adlar: `rcwl-0516`
+
+Doğrulama: Hareketle yükselen 3,3 V çıkış ve tutma süresi
+
+- Hareket, kullanıcının verdiği açık/kapalı bir giriştir. CDS ucu 0,7 V'un altına çekilirse algılama durur.
+- 3V3 ucu 100 mA'e kadar kullanılabilen regülatör çıkışıdır; akım sınırı modellenmez.
+
+### `dht11` — Nem ve sıcaklık algılayıcısı (DHT11)
+
+Doğrulama: Veri sayfasındaki 40 bitlik çerçeve, sağlama ve zamanlama
+
+Gerekli çevresel girişler: `temperatureC` (verilmezse `ENV_INPUT_MISSING`; değer uydurulmaz)
+
+- Başlatma darbesi en az 18 ms olmalıdır; örnekleme süresinden sık sorulursa önceki ölçüm yinelenir.
+- Ölçüm 0…50 °C ve %20…90 aralığıyla sınırlanır, tam sayıya yuvarlanır; doğruluk hatası ve ısınma süresi modellenmez.
+
+### `dht22` — Nem ve sıcaklık algılayıcısı (DHT22)
+
+Takma adlar: `am2302`
+
+Doğrulama: Veri sayfasındaki 40 bitlik çerçeve, sağlama ve zamanlama
+
+Gerekli çevresel girişler: `temperatureC` (verilmezse `ENV_INPUT_MISSING`; değer uydurulmaz)
+
+- Başlatma darbesi en az 0.8 ms olmalıdır; örnekleme süresinden sık sorulursa önceki ölçüm yinelenir.
+- Ölçüm -40…80 °C ve %0…100 aralığıyla sınırlanır; doğruluk hatası ve ısınma süresi modellenmez.
+
+### `ds18b20` — 1-Wire sıcaklık algılayıcısı (DS18B20)
+
+Takma adlar: `dallas-temperature`
+
+Doğrulama: ROM ve not defteri CRC'leri, 85 °C açılış değeri, dönüşüm sonucu
+
+Gerekli çevresel girişler: `temperatureC` (verilmezse `ENV_INPUT_MISSING`; değer uydurulmaz)
+
+- Parazit (iki telli) besleme modellenmez: VDD bağlı olmalıdır.
+- Ölçüm hatası modellenmez; seri numarası bileşenin projedeki kimliğinden türetilir. Dönüşüm süresi veri sayfasındaki en uzun süredir (12 bitte 750 ms).
+
+### `ir-remote-receiver` — Kızılötesi kumanda alıcısı (38 kHz)
+
+Takma adlar: `tsop4838`, `ky-022`
+
+Doğrulama: NEC çerçevesi: 9 ms + 4,5 ms başlık, 32 bit, yineleme kodu
+
+- Sinyal, benzetimdeki 21 tuşlu NEC kumandasından gelir: çözülmüş çerçeve doğrudan çıkışa verilir. Devredeki bir kızılötesi LED'in ışığı algılanmaz.
+- Tuş basılı kaldıkça 108 ms'de bir yineleme kodu gönderilir.
+
+### `ds1621` — Sayısal termometre ve termostat (DS1621)
+
+Doğrulama: Okunan sıcaklık, TH/TL ile TOUT histerezisi
+
+Gerekli çevresel girişler: `temperatureC` (verilmezse `ENV_INPUT_MISSING`; değer uydurulmaz)
+
+- Yüksek çözünürlük sayaçları (A8h, A9h) 0,5 °C'lik değere göre üretilir.
+- Ölçüm gürültüsü, kaçıklık ve sıcaklık sürüklenmesi modellenmez: okunan değer ayarlanan değerdir.
+
+### `lm75a` — Sayısal sıcaklık algılayıcısı (LM75A)
+
+Takma adlar: `lm75`
+
+Doğrulama: 0,125 °C adım, OS eşiği ve histerezisi
+
+Gerekli çevresel girişler: `temperatureC` (verilmezse `ENV_INPUT_MISSING`; değer uydurulmaz)
+
+- OS çıkışı karşılaştırıcı kipinde çalışır; kesme kipi ve arıza kuyruğu modellenmez.
+- Ölçüm gürültüsü, kaçıklık ve sıcaklık sürüklenmesi modellenmez: okunan değer ayarlanan değerdir.
+
+### `mlx90614` — Temassız kızılötesi termometre (MLX90614)
+
+Doğrulama: 0,02 K adım ve SMBus PEC baytı
+
+Gerekli çevresel girişler: `temperatureC` (verilmezse `ENV_INPUT_MISSING`; değer uydurulmaz)
+
+- PWM çıkış kipi, uyku kipi ve yayınımla (emissivity) düzeltme modellenmez.
+- Ölçüm gürültüsü, kaçıklık ve sıcaklık sürüklenmesi modellenmez: okunan değer ayarlanan değerdir.
+
+### `max6675` — K tipi termoçift çevirici (MAX6675)
+
+Doğrulama: 16 bitlik çerçevede 0,25 °C adım
+
+Gerekli çevresel girişler: `temperatureC` (verilmezse `ENV_INPUT_MISSING`; değer uydurulmaz)
+
+- T+ ve T- bağlıysa gerilim 41,276 µV/°C doğrusal eğimle çevrilir; bağlı değilse uç sıcaklığı parametreden okunur.
+- Açık termoçift biti üretilmez.
+
+### `max31855` — K tipi termoçift çevirici (MAX31855)
+
+Doğrulama: 32 bitlik çerçevede 0,25 °C adım
+
+Gerekli çevresel girişler: `temperatureC` (verilmezse `ENV_INPUT_MISSING`; değer uydurulmaz)
+
+- T+ ve T- bağlıysa gerilim 41,276 µV/°C doğrusal eğimle çevrilir; bağlı değilse uç sıcaklığı parametreden okunur.
+- Arıza bitleri (kısa devre, açık uç) üretilmez.
+
+### `aht10` — Nem ve sıcaklık algılayıcısı (AHT10)
+
+Takma adlar: `aht20`
+
+Doğrulama: 20 bitlik nem ve sıcaklık sözcükleri, 75 ms dönüşüm
+
+Gerekli çevresel girişler: `temperatureC` (verilmezse `ENV_INPUT_MISSING`; değer uydurulmaz)
+
+- AHT20'nin sağlama baytı (7. bayt) da gönderilir; AHT10 kitaplıkları onu okumaz.
+- Ölçüm gürültüsü, kaçıklık ve sıcaklık sürüklenmesi modellenmez: okunan değer ayarlanan değerdir.
+
+### `htu21d` — Nem ve sıcaklık algılayıcısı (HTU21D)
+
+Takma adlar: `si7021`, `sht21`
+
+Doğrulama: Veri sayfası dönüşüm formülleri ve CRC-8
+
+Gerekli çevresel girişler: `temperatureC` (verilmezse `ENV_INPUT_MISSING`; değer uydurulmaz)
+
+- Bekletmeli okumada (E3h, E5h) saat hattı tutulmaz; sonuç hemen verilir. Beklemesiz okumada dönüşüm bitene kadar adres onaylanmaz.
+- Ölçüm gürültüsü, kaçıklık ve sıcaklık sürüklenmesi modellenmez: okunan değer ayarlanan değerdir.
+
+### `bmp280` — Basınç ve sıcaklık algılayıcısı (BMP280)
+
+Doğrulama: Veri sayfası kalibrasyonu ve sıkıştırma formülleriyle sıcaklık, basınç ve nem
+
+Gerekli çevresel girişler: `temperatureC` (verilmezse `ENV_INPUT_MISSING`; değer uydurulmaz)
+
+- Yalnızca I²C arabirimi modellenir; CSB alçaksa yonga yanıt vermez. SDO alçakken adres 0x76, yüksekken 0x77'dir.
+- IIR süzgeci uygulanmaz.
+- Ölçüm gürültüsü, kaçıklık ve sıcaklık sürüklenmesi modellenmez: okunan değer ayarlanan değerdir.
+
+### `bme280` — Nem, basınç ve sıcaklık algılayıcısı (BME280)
+
+Doğrulama: Veri sayfası kalibrasyonu ve sıkıştırma formülleriyle sıcaklık, basınç ve nem
+
+Gerekli çevresel girişler: `temperatureC` (verilmezse `ENV_INPUT_MISSING`; değer uydurulmaz)
+
+- Yalnızca I²C arabirimi modellenir; CSB alçaksa yonga yanıt vermez. SDO alçakken adres 0x76, yüksekken 0x77'dir.
+- IIR süzgeci uygulanmaz.
+- Ölçüm gürültüsü, kaçıklık ve sıcaklık sürüklenmesi modellenmez: okunan değer ayarlanan değerdir.
+
+### `bmp180` — Basınç ve sıcaklık algılayıcısı (BMP180)
+
+Takma adlar: `bmp085`
+
+Doğrulama: Veri sayfasındaki örnek kalibrasyonla sıcaklık ve basınç
+
+Gerekli çevresel girişler: `temperatureC` (verilmezse `ENV_INPUT_MISSING`; değer uydurulmaz)
+
+- Ölçüm gürültüsü, kaçıklık ve sıcaklık sürüklenmesi modellenmez: okunan değer ayarlanan değerdir.
+
+### `bme680` — Gaz, nem, basınç ve sıcaklık algılayıcısı (BME680)
+
+Takma adlar: `bme688`, `cjmcu-680`
+
+Doğrulama: Bosch sürücüsünün formülleriyle sıcaklık, basınç, nem ve gaz direnci
+
+Gerekli çevresel girişler: `temperatureC` (verilmezse `ENV_INPUT_MISSING`; değer uydurulmaz)
+
+- Isıtıcı sıcaklığı direnci değiştirmez; hava kalitesi dizini (BSEC) hesaplanmaz. SPI arabirimi modellenmez.
+- Ölçüm gürültüsü, kaçıklık ve sıcaklık sürüklenmesi modellenmez: okunan değer ayarlanan değerdir.
+
+### `mpu6050` — 6 eksenli ivme ve dönü algılayıcısı (MPU-6050)
+
+Takma adlar: `mpu-6050`, `gy-521`
+
+Doğrulama: Uyku biti, ölçek seçimi ve işaretli 16 bitlik ölçümler
+
+Gerekli çevresel girişler: `temperatureC` (verilmezse `ENV_INPUT_MISSING`; değer uydurulmaz)
+
+- Hareket işlemcisi (DMP), öz sınama ve sayısal alçak geçiren süzgecin gecikmesi modellenmez. FIFO, etkinleştirilen algılayıcılarla dolmaz.
+- Yardımcı I²C hattı (XDA, XCL) modellenmez.
+- Ölçüm gürültüsü, kaçıklık ve sıcaklık sürüklenmesi modellenmez: okunan değer ayarlanan değerdir.
+
+### `mpu9250` — 9 eksenli ivme, dönü ve manyetik alan algılayıcısı (MPU-9250)
+
+Takma adlar: `mpu-9250`, `gy-9250`
+
+Doğrulama: Uyku biti, ölçek seçimi ve işaretli 16 bitlik ölçümler
+
+Gerekli çevresel girişler: `temperatureC` (verilmezse `ENV_INPUT_MISSING`; değer uydurulmaz)
+
+- Hareket işlemcisi (DMP), öz sınama ve sayısal alçak geçiren süzgecin gecikmesi modellenmez. FIFO, etkinleştirilen algılayıcılarla dolmaz.
+- Manyetometreye (AK8963, 0x0C) köprü kipiyle ulaşılır; yonganın kendi I²C ana birimi ve SPI arabirimi modellenmez.
+- Ölçüm gürültüsü, kaçıklık ve sıcaklık sürüklenmesi modellenmez: okunan değer ayarlanan değerdir.
+
+### `adxl345` — 3 eksenli ivmeölçer (ADXL345)
+
+Takma adlar: `gy-291`
+
+Doğrulama: Ölçüm biti, ±2…±16 g ölçekleri ve küçük uçlu sözcükler
+
+- Dokunma, serbest düşme ve hareketsizlik algılama ile FIFO modellenmez; kesme uçlarına yalnızca "veri hazır" yönlendirilir. SPI arabirimi modellenmez.
+- Ölçüm gürültüsü, kaçıklık ve sıcaklık sürüklenmesi modellenmez: okunan değer ayarlanan değerdir.
+
+### `hmc5883l` — 3 eksenli manyetik alan algılayıcısı (HMC5883L)
+
+Takma adlar: `gy-271`
+
+Doğrulama: Kazanç seçimi, X-Z-Y kayıt sırası ve "H43" kimliği
+
+- Kart üzerinde QMC5883L bulunan sürümler farklı adres ve kayıt kullanır; bu model gerçek HMC5883L'dir (0x1E).
+- Ölçüm gürültüsü, kaçıklık ve sıcaklık sürüklenmesi modellenmez: okunan değer ayarlanan değerdir.
+
+### `bh1750` — Ortam ışığı algılayıcısı (BH1750)
+
+Takma adlar: `gy-302`
+
+Doğrulama: lüks = okunan / 1,2 ve ölçüm süresi ayarı
+
+Gerekli çevresel girişler: `illuminanceLux` (verilmezse `ENV_INPUT_MISSING`; değer uydurulmaz)
+
+- Ölçüm gürültüsü, kaçıklık ve sıcaklık sürüklenmesi modellenmez: okunan değer ayarlanan değerdir.
+
+### `tcs34725` — Renk algılayıcısı (TCS34725)
+
+Doğrulama: Kimlik, kazanç ve toplama süresiyle ölçeklenen sayımlar
+
+Gerekli çevresel girişler: `illuminanceLux` (verilmezse `ENV_INPUT_MISSING`; değer uydurulmaz)
+
+- Sayımlar aydınlanma ve yansıtmayla doğrusaldır: 1000 lx, %100 yansıtma, 1× kazanç ve 100 ms'de her kanal 2000 sayar. Beyaz LED açıkken (LED ucu yüksek) yüzeye 1000 lx eklenir.
+- Ölçüm gürültüsü, kaçıklık ve sıcaklık sürüklenmesi modellenmez: okunan değer ayarlanan değerdir.
+
+### `vl53l0x` — Lazerli uzaklık algılayıcısı (VL53L0X)
+
+Doğrulama: Başlat, hazır bitini bekle, milimetre oku
+
+Gerekli çevresel girişler: `distanceM` (verilmezse `ENV_INPUT_MISSING`; değer uydurulmaz)
+
+- Ölçüm başlatma, hazır biti ve uzaklık kayıtları modellenir; üretici sürücüsünün kalibrasyon ve ayar kayıtları yalnızca yazıldığı gibi geri okunur. Menzil 2 m'dir.
+- Yansıtma oranı, ortam ışığı ve ölçüm sapması modellenmez.
+
+### `vl53l1x` — Lazerli uzaklık algılayıcısı (VL53L1X)
+
+Doğrulama: Başlat, hazır bitini bekle, milimetre oku
+
+Gerekli çevresel girişler: `distanceM` (verilmezse `ENV_INPUT_MISSING`; değer uydurulmaz)
+
+- Ölçüm başlatma, hazır biti ve uzaklık kayıtları modellenir; üretici sürücüsünün kalibrasyon ve ayar kayıtları yalnızca yazıldığı gibi geri okunur. Menzil 4 m'dir.
+- Yansıtma oranı, ortam ışığı ve ölçüm sapması modellenmez.
+
+### `max30102` — Nabız ve kan oksijeni algılayıcısı (MAX30102)
+
+Takma adlar: `max30105`, `max30100`
+
+Doğrulama: FIFO işaretçileri, 18 bitlik örnekler, nabız periyodu
+
+Gerekli çevresel girişler: `temperatureC` (verilmezse `ENV_INPUT_MISSING`; değer uydurulmaz)
+
+- Nabız dalgası sabit biçimlidir (keskin sistol tepesi ve çentik); doygunluk R = (110 − SpO₂)/25 bağıntısıyla kırmızı ve kızılötesi genliklerine dağıtılır. Tıbbi doğruluk taşımaz.
+- Kesme ucu yalnızca "yeni örnek" (PPG_RDY) ve "FIFO neredeyse dolu" bayraklarını izler.
+
+### `ccs811` — Hava kalitesi algılayıcısı (CCS811)
+
+Takma adlar: `cjmcu-811`
+
+Doğrulama: Uygulama kipine geçiş, veri hazır biti, eCO₂ ve TVOC sözcükleri
+
+- Isınma süresi (20 dakika) ve taban çizgisi öğrenmesi modellenmez; ENV_DATA düzeltmesi uygulanmaz.
+- WAKE ucu alçak olmadan yonga adresini onaylamaz.
+
+### `hc-05` — Bluetooth seri modülü (HC-05)
+
+Takma adlar: `bluetooth-hc05`
+
+Doğrulama: Veri sayfasındaki AT komut yanıtları ve saydam veri aktarımı
+
+- Radyo bağlantısı kurulmaz: karşı uç, uygulamadaki seri konsoldur. `linked` kapalıyken veri taşınmaz.
+- AT kipi, açılışta EN/KEY yüksekse 38400 bit/s ile açılır; ad, parola, UART, rol ve sürüm komutları desteklenir. Ana (master) kipte tarama yapılmaz.
+
+### `hc-06` — Bluetooth seri modülü (HC-06)
+
+Takma adlar: `bluetooth-hc06`
+
+Doğrulama: Veri sayfasındaki AT komut yanıtları ve saydam veri aktarımı
+
+- Radyo bağlantısı kurulmaz: karşı uç, uygulamadaki seri konsoldur. `linked` kapalıyken veri taşınmaz.
+- AT komutları yalnızca bağlantı yokken (`linked` kapalı) ve satır sonu olmadan alınır; komut 0,5 s sessizlikten sonra işlenir.
+
+### `ftdi-basic` — USB - seri dönüştürücü (FT232RL kartı)
+
+Doğrulama: 8N1 çerçeve zamanlaması ve iki yönlü bayt aktarımı
+
+- USB sürücüsü ve numaralandırma modellenmez: bilgisayar tarafı, uygulamadaki seri konsoldur; hız ayarı `baudRate` ile seçilir.
+- Akış denetimi girişleri okunmaz; DTR ve RTS terminal açıkmış gibi alçaktadır.
+
+### `xbee` — XBee radyo modülü (S2C)
+
+Takma adlar: `xbee-s2c`, `zigbee-module`
+
+Doğrulama: İki modül arasında saydam aktarım, komut kipi yanıtları
+
+- Saydam (transparent) kip modellenir: aynı PAN kimliğindeki bütün modüller veriyi alır; menzil, çakışma ve API kipi yoktur.
+- Uygulamadaki seri konsol, ağdaki uzak bir modül gibi davranır. Analog ve sayısal örnekleme uçları kullanılmaz.
+
+### `sim800l` — GSM/GPRS modülü (SIM800L)
+
+Doğrulama: SIM800 AT komut kılavuzundaki yanıt biçimleri
+
+- Şebeke yoktur: gönderilen SMS'ler ve aramalar seri konsolda görünür; konsola yazılan metin +905550000000 numarasından gelen SMS sayılır.
+- SMS, arama, sinyal, şebeke kaydı ve kimlik komutları desteklenir; GPRS/HTTP komutları ERROR döner. Hız otomatik algılanmaz (`baudRate`).
+- Verici sırasındaki 2 A'lik akım darbeleri modellenmez; gerçek devrede besleme buna göre seçilmelidir.
+
+### `neo-6m` — GPS modülü (NEO-6M)
+
+Takma adlar: `gps-module`
+
+Doğrulama: NMEA 0183 cümle biçimi ve sağlaması
+
+- Her saniye RMC, VTG, GGA, GSA ve GLL cümleleri gönderilir; UBX komutları ve ayar kaydı yoktur, soğuk başlatma süresi beklenmez.
+- Saat, simülasyonun başında 1 Ocak 2025 12:00:00 UTC'dir.
+
+### `dfplayer-mini` — MP3 çalar modülü (DFPlayer Mini)
+
+Takma adlar: `mp3-player`
+
+Doğrulama: Veri sayfasındaki 10 baytlık çerçeve, sağlama, BUSY ucu ve yanıtlar
+
+- SD kart ve MP3 içeriği yoktur: çalan parça hoparlörde numarasına bağlı bir sinüs tonudur (1. parça 440 Hz, her parça bir tam ses yukarı).
+- Yaygın komutlar (çal, durdur, sonraki, klasör, ses, tekrar, sorgular) desteklenir; ADKEY uçları ve USB okunmaz.
+
+### `rfm95w` — LoRa radyo modülü (RFM95W / SX1276)
+
+Takma adlar: `lora-sx1276`, `sx1276`, `ra-02`
+
+Doğrulama: SX1276 yazmaç haritası ve havada kalma süresi bağıntısı
+
+- LoRa kipi modellenir (yazmaçlar, FIFO, havada kalma süresi, TxDone/RxDone/CadDone); FSK/OOK kipi yoktur.
+- Aynı frekans, yayılma katsayısı, bant genişliği ve eşleme sözcüğündeki modüller her paketi alır; menzil ve çakışma hesaplanmaz.
+
+### `rf-transmitter-433` — 433 MHz verici modülü (FS1000A)
+
+Takma adlar: `fs1000a`
+
+Doğrulama: Verici ucundaki darbelerin alıcı çıkışında yinelenmesi
+
+- Taşıyıcı dalga üretilmez: DATA ucu yüksekken verici açık sayılır. Aynı projedeki bütün 433 MHz alıcılar duyar.
+
+### `rf-receiver-433` — 433 MHz alıcı modülü (XY-MK-5V)
+
+Takma adlar: `xy-mk-5v`
+
+Doğrulama: Verici ucundaki darbelerin alıcı çıkışında yinelenmesi
+
+- Sinyal yokken gerçek alıcının çıkışındaki gürültü darbeleri üretilmez; çıkış alçak kalır.
+
+### `rc522` — RFID kart okuyucu (RC522)
+
+Takma adlar: `mfrc522`, `rfid-rc522`
+
+Doğrulama: MFRC522 yazmaçları, ISO/IEC 14443-A seçim dizisi ve CRC_A
+
+- Kart, 4 bayt kimlikli bir MIFARE Classic 1K'dır; anahtarları fabrika değeridir (FF FF FF FF FF FF) ve içeriği çalışma boyunca saklanır.
+- Birden çok kart, kimlik çakışması ve 7 baytlık kimlikler modellenmez; SPI dışındaki arayüzler yoktur.
+
+### `microsd-module` — microSD kart modülü
+
+Takma adlar: `sd-card-module`
+
+Doğrulama: SD Physical Layer Simplified Specification, SPI kipi komut ve yanıtları
+
+- SPI blok düzeyi modellenir (CMD0, 8, 9, 10, 12, 13, 16, 17, 18, 24, 58, ACMD41); kart biçimlendirilmemiştir, dosya sistemi (SD.h) yoktur.
+- Kart içeriği çalışma boyunca saklanır, sonraki çalışmada boş başlar.
+
+### `max98357a` — I²S girişli D sınıfı yükselteç (MAX98357A)
+
+Takma adlar: `i2s-amplifier`
+
+Doğrulama: Veri sayfasındaki kazanç tablosu (9 dB boşta, 12 dB GND, 6 dB VDD) ve I²S bit düzeni
+
+- Anahtarlamalı çıkış yerine ortalama çıkış gerilimi üretilir; örnekleme hızında basamaklı dalga elde edilir.
+- Sol sözcük (LRC alçak) çalınır; SD ucu 0,16 V altında kapatır, 0,77–1,4 V arasında sağ kanal, boştayken iki kanalın ortalaması seçilir.
+
+### `ad9833` — Programlanabilir sinyal üreteci (AD9833)
+
+Takma adlar: `ad9833-module`
+
+Doğrulama: \( f = M\,f_{MCLK}/2^{28} \) ve veri sayfasındaki çıkış düzeyleri
+
+- Çıkış ideal bir sinüs, üçgen ya da kare dalgadır; 10 bit DAC basamakları ve saat sızıntısı modellenmez.
+- Sinüs ve üçgen 38 mV – 638 mV arasındadır (200 Ω çıkış direnci), kare dalga beslemeye kadar çıkar.
+
+### `logic-level-converter` — Çift yönlü seviye çevirici (4 kanal, BSS138)
+
+Takma adlar: `bss138-level-shifter`
+
+Doğrulama: İki yönde 3,3 V ↔ 5 V çevirme ve I²C aktarımı
+
+- LV gerilimi HV'den yüksek olamaz. Kenar hızını hattın sığası ve 10 kΩ çekme direnci belirler; yaklaşık 400 kHz üstünde bozulur.
+
+### `txs0108e` — Çift yönlü seviye çevirici (TXS0108E)
+
+Takma adlar: `txs0108`
+
+Doğrulama: İki yönde çevirme ve OE ile ayırma
+
+- VCCA, VCCB'den yüksek olamaz. Kenar hızlandırıcı (one-shot) devreleri modellenmez; yükselen kenarı 10 kΩ çekme direnci ve hat sığası belirler.
+- OE alçakken geçiş transistörleri ve çekme dirençleri kapanır.
 
 ### `linear-regulator` — Doğrusal gerilim düzenleyici (sabit çıkışlı)
 

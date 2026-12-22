@@ -1,5 +1,6 @@
 import { MICROCONTROLLER_MODELS } from '../microcontrollers/boards.ts';
 import { BOARD_MODELS } from './library/boards.ts';
+import { BUS_SENSOR_MODELS } from './library/busSensors.ts';
 import { ANALOG_IC_MODELS } from './library/analog-ics.ts';
 import { ANALOG_SPECIAL_MODELS } from './library/analogSpecials.ts';
 import { AUDIO_MODELS } from './library/audio.ts';
@@ -12,9 +13,13 @@ import { DRIVER_MODELS } from './library/drivers.ts';
 import { EXTENDED_MODELS } from './library/extended.ts';
 import { FAMILY_MODELS } from './library/families.ts';
 import { LOGIC_FAMILY_MODELS } from './library/logic-family.ts';
+import { MODULE_MODELS } from './library/modules.ts';
 import { OPTO_MODELS } from './library/opto.ts';
 import { PLACEHOLDER_MODELS } from './library/placeholders.ts';
 import { SEMICONDUCTOR_MODELS } from './library/semiconductors.ts';
+import { SERIAL_MODULE_MODELS } from './library/serialModules.ts';
+import { SINGLE_WIRE_MODELS } from './library/singleWire.ts';
+import { WIRELESS_MODELS } from './library/wireless.ts';
 import { ModelRegistry } from './registry.ts';
 import type { ComponentSimulationModel } from './types.ts';
 
@@ -31,6 +36,11 @@ export function builtinModels(): ComponentSimulationModel[] {
     ...CONVERTER_MODELS,
     ...DEVICE_MODELS,
     ...EXTENDED_MODELS,
+    ...MODULE_MODELS,
+    ...SINGLE_WIRE_MODELS,
+    ...BUS_SENSOR_MODELS,
+    ...SERIAL_MODULE_MODELS,
+    ...WIRELESS_MODELS,
     ...FAMILY_MODELS,
     ...DRIVER_MODELS,
     ...DIGITAL_MODELS,

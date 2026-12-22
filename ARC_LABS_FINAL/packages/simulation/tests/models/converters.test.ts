@@ -143,13 +143,13 @@ describe('paralel ADC’ler', () => {
       ST: ['dc-voltage-source', { pos: 'start', neg: '0' }, { waveform: 'pulse', low: 0, high: 5, delay: 10e-6, period: 1, width: 5e-6, riseTime: 20e-9, fallTime: 20e-9 }],
       U1: [
         'adc0809',
-        { in5: 'a', start: 'start', ale: 'start', eoc: 'eoc', oe: 'vcc', clock: 'clk', vcc: 'vcc', vrefp: 'vcc', vrefn: '0', gnd: '0', add_c: 'vcc', add_b: '0', add_a: 'vcc', d0: 'd0' },
+        { in6: 'a', start: 'start', ale: 'start', eoc: 'eoc', oe: 'vcc', clock: 'clk', vcc: 'vcc', vrefp: 'vcc', vrefn: '0', gnd: '0', add_c: 'vcc', add_b: 'vcc', add_a: '0', d0: 'd0' },
       ],
       R1: r('eoc', '0', 10_000),
     }).tran(180e-6);
     expect(run.at('v(eoc)', 100e-6)).toBeLessThan(0.5);
     expect(run.at('v(eoc)', 170e-6)).toBeGreaterThan(4.5);
-    expect(stateOf(run, 'U1')).toMatchObject({ channel: 5, code: Math.round(0.7 * 256) });
+    expect(stateOf(run, 'U1')).toMatchObject({ channel: 6, code: Math.round(0.7 * 256) });
   });
 });
 
