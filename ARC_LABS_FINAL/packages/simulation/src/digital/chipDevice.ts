@@ -22,7 +22,7 @@
 
 import { LOGIC_HIGH, LOGIC_HIGH_Z, LOGIC_LOW, LOGIC_UNKNOWN } from '../shared/constants.ts';
 import type { LogicValue } from '../shared/constants.ts';
-import type { ParameterMap } from '../shared/types.ts';
+import type { ComponentVisualState, ParameterMap } from '../shared/types.ts';
 import type { LogicIo } from './behavioral.ts';
 import type { DigitalBuildContext } from './buildContext.ts';
 import { busesOf } from './buses.ts';
@@ -123,6 +123,8 @@ export interface ChipBehavior {
   step?(): void;
   /** Sonuç ve görselleştirme için iç durum. */
   describe?(): ChipState;
+  /** Görünen durum (ekran, LED'ler). Besleme yokken çağrılmaz. */
+  visual?(): ComponentVisualState | undefined;
 }
 
 export type ChipProgram = (io: ChipIo) => ChipBehavior;
@@ -304,6 +306,10 @@ export class ChipDevice implements DigitalDevice, ChipIo {
   describe(): ChipState {
     if (!this.ctx.powered()) return { powered: false };
     return { powered: true, ...this.behavior.describe?.() };
+  }
+
+  visual(): ComponentVisualState | undefined {
+    return this.ctx.powered() ? this.behavior.visual?.() : undefined;
   }
 
   wakeAt(timePs: number): void {

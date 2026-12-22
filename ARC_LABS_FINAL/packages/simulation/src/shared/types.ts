@@ -409,6 +409,28 @@ export interface ComponentVisualState {
   digitalLevels?: Record<string, LogicSymbol>;
   buzzerActive?: boolean;
   buzzerFrequency?: number;
+  /** Piksel ekranının ya da LED dizisinin görüntüsü. */
+  screen?: ScreenImage;
+}
+
+/** Piksel ekranı, LED matrisi ya da adreslenebilir LED dizisinin görüntüsü. */
+export interface ScreenImage {
+  width: number;
+  height: number;
+  /**
+   * 'mono'  satır satır, bayt başına sekiz piksel (en anlamlı bit solda), base64
+   * 'gray'  piksel başına bir parlaklık baytı, base64
+   * 'rgb'   piksel başına üç bayt (R, G, B), base64
+   * 'rle'   ardışık [tekrar − 1, RGB565 üst, RGB565 alt] üçlüleri, base64
+   */
+  format: 'mono' | 'gray' | 'rgb' | 'rle';
+  data: string;
+  /** İçerik değiştikçe artar; aynı sayı aynı görüntüdür. */
+  revision: number;
+  /** Tek renkli ekranlarda yanan pikselin rengi (#rrggbb). */
+  color?: string;
+  /** Arka aydınlatma ya da genel parlaklık, 0..1. */
+  brightness?: number;
 }
 
 export type LogicSymbol = 'L' | 'H' | 'X' | 'Z';

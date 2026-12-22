@@ -17,7 +17,7 @@
 
 import { LOGIC_HIGH, LOGIC_HIGH_Z, LOGIC_LOW, LOGIC_UNKNOWN } from '../shared/constants.ts';
 import type { LogicValue } from '../shared/constants.ts';
-import type { PinReference } from '../shared/types.ts';
+import type { ComponentVisualState, PinReference } from '../shared/types.ts';
 
 export const PS_PER_SECOND = 1e12;
 
@@ -40,6 +40,8 @@ export interface DigitalDevice {
   evaluate(kernel: DigitalKernel): void;
   /** Görselleştirme / sonuç için iç durum. */
   describe?(): Record<string, string | number | boolean>;
+  /** Bileşenin görünen durumu (ekran görüntüsü, LED parlaklığı …). */
+  visual?(): ComponentVisualState | undefined;
   /**
    * true: aygıt besleme gerilimine duyarlıdır (açılış sıfırlaması, oransal çıkış). Karma sinyal
    * analizinde besleme geldiğinde, gittiğinde ya da belirgin biçimde değiştiğinde uyandırılır.
@@ -540,6 +542,16 @@ export class DigitalKernel {
       const prefix = device.id === device.componentId ? '' : `${device.id.slice(device.componentId.length + 1)}.`;
       for (const [key, value] of Object.entries(description)) existing[`${prefix}${key}`] = value;
       result.set(device.componentId, existing);
+    }
+    return result;
+  }
+
+  /** Aygıtların görsel durumlarını bileşen kimliğine göre toplar. */
+  visualsOfDevices(): Map<string, ComponentVisualState> {
+    const result = new Map<string, ComponentVisualState>();
+    for (const device of this.devices) {
+      const visual = device.visual?.();
+      if (visual !== undefined) result.set(device.componentId, { ...result.get(device.componentId), ...visual });
     }
     return result;
   }

@@ -8,7 +8,7 @@
  * - Sonuç işleme: `probe` yöntemleri + `src/engine/results.ts`
  */
 
-import type { LogicSymbol, ParameterMap } from '../shared/types.ts';
+import type { ComponentVisualState, LogicSymbol, ParameterMap } from '../shared/types.ts';
 
 export const GROUND_NODE = 0;
 
@@ -112,6 +112,8 @@ export interface ComponentDescription {
   state?: Record<string, string | number | boolean>;
   /** Model bacak kimliği → mantık seviyesi. */
   digitalLevels?: Record<string, LogicSymbol>;
+  /** Bileşenin görsel durumuna eklenen alanlar (ışık, ekran, segment …). */
+  visual?: ComponentVisualState;
 }
 
 export interface AnalogElement {

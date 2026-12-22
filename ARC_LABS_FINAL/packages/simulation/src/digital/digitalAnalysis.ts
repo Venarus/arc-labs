@@ -587,6 +587,7 @@ export class DigitalRun implements AnalysisRun {
         nodeLevels[node.id] = logicSymbol(kernel.read(this.signalOfNode[node.index] as number));
       }
       const described = kernel.describeDevices();
+      const visuals = kernel.visualsOfDevices();
       for (const component of this.analyzed.resolved) {
         const componentId = component.instance.id;
         const levels: Record<string, 'L' | 'H' | 'X' | 'Z'> = {};
@@ -603,7 +604,7 @@ export class DigitalRun implements AnalysisRun {
           power: 0,
           quantities: {},
           state: described.get(componentId) ?? {},
-          visual: { digitalLevels: levels },
+          visual: { digitalLevels: levels, ...visuals.get(componentId) },
         };
       }
     }

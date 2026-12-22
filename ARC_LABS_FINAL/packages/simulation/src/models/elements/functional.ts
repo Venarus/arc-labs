@@ -18,7 +18,7 @@
  * osilatör) `update` + `margins` + `Ramp` ile verilir.
  */
 
-import type { ParameterMap } from '../../shared/types.ts';
+import type { ComponentVisualState, ParameterMap } from '../../shared/types.ts';
 import type {
   AcLoadContext,
   AcceptContext,
@@ -107,6 +107,120 @@ export class Ramp {
 
   get end(): number {
     return this.endTime;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Histerezisli anahtar                                                  */
+/* ------------------------------------------------------------------ */
+
+export interface ToggleOptions {
+  /** Kapalıyken pozitif olunca açılmaya karar verilen fark. */
+  rise(volts: Float64Array): number;
+  /** Açıkken pozitif olunca kapanmaya karar verilen fark. */
+  fall(volts: Float64Array): number;
+  /** Çıkışın geçiş süresi (s). */
+  seconds: number;
+  /** Karardan geçişin başlamasına kadar gecikme (s). */
+  delayOn?: number;
+  delayOff?: number;
+  initial?: 0 | 1;
+}
+
+/**
+ * İki eşikli (histerezisli), gecikmeli ayrık durum: karşılaştırıcı, kilit, düşük gerilim kilidi.
+ * `ramp` 0 (kapalı) ile 1 (açık) arasında sonlu sürede geçer ve `Flow.level(ramp)` ile okunur.
+ */
+export class Toggle {
+  readonly ramp: Ramp;
+  private readonly options: ToggleOptions;
+  private pendingAt = Number.POSITIVE_INFINITY;
+
+  constructor(options: ToggleOptions) {
+    this.options = options;
+    this.ramp = new Ramp(options.seconds, options.initial ?? 0);
+  }
+
+  get on(): boolean {
+    return this.ramp.target === 1;
+  }
+
+  margin(volts: Float64Array): number {
+    return this.on ? this.options.fall(volts) : this.options.rise(volts);
+  }
+
+  update(volts: Float64Array, time: number, immediate: boolean): boolean {
+    if (this.margin(volts) <= 0) {
+      this.pendingAt = Number.POSITIVE_INFINITY;
+      return false;
+    }
+    const delay = (this.on ? this.options.delayOff : this.options.delayOn) ?? 0;
+    if (!immediate && delay > 0) {
+      if (this.pendingAt === Number.POSITIVE_INFINITY) this.pendingAt = time + delay;
+      if (time < this.pendingAt * (1 - 1e-12)) return false;
+    }
+    this.pendingAt = Number.POSITIVE_INFINITY;
+    return this.ramp.go(this.on ? 0 : 1, time, immediate);
+  }
+
+  nextBreakpoint(time: number): number {
+    return this.pendingAt > time ? this.pendingAt : Number.POSITIVE_INFINITY;
+  }
+}
+
+/** Birden çok `Toggle` için `FunctionalBehavior` alanları: `{ ...toggling([a, b]), currents(f) { … } }`. */
+export function toggling(toggles: readonly Toggle[]): Pick<FunctionalBehavior, 'update' | 'margins' | 'ramps' | 'nextBreakpoint'> {
+  return {
+    ramps: toggles.map((toggle) => toggle.ramp),
+    update(volts, time, immediate) {
+      let changed = false;
+      for (const toggle of toggles) if (toggle.update(volts, time, immediate)) changed = true;
+      return changed;
+    },
+    margins(volts, out) {
+      for (const toggle of toggles) out.push(toggle.margin(volts));
+    },
+    nextBreakpoint(time) {
+      let next = Number.POSITIVE_INFINITY;
+      for (const toggle of toggles) next = Math.min(next, toggle.nextBreakpoint(time));
+      return next;
+    },
+  };
+}
+
+/* ------------------------------------------------------------------ */
+/* Görünen parlaklık                                                     */
+/* ------------------------------------------------------------------ */
+
+/**
+ * Göz gibi ortalama alan parlaklık. Taramalı göstergelerde (LED matrisi, çok haneli 7 segment) LED'ler
+ * sırayla yanar; kullanıcının gördüğü, anlık akım değil son birkaç taramanın ortalamasıdır.
+ */
+export class Glow {
+  readonly levels: Float64Array;
+  private readonly seconds: number;
+  private elapsed = 0;
+
+  constructor(count: number, seconds = 15e-3) {
+    this.levels = new Float64Array(count);
+    this.seconds = seconds;
+  }
+
+  /** DC çözümü ve analiz başlangıcı: ortalama yerine anlık değer. */
+  settle(instant: ArrayLike<number>): void {
+    this.levels.set(instant);
+    this.elapsed = 0;
+  }
+
+  /** `dt` süren adımda ölçülen anlık parlaklıklar. İlk pencere dolana kadar düz ortalama alınır. */
+  follow(instant: ArrayLike<number>, dt: number): void {
+    if (dt <= 0) return;
+    this.elapsed += dt;
+    const share = Math.max(1 - Math.exp(-dt / this.seconds), Math.min(1, dt / this.elapsed));
+    for (let k = 0; k < this.levels.length; k++) {
+      const level = this.levels[k] as number;
+      this.levels[k] = level + share * ((instant[k] as number) - level);
+    }
   }
 }
 
@@ -230,6 +344,8 @@ export interface FunctionalBehavior {
   accept?(volts: Float64Array, time: number, dt: number): void;
   quantities?(volts: Float64Array, time: number): Record<string, number>;
   state?(volts: Float64Array, time: number): ElementState;
+  /** Bileşenin görünen durumu (LED parlaklığı, segmentler, ekran). */
+  visual?(volts: Float64Array, time: number): ComponentVisualState;
   /** Kullanıcının canlı değiştirdiği ayar; devre davranışı değiştiyse true. */
   setState?(state: ParameterMap, time: number): boolean;
 }
@@ -378,8 +494,10 @@ export class FunctionalElement implements AnalogElement {
   }
 
   describeComponent(x: Float64Array, time: number): ComponentDescription {
-    const state = this.behavior.state?.(this.read(x), time);
-    return state === undefined ? {} : { state };
+    const volts = this.read(x);
+    const state = this.behavior.state?.(volts, time);
+    const visual = this.behavior.visual?.(volts, time);
+    return { ...(state === undefined ? {} : { state }), ...(visual === undefined ? {} : { visual }) };
   }
 
   probe(x: Float64Array, time: number): ElementProbe {

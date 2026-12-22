@@ -117,6 +117,7 @@ export function evaluateComponent(
         }
         result.visual = { ...(result.visual ?? {}), digitalLevels: levels };
       }
+      if (described.visual) result.visual = { ...(result.visual ?? {}), ...described.visual };
     }
   }
   return { result, context };

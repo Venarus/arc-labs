@@ -29,7 +29,14 @@ import type { DigitalDevice } from '../digital/kernel.ts';
 import type { AnalogPort, AnalogPortOptions, ResistancePort, ResistancePortOptions } from '../digital/ports.ts';
 import type { MixedBuildHooks, MixedComponentRequest } from '../models/types.ts';
 import { LOGIC_HIGH_Z, LOGIC_UNKNOWN } from '../shared/constants.ts';
-import type { DigitalTrace, LogicSymbol, ParameterMap, PinReference, SimulationLimits } from '../shared/types.ts';
+import type {
+  ComponentVisualState,
+  DigitalTrace,
+  LogicSymbol,
+  ParameterMap,
+  PinReference,
+  SimulationLimits,
+} from '../shared/types.ts';
 import { formatEngineering } from '../shared/units.ts';
 import { GROUND_NODE } from '../solver/circuit.ts';
 import type { AnalogElement, Circuit, ComponentDescription, ElementProbe } from '../solver/circuit.ts';
@@ -413,12 +420,15 @@ export class MixedSignalLayer implements MixedBuildHooks, CoSimulator {
       digitalLevels[entry.pin] = symbolOf(value);
     }
     const state: Record<string, string | number | boolean> = { powered: record.domain.powered };
+    let visual: ComponentVisualState | undefined;
     for (const device of record.devices) {
+      const seen = device.visual?.();
+      if (seen !== undefined) visual = { ...visual, ...seen };
       if (device.describe === undefined) continue;
       const prefix = device.id === componentId ? '' : `${device.id.slice(componentId.length + 1)}.`;
       for (const [key, value] of Object.entries(device.describe())) state[`${prefix}${key}`] = value;
     }
-    return { state, digitalLevels };
+    return visual === undefined ? { state, digitalLevels } : { state, digitalLevels, visual };
   }
 
   /** Besleme durumu tanılamaları (DC çözümü işlendiğinde veya güç durumu değiştiğinde). */
