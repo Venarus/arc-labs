@@ -22,6 +22,7 @@
  */
 import type { LocalizedNote, SimulationBinding, SimulationModelBinding } from '../bindings/types.js';
 import type { ComponentDefinition, ElectricalParameter, ParameterValue } from '../shared/types.js';
+import { DEVICE_INPUTS, DEVICE_TABLES, pinKey, type DeviceRow } from './devices/index.js';
 
 /** What this module needs to know about a model of the simulation engine. */
 export interface FamilyModelInfo {
@@ -54,6 +55,11 @@ export interface FamilyDerivation {
    * LED), each with the colour of its light. Empty for a family without light.
    */
   lightEmitters: { material: string; colour: string }[];
+  /**
+   * Pins that are one node inside the part (the four drain pins of an SO-8 transistor, the ground
+   * pins of a module) where the package does not say so. Library pin IDs.
+   */
+  joinedPins: string[][];
 }
 
 /** A thing the rules got wrong about a part: a programming error, reported by the library tests. */
@@ -91,6 +97,8 @@ function datasheetNote(source: string, pinoutVerified: boolean, detail?: string)
 class Part {
   readonly definition: ComponentDefinition;
   readonly group: string;
+  /** Name of the part in its package: "ntc.dsc.6n136.dip-8" -> "6n136". */
+  readonly slug: string;
   /** Part number in upper case without spaces ("74HC00", "LM317T"); empty when the package gives none. */
   readonly number: string;
   /** English name in lower case, for the words the package uses ("schmitt", "open-drain"). */
@@ -102,6 +110,7 @@ class Part {
   constructor(definition: ComponentDefinition) {
     this.definition = definition;
     this.group = definition.classification?.group?.id ?? '';
+    this.slug = definition.id.split('.')[2] ?? '';
     this.number = (definition.variant.partNumber ?? '').toUpperCase().replace(/\s+/g, '');
     this.title = (definition.names.en ?? definition.names.tr).toLowerCase();
     this.pins = definition.pins.filter((pin) => !/^(NC|DNC)(_\d+)?$/i.test(pin.name)).map((pin) => ({ id: pin.id, name: pin.name }));
@@ -162,6 +171,8 @@ interface Draft {
    * package. `pinoutVerified` says whether the pin table of the document was compared.
    */
   datasheet?: { source: string; pinoutVerified: boolean };
+  /** Pins of the part that are one node inside the package (library pin IDs). */
+  joinedPins?: string[][];
 }
 
 type RuleResult = Draft | 'connectivity' | null;
@@ -1214,6 +1225,77 @@ function lightEmitters(part: Part): FamilyDerivation['lightEmitters'] {
   return [{ material, colour: LIGHT_COLOURS[material] as string }];
 }
 
+/* ------------------------------------------------------------------ devices of their own (tables) */
+
+const DEVICE_ROWS: readonly DeviceRow[] = Object.values(DEVICE_TABLES).flat();
+
+/** The row of the device tables that describes a part (see devices/types.ts), or undefined. */
+function deviceRow(slug: string): DeviceRow | undefined {
+  return DEVICE_ROWS.find((row) => row.match.test(slug));
+}
+
+/**
+ * The pins of a part on the pins of the model a table names. The name of a pin is its key; several
+ * pins of the part that lead to one model pin are one node inside the part ("GND_4", "GND_5").
+ */
+function matchDevicePins(part: Part, row: DeviceRow, model: FamilyModelInfo): { pinMap: Record<string, string>; joinedPins: string[][] } {
+  const modelPins = new Map<string, string>();
+  for (const pin of model.pins) for (const name of [pin.id, ...(pin.aliases ?? [])]) modelPins.set(name.toLowerCase(), pin.id);
+  const pinMap: Record<string, string> = {};
+  const joined = new Map<string, string[]>();
+  for (const pin of part.pins) {
+    const key = pinKey(pin.name);
+    if (row.skip?.includes(key)) continue;
+    const stem = key.replace(/_\d+$/, '');
+    const wanted = row.pins?.[key] ?? (modelPins.has(key) ? key : (row.pins?.[stem] ?? stem));
+    for (const name of typeof wanted === 'string' ? [wanted] : wanted) {
+      const modelPin = modelPins.get(name.toLowerCase());
+      if (modelPin === undefined) {
+        throw new FamilyRuleError(`${part.definition.id} (${row.family} -> ${row.model}): pin "${pin.name}" (key "${key}") matches no pin of the model; name it in "pins" or "skip". The model has: ${model.pins.map((candidate) => candidate.id).join(', ')}`);
+      }
+      const first = pinMap[modelPin];
+      if (first === undefined) pinMap[modelPin] = pin.id;
+      else if (first !== pin.id) joined.set(modelPin, [...(joined.get(modelPin) ?? [first]), pin.id]);
+    }
+  }
+  return { pinMap, joinedPins: [...joined.values()] };
+}
+
+/** Parts described one by one in the device tables. */
+const devices = (models: FamilyModelLookup): Rule => (part): RuleResult => {
+  const row = deviceRow(part.slug);
+  if (!row) return null;
+  const model = models(row.model);
+  if (!model) throw new FamilyRuleError(`${part.definition.id}: the simulation model "${row.model}" does not exist`);
+
+  const { pinMap, joinedPins } = matchDevicePins(part, row, model);
+  const parameters: Record<string, string> = {};
+  for (const [libraryParameter, modelParameter] of Object.entries(row.map ?? {})) if (part.has(libraryParameter)) parameters[libraryParameter] = modelParameter;
+  const environment: Record<string, string> = {};
+  const add: ElectricalParameter[] = [];
+  for (const [id, start] of Object.entries(row.inputs ?? {})) {
+    const input = DEVICE_INPUTS[id];
+    if (!input) throw new FamilyRuleError(`${part.definition.id}: the device tables know no input "${id}"`);
+    add.push(added(id, input.name, start, input));
+    if (input.environment !== undefined) environment[id] = input.environment;
+    else parameters[id] = input.model ?? id;
+  }
+  const limits = row.ratings ? ratings(part, row.ratings) : undefined;
+  return {
+    family: row.family,
+    modelId: row.model,
+    pinMap,
+    parameters,
+    fixed: { ...row.fixed, ...row.values?.((id) => part.value(id)) },
+    add,
+    joinedPins,
+    ...(Object.keys(environment).length > 0 ? { environment } : {}),
+    ...(limits ? { ratings: limits } : {}),
+    ...(row.detail !== undefined ? { detail: row.detail } : {}),
+    ...(row.light ? { light: true } : {}),
+  };
+};
+
 /* ------------------------------------------------------------------ the derivation */
 
 function validate(part: Part, draft: Draft, model: FamilyModelInfo): void {
@@ -1271,11 +1353,11 @@ function validate(part: Part, draft: Draft, model: FamilyModelInfo): void {
  */
 export function deriveExpansionSimulation(definition: ComponentDefinition, models: FamilyModelLookup): FamilyDerivation | null {
   const part = new Part(definition);
-  const rules: Rule[] = [passives, diodes, transistors, amplifiers, regulators, motorDrivers, logic(models), electromechanical];
+  const rules: Rule[] = [passives, diodes, transistors, amplifiers, regulators, motorDrivers, logic(models), electromechanical, devices(models)];
   for (const rule of rules) {
     const draft = rule(part);
     if (draft === null) continue;
-    if (draft === 'connectivity') return { family: 'connector', simulation: { kind: 'connectivity' }, partData: 'package', addedParameters: [], promotedParameters: [], lightEmitters: [] };
+    if (draft === 'connectivity') return { family: 'connector', simulation: { kind: 'connectivity' }, partData: 'package', addedParameters: [], promotedParameters: [], lightEmitters: [], joinedPins: [] };
     const model = models(draft.modelId);
     if (!model) throw new FamilyRuleError(`${definition.id}: the simulation model "${draft.modelId}" does not exist`);
     validate(part, draft, model);
@@ -1291,20 +1373,41 @@ export function deriveExpansionSimulation(definition: ComponentDefinition, model
       ...(draft.ratings ? { ratings: draft.ratings } : {}),
       note: draft.datasheet ? datasheetNote(draft.datasheet.source, draft.datasheet.pinoutVerified, draft.detail) : note(draft.detail),
     };
-    return { family: draft.family, simulation, partData: draft.datasheet ? 'datasheet' : 'package', addedParameters: draft.add ?? [], promotedParameters: draft.promote ?? [], lightEmitters: draft.light ? lightEmitters(part) : [] };
+    return {
+      family: draft.family,
+      simulation,
+      partData: draft.datasheet ? 'datasheet' : 'package',
+      addedParameters: draft.add ?? [],
+      promotedParameters: draft.promote ?? [],
+      lightEmitters: draft.light ? lightEmitters(part) : [],
+      joinedPins: draft.joinedPins ?? [],
+    };
   }
   return null;
 }
 
+/** Groups of pins that are one node, with further groups merged in: groups that share a pin are one. */
+function mergeConnections(groups: readonly (readonly string[])[]): string[][] {
+  const merged: Set<string>[] = [];
+  for (const group of groups) {
+    const touching = merged.filter((known) => group.some((pin) => known.has(pin)));
+    const union = new Set([...touching.flatMap((known) => [...known]), ...group]);
+    for (const known of touching) merged.splice(merged.indexOf(known), 1);
+    merged.push(union);
+  }
+  return merged.map((group) => [...group]);
+}
+
 /**
  * The definition as the family sees it: the parameters the family adds are appended, the values it
- * lets the user choose become configurable, and the material that gives the light of the part is
- * declared as a light emitter. The definition given is not changed.
+ * lets the user choose become configurable, the material that gives the light of the part is
+ * declared as a light emitter, and pins that are one node inside the part are declared connected.
+ * The definition given is not changed.
  */
 export function withFamilyParameters(definition: ComponentDefinition, derivation: FamilyDerivation): ComponentDefinition {
   const declared = new Set(definition.dynamicMaterials.map((dynamic) => dynamic.material));
   const emitters = derivation.lightEmitters.filter((emitter) => !declared.has(emitter.material));
-  if (derivation.addedParameters.length === 0 && derivation.promotedParameters.length === 0 && emitters.length === 0) return definition;
+  if (derivation.addedParameters.length === 0 && derivation.promotedParameters.length === 0 && emitters.length === 0 && derivation.joinedPins.length === 0) return definition;
   const promoted = new Set(derivation.promotedParameters);
   const parameters = definition.electrical.parameters.map((parameter) =>
     promoted.has(parameter.id) ? { ...parameter, kind: 'configurable' as const, editable: true } : parameter,
@@ -1313,5 +1416,6 @@ export function withFamilyParameters(definition: ComponentDefinition, derivation
     ...definition,
     electrical: { ...definition.electrical, parameters: [...parameters, ...derivation.addedParameters.map((parameter) => ({ ...parameter }))] },
     dynamicMaterials: [...definition.dynamicMaterials, ...emitters.map((emitter) => ({ material: emitter.material, role: 'light-emitter', parameter: null, colour: emitter.colour }))],
+    ...(derivation.joinedPins.length > 0 ? { internalConnections: mergeConnections([...definition.internalConnections, ...derivation.joinedPins]) } : {}),
   };
 }

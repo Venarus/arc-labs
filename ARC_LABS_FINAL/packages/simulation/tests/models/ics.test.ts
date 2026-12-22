@@ -1,5 +1,5 @@
 /**
- * Analog tümdevre modelleri: işlemsel yükselteçler, karşılaştırıcı, LM386 ve
+ * Analog tümdevre modelleri: işlemsel yükselteçler, karşılaştırıcı ve
  * NE555. Referanslar makro modelin kapalı biçimli çözümleridir (sonlu kazanç,
  * çıkış direnci, tek kutup, dönüş hızı) ve 555 için RC üstel denklemleridir.
  */
@@ -443,40 +443,6 @@ describe('Newton yakınsaması: doyan katlarda adım sınırlaması', () => {
         source: 'V_ç = (V_orta + A₀·V_sensör) / (1 + R_ç/(R₁+R₂) + A₀·β)',
       });
     }
-  });
-});
-
-describe('LM386 (deneysel davranışsal model)', () => {
-  it('çıkış V_s/2 düzeyindedir, kazanç 20; model deneysel olarak bildirilir', () => {
-    const project = new ProjectBuilder('lm386')
-      .add('VS', 'dc-voltage-source', { voltage: 9 })
-      .add('V1', 'voltage-source', { voltage: 0, acMagnitude: 1 })
-      .add('U1', 'lm386')
-      .add('RL', 'resistor', { resistance: 1000 })
-      .connect('vs', ['VS.pos', 'U1.vs'])
-      .connect('in', ['V1.pos', 'U1.in+'])
-      .connect('out', ['U1.out', 'RL.a'])
-      .ground(['VS.neg', 'V1.neg', 'U1.gnd', 'U1.in-', 'RL.b'])
-      .build();
-    const dc = solveDc(project);
-    expect(codes(dc.diagnostics)).toContain('MODEL_EXPERIMENTAL');
-    recordAccuracy(SUITE, 'LM386 (deneysel): durgun çıkış gerilimi', 4.5 / (1 + 1 / 1000), dc.v('out'), {
-      relative: 1e-6,
-      unit: 'V',
-      source: 'V_s/2 (1 Ω çıkış direnci, 1 kΩ yük)',
-    });
-    const ac = solveAc(project, {
-      sweep: 'linear',
-      startFrequency: 1000,
-      stopFrequency: 1000,
-      points: 1,
-      inputSourceComponentId: 'V1',
-      output: { pin: { componentId: 'U1', pinId: 'out' } },
-    });
-    recordAccuracy(SUITE, 'LM386 (deneysel): 1 kHz gerilim kazancı', 20, ac.transfer().magnitude[0] as number, {
-      relative: 2e-3,
-      source: 'Yapılandırılan kazanç (20); kutup 300 kHz',
-    });
   });
 });
 

@@ -16,11 +16,11 @@ kayıtlardır; elle yazılmış iddia içermez.
 
 ## Özet
 
-- Kayıtlı model: **223**
+- Kayıtlı model: **268**
 - Tam uygulanmış ve doğrulanmış: **23**
-- Basitleştirilmiş ve doğrulanmış: **183**
-- Deneysel: **1**
-- Uygulanmadı (yalnızca kayıt arayüzü): **16**
+- Basitleştirilmiş ve doğrulanmış: **232**
+- Deneysel: **0**
+- Uygulanmadı (yalnızca kayıt arayüzü): **13**
 
 PC 3 bileşen kütüphanesindeki 100 bileşen türünün TAMAMI simülasyona hazır DEĞİLDİR. Bir bileşen tanımı, `simulation.modelId`
 alanıyla (veya tanım kimliği / takma adıyla) aşağıdaki modellerden birine eşlenirse simüle edilir; aksi halde açıkça bildirilir.
@@ -82,7 +82,7 @@ alanıyla (veya tanım kimliği / takma adıyla) aşağıdaki modellerden birine
 | 74HC74 | `74hc74` | Basitleştirilmiş ve doğrulanmış | davranışsal |
 | 74HC595 | `74hc595` | Basitleştirilmiş ve doğrulanmış | davranışsal |
 | CD4017 | `cd4017` | Basitleştirilmiş ve doğrulanmış | davranışsal |
-| LM386 | `lm386` | Deneysel | davranışsal |
+| LM386 | `lm386` | Basitleştirilmiş ve doğrulanmış | davranışsal |
 | ULN2003A | `uln2003a` | Basitleştirilmiş ve doğrulanmış | fiziksel parametreli |
 
 ### Sensörler ve çıkış bileşenleri
@@ -138,7 +138,6 @@ Simülasyon, fiziksel bir devrenin güvenliğini garanti etmez.
 | `lm393` | maxSupplyVoltage = 36, minSupplyVoltage = 2 | Texas Instruments LM393 veri sayfası: mutlak en yüksek besleme 36 V, önerilen 2–30 V |
 | `comparator` | maxSupplyVoltage = 36, minSupplyVoltage = 2 | Genel karşılaştırıcı: LM393 hücresiyle aynı tipik değerler; sınırlar parçanın veri sayfasından verilmelidir |
 | `lm339` | maxSupplyVoltage = 36, minSupplyVoltage = 2 | Texas Instruments LM339 veri sayfası: mutlak en yüksek besleme 36 V, önerilen 2–30 V |
-| `lm386` | maxSupplyVoltage = 15, minSupplyVoltage = 4 | Texas Instruments LM386 veri sayfası (SNAS545): LM386N-1/-3 mutlak en yüksek besleme 15 V, çalışma 4–12 V |
 | `ne555` | maxSupplyVoltage = 16, minSupplyVoltage = 4.5 | Texas Instruments NE555 veri sayfası: önerilen çalışma beslemesi 4,5–16 V |
 | `ne556` | maxSupplyVoltage = 16, minSupplyVoltage = 4.5 | Texas Instruments NE555 veri sayfası: önerilen çalışma beslemesi 4,5–16 V |
 | `uln2003a` | maxVoltage = 50 | Texas Instruments ULN2003A veri sayfası: en yüksek toplayıcı–yayıcı gerilimi 50 V, kanal başına en yüksek toplayıcı akımı 500 mA |
@@ -186,6 +185,34 @@ Simülasyon, fiziksel bir devrenin güvenliğini garanti etmez.
 | `bjt-pnp` | PNP transistör | analog | Basitleştirilmiş ve doğrulanmış | fiziksel parametreli | ✓ | ✓ | ✓ | — | `tests/dc/nonlinear.test.ts`, `tests/spice/ngspice-reference.test.ts` |
 | `mosfet-n` | N kanal MOSFET | analog | Basitleştirilmiş ve doğrulanmış | fiziksel parametreli | ✓ | ✓ | ✓ | — | `tests/dc/nonlinear.test.ts`, `tests/spice/ngspice-reference.test.ts` |
 | `mosfet-p` | P kanal MOSFET | analog | Basitleştirilmiş ve doğrulanmış | fiziksel parametreli | ✓ | ✓ | ✓ | — | `tests/dc/nonlinear.test.ts`, `tests/spice/ngspice-reference.test.ts` |
+| `mosfet-dual` | İkili MOSFET | analog | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | — | `tests/models/discretes.test.ts` |
+| `bjt-dual` | İkili bipolar transistör | analog | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | — | `tests/models/discretes.test.ts` |
+| `trigger-diac` | Tetikleme diyağı (DIAC) | analog | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | — | `tests/models/discretes.test.ts` |
+| `esd-array` | ESD koruma dizisi (yönlendirme diyotlu) | analog | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | — | `tests/models/discretes.test.ts` |
+| `led-bicolor` | İki renkli LED (3 bacaklı) | analog | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | — | `tests/models/discretes.test.ts` |
+| `rgb-led-discrete` | RGB LED (6 bacaklı, bağımsız çipler) | analog | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | — | `tests/models/discretes.test.ts` |
+| `led-bar-10` | 10'lu LED çubuk gösterge | analog | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | — | `tests/models/discretes.test.ts` |
+| `led-matrix-8x8` | 8×8 LED matris | analog | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | — | `tests/models/discretes.test.ts` |
+| `seven-segment-4` | 4 haneli 7 segment gösterge (taramalı) | analog | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | — | `tests/models/discretes.test.ts` |
+| `keypad-matrix` | Tuş takımı (4×4 / 4×3 matris) | analog | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | — | `tests/models/discretes.test.ts` |
+| `joystick` | Analog joystick modülü | analog | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | — | `tests/models/discretes.test.ts` |
+| `encoder-module` | Döner kodlayıcı modülü (KY-040) | analog | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | — | `tests/models/discretes.test.ts` |
+| `touch-switch` | Dokunmatik anahtar modülü (TTP223) | mixed | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | ✓ | `tests/models/discretes.test.ts` |
+| `relay-module` | Röle modülü (optokuplörlü, 1–8 kanal) | analog | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | — | `tests/models/discretes.test.ts` |
+| `microphone` | Elektret mikrofon | analog | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | — | `tests/models/discretes.test.ts` |
+| `stepper-bipolar` | Adım motoru (çift kutuplu, 2 fazlı) | analog | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | — | `tests/models/discretes.test.ts` |
+| `transformer` | Transformatör | analog | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | — | `tests/models/discretes.test.ts` |
+| `common-mode-choke` | Ortak mod bobini | analog | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | — | `tests/models/discretes.test.ts` |
+| `optocoupler-base` | Optokuplör (fotodiyot + transistör, taban ucu dışarıda) | analog | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | — | `tests/models/opto.test.ts` |
+| `optocoupler-base-dual` | İkili optokuplör (fotodiyot + transistör) | analog | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | — | `tests/models/opto.test.ts` |
+| `optocoupler-multi` | Çok kanallı optokuplör (1–4 kanal) | analog | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | — | `tests/models/opto.test.ts` |
+| `optocoupler-ac` | AC girişli optokuplör (ters paralel iki LED) | analog | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | — | `tests/models/opto.test.ts` |
+| `opto-gate` | Lojik çıkışlı optokuplör (açık kollektör) | analog | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | — | `tests/models/opto.test.ts` |
+| `opto-gate-dual` | İkili lojik çıkışlı optokuplör | analog | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | — | `tests/models/opto.test.ts` |
+| `gate-driver-opto` | Yalıtımlı kapı sürücüsü (MOSFET/IGBT) | analog | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | — | `tests/models/opto.test.ts` |
+| `opto-triac` | Triyak çıkışlı optokuplör | analog | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | — | `tests/models/opto.test.ts` |
+| `solid-state-relay` | Katı hal rölesi (DC giriş, AC çıkış) | analog | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | — | `tests/models/opto.test.ts` |
+| `phototransistor` | Fototransistör | analog | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | — | `tests/models/opto.test.ts` |
 | `opamp` | İşlemsel yükselteç (genel) | analog | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | — | `tests/models/ics.test.ts`, `tests/ac/ac.test.ts` |
 | `lm741` | LM741 işlemsel yükselteç | analog | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | — | `tests/models/ics.test.ts` |
 | `lm358` | LM358 çift işlemsel yükselteç | analog | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | — | `tests/models/ics.test.ts` |
@@ -193,10 +220,30 @@ Simülasyon, fiziksel bir devrenin güvenliğini garanti etmez.
 | `lm393` | LM393 çift karşılaştırıcı | analog | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | — | `tests/models/ics.test.ts` |
 | `comparator` | Karşılaştırıcı (tek, açık toplayıcı) | analog | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | — | `tests/models/ics.test.ts`, `tests/models/families.test.ts` |
 | `lm339` | LM339 dörtlü karşılaştırıcı | analog | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | — | `tests/models/ics.test.ts`, `tests/models/families.test.ts` |
-| `lm386` | LM386 ses güç yükselteci | analog | Deneysel | davranışsal | ✓ | ✓ | ✓ | — | `tests/models/ics.test.ts` |
 | `ne555` | NE555 zamanlayıcı | mixed | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | — | `tests/models/ics.test.ts` |
 | `ne556` | NE556 çift zamanlayıcı | mixed | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | — | `tests/models/ics.test.ts`, `tests/models/families.test.ts` |
 | `instrumentation-amplifier` | Enstrümantasyon yükselteci (üç yükselteçli) | analog | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | — | `tests/models/families.test.ts` |
+| `shunt-reference` | Ayarlı şönt referans (TL431) | analog | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | — | `tests/models/analog-specials.test.ts` |
+| `hall-current-sensor` | Hall etkili akım sensörü (ACS712) | analog | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | — | `tests/models/analog-specials.test.ts` |
+| `current-shunt-amplifier` | Akım çıkışlı şönt yükselteci (INA169) | analog | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | — | `tests/models/analog-specials.test.ts` |
+| `analog-multiplier` | Analog çarpıcı (AD633) | analog | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | — | `tests/models/analog-specials.test.ts` |
+| `ota` | İşlemsel geçiş iletkenliği yükselteci (CA3080) | analog | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | — | `tests/models/analog-specials.test.ts` |
+| `ota-dual` | İkili OTA, doğrusallaştırma diyotlu ve tamponlu (LM13700) | analog | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | — | `tests/models/analog-specials.test.ts` |
+| `balanced-modulator` | Dengeli modülatör/demodülatör (MC1496) | analog | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | — | `tests/models/analog-specials.test.ts` |
+| `lm311` | Karşılaştırıcı, ayrık çıkış transistörlü (LM311) | analog | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | — | `tests/models/analog-specials.test.ts` |
+| `voltage-to-frequency` | Gerilim–frekans çevirici (LM331) | analog | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | — | `tests/models/analog-specials.test.ts` |
+| `led-bar-driver` | Nokta/çubuk LED sürücü (LM3914/15/16) | analog | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | — | `tests/models/analog-specials.test.ts` |
+| `tone-decoder` | Ton çözücü (LM567) | analog | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | — | `tests/models/analog-specials.test.ts` |
+| `icl8038` | Hassas dalga şekli üreteci (ICL8038) | analog | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | — | `tests/models/analog-specials.test.ts` |
+| `xr2206` | Monolitik işlev üreteci (XR2206) | analog | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | — | `tests/models/analog-specials.test.ts` |
+| `echo-processor` | Sayısal yankı yongası (PT2399) | analog | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | — | `tests/models/analog-specials.test.ts` |
+| `lm386` | LM386 ses güç yükselteci | analog | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | — | `tests/models/audio.test.ts` |
+| `power-opamp` | Güç işlemsel yükselteci (LM1875, TDA2030, TDA2050) | analog | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | — | `tests/models/audio.test.ts` |
+| `tda2003` | Araç radyosu ses yükselteci (TDA2003) | analog | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | — | `tests/models/audio.test.ts` |
+| `tba820m` | Küçük ses güç yükselteci (TBA820M) | analog | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | — | `tests/models/audio.test.ts` |
+| `tda2822m` | İki kanallı düşük gerilimli ses yükselteci (TDA2822M) | analog | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | — | `tests/models/audio.test.ts` |
+| `tda7294` | 100 W ses yükselteci, susturma ve bekleme girişli (TDA7294) | analog | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | — | `tests/models/audio.test.ts` |
+| `pam8403` | Süzgeçsiz D sınıfı stereo yükselteç (PAM8403) | analog | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | — | `tests/models/audio.test.ts` |
 | `photoresistor` | Fotodirenç (LDR) | analog | Basitleştirilmiş ve doğrulanmış | basitleştirilmiş eğitim modeli | ✓ | ✓ | ✓ | — | `tests/models/sensors.test.ts` |
 | `thermistor` | NTC termistör | analog | Basitleştirilmiş ve doğrulanmış | basitleştirilmiş eğitim modeli | ✓ | ✓ | ✓ | — | `tests/models/sensors.test.ts` |
 | `lm35` | LM35 sıcaklık sensörü | analog | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | — | `tests/models/sensors.test.ts` |
@@ -367,9 +414,6 @@ Simülasyon, fiziksel bir devrenin güvenliğini garanti etmez.
 | `raspberry-pi-pico-w` | Raspberry Pi Pico W | microcontroller | Uygulanmadı | — | — | — | — | — | — |
 | `oled-ssd1306` | OLED ekran (SSD1306) | none | Uygulanmadı | — | — | — | — | — | — |
 | `dht11` | DHT11/DHT22 | none | Uygulanmadı | — | — | — | — | — | — |
-| `phototransistor` | Fototransistör | none | Uygulanmadı | — | — | — | — | — | — |
-| `microphone` | Mikrofon | none | Uygulanmadı | — | — | — | — | — | — |
-| `transformer` | Transformatör | none | Uygulanmadı | — | — | — | — | — | — |
 | `neopixel` | Adreslenebilir LED (WS2812) | none | Uygulanmadı | — | — | — | — | — | — |
 | `rtc-ds3231` | Gerçek zaman saati | none | Uygulanmadı | — | — | — | — | — | — |
 | `eeprom-24c02` | I²C EEPROM | none | Uygulanmadı | — | — | — | — | — | — |
@@ -699,6 +743,259 @@ Doğrulama: Kesim/doğrusal/doyma bölgesi analitik çözümleri ve ngspice 45.2
 - Güç MOSFET ön ayarlarında RDS(on) büyük ölçüde sabit seri dirençle temsil edilir.
 - Ön ayar parametreleri veri sayfası tipik değerlerine uydurulmuş eğitim amaçlı yaklaşımlardır; üretici doğrulamalı model değildir.
 
+### `mosfet-dual` — İkili MOSFET
+
+Takma adlar: `dual-mosfet`
+
+Doğrulama: İletim direnci, gövde diyodu ve N/P kanal kutbu
+
+- Her kanal bağımsız bir seviye 1 MOSFET ve gövde diyodudur; iletim direnci anma değerini |V_GS| = 10 V'ta tutturur, düşük kapı gerilimlerinde yaklaşıktır.
+- Kapı kapasiteleri ve ısınma modellenmez: anahtarlama anlıktır.
+
+### `bjt-dual` — İkili bipolar transistör
+
+Takma adlar: `dual-transistor`
+
+Doğrulama: Kollektör akımı h_FE·I_B ve NPN/PNP kutbu
+
+- İki transistör birbirinden bağımsız Gummel–Poon (basitleştirilmiş) eklemleridir; eşleşme hatası ve ısıl bağ modellenmez.
+
+### `trigger-diac` — Tetikleme diyağı (DIAC)
+
+Takma adlar: `db3`, `db4`
+
+Doğrulama: Kırılma gerilimi, geri düşme ve tutma akımı (gevşemeli osilatör)
+
+- Simetrik iki durumlu anahtar: |V| kırılma gerilimini aşınca gerilim sabit bir miktar düşer, akım tutma akımının altına inince açılır. Asimetri ve sıcaklık etkisi modellenmez.
+
+### `esd-array` — ESD koruma dizisi (yönlendirme diyotlu)
+
+Takma adlar: `usblc6-2`, `srv05-4`, `tvs-array`
+
+Doğrulama: Pozitif ve negatif darbede kenetleme gerilimi
+
+- Her hat toprağa ve besleme rayına birer diyotla bağlıdır; ray bir zenerle kenetlenir. Hat kapasitesi (birkaç pF) ve darbe enerjisi sınırı modellenmez.
+
+### `led-bicolor` — İki renkli LED (3 bacaklı)
+
+Doğrulama: Her rengin akımı ve karışık renk
+
+- LED'ler anma noktası verilen eklemlerdir; parlaklık = I / I_anma (0–1), taramalı kullanımda son 15 ms'nin ortalamasıdır.
+
+### `rgb-led-discrete` — RGB LED (6 bacaklı, bağımsız çipler)
+
+Takma adlar: `led-5050`, `rgb-led-6pin`
+
+Doğrulama: Her çipin akımı ve bağımsızlığı
+
+- LED'ler anma noktası verilen eklemlerdir; parlaklık = I / I_anma (0–1), taramalı kullanımda son 15 ms'nin ortalamasıdır.
+
+### `led-bar-10` — 10'lu LED çubuk gösterge
+
+Takma adlar: `led-bargraph`, `dc-10ewa`
+
+Doğrulama: Segment akımları ve yanan segment sayısı
+
+- LED'ler anma noktası verilen eklemlerdir; parlaklık = I / I_anma (0–1), taramalı kullanımda son 15 ms'nin ortalamasıdır.
+
+### `led-matrix-8x8` — 8×8 LED matris
+
+Takma adlar: `1588bs`, `1088as`, `led-matrix`
+
+Doğrulama: Satır/sütun seçimi ve taramada ortalama parlaklık
+
+- LED'ler anma noktası verilen eklemlerdir; parlaklık = I / I_anma (0–1), taramalı kullanımda son 15 ms'nin ortalamasıdır.
+- Matris satır/sütun taramasıyla sürülmelidir; tarama frekansı düşükse gerçekte olduğu gibi titrer.
+
+### `seven-segment-4` — 4 haneli 7 segment gösterge (taramalı)
+
+Takma adlar: `3461as`, `3461bs`, `5461as`, `5461bs`, `seven-segment-4-digit`
+
+Doğrulama: Hane seçimi, segment akımları ve taramada gösterilen sayı
+
+- LED'ler anma noktası verilen eklemlerdir; parlaklık = I / I_anma (0–1), taramalı kullanımda son 15 ms'nin ortalamasıdır.
+- Bütün hanelerin segmentleri paraleldir: farklı rakamlar için haneler sırayla taranmalıdır.
+
+### `keypad-matrix` — Tuş takımı (4×4 / 4×3 matris)
+
+Takma adlar: `keypad`, `keypad-4x4`, `keypad-4x3`
+
+Doğrulama: Basılan tuşun yalnızca kendi satır ve sütununu birleştirmesi
+
+- Aynı anda tek tuş basılabilir; kontak sıçraması modellenmez.
+
+### `joystick` — Analog joystick modülü
+
+Takma adlar: `ky-023`, `analog-joystick`
+
+Doğrulama: Eksen gerilimi V_CC·(1 + konum)/2 ve buton
+
+- İki doğrusal potansiyometre ve toprağa kapanan bir butondur; SW ucunda çekme direnci yoktur (mikrodenetleyicide INPUT_PULLUP kullanılmalıdır).
+
+### `encoder-module` — Döner kodlayıcı modülü (KY-040)
+
+Takma adlar: `ky-040-module`
+
+Doğrulama: Bir çevrimde CLK/DT dizisi ve buton
+
+- A ve B kontakları çeyrek çevrim kaymış ideal anahtarlardır; kontak sıçraması modellenmez.
+- Modülün SW hattında çekme direnci yoktur (INPUT_PULLUP gerekir).
+
+### `touch-switch` — Dokunmatik anahtar modülü (TTP223)
+
+Takma adlar: `ttp223`
+
+Doğrulama: Doğrudan ve kilitli kipte çıkış seviyesi
+
+- Dokunma, kullanıcının verdiği açık/kapalı bir giriştir; kapasite ölçümü ve kendiliğinden kalibrasyon modellenmez.
+
+### `relay-module` — Röle modülü (optokuplörlü, 1–8 kanal)
+
+Takma adlar: `relay-module-1`, `relay-module-2`, `relay-module-4`, `relay-module-8`
+
+Doğrulama: Giriş akımı, çekme/bırakma süreleri ve kontak konumu
+
+- Giriş; 1 kΩ direnç, optokuplör LED'i ve gösterge LED'inin serisidir. Transistör ve serbest geçiş diyodu bobini JD-VCC'den sürer.
+- Kontaklar SPDT'dir; ark, sıçrama ve kontak akım sınırı modellenmez.
+
+### `microphone` — Elektret mikrofon
+
+Takma adlar: `electret-microphone`, `cma-4544pf-w`
+
+Doğrulama: Durgun akım ve ses genliği (dB SPL → A)
+
+- Ses, seçilen frekansta saf bir tondur: i = I₀ + S·p·√2·sin(2πft). Frekans tepkisi, gürültü ve yönlülük modellenmez.
+- JFET, V_DS yaklaşık 1 V'un altındayken akım kaynağı olmaktan çıkar.
+
+### `stepper-bipolar` — Adım motoru (çift kutuplu, 2 fazlı)
+
+Takma adlar: `nema17`, `nema23`, `17hs4401`
+
+Doğrulama: Tam adım dizisinde açı = adım × 1,8° ve bobin akımı V/R
+
+- İki faz bağımsız R–L sargısıdır; zıt EMK ve karşılıklı endüktans modellenmez.
+- Rotor, iki faz akımının vektörünün açısına en kısa yoldan ve hız sınırıyla döner: mikro adım çalışır, yük torku ve rezonans yoktur.
+
+### `transformer` — Transformatör
+
+Takma adlar: `mains-transformer`, `signal-transformer`
+
+Doğrulama: Boşta ve yükte gerilim oranı, orta uç simetrisi
+
+- Çekirdek doğrusaldır: doyma, histerezis ve demir kaybı modellenmez. DC'de sargılar yalnızca dirençtir.
+- Orta uç (ct) sekonderi iki eşit yarıya böler; bağlanmazsa sekonder tek sargıdır.
+
+### `common-mode-choke` — Ortak mod bobini
+
+Takma adlar: `cm-choke`
+
+Doğrulama: Fark mod akımında kaçak, ortak modda tam endüktans
+
+- Çekirdek doğrusaldır: doyma, histerezis ve demir kaybı modellenmez. DC'de sargılar yalnızca dirençtir.
+
+### `optocoupler-base` — Optokuplör (fotodiyot + transistör, taban ucu dışarıda)
+
+Takma adlar: `6n136`, `6n135`, `6n138`, `6n139`
+
+Doğrulama: Doğrusal bölgede I_C = CTR·I_F, doymada V_OL ve çıkışın gecikmesi
+
+- Çıkış transistörü, tabanına CTR/β ile orantılı fotoakım verilen NPN eklemidir: doğrusal bölgede I_C = CTR·I_F, yük sınırladığında doyar.
+- CTR sabittir (LED akımına ve sıcaklığa bağlı değişmez); tepki süresi tek bir zaman sabitidir.
+- Yalıtım kusursuzdur: giriş–çıkış kapasitesi ve yalıtım gerilimi sınırı modellenmez.
+
+### `optocoupler-base-dual` — İkili optokuplör (fotodiyot + transistör)
+
+Takma adlar: `hcpl-2531`, `hcpl-2530`
+
+Doğrulama: Her kanalda I_C = CTR·I_F ve kanalların bağımsızlığı
+
+- Çıkış transistörü, tabanına CTR/β ile orantılı fotoakım verilen NPN eklemidir: doğrusal bölgede I_C = CTR·I_F, yük sınırladığında doyar.
+- CTR sabittir (LED akımına ve sıcaklığa bağlı değişmez); tepki süresi tek bir zaman sabitidir.
+- Yalıtım kusursuzdur: giriş–çıkış kapasitesi ve yalıtım gerilimi sınırı modellenmez.
+
+### `optocoupler-multi` — Çok kanallı optokuplör (1–4 kanal)
+
+Takma adlar: `pc827`, `pc837`, `pc847`, `tlp521-2`, `tlp521-4`, `ltv-847`
+
+Doğrulama: Kanal başına I_C = CTR·I_F ve kanalların bağımsızlığı
+
+- Çıkış, tabanına CTR/β ile orantılı fotoakım verilen NPN transistördür: doğrusal bölgede I_C = CTR·I_F, yük sınırladığında doyar.
+- CTR sabittir; anahtarlama süreleri modellenmez.
+- Yalıtım kusursuzdur: giriş–çıkış kapasitesi ve yalıtım gerilimi sınırı modellenmez.
+- Anot ya da katodu bağlanmamış kanal kurulmaz.
+
+### `optocoupler-ac` — AC girişli optokuplör (ters paralel iki LED)
+
+Takma adlar: `h11aa1`, `pc814`
+
+Doğrulama: İki kutupta da I_C = CTR·|I_F|
+
+- Çıkış, tabanına CTR/β ile orantılı fotoakım verilen NPN transistördür: doğrusal bölgede I_C = CTR·I_F, yük sınırladığında doyar.
+- CTR sabittir; anahtarlama süreleri modellenmez.
+- Yalıtım kusursuzdur: giriş–çıkış kapasitesi ve yalıtım gerilimi sınırı modellenmez.
+
+### `opto-gate` — Lojik çıkışlı optokuplör (açık kollektör)
+
+Takma adlar: `6n137`, `h11l1`, `hcpl-2601`
+
+Doğrulama: LED eşik akımı, izin girişi, V_OL ve yayılma gecikmesi
+
+- Çıkış açık kollektördür: besleme gerilimine bir çekme direnci gerekir. LED akımı eşiği aşınca çıkış toprağa çekilir (6N137 gibi evirici).
+- Eşik akımı sabittir; çıkış geçişi doğrusal bir rampadır ve yükselme/düşme sürelerindeki asimetri modellenmez.
+- Yalıtım kusursuzdur: giriş–çıkış kapasitesi ve yalıtım gerilimi sınırı modellenmez.
+
+### `opto-gate-dual` — İkili lojik çıkışlı optokuplör
+
+Takma adlar: `hcpl-2630`, `hcpl-2631`
+
+Doğrulama: Kanal başına LED eşik akımı ve kanalların bağımsızlığı
+
+- Çıkış açık kollektördür: besleme gerilimine bir çekme direnci gerekir. LED akımı eşiği aşınca çıkış toprağa çekilir (6N137 gibi evirici).
+- Eşik akımı sabittir; çıkış geçişi doğrusal bir rampadır ve yükselme/düşme sürelerindeki asimetri modellenmez.
+- Yalıtım kusursuzdur: giriş–çıkış kapasitesi ve yalıtım gerilimi sınırı modellenmez.
+
+### `gate-driver-opto` — Yalıtımlı kapı sürücüsü (MOSFET/IGBT)
+
+Takma adlar: `tlp250`, `hcpl-3120`, `a3120`
+
+Doğrulama: LED ile çıkış seviyesi, düşük gerilim kilidi ve gecikme
+
+- Çıkış, iç dirençli ve akım sınırlı iki yönlü bir sürücüdür; yüksek seviye beslemeden sabit bir düşümle ayrılır. Tepe akımı süreyle azalmaz.
+- LED eşiği ve gecikme sabittir; ısınma modellenmez.
+- Yalıtım kusursuzdur: giriş–çıkış kapasitesi ve yalıtım gerilimi sınırı modellenmez.
+
+### `opto-triac` — Triyak çıkışlı optokuplör
+
+Takma adlar: `moc3021`, `moc3041`, `moc3061`, `moc3063`
+
+Doğrulama: Tetikleme akımı, sıfır geçiş koşulu ve akım sıfırında sönme
+
+- Ana uçlar arası, eşik gerilimi ve seri direnci olan çift yönlü anahtardır. LED sönünce akım tutma akımının altına inene kadar iletim sürer.
+- dv/dt ile kendiliğinden tetiklenme, kırılma gerilimi ve ısınma modellenmez.
+- Yalıtım kusursuzdur: giriş–çıkış kapasitesi ve yalıtım gerilimi sınırı modellenmez.
+
+### `solid-state-relay` — Katı hal rölesi (DC giriş, AC çıkış)
+
+Takma adlar: `ssr`, `ssr-25da`, `ssr-40da`
+
+Doğrulama: Giriş eşiği, sıfır geçişte açılma ve yük akımı
+
+- Ana uçlar arası, eşik gerilimi ve seri direnci olan çift yönlü anahtardır. LED sönünce akım tutma akımının altına inene kadar iletim sürer.
+- dv/dt ile kendiliğinden tetiklenme, kırılma gerilimi ve ısınma modellenmez.
+- Yalıtım kusursuzdur: giriş–çıkış kapasitesi ve yalıtım gerilimi sınırı modellenmez.
+- Giriş, akım sınırlı bir LED devresidir. DC yükte röle bir kez iletime geçtikten sonra akım kesilmeden açılmaz (gerçek triyaklı röle gibi).
+
+### `phototransistor` — Fototransistör
+
+Takma adlar: `pt334`, `bpw85`, `tept5600`
+
+Doğrulama: Etkin bölgede I_C = S·E ve yük direnciyle doyma
+
+Gerekli çevresel girişler: `illuminanceLux` (verilmezse `ENV_INPUT_MISSING`; değer uydurulmaz)
+
+- Kollektör akımı aydınlıkla doğrusaldır ve V_CE küçükken doyar: I_C = (S·E + I_karanlık)·tanh(V_CE/V_sat). Spektral duyarlılık, açı ve tepki süresi modellenmez.
+- Aydınlık şiddeti (lüks) çevresel giriştir. Ters gerilimde akım yok sayılır.
+
 ### `opamp` — İşlemsel yükselteç (genel)
 
 Takma adlar: `op-amp`, `opamp-generic`, `operational-amplifier`
@@ -773,16 +1070,6 @@ Doğrulama: Eşik karşılaştırma, açık toplayıcı seviye ve Schmitt tetikl
 - Modellenmeyenler: ortak mod giriş aralığı, giriş kutuplama akımı (parametre verilmezse), histerezis (yoktur), çıkış transistörü kırılması.
 - LM393 ön ayarı (tipik): açık toplayıcı çıkış (dış çekme direnci GEREKİR), doyma ≈ 250 mV @ 4 mA (60 Ω), yutak sınırı ≈ 16 mA, kazanç 200 V/mV. Yanıt süresi tek kutuplu iç düğümle yaklaşık olarak modellenir.
 
-### `lm386` — LM386 ses güç yükselteci
-
-Takma adlar: `lm386n`, `lm386n-1`, `lm386n-3`
-
-Doğrulama: Yalnızca işlevsel denetim: DC çıkış V_s/2 ve küçük sinyal kazancı (veri sayfası doğrulaması değil)
-
-- DENEYSEL davranışsal model: V_çıkış = V_s/2 + kazanç·(V₊ − V₋), tek kutup, raylara kıskaç. Veri sayfası eğrileriyle doğrulanmamıştır.
-- Kazanç (1, 8) ve BYPASS (7) bacakları elektriksel olarak modellenmez; kazanç "gain" parametresiyle verilir.
-- Bozulma, çıkış gücü sınırı, ısıl koruma ve durgun akım modellenmez.
-
 ### `ne555` — NE555 zamanlayıcı
 
 Takma adlar: `555`, `lm555`, `ne555p`, `ne555n`, `timer-555`
@@ -815,6 +1102,186 @@ Doğrulama: Kazanç bağıntısı G = G_fark·(1 + 2·R_f/R_G), ortak kip bastı
 - Tam simetrik iki kararlı devrelerde (ör. ofsetsiz Schmitt tetikleyici) DC çözümü kararsız orta noktayı bulabilir.
 - Üç özdeş işlemsel yükselteç ve ideal (tam eşlenmiş) dirençler: ortak kip bastırma oranı sonsuzdur. Giriş ortak kip aralığı, kazanca bağlı bant genişliği ve RG bacaklarındaki koruma devreleri üreticinin verdiği gibi modellenmez.
 - REF bacağı çıkışın başvuru düzeyidir ve bağlanmalıdır; bağlanmazsa çıkış tanımsızdır.
+
+### `shunt-reference` — Ayarlı şönt referans (TL431)
+
+Takma adlar: `tl431`, `tl432`
+
+Doğrulama: TI SLVS543: V_KA = V_ref(1 + R1/R2) + I_ref·R1, I_ref = 2 µA, dinamik iç direnç 0,2 Ω
+
+- Referansın sıcaklık kayması ve gürültüsü yoktur; dinamik iç direnç 0,2 Ω sabittir.
+- Kapasitif yükte kararsızlık (veri sayfasındaki kararlılık bölgeleri) benzetilmez.
+
+### `hall-current-sensor` — Hall etkili akım sensörü (ACS712)
+
+Takma adlar: `acs712`
+
+Doğrulama: Allegro ACS712 veri sayfası: V_IOUT = V_CC/2 + S·I_P, R_F(INT) = 1,7 kΩ, iletken direnci 1,2 mΩ
+
+- Çıkış gürültüsü, manyetik histerezis ve sıfır kayması benzetilmez.
+- Bant genişliği FILTER ucundaki dahili 1,7 kΩ ve kondansatörle belirlenir (boşta 80 kHz).
+
+### `current-shunt-amplifier` — Akım çıkışlı şönt yükselteci (INA169)
+
+Takma adlar: `ina169`, `ina139`
+
+Doğrulama: TI SBOS181: V_O = I_S·R_S·R_L·1000 µA/V; çıkış üst sınırı V+ − 0,7 V ve V_IN− − 0,6 V
+
+- Yalnızca VIN+ > VIN− yönündeki akım ölçülür.
+- Ortak mod hatası ve ofset gerilimi yoktur.
+
+### `analog-multiplier` — Analog çarpıcı (AD633)
+
+Takma adlar: `ad633`
+
+Doğrulama: Analog Devices AD633: W = (X1 − X2)(Y1 − Y2)/10 V + Z, giriş direnci 10 MΩ, çıkış 30 mA kısa devre
+
+- Doğrusallık hatası, ofset ve gürültü yoktur.
+- Çıkış raylara 2 V yaklaşana kadar doğrusaldır.
+
+### `ota` — İşlemsel geçiş iletkenliği yükselteci (CA3080)
+
+Takma adlar: `ca3080`
+
+Doğrulama: CA3080: g_m = I_ABC / 2V_T = 19,2·I_ABC (25 °C), en büyük çıkış akımı I_ABC
+
+- Giriş kutuplama akımı, ofset ve gürültü yoktur; eğim ortam sıcaklığından bağımsızdır (V_T = 25,85 mV).
+- Kutuplama girişi sabit gerilim düşümlü bir diyottur; akım dış dirençle sınırlanmalıdır.
+
+### `ota-dual` — İkili OTA, doğrusallaştırma diyotlu ve tamponlu (LM13700)
+
+Takma adlar: `lm13700`, `ne5517`
+
+Doğrulama: TI SNOSBW2: g_m = 19,2·I_ABC, kutuplama girişi iki diyot (≈1,3 V), Darlington tampon çıkışı
+
+- Giriş kutuplama akımı, ofset ve gürültü yoktur; eğim ortam sıcaklığından bağımsızdır (V_T = 25,85 mV).
+- Kutuplama girişi sabit gerilim düşümlü bir diyottur; akım dış dirençle sınırlanmalıdır.
+
+### `balanced-modulator` — Dengeli modülatör/demodülatör (MC1496)
+
+Takma adlar: `mc1496`, `lm1496`
+
+Doğrulama: ON Semiconductor MC1496 iç şeması (Gilbert hücresi); küçük işaret kazancı R_L/(R_E + 2r_e)
+
+- Transistörler eşleniktir; taşıyıcı sızıntısı yalnızca dış kutuplama dengesizliğinden doğar.
+- Transistör kapasiteleri (300 MHz bant genişliği) benzetilmez.
+
+### `lm311` — Karşılaştırıcı, ayrık çıkış transistörlü (LM311)
+
+Takma adlar: `lm211`, `lm111`
+
+Doğrulama: TI SLCS007: IN+ < IN− iken çıkış transistörü iletir, yanıt 200 ns, STROBE ucundan akım çekilince çıkış kesilir
+
+- Giriş ofseti ve kutuplama akımı yoktur; denge ucu ofset ayarı yapmaz.
+- Çıkış transistörünün akım sınırı benzetilmez.
+
+### `voltage-to-frequency` — Gerilim–frekans çevirici (LM331)
+
+Takma adlar: `lm331`
+
+Doğrulama: TI SNOSBI2: f = (V_IN/2,09)·(R_S/R_L)·1/(R_t·C_t), tek atım süresi 1,1·R_t·C_t, V_REF = 1,90 V
+
+- Karşılaştırıcı gecikmesi 200 ns sabittir; doğrusallık hatası benzetilmez.
+
+### `led-bar-driver` — Nokta/çubuk LED sürücü (LM3914/15/16)
+
+Takma adlar: `lm3914`, `lm3915`, `lm3916`
+
+Doğrulama: TI SNVS761/SNVS762: V_REF = 1,25 V, LED akımı = 10 × REF_OUT akımı, eşikler k/10 (LM3914) ve 3 dB (LM3915)
+
+- Karşılaştırıcı ofsetleri yoktur; komşu kademeler arası geçiş 2 mV genişliktedir.
+- Birden çok yonganın nokta kipinde zincirlenmesi (pin 9–11 bağlantısı) desteklenmez; çubuk kipinde zincir çalışır.
+
+### `tone-decoder` — Ton çözücü (LM567)
+
+Takma adlar: `lm567`, `ne567`
+
+Doğrulama: TI SNOSBQ4: f0 = 1/(1,1·R1·C1), en büyük bant genişliği %14, algılama eşiği ≈ 20 mV_rms
+
+- Kilitlenme aralığı döngünün kendisinden çıkar; veri sayfasındaki bant genişliği eğrisine yaklaşıktır.
+- Harmonik ve alt harmonik kilitlenmeleri yalnızca kare dalga çarpımıyla oluştuğu ölçüde görülür.
+
+### `icl8038` — Hassas dalga şekli üreteci (ICL8038)
+
+Doğrulama: Renesas FN2864: t1 = R_A·C/0,66, t2 = R_A·R_B·C/(0,66(2R_A − R_B)), eşikler 1/3–2/3 V_S, sinüs genliği 0,22·V_S(pp)
+
+- Sinüs biçimlendirici idealdir; SINE_ADJ uçları bozulmayı değiştirmez.
+- Kare dalga çıkışı açık kollektördür: dış yukarı çekme direnci gerekir.
+
+### `xr2206` — Monolitik işlev üreteci (XR2206)
+
+Doğrulama: Exar XR2206: f = 1/(R·C), MO genliği 60 mV/kΩ (sinüs) ve 160 mV/kΩ (üçgen), FSK girişi 1 V/2 V eşikli
+
+- Simetri uçları (SYMA1/2) dalga şeklini değiştirmez.
+- Sinüs biçimi WAVEA1–WAVEA2 arasına yaklaşık 1 kΩ altı bir direnç bağlanınca seçilir; bozulma ayarı benzetilmez.
+
+### `echo-processor` — Sayısal yankı yongası (PT2399)
+
+Takma adlar: `pt2399`
+
+Doğrulama: Princeton PT2399 gecikme tablosu: t_d ≈ 11,46·R6[kΩ] + 29,7 ms (R6 = 27,6 kΩ → 342 ms), REF = V_CC/2
+
+- Delta modülatörünün saat gürültüsü yerine 10 bitlik nicemleme uygulanır; CLK_O durağandır.
+- OP1/OP2 uçlarındaki dış kondansatörler yüktür, integratör zaman sabitini değiştirmez.
+
+### `lm386` — LM386 ses güç yükselteci
+
+Takma adlar: `lm386n`, `lm386n-1`, `lm386n-3`, `lm386m`
+
+Doğrulama: TI SNAS545 iç şeması: kazanç 30 kΩ/(150 Ω + 1,35 kΩ) = 20; 1–8 arası kondansatörle 200, seri 1,2 kΩ ile 39 (veri sayfası 50 diye anar)
+
+- Harmonik bozulma, gürültü, ısıl kapanma ve soğutucu hesabı benzetilmez.
+- Çıkış, belgelenen en büyük salınım ve akım sınırında kırpılır.
+- Kazanç, veri sayfasındaki iç ağdan (150 Ω, 1,35 kΩ, 15 kΩ) ve 1–8 bacakları arasındaki dış ağdan hesaplanır; giriş transistörlerinin iç direnci ihmal edilir.
+
+### `power-opamp` — Güç işlemsel yükselteci (LM1875, TDA2030, TDA2050)
+
+Takma adlar: `lm1875`, `tda2030`, `tda2050`
+
+Doğrulama: TI SNAS524 (LM1875), ST TDA2030/TDA2050: açık çevrim 90/80 dB, kapalı çevrim kazancı 1 + R1/R2
+
+- Harmonik bozulma, gürültü, ısıl kapanma ve soğutucu hesabı benzetilmez.
+- Çıkış, belgelenen en büyük salınım ve akım sınırında kırpılır.
+
+### `tda2003` — Araç radyosu ses yükselteci (TDA2003)
+
+Doğrulama: ST TDA2003: durgun çıkış V_S/2, giriş direnci 70 kΩ, kapalı çevrim kazancı (R1 + R2)/R2, 3,5 A tepe akımı
+
+- Harmonik bozulma, gürültü, ısıl kapanma ve soğutucu hesabı benzetilmez.
+- Çıkış, belgelenen en büyük salınım ve akım sınırında kırpılır.
+
+### `tba820m` — Küçük ses güç yükselteci (TBA820M)
+
+Doğrulama: ST TBA820M: kapalı çevrim kazancı 1 + 6 kΩ/R_f, giriş direnci 5 MΩ, durgun akım 4 mA
+
+- Harmonik bozulma, gürültü, ısıl kapanma ve soğutucu hesabı benzetilmez.
+- Çıkış, belgelenen en büyük salınım ve akım sınırında kırpılır.
+- BOOTSTRAP, FREQ_COMP ve RIPPLE_REJ uçları elektriksel olarak yüksek dirençlidir; bant genişliği sabittir.
+
+### `tda2822m` — İki kanallı düşük gerilimli ses yükselteci (TDA2822M)
+
+Doğrulama: ST TDA2822M: kapalı çevrim kazancı 39 dB, durgun çıkış ≈ V_CC/2, giriş direnci 100 kΩ, tepe akımı 1 A
+
+- Harmonik bozulma, gürültü, ısıl kapanma ve soğutucu hesabı benzetilmez.
+- Çıkış, belgelenen en büyük salınım ve akım sınırında kırpılır.
+
+### `tda7294` — 100 W ses yükselteci, susturma ve bekleme girişli (TDA7294)
+
+Doğrulama: ST TDA7294: açık çevrim 80 dB, V_STBY ve V_MUTE < 1,5 V kapalı / > 3,5 V açık, giriş direnci 100 kΩ, tepe akımı 10 A
+
+- Harmonik bozulma, gürültü, ısıl kapanma ve soğutucu hesabı benzetilmez.
+- Çıkış, belgelenen en büyük salınım ve akım sınırında kırpılır.
+- Susturma ve bekleme geçişleri 1,5 V eşikte, 1 ms içinde olur; ara (kısmi susturma) bölgesi benzetilmez.
+
+### `pam8403` — Süzgeçsiz D sınıfı stereo yükselteç (PAM8403)
+
+Takma adlar: `class-d-stereo`
+
+Doğrulama: Diodes Inc. PAM8403: kazanç 24 dB, köprü (BTL) çıkış, R_DS(on) 0,18 Ω, MUTE/SHDN alçakken susar
+
+- Harmonik bozulma, gürültü, ısıl kapanma ve soğutucu hesabı benzetilmez.
+- Çıkış, belgelenen en büyük salınım ve akım sınırında kırpılır.
+- Çıkış anahtarlama dalgası (260 kHz PWM) yerine ortalama değer benzetilir; elektromanyetik girişim ve anahtarlama kaybı yoktur.
 
 ### `photoresistor` — Fotodirenç (LDR)
 

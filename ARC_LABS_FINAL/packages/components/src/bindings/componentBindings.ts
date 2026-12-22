@@ -797,7 +797,6 @@ export const COMPONENT_BINDINGS: Readonly<Record<string, ComponentBinding>> = {
       kind: 'model',
       modelId: 'lm386',
       pinMap: { gain1: 'p1', 'in-': 'p2', 'in+': 'p3', gnd: 'p4', out: 'p5', vs: 'p6', bypass: 'p7', gain8: 'p8' },
-      note: { tr: 'Deneysel model: doğrulanmış sayılmaz.' },
     },
     schematic: {
       symbolId: 'lm386',

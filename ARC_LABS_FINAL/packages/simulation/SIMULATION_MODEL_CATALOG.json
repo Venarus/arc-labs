@@ -3,23 +3,22 @@
   "package": "@notreda/simulation",
   "generatedBy": "scripts/generate-catalog.ts",
   "summary": {
-    "total": 223,
+    "total": 268,
     "byCapability": {
       "validated-full": 23,
-      "validated-simplified": 183,
-      "experimental": 1,
-      "not-implemented": 16
+      "validated-simplified": 232,
+      "not-implemented": 13
     },
     "byDomain": {
       "connectivity": 6,
-      "analog": 92,
-      "mixed": 3,
+      "analog": 139,
+      "mixed": 4,
       "instrument": 4,
       "digital": 100,
       "microcontroller": 10,
-      "none": 8
+      "none": 5
     },
-    "simulationReady": 206
+    "simulationReady": 255
   },
   "models": [
     {
@@ -9673,6 +9672,3367 @@
       }
     },
     {
+      "modelId": "mosfet-dual",
+      "aliases": [
+        "dual-mosfet"
+      ],
+      "displayName": {
+        "tr": "İkili MOSFET",
+        "en": "Dual MOSFET"
+      },
+      "category": "semiconductor",
+      "domain": "analog",
+      "capability": "validated-simplified",
+      "capabilityLabel": "Basitleştirilmiş ve doğrulanmış",
+      "fidelity": "behavioral",
+      "analyses": {
+        "dc": true,
+        "ac": true,
+        "transient": true,
+        "digital": false
+      },
+      "pins": [
+        {
+          "id": "s1"
+        },
+        {
+          "id": "g1"
+        },
+        {
+          "id": "d1"
+        },
+        {
+          "id": "s2"
+        },
+        {
+          "id": "g2"
+        },
+        {
+          "id": "d2"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "channel1",
+          "type": "enum",
+          "values": [
+            "n",
+            "p"
+          ],
+          "default": "n",
+          "description": "1. transistörün kanal türü."
+        },
+        {
+          "name": "channel2",
+          "type": "enum",
+          "values": [
+            "n",
+            "p"
+          ],
+          "default": "n",
+          "description": "2. transistörün kanal türü."
+        },
+        {
+          "name": "onResistance1",
+          "type": "number",
+          "unit": "Ω",
+          "description": "1. transistörün |V_GS| = 10 V'taki iletim direnci.",
+          "default": 0.03,
+          "min": 0,
+          "exclusiveMin": true
+        },
+        {
+          "name": "onResistance2",
+          "type": "number",
+          "unit": "Ω",
+          "description": "2. transistörün |V_GS| = 10 V'taki iletim direnci.",
+          "default": 0.03,
+          "min": 0,
+          "exclusiveMin": true
+        },
+        {
+          "name": "thresholdVoltage",
+          "type": "number",
+          "unit": "V",
+          "description": "Eşik gerilimi (büyüklük).",
+          "default": 1.8,
+          "min": 0.1,
+          "max": 6
+        }
+      ],
+      "limitations": [
+        "Her kanal bağımsız bir seviye 1 MOSFET ve gövde diyodudur; iletim direnci anma değerini |V_GS| = 10 V'ta tutturur, düşük kapı gerilimlerinde yaklaşıktır.",
+        "Kapı kapasiteleri ve ısınma modellenmez: anahtarlama anlıktır."
+      ],
+      "validation": {
+        "reference": "İletim direnci, gövde diyodu ve N/P kanal kutbu",
+        "tests": [
+          "tests/models/discretes.test.ts"
+        ]
+      }
+    },
+    {
+      "modelId": "bjt-dual",
+      "aliases": [
+        "dual-transistor"
+      ],
+      "displayName": {
+        "tr": "İkili bipolar transistör",
+        "en": "Dual bipolar transistor"
+      },
+      "category": "semiconductor",
+      "domain": "analog",
+      "capability": "validated-simplified",
+      "capabilityLabel": "Basitleştirilmiş ve doğrulanmış",
+      "fidelity": "behavioral",
+      "analyses": {
+        "dc": true,
+        "ac": true,
+        "transient": true,
+        "digital": false
+      },
+      "pins": [
+        {
+          "id": "e1"
+        },
+        {
+          "id": "b1"
+        },
+        {
+          "id": "c1"
+        },
+        {
+          "id": "e2"
+        },
+        {
+          "id": "b2"
+        },
+        {
+          "id": "c2"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "polarity1",
+          "type": "enum",
+          "values": [
+            "npn",
+            "pnp"
+          ],
+          "default": "npn",
+          "description": "1. transistörün türü."
+        },
+        {
+          "name": "polarity2",
+          "type": "enum",
+          "values": [
+            "npn",
+            "pnp"
+          ],
+          "default": "npn",
+          "description": "2. transistörün türü."
+        },
+        {
+          "name": "bf",
+          "type": "number",
+          "unit": "",
+          "description": "Akım kazancı (h_FE).",
+          "default": 200,
+          "min": 1
+        }
+      ],
+      "limitations": [
+        "İki transistör birbirinden bağımsız Gummel–Poon (basitleştirilmiş) eklemleridir; eşleşme hatası ve ısıl bağ modellenmez."
+      ],
+      "validation": {
+        "reference": "Kollektör akımı h_FE·I_B ve NPN/PNP kutbu",
+        "tests": [
+          "tests/models/discretes.test.ts"
+        ]
+      }
+    },
+    {
+      "modelId": "trigger-diac",
+      "aliases": [
+        "db3",
+        "db4"
+      ],
+      "displayName": {
+        "tr": "Tetikleme diyağı (DIAC)",
+        "en": "Trigger diac"
+      },
+      "category": "semiconductor",
+      "domain": "analog",
+      "capability": "validated-simplified",
+      "capabilityLabel": "Basitleştirilmiş ve doğrulanmış",
+      "fidelity": "behavioral",
+      "analyses": {
+        "dc": true,
+        "ac": true,
+        "transient": true,
+        "digital": false
+      },
+      "pins": [
+        {
+          "id": "a1",
+          "aliases": [
+            "1"
+          ]
+        },
+        {
+          "id": "a2",
+          "aliases": [
+            "2"
+          ]
+        }
+      ],
+      "parameters": [
+        {
+          "name": "breakoverVoltage",
+          "type": "number",
+          "unit": "V",
+          "description": "İletime geçtiği gerilim (V_BO).",
+          "default": 32,
+          "min": 1
+        },
+        {
+          "name": "breakback",
+          "type": "number",
+          "unit": "V",
+          "description": "İletime geçince gerilimdeki düşüş.",
+          "default": 8,
+          "min": 0.5
+        },
+        {
+          "name": "holdingCurrent",
+          "type": "number",
+          "unit": "A",
+          "description": "İletimin sürmesi için en küçük akım.",
+          "default": 0.001,
+          "min": 0,
+          "exclusiveMin": true
+        },
+        {
+          "name": "onResistance",
+          "type": "number",
+          "unit": "Ω",
+          "description": "İletimdeki seri direnç.",
+          "default": 8,
+          "min": 0,
+          "exclusiveMin": true
+        }
+      ],
+      "limitations": [
+        "Simetrik iki durumlu anahtar: |V| kırılma gerilimini aşınca gerilim sabit bir miktar düşer, akım tutma akımının altına inince açılır. Asimetri ve sıcaklık etkisi modellenmez."
+      ],
+      "validation": {
+        "reference": "Kırılma gerilimi, geri düşme ve tutma akımı (gevşemeli osilatör)",
+        "tests": [
+          "tests/models/discretes.test.ts"
+        ]
+      }
+    },
+    {
+      "modelId": "esd-array",
+      "aliases": [
+        "usblc6-2",
+        "srv05-4",
+        "tvs-array"
+      ],
+      "displayName": {
+        "tr": "ESD koruma dizisi (yönlendirme diyotlu)",
+        "en": "ESD protection array (steering diodes)"
+      },
+      "category": "semiconductor",
+      "domain": "analog",
+      "capability": "validated-simplified",
+      "capabilityLabel": "Basitleştirilmiş ve doğrulanmış",
+      "fidelity": "behavioral",
+      "analyses": {
+        "dc": true,
+        "ac": true,
+        "transient": true,
+        "digital": false
+      },
+      "pins": [
+        {
+          "id": "io1",
+          "aliases": [
+            "i_o1"
+          ],
+          "optional": true
+        },
+        {
+          "id": "io2",
+          "aliases": [
+            "i_o2"
+          ],
+          "optional": true
+        },
+        {
+          "id": "io3",
+          "aliases": [
+            "i_o3"
+          ],
+          "optional": true
+        },
+        {
+          "id": "io4",
+          "aliases": [
+            "i_o4"
+          ],
+          "optional": true
+        },
+        {
+          "id": "gnd",
+          "aliases": [
+            "vn",
+            "a"
+          ],
+          "role": "ground"
+        },
+        {
+          "id": "vcc",
+          "aliases": [
+            "vbus",
+            "vref"
+          ],
+          "optional": true
+        }
+      ],
+      "parameters": [
+        {
+          "name": "clampVoltage",
+          "type": "number",
+          "unit": "V",
+          "description": "Besleme rayını kenetleyen zenerin gerilimi.",
+          "default": 6,
+          "min": 1
+        }
+      ],
+      "limitations": [
+        "Her hat toprağa ve besleme rayına birer diyotla bağlıdır; ray bir zenerle kenetlenir. Hat kapasitesi (birkaç pF) ve darbe enerjisi sınırı modellenmez."
+      ],
+      "validation": {
+        "reference": "Pozitif ve negatif darbede kenetleme gerilimi",
+        "tests": [
+          "tests/models/discretes.test.ts"
+        ]
+      }
+    },
+    {
+      "modelId": "led-bicolor",
+      "aliases": [],
+      "displayName": {
+        "tr": "İki renkli LED (3 bacaklı)",
+        "en": "Bicolour LED (3-lead)"
+      },
+      "category": "output",
+      "domain": "analog",
+      "capability": "validated-simplified",
+      "capabilityLabel": "Basitleştirilmiş ve doğrulanmış",
+      "fidelity": "behavioral",
+      "analyses": {
+        "dc": true,
+        "ac": true,
+        "transient": true,
+        "digital": false
+      },
+      "pins": [
+        {
+          "id": "red",
+          "aliases": [
+            "a_red",
+            "ar"
+          ]
+        },
+        {
+          "id": "common",
+          "aliases": [
+            "k",
+            "com",
+            "a"
+          ]
+        },
+        {
+          "id": "green",
+          "aliases": [
+            "a_green",
+            "ag"
+          ]
+        }
+      ],
+      "parameters": [
+        {
+          "name": "commonType",
+          "type": "enum",
+          "values": [
+            "cathode",
+            "anode"
+          ],
+          "default": "cathode",
+          "description": "Ortak uç türü."
+        },
+        {
+          "name": "redForwardVoltage",
+          "type": "number",
+          "unit": "V",
+          "description": "Kırmızı LED ileri gerilimi.",
+          "default": 2,
+          "min": 0.5,
+          "max": 6
+        },
+        {
+          "name": "greenForwardVoltage",
+          "type": "number",
+          "unit": "V",
+          "description": "Yeşil LED ileri gerilimi.",
+          "default": 2.2,
+          "min": 0.5,
+          "max": 6
+        },
+        {
+          "name": "forwardCurrent",
+          "type": "number",
+          "unit": "A",
+          "description": "LED anma akımı; normalize parlaklığın referansı.",
+          "default": 0.02,
+          "min": 0,
+          "exclusiveMin": true
+        }
+      ],
+      "limitations": [
+        "LED'ler anma noktası verilen eklemlerdir; parlaklık = I / I_anma (0–1), taramalı kullanımda son 15 ms'nin ortalamasıdır."
+      ],
+      "validation": {
+        "reference": "Her rengin akımı ve karışık renk",
+        "tests": [
+          "tests/models/discretes.test.ts"
+        ]
+      }
+    },
+    {
+      "modelId": "rgb-led-discrete",
+      "aliases": [
+        "led-5050",
+        "rgb-led-6pin"
+      ],
+      "displayName": {
+        "tr": "RGB LED (6 bacaklı, bağımsız çipler)",
+        "en": "RGB LED (6-pin, independent chips)"
+      },
+      "category": "output",
+      "domain": "analog",
+      "capability": "validated-simplified",
+      "capabilityLabel": "Basitleştirilmiş ve doğrulanmış",
+      "fidelity": "behavioral",
+      "analyses": {
+        "dc": true,
+        "ac": true,
+        "transient": true,
+        "digital": false
+      },
+      "pins": [
+        {
+          "id": "ar",
+          "aliases": [
+            "a_r"
+          ]
+        },
+        {
+          "id": "kr",
+          "aliases": [
+            "k_r"
+          ]
+        },
+        {
+          "id": "ag",
+          "aliases": [
+            "a_g"
+          ]
+        },
+        {
+          "id": "kg",
+          "aliases": [
+            "k_g"
+          ]
+        },
+        {
+          "id": "ab",
+          "aliases": [
+            "a_b"
+          ]
+        },
+        {
+          "id": "kb",
+          "aliases": [
+            "k_b"
+          ]
+        }
+      ],
+      "parameters": [
+        {
+          "name": "redForwardVoltage",
+          "type": "number",
+          "unit": "V",
+          "description": "Kırmızı LED ileri gerilimi.",
+          "default": 2,
+          "min": 0.5,
+          "max": 6
+        },
+        {
+          "name": "greenForwardVoltage",
+          "type": "number",
+          "unit": "V",
+          "description": "Yeşil LED ileri gerilimi.",
+          "default": 3.1,
+          "min": 0.5,
+          "max": 6
+        },
+        {
+          "name": "blueForwardVoltage",
+          "type": "number",
+          "unit": "V",
+          "description": "Mavi LED ileri gerilimi.",
+          "default": 3.2,
+          "min": 0.5,
+          "max": 6
+        },
+        {
+          "name": "forwardCurrent",
+          "type": "number",
+          "unit": "A",
+          "description": "LED anma akımı; normalize parlaklığın referansı.",
+          "default": 0.02,
+          "min": 0,
+          "exclusiveMin": true
+        }
+      ],
+      "limitations": [
+        "LED'ler anma noktası verilen eklemlerdir; parlaklık = I / I_anma (0–1), taramalı kullanımda son 15 ms'nin ortalamasıdır."
+      ],
+      "validation": {
+        "reference": "Her çipin akımı ve bağımsızlığı",
+        "tests": [
+          "tests/models/discretes.test.ts"
+        ]
+      }
+    },
+    {
+      "modelId": "led-bar-10",
+      "aliases": [
+        "led-bargraph",
+        "dc-10ewa"
+      ],
+      "displayName": {
+        "tr": "10'lu LED çubuk gösterge",
+        "en": "10-segment LED bar graph"
+      },
+      "category": "output",
+      "domain": "analog",
+      "capability": "validated-simplified",
+      "capabilityLabel": "Basitleştirilmiş ve doğrulanmış",
+      "fidelity": "behavioral",
+      "analyses": {
+        "dc": true,
+        "ac": true,
+        "transient": true,
+        "digital": false
+      },
+      "pins": [
+        {
+          "id": "a1",
+          "optional": true
+        },
+        {
+          "id": "a2",
+          "optional": true
+        },
+        {
+          "id": "a3",
+          "optional": true
+        },
+        {
+          "id": "a4",
+          "optional": true
+        },
+        {
+          "id": "a5",
+          "optional": true
+        },
+        {
+          "id": "a6",
+          "optional": true
+        },
+        {
+          "id": "a7",
+          "optional": true
+        },
+        {
+          "id": "a8",
+          "optional": true
+        },
+        {
+          "id": "a9",
+          "optional": true
+        },
+        {
+          "id": "a10",
+          "optional": true
+        },
+        {
+          "id": "k1",
+          "optional": true
+        },
+        {
+          "id": "k2",
+          "optional": true
+        },
+        {
+          "id": "k3",
+          "optional": true
+        },
+        {
+          "id": "k4",
+          "optional": true
+        },
+        {
+          "id": "k5",
+          "optional": true
+        },
+        {
+          "id": "k6",
+          "optional": true
+        },
+        {
+          "id": "k7",
+          "optional": true
+        },
+        {
+          "id": "k8",
+          "optional": true
+        },
+        {
+          "id": "k9",
+          "optional": true
+        },
+        {
+          "id": "k10",
+          "optional": true
+        }
+      ],
+      "parameters": [
+        {
+          "name": "forwardVoltage",
+          "type": "number",
+          "unit": "V",
+          "description": "LED'in anma akımındaki ileri gerilimi.",
+          "default": 2,
+          "min": 0.5,
+          "max": 6
+        },
+        {
+          "name": "forwardCurrent",
+          "type": "number",
+          "unit": "A",
+          "description": "LED anma akımı; normalize parlaklığın referansı.",
+          "default": 0.02,
+          "min": 0,
+          "exclusiveMin": true
+        }
+      ],
+      "limitations": [
+        "LED'ler anma noktası verilen eklemlerdir; parlaklık = I / I_anma (0–1), taramalı kullanımda son 15 ms'nin ortalamasıdır."
+      ],
+      "validation": {
+        "reference": "Segment akımları ve yanan segment sayısı",
+        "tests": [
+          "tests/models/discretes.test.ts"
+        ]
+      }
+    },
+    {
+      "modelId": "led-matrix-8x8",
+      "aliases": [
+        "1588bs",
+        "1088as",
+        "led-matrix"
+      ],
+      "displayName": {
+        "tr": "8×8 LED matris",
+        "en": "8×8 LED matrix"
+      },
+      "category": "output",
+      "domain": "analog",
+      "capability": "validated-simplified",
+      "capabilityLabel": "Basitleştirilmiş ve doğrulanmış",
+      "fidelity": "behavioral",
+      "analyses": {
+        "dc": true,
+        "ac": true,
+        "transient": true,
+        "digital": false
+      },
+      "pins": [
+        {
+          "id": "r1",
+          "aliases": [
+            "row1"
+          ]
+        },
+        {
+          "id": "r2",
+          "aliases": [
+            "row2"
+          ]
+        },
+        {
+          "id": "r3",
+          "aliases": [
+            "row3"
+          ]
+        },
+        {
+          "id": "r4",
+          "aliases": [
+            "row4"
+          ]
+        },
+        {
+          "id": "r5",
+          "aliases": [
+            "row5"
+          ]
+        },
+        {
+          "id": "r6",
+          "aliases": [
+            "row6"
+          ]
+        },
+        {
+          "id": "r7",
+          "aliases": [
+            "row7"
+          ]
+        },
+        {
+          "id": "r8",
+          "aliases": [
+            "row8"
+          ]
+        },
+        {
+          "id": "c1",
+          "aliases": [
+            "col1"
+          ]
+        },
+        {
+          "id": "c2",
+          "aliases": [
+            "col2"
+          ]
+        },
+        {
+          "id": "c3",
+          "aliases": [
+            "col3"
+          ]
+        },
+        {
+          "id": "c4",
+          "aliases": [
+            "col4"
+          ]
+        },
+        {
+          "id": "c5",
+          "aliases": [
+            "col5"
+          ]
+        },
+        {
+          "id": "c6",
+          "aliases": [
+            "col6"
+          ]
+        },
+        {
+          "id": "c7",
+          "aliases": [
+            "col7"
+          ]
+        },
+        {
+          "id": "c8",
+          "aliases": [
+            "col8"
+          ]
+        }
+      ],
+      "parameters": [
+        {
+          "name": "rowType",
+          "type": "enum",
+          "values": [
+            "anode",
+            "cathode"
+          ],
+          "default": "anode",
+          "description": "Satır uçları LED'lerin hangi ucuna bağlı."
+        },
+        {
+          "name": "forwardVoltage",
+          "type": "number",
+          "unit": "V",
+          "description": "LED'in anma akımındaki ileri gerilimi.",
+          "default": 2,
+          "min": 0.5,
+          "max": 6
+        },
+        {
+          "name": "forwardCurrent",
+          "type": "number",
+          "unit": "A",
+          "description": "LED anma akımı; normalize parlaklığın referansı.",
+          "default": 0.02,
+          "min": 0,
+          "exclusiveMin": true
+        }
+      ],
+      "limitations": [
+        "LED'ler anma noktası verilen eklemlerdir; parlaklık = I / I_anma (0–1), taramalı kullanımda son 15 ms'nin ortalamasıdır.",
+        "Matris satır/sütun taramasıyla sürülmelidir; tarama frekansı düşükse gerçekte olduğu gibi titrer."
+      ],
+      "validation": {
+        "reference": "Satır/sütun seçimi ve taramada ortalama parlaklık",
+        "tests": [
+          "tests/models/discretes.test.ts"
+        ]
+      }
+    },
+    {
+      "modelId": "seven-segment-4",
+      "aliases": [
+        "3461as",
+        "3461bs",
+        "5461as",
+        "5461bs",
+        "seven-segment-4-digit"
+      ],
+      "displayName": {
+        "tr": "4 haneli 7 segment gösterge (taramalı)",
+        "en": "4-digit 7-segment display (multiplexed)"
+      },
+      "category": "output",
+      "domain": "analog",
+      "capability": "validated-simplified",
+      "capabilityLabel": "Basitleştirilmiş ve doğrulanmış",
+      "fidelity": "behavioral",
+      "analyses": {
+        "dc": true,
+        "ac": true,
+        "transient": true,
+        "digital": false
+      },
+      "pins": [
+        {
+          "id": "a"
+        },
+        {
+          "id": "b"
+        },
+        {
+          "id": "c"
+        },
+        {
+          "id": "d"
+        },
+        {
+          "id": "e"
+        },
+        {
+          "id": "f"
+        },
+        {
+          "id": "g"
+        },
+        {
+          "id": "dp",
+          "optional": true
+        },
+        {
+          "id": "dig1",
+          "aliases": [
+            "d1"
+          ]
+        },
+        {
+          "id": "dig2",
+          "aliases": [
+            "d2"
+          ]
+        },
+        {
+          "id": "dig3",
+          "aliases": [
+            "d3"
+          ]
+        },
+        {
+          "id": "dig4",
+          "aliases": [
+            "d4"
+          ]
+        }
+      ],
+      "parameters": [
+        {
+          "name": "commonType",
+          "type": "enum",
+          "values": [
+            "cathode",
+            "anode"
+          ],
+          "default": "cathode",
+          "description": "Hane ortak uçlarının türü."
+        },
+        {
+          "name": "forwardVoltage",
+          "type": "number",
+          "unit": "V",
+          "description": "LED'in anma akımındaki ileri gerilimi.",
+          "default": 2,
+          "min": 0.5,
+          "max": 6
+        },
+        {
+          "name": "forwardCurrent",
+          "type": "number",
+          "unit": "A",
+          "description": "LED anma akımı; normalize parlaklığın referansı.",
+          "default": 0.02,
+          "min": 0,
+          "exclusiveMin": true
+        }
+      ],
+      "limitations": [
+        "LED'ler anma noktası verilen eklemlerdir; parlaklık = I / I_anma (0–1), taramalı kullanımda son 15 ms'nin ortalamasıdır.",
+        "Bütün hanelerin segmentleri paraleldir: farklı rakamlar için haneler sırayla taranmalıdır."
+      ],
+      "validation": {
+        "reference": "Hane seçimi, segment akımları ve taramada gösterilen sayı",
+        "tests": [
+          "tests/models/discretes.test.ts"
+        ]
+      }
+    },
+    {
+      "modelId": "keypad-matrix",
+      "aliases": [
+        "keypad",
+        "keypad-4x4",
+        "keypad-4x3"
+      ],
+      "displayName": {
+        "tr": "Tuş takımı (4×4 / 4×3 matris)",
+        "en": "Keypad (4×4 / 4×3 matrix)"
+      },
+      "category": "basic",
+      "domain": "analog",
+      "capability": "validated-simplified",
+      "capabilityLabel": "Basitleştirilmiş ve doğrulanmış",
+      "fidelity": "behavioral",
+      "analyses": {
+        "dc": true,
+        "ac": true,
+        "transient": true,
+        "digital": false
+      },
+      "pins": [
+        {
+          "id": "r1",
+          "aliases": [
+            "row1"
+          ]
+        },
+        {
+          "id": "r2",
+          "aliases": [
+            "row2"
+          ]
+        },
+        {
+          "id": "r3",
+          "aliases": [
+            "row3"
+          ]
+        },
+        {
+          "id": "r4",
+          "aliases": [
+            "row4"
+          ]
+        },
+        {
+          "id": "c1",
+          "aliases": [
+            "col1"
+          ]
+        },
+        {
+          "id": "c2",
+          "aliases": [
+            "col2"
+          ]
+        },
+        {
+          "id": "c3",
+          "aliases": [
+            "col3"
+          ]
+        },
+        {
+          "id": "c4",
+          "aliases": [
+            "col4"
+          ],
+          "optional": true
+        }
+      ],
+      "parameters": [
+        {
+          "name": "key",
+          "type": "enum",
+          "values": [
+            "none",
+            "1",
+            "2",
+            "3",
+            "A",
+            "4",
+            "5",
+            "6",
+            "B",
+            "7",
+            "8",
+            "9",
+            "C",
+            "*",
+            "0",
+            "#",
+            "D"
+          ],
+          "default": "none",
+          "description": "Basılı tutulan tuş (etkileşimli)."
+        },
+        {
+          "name": "onResistance",
+          "type": "number",
+          "unit": "Ω",
+          "description": "Basılı tuşun kontak direnci.",
+          "default": 10,
+          "min": 0,
+          "exclusiveMin": true
+        }
+      ],
+      "limitations": [
+        "Aynı anda tek tuş basılabilir; kontak sıçraması modellenmez."
+      ],
+      "validation": {
+        "reference": "Basılan tuşun yalnızca kendi satır ve sütununu birleştirmesi",
+        "tests": [
+          "tests/models/discretes.test.ts"
+        ]
+      }
+    },
+    {
+      "modelId": "joystick",
+      "aliases": [
+        "ky-023",
+        "analog-joystick"
+      ],
+      "displayName": {
+        "tr": "Analog joystick modülü",
+        "en": "Analog joystick module"
+      },
+      "category": "sensor",
+      "domain": "analog",
+      "capability": "validated-simplified",
+      "capabilityLabel": "Basitleştirilmiş ve doğrulanmış",
+      "fidelity": "behavioral",
+      "analyses": {
+        "dc": true,
+        "ac": true,
+        "transient": true,
+        "digital": false
+      },
+      "pins": [
+        {
+          "id": "gnd",
+          "role": "ground"
+        },
+        {
+          "id": "vcc",
+          "aliases": [
+            "p5v",
+            "5v"
+          ],
+          "role": "power"
+        },
+        {
+          "id": "x",
+          "aliases": [
+            "vrx"
+          ],
+          "optional": true
+        },
+        {
+          "id": "y",
+          "aliases": [
+            "vry"
+          ],
+          "optional": true
+        },
+        {
+          "id": "sw",
+          "optional": true
+        }
+      ],
+      "parameters": [
+        {
+          "name": "x",
+          "type": "number",
+          "unit": "",
+          "description": "Yatay konum (−1 … 1, etkileşimli).",
+          "default": 0,
+          "min": -1,
+          "max": 1
+        },
+        {
+          "name": "y",
+          "type": "number",
+          "unit": "",
+          "description": "Dikey konum (−1 … 1, etkileşimli).",
+          "default": 0,
+          "min": -1,
+          "max": 1
+        },
+        {
+          "name": "pressed",
+          "type": "boolean",
+          "description": "Kola basılı mı.",
+          "default": false
+        },
+        {
+          "name": "resistance",
+          "type": "number",
+          "unit": "Ω",
+          "description": "Eksen potansiyometrelerinin toplam direnci.",
+          "default": 10000,
+          "min": 100
+        }
+      ],
+      "limitations": [
+        "İki doğrusal potansiyometre ve toprağa kapanan bir butondur; SW ucunda çekme direnci yoktur (mikrodenetleyicide INPUT_PULLUP kullanılmalıdır)."
+      ],
+      "validation": {
+        "reference": "Eksen gerilimi V_CC·(1 + konum)/2 ve buton",
+        "tests": [
+          "tests/models/discretes.test.ts"
+        ]
+      }
+    },
+    {
+      "modelId": "encoder-module",
+      "aliases": [
+        "ky-040-module"
+      ],
+      "displayName": {
+        "tr": "Döner kodlayıcı modülü (KY-040)",
+        "en": "Rotary encoder module (KY-040)"
+      },
+      "category": "basic",
+      "domain": "analog",
+      "capability": "validated-simplified",
+      "capabilityLabel": "Basitleştirilmiş ve doğrulanmış",
+      "fidelity": "behavioral",
+      "analyses": {
+        "dc": true,
+        "ac": true,
+        "transient": true,
+        "digital": false
+      },
+      "pins": [
+        {
+          "id": "clk",
+          "aliases": [
+            "a"
+          ]
+        },
+        {
+          "id": "dt",
+          "aliases": [
+            "b"
+          ]
+        },
+        {
+          "id": "sw",
+          "optional": true
+        },
+        {
+          "id": "vcc",
+          "aliases": [
+            "p"
+          ],
+          "role": "power"
+        },
+        {
+          "id": "gnd",
+          "role": "ground"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "angle",
+          "type": "number",
+          "unit": "°",
+          "description": "Milin açısı (etkileşimli).",
+          "default": 0
+        },
+        {
+          "name": "pressed",
+          "type": "boolean",
+          "description": "Mile basılı mı.",
+          "default": false
+        },
+        {
+          "name": "pulsesPerRevolution",
+          "type": "number",
+          "unit": "",
+          "description": "Tur başına darbe sayısı.",
+          "default": 20,
+          "min": 1
+        },
+        {
+          "name": "pullUpResistance",
+          "type": "number",
+          "unit": "Ω",
+          "description": "CLK ve DT hatlarının çekme direnci.",
+          "default": 10000,
+          "min": 0,
+          "exclusiveMin": true
+        }
+      ],
+      "limitations": [
+        "A ve B kontakları çeyrek çevrim kaymış ideal anahtarlardır; kontak sıçraması modellenmez.",
+        "Modülün SW hattında çekme direnci yoktur (INPUT_PULLUP gerekir)."
+      ],
+      "validation": {
+        "reference": "Bir çevrimde CLK/DT dizisi ve buton",
+        "tests": [
+          "tests/models/discretes.test.ts"
+        ]
+      }
+    },
+    {
+      "modelId": "touch-switch",
+      "aliases": [
+        "ttp223"
+      ],
+      "displayName": {
+        "tr": "Dokunmatik anahtar modülü (TTP223)",
+        "en": "Touch switch module (TTP223)"
+      },
+      "category": "sensor",
+      "domain": "mixed",
+      "capability": "validated-simplified",
+      "capabilityLabel": "Basitleştirilmiş ve doğrulanmış",
+      "fidelity": "behavioral",
+      "analyses": {
+        "dc": true,
+        "ac": true,
+        "transient": true,
+        "digital": true
+      },
+      "pins": [
+        {
+          "id": "gnd",
+          "role": "ground"
+        },
+        {
+          "id": "out",
+          "aliases": [
+            "i_o",
+            "sig",
+            "q"
+          ],
+          "optional": true,
+          "digital": {
+            "direction": "output",
+            "drive": "push-pull"
+          }
+        },
+        {
+          "id": "vcc",
+          "role": "power"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "touched",
+          "type": "boolean",
+          "description": "Pede dokunuluyor mu (etkileşimli).",
+          "default": false
+        },
+        {
+          "name": "activeLow",
+          "type": "boolean",
+          "description": "A köprüsü: dokununca çıkış alçak.",
+          "default": false
+        },
+        {
+          "name": "toggleMode",
+          "type": "boolean",
+          "description": "B köprüsü: her dokunuşta çıkış durum değiştirir.",
+          "default": false
+        },
+        {
+          "name": "responseTime",
+          "type": "number",
+          "unit": "s",
+          "description": "Dokunuşun algılanma süresi.",
+          "default": 0.06,
+          "min": 0
+        },
+        {
+          "name": "nominalSupply",
+          "type": "number",
+          "unit": "V",
+          "description": "Anma besleme gerilimi.",
+          "default": 3.3,
+          "min": 0,
+          "exclusiveMin": true
+        },
+        {
+          "name": "minSupply",
+          "type": "number",
+          "unit": "V",
+          "description": "Çalışma için en düşük besleme gerilimi.",
+          "default": 2,
+          "min": 0
+        },
+        {
+          "name": "supplyCurrent",
+          "type": "number",
+          "unit": "A",
+          "description": "Anma geriliminde çekilen besleme akımı.",
+          "default": 0.000003,
+          "min": 0
+        },
+        {
+          "name": "vilRatio",
+          "type": "number",
+          "unit": "",
+          "description": "Giriş alçak eşiği / besleme gerilimi.",
+          "default": 0.3,
+          "min": 0,
+          "max": 1
+        },
+        {
+          "name": "vihRatio",
+          "type": "number",
+          "unit": "",
+          "description": "Giriş yüksek eşiği / besleme gerilimi.",
+          "default": 0.7,
+          "min": 0,
+          "max": 1
+        },
+        {
+          "name": "outputResistance",
+          "type": "number",
+          "unit": "Ω",
+          "description": "Çıkış sürücü direnci.",
+          "default": 50,
+          "min": 0,
+          "exclusiveMin": true
+        },
+        {
+          "name": "transitionTime",
+          "type": "number",
+          "unit": "s",
+          "description": "Çıkış yükselme/düşme süresi.",
+          "default": 1e-8,
+          "min": 0,
+          "exclusiveMin": true
+        },
+        {
+          "name": "propagationDelay",
+          "type": "number",
+          "unit": "s",
+          "description": "Girişten çıkışa gecikme.",
+          "default": 5e-8,
+          "min": 0
+        },
+        {
+          "name": "pullUpResistance",
+          "type": "number",
+          "unit": "Ω",
+          "description": "Dahili çekme dirençlerinin değeri.",
+          "default": 35000,
+          "min": 0,
+          "exclusiveMin": true
+        }
+      ],
+      "limitations": [
+        "Dokunma, kullanıcının verdiği açık/kapalı bir giriştir; kapasite ölçümü ve kendiliğinden kalibrasyon modellenmez."
+      ],
+      "validation": {
+        "reference": "Doğrudan ve kilitli kipte çıkış seviyesi",
+        "tests": [
+          "tests/models/discretes.test.ts"
+        ]
+      }
+    },
+    {
+      "modelId": "relay-module",
+      "aliases": [
+        "relay-module-1",
+        "relay-module-2",
+        "relay-module-4",
+        "relay-module-8"
+      ],
+      "displayName": {
+        "tr": "Röle modülü (optokuplörlü, 1–8 kanal)",
+        "en": "Relay module (opto-isolated, 1–8 channels)"
+      },
+      "category": "output",
+      "domain": "analog",
+      "capability": "validated-simplified",
+      "capabilityLabel": "Basitleştirilmiş ve doğrulanmış",
+      "fidelity": "behavioral",
+      "analyses": {
+        "dc": true,
+        "ac": true,
+        "transient": true,
+        "digital": false
+      },
+      "pins": [
+        {
+          "id": "vcc",
+          "role": "power"
+        },
+        {
+          "id": "gnd",
+          "role": "ground"
+        },
+        {
+          "id": "jdvcc",
+          "aliases": [
+            "jdnvcc",
+            "jd_vcc"
+          ],
+          "optional": true
+        },
+        {
+          "id": "in1",
+          "optional": true
+        },
+        {
+          "id": "in2",
+          "optional": true
+        },
+        {
+          "id": "in3",
+          "optional": true
+        },
+        {
+          "id": "in4",
+          "optional": true
+        },
+        {
+          "id": "in5",
+          "optional": true
+        },
+        {
+          "id": "in6",
+          "optional": true
+        },
+        {
+          "id": "in7",
+          "optional": true
+        },
+        {
+          "id": "in8",
+          "optional": true
+        },
+        {
+          "id": "com1",
+          "optional": true
+        },
+        {
+          "id": "com2",
+          "optional": true
+        },
+        {
+          "id": "com3",
+          "optional": true
+        },
+        {
+          "id": "com4",
+          "optional": true
+        },
+        {
+          "id": "com5",
+          "optional": true
+        },
+        {
+          "id": "com6",
+          "optional": true
+        },
+        {
+          "id": "com7",
+          "optional": true
+        },
+        {
+          "id": "com8",
+          "optional": true
+        },
+        {
+          "id": "no1",
+          "optional": true
+        },
+        {
+          "id": "no2",
+          "optional": true
+        },
+        {
+          "id": "no3",
+          "optional": true
+        },
+        {
+          "id": "no4",
+          "optional": true
+        },
+        {
+          "id": "no5",
+          "optional": true
+        },
+        {
+          "id": "no6",
+          "optional": true
+        },
+        {
+          "id": "no7",
+          "optional": true
+        },
+        {
+          "id": "no8",
+          "optional": true
+        },
+        {
+          "id": "nc1",
+          "optional": true
+        },
+        {
+          "id": "nc2",
+          "optional": true
+        },
+        {
+          "id": "nc3",
+          "optional": true
+        },
+        {
+          "id": "nc4",
+          "optional": true
+        },
+        {
+          "id": "nc5",
+          "optional": true
+        },
+        {
+          "id": "nc6",
+          "optional": true
+        },
+        {
+          "id": "nc7",
+          "optional": true
+        },
+        {
+          "id": "nc8",
+          "optional": true
+        }
+      ],
+      "parameters": [
+        {
+          "name": "trigger",
+          "type": "enum",
+          "values": [
+            "low",
+            "high"
+          ],
+          "default": "low",
+          "description": "Tetikleme seviyesi (çoğu kartta alçak)."
+        },
+        {
+          "name": "jumper",
+          "type": "boolean",
+          "description": "JD-VCC köprüsü takılı: röle bobinleri VCC'den beslenir.",
+          "default": true
+        },
+        {
+          "name": "coilResistance",
+          "type": "number",
+          "unit": "Ω",
+          "description": "Röle bobini direnci.",
+          "default": 70,
+          "min": 0,
+          "exclusiveMin": true
+        },
+        {
+          "name": "pickupVoltage",
+          "type": "number",
+          "unit": "V",
+          "description": "Bobinin çektiği gerilim.",
+          "default": 3.75,
+          "min": 0,
+          "exclusiveMin": true
+        },
+        {
+          "name": "dropoutVoltage",
+          "type": "number",
+          "unit": "V",
+          "description": "Bobinin bıraktığı gerilim.",
+          "default": 0.5,
+          "min": 0,
+          "exclusiveMin": true
+        },
+        {
+          "name": "operateTime",
+          "type": "number",
+          "unit": "s",
+          "description": "Çekme süresi.",
+          "default": 0.007,
+          "min": 0
+        },
+        {
+          "name": "releaseTime",
+          "type": "number",
+          "unit": "s",
+          "description": "Bırakma süresi.",
+          "default": 0.003,
+          "min": 0
+        }
+      ],
+      "limitations": [
+        "Giriş; 1 kΩ direnç, optokuplör LED'i ve gösterge LED'inin serisidir. Transistör ve serbest geçiş diyodu bobini JD-VCC'den sürer.",
+        "Kontaklar SPDT'dir; ark, sıçrama ve kontak akım sınırı modellenmez."
+      ],
+      "validation": {
+        "reference": "Giriş akımı, çekme/bırakma süreleri ve kontak konumu",
+        "tests": [
+          "tests/models/discretes.test.ts"
+        ]
+      }
+    },
+    {
+      "modelId": "microphone",
+      "aliases": [
+        "electret-microphone",
+        "cma-4544pf-w"
+      ],
+      "displayName": {
+        "tr": "Elektret mikrofon",
+        "en": "Electret microphone"
+      },
+      "category": "sensor",
+      "domain": "analog",
+      "capability": "validated-simplified",
+      "capabilityLabel": "Basitleştirilmiş ve doğrulanmış",
+      "fidelity": "behavioral",
+      "analyses": {
+        "dc": true,
+        "ac": true,
+        "transient": true,
+        "digital": false
+      },
+      "pins": [
+        {
+          "id": "out",
+          "aliases": [
+            "p",
+            "pos",
+            "1"
+          ]
+        },
+        {
+          "id": "gnd",
+          "aliases": [
+            "n",
+            "neg",
+            "2"
+          ]
+        }
+      ],
+      "parameters": [
+        {
+          "name": "soundLevel",
+          "type": "number",
+          "unit": "dB SPL",
+          "description": "Ses basıncı düzeyi (etkileşimli); 0 = sessizlik.",
+          "default": 74,
+          "min": 0,
+          "max": 130
+        },
+        {
+          "name": "frequency",
+          "type": "number",
+          "unit": "Hz",
+          "description": "Sesin frekansı (saf ton).",
+          "default": 1000,
+          "min": 20,
+          "max": 20000
+        },
+        {
+          "name": "biasCurrent",
+          "type": "number",
+          "unit": "A",
+          "description": "JFET'in durgun akımı.",
+          "default": 0.0003,
+          "min": 0,
+          "exclusiveMin": true
+        },
+        {
+          "name": "sensitivity",
+          "type": "number",
+          "unit": "A/Pa",
+          "description": "Ses basıncı başına etkin akım (2,2 kΩ yükte −44 dBV/Pa ≈ 2,9 µA/Pa).",
+          "default": 0.00000287,
+          "min": 0
+        }
+      ],
+      "limitations": [
+        "Ses, seçilen frekansta saf bir tondur: i = I₀ + S·p·√2·sin(2πft). Frekans tepkisi, gürültü ve yönlülük modellenmez.",
+        "JFET, V_DS yaklaşık 1 V'un altındayken akım kaynağı olmaktan çıkar."
+      ],
+      "validation": {
+        "reference": "Durgun akım ve ses genliği (dB SPL → A)",
+        "tests": [
+          "tests/models/discretes.test.ts"
+        ]
+      }
+    },
+    {
+      "modelId": "stepper-bipolar",
+      "aliases": [
+        "nema17",
+        "nema23",
+        "17hs4401"
+      ],
+      "displayName": {
+        "tr": "Adım motoru (çift kutuplu, 2 fazlı)",
+        "en": "Stepper motor (bipolar, 2-phase)"
+      },
+      "category": "output",
+      "domain": "analog",
+      "capability": "validated-simplified",
+      "capabilityLabel": "Basitleştirilmiş ve doğrulanmış",
+      "fidelity": "behavioral",
+      "analyses": {
+        "dc": true,
+        "ac": true,
+        "transient": true,
+        "digital": false
+      },
+      "pins": [
+        {
+          "id": "ap",
+          "aliases": [
+            "a1"
+          ]
+        },
+        {
+          "id": "an",
+          "aliases": [
+            "a2"
+          ]
+        },
+        {
+          "id": "bp",
+          "aliases": [
+            "b1"
+          ]
+        },
+        {
+          "id": "bn",
+          "aliases": [
+            "b2"
+          ]
+        }
+      ],
+      "parameters": [
+        {
+          "name": "coilResistance",
+          "type": "number",
+          "unit": "Ω",
+          "description": "Faz direnci.",
+          "default": 1.5,
+          "min": 0,
+          "exclusiveMin": true
+        },
+        {
+          "name": "coilInductance",
+          "type": "number",
+          "unit": "H",
+          "description": "Faz endüktansı.",
+          "default": 0.0028,
+          "min": 0,
+          "exclusiveMin": true
+        },
+        {
+          "name": "ratedCurrent",
+          "type": "number",
+          "unit": "A",
+          "description": "Faz anma akımı; rotor bunun onda birinden küçük akımda serbest kalır.",
+          "default": 1.7,
+          "min": 0,
+          "exclusiveMin": true
+        },
+        {
+          "name": "stepAngle",
+          "type": "number",
+          "unit": "°",
+          "description": "Tam adım açısı.",
+          "default": 1.8,
+          "min": 0.1,
+          "max": 90
+        },
+        {
+          "name": "maxStepRate",
+          "type": "number",
+          "unit": "1/s",
+          "description": "Rotorun izleyebildiği en yüksek hız (tam adım/s).",
+          "default": 3000,
+          "min": 0,
+          "exclusiveMin": true
+        }
+      ],
+      "limitations": [
+        "İki faz bağımsız R–L sargısıdır; zıt EMK ve karşılıklı endüktans modellenmez.",
+        "Rotor, iki faz akımının vektörünün açısına en kısa yoldan ve hız sınırıyla döner: mikro adım çalışır, yük torku ve rezonans yoktur."
+      ],
+      "validation": {
+        "reference": "Tam adım dizisinde açı = adım × 1,8° ve bobin akımı V/R",
+        "tests": [
+          "tests/models/discretes.test.ts"
+        ]
+      }
+    },
+    {
+      "modelId": "transformer",
+      "aliases": [
+        "mains-transformer",
+        "signal-transformer"
+      ],
+      "displayName": {
+        "tr": "Transformatör",
+        "en": "Transformer"
+      },
+      "category": "passive",
+      "domain": "analog",
+      "capability": "validated-simplified",
+      "capabilityLabel": "Basitleştirilmiş ve doğrulanmış",
+      "fidelity": "behavioral",
+      "analyses": {
+        "dc": true,
+        "ac": true,
+        "transient": true,
+        "digital": false
+      },
+      "pins": [
+        {
+          "id": "p1",
+          "aliases": [
+            "pri1"
+          ]
+        },
+        {
+          "id": "p2",
+          "aliases": [
+            "pri2"
+          ]
+        },
+        {
+          "id": "s1",
+          "aliases": [
+            "sec1"
+          ]
+        },
+        {
+          "id": "s2",
+          "aliases": [
+            "sec2"
+          ]
+        },
+        {
+          "id": "ct",
+          "aliases": [
+            "sct"
+          ],
+          "optional": true
+        }
+      ],
+      "parameters": [
+        {
+          "name": "turnsRatio",
+          "type": "number",
+          "unit": "",
+          "description": "Sarım oranı N_p / N_s (sekonderin tamamı).",
+          "default": 10,
+          "min": 0.001
+        },
+        {
+          "name": "primaryInductance",
+          "type": "number",
+          "unit": "H",
+          "description": "Primer endüktansı.",
+          "default": 10,
+          "min": 0,
+          "exclusiveMin": true
+        },
+        {
+          "name": "primaryResistance",
+          "type": "number",
+          "unit": "Ω",
+          "description": "Primer sargı direnci.",
+          "default": 20,
+          "min": 0
+        },
+        {
+          "name": "secondaryResistance",
+          "type": "number",
+          "unit": "Ω",
+          "description": "Sekonder sargı direnci.",
+          "default": 0.5,
+          "min": 0
+        },
+        {
+          "name": "coupling",
+          "type": "number",
+          "unit": "",
+          "description": "Bağlaşım katsayısı.",
+          "default": 0.999,
+          "min": 0,
+          "max": 1
+        }
+      ],
+      "limitations": [
+        "Çekirdek doğrusaldır: doyma, histerezis ve demir kaybı modellenmez. DC'de sargılar yalnızca dirençtir.",
+        "Orta uç (ct) sekonderi iki eşit yarıya böler; bağlanmazsa sekonder tek sargıdır."
+      ],
+      "validation": {
+        "reference": "Boşta ve yükte gerilim oranı, orta uç simetrisi",
+        "tests": [
+          "tests/models/discretes.test.ts"
+        ]
+      }
+    },
+    {
+      "modelId": "common-mode-choke",
+      "aliases": [
+        "cm-choke"
+      ],
+      "displayName": {
+        "tr": "Ortak mod bobini",
+        "en": "Common-mode choke"
+      },
+      "category": "passive",
+      "domain": "analog",
+      "capability": "validated-simplified",
+      "capabilityLabel": "Basitleştirilmiş ve doğrulanmış",
+      "fidelity": "behavioral",
+      "analyses": {
+        "dc": true,
+        "ac": true,
+        "transient": true,
+        "digital": false
+      },
+      "pins": [
+        {
+          "id": "l1in",
+          "aliases": [
+            "l1_in"
+          ]
+        },
+        {
+          "id": "l1out",
+          "aliases": [
+            "l1_out"
+          ]
+        },
+        {
+          "id": "l2in",
+          "aliases": [
+            "l2_in"
+          ]
+        },
+        {
+          "id": "l2out",
+          "aliases": [
+            "l2_out"
+          ]
+        }
+      ],
+      "parameters": [
+        {
+          "name": "inductance",
+          "type": "number",
+          "unit": "H",
+          "description": "Sargı başına endüktans.",
+          "default": 0.001,
+          "min": 0,
+          "exclusiveMin": true
+        },
+        {
+          "name": "resistance",
+          "type": "number",
+          "unit": "Ω",
+          "description": "Sargı başına direnç.",
+          "default": 0.1,
+          "min": 0
+        },
+        {
+          "name": "coupling",
+          "type": "number",
+          "unit": "",
+          "description": "Bağlaşım katsayısı.",
+          "default": 0.98,
+          "min": 0,
+          "max": 1
+        }
+      ],
+      "limitations": [
+        "Çekirdek doğrusaldır: doyma, histerezis ve demir kaybı modellenmez. DC'de sargılar yalnızca dirençtir."
+      ],
+      "validation": {
+        "reference": "Fark mod akımında kaçak, ortak modda tam endüktans",
+        "tests": [
+          "tests/models/discretes.test.ts"
+        ]
+      }
+    },
+    {
+      "modelId": "optocoupler-base",
+      "aliases": [
+        "6n136",
+        "6n135",
+        "6n138",
+        "6n139"
+      ],
+      "displayName": {
+        "tr": "Optokuplör (fotodiyot + transistör, taban ucu dışarıda)",
+        "en": "Optocoupler (photodiode-transistor, base lead)"
+      },
+      "category": "semiconductor",
+      "domain": "analog",
+      "capability": "validated-simplified",
+      "capabilityLabel": "Basitleştirilmiş ve doğrulanmış",
+      "fidelity": "behavioral",
+      "analyses": {
+        "dc": true,
+        "ac": true,
+        "transient": true,
+        "digital": false
+      },
+      "pins": [
+        {
+          "id": "a",
+          "aliases": [
+            "anode"
+          ]
+        },
+        {
+          "id": "k",
+          "aliases": [
+            "cathode"
+          ]
+        },
+        {
+          "id": "gnd",
+          "role": "ground"
+        },
+        {
+          "id": "out",
+          "aliases": [
+            "vo"
+          ]
+        },
+        {
+          "id": "base",
+          "aliases": [
+            "vb"
+          ],
+          "optional": true
+        },
+        {
+          "id": "vcc",
+          "role": "power"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "forwardVoltage",
+          "type": "number",
+          "unit": "V",
+          "description": "Giriş LED'inin anma akımındaki ileri gerilimi.",
+          "default": 1.45,
+          "min": 0.5,
+          "max": 5
+        },
+        {
+          "name": "forwardCurrent",
+          "type": "number",
+          "unit": "A",
+          "description": "İleri gerilimin verildiği LED akımı.",
+          "default": 0.016,
+          "min": 0,
+          "exclusiveMin": true
+        },
+        {
+          "name": "ctr",
+          "type": "number",
+          "unit": "%",
+          "description": "Akım aktarım oranı I_C / I_F.",
+          "default": 24,
+          "min": 0,
+          "exclusiveMin": true
+        },
+        {
+          "name": "responseTime",
+          "type": "number",
+          "unit": "s",
+          "description": "Tepki zaman sabiti.",
+          "default": 3e-7,
+          "min": 1e-9
+        },
+        {
+          "name": "bf",
+          "type": "number",
+          "unit": "",
+          "description": "Çıkış transistörünün akım kazancı.",
+          "default": 100,
+          "min": 1
+        }
+      ],
+      "limitations": [
+        "Çıkış transistörü, tabanına CTR/β ile orantılı fotoakım verilen NPN eklemidir: doğrusal bölgede I_C = CTR·I_F, yük sınırladığında doyar.",
+        "CTR sabittir (LED akımına ve sıcaklığa bağlı değişmez); tepki süresi tek bir zaman sabitidir.",
+        "Yalıtım kusursuzdur: giriş–çıkış kapasitesi ve yalıtım gerilimi sınırı modellenmez."
+      ],
+      "validation": {
+        "reference": "Doğrusal bölgede I_C = CTR·I_F, doymada V_OL ve çıkışın gecikmesi",
+        "tests": [
+          "tests/models/opto.test.ts"
+        ]
+      }
+    },
+    {
+      "modelId": "optocoupler-base-dual",
+      "aliases": [
+        "hcpl-2531",
+        "hcpl-2530"
+      ],
+      "displayName": {
+        "tr": "İkili optokuplör (fotodiyot + transistör)",
+        "en": "Dual optocoupler (photodiode-transistor)"
+      },
+      "category": "semiconductor",
+      "domain": "analog",
+      "capability": "validated-simplified",
+      "capabilityLabel": "Basitleştirilmiş ve doğrulanmış",
+      "fidelity": "behavioral",
+      "analyses": {
+        "dc": true,
+        "ac": true,
+        "transient": true,
+        "digital": false
+      },
+      "pins": [
+        {
+          "id": "a1",
+          "aliases": [
+            "anode1"
+          ]
+        },
+        {
+          "id": "k1",
+          "aliases": [
+            "cathode1"
+          ]
+        },
+        {
+          "id": "k2",
+          "aliases": [
+            "cathode2"
+          ]
+        },
+        {
+          "id": "a2",
+          "aliases": [
+            "anode2"
+          ]
+        },
+        {
+          "id": "gnd",
+          "role": "ground"
+        },
+        {
+          "id": "out2",
+          "aliases": [
+            "vo2"
+          ]
+        },
+        {
+          "id": "out1",
+          "aliases": [
+            "vo1"
+          ]
+        },
+        {
+          "id": "vcc",
+          "role": "power"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "forwardVoltage",
+          "type": "number",
+          "unit": "V",
+          "description": "Giriş LED'inin anma akımındaki ileri gerilimi.",
+          "default": 1.45,
+          "min": 0.5,
+          "max": 5
+        },
+        {
+          "name": "forwardCurrent",
+          "type": "number",
+          "unit": "A",
+          "description": "İleri gerilimin verildiği LED akımı.",
+          "default": 0.016,
+          "min": 0,
+          "exclusiveMin": true
+        },
+        {
+          "name": "ctr",
+          "type": "number",
+          "unit": "%",
+          "description": "Akım aktarım oranı I_C / I_F.",
+          "default": 24,
+          "min": 0,
+          "exclusiveMin": true
+        },
+        {
+          "name": "responseTime",
+          "type": "number",
+          "unit": "s",
+          "description": "Tepki zaman sabiti.",
+          "default": 3e-7,
+          "min": 1e-9
+        },
+        {
+          "name": "bf",
+          "type": "number",
+          "unit": "",
+          "description": "Çıkış transistörünün akım kazancı.",
+          "default": 100,
+          "min": 1
+        }
+      ],
+      "limitations": [
+        "Çıkış transistörü, tabanına CTR/β ile orantılı fotoakım verilen NPN eklemidir: doğrusal bölgede I_C = CTR·I_F, yük sınırladığında doyar.",
+        "CTR sabittir (LED akımına ve sıcaklığa bağlı değişmez); tepki süresi tek bir zaman sabitidir.",
+        "Yalıtım kusursuzdur: giriş–çıkış kapasitesi ve yalıtım gerilimi sınırı modellenmez."
+      ],
+      "validation": {
+        "reference": "Her kanalda I_C = CTR·I_F ve kanalların bağımsızlığı",
+        "tests": [
+          "tests/models/opto.test.ts"
+        ]
+      }
+    },
+    {
+      "modelId": "optocoupler-multi",
+      "aliases": [
+        "pc827",
+        "pc837",
+        "pc847",
+        "tlp521-2",
+        "tlp521-4",
+        "ltv-847"
+      ],
+      "displayName": {
+        "tr": "Çok kanallı optokuplör (1–4 kanal)",
+        "en": "Multi-channel optocoupler (1–4 channels)"
+      },
+      "category": "semiconductor",
+      "domain": "analog",
+      "capability": "validated-simplified",
+      "capabilityLabel": "Basitleştirilmiş ve doğrulanmış",
+      "fidelity": "behavioral",
+      "analyses": {
+        "dc": true,
+        "ac": true,
+        "transient": true,
+        "digital": false
+      },
+      "pins": [
+        {
+          "id": "a1",
+          "aliases": [
+            "anode1"
+          ],
+          "optional": true
+        },
+        {
+          "id": "a2",
+          "aliases": [
+            "anode2"
+          ],
+          "optional": true
+        },
+        {
+          "id": "a3",
+          "aliases": [
+            "anode3"
+          ],
+          "optional": true
+        },
+        {
+          "id": "a4",
+          "aliases": [
+            "anode4"
+          ],
+          "optional": true
+        },
+        {
+          "id": "k1",
+          "aliases": [
+            "cathode1"
+          ],
+          "optional": true
+        },
+        {
+          "id": "k2",
+          "aliases": [
+            "cathode2"
+          ],
+          "optional": true
+        },
+        {
+          "id": "k3",
+          "aliases": [
+            "cathode3"
+          ],
+          "optional": true
+        },
+        {
+          "id": "k4",
+          "aliases": [
+            "cathode4"
+          ],
+          "optional": true
+        },
+        {
+          "id": "e1",
+          "aliases": [
+            "emitter1"
+          ],
+          "optional": true
+        },
+        {
+          "id": "e2",
+          "aliases": [
+            "emitter2"
+          ],
+          "optional": true
+        },
+        {
+          "id": "e3",
+          "aliases": [
+            "emitter3"
+          ],
+          "optional": true
+        },
+        {
+          "id": "e4",
+          "aliases": [
+            "emitter4"
+          ],
+          "optional": true
+        },
+        {
+          "id": "c1",
+          "aliases": [
+            "collector1"
+          ],
+          "optional": true
+        },
+        {
+          "id": "c2",
+          "aliases": [
+            "collector2"
+          ],
+          "optional": true
+        },
+        {
+          "id": "c3",
+          "aliases": [
+            "collector3"
+          ],
+          "optional": true
+        },
+        {
+          "id": "c4",
+          "aliases": [
+            "collector4"
+          ],
+          "optional": true
+        }
+      ],
+      "parameters": [
+        {
+          "name": "forwardVoltage",
+          "type": "number",
+          "unit": "V",
+          "description": "Giriş LED'inin anma akımındaki ileri gerilimi.",
+          "default": 1.2,
+          "min": 0.5,
+          "max": 5
+        },
+        {
+          "name": "forwardCurrent",
+          "type": "number",
+          "unit": "A",
+          "description": "İleri gerilimin verildiği LED akımı.",
+          "default": 0.02,
+          "min": 0,
+          "exclusiveMin": true
+        },
+        {
+          "name": "ctr",
+          "type": "number",
+          "unit": "%",
+          "description": "Akım aktarım oranı I_C / I_F.",
+          "default": 100,
+          "min": 0,
+          "exclusiveMin": true
+        },
+        {
+          "name": "bf",
+          "type": "number",
+          "unit": "",
+          "description": "Çıkış transistörünün akım kazancı.",
+          "default": 200,
+          "min": 1
+        }
+      ],
+      "limitations": [
+        "Çıkış, tabanına CTR/β ile orantılı fotoakım verilen NPN transistördür: doğrusal bölgede I_C = CTR·I_F, yük sınırladığında doyar.",
+        "CTR sabittir; anahtarlama süreleri modellenmez.",
+        "Yalıtım kusursuzdur: giriş–çıkış kapasitesi ve yalıtım gerilimi sınırı modellenmez.",
+        "Anot ya da katodu bağlanmamış kanal kurulmaz."
+      ],
+      "validation": {
+        "reference": "Kanal başına I_C = CTR·I_F ve kanalların bağımsızlığı",
+        "tests": [
+          "tests/models/opto.test.ts"
+        ]
+      }
+    },
+    {
+      "modelId": "optocoupler-ac",
+      "aliases": [
+        "h11aa1",
+        "pc814"
+      ],
+      "displayName": {
+        "tr": "AC girişli optokuplör (ters paralel iki LED)",
+        "en": "AC-input optocoupler (antiparallel LEDs)"
+      },
+      "category": "semiconductor",
+      "domain": "analog",
+      "capability": "validated-simplified",
+      "capabilityLabel": "Basitleştirilmiş ve doğrulanmış",
+      "fidelity": "behavioral",
+      "analyses": {
+        "dc": true,
+        "ac": true,
+        "transient": true,
+        "digital": false
+      },
+      "pins": [
+        {
+          "id": "a1",
+          "aliases": [
+            "led_a_k",
+            "l1"
+          ]
+        },
+        {
+          "id": "a2",
+          "aliases": [
+            "led_k_a",
+            "l2"
+          ]
+        },
+        {
+          "id": "emitter",
+          "aliases": [
+            "e"
+          ]
+        },
+        {
+          "id": "collector",
+          "aliases": [
+            "c"
+          ]
+        },
+        {
+          "id": "base",
+          "aliases": [
+            "b"
+          ],
+          "optional": true
+        }
+      ],
+      "parameters": [
+        {
+          "name": "forwardVoltage",
+          "type": "number",
+          "unit": "V",
+          "description": "Giriş LED'inin anma akımındaki ileri gerilimi.",
+          "default": 1.2,
+          "min": 0.5,
+          "max": 5
+        },
+        {
+          "name": "forwardCurrent",
+          "type": "number",
+          "unit": "A",
+          "description": "İleri gerilimin verildiği LED akımı.",
+          "default": 0.02,
+          "min": 0,
+          "exclusiveMin": true
+        },
+        {
+          "name": "ctr",
+          "type": "number",
+          "unit": "%",
+          "description": "Akım aktarım oranı I_C / I_F.",
+          "default": 20,
+          "min": 0,
+          "exclusiveMin": true
+        },
+        {
+          "name": "bf",
+          "type": "number",
+          "unit": "",
+          "description": "Çıkış transistörünün akım kazancı.",
+          "default": 200,
+          "min": 1
+        }
+      ],
+      "limitations": [
+        "Çıkış, tabanına CTR/β ile orantılı fotoakım verilen NPN transistördür: doğrusal bölgede I_C = CTR·I_F, yük sınırladığında doyar.",
+        "CTR sabittir; anahtarlama süreleri modellenmez.",
+        "Yalıtım kusursuzdur: giriş–çıkış kapasitesi ve yalıtım gerilimi sınırı modellenmez."
+      ],
+      "validation": {
+        "reference": "İki kutupta da I_C = CTR·|I_F|",
+        "tests": [
+          "tests/models/opto.test.ts"
+        ]
+      }
+    },
+    {
+      "modelId": "opto-gate",
+      "aliases": [
+        "6n137",
+        "h11l1",
+        "hcpl-2601"
+      ],
+      "displayName": {
+        "tr": "Lojik çıkışlı optokuplör (açık kollektör)",
+        "en": "Logic-gate optocoupler (open collector)"
+      },
+      "category": "semiconductor",
+      "domain": "analog",
+      "capability": "validated-simplified",
+      "capabilityLabel": "Basitleştirilmiş ve doğrulanmış",
+      "fidelity": "behavioral",
+      "analyses": {
+        "dc": true,
+        "ac": true,
+        "transient": true,
+        "digital": false
+      },
+      "pins": [
+        {
+          "id": "a",
+          "aliases": [
+            "anode"
+          ]
+        },
+        {
+          "id": "k",
+          "aliases": [
+            "cathode"
+          ]
+        },
+        {
+          "id": "gnd",
+          "role": "ground"
+        },
+        {
+          "id": "out",
+          "aliases": [
+            "vo"
+          ]
+        },
+        {
+          "id": "en",
+          "aliases": [
+            "ve"
+          ],
+          "optional": true
+        },
+        {
+          "id": "vcc",
+          "role": "power"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "forwardVoltage",
+          "type": "number",
+          "unit": "V",
+          "description": "Giriş LED'inin anma akımındaki ileri gerilimi.",
+          "default": 1.4,
+          "min": 0.5,
+          "max": 5
+        },
+        {
+          "name": "forwardCurrent",
+          "type": "number",
+          "unit": "A",
+          "description": "İleri gerilimin verildiği LED akımı.",
+          "default": 0.01,
+          "min": 0,
+          "exclusiveMin": true
+        },
+        {
+          "name": "thresholdCurrent",
+          "type": "number",
+          "unit": "A",
+          "description": "Çıkışı iletime geçiren LED akımı.",
+          "default": 0.003,
+          "min": 0,
+          "exclusiveMin": true
+        },
+        {
+          "name": "releaseRatio",
+          "type": "number",
+          "unit": "",
+          "description": "Çıkışı bırakan akımın eşik akımına oranı (histerezis).",
+          "default": 0.9,
+          "min": 0.01,
+          "max": 1
+        },
+        {
+          "name": "minSupply",
+          "type": "number",
+          "unit": "V",
+          "description": "Çalışma için en düşük besleme gerilimi.",
+          "default": 4.3,
+          "min": 0
+        },
+        {
+          "name": "supplyCurrent",
+          "type": "number",
+          "unit": "A",
+          "description": "Besleme akımı (kılıf başına).",
+          "default": 0.007,
+          "min": 0
+        },
+        {
+          "name": "onResistance",
+          "type": "number",
+          "unit": "Ω",
+          "description": "Açık kollektör çıkışın iletim direnci.",
+          "default": 25,
+          "min": 0,
+          "exclusiveMin": true
+        },
+        {
+          "name": "propagationDelay",
+          "type": "number",
+          "unit": "s",
+          "description": "LED akımından çıkışa gecikme.",
+          "default": 5e-8,
+          "min": 0
+        }
+      ],
+      "limitations": [
+        "Çıkış açık kollektördür: besleme gerilimine bir çekme direnci gerekir. LED akımı eşiği aşınca çıkış toprağa çekilir (6N137 gibi evirici).",
+        "Eşik akımı sabittir; çıkış geçişi doğrusal bir rampadır ve yükselme/düşme sürelerindeki asimetri modellenmez.",
+        "Yalıtım kusursuzdur: giriş–çıkış kapasitesi ve yalıtım gerilimi sınırı modellenmez."
+      ],
+      "validation": {
+        "reference": "LED eşik akımı, izin girişi, V_OL ve yayılma gecikmesi",
+        "tests": [
+          "tests/models/opto.test.ts"
+        ]
+      }
+    },
+    {
+      "modelId": "opto-gate-dual",
+      "aliases": [
+        "hcpl-2630",
+        "hcpl-2631"
+      ],
+      "displayName": {
+        "tr": "İkili lojik çıkışlı optokuplör",
+        "en": "Dual logic-gate optocoupler"
+      },
+      "category": "semiconductor",
+      "domain": "analog",
+      "capability": "validated-simplified",
+      "capabilityLabel": "Basitleştirilmiş ve doğrulanmış",
+      "fidelity": "behavioral",
+      "analyses": {
+        "dc": true,
+        "ac": true,
+        "transient": true,
+        "digital": false
+      },
+      "pins": [
+        {
+          "id": "a1",
+          "aliases": [
+            "anode1"
+          ]
+        },
+        {
+          "id": "k1",
+          "aliases": [
+            "cathode1"
+          ]
+        },
+        {
+          "id": "k2",
+          "aliases": [
+            "cathode2"
+          ]
+        },
+        {
+          "id": "a2",
+          "aliases": [
+            "anode2"
+          ]
+        },
+        {
+          "id": "gnd",
+          "role": "ground"
+        },
+        {
+          "id": "out2",
+          "aliases": [
+            "vo2"
+          ]
+        },
+        {
+          "id": "out1",
+          "aliases": [
+            "vo1"
+          ]
+        },
+        {
+          "id": "vcc",
+          "role": "power"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "forwardVoltage",
+          "type": "number",
+          "unit": "V",
+          "description": "Giriş LED'inin anma akımındaki ileri gerilimi.",
+          "default": 1.4,
+          "min": 0.5,
+          "max": 5
+        },
+        {
+          "name": "forwardCurrent",
+          "type": "number",
+          "unit": "A",
+          "description": "İleri gerilimin verildiği LED akımı.",
+          "default": 0.01,
+          "min": 0,
+          "exclusiveMin": true
+        },
+        {
+          "name": "thresholdCurrent",
+          "type": "number",
+          "unit": "A",
+          "description": "Çıkışı iletime geçiren LED akımı.",
+          "default": 0.003,
+          "min": 0,
+          "exclusiveMin": true
+        },
+        {
+          "name": "releaseRatio",
+          "type": "number",
+          "unit": "",
+          "description": "Çıkışı bırakan akımın eşik akımına oranı (histerezis).",
+          "default": 0.9,
+          "min": 0.01,
+          "max": 1
+        },
+        {
+          "name": "minSupply",
+          "type": "number",
+          "unit": "V",
+          "description": "Çalışma için en düşük besleme gerilimi.",
+          "default": 4.3,
+          "min": 0
+        },
+        {
+          "name": "supplyCurrent",
+          "type": "number",
+          "unit": "A",
+          "description": "Besleme akımı (kılıf başına).",
+          "default": 0.007,
+          "min": 0
+        },
+        {
+          "name": "onResistance",
+          "type": "number",
+          "unit": "Ω",
+          "description": "Açık kollektör çıkışın iletim direnci.",
+          "default": 25,
+          "min": 0,
+          "exclusiveMin": true
+        },
+        {
+          "name": "propagationDelay",
+          "type": "number",
+          "unit": "s",
+          "description": "LED akımından çıkışa gecikme.",
+          "default": 5e-8,
+          "min": 0
+        }
+      ],
+      "limitations": [
+        "Çıkış açık kollektördür: besleme gerilimine bir çekme direnci gerekir. LED akımı eşiği aşınca çıkış toprağa çekilir (6N137 gibi evirici).",
+        "Eşik akımı sabittir; çıkış geçişi doğrusal bir rampadır ve yükselme/düşme sürelerindeki asimetri modellenmez.",
+        "Yalıtım kusursuzdur: giriş–çıkış kapasitesi ve yalıtım gerilimi sınırı modellenmez."
+      ],
+      "validation": {
+        "reference": "Kanal başına LED eşik akımı ve kanalların bağımsızlığı",
+        "tests": [
+          "tests/models/opto.test.ts"
+        ]
+      }
+    },
+    {
+      "modelId": "gate-driver-opto",
+      "aliases": [
+        "tlp250",
+        "hcpl-3120",
+        "a3120"
+      ],
+      "displayName": {
+        "tr": "Yalıtımlı kapı sürücüsü (MOSFET/IGBT)",
+        "en": "Isolated gate driver (MOSFET/IGBT)"
+      },
+      "category": "power",
+      "domain": "analog",
+      "capability": "validated-simplified",
+      "capabilityLabel": "Basitleştirilmiş ve doğrulanmış",
+      "fidelity": "behavioral",
+      "analyses": {
+        "dc": true,
+        "ac": true,
+        "transient": true,
+        "digital": false
+      },
+      "pins": [
+        {
+          "id": "a",
+          "aliases": [
+            "anode"
+          ]
+        },
+        {
+          "id": "k",
+          "aliases": [
+            "cathode"
+          ]
+        },
+        {
+          "id": "gnd",
+          "aliases": [
+            "vee"
+          ],
+          "role": "ground"
+        },
+        {
+          "id": "out",
+          "aliases": [
+            "vo_6",
+            "vo"
+          ]
+        },
+        {
+          "id": "out2",
+          "aliases": [
+            "vo_7"
+          ],
+          "optional": true
+        },
+        {
+          "id": "vcc",
+          "role": "power"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "forwardVoltage",
+          "type": "number",
+          "unit": "V",
+          "description": "Giriş LED'inin anma akımındaki ileri gerilimi.",
+          "default": 1.6,
+          "min": 0.5,
+          "max": 5
+        },
+        {
+          "name": "forwardCurrent",
+          "type": "number",
+          "unit": "A",
+          "description": "İleri gerilimin verildiği LED akımı.",
+          "default": 0.01,
+          "min": 0,
+          "exclusiveMin": true
+        },
+        {
+          "name": "thresholdCurrent",
+          "type": "number",
+          "unit": "A",
+          "description": "Çıkışı yükselten LED akımı.",
+          "default": 0.0023,
+          "min": 0,
+          "exclusiveMin": true
+        },
+        {
+          "name": "undervoltageOn",
+          "type": "number",
+          "unit": "V",
+          "description": "Düşük gerilim kilidinin açıldığı besleme gerilimi.",
+          "default": 12.3,
+          "min": 0
+        },
+        {
+          "name": "undervoltageOff",
+          "type": "number",
+          "unit": "V",
+          "description": "Düşük gerilim kilidinin devreye girdiği besleme gerilimi.",
+          "default": 10.7,
+          "min": 0
+        },
+        {
+          "name": "peakCurrent",
+          "type": "number",
+          "unit": "A",
+          "description": "Çıkışın tepe akımı.",
+          "default": 2,
+          "min": 0,
+          "exclusiveMin": true
+        },
+        {
+          "name": "outputDrop",
+          "type": "number",
+          "unit": "V",
+          "description": "Yüksek seviyede beslemeden gerilim düşümü.",
+          "default": 2,
+          "min": 0
+        },
+        {
+          "name": "outputResistance",
+          "type": "number",
+          "unit": "Ω",
+          "description": "Çıkış direnci.",
+          "default": 1.2,
+          "min": 0,
+          "exclusiveMin": true
+        },
+        {
+          "name": "supplyCurrent",
+          "type": "number",
+          "unit": "A",
+          "description": "Besleme akımı.",
+          "default": 0.005,
+          "min": 0
+        },
+        {
+          "name": "propagationDelay",
+          "type": "number",
+          "unit": "s",
+          "description": "LED akımından çıkışa gecikme.",
+          "default": 3e-7,
+          "min": 0
+        }
+      ],
+      "limitations": [
+        "Çıkış, iç dirençli ve akım sınırlı iki yönlü bir sürücüdür; yüksek seviye beslemeden sabit bir düşümle ayrılır. Tepe akımı süreyle azalmaz.",
+        "LED eşiği ve gecikme sabittir; ısınma modellenmez.",
+        "Yalıtım kusursuzdur: giriş–çıkış kapasitesi ve yalıtım gerilimi sınırı modellenmez."
+      ],
+      "validation": {
+        "reference": "LED ile çıkış seviyesi, düşük gerilim kilidi ve gecikme",
+        "tests": [
+          "tests/models/opto.test.ts"
+        ]
+      }
+    },
+    {
+      "modelId": "opto-triac",
+      "aliases": [
+        "moc3021",
+        "moc3041",
+        "moc3061",
+        "moc3063"
+      ],
+      "displayName": {
+        "tr": "Triyak çıkışlı optokuplör",
+        "en": "Triac-output optocoupler"
+      },
+      "category": "semiconductor",
+      "domain": "analog",
+      "capability": "validated-simplified",
+      "capabilityLabel": "Basitleştirilmiş ve doğrulanmış",
+      "fidelity": "behavioral",
+      "analyses": {
+        "dc": true,
+        "ac": true,
+        "transient": true,
+        "digital": false
+      },
+      "pins": [
+        {
+          "id": "a",
+          "aliases": [
+            "anode"
+          ]
+        },
+        {
+          "id": "k",
+          "aliases": [
+            "cathode"
+          ]
+        },
+        {
+          "id": "mt2",
+          "aliases": [
+            "mt_6",
+            "6"
+          ]
+        },
+        {
+          "id": "mt1",
+          "aliases": [
+            "mt_4",
+            "4"
+          ]
+        }
+      ],
+      "parameters": [
+        {
+          "name": "forwardVoltage",
+          "type": "number",
+          "unit": "V",
+          "description": "Giriş LED'inin anma akımındaki ileri gerilimi.",
+          "default": 1.25,
+          "min": 0.5,
+          "max": 5
+        },
+        {
+          "name": "forwardCurrent",
+          "type": "number",
+          "unit": "A",
+          "description": "İleri gerilimin verildiği LED akımı.",
+          "default": 0.01,
+          "min": 0,
+          "exclusiveMin": true
+        },
+        {
+          "name": "triggerCurrent",
+          "type": "number",
+          "unit": "A",
+          "description": "Tetikleme için gereken LED akımı (I_FT).",
+          "default": 0.015,
+          "min": 0,
+          "exclusiveMin": true
+        },
+        {
+          "name": "inhibitVoltage",
+          "type": "number",
+          "unit": "V",
+          "description": "Sıfır geçişli tiplerde iletime geçebildiği en yüksek ana uç gerilimi; 0 = rastgele fazlı tip.",
+          "default": 0,
+          "min": 0
+        },
+        {
+          "name": "holdingCurrent",
+          "type": "number",
+          "unit": "A",
+          "description": "Tutma akımı.",
+          "default": 0.0004,
+          "min": 0,
+          "exclusiveMin": true
+        },
+        {
+          "name": "onVoltage",
+          "type": "number",
+          "unit": "V",
+          "description": "İletim eşik gerilimi.",
+          "default": 1.4,
+          "min": 0
+        },
+        {
+          "name": "onResistance",
+          "type": "number",
+          "unit": "Ω",
+          "description": "İletim seri direnci.",
+          "default": 6,
+          "min": 0,
+          "exclusiveMin": true
+        }
+      ],
+      "limitations": [
+        "Ana uçlar arası, eşik gerilimi ve seri direnci olan çift yönlü anahtardır. LED sönünce akım tutma akımının altına inene kadar iletim sürer.",
+        "dv/dt ile kendiliğinden tetiklenme, kırılma gerilimi ve ısınma modellenmez.",
+        "Yalıtım kusursuzdur: giriş–çıkış kapasitesi ve yalıtım gerilimi sınırı modellenmez."
+      ],
+      "validation": {
+        "reference": "Tetikleme akımı, sıfır geçiş koşulu ve akım sıfırında sönme",
+        "tests": [
+          "tests/models/opto.test.ts"
+        ]
+      }
+    },
+    {
+      "modelId": "solid-state-relay",
+      "aliases": [
+        "ssr",
+        "ssr-25da",
+        "ssr-40da"
+      ],
+      "displayName": {
+        "tr": "Katı hal rölesi (DC giriş, AC çıkış)",
+        "en": "Solid-state relay (DC input, AC output)"
+      },
+      "category": "power",
+      "domain": "analog",
+      "capability": "validated-simplified",
+      "capabilityLabel": "Basitleştirilmiş ve doğrulanmış",
+      "fidelity": "behavioral",
+      "analyses": {
+        "dc": true,
+        "ac": true,
+        "transient": true,
+        "digital": false
+      },
+      "pins": [
+        {
+          "id": "inp",
+          "aliases": [
+            "p"
+          ]
+        },
+        {
+          "id": "inn",
+          "aliases": [
+            "n"
+          ]
+        },
+        {
+          "id": "ac1"
+        },
+        {
+          "id": "ac2"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "turnOnVoltage",
+          "type": "number",
+          "unit": "V",
+          "description": "Çıkışı kapatan (iletime geçiren) giriş gerilimi.",
+          "default": 3,
+          "min": 0.5
+        },
+        {
+          "name": "inputCurrent",
+          "type": "number",
+          "unit": "A",
+          "description": "Girişin en yüksek akımı (iç akım sınırı).",
+          "default": 0.01,
+          "min": 0,
+          "exclusiveMin": true
+        },
+        {
+          "name": "inhibitVoltage",
+          "type": "number",
+          "unit": "V",
+          "description": "Sıfır geçişte iletime geçebildiği en yüksek çıkış gerilimi; 0 = rastgele fazlı tip.",
+          "default": 20,
+          "min": 0
+        },
+        {
+          "name": "holdingCurrent",
+          "type": "number",
+          "unit": "A",
+          "description": "Tutma akımı.",
+          "default": 0.05,
+          "min": 0,
+          "exclusiveMin": true
+        },
+        {
+          "name": "onVoltage",
+          "type": "number",
+          "unit": "V",
+          "description": "İletim eşik gerilimi.",
+          "default": 1,
+          "min": 0
+        },
+        {
+          "name": "onResistance",
+          "type": "number",
+          "unit": "Ω",
+          "description": "İletim seri direnci.",
+          "default": 0.02,
+          "min": 0,
+          "exclusiveMin": true
+        },
+        {
+          "name": "snubberResistance",
+          "type": "number",
+          "unit": "Ω",
+          "description": "Çıkışa paralel söndürme direnci.",
+          "default": 100,
+          "min": 0,
+          "exclusiveMin": true
+        },
+        {
+          "name": "snubberCapacitance",
+          "type": "number",
+          "unit": "F",
+          "description": "Çıkışa paralel söndürme kapasitesi (0: yok).",
+          "default": 2.2e-8,
+          "min": 0
+        }
+      ],
+      "limitations": [
+        "Ana uçlar arası, eşik gerilimi ve seri direnci olan çift yönlü anahtardır. LED sönünce akım tutma akımının altına inene kadar iletim sürer.",
+        "dv/dt ile kendiliğinden tetiklenme, kırılma gerilimi ve ısınma modellenmez.",
+        "Yalıtım kusursuzdur: giriş–çıkış kapasitesi ve yalıtım gerilimi sınırı modellenmez.",
+        "Giriş, akım sınırlı bir LED devresidir. DC yükte röle bir kez iletime geçtikten sonra akım kesilmeden açılmaz (gerçek triyaklı röle gibi)."
+      ],
+      "validation": {
+        "reference": "Giriş eşiği, sıfır geçişte açılma ve yük akımı",
+        "tests": [
+          "tests/models/opto.test.ts"
+        ]
+      }
+    },
+    {
+      "modelId": "phototransistor",
+      "aliases": [
+        "pt334",
+        "bpw85",
+        "tept5600"
+      ],
+      "displayName": {
+        "tr": "Fototransistör",
+        "en": "Phototransistor"
+      },
+      "category": "sensor",
+      "domain": "analog",
+      "capability": "validated-simplified",
+      "capabilityLabel": "Basitleştirilmiş ve doğrulanmış",
+      "fidelity": "behavioral",
+      "analyses": {
+        "dc": true,
+        "ac": true,
+        "transient": true,
+        "digital": false
+      },
+      "pins": [
+        {
+          "id": "collector",
+          "aliases": [
+            "c"
+          ]
+        },
+        {
+          "id": "emitter",
+          "aliases": [
+            "e"
+          ]
+        }
+      ],
+      "parameters": [
+        {
+          "name": "sensitivity",
+          "type": "number",
+          "unit": "A/lx",
+          "description": "Lüks başına kollektör akımı.",
+          "default": 0.0000025,
+          "min": 0
+        },
+        {
+          "name": "darkCurrent",
+          "type": "number",
+          "unit": "A",
+          "description": "Karanlık akımı.",
+          "default": 1e-8,
+          "min": 0
+        },
+        {
+          "name": "saturationVoltage",
+          "type": "number",
+          "unit": "V",
+          "description": "Doyma bölgesinin genişliği.",
+          "default": 0.15,
+          "min": 0.01
+        }
+      ],
+      "limitations": [
+        "Kollektör akımı aydınlıkla doğrusaldır ve V_CE küçükken doyar: I_C = (S·E + I_karanlık)·tanh(V_CE/V_sat). Spektral duyarlılık, açı ve tepki süresi modellenmez.",
+        "Aydınlık şiddeti (lüks) çevresel giriştir. Ters gerilimde akım yok sayılır."
+      ],
+      "validation": {
+        "reference": "Etkin bölgede I_C = S·E ve yük direnciyle doyma",
+        "tests": [
+          "tests/models/opto.test.ts"
+        ]
+      },
+      "environmentInputs": [
+        "illuminanceLux"
+      ]
+    },
+    {
       "modelId": "opamp",
       "aliases": [
         "op-amp",
@@ -11093,155 +14453,6 @@
       }
     },
     {
-      "modelId": "lm386",
-      "aliases": [
-        "lm386n",
-        "lm386n-1",
-        "lm386n-3"
-      ],
-      "displayName": {
-        "tr": "LM386 ses güç yükselteci",
-        "en": "LM386 audio power amplifier"
-      },
-      "category": "analog-ic",
-      "domain": "analog",
-      "capability": "experimental",
-      "capabilityLabel": "Deneysel",
-      "fidelity": "behavioral",
-      "analyses": {
-        "dc": true,
-        "ac": true,
-        "transient": true,
-        "digital": false
-      },
-      "pins": [
-        {
-          "id": "gain1",
-          "aliases": [
-            "1",
-            "GAIN"
-          ],
-          "role": "no-connect"
-        },
-        {
-          "id": "in-",
-          "aliases": [
-            "2",
-            "-IN",
-            "inn"
-          ]
-        },
-        {
-          "id": "in+",
-          "aliases": [
-            "3",
-            "+IN",
-            "inp"
-          ]
-        },
-        {
-          "id": "gnd",
-          "aliases": [
-            "4"
-          ],
-          "role": "ground"
-        },
-        {
-          "id": "out",
-          "aliases": [
-            "5",
-            "VOUT",
-            "output"
-          ]
-        },
-        {
-          "id": "vs",
-          "aliases": [
-            "6",
-            "vcc",
-            "v+"
-          ],
-          "role": "power"
-        },
-        {
-          "id": "bypass",
-          "aliases": [
-            "7"
-          ],
-          "role": "no-connect"
-        },
-        {
-          "id": "gain8",
-          "aliases": [
-            "8"
-          ],
-          "role": "no-connect"
-        }
-      ],
-      "parameters": [
-        {
-          "name": "gain",
-          "type": "number",
-          "unit": "V/V",
-          "description": "Gerilim kazancı (20–200). Kazanç bacakları (1, 8) arasındaki dış ağ modellenmez; kazanç bu parametreyle verilir.",
-          "default": 20,
-          "min": 20,
-          "max": 200
-        },
-        {
-          "name": "bandwidth",
-          "type": "number",
-          "unit": "Hz",
-          "description": "Kazanç 20 iken −3 dB bant genişliği.",
-          "default": 300000,
-          "min": 0,
-          "exclusiveMin": true
-        },
-        {
-          "name": "inputResistance",
-          "type": "number",
-          "unit": "Ω",
-          "description": "Her girişin toprağa giriş direnci.",
-          "default": 50000,
-          "min": 0,
-          "exclusiveMin": true
-        },
-        {
-          "name": "outputResistance",
-          "type": "number",
-          "unit": "Ω",
-          "description": "Çıkış direnci.",
-          "default": 1,
-          "min": 0,
-          "exclusiveMin": true
-        },
-        {
-          "name": "outputDrop",
-          "type": "number",
-          "unit": "V",
-          "description": "Çıkışın her raya en fazla yaklaşabildiği fark.",
-          "default": 1,
-          "min": 0
-        }
-      ],
-      "limitations": [
-        "DENEYSEL davranışsal model: V_çıkış = V_s/2 + kazanç·(V₊ − V₋), tek kutup, raylara kıskaç. Veri sayfası eğrileriyle doğrulanmamıştır.",
-        "Kazanç (1, 8) ve BYPASS (7) bacakları elektriksel olarak modellenmez; kazanç \"gain\" parametresiyle verilir.",
-        "Bozulma, çıkış gücü sınırı, ısıl koruma ve durgun akım modellenmez."
-      ],
-      "validation": {
-        "reference": "Yalnızca işlevsel denetim: DC çıkış V_s/2 ve küçük sinyal kazancı (veri sayfası doğrulaması değil)",
-        "tests": [
-          "tests/models/ics.test.ts"
-        ]
-      },
-      "ratings": {
-        "maxSupplyVoltage": 15,
-        "minSupplyVoltage": 4,
-        "source": "Texas Instruments LM386 veri sayfası (SNAS545): LM386N-1/-3 mutlak en yüksek besleme 15 V, çalışma 4–12 V"
-      }
-    },
-    {
       "modelId": "ne555",
       "aliases": [
         "555",
@@ -11827,6 +15038,2034 @@
         "reference": "Kazanç bağıntısı G = G_fark·(1 + 2·R_f/R_G), ortak kip bastırma ve REF kaydırması analitik çözümleri",
         "tests": [
           "tests/models/families.test.ts"
+        ]
+      }
+    },
+    {
+      "modelId": "shunt-reference",
+      "aliases": [
+        "tl431",
+        "tl432"
+      ],
+      "displayName": {
+        "tr": "Ayarlı şönt referans (TL431)",
+        "en": "Adjustable shunt reference (TL431)"
+      },
+      "category": "power",
+      "domain": "analog",
+      "capability": "validated-simplified",
+      "capabilityLabel": "Basitleştirilmiş ve doğrulanmış",
+      "fidelity": "behavioral",
+      "analyses": {
+        "dc": true,
+        "ac": true,
+        "transient": true,
+        "digital": false
+      },
+      "pins": [
+        {
+          "id": "cathode",
+          "aliases": [
+            "k",
+            "c"
+          ]
+        },
+        {
+          "id": "ref",
+          "aliases": [
+            "r",
+            "reference"
+          ]
+        },
+        {
+          "id": "anode",
+          "aliases": [
+            "a"
+          ]
+        }
+      ],
+      "parameters": [
+        {
+          "name": "referenceVoltage",
+          "type": "number",
+          "unit": "V",
+          "description": "REF–anot referans gerilimi.",
+          "default": 2.495,
+          "min": 0.5,
+          "max": 10
+        },
+        {
+          "name": "minimumCurrent",
+          "type": "number",
+          "unit": "A",
+          "description": "Düzenleme için gereken en küçük katot akımı.",
+          "default": 0.0004,
+          "min": 0,
+          "max": 0.005
+        }
+      ],
+      "limitations": [
+        "Referansın sıcaklık kayması ve gürültüsü yoktur; dinamik iç direnç 0,2 Ω sabittir.",
+        "Kapasitif yükte kararsızlık (veri sayfasındaki kararlılık bölgeleri) benzetilmez."
+      ],
+      "validation": {
+        "reference": "TI SLVS543: V_KA = V_ref(1 + R1/R2) + I_ref·R1, I_ref = 2 µA, dinamik iç direnç 0,2 Ω",
+        "tests": [
+          "tests/models/analog-specials.test.ts"
+        ]
+      }
+    },
+    {
+      "modelId": "hall-current-sensor",
+      "aliases": [
+        "acs712"
+      ],
+      "displayName": {
+        "tr": "Hall etkili akım sensörü (ACS712)",
+        "en": "Hall-effect current sensor (ACS712)"
+      },
+      "category": "sensors",
+      "domain": "analog",
+      "capability": "validated-simplified",
+      "capabilityLabel": "Basitleştirilmiş ve doğrulanmış",
+      "fidelity": "behavioral",
+      "analyses": {
+        "dc": true,
+        "ac": true,
+        "transient": true,
+        "digital": false
+      },
+      "pins": [
+        {
+          "id": "ipp",
+          "aliases": [
+            "ip+"
+          ]
+        },
+        {
+          "id": "ipn",
+          "aliases": [
+            "ip-"
+          ]
+        },
+        {
+          "id": "gnd",
+          "role": "ground"
+        },
+        {
+          "id": "filter",
+          "optional": true
+        },
+        {
+          "id": "out",
+          "aliases": [
+            "viout",
+            "vout"
+          ],
+          "optional": true
+        },
+        {
+          "id": "vcc",
+          "role": "power"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "sensitivity",
+          "type": "number",
+          "unit": "V/A",
+          "description": "Çıkış duyarlılığı (anma beslemesinde).",
+          "default": 0.185,
+          "min": 0.001,
+          "max": 10
+        },
+        {
+          "name": "nominalSupply",
+          "type": "number",
+          "unit": "V",
+          "description": "Duyarlılığın verildiği besleme gerilimi.",
+          "default": 5,
+          "min": 1
+        },
+        {
+          "name": "pathResistance",
+          "type": "number",
+          "unit": "Ω",
+          "description": "Akım yolunun iç direnci.",
+          "default": 0.0012,
+          "min": 0.000001
+        },
+        {
+          "name": "supplyCurrent",
+          "type": "number",
+          "unit": "A",
+          "description": "Besleme akımı.",
+          "default": 0.01,
+          "min": 0
+        }
+      ],
+      "limitations": [
+        "Çıkış gürültüsü, manyetik histerezis ve sıfır kayması benzetilmez.",
+        "Bant genişliği FILTER ucundaki dahili 1,7 kΩ ve kondansatörle belirlenir (boşta 80 kHz)."
+      ],
+      "validation": {
+        "reference": "Allegro ACS712 veri sayfası: V_IOUT = V_CC/2 + S·I_P, R_F(INT) = 1,7 kΩ, iletken direnci 1,2 mΩ",
+        "tests": [
+          "tests/models/analog-specials.test.ts"
+        ]
+      }
+    },
+    {
+      "modelId": "current-shunt-amplifier",
+      "aliases": [
+        "ina169",
+        "ina139"
+      ],
+      "displayName": {
+        "tr": "Akım çıkışlı şönt yükselteci (INA169)",
+        "en": "Current-output shunt monitor (INA169)"
+      },
+      "category": "analog",
+      "domain": "analog",
+      "capability": "validated-simplified",
+      "capabilityLabel": "Basitleştirilmiş ve doğrulanmış",
+      "fidelity": "behavioral",
+      "analyses": {
+        "dc": true,
+        "ac": true,
+        "transient": true,
+        "digital": false
+      },
+      "pins": [
+        {
+          "id": "out"
+        },
+        {
+          "id": "gnd",
+          "role": "ground"
+        },
+        {
+          "id": "vinp",
+          "aliases": [
+            "vin+",
+            "inp"
+          ]
+        },
+        {
+          "id": "vinn",
+          "aliases": [
+            "vin-",
+            "inn"
+          ]
+        },
+        {
+          "id": "vp",
+          "aliases": [
+            "v+",
+            "vcc"
+          ],
+          "role": "power"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "transconductance",
+          "type": "number",
+          "unit": "A/V",
+          "description": "Geçiş iletkenliği.",
+          "default": 0.001,
+          "min": 0.000001,
+          "max": 1
+        }
+      ],
+      "limitations": [
+        "Yalnızca VIN+ > VIN− yönündeki akım ölçülür.",
+        "Ortak mod hatası ve ofset gerilimi yoktur."
+      ],
+      "validation": {
+        "reference": "TI SBOS181: V_O = I_S·R_S·R_L·1000 µA/V; çıkış üst sınırı V+ − 0,7 V ve V_IN− − 0,6 V",
+        "tests": [
+          "tests/models/analog-specials.test.ts"
+        ]
+      }
+    },
+    {
+      "modelId": "analog-multiplier",
+      "aliases": [
+        "ad633"
+      ],
+      "displayName": {
+        "tr": "Analog çarpıcı (AD633)",
+        "en": "Analog multiplier (AD633)"
+      },
+      "category": "analog",
+      "domain": "analog",
+      "capability": "validated-simplified",
+      "capabilityLabel": "Basitleştirilmiş ve doğrulanmış",
+      "fidelity": "behavioral",
+      "analyses": {
+        "dc": true,
+        "ac": true,
+        "transient": true,
+        "digital": false
+      },
+      "pins": [
+        {
+          "id": "x1"
+        },
+        {
+          "id": "x2"
+        },
+        {
+          "id": "y1"
+        },
+        {
+          "id": "y2"
+        },
+        {
+          "id": "nvs",
+          "aliases": [
+            "-vs",
+            "vn",
+            "v-"
+          ],
+          "role": "ground"
+        },
+        {
+          "id": "w",
+          "aliases": [
+            "out"
+          ],
+          "optional": true
+        },
+        {
+          "id": "z"
+        },
+        {
+          "id": "pvs",
+          "aliases": [
+            "+vs",
+            "vp",
+            "v+"
+          ],
+          "role": "power"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "scale",
+          "type": "number",
+          "unit": "V",
+          "description": "Ölçek gerilimi (W = X·Y / ölçek + Z).",
+          "default": 10,
+          "min": 0.1
+        },
+        {
+          "name": "bandwidth",
+          "type": "number",
+          "unit": "Hz",
+          "description": "Küçük işaret bant genişliği.",
+          "default": 1000000,
+          "min": 1
+        }
+      ],
+      "limitations": [
+        "Doğrusallık hatası, ofset ve gürültü yoktur.",
+        "Çıkış raylara 2 V yaklaşana kadar doğrusaldır."
+      ],
+      "validation": {
+        "reference": "Analog Devices AD633: W = (X1 − X2)(Y1 − Y2)/10 V + Z, giriş direnci 10 MΩ, çıkış 30 mA kısa devre",
+        "tests": [
+          "tests/models/analog-specials.test.ts"
+        ]
+      }
+    },
+    {
+      "modelId": "ota",
+      "aliases": [
+        "ca3080"
+      ],
+      "displayName": {
+        "tr": "İşlemsel geçiş iletkenliği yükselteci (CA3080)",
+        "en": "Operational transconductance amplifier (CA3080)"
+      },
+      "category": "analog",
+      "domain": "analog",
+      "capability": "validated-simplified",
+      "capabilityLabel": "Basitleştirilmiş ve doğrulanmış",
+      "fidelity": "behavioral",
+      "analyses": {
+        "dc": true,
+        "ac": true,
+        "transient": true,
+        "digital": false
+      },
+      "pins": [
+        {
+          "id": "inn",
+          "aliases": [
+            "in-"
+          ]
+        },
+        {
+          "id": "inp",
+          "aliases": [
+            "in+"
+          ]
+        },
+        {
+          "id": "vn",
+          "aliases": [
+            "v-",
+            "vee"
+          ],
+          "role": "ground"
+        },
+        {
+          "id": "bias",
+          "aliases": [
+            "amp_bias",
+            "abc"
+          ]
+        },
+        {
+          "id": "out",
+          "aliases": [
+            "output"
+          ]
+        },
+        {
+          "id": "vp",
+          "aliases": [
+            "v+",
+            "vcc"
+          ],
+          "role": "power"
+        }
+      ],
+      "parameters": [],
+      "limitations": [
+        "Giriş kutuplama akımı, ofset ve gürültü yoktur; eğim ortam sıcaklığından bağımsızdır (V_T = 25,85 mV).",
+        "Kutuplama girişi sabit gerilim düşümlü bir diyottur; akım dış dirençle sınırlanmalıdır."
+      ],
+      "validation": {
+        "reference": "CA3080: g_m = I_ABC / 2V_T = 19,2·I_ABC (25 °C), en büyük çıkış akımı I_ABC",
+        "tests": [
+          "tests/models/analog-specials.test.ts"
+        ]
+      }
+    },
+    {
+      "modelId": "ota-dual",
+      "aliases": [
+        "lm13700",
+        "ne5517"
+      ],
+      "displayName": {
+        "tr": "İkili OTA, doğrusallaştırma diyotlu ve tamponlu (LM13700)",
+        "en": "Dual OTA with linearizing diodes and buffers (LM13700)"
+      },
+      "category": "analog",
+      "domain": "analog",
+      "capability": "validated-simplified",
+      "capabilityLabel": "Basitleştirilmiş ve doğrulanmış",
+      "fidelity": "behavioral",
+      "analyses": {
+        "dc": true,
+        "ac": true,
+        "transient": true,
+        "digital": false
+      },
+      "pins": [
+        {
+          "id": "bias_a",
+          "aliases": [
+            "amp_bias_a"
+          ]
+        },
+        {
+          "id": "diode_a",
+          "aliases": [
+            "diode_bias_a"
+          ],
+          "optional": true
+        },
+        {
+          "id": "inp_a",
+          "aliases": [
+            "in+a",
+            "inpa"
+          ]
+        },
+        {
+          "id": "inn_a",
+          "aliases": [
+            "in-a",
+            "inna"
+          ]
+        },
+        {
+          "id": "out_a"
+        },
+        {
+          "id": "vn",
+          "aliases": [
+            "v-",
+            "vee"
+          ],
+          "role": "ground"
+        },
+        {
+          "id": "buf_in_a",
+          "optional": true
+        },
+        {
+          "id": "buf_out_a",
+          "optional": true
+        },
+        {
+          "id": "buf_out_b",
+          "optional": true
+        },
+        {
+          "id": "buf_in_b",
+          "optional": true
+        },
+        {
+          "id": "vp",
+          "aliases": [
+            "v+",
+            "vcc"
+          ],
+          "role": "power"
+        },
+        {
+          "id": "out_b"
+        },
+        {
+          "id": "inn_b",
+          "aliases": [
+            "in-b",
+            "innb"
+          ]
+        },
+        {
+          "id": "inp_b",
+          "aliases": [
+            "in+b",
+            "inpb"
+          ]
+        },
+        {
+          "id": "diode_b",
+          "aliases": [
+            "diode_bias_b"
+          ],
+          "optional": true
+        },
+        {
+          "id": "bias_b",
+          "aliases": [
+            "amp_bias_b"
+          ]
+        }
+      ],
+      "parameters": [],
+      "limitations": [
+        "Giriş kutuplama akımı, ofset ve gürültü yoktur; eğim ortam sıcaklığından bağımsızdır (V_T = 25,85 mV).",
+        "Kutuplama girişi sabit gerilim düşümlü bir diyottur; akım dış dirençle sınırlanmalıdır."
+      ],
+      "validation": {
+        "reference": "TI SNOSBW2: g_m = 19,2·I_ABC, kutuplama girişi iki diyot (≈1,3 V), Darlington tampon çıkışı",
+        "tests": [
+          "tests/models/analog-specials.test.ts"
+        ]
+      }
+    },
+    {
+      "modelId": "balanced-modulator",
+      "aliases": [
+        "mc1496",
+        "lm1496"
+      ],
+      "displayName": {
+        "tr": "Dengeli modülatör/demodülatör (MC1496)",
+        "en": "Balanced modulator/demodulator (MC1496)"
+      },
+      "category": "analog",
+      "domain": "analog",
+      "capability": "validated-simplified",
+      "capabilityLabel": "Basitleştirilmiş ve doğrulanmış",
+      "fidelity": "behavioral",
+      "analyses": {
+        "dc": true,
+        "ac": true,
+        "transient": true,
+        "digital": false
+      },
+      "pins": [
+        {
+          "id": "sigp",
+          "aliases": [
+            "sig_in+",
+            "sig_inp"
+          ]
+        },
+        {
+          "id": "gain_2",
+          "aliases": [
+            "gain_adj_2"
+          ]
+        },
+        {
+          "id": "gain_3",
+          "aliases": [
+            "gain_adj_3"
+          ]
+        },
+        {
+          "id": "sign",
+          "aliases": [
+            "sig_in-",
+            "sig_inn"
+          ]
+        },
+        {
+          "id": "bias"
+        },
+        {
+          "id": "outp",
+          "aliases": [
+            "out+"
+          ]
+        },
+        {
+          "id": "carp",
+          "aliases": [
+            "carrier+",
+            "carrierp"
+          ]
+        },
+        {
+          "id": "carn",
+          "aliases": [
+            "carrier-",
+            "carriern"
+          ]
+        },
+        {
+          "id": "outn",
+          "aliases": [
+            "out-"
+          ]
+        },
+        {
+          "id": "vee",
+          "aliases": [
+            "v-",
+            "vn"
+          ],
+          "role": "ground"
+        }
+      ],
+      "parameters": [],
+      "limitations": [
+        "Transistörler eşleniktir; taşıyıcı sızıntısı yalnızca dış kutuplama dengesizliğinden doğar.",
+        "Transistör kapasiteleri (300 MHz bant genişliği) benzetilmez."
+      ],
+      "validation": {
+        "reference": "ON Semiconductor MC1496 iç şeması (Gilbert hücresi); küçük işaret kazancı R_L/(R_E + 2r_e)",
+        "tests": [
+          "tests/models/analog-specials.test.ts"
+        ]
+      }
+    },
+    {
+      "modelId": "lm311",
+      "aliases": [
+        "lm211",
+        "lm111"
+      ],
+      "displayName": {
+        "tr": "Karşılaştırıcı, ayrık çıkış transistörlü (LM311)",
+        "en": "Comparator with floating output transistor (LM311)"
+      },
+      "category": "analog",
+      "domain": "analog",
+      "capability": "validated-simplified",
+      "capabilityLabel": "Basitleştirilmiş ve doğrulanmış",
+      "fidelity": "behavioral",
+      "analyses": {
+        "dc": true,
+        "ac": true,
+        "transient": true,
+        "digital": false
+      },
+      "pins": [
+        {
+          "id": "emit",
+          "aliases": [
+            "emit_out",
+            "emitter",
+            "gnd"
+          ]
+        },
+        {
+          "id": "inp",
+          "aliases": [
+            "in+"
+          ]
+        },
+        {
+          "id": "inn",
+          "aliases": [
+            "in-"
+          ]
+        },
+        {
+          "id": "vn",
+          "aliases": [
+            "v-",
+            "vee"
+          ],
+          "role": "ground"
+        },
+        {
+          "id": "balance",
+          "aliases": [
+            "bal"
+          ],
+          "optional": true
+        },
+        {
+          "id": "strobe",
+          "aliases": [
+            "bal_strobe"
+          ],
+          "optional": true
+        },
+        {
+          "id": "out",
+          "aliases": [
+            "col_out",
+            "collector"
+          ]
+        },
+        {
+          "id": "vp",
+          "aliases": [
+            "v+",
+            "vcc"
+          ],
+          "role": "power"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "responseTime",
+          "type": "number",
+          "unit": "s",
+          "description": "Yanıt süresi.",
+          "default": 2e-7,
+          "min": 1e-9
+        },
+        {
+          "name": "onResistance",
+          "type": "number",
+          "unit": "Ω",
+          "description": "Çıkış transistörünün doyma direnci.",
+          "default": 15,
+          "min": 0.1
+        }
+      ],
+      "limitations": [
+        "Giriş ofseti ve kutuplama akımı yoktur; denge ucu ofset ayarı yapmaz.",
+        "Çıkış transistörünün akım sınırı benzetilmez."
+      ],
+      "validation": {
+        "reference": "TI SLCS007: IN+ < IN− iken çıkış transistörü iletir, yanıt 200 ns, STROBE ucundan akım çekilince çıkış kesilir",
+        "tests": [
+          "tests/models/analog-specials.test.ts"
+        ]
+      }
+    },
+    {
+      "modelId": "voltage-to-frequency",
+      "aliases": [
+        "lm331"
+      ],
+      "displayName": {
+        "tr": "Gerilim–frekans çevirici (LM331)",
+        "en": "Voltage-to-frequency converter (LM331)"
+      },
+      "category": "analog",
+      "domain": "analog",
+      "capability": "validated-simplified",
+      "capabilityLabel": "Basitleştirilmiş ve doğrulanmış",
+      "fidelity": "behavioral",
+      "analyses": {
+        "dc": true,
+        "ac": true,
+        "transient": true,
+        "digital": false
+      },
+      "pins": [
+        {
+          "id": "iout",
+          "aliases": [
+            "current_out"
+          ]
+        },
+        {
+          "id": "iref",
+          "aliases": [
+            "ref_current"
+          ]
+        },
+        {
+          "id": "fout",
+          "aliases": [
+            "freq_out"
+          ]
+        },
+        {
+          "id": "gnd",
+          "role": "ground"
+        },
+        {
+          "id": "rc",
+          "aliases": [
+            "r_c"
+          ]
+        },
+        {
+          "id": "threshold",
+          "aliases": [
+            "thr"
+          ]
+        },
+        {
+          "id": "cin",
+          "aliases": [
+            "comp_in"
+          ]
+        },
+        {
+          "id": "vs",
+          "aliases": [
+            "vcc",
+            "v+"
+          ],
+          "role": "power"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "referenceVoltage",
+          "type": "number",
+          "unit": "V",
+          "description": "REF_CURRENT ucunun gerilimi.",
+          "default": 1.9,
+          "min": 0.5,
+          "max": 3
+        }
+      ],
+      "limitations": [
+        "Karşılaştırıcı gecikmesi 200 ns sabittir; doğrusallık hatası benzetilmez."
+      ],
+      "validation": {
+        "reference": "TI SNOSBI2: f = (V_IN/2,09)·(R_S/R_L)·1/(R_t·C_t), tek atım süresi 1,1·R_t·C_t, V_REF = 1,90 V",
+        "tests": [
+          "tests/models/analog-specials.test.ts"
+        ]
+      }
+    },
+    {
+      "modelId": "led-bar-driver",
+      "aliases": [
+        "lm3914",
+        "lm3915",
+        "lm3916"
+      ],
+      "displayName": {
+        "tr": "Nokta/çubuk LED sürücü (LM3914/15/16)",
+        "en": "Dot/bar LED display driver (LM3914/15/16)"
+      },
+      "category": "drivers",
+      "domain": "analog",
+      "capability": "validated-simplified",
+      "capabilityLabel": "Basitleştirilmiş ve doğrulanmış",
+      "fidelity": "behavioral",
+      "analyses": {
+        "dc": true,
+        "ac": true,
+        "transient": true,
+        "digital": false
+      },
+      "pins": [
+        {
+          "id": "led1",
+          "optional": true
+        },
+        {
+          "id": "led2",
+          "optional": true
+        },
+        {
+          "id": "led3",
+          "optional": true
+        },
+        {
+          "id": "led4",
+          "optional": true
+        },
+        {
+          "id": "led5",
+          "optional": true
+        },
+        {
+          "id": "led6",
+          "optional": true
+        },
+        {
+          "id": "led7",
+          "optional": true
+        },
+        {
+          "id": "led8",
+          "optional": true
+        },
+        {
+          "id": "led9",
+          "optional": true
+        },
+        {
+          "id": "led10",
+          "optional": true
+        },
+        {
+          "id": "vn",
+          "aliases": [
+            "v-",
+            "gnd"
+          ],
+          "role": "ground"
+        },
+        {
+          "id": "vp",
+          "aliases": [
+            "v+",
+            "vcc"
+          ],
+          "role": "power"
+        },
+        {
+          "id": "rlo"
+        },
+        {
+          "id": "sig",
+          "aliases": [
+            "signal"
+          ]
+        },
+        {
+          "id": "rhi"
+        },
+        {
+          "id": "ref_out"
+        },
+        {
+          "id": "ref_adj"
+        },
+        {
+          "id": "mode",
+          "optional": true
+        }
+      ],
+      "parameters": [
+        {
+          "name": "scale",
+          "type": "enum",
+          "values": [
+            "linear",
+            "log",
+            "vu"
+          ],
+          "default": "linear",
+          "description": "Kademe aralığı: doğrusal (LM3914), 3 dB (LM3915), VU (LM3916)."
+        }
+      ],
+      "limitations": [
+        "Karşılaştırıcı ofsetleri yoktur; komşu kademeler arası geçiş 2 mV genişliktedir.",
+        "Birden çok yonganın nokta kipinde zincirlenmesi (pin 9–11 bağlantısı) desteklenmez; çubuk kipinde zincir çalışır."
+      ],
+      "validation": {
+        "reference": "TI SNVS761/SNVS762: V_REF = 1,25 V, LED akımı = 10 × REF_OUT akımı, eşikler k/10 (LM3914) ve 3 dB (LM3915)",
+        "tests": [
+          "tests/models/analog-specials.test.ts"
+        ]
+      }
+    },
+    {
+      "modelId": "tone-decoder",
+      "aliases": [
+        "lm567",
+        "ne567"
+      ],
+      "displayName": {
+        "tr": "Ton çözücü (LM567)",
+        "en": "Tone decoder (LM567)"
+      },
+      "category": "analog",
+      "domain": "analog",
+      "capability": "validated-simplified",
+      "capabilityLabel": "Basitleştirilmiş ve doğrulanmış",
+      "fidelity": "behavioral",
+      "analyses": {
+        "dc": true,
+        "ac": true,
+        "transient": true,
+        "digital": false
+      },
+      "pins": [
+        {
+          "id": "cout",
+          "aliases": [
+            "out_filter"
+          ]
+        },
+        {
+          "id": "cloop",
+          "aliases": [
+            "loop_filter"
+          ]
+        },
+        {
+          "id": "in",
+          "aliases": [
+            "input"
+          ]
+        },
+        {
+          "id": "vp",
+          "aliases": [
+            "v+",
+            "vcc"
+          ],
+          "role": "power"
+        },
+        {
+          "id": "rt",
+          "aliases": [
+            "timing_r"
+          ]
+        },
+        {
+          "id": "ct",
+          "aliases": [
+            "timing_c"
+          ]
+        },
+        {
+          "id": "gnd",
+          "role": "ground"
+        },
+        {
+          "id": "out",
+          "aliases": [
+            "output"
+          ]
+        }
+      ],
+      "parameters": [],
+      "limitations": [
+        "Kilitlenme aralığı döngünün kendisinden çıkar; veri sayfasındaki bant genişliği eğrisine yaklaşıktır.",
+        "Harmonik ve alt harmonik kilitlenmeleri yalnızca kare dalga çarpımıyla oluştuğu ölçüde görülür."
+      ],
+      "validation": {
+        "reference": "TI SNOSBQ4: f0 = 1/(1,1·R1·C1), en büyük bant genişliği %14, algılama eşiği ≈ 20 mV_rms",
+        "tests": [
+          "tests/models/analog-specials.test.ts"
+        ]
+      }
+    },
+    {
+      "modelId": "icl8038",
+      "aliases": [],
+      "displayName": {
+        "tr": "Hassas dalga şekli üreteci (ICL8038)",
+        "en": "Precision waveform generator (ICL8038)"
+      },
+      "category": "sources",
+      "domain": "analog",
+      "capability": "validated-simplified",
+      "capabilityLabel": "Basitleştirilmiş ve doğrulanmış",
+      "fidelity": "behavioral",
+      "analyses": {
+        "dc": true,
+        "ac": true,
+        "transient": true,
+        "digital": false
+      },
+      "pins": [
+        {
+          "id": "sine_adj_1",
+          "optional": true
+        },
+        {
+          "id": "sine",
+          "optional": true
+        },
+        {
+          "id": "triangle",
+          "optional": true
+        },
+        {
+          "id": "duty_4"
+        },
+        {
+          "id": "duty_5"
+        },
+        {
+          "id": "vp",
+          "aliases": [
+            "v+",
+            "vcc"
+          ],
+          "role": "power"
+        },
+        {
+          "id": "fm_bias",
+          "optional": true
+        },
+        {
+          "id": "fm_sweep"
+        },
+        {
+          "id": "square",
+          "optional": true
+        },
+        {
+          "id": "timing_c",
+          "aliases": [
+            "tc"
+          ]
+        },
+        {
+          "id": "vn",
+          "aliases": [
+            "v-",
+            "gnd"
+          ],
+          "role": "ground"
+        },
+        {
+          "id": "sine_adj_12",
+          "optional": true
+        }
+      ],
+      "parameters": [],
+      "limitations": [
+        "Sinüs biçimlendirici idealdir; SINE_ADJ uçları bozulmayı değiştirmez.",
+        "Kare dalga çıkışı açık kollektördür: dış yukarı çekme direnci gerekir."
+      ],
+      "validation": {
+        "reference": "Renesas FN2864: t1 = R_A·C/0,66, t2 = R_A·R_B·C/(0,66(2R_A − R_B)), eşikler 1/3–2/3 V_S, sinüs genliği 0,22·V_S(pp)",
+        "tests": [
+          "tests/models/analog-specials.test.ts"
+        ]
+      }
+    },
+    {
+      "modelId": "xr2206",
+      "aliases": [],
+      "displayName": {
+        "tr": "Monolitik işlev üreteci (XR2206)",
+        "en": "Monolithic function generator (XR2206)"
+      },
+      "category": "sources",
+      "domain": "analog",
+      "capability": "validated-simplified",
+      "capabilityLabel": "Basitleştirilmiş ve doğrulanmış",
+      "fidelity": "behavioral",
+      "analyses": {
+        "dc": true,
+        "ac": true,
+        "transient": true,
+        "digital": false
+      },
+      "pins": [
+        {
+          "id": "amsi",
+          "optional": true
+        },
+        {
+          "id": "sto",
+          "optional": true
+        },
+        {
+          "id": "mo"
+        },
+        {
+          "id": "vcc",
+          "aliases": [
+            "v+"
+          ],
+          "role": "power"
+        },
+        {
+          "id": "tc1"
+        },
+        {
+          "id": "tc2"
+        },
+        {
+          "id": "tr1"
+        },
+        {
+          "id": "tr2",
+          "optional": true
+        },
+        {
+          "id": "fski",
+          "optional": true
+        },
+        {
+          "id": "bias",
+          "optional": true
+        },
+        {
+          "id": "synco",
+          "optional": true
+        },
+        {
+          "id": "gnd",
+          "role": "ground"
+        },
+        {
+          "id": "wavea1",
+          "optional": true
+        },
+        {
+          "id": "wavea2",
+          "optional": true
+        },
+        {
+          "id": "syma1",
+          "optional": true
+        },
+        {
+          "id": "syma2",
+          "optional": true
+        }
+      ],
+      "parameters": [],
+      "limitations": [
+        "Simetri uçları (SYMA1/2) dalga şeklini değiştirmez.",
+        "Sinüs biçimi WAVEA1–WAVEA2 arasına yaklaşık 1 kΩ altı bir direnç bağlanınca seçilir; bozulma ayarı benzetilmez."
+      ],
+      "validation": {
+        "reference": "Exar XR2206: f = 1/(R·C), MO genliği 60 mV/kΩ (sinüs) ve 160 mV/kΩ (üçgen), FSK girişi 1 V/2 V eşikli",
+        "tests": [
+          "tests/models/analog-specials.test.ts"
+        ]
+      }
+    },
+    {
+      "modelId": "echo-processor",
+      "aliases": [
+        "pt2399"
+      ],
+      "displayName": {
+        "tr": "Sayısal yankı yongası (PT2399)",
+        "en": "Digital echo processor (PT2399)"
+      },
+      "category": "audio",
+      "domain": "analog",
+      "capability": "validated-simplified",
+      "capabilityLabel": "Basitleştirilmiş ve doğrulanmış",
+      "fidelity": "behavioral",
+      "analyses": {
+        "dc": true,
+        "ac": true,
+        "transient": true,
+        "digital": false
+      },
+      "pins": [
+        {
+          "id": "vcc",
+          "role": "power"
+        },
+        {
+          "id": "ref"
+        },
+        {
+          "id": "agnd",
+          "aliases": [
+            "gnd"
+          ],
+          "role": "ground"
+        },
+        {
+          "id": "dgnd",
+          "role": "ground",
+          "optional": true
+        },
+        {
+          "id": "clk_o",
+          "optional": true
+        },
+        {
+          "id": "vco",
+          "optional": true
+        },
+        {
+          "id": "cc1",
+          "optional": true
+        },
+        {
+          "id": "cc0",
+          "optional": true
+        },
+        {
+          "id": "op1_out",
+          "optional": true
+        },
+        {
+          "id": "op1_in",
+          "optional": true
+        },
+        {
+          "id": "op2_in",
+          "optional": true
+        },
+        {
+          "id": "op2_out",
+          "optional": true
+        },
+        {
+          "id": "lpf2_in",
+          "optional": true
+        },
+        {
+          "id": "lpf2_out",
+          "optional": true
+        },
+        {
+          "id": "lpf1_out",
+          "optional": true
+        },
+        {
+          "id": "lpf1_in",
+          "optional": true
+        }
+      ],
+      "parameters": [
+        {
+          "name": "quantization",
+          "type": "boolean",
+          "description": "Gecikmeli işaret 10 bit çözünürlükle nicemlenir.",
+          "default": true
+        }
+      ],
+      "limitations": [
+        "Delta modülatörünün saat gürültüsü yerine 10 bitlik nicemleme uygulanır; CLK_O durağandır.",
+        "OP1/OP2 uçlarındaki dış kondansatörler yüktür, integratör zaman sabitini değiştirmez."
+      ],
+      "validation": {
+        "reference": "Princeton PT2399 gecikme tablosu: t_d ≈ 11,46·R6[kΩ] + 29,7 ms (R6 = 27,6 kΩ → 342 ms), REF = V_CC/2",
+        "tests": [
+          "tests/models/analog-specials.test.ts"
+        ]
+      }
+    },
+    {
+      "modelId": "lm386",
+      "aliases": [
+        "lm386n",
+        "lm386n-1",
+        "lm386n-3",
+        "lm386m"
+      ],
+      "displayName": {
+        "tr": "LM386 ses güç yükselteci",
+        "en": "LM386 audio power amplifier"
+      },
+      "category": "analog-ic",
+      "domain": "analog",
+      "capability": "validated-simplified",
+      "capabilityLabel": "Basitleştirilmiş ve doğrulanmış",
+      "fidelity": "behavioral",
+      "analyses": {
+        "dc": true,
+        "ac": true,
+        "transient": true,
+        "digital": false
+      },
+      "pins": [
+        {
+          "id": "gain1",
+          "aliases": [
+            "gain_1",
+            "gain",
+            "1"
+          ],
+          "optional": true
+        },
+        {
+          "id": "in-",
+          "aliases": [
+            "inn",
+            "-in",
+            "2"
+          ]
+        },
+        {
+          "id": "in+",
+          "aliases": [
+            "inp",
+            "+in",
+            "3"
+          ]
+        },
+        {
+          "id": "gnd",
+          "aliases": [
+            "4"
+          ],
+          "role": "ground"
+        },
+        {
+          "id": "out",
+          "aliases": [
+            "vout",
+            "output",
+            "5"
+          ]
+        },
+        {
+          "id": "vs",
+          "aliases": [
+            "vcc",
+            "v+",
+            "6"
+          ],
+          "role": "power"
+        },
+        {
+          "id": "bypass",
+          "aliases": [
+            "7"
+          ],
+          "optional": true
+        },
+        {
+          "id": "gain8",
+          "aliases": [
+            "gain_8",
+            "8"
+          ],
+          "optional": true
+        }
+      ],
+      "parameters": [
+        {
+          "name": "bandwidth",
+          "type": "number",
+          "unit": "Hz",
+          "description": "Kazanç 20 iken −3 dB bant genişliği.",
+          "default": 300000,
+          "min": 1
+        },
+        {
+          "name": "quiescentCurrent",
+          "type": "number",
+          "unit": "A",
+          "description": "Durgun besleme akımı.",
+          "default": 0.004,
+          "min": 0
+        },
+        {
+          "name": "outputCurrentLimit",
+          "type": "number",
+          "unit": "A",
+          "description": "Çıkış akımı sınırı.",
+          "default": 0.8,
+          "min": 0.001
+        }
+      ],
+      "limitations": [
+        "Harmonik bozulma, gürültü, ısıl kapanma ve soğutucu hesabı benzetilmez.",
+        "Çıkış, belgelenen en büyük salınım ve akım sınırında kırpılır.",
+        "Kazanç, veri sayfasındaki iç ağdan (150 Ω, 1,35 kΩ, 15 kΩ) ve 1–8 bacakları arasındaki dış ağdan hesaplanır; giriş transistörlerinin iç direnci ihmal edilir."
+      ],
+      "validation": {
+        "reference": "TI SNAS545 iç şeması: kazanç 30 kΩ/(150 Ω + 1,35 kΩ) = 20; 1–8 arası kondansatörle 200, seri 1,2 kΩ ile 39 (veri sayfası 50 diye anar)",
+        "tests": [
+          "tests/models/audio.test.ts"
+        ]
+      }
+    },
+    {
+      "modelId": "power-opamp",
+      "aliases": [
+        "lm1875",
+        "tda2030",
+        "tda2050"
+      ],
+      "displayName": {
+        "tr": "Güç işlemsel yükselteci (LM1875, TDA2030, TDA2050)",
+        "en": "Power operational amplifier (LM1875, TDA2030, TDA2050)"
+      },
+      "category": "analog-ic",
+      "domain": "analog",
+      "capability": "validated-simplified",
+      "capabilityLabel": "Basitleştirilmiş ve doğrulanmış",
+      "fidelity": "behavioral",
+      "analyses": {
+        "dc": true,
+        "ac": true,
+        "transient": true,
+        "digital": false
+      },
+      "pins": [
+        {
+          "id": "inp",
+          "aliases": [
+            "in+"
+          ]
+        },
+        {
+          "id": "inn",
+          "aliases": [
+            "in-"
+          ]
+        },
+        {
+          "id": "nvs",
+          "aliases": [
+            "-vs",
+            "vn",
+            "v-"
+          ],
+          "role": "ground"
+        },
+        {
+          "id": "out",
+          "aliases": [
+            "output"
+          ]
+        },
+        {
+          "id": "pvs",
+          "aliases": [
+            "+vs",
+            "vp",
+            "v+"
+          ],
+          "role": "power"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "gain",
+          "type": "number",
+          "unit": "V/V",
+          "description": "Açık çevrim kazancı.",
+          "default": 31600,
+          "min": 100
+        },
+        {
+          "name": "gainBandwidth",
+          "type": "number",
+          "unit": "Hz",
+          "description": "Kazanç–bant genişliği çarpımı.",
+          "default": 5500000,
+          "min": 1
+        },
+        {
+          "name": "slewRate",
+          "type": "number",
+          "unit": "V/s",
+          "description": "Dönüş hızı.",
+          "default": 8000000,
+          "min": 1
+        },
+        {
+          "name": "outputCurrentLimit",
+          "type": "number",
+          "unit": "A",
+          "description": "Çıkış akımı sınırı.",
+          "default": 3.5,
+          "min": 0.001
+        },
+        {
+          "name": "outputDrop",
+          "type": "number",
+          "unit": "V",
+          "description": "Çıkışın her raya en fazla yaklaşabildiği fark.",
+          "default": 2,
+          "min": 0
+        },
+        {
+          "name": "quiescentCurrent",
+          "type": "number",
+          "unit": "A",
+          "description": "Durgun besleme akımı.",
+          "default": 0.04,
+          "min": 0
+        }
+      ],
+      "limitations": [
+        "Harmonik bozulma, gürültü, ısıl kapanma ve soğutucu hesabı benzetilmez.",
+        "Çıkış, belgelenen en büyük salınım ve akım sınırında kırpılır."
+      ],
+      "validation": {
+        "reference": "TI SNAS524 (LM1875), ST TDA2030/TDA2050: açık çevrim 90/80 dB, kapalı çevrim kazancı 1 + R1/R2",
+        "tests": [
+          "tests/models/audio.test.ts"
+        ]
+      }
+    },
+    {
+      "modelId": "tda2003",
+      "aliases": [],
+      "displayName": {
+        "tr": "Araç radyosu ses yükselteci (TDA2003)",
+        "en": "Car radio audio amplifier (TDA2003)"
+      },
+      "category": "analog-ic",
+      "domain": "analog",
+      "capability": "validated-simplified",
+      "capabilityLabel": "Basitleştirilmiş ve doğrulanmış",
+      "fidelity": "behavioral",
+      "analyses": {
+        "dc": true,
+        "ac": true,
+        "transient": true,
+        "digital": false
+      },
+      "pins": [
+        {
+          "id": "inp",
+          "aliases": [
+            "in+"
+          ]
+        },
+        {
+          "id": "inn",
+          "aliases": [
+            "in-"
+          ]
+        },
+        {
+          "id": "gnd",
+          "role": "ground"
+        },
+        {
+          "id": "out",
+          "aliases": [
+            "output"
+          ]
+        },
+        {
+          "id": "pvs",
+          "aliases": [
+            "+vs",
+            "vs",
+            "vcc"
+          ],
+          "role": "power"
+        }
+      ],
+      "parameters": [],
+      "limitations": [
+        "Harmonik bozulma, gürültü, ısıl kapanma ve soğutucu hesabı benzetilmez.",
+        "Çıkış, belgelenen en büyük salınım ve akım sınırında kırpılır."
+      ],
+      "validation": {
+        "reference": "ST TDA2003: durgun çıkış V_S/2, giriş direnci 70 kΩ, kapalı çevrim kazancı (R1 + R2)/R2, 3,5 A tepe akımı",
+        "tests": [
+          "tests/models/audio.test.ts"
+        ]
+      }
+    },
+    {
+      "modelId": "tba820m",
+      "aliases": [],
+      "displayName": {
+        "tr": "Küçük ses güç yükselteci (TBA820M)",
+        "en": "Low-power audio amplifier (TBA820M)"
+      },
+      "category": "analog-ic",
+      "domain": "analog",
+      "capability": "validated-simplified",
+      "capabilityLabel": "Basitleştirilmiş ve doğrulanmış",
+      "fidelity": "behavioral",
+      "analyses": {
+        "dc": true,
+        "ac": true,
+        "transient": true,
+        "digital": false
+      },
+      "pins": [
+        {
+          "id": "freq_comp",
+          "optional": true
+        },
+        {
+          "id": "gain"
+        },
+        {
+          "id": "input",
+          "aliases": [
+            "in"
+          ]
+        },
+        {
+          "id": "gnd",
+          "role": "ground"
+        },
+        {
+          "id": "output",
+          "aliases": [
+            "out"
+          ]
+        },
+        {
+          "id": "vs",
+          "aliases": [
+            "vcc"
+          ],
+          "role": "power"
+        },
+        {
+          "id": "bootstrap",
+          "optional": true
+        },
+        {
+          "id": "ripple_rej",
+          "optional": true
+        }
+      ],
+      "parameters": [],
+      "limitations": [
+        "Harmonik bozulma, gürültü, ısıl kapanma ve soğutucu hesabı benzetilmez.",
+        "Çıkış, belgelenen en büyük salınım ve akım sınırında kırpılır.",
+        "BOOTSTRAP, FREQ_COMP ve RIPPLE_REJ uçları elektriksel olarak yüksek dirençlidir; bant genişliği sabittir."
+      ],
+      "validation": {
+        "reference": "ST TBA820M: kapalı çevrim kazancı 1 + 6 kΩ/R_f, giriş direnci 5 MΩ, durgun akım 4 mA",
+        "tests": [
+          "tests/models/audio.test.ts"
+        ]
+      }
+    },
+    {
+      "modelId": "tda2822m",
+      "aliases": [],
+      "displayName": {
+        "tr": "İki kanallı düşük gerilimli ses yükselteci (TDA2822M)",
+        "en": "Dual low-voltage audio amplifier (TDA2822M)"
+      },
+      "category": "analog-ic",
+      "domain": "analog",
+      "capability": "validated-simplified",
+      "capabilityLabel": "Basitleştirilmiş ve doğrulanmış",
+      "fidelity": "behavioral",
+      "analyses": {
+        "dc": true,
+        "ac": true,
+        "transient": true,
+        "digital": false
+      },
+      "pins": [
+        {
+          "id": "out1",
+          "optional": true
+        },
+        {
+          "id": "vcc",
+          "aliases": [
+            "vs"
+          ],
+          "role": "power"
+        },
+        {
+          "id": "out2",
+          "optional": true
+        },
+        {
+          "id": "gnd",
+          "role": "ground"
+        },
+        {
+          "id": "in2n",
+          "aliases": [
+            "in2-"
+          ],
+          "optional": true
+        },
+        {
+          "id": "in2p",
+          "aliases": [
+            "in2+"
+          ],
+          "optional": true
+        },
+        {
+          "id": "in1p",
+          "aliases": [
+            "in1+"
+          ],
+          "optional": true
+        },
+        {
+          "id": "in1n",
+          "aliases": [
+            "in1-"
+          ],
+          "optional": true
+        }
+      ],
+      "parameters": [],
+      "limitations": [
+        "Harmonik bozulma, gürültü, ısıl kapanma ve soğutucu hesabı benzetilmez.",
+        "Çıkış, belgelenen en büyük salınım ve akım sınırında kırpılır."
+      ],
+      "validation": {
+        "reference": "ST TDA2822M: kapalı çevrim kazancı 39 dB, durgun çıkış ≈ V_CC/2, giriş direnci 100 kΩ, tepe akımı 1 A",
+        "tests": [
+          "tests/models/audio.test.ts"
+        ]
+      }
+    },
+    {
+      "modelId": "tda7294",
+      "aliases": [],
+      "displayName": {
+        "tr": "100 W ses yükselteci, susturma ve bekleme girişli (TDA7294)",
+        "en": "100 W audio amplifier with mute and standby (TDA7294)"
+      },
+      "category": "analog-ic",
+      "domain": "analog",
+      "capability": "validated-simplified",
+      "capabilityLabel": "Basitleştirilmiş ve doğrulanmış",
+      "fidelity": "behavioral",
+      "analyses": {
+        "dc": true,
+        "ac": true,
+        "transient": true,
+        "digital": false
+      },
+      "pins": [
+        {
+          "id": "stby_gnd",
+          "aliases": [
+            "gnd"
+          ],
+          "role": "ground"
+        },
+        {
+          "id": "inn",
+          "aliases": [
+            "in-"
+          ]
+        },
+        {
+          "id": "inp",
+          "aliases": [
+            "in+"
+          ]
+        },
+        {
+          "id": "svr",
+          "optional": true
+        },
+        {
+          "id": "bootstrap",
+          "optional": true
+        },
+        {
+          "id": "pvs",
+          "aliases": [
+            "+vs"
+          ],
+          "role": "power"
+        },
+        {
+          "id": "nvs",
+          "aliases": [
+            "-vs"
+          ]
+        },
+        {
+          "id": "stby",
+          "aliases": [
+            "standby"
+          ]
+        },
+        {
+          "id": "mute"
+        },
+        {
+          "id": "pvsp",
+          "aliases": [
+            "ppwvs",
+            "+pwvs"
+          ]
+        },
+        {
+          "id": "out",
+          "aliases": [
+            "output"
+          ]
+        },
+        {
+          "id": "pwvsn",
+          "aliases": [
+            "npwvs",
+            "-pwvs"
+          ]
+        }
+      ],
+      "parameters": [],
+      "limitations": [
+        "Harmonik bozulma, gürültü, ısıl kapanma ve soğutucu hesabı benzetilmez.",
+        "Çıkış, belgelenen en büyük salınım ve akım sınırında kırpılır.",
+        "Susturma ve bekleme geçişleri 1,5 V eşikte, 1 ms içinde olur; ara (kısmi susturma) bölgesi benzetilmez."
+      ],
+      "validation": {
+        "reference": "ST TDA7294: açık çevrim 80 dB, V_STBY ve V_MUTE < 1,5 V kapalı / > 3,5 V açık, giriş direnci 100 kΩ, tepe akımı 10 A",
+        "tests": [
+          "tests/models/audio.test.ts"
+        ]
+      }
+    },
+    {
+      "modelId": "pam8403",
+      "aliases": [
+        "class-d-stereo"
+      ],
+      "displayName": {
+        "tr": "Süzgeçsiz D sınıfı stereo yükselteç (PAM8403)",
+        "en": "Filterless class-D stereo amplifier (PAM8403)"
+      },
+      "category": "analog-ic",
+      "domain": "analog",
+      "capability": "validated-simplified",
+      "capabilityLabel": "Basitleştirilmiş ve doğrulanmış",
+      "fidelity": "behavioral",
+      "analyses": {
+        "dc": true,
+        "ac": true,
+        "transient": true,
+        "digital": false
+      },
+      "pins": [
+        {
+          "id": "pout_l",
+          "aliases": [
+            "+out_l"
+          ],
+          "optional": true
+        },
+        {
+          "id": "pgnd",
+          "aliases": [
+            "pgnd_2"
+          ],
+          "role": "ground"
+        },
+        {
+          "id": "nout_l",
+          "aliases": [
+            "-out_l"
+          ],
+          "optional": true
+        },
+        {
+          "id": "pvdd",
+          "aliases": [
+            "pvdd_4"
+          ],
+          "role": "power"
+        },
+        {
+          "id": "nmute",
+          "aliases": [
+            "~mute"
+          ],
+          "optional": true
+        },
+        {
+          "id": "vdd"
+        },
+        {
+          "id": "inl",
+          "optional": true
+        },
+        {
+          "id": "vref",
+          "optional": true
+        },
+        {
+          "id": "inr",
+          "optional": true
+        },
+        {
+          "id": "gnd"
+        },
+        {
+          "id": "nshdn",
+          "aliases": [
+            "~shdn"
+          ],
+          "optional": true
+        },
+        {
+          "id": "nout_r",
+          "aliases": [
+            "-out_r"
+          ],
+          "optional": true
+        },
+        {
+          "id": "pout_r",
+          "aliases": [
+            "+out_r"
+          ],
+          "optional": true
+        }
+      ],
+      "parameters": [
+        {
+          "name": "gain",
+          "type": "number",
+          "unit": "V/V",
+          "description": "Köprü çıkışının toplam kazancı (24 dB).",
+          "default": 15.85,
+          "min": 1,
+          "max": 100
+        },
+        {
+          "name": "quiescentCurrent",
+          "type": "number",
+          "unit": "A",
+          "description": "Yüksüz besleme akımı.",
+          "default": 0.01,
+          "min": 0
+        }
+      ],
+      "limitations": [
+        "Harmonik bozulma, gürültü, ısıl kapanma ve soğutucu hesabı benzetilmez.",
+        "Çıkış, belgelenen en büyük salınım ve akım sınırında kırpılır.",
+        "Çıkış anahtarlama dalgası (260 kHz PWM) yerine ortalama değer benzetilir; elektromanyetik girişim ve anahtarlama kaybı yoktur."
+      ],
+      "validation": {
+        "reference": "Diodes Inc. PAM8403: kazanç 24 dB, köprü (BTL) çıkış, R_DS(on) 0,18 Ω, MUTE/SHDN alçakken susar",
+        "tests": [
+          "tests/models/audio.test.ts"
         ]
       }
     },
@@ -15353,10 +20592,10 @@
           "name": "rows",
           "type": "number",
           "unit": "",
-          "description": "Satır sayısı.",
+          "description": "Satır sayısı (20×4 ve 16×4 modüllerde 4).",
           "default": 2,
           "min": 1,
-          "max": 2
+          "max": 4
         },
         {
           "name": "supplyCurrent",
@@ -42167,80 +47406,6 @@
       "parameters": [],
       "limitations": [
         "Uygulanmadı: Tek hat sayısal protokol modeli uygulanmadı. Bileşen simülasyonda açık devre sayılır ve tanılama ile bildirilir."
-      ]
-    },
-    {
-      "modelId": "phototransistor",
-      "aliases": [],
-      "displayName": {
-        "tr": "Fototransistör",
-        "en": "Phototransistor"
-      },
-      "category": "sensor",
-      "domain": "none",
-      "capability": "not-implemented",
-      "capabilityLabel": "Uygulanmadı",
-      "fidelity": "none",
-      "analyses": {
-        "dc": false,
-        "ac": false,
-        "transient": false,
-        "digital": false
-      },
-      "pins": [],
-      "parameters": [],
-      "limitations": [
-        "Uygulanmadı: Işık akımı modeli doğrulanmadı. Bileşen simülasyonda açık devre sayılır ve tanılama ile bildirilir."
-      ]
-    },
-    {
-      "modelId": "microphone",
-      "aliases": [
-        "electret-microphone"
-      ],
-      "displayName": {
-        "tr": "Mikrofon",
-        "en": "Microphone"
-      },
-      "category": "sensor",
-      "domain": "none",
-      "capability": "not-implemented",
-      "capabilityLabel": "Uygulanmadı",
-      "fidelity": "none",
-      "analyses": {
-        "dc": false,
-        "ac": false,
-        "transient": false,
-        "digital": false
-      },
-      "pins": [],
-      "parameters": [],
-      "limitations": [
-        "Uygulanmadı: Akustik giriş modeli uygulanmadı. Bileşen simülasyonda açık devre sayılır ve tanılama ile bildirilir."
-      ]
-    },
-    {
-      "modelId": "transformer",
-      "aliases": [],
-      "displayName": {
-        "tr": "Transformatör",
-        "en": "Transformer"
-      },
-      "category": "passive",
-      "domain": "none",
-      "capability": "not-implemented",
-      "capabilityLabel": "Uygulanmadı",
-      "fidelity": "none",
-      "analyses": {
-        "dc": false,
-        "ac": false,
-        "transient": false,
-        "digital": false
-      },
-      "pins": [],
-      "parameters": [],
-      "limitations": [
-        "Uygulanmadı: Bağlaşık bobin modeli uygulanmadı. Bileşen simülasyonda açık devre sayılır ve tanılama ile bildirilir."
       ]
     },
     {

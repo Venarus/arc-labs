@@ -1,6 +1,6 @@
 /**
  * Analog tümdevre modelleri: işlemsel yükselteçler (genel, LM741, LM358, LM324),
- * karşılaştırıcı (LM393), ses yükselteci (LM386, deneysel) ve NE555 zamanlayıcı.
+ * karşılaştırıcı (LM393), NE555 zamanlayıcı ve enstrümantasyon yükselteci.
  *
  * Ön ayar değerleri veri sayfalarındaki TİPİK büyüklüklere dayanan davranışsal
  * yaklaşımlardır; üretici SPICE modeli değildir ve garanti edilen sınır
@@ -451,74 +451,6 @@ export const lm339Model = comparatorModel({
   tests: [IC_TESTS, 'tests/models/families.test.ts'],
 });
 
-export const lm386Model: ComponentSimulationModel = {
-  modelId: 'lm386',
-  aliases: ['lm386n', 'lm386n-1', 'lm386n-3'],
-  displayName: { tr: 'LM386 ses güç yükselteci', en: 'LM386 audio power amplifier' },
-  category: 'analog-ic',
-  domain: 'analog',
-  capability: 'experimental',
-  fidelity: 'behavioral',
-  pins: [
-    { id: 'gain1', aliases: ['1', 'GAIN'], role: 'no-connect' },
-    pin('in-', ['2', '-IN', 'inn']),
-    pin('in+', ['3', '+IN', 'inp']),
-    pin('gnd', ['4', 'GND'], 'ground'),
-    pin('out', ['5', 'VOUT', 'output']),
-    pin('vs', ['6', 'VS', 'vcc', 'v+'], 'power'),
-    { id: 'bypass', aliases: ['7'], role: 'no-connect' },
-    { id: 'gain8', aliases: ['8'], role: 'no-connect' },
-  ],
-  parameters: [
-    numberParam('gain', 'V/V', 'Gerilim kazancı (20–200). Kazanç bacakları (1, 8) arasındaki dış ağ modellenmez; kazanç bu parametreyle verilir.', {
-      default: 20,
-      min: 20,
-      max: 200,
-    }),
-    numberParam('bandwidth', 'Hz', 'Kazanç 20 iken −3 dB bant genişliği.', { default: 300e3, min: 0, exclusiveMin: true }),
-    numberParam('inputResistance', 'Ω', 'Her girişin toprağa giriş direnci.', { default: 50e3, min: 0, exclusiveMin: true }),
-    numberParam('outputResistance', 'Ω', 'Çıkış direnci.', { default: 1, min: 0, exclusiveMin: true }),
-    numberParam('outputDrop', 'V', 'Çıkışın her raya en fazla yaklaşabildiği fark.', { default: 1, min: 0 }),
-  ],
-  limitations: [
-    'DENEYSEL davranışsal model: V_çıkış = V_s/2 + kazanç·(V₊ − V₋), tek kutup, raylara kıskaç. Veri sayfası ' +
-      'eğrileriyle doğrulanmamıştır.',
-    'Kazanç (1, 8) ve BYPASS (7) bacakları elektriksel olarak modellenmez; kazanç "gain" parametresiyle verilir.',
-    'Bozulma, çıkış gücü sınırı, ısıl koruma ve durgun akım modellenmez.',
-  ],
-  validation: validated('Yalnızca işlevsel denetim: DC çıkış V_s/2 ve küçük sinyal kazancı (veri sayfası doğrulaması değil)', IC_TESTS),
-  ratings: {
-    maxSupplyVoltage: 15,
-    minSupplyVoltage: 4,
-    source: 'Texas Instruments LM386 veri sayfası (SNAS545): LM386N-1/-3 mutlak en yüksek besleme 15 V, çalışma 4–12 V',
-  },
-  buildAnalog(ctx: AnalogBuildContext): void {
-    const params = ctx.params;
-    const rails = supplyNodes(ctx, 'vs', 'gnd');
-    const gain = params.num('gain');
-    const inputResistance = params.num('inputResistance');
-    for (const input of ['in+', 'in-']) {
-      if (!ctx.isConnected(input)) continue;
-      ctx.add(new Resistor(ctx.elementId(`r${input}`), ctx.componentId, ctx.node(input), rails.negative, inputResistance, [input, 'gnd']));
-    }
-    addAmplifier(
-      ctx,
-      undefined,
-      { inp: 'in+', inn: 'in-', out: 'out', positive: 'vs', negative: 'gnd' },
-      rails,
-      {
-        gain,
-        // Kazanç–bant genişliği sabit: kazanç 20'de `bandwidth`.
-        gbw: 20 * params.num('bandwidth'),
-        outputResistance: params.num('outputResistance'),
-        dropHigh: params.num('outputDrop'),
-        dropLow: params.num('outputDrop'),
-      },
-    );
-  },
-  checkRatings: supplyCheck('vs', 'gnd'),
-};
-
 /* ------------------------------------------------------------------ */
 /* NE555                                                                 */
 /* ------------------------------------------------------------------ */
@@ -746,7 +678,6 @@ export const ANALOG_IC_MODELS: ComponentSimulationModel[] = [
   lm393Model,
   singleComparatorModel,
   lm339Model,
-  lm386Model,
   ne555Model,
   ne556Model,
   instrumentationAmplifierModel,
