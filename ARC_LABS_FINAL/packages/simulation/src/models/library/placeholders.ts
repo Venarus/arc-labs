@@ -22,15 +22,6 @@ interface Placeholder {
 }
 
 const PLACEHOLDERS: Placeholder[] = [
-  // Mikrodenetleyici kartları (uzun vadeli hedefler)
-  { modelId: 'arduino-mega-2560', aliases: ['arduino-mega'], tr: 'Arduino Mega 2560', en: 'Arduino Mega 2560', category: 'microcontroller', domain: 'microcontroller', reason: 'ATmega2560 çevre birimleri ve bacak eşlemesi doğrulanmadı.' },
-  { modelId: 'arduino-leonardo', tr: 'Arduino Leonardo', en: 'Arduino Leonardo', category: 'microcontroller', domain: 'microcontroller', reason: 'ATmega32U4 (USB çevre birimi dahil) emülasyonu uygulanmadı.' },
-  { modelId: 'arduino-micro', tr: 'Arduino Micro', en: 'Arduino Micro', category: 'microcontroller', domain: 'microcontroller', reason: 'ATmega32U4 emülasyonu uygulanmadı.' },
-  { modelId: 'esp32', aliases: ['esp32-devkit', 'esp32-wroom'], tr: 'ESP32', en: 'ESP32', category: 'microcontroller', domain: 'microcontroller', reason: 'Xtensa/RISC-V çekirdek ve Wi-Fi/Bluetooth çevre birimi emülasyonu bu sürümün kapsamı dışındadır.' },
-  { modelId: 'esp8266', aliases: ['nodemcu', 'wemos-d1-mini'], tr: 'ESP8266', en: 'ESP8266', category: 'microcontroller', domain: 'microcontroller', reason: 'Xtensa çekirdek emülasyonu uygulanmadı.' },
-  { modelId: 'stm32', aliases: ['stm32-blue-pill', 'stm32f103'], tr: 'STM32', en: 'STM32', category: 'microcontroller', domain: 'microcontroller', reason: 'ARM Cortex-M çekirdek ve çevre birimi emülasyonu uygulanmadı.' },
-  { modelId: 'raspberry-pi-pico', aliases: ['pico', 'rp2040'], tr: 'Raspberry Pi Pico', en: 'Raspberry Pi Pico', category: 'microcontroller', domain: 'microcontroller', reason: 'RP2040 (çift çekirdekli Cortex-M0+) emülasyonu uygulanmadı.' },
-  { modelId: 'raspberry-pi-pico-w', aliases: ['pico-w'], tr: 'Raspberry Pi Pico W', en: 'Raspberry Pi Pico W', category: 'microcontroller', domain: 'microcontroller', reason: 'RP2040 ve kablosuz modül emülasyonu uygulanmadı.' },
   // Karmaşık modüller ve doğrulanmış davranışı henüz kurulmamış parçalar
   { modelId: 'oled-ssd1306', aliases: ['oled', 'oled-128x64'], tr: 'OLED ekran (SSD1306)', en: 'OLED display (SSD1306)', category: 'display', reason: 'I²C/SPI ekran denetleyici modeli uygulanmadı.' },
   { modelId: 'dht11', aliases: ['dht22'], tr: 'DHT11/DHT22', en: 'DHT11/DHT22', category: 'sensor', reason: 'Tek hat sayısal protokol modeli uygulanmadı.' },

@@ -1,7 +1,7 @@
 /**
  * DC çalışma noktası: Newton–Raphson + yakınsama yardımcıları.
  *
- * Strateji sırası: (1) doğrudan Newton, (2) gmin adımlama, (3) kaynak adımlama.
+ * Strateji sırası: (1) doğrudan Newton, (2) gmin adımlama, (3) kaynak adımlama, (4) sahte geçici çözüm.
  * Hiçbiri yakınsamazsa açık hata durumu ve eyleme dönük tanılama döner;
  * uydurma sonuç üretilmez.
  */
@@ -121,6 +121,13 @@ function sourceStepping(system: AnalogSystem): NewtonOutcome | null {
   return outcome;
 }
 
+/** Kullanıcıya bildirilen yakınsama yardımcıları. */
+const AID_NAMES: Partial<Record<ConvergenceInfo['method'], string>> = {
+  'gmin-stepping': 'gmin adımlama',
+  'source-stepping': 'kaynak adımlama',
+  'pseudo-transient': 'sahte geçici çözüm',
+};
+
 /** Yakınsamış çözümü elemanların yineleme belleğine işler (sonraki çözümler buradan sürer). */
 function commit(system: AnalogSystem): void {
   const ctx = system.ctx;
@@ -149,6 +156,11 @@ function solveOnce(system: AnalogSystem, keepGuess: boolean): { outcome: NewtonO
     const stepped = sourceStepping(system);
     if (stepped) return { outcome: stepped, method: 'source-stepping' };
   }
+  prepareContext(system);
+  system.x.fill(0);
+  resetIterationMemory(system);
+  const relaxed = system.relax(system.options.maxDcIterations);
+  if (relaxed.converged) return { outcome: relaxed, method: 'pseudo-transient' };
   prepareContext(system);
   // Başarısızlıkta ilk (doğrudan) denemenin bilgisi raporlanır.
   outcome = firstFailure;
@@ -252,11 +264,8 @@ export function solveOperatingPoint(
 
   if (outcome.converged) {
     commit(system);
-    if (method === 'gmin-stepping' || method === 'source-stepping') {
-      diagnostics.add('NUM_CONVERGENCE_AID', {
-        params: { method: method === 'gmin-stepping' ? 'gmin adımlama' : 'kaynak adımlama' },
-      });
-    }
+    const aid = AID_NAMES[method];
+    if (aid !== undefined) diagnostics.add('NUM_CONVERGENCE_AID', { params: { method: aid } });
   } else if (!options.silent) {
     reportSolveFailure(system, outcome, diagnostics, options.context ?? '');
   }

@@ -450,6 +450,10 @@ export interface ChipOptions extends CommonOptions {
   logic?: ChipLogic;
   /** true: besleme bacakları boşsa anma gerilimiyle beslenmiş sayılır (USB'den beslenen kartlar). */
   internalSupply?: boolean;
+  /** true: besleme bacağına dışarıdan bir şey bağlı olmasa da parça rayını kendi üretir (USB, VIN). */
+  energized?(p: PartBuilder): boolean;
+  /** Saf sayısal analizde besleme çıkışlarını süren aygıtlar. */
+  rails?(ctx: DigitalBuildContext): void;
   /** Analog elemanlar (referans, yük, sensör elemanı). */
   build?(p: PartBuilder): void;
   program: ChipProgram;
@@ -507,7 +511,9 @@ export function chip(options: ChipOptions): ComponentSimulationModel {
     },
     buildAnalog(ctx) {
       const builder = new PartBuilder(ctx);
-      if (ctx.isConnected(supplyPin) && ctx.isConnected(groundPin)) {
+      const energized = options.energized?.(builder) ?? false;
+      const isConnected = (name: string): boolean => ctx.isConnected(name) || (energized && (name === supplyPin || name === groundPin));
+      if (isConnected(supplyPin) && isConnected(groundPin)) {
         builder.quiescent(supplyPin, groundPin, ctx.params.num('nominalSupply'), ctx.params.num('supplyCurrent'));
       }
       options.build?.(builder);
@@ -527,7 +533,7 @@ export function chip(options: ChipOptions): ComponentSimulationModel {
         params: ctx.params,
         state: { ...surroundings, ...ctx.state },
         node: (name) => ctx.node(name),
-        isConnected: (name) => ctx.isConnected(name),
+        isConnected,
         definitionPin: (name) => ctx.definitionPin(name),
         elementId: (suffix) => ctx.elementId(suffix),
         add: (element) => ctx.add(element),
@@ -535,6 +541,7 @@ export function chip(options: ChipOptions): ComponentSimulationModel {
       });
     },
     buildDigital: (ctx: DigitalBuildContext) => {
+      options.rails?.(ctx);
       // Aygıt kendini bağlama ekler.
       new ChipDevice(ctx, pins.chip, options.program, ctx.params.num('propagationDelay'));
     },

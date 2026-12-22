@@ -381,7 +381,7 @@ export interface ConvergenceInfo {
   /** Son yinelemedeki en büyük göreli değişim. */
   maxDelta: number;
   /** Kullanılan strateji. */
-  method: 'linear' | 'newton' | 'gmin-stepping' | 'source-stepping' | 'none';
+  method: 'linear' | 'newton' | 'gmin-stepping' | 'source-stepping' | 'pseudo-transient' | 'none';
   solver: 'dense' | 'sparse' | 'none';
   unknowns: number;
   /** Geçici durum: kabul edilen/geri çevrilen adım sayıları. */

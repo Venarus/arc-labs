@@ -479,7 +479,15 @@ export class Parser {
     }
     const added = this.addFunction(fn);
     if (this.is('{')) {
-      if (added.body !== null && added !== fn) this.fail(`"${fn.name}" işlevi iki kez tanımlanmış.`, fn.at);
+      if (added.body !== null && added !== fn) {
+        // 32 bit işlemcilerde int ile long aynı türe karşılık gelir; ikisi için de yazılmış aşırı yüklemelerin
+        // ilki geçerlidir. 16 bitte ya da aynı türlerle yazılmış ikinci gövde gerçek bir yinelemedir.
+        if (this.arch.intSize === 2 && fn.at.file === '') this.fail(`"${fn.name}" işlevi iki kez tanımlanmış.`, fn.at);
+        if (owner !== null) this.scopes.push(owner.types);
+        this.block();
+        if (owner !== null) this.scopes.pop();
+        return;
+      }
       added.inits = fn.inits;
       if (owner !== null) this.scopes.push(owner.types);
       added.body = this.block();

@@ -56,8 +56,13 @@ Strateji sırası:
 1. **Doğrudan Newton** (`maxDcIterations`, varsayılan 200).
 2. **gmin adımlama:** tüm düğümlere toprağa büyük bir iletkenlik eklenir, çözülür, iletkenlik adım adım `gmin` düzeyine indirilir.
 3. **Kaynak adımlama:** bağımsız kaynaklar 0'dan anma değerine kademeli yükseltilir.
+4. **Sahte geçici çözüm** (pseudo-transient continuation, `AnalogSystem.relax`): her düğüm önceki değerine bir iletkenlikle
+   bağlanır; iletkenlik her başarılı adımda küçültülür, başarısızlıkta büyütülür ve sonunda tamamen kaldırılır. Akım sınırlı
+   kart beslemeleri gibi S biçimli özeğrilerde Newton iki nokta arasında salındığında kullanılır. Aynı yöntem, geçici durum
+   analizinde en küçük adımda bile yakınsanamazsa son çare olarak devreye girer.
 
-Kullanılan strateji sonuçta bildirilir (`convergence.method`: `linear`, `newton`, `gmin-stepping`, `source-stepping`) ve yardım
+Kullanılan strateji sonuçta bildirilir (`convergence.method`: `linear`, `newton`, `gmin-stepping`, `source-stepping`,
+`pseudo-transient`) ve yardım
 gerektiğinde `NUM_CONVERGENCE_AID` bilgi kaydı eklenir. Hiçbiri yakınsamazsa durum `failed`, tanılama `NUM_NO_CONVERGENCE`
 ("Simülasyon yakınsamadı") olur; uydurma sonuç döndürülmez.
 

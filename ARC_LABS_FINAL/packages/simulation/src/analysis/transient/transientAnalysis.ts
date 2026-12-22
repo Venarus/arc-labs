@@ -482,8 +482,18 @@ export class TransientRun implements AnalysisRun {
       ctx.theta = 0;
       ctx.sourceScale = 1;
       system.diagonalGmin = 0;
-      const outcome = system.newton(Math.max(system.options.maxDcIterations, system.options.maxTransientIterations));
+      const limit = Math.max(system.options.maxDcIterations, system.options.maxTransientIterations);
+      let outcome = system.newton(limit);
       this.operatingPointMethod = system.hasNonlinear ? 'newton' : 'linear';
+      if (!outcome.converged && system.hasNonlinear) {
+        system.x.fill(0);
+        for (const element of this.rejectors) (element.reject as () => void)();
+        const relaxed = system.relax(limit);
+        if (relaxed.converged) {
+          outcome = relaxed;
+          this.operatingPointMethod = 'pseudo-transient';
+        }
+      }
       this.lastResidual = outcome.residualNorm;
       this.lastDelta = outcome.maxDelta;
       if (!outcome.converged) {
@@ -716,7 +726,13 @@ export class TransientRun implements AnalysisRun {
       x.set(this.predicted);
       x[this.n] = 0;
 
-      const outcome = system.newton(system.options.maxTransientIterations);
+      let outcome = system.newton(system.options.maxTransientIterations);
+      if (outcome.failure === 'iteration-limit' && h <= this.minStep * 1.0001) {
+        // En küçük adımda bile salınıyor: düğümler önceki değerlerinden adım adım yürütülür.
+        this.rollback();
+        outcome = system.relax(system.options.maxDcIterations);
+        forcedStep = true;
+      }
       this.lastResidual = outcome.residualNorm;
       this.lastDelta = outcome.maxDelta;
       if (!outcome.converged) {

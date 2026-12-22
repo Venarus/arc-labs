@@ -47,6 +47,8 @@ export class AnalogSystem {
 
   private readonly xNew: Float64Array;
   private readonly diagonalHandles: Int32Array;
+  /** Sahte geçici çözümde düğümlerin `diagonalGmin` ile bağlandığı değerler; aksi halde null. */
+  private anchor: Float64Array | null = null;
   private complexSystem: ComplexLinearSystem | null = null;
   private readonly elements: AnalogElement[];
 
@@ -130,14 +132,45 @@ export class AnalogSystem {
     ctx.limited = false;
     for (let i = 0; i < elements.length; i++) (elements[i] as AnalogElement).load(ctx);
     if (this.diagonalGmin > 0) {
-      const A = this.real.A;
-      const handles = this.diagonalHandles;
+      const { A, b } = this.real;
+      const { diagonalHandles: handles, anchor } = this;
       const g = this.diagonalGmin;
       for (let i = 0; i < handles.length; i++) {
         const handle = handles[i] as number;
         A[handle] = (A[handle] as number) + g;
+        if (anchor !== null) b[i] = (b[i] as number) + g * (anchor[i] as number);
       }
     }
+  }
+
+  /**
+   * Sahte geçici çözüm (pseudo-transient continuation): her düğüm kendi önceki değerine azalan bir
+   * iletkenlikle bağlanır, böylece devre – kapasiteleri doluyormuş gibi – çözüme adım adım yürür.
+   * Newton'un iki nokta arasında gidip geldiği devrelerde (S biçimli akım sınırları, eşikli kaynaklar)
+   * son çaredir. Sonuç, bağlar tamamen kaldırılarak yapılan olağan bir Newton çözümüdür.
+   */
+  relax(maxIterations: number): NewtonOutcome {
+    const { x } = this;
+    const anchor = Float64Array.from(x);
+    let conductance = 1;
+    let growth = 2;
+    this.anchor = anchor;
+    for (let step = 0; step < 300 && conductance > 1e-12 && conductance < 1e7; step++) {
+      this.diagonalGmin = conductance;
+      if (this.newton(maxIterations).converged) {
+        anchor.set(x);
+        conductance /= growth;
+        growth = Math.min(10, growth * 1.4);
+      } else {
+        x.set(anchor);
+        for (const element of this.elements) element.reject?.();
+        conductance *= 8;
+        growth = 1.3;
+      }
+    }
+    this.diagonalGmin = 0;
+    this.anchor = null;
+    return this.newton(maxIterations);
   }
 
   /**

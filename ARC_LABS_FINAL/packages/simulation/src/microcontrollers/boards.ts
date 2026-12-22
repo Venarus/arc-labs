@@ -18,11 +18,18 @@ import { LogicInput } from '../digital/devices.ts';
 import type { DigitalDevice, DigitalKernel } from '../digital/kernel.ts';
 import { secondsToPs } from '../digital/kernel.ts';
 import { VoltageSource } from '../models/elements/sources.ts';
+import { ChipDevice } from '../digital/chipDevice.ts';
+import type { ChipPin } from '../digital/chipDevice.ts';
+import { boardEnergized, boardSupply, SKETCH_LIMITS, SKETCH_PARAMETER } from '../models/library/boards.ts';
 import { booleanParam, numberParam, pin, validated } from '../models/library/helpers.ts';
+import { PartBuilder } from '../models/library/part.ts';
 import type { AnalogBuildContext, ComponentSimulationModel, LogicFamily, ModelPinSpec, ParamReader } from '../models/types.ts';
 import { LOGIC_HIGH, LOGIC_HIGH_Z, LOGIC_LOW } from '../shared/constants.ts';
 import type { LogicValue } from '../shared/constants.ts';
 import type { ParameterMap } from '../shared/types.ts';
+import { sketchTarget } from '../sketch/arduino.ts';
+import { SketchBoard } from '../sketch/board.ts';
+import { UNO_PROFILE } from '../sketch/profiles.ts';
 import { ATMEGA328P_FLASH_BYTES, Atmega328p } from './atmega328p.ts';
 import type { AvrPort } from './atmega328p.ts';
 import { FirmwareError, parseIntelHex } from './intelHex.ts';
@@ -214,7 +221,15 @@ export class AvrBoardDevice implements DigitalDevice {
   }
 }
 
-const BOARD_TESTS = 'tests/mcu/mcu.test.ts';
+const BOARD_TESTS = ['tests/mcu/mcu.test.ts', 'tests/sketch/boards.test.ts'];
+
+const POWER = { rail: '5v', vin: 'VIN', five: '5V', three: '3V3' } as const;
+
+/** Defter çalıştırırken kartın bacakları. */
+const SKETCH_PINS: ChipPin[] = [
+  ...UNO_PROFILE.pins.map((entry): ChipPin => ({ id: entry.id, kind: 'io', pull: 'switchable' })),
+  { id: 'RESET', kind: 'input', pull: 'up' },
+];
 
 function boardPins(): ModelPinSpec[] {
   const pins: ModelPinSpec[] = [];
@@ -263,7 +278,8 @@ function boardModel(modelId: string, aliases: string[], name: { tr: string; en: 
     fidelity: 'behavioral',
     pins: boardPins(),
     parameters: [
-      { name: 'firmware', type: 'string', description: 'Aygıt yazılımı (Intel HEX metni). Verilmezse işlemci çalıştırılmaz.' },
+      { name: 'firmware', type: 'string', description: 'Aygıt yazılımı (Intel HEX metni). Verilirse defter yerine bu çalıştırılır.' },
+      { ...SKETCH_PARAMETER, description: 'Kartta çalışacak Arduino programı (kaynak metni). Ne defter ne HEX verilirse kart çalışmaz.' },
       numberParam('clockFrequency', 'Hz', 'İşlemci saat frekansı.', { default: 16e6, min: 0, exclusiveMin: true }),
       numberParam('syncInterval', 's', 'Eşzamanlama aralığı (giriş örnekleme gecikmesinin üst sınırı).', { default: 20e-6, min: 0, exclusiveMin: true }),
       booleanParam('usbPowered', 'Kart USB üzerinden besleniyor: 5V ve 3V3 bacakları besleme çıkışıdır.', true),
@@ -282,23 +298,24 @@ function boardModel(modelId: string, aliases: string[], name: { tr: string; en: 
       numberParam('nominalSupply', 'V', 'Besleme gerilimi (USB beslemede ve saf sayısal analizde).', { default: 5, min: 0, exclusiveMin: true }),
     ],
     limitations: [
-      'ATmega328P çekirdeği ve çevre birimleri avr8js ile emüle edilir: AVR komut kümesi, kesmeler, G/Ç (D0–D13, ' +
+      'HEX çalıştırırken ATmega328P çekirdeği ve çevre birimleri avr8js ile emüle edilir: AVR komut kümesi, kesmeler, G/Ç (D0–D13, ' +
         'A0–A5), zamanlayıcı 0/1/2 (PWM), USART0 (bayt düzeyinde) ve ADC. EEPROM, SPI, I²C, gözetim zamanlayıcısı, ' +
-        'uyku kipleri ve önyükleyici emüle EDİLMEZ.',
+        'uyku kipleri ve önyükleyici emüle EDİLMEZ; bunları kullanan programları defter olarak çalıştırın.',
+      ...SKETCH_LIMITS,
       'USART bayt düzeyindedir: gönderilen son 4096 bayt bileşen durumunda (serialOutput), gönderilen baytların toplamı ' +
         'serialBytes ile raporlanır; D1 (TX) bacağında bit düzeyinde dalga biçimi üretilmez. Bayt süresi yazılımın kurduğu ' +
         'bit hızından hesaplanır. Alınan baytlar "serialInput" durum alanıyla verilir (en çok 4096 bayt kuyrukta bekler).',
       'Giriş bacakları ve ADC, eşzamanlama aralığında (varsayılan 20 µs) örneklenir; çıkış kenarları çevrim hassasiyetindedir.',
       'Kart üzeri bileşenler (LED, kristal, USB–seri dönüştürücü, gerilim düzenleyiciler) modellenmez: USB beslemede 5V ve ' +
-        '3V3 bacakları ideal kaynak + küçük seri dirençtir; VIN girişi kullanılmaz.',
+        '3V3 bacakları ideal kaynak + küçük seri dirençtir. USB kapalıyken VIN ucundan 1 V düşümlü düzenleyici beslenir.',
       'G/Ç elektriksel modeli basitleştirilmiştir (sabit çıkış direnci, ideal eşikler); koruma diyotları ve bacak başına ' +
         'akım sınırı (40 mA) modellenmez.',
       'Kart üzerindeki sıfırlama düğmesi işlemciyi doğrudan sıfırlamada tutar; RESET başlık bacağına bağlı dış devre ' +
         'düğmeye basıldığını görmez (düğmenin hattı toprağa çekmesi ve karttaki 10 kΩ çekme direnci modellenmez).',
     ],
     validation: validated(
-      'Özgün AVR aygıt yazılımlarının yürütülmesi: çevrim-kesin G/Ç zamanlaması, Timer0 PWM, USART, ADC, INT0 kesmesi',
-      BOARD_TESTS,
+      'Özgün AVR aygıt yazılımlarının ve defterlerin yürütülmesi: G/Ç zamanlaması, PWM, USART, ADC, kesme',
+      ...BOARD_TESTS,
     ),
     sourceTerminals: ['5V', 'GND'],
     internalConnections: () => [
@@ -308,9 +325,14 @@ function boardModel(modelId: string, aliases: string[], name: { tr: string; en: 
     digitalInterface: { supplyPin: '5V', groundPin: 'GND', family, internalSupply: true },
     buildAnalog(ctx: AnalogBuildContext): void {
       const params = ctx.params;
+      const builder = new PartBuilder(ctx);
+      // Yalnızca GND ve bir G/Ç bacağı bağlandığında da kart USB'den çalışır.
+      const energized = boardEnergized(builder, POWER, 'GND');
+      const isConnected = (name: string): boolean => ctx.isConnected(name) || (energized && (name === '5V' || name === 'GND'));
+      if (energized && !params.bool('usbPowered')) boardSupply(builder, POWER, 'GND');
       if (params.bool('usbPowered')) {
         const ground = ctx.node('GND');
-        if (ctx.isConnected('5V')) {
+        if (isConnected('5V')) {
           ctx.add(new VoltageSource(ctx.elementId('reg5'), ctx.componentId, ctx.node('5V'), ground, { waveform: { type: 'dc', value: params.num('nominalSupply') }, seriesResistance: 0.2 }, ['5V', 'GND']));
         }
         if (ctx.isConnected('3V3')) {
@@ -331,7 +353,7 @@ function boardModel(modelId: string, aliases: string[], name: { tr: string; en: 
         params,
         state: ctx.state,
         node: (name) => ctx.node(name),
-        isConnected: (name) => ctx.isConnected(name),
+        isConnected,
         definitionPin: (name) => ctx.definitionPin(name),
         elementId: (suffix) => ctx.elementId(suffix),
         add: (element) => ctx.add(element),
@@ -341,8 +363,20 @@ function boardModel(modelId: string, aliases: string[], name: { tr: string; en: 
     buildDigital(ctx: DigitalBuildContext): void {
       const params = ctx.params;
       const componentId = ctx.componentId;
-      const mcu = new Atmega328p(params.num('clockFrequency'));
+      const rails = (): void => {
+        if (ctx.mixed) return;
+        // Saf sayısal analizde besleme bacakları mantık rayı olarak sürülür.
+        if (ctx.isConnected('5V')) ctx.add(new LogicInput(ctx.elementId('rail5'), componentId, ctx.output('5V'), LOGIC_HIGH));
+        if (ctx.isConnected('3V3')) ctx.add(new LogicInput(ctx.elementId('rail3'), componentId, ctx.output('3V3'), LOGIC_HIGH));
+        if (ctx.isConnected('GND')) ctx.add(new LogicInput(ctx.elementId('railg'), componentId, ctx.output('GND'), LOGIC_LOW));
+      };
       const firmware = params.strOr('firmware', '').trim();
+      if (firmware.length === 0 && params.strOr('sketch', '').trim().length > 0) {
+        rails();
+        new ChipDevice(ctx, SKETCH_PINS, (io) => new SketchBoard(io, UNO_PROFILE, sketchTarget(UNO_PROFILE)), 0);
+        return;
+      }
+      const mcu = new Atmega328p(params.num('clockFrequency'));
       if (firmware.length === 0) {
         ctx.diagnostics.add('MCU_FIRMWARE_MISSING', { params: { componentId }, componentIds: [componentId] });
       } else {
@@ -367,12 +401,7 @@ function boardModel(modelId: string, aliases: string[], name: { tr: string; en: 
       for (let n = 0; n <= 7; n++) addPin(`D${n}`, 'D', n, -1);
       for (let n = 8; n <= 13; n++) addPin(`D${n}`, 'B', n - 8, -1);
       for (let n = 0; n <= 5; n++) addPin(`A${n}`, 'C', n, n);
-      if (!ctx.mixed) {
-        // Saf sayısal analizde besleme bacakları mantık rayı olarak sürülür.
-        if (ctx.isConnected('5V')) ctx.add(new LogicInput(ctx.elementId('rail5'), componentId, ctx.output('5V'), LOGIC_HIGH));
-        if (ctx.isConnected('3V3')) ctx.add(new LogicInput(ctx.elementId('rail3'), componentId, ctx.output('3V3'), LOGIC_HIGH));
-        if (ctx.isConnected('GND')) ctx.add(new LogicInput(ctx.elementId('railg'), componentId, ctx.output('GND'), LOGIC_LOW));
-      }
+      rails();
       const resetPressedIn = (state: ParameterMap): boolean =>
         typeof state.resetPressed === 'boolean' ? state.resetPressed : params.bool('resetPressed');
       const device = new AvrBoardDevice(ctx.elementId(), componentId, mcu, pins, {

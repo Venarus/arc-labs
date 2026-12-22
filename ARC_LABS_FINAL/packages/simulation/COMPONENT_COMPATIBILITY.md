@@ -16,11 +16,11 @@ kayıtlardır; elle yazılmış iddia içermez.
 
 ## Özet
 
-- Kayıtlı model: **268**
+- Kayıtlı model: **303**
 - Tam uygulanmış ve doğrulanmış: **23**
-- Basitleştirilmiş ve doğrulanmış: **232**
+- Basitleştirilmiş ve doğrulanmış: **275**
 - Deneysel: **0**
-- Uygulanmadı (yalnızca kayıt arayüzü): **13**
+- Uygulanmadı (yalnızca kayıt arayüzü): **5**
 
 PC 3 bileşen kütüphanesindeki 100 bileşen türünün TAMAMI simülasyona hazır DEĞİLDİR. Bir bileşen tanımı, `simulation.modelId`
 alanıyla (veya tanım kimliği / takma adıyla) aşağıdaki modellerden birine eşlenirse simüle edilir; aksi halde açıkça bildirilir.
@@ -402,16 +402,51 @@ Simülasyon, fiziksel bir devrenin güvenliğini garanti etmez.
 | `74x245` | 74x245 sekizli çift yönlü veri yolu alıcı-vericisi | digital | Basitleştirilmiş ve doğrulanmış | davranışsal | — | — | — | ✓ | `tests/digital/logic-family.test.ts` |
 | `cd4049` | CD4049 altılı evirici tampon / seviye dönüştürücü | digital | Basitleştirilmiş ve doğrulanmış | davranışsal | — | — | — | ✓ | `tests/digital/logic-family.test.ts` |
 | `cd4050` | CD4050 altılı tampon / seviye dönüştürücü | digital | Basitleştirilmiş ve doğrulanmış | davranışsal | — | — | — | ✓ | `tests/digital/logic-family.test.ts` |
-| `arduino-uno` | Arduino Uno R3 | microcontroller | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | ✓ | `tests/mcu/mcu.test.ts` |
-| `arduino-nano` | Arduino Nano (Classic) | microcontroller | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | ✓ | `tests/mcu/mcu.test.ts` |
-| `arduino-mega-2560` | Arduino Mega 2560 | microcontroller | Uygulanmadı | — | — | — | — | — | — |
-| `arduino-leonardo` | Arduino Leonardo | microcontroller | Uygulanmadı | — | — | — | — | — | — |
-| `arduino-micro` | Arduino Micro | microcontroller | Uygulanmadı | — | — | — | — | — | — |
-| `esp32` | ESP32 | microcontroller | Uygulanmadı | — | — | — | — | — | — |
-| `esp8266` | ESP8266 | microcontroller | Uygulanmadı | — | — | — | — | — | — |
-| `stm32` | STM32 | microcontroller | Uygulanmadı | — | — | — | — | — | — |
-| `raspberry-pi-pico` | Raspberry Pi Pico | microcontroller | Uygulanmadı | — | — | — | — | — | — |
-| `raspberry-pi-pico-w` | Raspberry Pi Pico W | microcontroller | Uygulanmadı | — | — | — | — | — | — |
+| `arduino-uno` | Arduino Uno R3 | microcontroller | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | ✓ | `tests/mcu/mcu.test.ts`, `tests/sketch/boards.test.ts` |
+| `arduino-nano` | Arduino Nano (Classic) | microcontroller | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | ✓ | `tests/mcu/mcu.test.ts`, `tests/sketch/boards.test.ts` |
+| `arduino-pro-mini` | Arduino Pro Mini (5 V, 16 MHz) | mixed | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | ✓ | `tests/sketch/boards.test.ts` |
+| `arduino-mega-2560` | Arduino Mega 2560 | mixed | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | ✓ | `tests/sketch/boards.test.ts` |
+| `arduino-leonardo` | Arduino Leonardo | mixed | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | ✓ | `tests/sketch/boards.test.ts` |
+| `arduino-micro` | Arduino Micro | mixed | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | ✓ | `tests/sketch/boards.test.ts` |
+| `pro-micro` | SparkFun Pro Micro (ATmega32U4) | mixed | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | ✓ | `tests/sketch/boards.test.ts` |
+| `arduino-due` | Arduino Due (SAM3X8E) | mixed | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | ✓ | `tests/sketch/boards.test.ts` |
+| `arduino-nano-every` | Arduino Nano Every (ATmega4809) | mixed | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | ✓ | `tests/sketch/boards.test.ts` |
+| `arduino-nano-33` | Arduino Nano 33 ailesi (3,3 V) | mixed | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | ✓ | `tests/sketch/boards.test.ts` |
+| `xiao-samd21` | Seeed XIAO SAMD21 | mixed | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | ✓ | `tests/sketch/boards.test.ts` |
+| `xiao-rp2040` | Seeed XIAO RP2040 | mixed | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | ✓ | `tests/sketch/boards.test.ts` |
+| `xiao-esp32c3` | Seeed XIAO ESP32-C3 | mixed | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | ✓ | `tests/sketch/boards.test.ts` |
+| `esp32` | ESP32 geliştirme kartı | mixed | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | ✓ | `tests/sketch/boards.test.ts` |
+| `esp8266` | ESP8266 (NodeMCU, D1 mini) | mixed | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | ✓ | `tests/sketch/boards.test.ts` |
+| `esp-12f` | ESP-12F (ESP8266 modülü) | mixed | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | ✓ | `tests/sketch/boards.test.ts` |
+| `raspberry-pi-pico` | Raspberry Pi Pico (RP2040 / RP2350) | mixed | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | ✓ | `tests/sketch/boards.test.ts` |
+| `raspberry-pi-pico-w` | Raspberry Pi Pico W | mixed | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | ✓ | `tests/sketch/boards.test.ts` |
+| `mcu-rp2040` | RP2040 (QFN-56) | mixed | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | ✓ | `tests/sketch/boards.test.ts` |
+| `stm32-blue-pill` | STM32F103C8T6 | mixed | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | ✓ | `tests/sketch/boards.test.ts` |
+| `mcu-stm32f4` | STM32F401 / F411 (48 bacak) | mixed | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | ✓ | `tests/sketch/boards.test.ts` |
+| `stm32-black-pill` | STM32F411 Black Pill | mixed | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | ✓ | `tests/sketch/boards.test.ts` |
+| `stm32-nucleo-f401re` | STM32 Nucleo-F401RE | mixed | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | ✓ | `tests/sketch/boards.test.ts` |
+| `mcu-stm32f030` | STM32F030F4P6 | mixed | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | ✓ | `tests/sketch/boards.test.ts` |
+| `raspberry-pi` | Raspberry Pi (40 uçlu başlık) | mixed | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | ✓ | `tests/sketch/boards.test.ts` |
+| `mcu-atmega328` | ATmega48/88/168/328 | mixed | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | ✓ | `tests/sketch/boards.test.ts` |
+| `mcu-atmega8` | ATmega8A | mixed | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | ✓ | `tests/sketch/boards.test.ts` |
+| `mcu-atmega32u4` | ATmega32U4 | mixed | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | ✓ | `tests/sketch/boards.test.ts` |
+| `mcu-atmega1284` | ATmega644P / ATmega1284P | mixed | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | ✓ | `tests/sketch/boards.test.ts` |
+| `mcu-atmega32` | ATmega16A / ATmega32A | mixed | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | ✓ | `tests/sketch/boards.test.ts` |
+| `mcu-attiny85` | ATtiny25/45/85 | mixed | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | ✓ | `tests/sketch/boards.test.ts` |
+| `mcu-attiny13` | ATtiny13A | mixed | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | ✓ | `tests/sketch/boards.test.ts` |
+| `mcu-attiny84` | ATtiny24/44/84 | mixed | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | ✓ | `tests/sketch/boards.test.ts` |
+| `mcu-attiny2313` | ATtiny2313A | mixed | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | ✓ | `tests/sketch/boards.test.ts` |
+| `mcu-8051` | AT89C51 / AT89S52 (8051) | mixed | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | ✓ | `tests/sketch/boards.test.ts` |
+| `mcu-at89c2051` | AT89C2051 | mixed | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | ✓ | `tests/sketch/boards.test.ts` |
+| `mcu-pic12` | PIC12F629 / 675 / 683 | mixed | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | ✓ | `tests/sketch/boards.test.ts` |
+| `mcu-pic16f628` | PIC16F628A / PIC16F84A | mixed | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | ✓ | `tests/sketch/boards.test.ts` |
+| `mcu-pic16f690` | PIC16F690 | mixed | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | ✓ | `tests/sketch/boards.test.ts` |
+| `mcu-pic-28` | PIC16F876A / 886, PIC18F2550 | mixed | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | ✓ | `tests/sketch/boards.test.ts` |
+| `mcu-pic-40` | PIC16F877A / 887, PIC18F452 / 4520 / 4550 | mixed | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | ✓ | `tests/sketch/boards.test.ts` |
+| `mcu-msp430g2` | MSP430G2452 / G2553 | mixed | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | ✓ | `tests/sketch/boards.test.ts` |
+| `mcu-8085` | Intel 8085 | mixed | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | ✓ | `tests/sketch/boards.test.ts` |
+| `mcu-z80` | Zilog Z80 | mixed | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | ✓ | `tests/sketch/boards.test.ts` |
+| `mcu-65c02` | WDC 65C02 | mixed | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | ✓ | `tests/sketch/boards.test.ts` |
 | `oled-ssd1306` | OLED ekran (SSD1306) | none | Uygulanmadı | — | — | — | — | — | — |
 | `dht11` | DHT11/DHT22 | none | Uygulanmadı | — | — | — | — | — | — |
 | `neopixel` | Adreslenebilir LED (WS2812) | none | Uygulanmadı | — | — | — | — | — | — |
@@ -2907,12 +2942,15 @@ Doğrulama: CD4050 doğruluk tablosu: altı bağımsız tampon (A → G ... F �
 
 Takma adlar: `arduino-uno-r3`, `uno`, `uno-r3`
 
-Doğrulama: Özgün AVR aygıt yazılımlarının yürütülmesi: çevrim-kesin G/Ç zamanlaması, Timer0 PWM, USART, ADC, INT0 kesmesi
+Doğrulama: Özgün AVR aygıt yazılımlarının ve defterlerin yürütülmesi: G/Ç zamanlaması, PWM, USART, ADC, kesme
 
-- ATmega328P çekirdeği ve çevre birimleri avr8js ile emüle edilir: AVR komut kümesi, kesmeler, G/Ç (D0–D13, A0–A5), zamanlayıcı 0/1/2 (PWM), USART0 (bayt düzeyinde) ve ADC. EEPROM, SPI, I²C, gözetim zamanlayıcısı, uyku kipleri ve önyükleyici emüle EDİLMEZ.
+- HEX çalıştırırken ATmega328P çekirdeği ve çevre birimleri avr8js ile emüle edilir: AVR komut kümesi, kesmeler, G/Ç (D0–D13, A0–A5), zamanlayıcı 0/1/2 (PWM), USART0 (bayt düzeyinde) ve ADC. EEPROM, SPI, I²C, gözetim zamanlayıcısı, uyku kipleri ve önyükleyici emüle EDİLMEZ; bunları kullanan programları defter olarak çalıştırın.
+- Program, uygulamanın kendi Arduino C++ yorumlayıcısında çalışır; gerçek makine kodu üretilmez. Komut süreleri işlemci ailesinin ortalamasıdır: delay(), millis(), PWM, kesme ve veri yolu zamanları doğrudur, çevrim sayan kod değildir.
+- Desteklenmeyen dil özellikleri (şablon tanımı, std::, gömülü assembler, ISR(...) vektörleri, donanım yazmaçlarının çoğu) satır numarasıyla bildirilir. Wi-Fi, Bluetooth, dosya sistemi ve FreeRTOS görevleri yoktur.
+- Bacaklar sabit çıkış direnci ve ideal eşiklerle modellenir; bacak başına akım sınırı ve koruma diyotları yoktur.
 - USART bayt düzeyindedir: gönderilen son 4096 bayt bileşen durumunda (serialOutput), gönderilen baytların toplamı serialBytes ile raporlanır; D1 (TX) bacağında bit düzeyinde dalga biçimi üretilmez. Bayt süresi yazılımın kurduğu bit hızından hesaplanır. Alınan baytlar "serialInput" durum alanıyla verilir (en çok 4096 bayt kuyrukta bekler).
 - Giriş bacakları ve ADC, eşzamanlama aralığında (varsayılan 20 µs) örneklenir; çıkış kenarları çevrim hassasiyetindedir.
-- Kart üzeri bileşenler (LED, kristal, USB–seri dönüştürücü, gerilim düzenleyiciler) modellenmez: USB beslemede 5V ve 3V3 bacakları ideal kaynak + küçük seri dirençtir; VIN girişi kullanılmaz.
+- Kart üzeri bileşenler (LED, kristal, USB–seri dönüştürücü, gerilim düzenleyiciler) modellenmez: USB beslemede 5V ve 3V3 bacakları ideal kaynak + küçük seri dirençtir. USB kapalıyken VIN ucundan 1 V düşümlü düzenleyici beslenir.
 - G/Ç elektriksel modeli basitleştirilmiştir (sabit çıkış direnci, ideal eşikler); koruma diyotları ve bacak başına akım sınırı (40 mA) modellenmez.
 - Kart üzerindeki sıfırlama düğmesi işlemciyi doğrudan sıfırlamada tutar; RESET başlık bacağına bağlı dış devre düğmeye basıldığını görmez (düğmenin hattı toprağa çekmesi ve karttaki 10 kΩ çekme direnci modellenmez).
 
@@ -2920,12 +2958,428 @@ Doğrulama: Özgün AVR aygıt yazılımlarının yürütülmesi: çevrim-kesin 
 
 Takma adlar: `arduino-nano-classic`, `nano`, `arduino-nano-v3`
 
-Doğrulama: Özgün AVR aygıt yazılımlarının yürütülmesi: çevrim-kesin G/Ç zamanlaması, Timer0 PWM, USART, ADC, INT0 kesmesi
+Doğrulama: Özgün AVR aygıt yazılımlarının ve defterlerin yürütülmesi: G/Ç zamanlaması, PWM, USART, ADC, kesme
 
-- ATmega328P çekirdeği ve çevre birimleri avr8js ile emüle edilir: AVR komut kümesi, kesmeler, G/Ç (D0–D13, A0–A5), zamanlayıcı 0/1/2 (PWM), USART0 (bayt düzeyinde) ve ADC. EEPROM, SPI, I²C, gözetim zamanlayıcısı, uyku kipleri ve önyükleyici emüle EDİLMEZ.
+- HEX çalıştırırken ATmega328P çekirdeği ve çevre birimleri avr8js ile emüle edilir: AVR komut kümesi, kesmeler, G/Ç (D0–D13, A0–A5), zamanlayıcı 0/1/2 (PWM), USART0 (bayt düzeyinde) ve ADC. EEPROM, SPI, I²C, gözetim zamanlayıcısı, uyku kipleri ve önyükleyici emüle EDİLMEZ; bunları kullanan programları defter olarak çalıştırın.
+- Program, uygulamanın kendi Arduino C++ yorumlayıcısında çalışır; gerçek makine kodu üretilmez. Komut süreleri işlemci ailesinin ortalamasıdır: delay(), millis(), PWM, kesme ve veri yolu zamanları doğrudur, çevrim sayan kod değildir.
+- Desteklenmeyen dil özellikleri (şablon tanımı, std::, gömülü assembler, ISR(...) vektörleri, donanım yazmaçlarının çoğu) satır numarasıyla bildirilir. Wi-Fi, Bluetooth, dosya sistemi ve FreeRTOS görevleri yoktur.
+- Bacaklar sabit çıkış direnci ve ideal eşiklerle modellenir; bacak başına akım sınırı ve koruma diyotları yoktur.
 - USART bayt düzeyindedir: gönderilen son 4096 bayt bileşen durumunda (serialOutput), gönderilen baytların toplamı serialBytes ile raporlanır; D1 (TX) bacağında bit düzeyinde dalga biçimi üretilmez. Bayt süresi yazılımın kurduğu bit hızından hesaplanır. Alınan baytlar "serialInput" durum alanıyla verilir (en çok 4096 bayt kuyrukta bekler).
 - Giriş bacakları ve ADC, eşzamanlama aralığında (varsayılan 20 µs) örneklenir; çıkış kenarları çevrim hassasiyetindedir.
-- Kart üzeri bileşenler (LED, kristal, USB–seri dönüştürücü, gerilim düzenleyiciler) modellenmez: USB beslemede 5V ve 3V3 bacakları ideal kaynak + küçük seri dirençtir; VIN girişi kullanılmaz.
+- Kart üzeri bileşenler (LED, kristal, USB–seri dönüştürücü, gerilim düzenleyiciler) modellenmez: USB beslemede 5V ve 3V3 bacakları ideal kaynak + küçük seri dirençtir. USB kapalıyken VIN ucundan 1 V düşümlü düzenleyici beslenir.
 - G/Ç elektriksel modeli basitleştirilmiştir (sabit çıkış direnci, ideal eşikler); koruma diyotları ve bacak başına akım sınırı (40 mA) modellenmez.
 - Kart üzerindeki sıfırlama düğmesi işlemciyi doğrudan sıfırlamada tutar; RESET başlık bacağına bağlı dış devre düğmeye basıldığını görmez (düğmenin hattı toprağa çekmesi ve karttaki 10 kΩ çekme direnci modellenmez).
+
+### `arduino-pro-mini` — Arduino Pro Mini (5 V, 16 MHz)
+
+Takma adlar: `pro-mini`
+
+Doğrulama: Defter programlarının devre üzerinde yürütülmesi: G/Ç, PWM, ADC, kesme, seri kapı, I²C ve SPI zamanlaması
+
+- USB girişi yoktur; "USB'den besleniyor" ayarı programlama kablosunun 5 V vermesi demektir.
+- Program, uygulamanın kendi Arduino C++ yorumlayıcısında çalışır; gerçek makine kodu üretilmez. Komut süreleri işlemci ailesinin ortalamasıdır: delay(), millis(), PWM, kesme ve veri yolu zamanları doğrudur, çevrim sayan kod değildir.
+- Desteklenmeyen dil özellikleri (şablon tanımı, std::, gömülü assembler, ISR(...) vektörleri, donanım yazmaçlarının çoğu) satır numarasıyla bildirilir. Wi-Fi, Bluetooth, dosya sistemi ve FreeRTOS görevleri yoktur.
+- Bacaklar sabit çıkış direnci ve ideal eşiklerle modellenir; bacak başına akım sınırı ve koruma diyotları yoktur.
+
+### `arduino-mega-2560` — Arduino Mega 2560
+
+Takma adlar: `arduino-mega`, `mega2560`
+
+Doğrulama: Defter programlarının devre üzerinde yürütülmesi: G/Ç, PWM, ADC, kesme, seri kapı, I²C ve SPI zamanlaması
+
+- Program, uygulamanın kendi Arduino C++ yorumlayıcısında çalışır; gerçek makine kodu üretilmez. Komut süreleri işlemci ailesinin ortalamasıdır: delay(), millis(), PWM, kesme ve veri yolu zamanları doğrudur, çevrim sayan kod değildir.
+- Desteklenmeyen dil özellikleri (şablon tanımı, std::, gömülü assembler, ISR(...) vektörleri, donanım yazmaçlarının çoğu) satır numarasıyla bildirilir. Wi-Fi, Bluetooth, dosya sistemi ve FreeRTOS görevleri yoktur.
+- Bacaklar sabit çıkış direnci ve ideal eşiklerle modellenir; bacak başına akım sınırı ve koruma diyotları yoktur.
+
+### `arduino-leonardo` — Arduino Leonardo
+
+Doğrulama: Defter programlarının devre üzerinde yürütülmesi: G/Ç, PWM, ADC, kesme, seri kapı, I²C ve SPI zamanlaması
+
+- Program, uygulamanın kendi Arduino C++ yorumlayıcısında çalışır; gerçek makine kodu üretilmez. Komut süreleri işlemci ailesinin ortalamasıdır: delay(), millis(), PWM, kesme ve veri yolu zamanları doğrudur, çevrim sayan kod değildir.
+- Desteklenmeyen dil özellikleri (şablon tanımı, std::, gömülü assembler, ISR(...) vektörleri, donanım yazmaçlarının çoğu) satır numarasıyla bildirilir. Wi-Fi, Bluetooth, dosya sistemi ve FreeRTOS görevleri yoktur.
+- Bacaklar sabit çıkış direnci ve ideal eşiklerle modellenir; bacak başına akım sınırı ve koruma diyotları yoktur.
+
+### `arduino-micro` — Arduino Micro
+
+Doğrulama: Defter programlarının devre üzerinde yürütülmesi: G/Ç, PWM, ADC, kesme, seri kapı, I²C ve SPI zamanlaması
+
+- Program, uygulamanın kendi Arduino C++ yorumlayıcısında çalışır; gerçek makine kodu üretilmez. Komut süreleri işlemci ailesinin ortalamasıdır: delay(), millis(), PWM, kesme ve veri yolu zamanları doğrudur, çevrim sayan kod değildir.
+- Desteklenmeyen dil özellikleri (şablon tanımı, std::, gömülü assembler, ISR(...) vektörleri, donanım yazmaçlarının çoğu) satır numarasıyla bildirilir. Wi-Fi, Bluetooth, dosya sistemi ve FreeRTOS görevleri yoktur.
+- Bacaklar sabit çıkış direnci ve ideal eşiklerle modellenir; bacak başına akım sınırı ve koruma diyotları yoktur.
+
+### `pro-micro` — SparkFun Pro Micro (ATmega32U4)
+
+Doğrulama: Defter programlarının devre üzerinde yürütülmesi: G/Ç, PWM, ADC, kesme, seri kapı, I²C ve SPI zamanlaması
+
+- Program, uygulamanın kendi Arduino C++ yorumlayıcısında çalışır; gerçek makine kodu üretilmez. Komut süreleri işlemci ailesinin ortalamasıdır: delay(), millis(), PWM, kesme ve veri yolu zamanları doğrudur, çevrim sayan kod değildir.
+- Desteklenmeyen dil özellikleri (şablon tanımı, std::, gömülü assembler, ISR(...) vektörleri, donanım yazmaçlarının çoğu) satır numarasıyla bildirilir. Wi-Fi, Bluetooth, dosya sistemi ve FreeRTOS görevleri yoktur.
+- Bacaklar sabit çıkış direnci ve ideal eşiklerle modellenir; bacak başına akım sınırı ve koruma diyotları yoktur.
+
+### `arduino-due` — Arduino Due (SAM3X8E)
+
+Doğrulama: Defter programlarının devre üzerinde yürütülmesi: G/Ç, PWM, ADC, kesme, seri kapı, I²C ve SPI zamanlaması
+
+- SPI hattı yalnızca ICSP başlığındadır (kütüphane parçasında bu başlık yoktur).
+- Program, uygulamanın kendi Arduino C++ yorumlayıcısında çalışır; gerçek makine kodu üretilmez. Komut süreleri işlemci ailesinin ortalamasıdır: delay(), millis(), PWM, kesme ve veri yolu zamanları doğrudur, çevrim sayan kod değildir.
+- Desteklenmeyen dil özellikleri (şablon tanımı, std::, gömülü assembler, ISR(...) vektörleri, donanım yazmaçlarının çoğu) satır numarasıyla bildirilir. Wi-Fi, Bluetooth, dosya sistemi ve FreeRTOS görevleri yoktur.
+- Bacaklar sabit çıkış direnci ve ideal eşiklerle modellenir; bacak başına akım sınırı ve koruma diyotları yoktur.
+
+### `arduino-nano-every` — Arduino Nano Every (ATmega4809)
+
+Doğrulama: Defter programlarının devre üzerinde yürütülmesi: G/Ç, PWM, ADC, kesme, seri kapı, I²C ve SPI zamanlaması
+
+- Program, uygulamanın kendi Arduino C++ yorumlayıcısında çalışır; gerçek makine kodu üretilmez. Komut süreleri işlemci ailesinin ortalamasıdır: delay(), millis(), PWM, kesme ve veri yolu zamanları doğrudur, çevrim sayan kod değildir.
+- Desteklenmeyen dil özellikleri (şablon tanımı, std::, gömülü assembler, ISR(...) vektörleri, donanım yazmaçlarının çoğu) satır numarasıyla bildirilir. Wi-Fi, Bluetooth, dosya sistemi ve FreeRTOS görevleri yoktur.
+- Bacaklar sabit çıkış direnci ve ideal eşiklerle modellenir; bacak başına akım sınırı ve koruma diyotları yoktur.
+
+### `arduino-nano-33` — Arduino Nano 33 ailesi (3,3 V)
+
+Takma adlar: `arduino-nano-33-iot`, `arduino-nano-33-ble`, `arduino-nano-rp2040-connect`
+
+Doğrulama: Defter programlarının devre üzerinde yürütülmesi: G/Ç, PWM, ADC, kesme, seri kapı, I²C ve SPI zamanlaması
+
+- Wi-Fi, Bluetooth ve kart üzerindeki algılayıcılar benzetilmez.
+- Program, uygulamanın kendi Arduino C++ yorumlayıcısında çalışır; gerçek makine kodu üretilmez. Komut süreleri işlemci ailesinin ortalamasıdır: delay(), millis(), PWM, kesme ve veri yolu zamanları doğrudur, çevrim sayan kod değildir.
+- Desteklenmeyen dil özellikleri (şablon tanımı, std::, gömülü assembler, ISR(...) vektörleri, donanım yazmaçlarının çoğu) satır numarasıyla bildirilir. Wi-Fi, Bluetooth, dosya sistemi ve FreeRTOS görevleri yoktur.
+- Bacaklar sabit çıkış direnci ve ideal eşiklerle modellenir; bacak başına akım sınırı ve koruma diyotları yoktur.
+
+### `xiao-samd21` — Seeed XIAO SAMD21
+
+Doğrulama: Defter programlarının devre üzerinde yürütülmesi: G/Ç, PWM, ADC, kesme, seri kapı, I²C ve SPI zamanlaması
+
+- Program, uygulamanın kendi Arduino C++ yorumlayıcısında çalışır; gerçek makine kodu üretilmez. Komut süreleri işlemci ailesinin ortalamasıdır: delay(), millis(), PWM, kesme ve veri yolu zamanları doğrudur, çevrim sayan kod değildir.
+- Desteklenmeyen dil özellikleri (şablon tanımı, std::, gömülü assembler, ISR(...) vektörleri, donanım yazmaçlarının çoğu) satır numarasıyla bildirilir. Wi-Fi, Bluetooth, dosya sistemi ve FreeRTOS görevleri yoktur.
+- Bacaklar sabit çıkış direnci ve ideal eşiklerle modellenir; bacak başına akım sınırı ve koruma diyotları yoktur.
+
+### `xiao-rp2040` — Seeed XIAO RP2040
+
+Doğrulama: Defter programlarının devre üzerinde yürütülmesi: G/Ç, PWM, ADC, kesme, seri kapı, I²C ve SPI zamanlaması
+
+- Program, uygulamanın kendi Arduino C++ yorumlayıcısında çalışır; gerçek makine kodu üretilmez. Komut süreleri işlemci ailesinin ortalamasıdır: delay(), millis(), PWM, kesme ve veri yolu zamanları doğrudur, çevrim sayan kod değildir.
+- Desteklenmeyen dil özellikleri (şablon tanımı, std::, gömülü assembler, ISR(...) vektörleri, donanım yazmaçlarının çoğu) satır numarasıyla bildirilir. Wi-Fi, Bluetooth, dosya sistemi ve FreeRTOS görevleri yoktur.
+- Bacaklar sabit çıkış direnci ve ideal eşiklerle modellenir; bacak başına akım sınırı ve koruma diyotları yoktur.
+
+### `xiao-esp32c3` — Seeed XIAO ESP32-C3
+
+Doğrulama: Defter programlarının devre üzerinde yürütülmesi: G/Ç, PWM, ADC, kesme, seri kapı, I²C ve SPI zamanlaması
+
+- Kartta programın kullanabileceği bir LED yoktur (LED_BUILTIN tanımsızdır). Wi-Fi ve Bluetooth benzetilmez.
+- Program, uygulamanın kendi Arduino C++ yorumlayıcısında çalışır; gerçek makine kodu üretilmez. Komut süreleri işlemci ailesinin ortalamasıdır: delay(), millis(), PWM, kesme ve veri yolu zamanları doğrudur, çevrim sayan kod değildir.
+- Desteklenmeyen dil özellikleri (şablon tanımı, std::, gömülü assembler, ISR(...) vektörleri, donanım yazmaçlarının çoğu) satır numarasıyla bildirilir. Wi-Fi, Bluetooth, dosya sistemi ve FreeRTOS görevleri yoktur.
+- Bacaklar sabit çıkış direnci ve ideal eşiklerle modellenir; bacak başına akım sınırı ve koruma diyotları yoktur.
+
+### `esp32` — ESP32 geliştirme kartı
+
+Takma adlar: `esp32-devkit`, `esp32-devkit-v1`, `esp32-wroom`
+
+Doğrulama: Defter programlarının devre üzerinde yürütülmesi: G/Ç, PWM, ADC, kesme, seri kapı, I²C ve SPI zamanlaması
+
+- GPIO6–GPIO11 modülün flash belleğine bağlıdır ve kullanılamaz. Wi-Fi, Bluetooth, dokunmatik uçlar ve FreeRTOS görevleri benzetilmez.
+- Program, uygulamanın kendi Arduino C++ yorumlayıcısında çalışır; gerçek makine kodu üretilmez. Komut süreleri işlemci ailesinin ortalamasıdır: delay(), millis(), PWM, kesme ve veri yolu zamanları doğrudur, çevrim sayan kod değildir.
+- Desteklenmeyen dil özellikleri (şablon tanımı, std::, gömülü assembler, ISR(...) vektörleri, donanım yazmaçlarının çoğu) satır numarasıyla bildirilir. Wi-Fi, Bluetooth, dosya sistemi ve FreeRTOS görevleri yoktur.
+- Bacaklar sabit çıkış direnci ve ideal eşiklerle modellenir; bacak başına akım sınırı ve koruma diyotları yoktur.
+
+### `esp8266` — ESP8266 (NodeMCU, D1 mini)
+
+Takma adlar: `nodemcu`, `esp8266-nodemcu`, `wemos-d1-mini`
+
+Doğrulama: Defter programlarının devre üzerinde yürütülmesi: G/Ç, PWM, ADC, kesme, seri kapı, I²C ve SPI zamanlaması
+
+- Wi-Fi benzetilmez. A0 girişi kartlarda 0–3,3 V aralığındadır.
+- Program, uygulamanın kendi Arduino C++ yorumlayıcısında çalışır; gerçek makine kodu üretilmez. Komut süreleri işlemci ailesinin ortalamasıdır: delay(), millis(), PWM, kesme ve veri yolu zamanları doğrudur, çevrim sayan kod değildir.
+- Desteklenmeyen dil özellikleri (şablon tanımı, std::, gömülü assembler, ISR(...) vektörleri, donanım yazmaçlarının çoğu) satır numarasıyla bildirilir. Wi-Fi, Bluetooth, dosya sistemi ve FreeRTOS görevleri yoktur.
+- Bacaklar sabit çıkış direnci ve ideal eşiklerle modellenir; bacak başına akım sınırı ve koruma diyotları yoktur.
+
+### `esp-12f` — ESP-12F (ESP8266 modülü)
+
+Doğrulama: Defter programlarının devre üzerinde yürütülmesi: G/Ç, PWM, ADC, kesme, seri kapı, I²C ve SPI zamanlaması
+
+- Modülün ADC girişi 0–1 V aralığındadır. EN ucu yüksek olmadan modül çalışmaz. Wi-Fi benzetilmez.
+- Program, uygulamanın kendi Arduino C++ yorumlayıcısında çalışır; gerçek makine kodu üretilmez. Komut süreleri işlemci ailesinin ortalamasıdır: delay(), millis(), PWM, kesme ve veri yolu zamanları doğrudur, çevrim sayan kod değildir.
+- Desteklenmeyen dil özellikleri (şablon tanımı, std::, gömülü assembler, ISR(...) vektörleri, donanım yazmaçlarının çoğu) satır numarasıyla bildirilir. Wi-Fi, Bluetooth, dosya sistemi ve FreeRTOS görevleri yoktur.
+- Bacaklar sabit çıkış direnci ve ideal eşiklerle modellenir; bacak başına akım sınırı ve koruma diyotları yoktur.
+
+### `raspberry-pi-pico` — Raspberry Pi Pico (RP2040 / RP2350)
+
+Takma adlar: `pico`, `raspberry-pi-pico-2`, `rp2040`
+
+Doğrulama: Defter programlarının devre üzerinde yürütülmesi: G/Ç, PWM, ADC, kesme, seri kapı, I²C ve SPI zamanlaması
+
+- MicroPython, PIO, ikinci çekirdek ve USB aygıt işlevleri benzetilmez; program Arduino diliyle yazılır.
+- Program, uygulamanın kendi Arduino C++ yorumlayıcısında çalışır; gerçek makine kodu üretilmez. Komut süreleri işlemci ailesinin ortalamasıdır: delay(), millis(), PWM, kesme ve veri yolu zamanları doğrudur, çevrim sayan kod değildir.
+- Desteklenmeyen dil özellikleri (şablon tanımı, std::, gömülü assembler, ISR(...) vektörleri, donanım yazmaçlarının çoğu) satır numarasıyla bildirilir. Wi-Fi, Bluetooth, dosya sistemi ve FreeRTOS görevleri yoktur.
+- Bacaklar sabit çıkış direnci ve ideal eşiklerle modellenir; bacak başına akım sınırı ve koruma diyotları yoktur.
+
+### `raspberry-pi-pico-w` — Raspberry Pi Pico W
+
+Takma adlar: `pico-w`
+
+Doğrulama: Defter programlarının devre üzerinde yürütülmesi: G/Ç, PWM, ADC, kesme, seri kapı, I²C ve SPI zamanlaması
+
+- Wi-Fi / Bluetooth ve MicroPython benzetilmez; kart LED'i (LED_BUILTIN) kablosuz yongaya bağlıdır ve yalnızca durum olarak gösterilir.
+- Program, uygulamanın kendi Arduino C++ yorumlayıcısında çalışır; gerçek makine kodu üretilmez. Komut süreleri işlemci ailesinin ortalamasıdır: delay(), millis(), PWM, kesme ve veri yolu zamanları doğrudur, çevrim sayan kod değildir.
+- Desteklenmeyen dil özellikleri (şablon tanımı, std::, gömülü assembler, ISR(...) vektörleri, donanım yazmaçlarının çoğu) satır numarasıyla bildirilir. Wi-Fi, Bluetooth, dosya sistemi ve FreeRTOS görevleri yoktur.
+- Bacaklar sabit çıkış direnci ve ideal eşiklerle modellenir; bacak başına akım sınırı ve koruma diyotları yoktur.
+
+### `mcu-rp2040` — RP2040 (QFN-56)
+
+Doğrulama: Defter programlarının devre üzerinde yürütülmesi: G/Ç, PWM, ADC, kesme, seri kapı, I²C ve SPI zamanlaması
+
+- Çekirdek düzenleyicisi, flash belleği ve kristal bağlantıları denetlenmez; program doğrudan yongaya yüklenmiş sayılır.
+- Program, uygulamanın kendi Arduino C++ yorumlayıcısında çalışır; gerçek makine kodu üretilmez. Komut süreleri işlemci ailesinin ortalamasıdır: delay(), millis(), PWM, kesme ve veri yolu zamanları doğrudur, çevrim sayan kod değildir.
+- Desteklenmeyen dil özellikleri (şablon tanımı, std::, gömülü assembler, ISR(...) vektörleri, donanım yazmaçlarının çoğu) satır numarasıyla bildirilir. Wi-Fi, Bluetooth, dosya sistemi ve FreeRTOS görevleri yoktur.
+- Bacaklar sabit çıkış direnci ve ideal eşiklerle modellenir; bacak başına akım sınırı ve koruma diyotları yoktur.
+
+### `stm32-blue-pill` — STM32F103C8T6
+
+Takma adlar: `stm32`, `stm32f103`, `mcu-stm32f103`
+
+Doğrulama: Defter programlarının devre üzerinde yürütülmesi: G/Ç, PWM, ADC, kesme, seri kapı, I²C ve SPI zamanlaması
+
+- Program, uygulamanın kendi Arduino C++ yorumlayıcısında çalışır; gerçek makine kodu üretilmez. Komut süreleri işlemci ailesinin ortalamasıdır: delay(), millis(), PWM, kesme ve veri yolu zamanları doğrudur, çevrim sayan kod değildir.
+- Desteklenmeyen dil özellikleri (şablon tanımı, std::, gömülü assembler, ISR(...) vektörleri, donanım yazmaçlarının çoğu) satır numarasıyla bildirilir. Wi-Fi, Bluetooth, dosya sistemi ve FreeRTOS görevleri yoktur.
+- Bacaklar sabit çıkış direnci ve ideal eşiklerle modellenir; bacak başına akım sınırı ve koruma diyotları yoktur.
+
+### `mcu-stm32f4` — STM32F401 / F411 (48 bacak)
+
+Takma adlar: `mcu-stm32f401`, `mcu-stm32f411`
+
+Doğrulama: Defter programlarının devre üzerinde yürütülmesi: G/Ç, PWM, ADC, kesme, seri kapı, I²C ve SPI zamanlaması
+
+- Program, uygulamanın kendi Arduino C++ yorumlayıcısında çalışır; gerçek makine kodu üretilmez. Komut süreleri işlemci ailesinin ortalamasıdır: delay(), millis(), PWM, kesme ve veri yolu zamanları doğrudur, çevrim sayan kod değildir.
+- Desteklenmeyen dil özellikleri (şablon tanımı, std::, gömülü assembler, ISR(...) vektörleri, donanım yazmaçlarının çoğu) satır numarasıyla bildirilir. Wi-Fi, Bluetooth, dosya sistemi ve FreeRTOS görevleri yoktur.
+- Bacaklar sabit çıkış direnci ve ideal eşiklerle modellenir; bacak başına akım sınırı ve koruma diyotları yoktur.
+
+### `stm32-black-pill` — STM32F411 Black Pill
+
+Doğrulama: Defter programlarının devre üzerinde yürütülmesi: G/Ç, PWM, ADC, kesme, seri kapı, I²C ve SPI zamanlaması
+
+- Program, uygulamanın kendi Arduino C++ yorumlayıcısında çalışır; gerçek makine kodu üretilmez. Komut süreleri işlemci ailesinin ortalamasıdır: delay(), millis(), PWM, kesme ve veri yolu zamanları doğrudur, çevrim sayan kod değildir.
+- Desteklenmeyen dil özellikleri (şablon tanımı, std::, gömülü assembler, ISR(...) vektörleri, donanım yazmaçlarının çoğu) satır numarasıyla bildirilir. Wi-Fi, Bluetooth, dosya sistemi ve FreeRTOS görevleri yoktur.
+- Bacaklar sabit çıkış direnci ve ideal eşiklerle modellenir; bacak başına akım sınırı ve koruma diyotları yoktur.
+
+### `stm32-nucleo-f401re` — STM32 Nucleo-F401RE
+
+Doğrulama: Defter programlarının devre üzerinde yürütülmesi: G/Ç, PWM, ADC, kesme, seri kapı, I²C ve SPI zamanlaması
+
+- Program, uygulamanın kendi Arduino C++ yorumlayıcısında çalışır; gerçek makine kodu üretilmez. Komut süreleri işlemci ailesinin ortalamasıdır: delay(), millis(), PWM, kesme ve veri yolu zamanları doğrudur, çevrim sayan kod değildir.
+- Desteklenmeyen dil özellikleri (şablon tanımı, std::, gömülü assembler, ISR(...) vektörleri, donanım yazmaçlarının çoğu) satır numarasıyla bildirilir. Wi-Fi, Bluetooth, dosya sistemi ve FreeRTOS görevleri yoktur.
+- Bacaklar sabit çıkış direnci ve ideal eşiklerle modellenir; bacak başına akım sınırı ve koruma diyotları yoktur.
+
+### `mcu-stm32f030` — STM32F030F4P6
+
+Doğrulama: Defter programlarının devre üzerinde yürütülmesi: G/Ç, PWM, ADC, kesme, seri kapı, I²C ve SPI zamanlaması
+
+- Program, uygulamanın kendi Arduino C++ yorumlayıcısında çalışır; gerçek makine kodu üretilmez. Komut süreleri işlemci ailesinin ortalamasıdır: delay(), millis(), PWM, kesme ve veri yolu zamanları doğrudur, çevrim sayan kod değildir.
+- Desteklenmeyen dil özellikleri (şablon tanımı, std::, gömülü assembler, ISR(...) vektörleri, donanım yazmaçlarının çoğu) satır numarasıyla bildirilir. Wi-Fi, Bluetooth, dosya sistemi ve FreeRTOS görevleri yoktur.
+- Bacaklar sabit çıkış direnci ve ideal eşiklerle modellenir; bacak başına akım sınırı ve koruma diyotları yoktur.
+
+### `raspberry-pi` — Raspberry Pi (40 uçlu başlık)
+
+Takma adlar: `raspberry-pi-3`, `raspberry-pi-4`, `raspberry-pi-zero-2-w`, `raspberry-pi-zero-w`
+
+Doğrulama: Defter programlarının devre üzerinde yürütülmesi: G/Ç, PWM, ADC, kesme, seri kapı, I²C ve SPI zamanlaması
+
+- Linux ve Python çalıştırılmaz: GPIO bacakları, BCM numarasıyla, Arduino diliyle yazılmış programla sürülür. Analog giriş yoktur.
+- Program, uygulamanın kendi Arduino C++ yorumlayıcısında çalışır; gerçek makine kodu üretilmez. Komut süreleri işlemci ailesinin ortalamasıdır: delay(), millis(), PWM, kesme ve veri yolu zamanları doğrudur, çevrim sayan kod değildir.
+- Desteklenmeyen dil özellikleri (şablon tanımı, std::, gömülü assembler, ISR(...) vektörleri, donanım yazmaçlarının çoğu) satır numarasıyla bildirilir. Wi-Fi, Bluetooth, dosya sistemi ve FreeRTOS görevleri yoktur.
+- Bacaklar sabit çıkış direnci ve ideal eşiklerle modellenir; bacak başına akım sınırı ve koruma diyotları yoktur.
+
+### `mcu-atmega328` — ATmega48/88/168/328
+
+Doğrulama: Defter programlarının devre üzerinde yürütülmesi: G/Ç, PWM, ADC, kesme, seri kapı, I²C ve SPI zamanlaması
+
+- Bacak numaraları Arduino Uno ile aynıdır: PD0–PD7 = 0–7, PB0–PB5 = 8–13, PC0–PC5 = A0–A5, PB6/PB7 = 20/21.
+- Program, uygulamanın kendi Arduino C++ yorumlayıcısında çalışır; gerçek makine kodu üretilmez. Komut süreleri işlemci ailesinin ortalamasıdır: delay(), millis(), PWM, kesme ve veri yolu zamanları doğrudur, çevrim sayan kod değildir.
+- Desteklenmeyen dil özellikleri (şablon tanımı, std::, gömülü assembler, ISR(...) vektörleri, donanım yazmaçlarının çoğu) satır numarasıyla bildirilir. Wi-Fi, Bluetooth, dosya sistemi ve FreeRTOS görevleri yoktur.
+- Bacaklar sabit çıkış direnci ve ideal eşiklerle modellenir; bacak başına akım sınırı ve koruma diyotları yoktur.
+
+### `mcu-atmega8` — ATmega8A
+
+Doğrulama: Defter programlarının devre üzerinde yürütülmesi: G/Ç, PWM, ADC, kesme, seri kapı, I²C ve SPI zamanlaması
+
+- Bacak numaraları Arduino Uno ile aynıdır; donanım PWM çıkışları 9, 10 ve 11 numaralardadır.
+- Program, uygulamanın kendi Arduino C++ yorumlayıcısında çalışır; gerçek makine kodu üretilmez. Komut süreleri işlemci ailesinin ortalamasıdır: delay(), millis(), PWM, kesme ve veri yolu zamanları doğrudur, çevrim sayan kod değildir.
+- Desteklenmeyen dil özellikleri (şablon tanımı, std::, gömülü assembler, ISR(...) vektörleri, donanım yazmaçlarının çoğu) satır numarasıyla bildirilir. Wi-Fi, Bluetooth, dosya sistemi ve FreeRTOS görevleri yoktur.
+- Bacaklar sabit çıkış direnci ve ideal eşiklerle modellenir; bacak başına akım sınırı ve koruma diyotları yoktur.
+
+### `mcu-atmega32u4` — ATmega32U4
+
+Doğrulama: Defter programlarının devre üzerinde yürütülmesi: G/Ç, PWM, ADC, kesme, seri kapı, I²C ve SPI zamanlaması
+
+- Bacak numaraları Arduino Leonardo ile aynıdır. USB aygıt işlevleri (klavye, fare) benzetilmez; Serial, USB seri bağlantı noktasıdır.
+- Program, uygulamanın kendi Arduino C++ yorumlayıcısında çalışır; gerçek makine kodu üretilmez. Komut süreleri işlemci ailesinin ortalamasıdır: delay(), millis(), PWM, kesme ve veri yolu zamanları doğrudur, çevrim sayan kod değildir.
+- Desteklenmeyen dil özellikleri (şablon tanımı, std::, gömülü assembler, ISR(...) vektörleri, donanım yazmaçlarının çoğu) satır numarasıyla bildirilir. Wi-Fi, Bluetooth, dosya sistemi ve FreeRTOS görevleri yoktur.
+- Bacaklar sabit çıkış direnci ve ideal eşiklerle modellenir; bacak başına akım sınırı ve koruma diyotları yoktur.
+
+### `mcu-atmega1284` — ATmega644P / ATmega1284P
+
+Takma adlar: `mcu-atmega644`
+
+Doğrulama: Defter programlarının devre üzerinde yürütülmesi: G/Ç, PWM, ADC, kesme, seri kapı, I²C ve SPI zamanlaması
+
+- Bacak numaraları: PB0–PB7 = 0–7, PD0–PD7 = 8–15, PC0–PC7 = 16–23, PA0–PA7 = 24–31 (A0–A7).
+- Program, uygulamanın kendi Arduino C++ yorumlayıcısında çalışır; gerçek makine kodu üretilmez. Komut süreleri işlemci ailesinin ortalamasıdır: delay(), millis(), PWM, kesme ve veri yolu zamanları doğrudur, çevrim sayan kod değildir.
+- Desteklenmeyen dil özellikleri (şablon tanımı, std::, gömülü assembler, ISR(...) vektörleri, donanım yazmaçlarının çoğu) satır numarasıyla bildirilir. Wi-Fi, Bluetooth, dosya sistemi ve FreeRTOS görevleri yoktur.
+- Bacaklar sabit çıkış direnci ve ideal eşiklerle modellenir; bacak başına akım sınırı ve koruma diyotları yoktur.
+
+### `mcu-atmega32` — ATmega16A / ATmega32A
+
+Takma adlar: `mcu-atmega16`
+
+Doğrulama: Defter programlarının devre üzerinde yürütülmesi: G/Ç, PWM, ADC, kesme, seri kapı, I²C ve SPI zamanlaması
+
+- Bacak numaraları: PB0–PB7 = 0–7, PD0–PD7 = 8–15, PC0–PC7 = 16–23, PA0–PA7 = 24–31 (A0–A7).
+- Program, uygulamanın kendi Arduino C++ yorumlayıcısında çalışır; gerçek makine kodu üretilmez. Komut süreleri işlemci ailesinin ortalamasıdır: delay(), millis(), PWM, kesme ve veri yolu zamanları doğrudur, çevrim sayan kod değildir.
+- Desteklenmeyen dil özellikleri (şablon tanımı, std::, gömülü assembler, ISR(...) vektörleri, donanım yazmaçlarının çoğu) satır numarasıyla bildirilir. Wi-Fi, Bluetooth, dosya sistemi ve FreeRTOS görevleri yoktur.
+- Bacaklar sabit çıkış direnci ve ideal eşiklerle modellenir; bacak başına akım sınırı ve koruma diyotları yoktur.
+
+### `mcu-attiny85` — ATtiny25/45/85
+
+Takma adlar: `mcu-attiny25`, `mcu-attiny45`
+
+Doğrulama: Defter programlarının devre üzerinde yürütülmesi: G/Ç, PWM, ADC, kesme, seri kapı, I²C ve SPI zamanlaması
+
+- Bacak numaraları: PB0–PB4 = 0–4; A1 = PB2, A2 = PB4, A3 = PB3. Serial yazılımla üretilir (RX = PB1, TX = PB0).
+- Program, uygulamanın kendi Arduino C++ yorumlayıcısında çalışır; gerçek makine kodu üretilmez. Komut süreleri işlemci ailesinin ortalamasıdır: delay(), millis(), PWM, kesme ve veri yolu zamanları doğrudur, çevrim sayan kod değildir.
+- Desteklenmeyen dil özellikleri (şablon tanımı, std::, gömülü assembler, ISR(...) vektörleri, donanım yazmaçlarının çoğu) satır numarasıyla bildirilir. Wi-Fi, Bluetooth, dosya sistemi ve FreeRTOS görevleri yoktur.
+- Bacaklar sabit çıkış direnci ve ideal eşiklerle modellenir; bacak başına akım sınırı ve koruma diyotları yoktur.
+
+### `mcu-attiny13` — ATtiny13A
+
+Doğrulama: Defter programlarının devre üzerinde yürütülmesi: G/Ç, PWM, ADC, kesme, seri kapı, I²C ve SPI zamanlaması
+
+- Bacak numaraları: PB0–PB4 = 0–4; A1 = PB2, A2 = PB4, A3 = PB3. Seri kapısı ve I²C birimi yoktur.
+- Program, uygulamanın kendi Arduino C++ yorumlayıcısında çalışır; gerçek makine kodu üretilmez. Komut süreleri işlemci ailesinin ortalamasıdır: delay(), millis(), PWM, kesme ve veri yolu zamanları doğrudur, çevrim sayan kod değildir.
+- Desteklenmeyen dil özellikleri (şablon tanımı, std::, gömülü assembler, ISR(...) vektörleri, donanım yazmaçlarının çoğu) satır numarasıyla bildirilir. Wi-Fi, Bluetooth, dosya sistemi ve FreeRTOS görevleri yoktur.
+- Bacaklar sabit çıkış direnci ve ideal eşiklerle modellenir; bacak başına akım sınırı ve koruma diyotları yoktur.
+
+### `mcu-attiny84` — ATtiny24/44/84
+
+Takma adlar: `mcu-attiny24`, `mcu-attiny44`
+
+Doğrulama: Defter programlarının devre üzerinde yürütülmesi: G/Ç, PWM, ADC, kesme, seri kapı, I²C ve SPI zamanlaması
+
+- Bacak numaraları: PA0–PA7 = 0–7 (A0–A7), PB2 = 8, PB1 = 9, PB0 = 10.
+- Program, uygulamanın kendi Arduino C++ yorumlayıcısında çalışır; gerçek makine kodu üretilmez. Komut süreleri işlemci ailesinin ortalamasıdır: delay(), millis(), PWM, kesme ve veri yolu zamanları doğrudur, çevrim sayan kod değildir.
+- Desteklenmeyen dil özellikleri (şablon tanımı, std::, gömülü assembler, ISR(...) vektörleri, donanım yazmaçlarının çoğu) satır numarasıyla bildirilir. Wi-Fi, Bluetooth, dosya sistemi ve FreeRTOS görevleri yoktur.
+- Bacaklar sabit çıkış direnci ve ideal eşiklerle modellenir; bacak başına akım sınırı ve koruma diyotları yoktur.
+
+### `mcu-attiny2313` — ATtiny2313A
+
+Doğrulama: Defter programlarının devre üzerinde yürütülmesi: G/Ç, PWM, ADC, kesme, seri kapı, I²C ve SPI zamanlaması
+
+- Bacak numaraları: PD0 = 0, PD1 = 1, PD2–PD6 = 4–8, PB0–PB7 = 9–16. ADC yoktur.
+- Program, uygulamanın kendi Arduino C++ yorumlayıcısında çalışır; gerçek makine kodu üretilmez. Komut süreleri işlemci ailesinin ortalamasıdır: delay(), millis(), PWM, kesme ve veri yolu zamanları doğrudur, çevrim sayan kod değildir.
+- Desteklenmeyen dil özellikleri (şablon tanımı, std::, gömülü assembler, ISR(...) vektörleri, donanım yazmaçlarının çoğu) satır numarasıyla bildirilir. Wi-Fi, Bluetooth, dosya sistemi ve FreeRTOS görevleri yoktur.
+- Bacaklar sabit çıkış direnci ve ideal eşiklerle modellenir; bacak başına akım sınırı ve koruma diyotları yoktur.
+
+### `mcu-8051` — AT89C51 / AT89S52 (8051)
+
+Takma adlar: `mcu-at89c51`, `mcu-at89s52`
+
+Doğrulama: Defter programlarının devre üzerinde yürütülmesi: G/Ç, PWM, ADC, kesme, seri kapı, I²C ve SPI zamanlaması
+
+- Makine kodu (HEX) çalıştırılmaz: bacaklar Arduino diliyle yazılmış programla sürülür. Bacak adları P1_0 biçimindedir (P0 = 0–7, P1 = 8–15, P2 = 16–23, P3 = 24–31). Açılışta kapı çıkışları yüksek empedanstadır.
+- Program, uygulamanın kendi Arduino C++ yorumlayıcısında çalışır; gerçek makine kodu üretilmez. Komut süreleri işlemci ailesinin ortalamasıdır: delay(), millis(), PWM, kesme ve veri yolu zamanları doğrudur, çevrim sayan kod değildir.
+- Desteklenmeyen dil özellikleri (şablon tanımı, std::, gömülü assembler, ISR(...) vektörleri, donanım yazmaçlarının çoğu) satır numarasıyla bildirilir. Wi-Fi, Bluetooth, dosya sistemi ve FreeRTOS görevleri yoktur.
+- Bacaklar sabit çıkış direnci ve ideal eşiklerle modellenir; bacak başına akım sınırı ve koruma diyotları yoktur.
+
+### `mcu-at89c2051` — AT89C2051
+
+Doğrulama: Defter programlarının devre üzerinde yürütülmesi: G/Ç, PWM, ADC, kesme, seri kapı, I²C ve SPI zamanlaması
+
+- Makine kodu (HEX) çalıştırılmaz: bacaklar Arduino diliyle yazılmış programla, P1_0 / P3_0 adlarıyla sürülür.
+- Program, uygulamanın kendi Arduino C++ yorumlayıcısında çalışır; gerçek makine kodu üretilmez. Komut süreleri işlemci ailesinin ortalamasıdır: delay(), millis(), PWM, kesme ve veri yolu zamanları doğrudur, çevrim sayan kod değildir.
+- Desteklenmeyen dil özellikleri (şablon tanımı, std::, gömülü assembler, ISR(...) vektörleri, donanım yazmaçlarının çoğu) satır numarasıyla bildirilir. Wi-Fi, Bluetooth, dosya sistemi ve FreeRTOS görevleri yoktur.
+- Bacaklar sabit çıkış direnci ve ideal eşiklerle modellenir; bacak başına akım sınırı ve koruma diyotları yoktur.
+
+### `mcu-pic12` — PIC12F629 / 675 / 683
+
+Takma adlar: `mcu-pic12f675`
+
+Doğrulama: Defter programlarının devre üzerinde yürütülmesi: G/Ç, PWM, ADC, kesme, seri kapı, I²C ve SPI zamanlaması
+
+- Makine kodu (HEX) çalıştırılmaz: bacaklar Arduino diliyle yazılmış programla, GP0–GP5 adlarıyla sürülür.
+- Program, uygulamanın kendi Arduino C++ yorumlayıcısında çalışır; gerçek makine kodu üretilmez. Komut süreleri işlemci ailesinin ortalamasıdır: delay(), millis(), PWM, kesme ve veri yolu zamanları doğrudur, çevrim sayan kod değildir.
+- Desteklenmeyen dil özellikleri (şablon tanımı, std::, gömülü assembler, ISR(...) vektörleri, donanım yazmaçlarının çoğu) satır numarasıyla bildirilir. Wi-Fi, Bluetooth, dosya sistemi ve FreeRTOS görevleri yoktur.
+- Bacaklar sabit çıkış direnci ve ideal eşiklerle modellenir; bacak başına akım sınırı ve koruma diyotları yoktur.
+
+### `mcu-pic16f628` — PIC16F628A / PIC16F84A
+
+Takma adlar: `mcu-pic16f84`
+
+Doğrulama: Defter programlarının devre üzerinde yürütülmesi: G/Ç, PWM, ADC, kesme, seri kapı, I²C ve SPI zamanlaması
+
+- Makine kodu (HEX) çalıştırılmaz: bacaklar Arduino diliyle yazılmış programla, RA0–RA7, RB0–RB7 adlarıyla sürülür.
+- Program, uygulamanın kendi Arduino C++ yorumlayıcısında çalışır; gerçek makine kodu üretilmez. Komut süreleri işlemci ailesinin ortalamasıdır: delay(), millis(), PWM, kesme ve veri yolu zamanları doğrudur, çevrim sayan kod değildir.
+- Desteklenmeyen dil özellikleri (şablon tanımı, std::, gömülü assembler, ISR(...) vektörleri, donanım yazmaçlarının çoğu) satır numarasıyla bildirilir. Wi-Fi, Bluetooth, dosya sistemi ve FreeRTOS görevleri yoktur.
+- Bacaklar sabit çıkış direnci ve ideal eşiklerle modellenir; bacak başına akım sınırı ve koruma diyotları yoktur.
+
+### `mcu-pic16f690` — PIC16F690
+
+Doğrulama: Defter programlarının devre üzerinde yürütülmesi: G/Ç, PWM, ADC, kesme, seri kapı, I²C ve SPI zamanlaması
+
+- Makine kodu (HEX) çalıştırılmaz: bacaklar Arduino diliyle yazılmış programla, RA0–RA5, RB4–RB7, RC0–RC7 adlarıyla sürülür.
+- Program, uygulamanın kendi Arduino C++ yorumlayıcısında çalışır; gerçek makine kodu üretilmez. Komut süreleri işlemci ailesinin ortalamasıdır: delay(), millis(), PWM, kesme ve veri yolu zamanları doğrudur, çevrim sayan kod değildir.
+- Desteklenmeyen dil özellikleri (şablon tanımı, std::, gömülü assembler, ISR(...) vektörleri, donanım yazmaçlarının çoğu) satır numarasıyla bildirilir. Wi-Fi, Bluetooth, dosya sistemi ve FreeRTOS görevleri yoktur.
+- Bacaklar sabit çıkış direnci ve ideal eşiklerle modellenir; bacak başına akım sınırı ve koruma diyotları yoktur.
+
+### `mcu-pic-28` — PIC16F876A / 886, PIC18F2550
+
+Takma adlar: `mcu-pic16f876`, `mcu-pic16f886`, `mcu-pic18f2550`
+
+Doğrulama: Defter programlarının devre üzerinde yürütülmesi: G/Ç, PWM, ADC, kesme, seri kapı, I²C ve SPI zamanlaması
+
+- Makine kodu (HEX) çalıştırılmaz: bacaklar Arduino diliyle yazılmış programla, RA0–RA7, RB0–RB7, RC0–RC7 adlarıyla sürülür.
+- Program, uygulamanın kendi Arduino C++ yorumlayıcısında çalışır; gerçek makine kodu üretilmez. Komut süreleri işlemci ailesinin ortalamasıdır: delay(), millis(), PWM, kesme ve veri yolu zamanları doğrudur, çevrim sayan kod değildir.
+- Desteklenmeyen dil özellikleri (şablon tanımı, std::, gömülü assembler, ISR(...) vektörleri, donanım yazmaçlarının çoğu) satır numarasıyla bildirilir. Wi-Fi, Bluetooth, dosya sistemi ve FreeRTOS görevleri yoktur.
+- Bacaklar sabit çıkış direnci ve ideal eşiklerle modellenir; bacak başına akım sınırı ve koruma diyotları yoktur.
+
+### `mcu-pic-40` — PIC16F877A / 887, PIC18F452 / 4520 / 4550
+
+Takma adlar: `mcu-pic16f877`, `mcu-pic16f887`, `mcu-pic18f4550`, `mcu-pic18f452`
+
+Doğrulama: Defter programlarının devre üzerinde yürütülmesi: G/Ç, PWM, ADC, kesme, seri kapı, I²C ve SPI zamanlaması
+
+- Makine kodu (HEX) çalıştırılmaz: bacaklar Arduino diliyle yazılmış programla, RA0–RE2 adlarıyla sürülür.
+- Program, uygulamanın kendi Arduino C++ yorumlayıcısında çalışır; gerçek makine kodu üretilmez. Komut süreleri işlemci ailesinin ortalamasıdır: delay(), millis(), PWM, kesme ve veri yolu zamanları doğrudur, çevrim sayan kod değildir.
+- Desteklenmeyen dil özellikleri (şablon tanımı, std::, gömülü assembler, ISR(...) vektörleri, donanım yazmaçlarının çoğu) satır numarasıyla bildirilir. Wi-Fi, Bluetooth, dosya sistemi ve FreeRTOS görevleri yoktur.
+- Bacaklar sabit çıkış direnci ve ideal eşiklerle modellenir; bacak başına akım sınırı ve koruma diyotları yoktur.
+
+### `mcu-msp430g2` — MSP430G2452 / G2553
+
+Doğrulama: Defter programlarının devre üzerinde yürütülmesi: G/Ç, PWM, ADC, kesme, seri kapı, I²C ve SPI zamanlaması
+
+- Makine kodu çalıştırılmaz; program Energia (Arduino) diliyle, P1_0 biçimindeki bacak adlarıyla yazılır.
+- Program, uygulamanın kendi Arduino C++ yorumlayıcısında çalışır; gerçek makine kodu üretilmez. Komut süreleri işlemci ailesinin ortalamasıdır: delay(), millis(), PWM, kesme ve veri yolu zamanları doğrudur, çevrim sayan kod değildir.
+- Desteklenmeyen dil özellikleri (şablon tanımı, std::, gömülü assembler, ISR(...) vektörleri, donanım yazmaçlarının çoğu) satır numarasıyla bildirilir. Wi-Fi, Bluetooth, dosya sistemi ve FreeRTOS görevleri yoktur.
+- Bacaklar sabit çıkış direnci ve ideal eşiklerle modellenir; bacak başına akım sınırı ve koruma diyotları yoktur.
+
+### `mcu-8085` — Intel 8085
+
+Doğrulama: Defter programlarının devre üzerinde yürütülmesi: G/Ç, PWM, ADC, kesme, seri kapı, I²C ve SPI zamanlaması
+
+- Makine kodu çalıştırılmaz: işlemcinin yerine bacaklar Arduino diliyle yazılmış sürücü programla (AD0–AD7, ADR8–ADR15, ALE, RD, WR) sürülür; bellek ve çevre birimi devreleri böyle denenir. Komut çevrimi zamanlaması üretilmez.
+- Program, uygulamanın kendi Arduino C++ yorumlayıcısında çalışır; gerçek makine kodu üretilmez. Komut süreleri işlemci ailesinin ortalamasıdır: delay(), millis(), PWM, kesme ve veri yolu zamanları doğrudur, çevrim sayan kod değildir.
+- Desteklenmeyen dil özellikleri (şablon tanımı, std::, gömülü assembler, ISR(...) vektörleri, donanım yazmaçlarının çoğu) satır numarasıyla bildirilir. Wi-Fi, Bluetooth, dosya sistemi ve FreeRTOS görevleri yoktur.
+- Bacaklar sabit çıkış direnci ve ideal eşiklerle modellenir; bacak başına akım sınırı ve koruma diyotları yoktur.
+
+### `mcu-z80` — Zilog Z80
+
+Doğrulama: Defter programlarının devre üzerinde yürütülmesi: G/Ç, PWM, ADC, kesme, seri kapı, I²C ve SPI zamanlaması
+
+- Makine kodu çalıştırılmaz: işlemcinin yerine bacaklar Arduino diliyle yazılmış sürücü programla (ADR0–ADR15, D0–D7, MREQ, RD, WR) sürülür; bellek ve çevre birimi devreleri böyle denenir. Komut çevrimi zamanlaması üretilmez.
+- Program, uygulamanın kendi Arduino C++ yorumlayıcısında çalışır; gerçek makine kodu üretilmez. Komut süreleri işlemci ailesinin ortalamasıdır: delay(), millis(), PWM, kesme ve veri yolu zamanları doğrudur, çevrim sayan kod değildir.
+- Desteklenmeyen dil özellikleri (şablon tanımı, std::, gömülü assembler, ISR(...) vektörleri, donanım yazmaçlarının çoğu) satır numarasıyla bildirilir. Wi-Fi, Bluetooth, dosya sistemi ve FreeRTOS görevleri yoktur.
+- Bacaklar sabit çıkış direnci ve ideal eşiklerle modellenir; bacak başına akım sınırı ve koruma diyotları yoktur.
+
+### `mcu-65c02` — WDC 65C02
+
+Doğrulama: Defter programlarının devre üzerinde yürütülmesi: G/Ç, PWM, ADC, kesme, seri kapı, I²C ve SPI zamanlaması
+
+- Makine kodu çalıştırılmaz: işlemcinin yerine bacaklar Arduino diliyle yazılmış sürücü programla (ADR0–ADR15, D0–D7, RWB, PHI2) sürülür; bellek ve çevre birimi devreleri böyle denenir. Komut çevrimi zamanlaması üretilmez.
+- Program, uygulamanın kendi Arduino C++ yorumlayıcısında çalışır; gerçek makine kodu üretilmez. Komut süreleri işlemci ailesinin ortalamasıdır: delay(), millis(), PWM, kesme ve veri yolu zamanları doğrudur, çevrim sayan kod değildir.
+- Desteklenmeyen dil özellikleri (şablon tanımı, std::, gömülü assembler, ISR(...) vektörleri, donanım yazmaçlarının çoğu) satır numarasıyla bildirilir. Wi-Fi, Bluetooth, dosya sistemi ve FreeRTOS görevleri yoktur.
+- Bacaklar sabit çıkış direnci ve ideal eşiklerle modellenir; bacak başına akım sınırı ve koruma diyotları yoktur.
 

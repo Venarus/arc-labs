@@ -1,4 +1,5 @@
 import { MICROCONTROLLER_MODELS } from '../microcontrollers/boards.ts';
+import { BOARD_MODELS } from './library/boards.ts';
 import { ANALOG_IC_MODELS } from './library/analog-ics.ts';
 import { ANALOG_SPECIAL_MODELS } from './library/analogSpecials.ts';
 import { AUDIO_MODELS } from './library/audio.ts';
@@ -33,6 +34,7 @@ export function builtinModels(): ComponentSimulationModel[] {
     ...DIGITAL_MODELS,
     ...LOGIC_FAMILY_MODELS,
     ...MICROCONTROLLER_MODELS,
+    ...BOARD_MODELS,
     ...PLACEHOLDER_MODELS,
   ];
 }

@@ -117,6 +117,8 @@ export interface ChipIo extends LogicIo {
   number(name: string): number;
   flag(name: string): boolean;
   text(name: string): string;
+  /** Tek kullanımlık girdiyi (ör. seri hatta yazılan metin) alır ve siler; yoksa boş metin. */
+  take(name: string): string;
   /** `step()` işlevini şu anda yeniden çağırtır (veri yolu birimleri dışarıdan veri aldığında). */
   touch(): void;
   /** `step()` işlevini verilen anda (mutlak ps) çağırtır. Yinelenenleri ayıklamak çağırana düşer. */
@@ -234,6 +236,9 @@ export class ChipDevice implements DigitalDevice, ChipIo {
     ctx.add(this);
     ctx.onStateChange((state) => {
       Object.assign(this.live, state);
+      // Yazılan metin bir olaydır, kalıcı durum değildir: birleştirilmiş durumda kalırsa sonraki her
+      // değişiklikte yeniden gönderilirdi.
+      delete state.serialInput;
       this.touch();
     });
   }
@@ -487,5 +492,11 @@ export class ChipDevice implements DigitalDevice, ChipIo {
   text(name: string): string {
     const value = this.live[name];
     return typeof value === 'string' ? value : this.ctx.params.str(name);
+  }
+
+  take(name: string): string {
+    const value = this.live[name];
+    delete this.live[name];
+    return typeof value === 'string' ? value : '';
   }
 }
