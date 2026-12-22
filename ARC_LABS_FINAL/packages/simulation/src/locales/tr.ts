@@ -222,7 +222,8 @@ export const TR_DIAGNOSTICS: Record<DiagnosticCode, DiagnosticText> = {
     message: 'Aygıt yazılımı geçersiz: {detail}',
   },
   MCU_FIRMWARE_MISSING: {
-    message: '"{componentId}" kartına aygıt yazılımı yüklenmemiş; işlemci çalıştırılmadı.',
+    message: '"{componentId}" kartında program yok; işlemci çalıştırılmadı.',
+    hint: 'Kartı seçip "Kod" panelinden bir program yazın ya da hazır örneklerden birini yükleyin.',
   },
   MCU_UNSUPPORTED_BOARD: {
     message: 'Bu kart için emülasyon desteklenmiyor: {board}.',
@@ -232,5 +233,12 @@ export const TR_DIAGNOSTICS: Record<DiagnosticCode, DiagnosticText> = {
   },
   MCU_EXECUTION_FAULT: {
     message: 'Mikrodenetleyici yürütme hatası: {detail}',
+  },
+  MCU_SKETCH_INVALID: {
+    message: '"{componentId}" programı derlenemedi: {detail}',
+    hint: 'Hata satırı "Kod" panelinde işaretlidir. Kart, hata düzeltilene kadar çalışmaz.',
+  },
+  MCU_SKETCH_FAULT: {
+    message: '"{componentId}" programı çalışırken durdu: {detail}',
   },
 };

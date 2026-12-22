@@ -20,6 +20,7 @@
  * uçlar ve çıkış gecikmesi. Aynı program saf sayısal analizde ve karma sinyal analizinde çalışır.
  */
 
+import type { DiagnosticCode } from '../diagnostics/codes.ts';
 import { LOGIC_HIGH, LOGIC_HIGH_Z, LOGIC_LOW, LOGIC_UNKNOWN } from '../shared/constants.ts';
 import type { LogicValue } from '../shared/constants.ts';
 import type { ComponentVisualState, ParameterMap } from '../shared/types.ts';
@@ -97,8 +98,11 @@ export interface ChipIo extends LogicIo {
   setAfter(pin: string, value: LogicValue | boolean, seconds: number): void;
   /** Çıkışı, zamanı önceden bilinen bir kenar olarak sırayla kuyruğa alır (mutlak ps). */
   setAt(pin: string, value: LogicValue | boolean, timePs: number): void;
-  /** Bağlı bacaktaki değiştirilebilir yukarı çekme direncini açar ya da kapatır. */
-  pull(pin: string, on: boolean): void;
+  /**
+   * Değiştirilebilir çekme direnci: true ya da 'up' yukarı, 'down' aşağı çeker, false kapatır.
+   * `timePs` verilirse değişiklik o anda (mutlak) olur.
+   */
+  pull(pin: string, to: boolean | 'up' | 'down', timePs?: number): void;
   /** Bacak gerilimini (V, yonga toprağına göre) okuyan işlev; bağlı değilse NaN. Yalnızca kurulumda. */
   sense(pin: string): () => number;
   /** Denetimli gerilim çıkışı. Yalnızca kurulumda. */
@@ -115,6 +119,10 @@ export interface ChipIo extends LogicIo {
   text(name: string): string;
   /** `step()` işlevini şu anda yeniden çağırtır (veri yolu birimleri dışarıdan veri aldığında). */
   touch(): void;
+  /** `step()` işlevini verilen anda (mutlak ps) çağırtır. Yinelenenleri ayıklamak çağırana düşer. */
+  wakeAt(timePs: number): void;
+  /** Tanılama bildirir; aynı kod bir bileşen için bir kez görünür. */
+  report(code: DiagnosticCode, params?: Record<string, string | number>): void;
 }
 
 export interface ChipBehavior {
@@ -423,11 +431,24 @@ export class ChipDevice implements DigitalDevice, ChipIo {
     return this.ctx.net(pin);
   }
 
-  pull(pin: string, on: boolean): void {
+  pull(pin: string, to: boolean | 'up' | 'down', timePs?: number): void {
+    const level = to === false ? Z : to === 'down' ? L : H;
     const driver = this.pulls.get(pin);
-    if (driver !== undefined) this.kernel.schedule(driver, on ? H : Z, this.delayPs);
+    if (driver !== undefined) {
+      if (timePs === undefined) this.kernel.schedule(driver, level, this.delayPs);
+      else this.kernel.scheduleAt(driver, level, timePs);
+    }
     const slot = this.slots.get(pin);
-    if (slot !== undefined && slot.signal < 0) slot.constant = on ? H : X;
+    if (slot !== undefined && slot.signal < 0) slot.constant = level === Z ? X : level;
+  }
+
+  report(code: DiagnosticCode, params: Record<string, string | number> = {}): void {
+    this.ctx.diagnostics.add(code, {
+      params: { componentId: this.componentId, ...params },
+      componentIds: [this.componentId],
+      dedupeKey: `${code}:${this.id}`,
+      time: this.now,
+    });
   }
 
   sense(pin: string): () => number {

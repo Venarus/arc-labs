@@ -104,6 +104,8 @@ export const DIAGNOSTIC_CODES = {
   MCU_UNSUPPORTED_BOARD: error('microcontroller'),
   MCU_CYCLE_LIMIT: warning('microcontroller'),
   MCU_EXECUTION_FAULT: error('microcontroller'),
+  MCU_SKETCH_INVALID: error('microcontroller'),
+  MCU_SKETCH_FAULT: error('microcontroller'),
 } as const satisfies Record<string, DiagnosticCodeInfo>;
 
 export type DiagnosticCode = keyof typeof DIAGNOSTIC_CODES;

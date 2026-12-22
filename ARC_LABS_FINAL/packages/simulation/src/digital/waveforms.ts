@@ -6,6 +6,9 @@
 import { LOGIC_HIGH, LOGIC_HIGH_Z, LOGIC_LOW } from '../shared/constants.ts';
 import type { DigitalKernel } from './kernel.ts';
 
+/** Kenarları kuyruğa alan taraf: çekirdeğin kendisi ya da bacak numaralarını eşleyen bir bağdaştırıcı. */
+export type EdgeQueue = Pick<DigitalKernel, 'scheduleAt'>;
+
 export interface I2cFrame {
   byte: number;
   /** Dokuzuncu bit: true ise hat düşük (ACK). */
@@ -14,7 +17,7 @@ export interface I2cFrame {
 
 /** Başlangıç + 9 bitlik baytlar + (istenirse) bitiş. Hatlar açık akaçlı sürülür. */
 export function drawI2c(
-  kernel: DigitalKernel,
+  kernel: EdgeQueue,
   sda: number,
   scl: number,
   startPs: number,
@@ -61,7 +64,7 @@ export const SPI_MODE_0: SpiClocking = { idleHigh: false, secondEdge: false, lsb
 
 /** Yalnızca SCK ve MOSI çizilir; MISO'yu yonga kendisi sürer. */
 export function drawSpi(
-  kernel: DigitalKernel,
+  kernel: EdgeQueue,
   sck: number,
   mosi: number,
   startPs: number,
@@ -92,7 +95,7 @@ export function drawSpi(
 }
 
 /** Bir UART çerçevesi: başlangıç, 8 veri (en anlamsız bit önce), bitiş. */
-export function drawUart(kernel: DigitalKernel, tx: number, startPs: number, bitPs: number, byte: number): number {
+export function drawUart(kernel: EdgeQueue, tx: number, startPs: number, bitPs: number, byte: number): number {
   let previous = 1;
   for (let bit = 0; bit < 10; bit++) {
     const level = bit === 0 ? 0 : bit === 9 ? 1 : (byte >> (bit - 1)) & 1;
@@ -103,7 +106,7 @@ export function drawUart(kernel: DigitalKernel, tx: number, startPs: number, bit
 }
 
 /** WS2812B darbeleri: bit süresi 1,25 µs, T0H 0,4 µs, T1H 0,8 µs. */
-export function drawPixels(kernel: DigitalKernel, data: number, startPs: number, bytes: ArrayLike<number>): number {
+export function drawPixels(kernel: EdgeQueue, data: number, startPs: number, bytes: ArrayLike<number>): number {
   let at = startPs;
   for (let index = 0; index < bytes.length; index++) {
     for (let bit = 7; bit >= 0; bit--) {

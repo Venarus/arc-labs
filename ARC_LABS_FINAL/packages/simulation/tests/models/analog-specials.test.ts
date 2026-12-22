@@ -294,7 +294,7 @@ describe('İşaret üreteçleri', () => {
       ],
       R1: r('tri', '0', 100e3),
       R2: r('sin', '0', 1e6),
-    }).tran(2e-3, { maxStep: 2e-6, startMode: 'uic' });
+    }).tran(2e-3, { maxStep: 2e-6, startMode: 'initial-conditions' });
     const measured = frequency(run, 'sq', 6, 0.6e-3);
     expect(measured / (0.33 / (ra * ct))).toBeGreaterThan(0.95);
     expect(measured / (0.33 / (ra * ct))).toBeLessThan(1.05);
@@ -320,7 +320,7 @@ describe('İşaret üreteçleri', () => {
           { vcc: 'vp', gnd: '0', amsi: '0', tc1: 'c1', tc2: 'c2', tr1: 't1', tr2: 't2', mo: 'mo', sto: 'out', synco: 'sy', wavea1: 'w1', wavea2: 'w2', fski: fsk },
         ],
         RO: r('out', '0', 100e3),
-      }).tran(1.5e-3, { maxStep: 2e-6, startMode: 'uic' });
+      }).tran(1.5e-3, { maxStep: 2e-6, startMode: 'initial-conditions' });
     const run = build('open');
     expect(frequency(run, 'sy', 6, 0.5e-3) / (1 / (10e3 * 10e-9))).toBeCloseTo(1, 1);
     const sine = range(run, 'out', 0.5e-3);

@@ -176,8 +176,16 @@ export const EN_DIAGNOSTICS: Record<DiagnosticCode, DiagnosticText> = {
   SPICE_BACKEND_UNAVAILABLE: { message: 'SPICE backend unavailable: {detail}' },
 
   MCU_FIRMWARE_INVALID: { message: 'Invalid firmware: {detail}' },
-  MCU_FIRMWARE_MISSING: { message: 'No firmware loaded on board "{componentId}"; the CPU was not run.' },
+  MCU_FIRMWARE_MISSING: {
+    message: 'Board "{componentId}" has no program; the CPU was not run.',
+    hint: 'Select the board and write a program in the "Code" panel, or load one of the examples.',
+  },
   MCU_UNSUPPORTED_BOARD: { message: 'Emulation is not supported for this board: {board}.' },
   MCU_CYCLE_LIMIT: { message: 'Microcontroller cycle limit reached ({max} cycles); execution stopped.' },
   MCU_EXECUTION_FAULT: { message: 'Microcontroller execution fault: {detail}' },
+  MCU_SKETCH_INVALID: {
+    message: 'The program of "{componentId}" does not compile: {detail}',
+    hint: 'The line is marked in the "Code" panel. The board does not run until the error is fixed.',
+  },
+  MCU_SKETCH_FAULT: { message: 'The program of "{componentId}" stopped while running: {detail}' },
 };
