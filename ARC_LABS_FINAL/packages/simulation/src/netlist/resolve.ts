@@ -83,9 +83,11 @@ function buildPinMaps(
 
   const taken = new Set<string>();
   for (const modelPin of model.pins) {
-    let target = lowerExplicit.get(modelPin.id.toLowerCase());
+    const candidates = [modelPin.id, ...(modelPin.aliases ?? [])].map((name) => name.toLowerCase());
+    // Açık eşlemenin anahtarı model bacağının kimliği ya da takma adlarından biri olabilir.
+    let target: string | undefined;
+    for (const candidate of candidates) target ??= lowerExplicit.get(candidate);
     if (target === undefined) {
-      const candidates = [modelPin.id, ...(modelPin.aliases ?? [])].map((name) => name.toLowerCase());
       for (const candidate of candidates) {
         const match = available.get(candidate);
         if (match !== undefined && !taken.has(match)) {
