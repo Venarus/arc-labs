@@ -3,22 +3,22 @@
   "package": "@notreda/simulation",
   "generatedBy": "scripts/generate-catalog.ts",
   "summary": {
-    "total": 303,
+    "total": 328,
     "byCapability": {
       "validated-full": 23,
-      "validated-simplified": 275,
+      "validated-simplified": 300,
       "not-implemented": 5
     },
     "byDomain": {
       "connectivity": 6,
-      "analog": 139,
-      "mixed": 47,
+      "analog": 140,
+      "mixed": 71,
       "instrument": 4,
       "digital": 100,
       "microcontroller": 2,
       "none": 5
     },
-    "simulationReady": 298
+    "simulationReady": 323
   },
   "models": [
     {
@@ -10725,7 +10725,8 @@
             "D"
           ],
           "default": "none",
-          "description": "Basılı tutulan tuş (etkileşimli)."
+          "description": "Basılı tutulan tuş (etkileşimli).",
+          "live": true
         },
         {
           "name": "onResistance",
@@ -10808,7 +10809,8 @@
           "description": "Yatay konum (−1 … 1, etkileşimli).",
           "default": 0,
           "min": -1,
-          "max": 1
+          "max": 1,
+          "live": true
         },
         {
           "name": "y",
@@ -10817,13 +10819,15 @@
           "description": "Dikey konum (−1 … 1, etkileşimli).",
           "default": 0,
           "min": -1,
-          "max": 1
+          "max": 1,
+          "live": true
         },
         {
           "name": "pressed",
           "type": "boolean",
           "description": "Kola basılı mı.",
-          "default": false
+          "default": false,
+          "live": true
         },
         {
           "name": "resistance",
@@ -10899,13 +10903,15 @@
           "type": "number",
           "unit": "°",
           "description": "Milin açısı (etkileşimli).",
-          "default": 0
+          "default": 0,
+          "live": true
         },
         {
           "name": "pressed",
           "type": "boolean",
           "description": "Mile basılı mı.",
-          "default": false
+          "default": false,
+          "live": true
         },
         {
           "name": "pulsesPerRevolution",
@@ -10984,7 +10990,8 @@
           "name": "touched",
           "type": "boolean",
           "description": "Pede dokunuluyor mu (etkileşimli).",
-          "default": false
+          "default": false,
+          "live": true
         },
         {
           "name": "activeLow",
@@ -11383,7 +11390,8 @@
           "description": "Ses basıncı düzeyi (etkileşimli); 0 = sessizlik.",
           "default": 74,
           "min": 0,
-          "max": 130
+          "max": 130,
+          "live": true
         },
         {
           "name": "frequency",
@@ -11392,7 +11400,8 @@
           "description": "Sesin frekansı (saf ton).",
           "default": 1000,
           "min": 20,
-          "max": 20000
+          "max": 20000,
+          "live": true
         },
         {
           "name": "biasCurrent",
@@ -17066,6 +17075,4489 @@
         "reference": "Diodes Inc. PAM8403: kazanç 24 dB, köprü (BTL) çıkış, R_DS(on) 0,18 Ω, MUTE/SHDN alçakken susar",
         "tests": [
           "tests/models/audio.test.ts"
+        ]
+      }
+    },
+    {
+      "modelId": "mcp3002",
+      "aliases": [],
+      "displayName": {
+        "tr": "2 kanallı 10 bit SPI ADC",
+        "en": "2-channel 10-bit SPI ADC"
+      },
+      "category": "mixed-signal",
+      "domain": "mixed",
+      "capability": "validated-simplified",
+      "capabilityLabel": "Basitleştirilmiş ve doğrulanmış",
+      "fidelity": "behavioral",
+      "analyses": {
+        "dc": true,
+        "ac": true,
+        "transient": true,
+        "digital": true
+      },
+      "pins": [
+        {
+          "id": "ncs_shdn",
+          "aliases": [
+            "cs",
+            "ncs"
+          ],
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "ch0"
+        },
+        {
+          "id": "ch1"
+        },
+        {
+          "id": "vss",
+          "aliases": [
+            "gnd"
+          ],
+          "role": "ground"
+        },
+        {
+          "id": "din",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "dout",
+          "optional": true,
+          "digital": {
+            "direction": "output",
+            "drive": "tri-state"
+          }
+        },
+        {
+          "id": "clk",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "vdd_vref",
+          "aliases": [
+            "vdd",
+            "vcc"
+          ],
+          "role": "power"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "nominalSupply",
+          "type": "number",
+          "unit": "V",
+          "description": "Anma besleme gerilimi.",
+          "default": 5,
+          "min": 0,
+          "exclusiveMin": true
+        },
+        {
+          "name": "minSupply",
+          "type": "number",
+          "unit": "V",
+          "description": "Çalışma için en düşük besleme gerilimi.",
+          "default": 2.7,
+          "min": 0
+        },
+        {
+          "name": "supplyCurrent",
+          "type": "number",
+          "unit": "A",
+          "description": "Anma geriliminde çekilen besleme akımı.",
+          "default": 0.0004,
+          "min": 0
+        },
+        {
+          "name": "vilRatio",
+          "type": "number",
+          "unit": "",
+          "description": "Giriş alçak eşiği / besleme gerilimi.",
+          "default": 0.3,
+          "min": 0,
+          "max": 1
+        },
+        {
+          "name": "vihRatio",
+          "type": "number",
+          "unit": "",
+          "description": "Giriş yüksek eşiği / besleme gerilimi.",
+          "default": 0.7,
+          "min": 0,
+          "max": 1
+        },
+        {
+          "name": "outputResistance",
+          "type": "number",
+          "unit": "Ω",
+          "description": "Çıkış sürücü direnci.",
+          "default": 50,
+          "min": 0,
+          "exclusiveMin": true
+        },
+        {
+          "name": "transitionTime",
+          "type": "number",
+          "unit": "s",
+          "description": "Çıkış yükselme/düşme süresi.",
+          "default": 1e-8,
+          "min": 0,
+          "exclusiveMin": true
+        },
+        {
+          "name": "propagationDelay",
+          "type": "number",
+          "unit": "s",
+          "description": "Girişten çıkışa gecikme.",
+          "default": 5e-8,
+          "min": 0
+        },
+        {
+          "name": "pullUpResistance",
+          "type": "number",
+          "unit": "Ω",
+          "description": "Dahili çekme dirençlerinin değeri.",
+          "default": 35000,
+          "min": 0,
+          "exclusiveMin": true
+        }
+      ],
+      "limitations": [
+        "Doğrusallık hatası, gürültü ve giriş örnekleme kondansatörünün yüklemesi modellenmez: dönüşüm idealdir.",
+        "Örnek, ayar bitlerinin sonuncusunda alınır; en yüksek saat hızı denetlenmez."
+      ],
+      "validation": {
+        "reference": "Bilinen gerilimlerde kod: tek uçlu ve fark girişleri, Arduino programıyla okuma",
+        "tests": [
+          "tests/models/converters.test.ts"
+        ]
+      }
+    },
+    {
+      "modelId": "mcp3004",
+      "aliases": [],
+      "displayName": {
+        "tr": "4 kanallı 10 bit SPI ADC",
+        "en": "4-channel 10-bit SPI ADC"
+      },
+      "category": "mixed-signal",
+      "domain": "mixed",
+      "capability": "validated-simplified",
+      "capabilityLabel": "Basitleştirilmiş ve doğrulanmış",
+      "fidelity": "behavioral",
+      "analyses": {
+        "dc": true,
+        "ac": true,
+        "transient": true,
+        "digital": true
+      },
+      "pins": [
+        {
+          "id": "ch0"
+        },
+        {
+          "id": "ch1"
+        },
+        {
+          "id": "ch2"
+        },
+        {
+          "id": "ch3"
+        },
+        {
+          "id": "dgnd",
+          "aliases": [
+            "gnd",
+            "vss"
+          ],
+          "role": "ground"
+        },
+        {
+          "id": "ncs_shdn",
+          "aliases": [
+            "cs",
+            "ncs"
+          ],
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "din",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "dout",
+          "optional": true,
+          "digital": {
+            "direction": "output",
+            "drive": "tri-state"
+          }
+        },
+        {
+          "id": "clk",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "agnd",
+          "optional": true
+        },
+        {
+          "id": "vref"
+        },
+        {
+          "id": "vdd",
+          "aliases": [
+            "vcc"
+          ],
+          "role": "power"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "nominalSupply",
+          "type": "number",
+          "unit": "V",
+          "description": "Anma besleme gerilimi.",
+          "default": 5,
+          "min": 0,
+          "exclusiveMin": true
+        },
+        {
+          "name": "minSupply",
+          "type": "number",
+          "unit": "V",
+          "description": "Çalışma için en düşük besleme gerilimi.",
+          "default": 2.7,
+          "min": 0
+        },
+        {
+          "name": "supplyCurrent",
+          "type": "number",
+          "unit": "A",
+          "description": "Anma geriliminde çekilen besleme akımı.",
+          "default": 0.0004,
+          "min": 0
+        },
+        {
+          "name": "vilRatio",
+          "type": "number",
+          "unit": "",
+          "description": "Giriş alçak eşiği / besleme gerilimi.",
+          "default": 0.3,
+          "min": 0,
+          "max": 1
+        },
+        {
+          "name": "vihRatio",
+          "type": "number",
+          "unit": "",
+          "description": "Giriş yüksek eşiği / besleme gerilimi.",
+          "default": 0.7,
+          "min": 0,
+          "max": 1
+        },
+        {
+          "name": "outputResistance",
+          "type": "number",
+          "unit": "Ω",
+          "description": "Çıkış sürücü direnci.",
+          "default": 50,
+          "min": 0,
+          "exclusiveMin": true
+        },
+        {
+          "name": "transitionTime",
+          "type": "number",
+          "unit": "s",
+          "description": "Çıkış yükselme/düşme süresi.",
+          "default": 1e-8,
+          "min": 0,
+          "exclusiveMin": true
+        },
+        {
+          "name": "propagationDelay",
+          "type": "number",
+          "unit": "s",
+          "description": "Girişten çıkışa gecikme.",
+          "default": 5e-8,
+          "min": 0
+        },
+        {
+          "name": "pullUpResistance",
+          "type": "number",
+          "unit": "Ω",
+          "description": "Dahili çekme dirençlerinin değeri.",
+          "default": 35000,
+          "min": 0,
+          "exclusiveMin": true
+        }
+      ],
+      "limitations": [
+        "Doğrusallık hatası, gürültü ve giriş örnekleme kondansatörünün yüklemesi modellenmez: dönüşüm idealdir.",
+        "Örnek, ayar bitlerinin sonuncusunda alınır; en yüksek saat hızı denetlenmez."
+      ],
+      "validation": {
+        "reference": "Bilinen gerilimlerde kod: tek uçlu ve fark girişleri, Arduino programıyla okuma",
+        "tests": [
+          "tests/models/converters.test.ts"
+        ]
+      }
+    },
+    {
+      "modelId": "mcp3008",
+      "aliases": [],
+      "displayName": {
+        "tr": "8 kanallı 10 bit SPI ADC",
+        "en": "8-channel 10-bit SPI ADC"
+      },
+      "category": "mixed-signal",
+      "domain": "mixed",
+      "capability": "validated-simplified",
+      "capabilityLabel": "Basitleştirilmiş ve doğrulanmış",
+      "fidelity": "behavioral",
+      "analyses": {
+        "dc": true,
+        "ac": true,
+        "transient": true,
+        "digital": true
+      },
+      "pins": [
+        {
+          "id": "ch0"
+        },
+        {
+          "id": "ch1"
+        },
+        {
+          "id": "ch2"
+        },
+        {
+          "id": "ch3"
+        },
+        {
+          "id": "ch4"
+        },
+        {
+          "id": "ch5"
+        },
+        {
+          "id": "ch6"
+        },
+        {
+          "id": "ch7"
+        },
+        {
+          "id": "dgnd",
+          "aliases": [
+            "gnd",
+            "vss"
+          ],
+          "role": "ground"
+        },
+        {
+          "id": "ncs_shdn",
+          "aliases": [
+            "cs",
+            "ncs"
+          ],
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "din",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "dout",
+          "optional": true,
+          "digital": {
+            "direction": "output",
+            "drive": "tri-state"
+          }
+        },
+        {
+          "id": "clk",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "agnd",
+          "optional": true
+        },
+        {
+          "id": "vref"
+        },
+        {
+          "id": "vdd",
+          "aliases": [
+            "vcc"
+          ],
+          "role": "power"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "nominalSupply",
+          "type": "number",
+          "unit": "V",
+          "description": "Anma besleme gerilimi.",
+          "default": 5,
+          "min": 0,
+          "exclusiveMin": true
+        },
+        {
+          "name": "minSupply",
+          "type": "number",
+          "unit": "V",
+          "description": "Çalışma için en düşük besleme gerilimi.",
+          "default": 2.7,
+          "min": 0
+        },
+        {
+          "name": "supplyCurrent",
+          "type": "number",
+          "unit": "A",
+          "description": "Anma geriliminde çekilen besleme akımı.",
+          "default": 0.0004,
+          "min": 0
+        },
+        {
+          "name": "vilRatio",
+          "type": "number",
+          "unit": "",
+          "description": "Giriş alçak eşiği / besleme gerilimi.",
+          "default": 0.3,
+          "min": 0,
+          "max": 1
+        },
+        {
+          "name": "vihRatio",
+          "type": "number",
+          "unit": "",
+          "description": "Giriş yüksek eşiği / besleme gerilimi.",
+          "default": 0.7,
+          "min": 0,
+          "max": 1
+        },
+        {
+          "name": "outputResistance",
+          "type": "number",
+          "unit": "Ω",
+          "description": "Çıkış sürücü direnci.",
+          "default": 50,
+          "min": 0,
+          "exclusiveMin": true
+        },
+        {
+          "name": "transitionTime",
+          "type": "number",
+          "unit": "s",
+          "description": "Çıkış yükselme/düşme süresi.",
+          "default": 1e-8,
+          "min": 0,
+          "exclusiveMin": true
+        },
+        {
+          "name": "propagationDelay",
+          "type": "number",
+          "unit": "s",
+          "description": "Girişten çıkışa gecikme.",
+          "default": 5e-8,
+          "min": 0
+        },
+        {
+          "name": "pullUpResistance",
+          "type": "number",
+          "unit": "Ω",
+          "description": "Dahili çekme dirençlerinin değeri.",
+          "default": 35000,
+          "min": 0,
+          "exclusiveMin": true
+        }
+      ],
+      "limitations": [
+        "Doğrusallık hatası, gürültü ve giriş örnekleme kondansatörünün yüklemesi modellenmez: dönüşüm idealdir.",
+        "Örnek, ayar bitlerinin sonuncusunda alınır; en yüksek saat hızı denetlenmez."
+      ],
+      "validation": {
+        "reference": "Bilinen gerilimlerde kod: tek uçlu ve fark girişleri, Arduino programıyla okuma",
+        "tests": [
+          "tests/models/converters.test.ts"
+        ]
+      }
+    },
+    {
+      "modelId": "mcp3202",
+      "aliases": [],
+      "displayName": {
+        "tr": "2 kanallı 12 bit SPI ADC",
+        "en": "2-channel 12-bit SPI ADC"
+      },
+      "category": "mixed-signal",
+      "domain": "mixed",
+      "capability": "validated-simplified",
+      "capabilityLabel": "Basitleştirilmiş ve doğrulanmış",
+      "fidelity": "behavioral",
+      "analyses": {
+        "dc": true,
+        "ac": true,
+        "transient": true,
+        "digital": true
+      },
+      "pins": [
+        {
+          "id": "ncs_shdn",
+          "aliases": [
+            "cs",
+            "ncs"
+          ],
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "ch0"
+        },
+        {
+          "id": "ch1"
+        },
+        {
+          "id": "vss",
+          "aliases": [
+            "gnd"
+          ],
+          "role": "ground"
+        },
+        {
+          "id": "din",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "dout",
+          "optional": true,
+          "digital": {
+            "direction": "output",
+            "drive": "tri-state"
+          }
+        },
+        {
+          "id": "clk",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "vdd_vref",
+          "aliases": [
+            "vdd",
+            "vcc"
+          ],
+          "role": "power"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "nominalSupply",
+          "type": "number",
+          "unit": "V",
+          "description": "Anma besleme gerilimi.",
+          "default": 5,
+          "min": 0,
+          "exclusiveMin": true
+        },
+        {
+          "name": "minSupply",
+          "type": "number",
+          "unit": "V",
+          "description": "Çalışma için en düşük besleme gerilimi.",
+          "default": 2.7,
+          "min": 0
+        },
+        {
+          "name": "supplyCurrent",
+          "type": "number",
+          "unit": "A",
+          "description": "Anma geriliminde çekilen besleme akımı.",
+          "default": 0.0004,
+          "min": 0
+        },
+        {
+          "name": "vilRatio",
+          "type": "number",
+          "unit": "",
+          "description": "Giriş alçak eşiği / besleme gerilimi.",
+          "default": 0.3,
+          "min": 0,
+          "max": 1
+        },
+        {
+          "name": "vihRatio",
+          "type": "number",
+          "unit": "",
+          "description": "Giriş yüksek eşiği / besleme gerilimi.",
+          "default": 0.7,
+          "min": 0,
+          "max": 1
+        },
+        {
+          "name": "outputResistance",
+          "type": "number",
+          "unit": "Ω",
+          "description": "Çıkış sürücü direnci.",
+          "default": 50,
+          "min": 0,
+          "exclusiveMin": true
+        },
+        {
+          "name": "transitionTime",
+          "type": "number",
+          "unit": "s",
+          "description": "Çıkış yükselme/düşme süresi.",
+          "default": 1e-8,
+          "min": 0,
+          "exclusiveMin": true
+        },
+        {
+          "name": "propagationDelay",
+          "type": "number",
+          "unit": "s",
+          "description": "Girişten çıkışa gecikme.",
+          "default": 5e-8,
+          "min": 0
+        },
+        {
+          "name": "pullUpResistance",
+          "type": "number",
+          "unit": "Ω",
+          "description": "Dahili çekme dirençlerinin değeri.",
+          "default": 35000,
+          "min": 0,
+          "exclusiveMin": true
+        }
+      ],
+      "limitations": [
+        "Doğrusallık hatası, gürültü ve giriş örnekleme kondansatörünün yüklemesi modellenmez: dönüşüm idealdir.",
+        "Örnek, ayar bitlerinin sonuncusunda alınır; en yüksek saat hızı denetlenmez."
+      ],
+      "validation": {
+        "reference": "Bilinen gerilimlerde kod: tek uçlu ve fark girişleri, Arduino programıyla okuma",
+        "tests": [
+          "tests/models/converters.test.ts"
+        ]
+      }
+    },
+    {
+      "modelId": "mcp3204",
+      "aliases": [],
+      "displayName": {
+        "tr": "4 kanallı 12 bit SPI ADC",
+        "en": "4-channel 12-bit SPI ADC"
+      },
+      "category": "mixed-signal",
+      "domain": "mixed",
+      "capability": "validated-simplified",
+      "capabilityLabel": "Basitleştirilmiş ve doğrulanmış",
+      "fidelity": "behavioral",
+      "analyses": {
+        "dc": true,
+        "ac": true,
+        "transient": true,
+        "digital": true
+      },
+      "pins": [
+        {
+          "id": "ch0"
+        },
+        {
+          "id": "ch1"
+        },
+        {
+          "id": "ch2"
+        },
+        {
+          "id": "ch3"
+        },
+        {
+          "id": "dgnd",
+          "aliases": [
+            "gnd",
+            "vss"
+          ],
+          "role": "ground"
+        },
+        {
+          "id": "ncs_shdn",
+          "aliases": [
+            "cs",
+            "ncs"
+          ],
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "din",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "dout",
+          "optional": true,
+          "digital": {
+            "direction": "output",
+            "drive": "tri-state"
+          }
+        },
+        {
+          "id": "clk",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "agnd",
+          "optional": true
+        },
+        {
+          "id": "vref"
+        },
+        {
+          "id": "vdd",
+          "aliases": [
+            "vcc"
+          ],
+          "role": "power"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "nominalSupply",
+          "type": "number",
+          "unit": "V",
+          "description": "Anma besleme gerilimi.",
+          "default": 5,
+          "min": 0,
+          "exclusiveMin": true
+        },
+        {
+          "name": "minSupply",
+          "type": "number",
+          "unit": "V",
+          "description": "Çalışma için en düşük besleme gerilimi.",
+          "default": 2.7,
+          "min": 0
+        },
+        {
+          "name": "supplyCurrent",
+          "type": "number",
+          "unit": "A",
+          "description": "Anma geriliminde çekilen besleme akımı.",
+          "default": 0.0004,
+          "min": 0
+        },
+        {
+          "name": "vilRatio",
+          "type": "number",
+          "unit": "",
+          "description": "Giriş alçak eşiği / besleme gerilimi.",
+          "default": 0.3,
+          "min": 0,
+          "max": 1
+        },
+        {
+          "name": "vihRatio",
+          "type": "number",
+          "unit": "",
+          "description": "Giriş yüksek eşiği / besleme gerilimi.",
+          "default": 0.7,
+          "min": 0,
+          "max": 1
+        },
+        {
+          "name": "outputResistance",
+          "type": "number",
+          "unit": "Ω",
+          "description": "Çıkış sürücü direnci.",
+          "default": 50,
+          "min": 0,
+          "exclusiveMin": true
+        },
+        {
+          "name": "transitionTime",
+          "type": "number",
+          "unit": "s",
+          "description": "Çıkış yükselme/düşme süresi.",
+          "default": 1e-8,
+          "min": 0,
+          "exclusiveMin": true
+        },
+        {
+          "name": "propagationDelay",
+          "type": "number",
+          "unit": "s",
+          "description": "Girişten çıkışa gecikme.",
+          "default": 5e-8,
+          "min": 0
+        },
+        {
+          "name": "pullUpResistance",
+          "type": "number",
+          "unit": "Ω",
+          "description": "Dahili çekme dirençlerinin değeri.",
+          "default": 35000,
+          "min": 0,
+          "exclusiveMin": true
+        }
+      ],
+      "limitations": [
+        "Doğrusallık hatası, gürültü ve giriş örnekleme kondansatörünün yüklemesi modellenmez: dönüşüm idealdir.",
+        "Örnek, ayar bitlerinin sonuncusunda alınır; en yüksek saat hızı denetlenmez."
+      ],
+      "validation": {
+        "reference": "Bilinen gerilimlerde kod: tek uçlu ve fark girişleri, Arduino programıyla okuma",
+        "tests": [
+          "tests/models/converters.test.ts"
+        ]
+      }
+    },
+    {
+      "modelId": "mcp3208",
+      "aliases": [],
+      "displayName": {
+        "tr": "8 kanallı 12 bit SPI ADC",
+        "en": "8-channel 12-bit SPI ADC"
+      },
+      "category": "mixed-signal",
+      "domain": "mixed",
+      "capability": "validated-simplified",
+      "capabilityLabel": "Basitleştirilmiş ve doğrulanmış",
+      "fidelity": "behavioral",
+      "analyses": {
+        "dc": true,
+        "ac": true,
+        "transient": true,
+        "digital": true
+      },
+      "pins": [
+        {
+          "id": "ch0"
+        },
+        {
+          "id": "ch1"
+        },
+        {
+          "id": "ch2"
+        },
+        {
+          "id": "ch3"
+        },
+        {
+          "id": "ch4"
+        },
+        {
+          "id": "ch5"
+        },
+        {
+          "id": "ch6"
+        },
+        {
+          "id": "ch7"
+        },
+        {
+          "id": "dgnd",
+          "aliases": [
+            "gnd",
+            "vss"
+          ],
+          "role": "ground"
+        },
+        {
+          "id": "ncs_shdn",
+          "aliases": [
+            "cs",
+            "ncs"
+          ],
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "din",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "dout",
+          "optional": true,
+          "digital": {
+            "direction": "output",
+            "drive": "tri-state"
+          }
+        },
+        {
+          "id": "clk",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "agnd",
+          "optional": true
+        },
+        {
+          "id": "vref"
+        },
+        {
+          "id": "vdd",
+          "aliases": [
+            "vcc"
+          ],
+          "role": "power"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "nominalSupply",
+          "type": "number",
+          "unit": "V",
+          "description": "Anma besleme gerilimi.",
+          "default": 5,
+          "min": 0,
+          "exclusiveMin": true
+        },
+        {
+          "name": "minSupply",
+          "type": "number",
+          "unit": "V",
+          "description": "Çalışma için en düşük besleme gerilimi.",
+          "default": 2.7,
+          "min": 0
+        },
+        {
+          "name": "supplyCurrent",
+          "type": "number",
+          "unit": "A",
+          "description": "Anma geriliminde çekilen besleme akımı.",
+          "default": 0.0004,
+          "min": 0
+        },
+        {
+          "name": "vilRatio",
+          "type": "number",
+          "unit": "",
+          "description": "Giriş alçak eşiği / besleme gerilimi.",
+          "default": 0.3,
+          "min": 0,
+          "max": 1
+        },
+        {
+          "name": "vihRatio",
+          "type": "number",
+          "unit": "",
+          "description": "Giriş yüksek eşiği / besleme gerilimi.",
+          "default": 0.7,
+          "min": 0,
+          "max": 1
+        },
+        {
+          "name": "outputResistance",
+          "type": "number",
+          "unit": "Ω",
+          "description": "Çıkış sürücü direnci.",
+          "default": 50,
+          "min": 0,
+          "exclusiveMin": true
+        },
+        {
+          "name": "transitionTime",
+          "type": "number",
+          "unit": "s",
+          "description": "Çıkış yükselme/düşme süresi.",
+          "default": 1e-8,
+          "min": 0,
+          "exclusiveMin": true
+        },
+        {
+          "name": "propagationDelay",
+          "type": "number",
+          "unit": "s",
+          "description": "Girişten çıkışa gecikme.",
+          "default": 5e-8,
+          "min": 0
+        },
+        {
+          "name": "pullUpResistance",
+          "type": "number",
+          "unit": "Ω",
+          "description": "Dahili çekme dirençlerinin değeri.",
+          "default": 35000,
+          "min": 0,
+          "exclusiveMin": true
+        }
+      ],
+      "limitations": [
+        "Doğrusallık hatası, gürültü ve giriş örnekleme kondansatörünün yüklemesi modellenmez: dönüşüm idealdir.",
+        "Örnek, ayar bitlerinin sonuncusunda alınır; en yüksek saat hızı denetlenmez."
+      ],
+      "validation": {
+        "reference": "Bilinen gerilimlerde kod: tek uçlu ve fark girişleri, Arduino programıyla okuma",
+        "tests": [
+          "tests/models/converters.test.ts"
+        ]
+      }
+    },
+    {
+      "modelId": "mcp3201",
+      "aliases": [],
+      "displayName": {
+        "tr": "Tek kanallı 12 bit SPI ADC",
+        "en": "Single-channel 12-bit SPI ADC"
+      },
+      "category": "mixed-signal",
+      "domain": "mixed",
+      "capability": "validated-simplified",
+      "capabilityLabel": "Basitleştirilmiş ve doğrulanmış",
+      "fidelity": "behavioral",
+      "analyses": {
+        "dc": true,
+        "ac": true,
+        "transient": true,
+        "digital": true
+      },
+      "pins": [
+        {
+          "id": "vref"
+        },
+        {
+          "id": "inp"
+        },
+        {
+          "id": "inn"
+        },
+        {
+          "id": "vss",
+          "aliases": [
+            "gnd"
+          ],
+          "role": "ground"
+        },
+        {
+          "id": "ncs_shdn",
+          "aliases": [
+            "cs",
+            "ncs"
+          ],
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "dout",
+          "optional": true,
+          "digital": {
+            "direction": "output",
+            "drive": "tri-state"
+          }
+        },
+        {
+          "id": "clk",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "vdd",
+          "aliases": [
+            "vcc"
+          ],
+          "role": "power"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "nominalSupply",
+          "type": "number",
+          "unit": "V",
+          "description": "Anma besleme gerilimi.",
+          "default": 5,
+          "min": 0,
+          "exclusiveMin": true
+        },
+        {
+          "name": "minSupply",
+          "type": "number",
+          "unit": "V",
+          "description": "Çalışma için en düşük besleme gerilimi.",
+          "default": 2.7,
+          "min": 0
+        },
+        {
+          "name": "supplyCurrent",
+          "type": "number",
+          "unit": "A",
+          "description": "Anma geriliminde çekilen besleme akımı.",
+          "default": 0.0003,
+          "min": 0
+        },
+        {
+          "name": "vilRatio",
+          "type": "number",
+          "unit": "",
+          "description": "Giriş alçak eşiği / besleme gerilimi.",
+          "default": 0.3,
+          "min": 0,
+          "max": 1
+        },
+        {
+          "name": "vihRatio",
+          "type": "number",
+          "unit": "",
+          "description": "Giriş yüksek eşiği / besleme gerilimi.",
+          "default": 0.7,
+          "min": 0,
+          "max": 1
+        },
+        {
+          "name": "outputResistance",
+          "type": "number",
+          "unit": "Ω",
+          "description": "Çıkış sürücü direnci.",
+          "default": 50,
+          "min": 0,
+          "exclusiveMin": true
+        },
+        {
+          "name": "transitionTime",
+          "type": "number",
+          "unit": "s",
+          "description": "Çıkış yükselme/düşme süresi.",
+          "default": 1e-8,
+          "min": 0,
+          "exclusiveMin": true
+        },
+        {
+          "name": "propagationDelay",
+          "type": "number",
+          "unit": "s",
+          "description": "Girişten çıkışa gecikme.",
+          "default": 5e-8,
+          "min": 0
+        },
+        {
+          "name": "pullUpResistance",
+          "type": "number",
+          "unit": "Ω",
+          "description": "Dahili çekme dirençlerinin değeri.",
+          "default": 35000,
+          "min": 0,
+          "exclusiveMin": true
+        }
+      ],
+      "limitations": [
+        "Doğrusallık hatası, gürültü ve giriş örnekleme kondansatörünün yüklemesi modellenmez: dönüşüm idealdir."
+      ],
+      "validation": {
+        "reference": "Fark girişinin kodu ve ters sıralı ikinci kopya",
+        "tests": [
+          "tests/models/converters.test.ts"
+        ]
+      }
+    },
+    {
+      "modelId": "adc0832",
+      "aliases": [],
+      "displayName": {
+        "tr": "İki kanallı 8 bit seri ADC",
+        "en": "Two-channel 8-bit serial ADC"
+      },
+      "category": "mixed-signal",
+      "domain": "mixed",
+      "capability": "validated-simplified",
+      "capabilityLabel": "Basitleştirilmiş ve doğrulanmış",
+      "fidelity": "behavioral",
+      "analyses": {
+        "dc": true,
+        "ac": true,
+        "transient": true,
+        "digital": true
+      },
+      "pins": [
+        {
+          "id": "ncs",
+          "aliases": [
+            "cs"
+          ],
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "ch0"
+        },
+        {
+          "id": "ch1"
+        },
+        {
+          "id": "gnd",
+          "role": "ground"
+        },
+        {
+          "id": "di",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "do",
+          "aliases": [
+            "dout"
+          ],
+          "optional": true,
+          "digital": {
+            "direction": "output",
+            "drive": "tri-state"
+          }
+        },
+        {
+          "id": "clk",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "vcc_vref",
+          "aliases": [
+            "vcc",
+            "vdd"
+          ],
+          "role": "power"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "nominalSupply",
+          "type": "number",
+          "unit": "V",
+          "description": "Anma besleme gerilimi.",
+          "default": 5,
+          "min": 0,
+          "exclusiveMin": true
+        },
+        {
+          "name": "minSupply",
+          "type": "number",
+          "unit": "V",
+          "description": "Çalışma için en düşük besleme gerilimi.",
+          "default": 4.5,
+          "min": 0
+        },
+        {
+          "name": "supplyCurrent",
+          "type": "number",
+          "unit": "A",
+          "description": "Anma geriliminde çekilen besleme akımı.",
+          "default": 0.0025,
+          "min": 0
+        },
+        {
+          "name": "vilRatio",
+          "type": "number",
+          "unit": "",
+          "description": "Giriş alçak eşiği / besleme gerilimi.",
+          "default": 0.16,
+          "min": 0,
+          "max": 1
+        },
+        {
+          "name": "vihRatio",
+          "type": "number",
+          "unit": "",
+          "description": "Giriş yüksek eşiği / besleme gerilimi.",
+          "default": 0.4,
+          "min": 0,
+          "max": 1
+        },
+        {
+          "name": "outputResistance",
+          "type": "number",
+          "unit": "Ω",
+          "description": "Çıkış sürücü direnci.",
+          "default": 50,
+          "min": 0,
+          "exclusiveMin": true
+        },
+        {
+          "name": "transitionTime",
+          "type": "number",
+          "unit": "s",
+          "description": "Çıkış yükselme/düşme süresi.",
+          "default": 1e-8,
+          "min": 0,
+          "exclusiveMin": true
+        },
+        {
+          "name": "propagationDelay",
+          "type": "number",
+          "unit": "s",
+          "description": "Girişten çıkışa gecikme.",
+          "default": 5e-8,
+          "min": 0
+        },
+        {
+          "name": "pullUpResistance",
+          "type": "number",
+          "unit": "Ω",
+          "description": "Dahili çekme dirençlerinin değeri.",
+          "default": 35000,
+          "min": 0,
+          "exclusiveMin": true
+        }
+      ],
+      "limitations": [
+        "Doğrusallık hatası, gürültü ve giriş örnekleme kondansatörünün yüklemesi modellenmez: dönüşüm idealdir."
+      ],
+      "validation": {
+        "reference": "İki kanalın kodu ve ters sıralı ikinci kopya",
+        "tests": [
+          "tests/models/converters.test.ts"
+        ]
+      }
+    },
+    {
+      "modelId": "tlc549",
+      "aliases": [
+        "tlc548"
+      ],
+      "displayName": {
+        "tr": "Tek kanallı 8 bit seri ADC",
+        "en": "Single-channel 8-bit serial ADC"
+      },
+      "category": "mixed-signal",
+      "domain": "mixed",
+      "capability": "validated-simplified",
+      "capabilityLabel": "Basitleştirilmiş ve doğrulanmış",
+      "fidelity": "behavioral",
+      "analyses": {
+        "dc": true,
+        "ac": true,
+        "transient": true,
+        "digital": true
+      },
+      "pins": [
+        {
+          "id": "refp"
+        },
+        {
+          "id": "analog_in",
+          "aliases": [
+            "ain"
+          ]
+        },
+        {
+          "id": "refn"
+        },
+        {
+          "id": "gnd",
+          "role": "ground"
+        },
+        {
+          "id": "ncs",
+          "aliases": [
+            "cs"
+          ],
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "data_out",
+          "aliases": [
+            "dout"
+          ],
+          "optional": true,
+          "digital": {
+            "direction": "output",
+            "drive": "tri-state"
+          }
+        },
+        {
+          "id": "i_o_clock",
+          "aliases": [
+            "clk"
+          ],
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "vcc",
+          "role": "power"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "nominalSupply",
+          "type": "number",
+          "unit": "V",
+          "description": "Anma besleme gerilimi.",
+          "default": 5,
+          "min": 0,
+          "exclusiveMin": true
+        },
+        {
+          "name": "minSupply",
+          "type": "number",
+          "unit": "V",
+          "description": "Çalışma için en düşük besleme gerilimi.",
+          "default": 3,
+          "min": 0
+        },
+        {
+          "name": "supplyCurrent",
+          "type": "number",
+          "unit": "A",
+          "description": "Anma geriliminde çekilen besleme akımı.",
+          "default": 0.0019,
+          "min": 0
+        },
+        {
+          "name": "vilRatio",
+          "type": "number",
+          "unit": "",
+          "description": "Giriş alçak eşiği / besleme gerilimi.",
+          "default": 0.3,
+          "min": 0,
+          "max": 1
+        },
+        {
+          "name": "vihRatio",
+          "type": "number",
+          "unit": "",
+          "description": "Giriş yüksek eşiği / besleme gerilimi.",
+          "default": 0.7,
+          "min": 0,
+          "max": 1
+        },
+        {
+          "name": "outputResistance",
+          "type": "number",
+          "unit": "Ω",
+          "description": "Çıkış sürücü direnci.",
+          "default": 50,
+          "min": 0,
+          "exclusiveMin": true
+        },
+        {
+          "name": "transitionTime",
+          "type": "number",
+          "unit": "s",
+          "description": "Çıkış yükselme/düşme süresi.",
+          "default": 1e-8,
+          "min": 0,
+          "exclusiveMin": true
+        },
+        {
+          "name": "propagationDelay",
+          "type": "number",
+          "unit": "s",
+          "description": "Girişten çıkışa gecikme.",
+          "default": 5e-8,
+          "min": 0
+        },
+        {
+          "name": "pullUpResistance",
+          "type": "number",
+          "unit": "Ω",
+          "description": "Dahili çekme dirençlerinin değeri.",
+          "default": 35000,
+          "min": 0,
+          "exclusiveMin": true
+        }
+      ],
+      "limitations": [
+        "Doğrusallık hatası, gürültü ve giriş örnekleme kondansatörünün yüklemesi modellenmez: dönüşüm idealdir.",
+        "Okunan bayt bir önceki dönüşümün sonucudur (gerçek yongadaki gibi); açılıştan sonraki ilk okuma 0 verir."
+      ],
+      "validation": {
+        "reference": "İkinci okumada giriş geriliminin kodu",
+        "tests": [
+          "tests/models/converters.test.ts"
+        ]
+      }
+    },
+    {
+      "modelId": "adc0804",
+      "aliases": [
+        "adc0803",
+        "adc0801"
+      ],
+      "displayName": {
+        "tr": "8 bit paralel ADC",
+        "en": "8-bit parallel ADC"
+      },
+      "category": "mixed-signal",
+      "domain": "mixed",
+      "capability": "validated-simplified",
+      "capabilityLabel": "Basitleştirilmiş ve doğrulanmış",
+      "fidelity": "behavioral",
+      "analyses": {
+        "dc": true,
+        "ac": true,
+        "transient": true,
+        "digital": true
+      },
+      "pins": [
+        {
+          "id": "ncs",
+          "aliases": [
+            "cs"
+          ],
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "nrd",
+          "aliases": [
+            "rd"
+          ],
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "nwr",
+          "aliases": [
+            "wr"
+          ],
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "clk_in",
+          "optional": true
+        },
+        {
+          "id": "nintr",
+          "aliases": [
+            "intr"
+          ],
+          "optional": true,
+          "digital": {
+            "direction": "output",
+            "drive": "push-pull"
+          }
+        },
+        {
+          "id": "vinp"
+        },
+        {
+          "id": "vinn"
+        },
+        {
+          "id": "agnd",
+          "optional": true
+        },
+        {
+          "id": "vref_2",
+          "optional": true
+        },
+        {
+          "id": "dgnd",
+          "aliases": [
+            "gnd"
+          ],
+          "role": "ground"
+        },
+        {
+          "id": "db0",
+          "aliases": [
+            "d0"
+          ],
+          "optional": true,
+          "digital": {
+            "direction": "output",
+            "drive": "tri-state"
+          }
+        },
+        {
+          "id": "db1",
+          "aliases": [
+            "d1"
+          ],
+          "optional": true,
+          "digital": {
+            "direction": "output",
+            "drive": "tri-state"
+          }
+        },
+        {
+          "id": "db2",
+          "aliases": [
+            "d2"
+          ],
+          "optional": true,
+          "digital": {
+            "direction": "output",
+            "drive": "tri-state"
+          }
+        },
+        {
+          "id": "db3",
+          "aliases": [
+            "d3"
+          ],
+          "optional": true,
+          "digital": {
+            "direction": "output",
+            "drive": "tri-state"
+          }
+        },
+        {
+          "id": "db4",
+          "aliases": [
+            "d4"
+          ],
+          "optional": true,
+          "digital": {
+            "direction": "output",
+            "drive": "tri-state"
+          }
+        },
+        {
+          "id": "db5",
+          "aliases": [
+            "d5"
+          ],
+          "optional": true,
+          "digital": {
+            "direction": "output",
+            "drive": "tri-state"
+          }
+        },
+        {
+          "id": "db6",
+          "aliases": [
+            "d6"
+          ],
+          "optional": true,
+          "digital": {
+            "direction": "output",
+            "drive": "tri-state"
+          }
+        },
+        {
+          "id": "db7",
+          "aliases": [
+            "d7"
+          ],
+          "optional": true,
+          "digital": {
+            "direction": "output",
+            "drive": "tri-state"
+          }
+        },
+        {
+          "id": "clk_r",
+          "optional": true
+        },
+        {
+          "id": "vcc",
+          "role": "power"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "conversionTime",
+          "type": "number",
+          "unit": "s",
+          "description": "Dönüşüm süresi (640 kHz saatle yaklaşık 110 µs).",
+          "default": 0.00011,
+          "min": 0.000001
+        },
+        {
+          "name": "nominalSupply",
+          "type": "number",
+          "unit": "V",
+          "description": "Anma besleme gerilimi.",
+          "default": 5,
+          "min": 0,
+          "exclusiveMin": true
+        },
+        {
+          "name": "minSupply",
+          "type": "number",
+          "unit": "V",
+          "description": "Çalışma için en düşük besleme gerilimi.",
+          "default": 4.5,
+          "min": 0
+        },
+        {
+          "name": "supplyCurrent",
+          "type": "number",
+          "unit": "A",
+          "description": "Anma geriliminde çekilen besleme akımı.",
+          "default": 0.0015,
+          "min": 0
+        },
+        {
+          "name": "vilRatio",
+          "type": "number",
+          "unit": "",
+          "description": "Giriş alçak eşiği / besleme gerilimi.",
+          "default": 0.16,
+          "min": 0,
+          "max": 1
+        },
+        {
+          "name": "vihRatio",
+          "type": "number",
+          "unit": "",
+          "description": "Giriş yüksek eşiği / besleme gerilimi.",
+          "default": 0.4,
+          "min": 0,
+          "max": 1
+        },
+        {
+          "name": "outputResistance",
+          "type": "number",
+          "unit": "Ω",
+          "description": "Çıkış sürücü direnci.",
+          "default": 50,
+          "min": 0,
+          "exclusiveMin": true
+        },
+        {
+          "name": "transitionTime",
+          "type": "number",
+          "unit": "s",
+          "description": "Çıkış yükselme/düşme süresi.",
+          "default": 1e-8,
+          "min": 0,
+          "exclusiveMin": true
+        },
+        {
+          "name": "propagationDelay",
+          "type": "number",
+          "unit": "s",
+          "description": "Girişten çıkışa gecikme.",
+          "default": 5e-8,
+          "min": 0
+        },
+        {
+          "name": "pullUpResistance",
+          "type": "number",
+          "unit": "Ω",
+          "description": "Dahili çekme dirençlerinin değeri.",
+          "default": 35000,
+          "min": 0,
+          "exclusiveMin": true
+        }
+      ],
+      "limitations": [
+        "Doğrusallık hatası, gürültü ve giriş örnekleme kondansatörünün yüklemesi modellenmez: dönüşüm idealdir.",
+        "CLK IN / CLK R uçlarındaki RC salıngacı çözülmez: dönüşüm süresi parametreden gelir.",
+        "Açılışta ~INTR düşük başlar; ~WR–~INTR bağlantısıyla kendi kendine çalışan devre dışarıdan tetik istemeden döner."
+      ],
+      "validation": {
+        "reference": "Tek dönüşüm ve kendi kendine çalışan bağlantıda kod",
+        "tests": [
+          "tests/models/converters.test.ts"
+        ]
+      }
+    },
+    {
+      "modelId": "adc0809",
+      "aliases": [
+        "adc0808"
+      ],
+      "displayName": {
+        "tr": "8 kanallı 8 bit paralel ADC",
+        "en": "8-channel 8-bit parallel ADC"
+      },
+      "category": "mixed-signal",
+      "domain": "mixed",
+      "capability": "validated-simplified",
+      "capabilityLabel": "Basitleştirilmiş ve doğrulanmış",
+      "fidelity": "behavioral",
+      "analyses": {
+        "dc": true,
+        "ac": true,
+        "transient": true,
+        "digital": true
+      },
+      "pins": [
+        {
+          "id": "in0"
+        },
+        {
+          "id": "in1"
+        },
+        {
+          "id": "in2"
+        },
+        {
+          "id": "in3"
+        },
+        {
+          "id": "in4"
+        },
+        {
+          "id": "in5"
+        },
+        {
+          "id": "in6"
+        },
+        {
+          "id": "in7"
+        },
+        {
+          "id": "start",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "eoc",
+          "optional": true,
+          "digital": {
+            "direction": "output",
+            "drive": "push-pull"
+          }
+        },
+        {
+          "id": "oe",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "clock",
+          "aliases": [
+            "clk"
+          ],
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "vcc",
+          "role": "power"
+        },
+        {
+          "id": "vrefp"
+        },
+        {
+          "id": "gnd",
+          "role": "ground"
+        },
+        {
+          "id": "vrefn"
+        },
+        {
+          "id": "d0",
+          "optional": true,
+          "digital": {
+            "direction": "output",
+            "drive": "tri-state"
+          }
+        },
+        {
+          "id": "d1",
+          "optional": true,
+          "digital": {
+            "direction": "output",
+            "drive": "tri-state"
+          }
+        },
+        {
+          "id": "d2",
+          "optional": true,
+          "digital": {
+            "direction": "output",
+            "drive": "tri-state"
+          }
+        },
+        {
+          "id": "d3",
+          "optional": true,
+          "digital": {
+            "direction": "output",
+            "drive": "tri-state"
+          }
+        },
+        {
+          "id": "d4",
+          "optional": true,
+          "digital": {
+            "direction": "output",
+            "drive": "tri-state"
+          }
+        },
+        {
+          "id": "d5",
+          "optional": true,
+          "digital": {
+            "direction": "output",
+            "drive": "tri-state"
+          }
+        },
+        {
+          "id": "d6",
+          "optional": true,
+          "digital": {
+            "direction": "output",
+            "drive": "tri-state"
+          }
+        },
+        {
+          "id": "d7",
+          "optional": true,
+          "digital": {
+            "direction": "output",
+            "drive": "tri-state"
+          }
+        },
+        {
+          "id": "ale",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "add_c",
+          "aliases": [
+            "c"
+          ],
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "add_b",
+          "aliases": [
+            "b"
+          ],
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "add_a",
+          "aliases": [
+            "a"
+          ],
+          "digital": {
+            "direction": "input"
+          }
+        }
+      ],
+      "parameters": [
+        {
+          "name": "nominalSupply",
+          "type": "number",
+          "unit": "V",
+          "description": "Anma besleme gerilimi.",
+          "default": 5,
+          "min": 0,
+          "exclusiveMin": true
+        },
+        {
+          "name": "minSupply",
+          "type": "number",
+          "unit": "V",
+          "description": "Çalışma için en düşük besleme gerilimi.",
+          "default": 4.5,
+          "min": 0
+        },
+        {
+          "name": "supplyCurrent",
+          "type": "number",
+          "unit": "A",
+          "description": "Anma geriliminde çekilen besleme akımı.",
+          "default": 0.0003,
+          "min": 0
+        },
+        {
+          "name": "vilRatio",
+          "type": "number",
+          "unit": "",
+          "description": "Giriş alçak eşiği / besleme gerilimi.",
+          "default": 0.3,
+          "min": 0,
+          "max": 1
+        },
+        {
+          "name": "vihRatio",
+          "type": "number",
+          "unit": "",
+          "description": "Giriş yüksek eşiği / besleme gerilimi.",
+          "default": 0.7,
+          "min": 0,
+          "max": 1
+        },
+        {
+          "name": "outputResistance",
+          "type": "number",
+          "unit": "Ω",
+          "description": "Çıkış sürücü direnci.",
+          "default": 50,
+          "min": 0,
+          "exclusiveMin": true
+        },
+        {
+          "name": "transitionTime",
+          "type": "number",
+          "unit": "s",
+          "description": "Çıkış yükselme/düşme süresi.",
+          "default": 1e-8,
+          "min": 0,
+          "exclusiveMin": true
+        },
+        {
+          "name": "propagationDelay",
+          "type": "number",
+          "unit": "s",
+          "description": "Girişten çıkışa gecikme.",
+          "default": 5e-8,
+          "min": 0
+        },
+        {
+          "name": "pullUpResistance",
+          "type": "number",
+          "unit": "Ω",
+          "description": "Dahili çekme dirençlerinin değeri.",
+          "default": 35000,
+          "min": 0,
+          "exclusiveMin": true
+        }
+      ],
+      "limitations": [
+        "Doğrusallık hatası, gürültü ve giriş örnekleme kondansatörünün yüklemesi modellenmez: dönüşüm idealdir.",
+        "Dönüşüm, START düştükten sonraki 64 saat darbesinde biter; örnek o anda alınır."
+      ],
+      "validation": {
+        "reference": "Adresle seçilen kanalın kodu, EOC süresi",
+        "tests": [
+          "tests/models/converters.test.ts"
+        ]
+      }
+    },
+    {
+      "modelId": "ads1115",
+      "aliases": [],
+      "displayName": {
+        "tr": "4 kanallı 16 bit I²C ADC",
+        "en": "4-channel 16-bit I²C ADC"
+      },
+      "category": "mixed-signal",
+      "domain": "mixed",
+      "capability": "validated-simplified",
+      "capabilityLabel": "Basitleştirilmiş ve doğrulanmış",
+      "fidelity": "behavioral",
+      "analyses": {
+        "dc": true,
+        "ac": true,
+        "transient": true,
+        "digital": true
+      },
+      "pins": [
+        {
+          "id": "addr",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "alert_rdy",
+          "aliases": [
+            "alert",
+            "alrt",
+            "rdy"
+          ],
+          "optional": true,
+          "digital": {
+            "direction": "output",
+            "drive": "open-drain"
+          }
+        },
+        {
+          "id": "gnd",
+          "role": "ground"
+        },
+        {
+          "id": "ain0",
+          "aliases": [
+            "a0"
+          ]
+        },
+        {
+          "id": "ain1",
+          "aliases": [
+            "a1"
+          ]
+        },
+        {
+          "id": "ain2",
+          "aliases": [
+            "a2"
+          ]
+        },
+        {
+          "id": "ain3",
+          "aliases": [
+            "a3"
+          ]
+        },
+        {
+          "id": "vdd",
+          "aliases": [
+            "vcc",
+            "v"
+          ],
+          "role": "power"
+        },
+        {
+          "id": "sda",
+          "digital": {
+            "direction": "bidirectional",
+            "drive": "open-drain"
+          }
+        },
+        {
+          "id": "scl",
+          "digital": {
+            "direction": "bidirectional",
+            "drive": "open-drain"
+          }
+        }
+      ],
+      "parameters": [
+        {
+          "name": "nominalSupply",
+          "type": "number",
+          "unit": "V",
+          "description": "Anma besleme gerilimi.",
+          "default": 3.3,
+          "min": 0,
+          "exclusiveMin": true
+        },
+        {
+          "name": "minSupply",
+          "type": "number",
+          "unit": "V",
+          "description": "Çalışma için en düşük besleme gerilimi.",
+          "default": 2,
+          "min": 0
+        },
+        {
+          "name": "supplyCurrent",
+          "type": "number",
+          "unit": "A",
+          "description": "Anma geriliminde çekilen besleme akımı.",
+          "default": 0.00015,
+          "min": 0
+        },
+        {
+          "name": "vilRatio",
+          "type": "number",
+          "unit": "",
+          "description": "Giriş alçak eşiği / besleme gerilimi.",
+          "default": 0.3,
+          "min": 0,
+          "max": 1
+        },
+        {
+          "name": "vihRatio",
+          "type": "number",
+          "unit": "",
+          "description": "Giriş yüksek eşiği / besleme gerilimi.",
+          "default": 0.7,
+          "min": 0,
+          "max": 1
+        },
+        {
+          "name": "outputResistance",
+          "type": "number",
+          "unit": "Ω",
+          "description": "Çıkış sürücü direnci.",
+          "default": 50,
+          "min": 0,
+          "exclusiveMin": true
+        },
+        {
+          "name": "transitionTime",
+          "type": "number",
+          "unit": "s",
+          "description": "Çıkış yükselme/düşme süresi.",
+          "default": 1e-8,
+          "min": 0,
+          "exclusiveMin": true
+        },
+        {
+          "name": "propagationDelay",
+          "type": "number",
+          "unit": "s",
+          "description": "Girişten çıkışa gecikme.",
+          "default": 5e-8,
+          "min": 0
+        },
+        {
+          "name": "pullUpResistance",
+          "type": "number",
+          "unit": "Ω",
+          "description": "Dahili çekme dirençlerinin değeri.",
+          "default": 35000,
+          "min": 0,
+          "exclusiveMin": true
+        }
+      ],
+      "limitations": [
+        "Doğrusallık hatası, gürültü ve giriş örnekleme kondansatörünün yüklemesi modellenmez: dönüşüm idealdir.",
+        "Adres ADDR ucuyla seçilir (GND 0x48, VDD 0x49, SDA 0x4A, SCL 0x4B); açık bırakılırsa 0x48."
+      ],
+      "validation": {
+        "reference": "Tek uçlu ve fark ölçümünde kod, Adafruit_ADS1X15 kitaplığıyla okuma",
+        "tests": [
+          "tests/models/converters.test.ts"
+        ]
+      }
+    },
+    {
+      "modelId": "ads1015",
+      "aliases": [],
+      "displayName": {
+        "tr": "4 kanallı 12 bit I²C ADC",
+        "en": "4-channel 12-bit I²C ADC"
+      },
+      "category": "mixed-signal",
+      "domain": "mixed",
+      "capability": "validated-simplified",
+      "capabilityLabel": "Basitleştirilmiş ve doğrulanmış",
+      "fidelity": "behavioral",
+      "analyses": {
+        "dc": true,
+        "ac": true,
+        "transient": true,
+        "digital": true
+      },
+      "pins": [
+        {
+          "id": "addr",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "alert_rdy",
+          "aliases": [
+            "alert",
+            "alrt",
+            "rdy"
+          ],
+          "optional": true,
+          "digital": {
+            "direction": "output",
+            "drive": "open-drain"
+          }
+        },
+        {
+          "id": "gnd",
+          "role": "ground"
+        },
+        {
+          "id": "ain0",
+          "aliases": [
+            "a0"
+          ]
+        },
+        {
+          "id": "ain1",
+          "aliases": [
+            "a1"
+          ]
+        },
+        {
+          "id": "ain2",
+          "aliases": [
+            "a2"
+          ]
+        },
+        {
+          "id": "ain3",
+          "aliases": [
+            "a3"
+          ]
+        },
+        {
+          "id": "vdd",
+          "aliases": [
+            "vcc",
+            "v"
+          ],
+          "role": "power"
+        },
+        {
+          "id": "sda",
+          "digital": {
+            "direction": "bidirectional",
+            "drive": "open-drain"
+          }
+        },
+        {
+          "id": "scl",
+          "digital": {
+            "direction": "bidirectional",
+            "drive": "open-drain"
+          }
+        }
+      ],
+      "parameters": [
+        {
+          "name": "nominalSupply",
+          "type": "number",
+          "unit": "V",
+          "description": "Anma besleme gerilimi.",
+          "default": 3.3,
+          "min": 0,
+          "exclusiveMin": true
+        },
+        {
+          "name": "minSupply",
+          "type": "number",
+          "unit": "V",
+          "description": "Çalışma için en düşük besleme gerilimi.",
+          "default": 2,
+          "min": 0
+        },
+        {
+          "name": "supplyCurrent",
+          "type": "number",
+          "unit": "A",
+          "description": "Anma geriliminde çekilen besleme akımı.",
+          "default": 0.00015,
+          "min": 0
+        },
+        {
+          "name": "vilRatio",
+          "type": "number",
+          "unit": "",
+          "description": "Giriş alçak eşiği / besleme gerilimi.",
+          "default": 0.3,
+          "min": 0,
+          "max": 1
+        },
+        {
+          "name": "vihRatio",
+          "type": "number",
+          "unit": "",
+          "description": "Giriş yüksek eşiği / besleme gerilimi.",
+          "default": 0.7,
+          "min": 0,
+          "max": 1
+        },
+        {
+          "name": "outputResistance",
+          "type": "number",
+          "unit": "Ω",
+          "description": "Çıkış sürücü direnci.",
+          "default": 50,
+          "min": 0,
+          "exclusiveMin": true
+        },
+        {
+          "name": "transitionTime",
+          "type": "number",
+          "unit": "s",
+          "description": "Çıkış yükselme/düşme süresi.",
+          "default": 1e-8,
+          "min": 0,
+          "exclusiveMin": true
+        },
+        {
+          "name": "propagationDelay",
+          "type": "number",
+          "unit": "s",
+          "description": "Girişten çıkışa gecikme.",
+          "default": 5e-8,
+          "min": 0
+        },
+        {
+          "name": "pullUpResistance",
+          "type": "number",
+          "unit": "Ω",
+          "description": "Dahili çekme dirençlerinin değeri.",
+          "default": 35000,
+          "min": 0,
+          "exclusiveMin": true
+        }
+      ],
+      "limitations": [
+        "Doğrusallık hatası, gürültü ve giriş örnekleme kondansatörünün yüklemesi modellenmez: dönüşüm idealdir.",
+        "Adres ADDR ucuyla seçilir (GND 0x48, VDD 0x49, SDA 0x4A, SCL 0x4B); açık bırakılırsa 0x48."
+      ],
+      "validation": {
+        "reference": "Tek uçlu ve fark ölçümünde kod, Adafruit_ADS1X15 kitaplığıyla okuma",
+        "tests": [
+          "tests/models/converters.test.ts"
+        ]
+      }
+    },
+    {
+      "modelId": "pcf8591",
+      "aliases": [],
+      "displayName": {
+        "tr": "4 kanallı 8 bit I²C ADC ve DAC",
+        "en": "4-channel 8-bit I²C ADC and DAC"
+      },
+      "category": "mixed-signal",
+      "domain": "mixed",
+      "capability": "validated-simplified",
+      "capabilityLabel": "Basitleştirilmiş ve doğrulanmış",
+      "fidelity": "behavioral",
+      "analyses": {
+        "dc": true,
+        "ac": true,
+        "transient": true,
+        "digital": true
+      },
+      "pins": [
+        {
+          "id": "ain0"
+        },
+        {
+          "id": "ain1"
+        },
+        {
+          "id": "ain2"
+        },
+        {
+          "id": "ain3"
+        },
+        {
+          "id": "a0",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "a1",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "a2",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "vss",
+          "aliases": [
+            "gnd"
+          ],
+          "role": "ground"
+        },
+        {
+          "id": "sda",
+          "digital": {
+            "direction": "bidirectional",
+            "drive": "open-drain"
+          }
+        },
+        {
+          "id": "scl",
+          "digital": {
+            "direction": "bidirectional",
+            "drive": "open-drain"
+          }
+        },
+        {
+          "id": "osc",
+          "role": "no-connect"
+        },
+        {
+          "id": "ext",
+          "role": "no-connect"
+        },
+        {
+          "id": "agnd",
+          "optional": true
+        },
+        {
+          "id": "vref"
+        },
+        {
+          "id": "aout"
+        },
+        {
+          "id": "vdd",
+          "aliases": [
+            "vcc"
+          ],
+          "role": "power"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "nominalSupply",
+          "type": "number",
+          "unit": "V",
+          "description": "Anma besleme gerilimi.",
+          "default": 5,
+          "min": 0,
+          "exclusiveMin": true
+        },
+        {
+          "name": "minSupply",
+          "type": "number",
+          "unit": "V",
+          "description": "Çalışma için en düşük besleme gerilimi.",
+          "default": 2.5,
+          "min": 0
+        },
+        {
+          "name": "supplyCurrent",
+          "type": "number",
+          "unit": "A",
+          "description": "Anma geriliminde çekilen besleme akımı.",
+          "default": 0.00045,
+          "min": 0
+        },
+        {
+          "name": "vilRatio",
+          "type": "number",
+          "unit": "",
+          "description": "Giriş alçak eşiği / besleme gerilimi.",
+          "default": 0.3,
+          "min": 0,
+          "max": 1
+        },
+        {
+          "name": "vihRatio",
+          "type": "number",
+          "unit": "",
+          "description": "Giriş yüksek eşiği / besleme gerilimi.",
+          "default": 0.7,
+          "min": 0,
+          "max": 1
+        },
+        {
+          "name": "outputResistance",
+          "type": "number",
+          "unit": "Ω",
+          "description": "Çıkış sürücü direnci.",
+          "default": 50,
+          "min": 0,
+          "exclusiveMin": true
+        },
+        {
+          "name": "transitionTime",
+          "type": "number",
+          "unit": "s",
+          "description": "Çıkış yükselme/düşme süresi.",
+          "default": 1e-8,
+          "min": 0,
+          "exclusiveMin": true
+        },
+        {
+          "name": "propagationDelay",
+          "type": "number",
+          "unit": "s",
+          "description": "Girişten çıkışa gecikme.",
+          "default": 5e-8,
+          "min": 0
+        },
+        {
+          "name": "pullUpResistance",
+          "type": "number",
+          "unit": "Ω",
+          "description": "Dahili çekme dirençlerinin değeri.",
+          "default": 35000,
+          "min": 0,
+          "exclusiveMin": true
+        }
+      ],
+      "limitations": [
+        "Doğrusallık hatası, gürültü ve giriş örnekleme kondansatörünün yüklemesi modellenmez: dönüşüm idealdir.",
+        "Okunan ilk bayt bir önceki dönüşümün sonucudur (açılışta 0x80), gerçek yongadaki gibi."
+      ],
+      "validation": {
+        "reference": "Kanal kodları, kendiliğinden artan kanal ve AOUT gerilimi",
+        "tests": [
+          "tests/models/converters.test.ts"
+        ]
+      }
+    },
+    {
+      "modelId": "mcp4725",
+      "aliases": [],
+      "displayName": {
+        "tr": "12 bit I²C DAC",
+        "en": "12-bit I²C DAC"
+      },
+      "category": "mixed-signal",
+      "domain": "mixed",
+      "capability": "validated-simplified",
+      "capabilityLabel": "Basitleştirilmiş ve doğrulanmış",
+      "fidelity": "behavioral",
+      "analyses": {
+        "dc": true,
+        "ac": true,
+        "transient": true,
+        "digital": true
+      },
+      "pins": [
+        {
+          "id": "vout",
+          "aliases": [
+            "out"
+          ]
+        },
+        {
+          "id": "vss",
+          "aliases": [
+            "gnd"
+          ],
+          "role": "ground"
+        },
+        {
+          "id": "vdd",
+          "aliases": [
+            "vcc"
+          ],
+          "role": "power"
+        },
+        {
+          "id": "sda",
+          "digital": {
+            "direction": "bidirectional",
+            "drive": "open-drain"
+          }
+        },
+        {
+          "id": "scl",
+          "digital": {
+            "direction": "bidirectional",
+            "drive": "open-drain"
+          }
+        },
+        {
+          "id": "a0",
+          "digital": {
+            "direction": "input"
+          }
+        }
+      ],
+      "parameters": [
+        {
+          "name": "storedCode",
+          "type": "number",
+          "unit": null,
+          "description": "EEPROM'daki açılış kodu.",
+          "default": 2048,
+          "min": 0,
+          "max": 4095
+        },
+        {
+          "name": "nominalSupply",
+          "type": "number",
+          "unit": "V",
+          "description": "Anma besleme gerilimi.",
+          "default": 5,
+          "min": 0,
+          "exclusiveMin": true
+        },
+        {
+          "name": "minSupply",
+          "type": "number",
+          "unit": "V",
+          "description": "Çalışma için en düşük besleme gerilimi.",
+          "default": 2.7,
+          "min": 0
+        },
+        {
+          "name": "supplyCurrent",
+          "type": "number",
+          "unit": "A",
+          "description": "Anma geriliminde çekilen besleme akımı.",
+          "default": 0.00021,
+          "min": 0
+        },
+        {
+          "name": "vilRatio",
+          "type": "number",
+          "unit": "",
+          "description": "Giriş alçak eşiği / besleme gerilimi.",
+          "default": 0.3,
+          "min": 0,
+          "max": 1
+        },
+        {
+          "name": "vihRatio",
+          "type": "number",
+          "unit": "",
+          "description": "Giriş yüksek eşiği / besleme gerilimi.",
+          "default": 0.7,
+          "min": 0,
+          "max": 1
+        },
+        {
+          "name": "outputResistance",
+          "type": "number",
+          "unit": "Ω",
+          "description": "Çıkış sürücü direnci.",
+          "default": 50,
+          "min": 0,
+          "exclusiveMin": true
+        },
+        {
+          "name": "transitionTime",
+          "type": "number",
+          "unit": "s",
+          "description": "Çıkış yükselme/düşme süresi.",
+          "default": 1e-8,
+          "min": 0,
+          "exclusiveMin": true
+        },
+        {
+          "name": "propagationDelay",
+          "type": "number",
+          "unit": "s",
+          "description": "Girişten çıkışa gecikme.",
+          "default": 5e-8,
+          "min": 0
+        },
+        {
+          "name": "pullUpResistance",
+          "type": "number",
+          "unit": "Ω",
+          "description": "Dahili çekme dirençlerinin değeri.",
+          "default": 35000,
+          "min": 0,
+          "exclusiveMin": true
+        }
+      ],
+      "limitations": [
+        "Çıkış 1 Ω dirençli ideal bir kaynaktır; yerleşme süresi 6 µs yerine anlıktır.",
+        "EEPROM yazma süresi (25 ms) beklenmez."
+      ],
+      "validation": {
+        "reference": "Hızlı ve olağan yazmada çıkış gerilimi",
+        "tests": [
+          "tests/models/converters.test.ts"
+        ]
+      }
+    },
+    {
+      "modelId": "mcp4921",
+      "aliases": [],
+      "displayName": {
+        "tr": "Tek çıkışlı 12 bit SPI DAC",
+        "en": "Single 12-bit SPI DAC"
+      },
+      "category": "mixed-signal",
+      "domain": "mixed",
+      "capability": "validated-simplified",
+      "capabilityLabel": "Basitleştirilmiş ve doğrulanmış",
+      "fidelity": "behavioral",
+      "analyses": {
+        "dc": true,
+        "ac": true,
+        "transient": true,
+        "digital": true
+      },
+      "pins": [
+        {
+          "id": "vdd",
+          "aliases": [
+            "vcc"
+          ],
+          "role": "power"
+        },
+        {
+          "id": "ncs",
+          "aliases": [
+            "cs"
+          ],
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "sck",
+          "aliases": [
+            "clk"
+          ],
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "sdi",
+          "aliases": [
+            "din",
+            "mosi"
+          ],
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "nldac",
+          "aliases": [
+            "ldac"
+          ],
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "avss",
+          "aliases": [
+            "gnd",
+            "vss"
+          ],
+          "role": "ground"
+        },
+        {
+          "id": "vref"
+        },
+        {
+          "id": "vout"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "nominalSupply",
+          "type": "number",
+          "unit": "V",
+          "description": "Anma besleme gerilimi.",
+          "default": 5,
+          "min": 0,
+          "exclusiveMin": true
+        },
+        {
+          "name": "minSupply",
+          "type": "number",
+          "unit": "V",
+          "description": "Çalışma için en düşük besleme gerilimi.",
+          "default": 2.7,
+          "min": 0
+        },
+        {
+          "name": "supplyCurrent",
+          "type": "number",
+          "unit": "A",
+          "description": "Anma geriliminde çekilen besleme akımı.",
+          "default": 0.00035,
+          "min": 0
+        },
+        {
+          "name": "vilRatio",
+          "type": "number",
+          "unit": "",
+          "description": "Giriş alçak eşiği / besleme gerilimi.",
+          "default": 0.3,
+          "min": 0,
+          "max": 1
+        },
+        {
+          "name": "vihRatio",
+          "type": "number",
+          "unit": "",
+          "description": "Giriş yüksek eşiği / besleme gerilimi.",
+          "default": 0.7,
+          "min": 0,
+          "max": 1
+        },
+        {
+          "name": "outputResistance",
+          "type": "number",
+          "unit": "Ω",
+          "description": "Çıkış sürücü direnci.",
+          "default": 50,
+          "min": 0,
+          "exclusiveMin": true
+        },
+        {
+          "name": "transitionTime",
+          "type": "number",
+          "unit": "s",
+          "description": "Çıkış yükselme/düşme süresi.",
+          "default": 1e-8,
+          "min": 0,
+          "exclusiveMin": true
+        },
+        {
+          "name": "propagationDelay",
+          "type": "number",
+          "unit": "s",
+          "description": "Girişten çıkışa gecikme.",
+          "default": 5e-8,
+          "min": 0
+        },
+        {
+          "name": "pullUpResistance",
+          "type": "number",
+          "unit": "Ω",
+          "description": "Dahili çekme dirençlerinin değeri.",
+          "default": 35000,
+          "min": 0,
+          "exclusiveMin": true
+        }
+      ],
+      "limitations": [
+        "Çıkış 1 Ω dirençli ideal bir kaynaktır, beslemeyle sınırlıdır; yerleşme süresi modellenmez."
+      ],
+      "validation": {
+        "reference": "Kod, kazanç ve LDAC davranışına göre çıkış gerilimi",
+        "tests": [
+          "tests/models/converters.test.ts"
+        ]
+      }
+    },
+    {
+      "modelId": "mcp4922",
+      "aliases": [],
+      "displayName": {
+        "tr": "Çift çıkışlı 12 bit SPI DAC",
+        "en": "Dual 12-bit SPI DAC"
+      },
+      "category": "mixed-signal",
+      "domain": "mixed",
+      "capability": "validated-simplified",
+      "capabilityLabel": "Basitleştirilmiş ve doğrulanmış",
+      "fidelity": "behavioral",
+      "analyses": {
+        "dc": true,
+        "ac": true,
+        "transient": true,
+        "digital": true
+      },
+      "pins": [
+        {
+          "id": "vdd",
+          "aliases": [
+            "vcc"
+          ],
+          "role": "power"
+        },
+        {
+          "id": "ncs",
+          "aliases": [
+            "cs"
+          ],
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "sck",
+          "aliases": [
+            "clk"
+          ],
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "sdi",
+          "aliases": [
+            "din",
+            "mosi"
+          ],
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "nldac",
+          "aliases": [
+            "ldac"
+          ],
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "nshdn",
+          "aliases": [
+            "shdn"
+          ],
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "avss",
+          "aliases": [
+            "gnd",
+            "vss"
+          ],
+          "role": "ground"
+        },
+        {
+          "id": "vrefa"
+        },
+        {
+          "id": "vrefb"
+        },
+        {
+          "id": "vouta"
+        },
+        {
+          "id": "voutb"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "nominalSupply",
+          "type": "number",
+          "unit": "V",
+          "description": "Anma besleme gerilimi.",
+          "default": 5,
+          "min": 0,
+          "exclusiveMin": true
+        },
+        {
+          "name": "minSupply",
+          "type": "number",
+          "unit": "V",
+          "description": "Çalışma için en düşük besleme gerilimi.",
+          "default": 2.7,
+          "min": 0
+        },
+        {
+          "name": "supplyCurrent",
+          "type": "number",
+          "unit": "A",
+          "description": "Anma geriliminde çekilen besleme akımı.",
+          "default": 0.00035,
+          "min": 0
+        },
+        {
+          "name": "vilRatio",
+          "type": "number",
+          "unit": "",
+          "description": "Giriş alçak eşiği / besleme gerilimi.",
+          "default": 0.3,
+          "min": 0,
+          "max": 1
+        },
+        {
+          "name": "vihRatio",
+          "type": "number",
+          "unit": "",
+          "description": "Giriş yüksek eşiği / besleme gerilimi.",
+          "default": 0.7,
+          "min": 0,
+          "max": 1
+        },
+        {
+          "name": "outputResistance",
+          "type": "number",
+          "unit": "Ω",
+          "description": "Çıkış sürücü direnci.",
+          "default": 50,
+          "min": 0,
+          "exclusiveMin": true
+        },
+        {
+          "name": "transitionTime",
+          "type": "number",
+          "unit": "s",
+          "description": "Çıkış yükselme/düşme süresi.",
+          "default": 1e-8,
+          "min": 0,
+          "exclusiveMin": true
+        },
+        {
+          "name": "propagationDelay",
+          "type": "number",
+          "unit": "s",
+          "description": "Girişten çıkışa gecikme.",
+          "default": 5e-8,
+          "min": 0
+        },
+        {
+          "name": "pullUpResistance",
+          "type": "number",
+          "unit": "Ω",
+          "description": "Dahili çekme dirençlerinin değeri.",
+          "default": 35000,
+          "min": 0,
+          "exclusiveMin": true
+        }
+      ],
+      "limitations": [
+        "Çıkış 1 Ω dirençli ideal bir kaynaktır, beslemeyle sınırlıdır; yerleşme süresi modellenmez."
+      ],
+      "validation": {
+        "reference": "Kod, kazanç ve LDAC davranışına göre çıkış gerilimi",
+        "tests": [
+          "tests/models/converters.test.ts"
+        ]
+      }
+    },
+    {
+      "modelId": "mcp4822",
+      "aliases": [],
+      "displayName": {
+        "tr": "Çift çıkışlı 12 bit SPI DAC",
+        "en": "Dual 12-bit SPI DAC"
+      },
+      "category": "mixed-signal",
+      "domain": "mixed",
+      "capability": "validated-simplified",
+      "capabilityLabel": "Basitleştirilmiş ve doğrulanmış",
+      "fidelity": "behavioral",
+      "analyses": {
+        "dc": true,
+        "ac": true,
+        "transient": true,
+        "digital": true
+      },
+      "pins": [
+        {
+          "id": "vdd",
+          "aliases": [
+            "vcc"
+          ],
+          "role": "power"
+        },
+        {
+          "id": "ncs",
+          "aliases": [
+            "cs"
+          ],
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "sck",
+          "aliases": [
+            "clk"
+          ],
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "sdi",
+          "aliases": [
+            "din",
+            "mosi"
+          ],
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "nldac",
+          "aliases": [
+            "ldac"
+          ],
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "vss",
+          "aliases": [
+            "gnd"
+          ],
+          "role": "ground"
+        },
+        {
+          "id": "vouta"
+        },
+        {
+          "id": "voutb"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "nominalSupply",
+          "type": "number",
+          "unit": "V",
+          "description": "Anma besleme gerilimi.",
+          "default": 5,
+          "min": 0,
+          "exclusiveMin": true
+        },
+        {
+          "name": "minSupply",
+          "type": "number",
+          "unit": "V",
+          "description": "Çalışma için en düşük besleme gerilimi.",
+          "default": 2.7,
+          "min": 0
+        },
+        {
+          "name": "supplyCurrent",
+          "type": "number",
+          "unit": "A",
+          "description": "Anma geriliminde çekilen besleme akımı.",
+          "default": 0.00035,
+          "min": 0
+        },
+        {
+          "name": "vilRatio",
+          "type": "number",
+          "unit": "",
+          "description": "Giriş alçak eşiği / besleme gerilimi.",
+          "default": 0.3,
+          "min": 0,
+          "max": 1
+        },
+        {
+          "name": "vihRatio",
+          "type": "number",
+          "unit": "",
+          "description": "Giriş yüksek eşiği / besleme gerilimi.",
+          "default": 0.7,
+          "min": 0,
+          "max": 1
+        },
+        {
+          "name": "outputResistance",
+          "type": "number",
+          "unit": "Ω",
+          "description": "Çıkış sürücü direnci.",
+          "default": 50,
+          "min": 0,
+          "exclusiveMin": true
+        },
+        {
+          "name": "transitionTime",
+          "type": "number",
+          "unit": "s",
+          "description": "Çıkış yükselme/düşme süresi.",
+          "default": 1e-8,
+          "min": 0,
+          "exclusiveMin": true
+        },
+        {
+          "name": "propagationDelay",
+          "type": "number",
+          "unit": "s",
+          "description": "Girişten çıkışa gecikme.",
+          "default": 5e-8,
+          "min": 0
+        },
+        {
+          "name": "pullUpResistance",
+          "type": "number",
+          "unit": "Ω",
+          "description": "Dahili çekme dirençlerinin değeri.",
+          "default": 35000,
+          "min": 0,
+          "exclusiveMin": true
+        }
+      ],
+      "limitations": [
+        "Çıkış 1 Ω dirençli ideal bir kaynaktır, beslemeyle sınırlıdır; yerleşme süresi modellenmez."
+      ],
+      "validation": {
+        "reference": "Kod, kazanç ve LDAC davranışına göre çıkış gerilimi",
+        "tests": [
+          "tests/models/converters.test.ts"
+        ]
+      }
+    },
+    {
+      "modelId": "tlc5615",
+      "aliases": [],
+      "displayName": {
+        "tr": "10 bit seri DAC",
+        "en": "10-bit serial DAC"
+      },
+      "category": "mixed-signal",
+      "domain": "mixed",
+      "capability": "validated-simplified",
+      "capabilityLabel": "Basitleştirilmiş ve doğrulanmış",
+      "fidelity": "behavioral",
+      "analyses": {
+        "dc": true,
+        "ac": true,
+        "transient": true,
+        "digital": true
+      },
+      "pins": [
+        {
+          "id": "din",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "sclk",
+          "aliases": [
+            "sck",
+            "clk"
+          ],
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "ncs",
+          "aliases": [
+            "cs"
+          ],
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "dout",
+          "optional": true,
+          "digital": {
+            "direction": "output",
+            "drive": "push-pull"
+          }
+        },
+        {
+          "id": "agnd",
+          "aliases": [
+            "gnd"
+          ],
+          "role": "ground"
+        },
+        {
+          "id": "refin",
+          "aliases": [
+            "ref"
+          ]
+        },
+        {
+          "id": "out",
+          "aliases": [
+            "vout"
+          ]
+        },
+        {
+          "id": "vdd",
+          "aliases": [
+            "vcc"
+          ],
+          "role": "power"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "nominalSupply",
+          "type": "number",
+          "unit": "V",
+          "description": "Anma besleme gerilimi.",
+          "default": 5,
+          "min": 0,
+          "exclusiveMin": true
+        },
+        {
+          "name": "minSupply",
+          "type": "number",
+          "unit": "V",
+          "description": "Çalışma için en düşük besleme gerilimi.",
+          "default": 4.5,
+          "min": 0
+        },
+        {
+          "name": "supplyCurrent",
+          "type": "number",
+          "unit": "A",
+          "description": "Anma geriliminde çekilen besleme akımı.",
+          "default": 0.00035,
+          "min": 0
+        },
+        {
+          "name": "vilRatio",
+          "type": "number",
+          "unit": "",
+          "description": "Giriş alçak eşiği / besleme gerilimi.",
+          "default": 0.3,
+          "min": 0,
+          "max": 1
+        },
+        {
+          "name": "vihRatio",
+          "type": "number",
+          "unit": "",
+          "description": "Giriş yüksek eşiği / besleme gerilimi.",
+          "default": 0.7,
+          "min": 0,
+          "max": 1
+        },
+        {
+          "name": "outputResistance",
+          "type": "number",
+          "unit": "Ω",
+          "description": "Çıkış sürücü direnci.",
+          "default": 50,
+          "min": 0,
+          "exclusiveMin": true
+        },
+        {
+          "name": "transitionTime",
+          "type": "number",
+          "unit": "s",
+          "description": "Çıkış yükselme/düşme süresi.",
+          "default": 1e-8,
+          "min": 0,
+          "exclusiveMin": true
+        },
+        {
+          "name": "propagationDelay",
+          "type": "number",
+          "unit": "s",
+          "description": "Girişten çıkışa gecikme.",
+          "default": 5e-8,
+          "min": 0
+        },
+        {
+          "name": "pullUpResistance",
+          "type": "number",
+          "unit": "Ω",
+          "description": "Dahili çekme dirençlerinin değeri.",
+          "default": 35000,
+          "min": 0,
+          "exclusiveMin": true
+        }
+      ],
+      "limitations": [
+        "Çıkış 1 Ω dirençli ideal bir kaynaktır, beslemeyle sınırlıdır; yerleşme süresi modellenmez."
+      ],
+      "validation": {
+        "reference": "V_OUT = 2·V_REF·kod/1024",
+        "tests": [
+          "tests/models/converters.test.ts"
+        ]
+      }
+    },
+    {
+      "modelId": "dac0808",
+      "aliases": [
+        "dac0800",
+        "mc1408"
+      ],
+      "displayName": {
+        "tr": "8 bit akım çıkışlı DAC",
+        "en": "8-bit current-output DAC"
+      },
+      "category": "mixed-signal",
+      "domain": "analog",
+      "capability": "validated-simplified",
+      "capabilityLabel": "Basitleştirilmiş ve doğrulanmış",
+      "fidelity": "behavioral",
+      "analyses": {
+        "dc": true,
+        "ac": true,
+        "transient": true,
+        "digital": false
+      },
+      "pins": [
+        {
+          "id": "gnd",
+          "role": "ground"
+        },
+        {
+          "id": "vee"
+        },
+        {
+          "id": "io",
+          "aliases": [
+            "iout"
+          ]
+        },
+        {
+          "id": "a1",
+          "aliases": [
+            "a1_msb"
+          ]
+        },
+        {
+          "id": "a2"
+        },
+        {
+          "id": "a3"
+        },
+        {
+          "id": "a4"
+        },
+        {
+          "id": "a5"
+        },
+        {
+          "id": "a6"
+        },
+        {
+          "id": "a7"
+        },
+        {
+          "id": "a8",
+          "aliases": [
+            "a8_lsb"
+          ]
+        },
+        {
+          "id": "vcc",
+          "role": "power"
+        },
+        {
+          "id": "vrefp"
+        },
+        {
+          "id": "vrefn"
+        },
+        {
+          "id": "comp",
+          "optional": true
+        }
+      ],
+      "parameters": [
+        {
+          "name": "threshold",
+          "type": "number",
+          "unit": "V",
+          "description": "Dijital giriş eşiği.",
+          "default": 1.4,
+          "min": 0.1
+        }
+      ],
+      "limitations": [
+        "Çıkış akımı I_REF·kod/256 olarak V_EE'ye çekilir; yerleşme süresi ve doğrusallık hatası modellenmez."
+      ],
+      "validation": {
+        "reference": "Kod ve referans akımına göre çıkış akımı",
+        "tests": [
+          "tests/models/converters.test.ts"
+        ]
+      }
+    },
+    {
+      "modelId": "hx711",
+      "aliases": [],
+      "displayName": {
+        "tr": "24 bit yük hücresi yükselteci",
+        "en": "24-bit load cell amplifier"
+      },
+      "category": "mixed-signal",
+      "domain": "mixed",
+      "capability": "validated-simplified",
+      "capabilityLabel": "Basitleştirilmiş ve doğrulanmış",
+      "fidelity": "behavioral",
+      "analyses": {
+        "dc": true,
+        "ac": true,
+        "transient": true,
+        "digital": true
+      },
+      "pins": [
+        {
+          "id": "vsup",
+          "optional": true
+        },
+        {
+          "id": "base",
+          "optional": true
+        },
+        {
+          "id": "avdd"
+        },
+        {
+          "id": "vfb",
+          "optional": true
+        },
+        {
+          "id": "agnd",
+          "aliases": [
+            "gnd"
+          ],
+          "role": "ground"
+        },
+        {
+          "id": "vbg",
+          "optional": true
+        },
+        {
+          "id": "inan",
+          "optional": true
+        },
+        {
+          "id": "inap",
+          "optional": true
+        },
+        {
+          "id": "inbn",
+          "optional": true
+        },
+        {
+          "id": "inbp",
+          "optional": true
+        },
+        {
+          "id": "pd_sck",
+          "aliases": [
+            "sck",
+            "clk"
+          ],
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "dout",
+          "aliases": [
+            "dt",
+            "data"
+          ],
+          "optional": true,
+          "digital": {
+            "direction": "output",
+            "drive": "push-pull"
+          }
+        },
+        {
+          "id": "xo",
+          "role": "no-connect"
+        },
+        {
+          "id": "xi",
+          "optional": true
+        },
+        {
+          "id": "rate",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "dvdd",
+          "aliases": [
+            "vcc",
+            "vdd"
+          ],
+          "role": "power"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "nominalSupply",
+          "type": "number",
+          "unit": "V",
+          "description": "Anma besleme gerilimi.",
+          "default": 5,
+          "min": 0,
+          "exclusiveMin": true
+        },
+        {
+          "name": "minSupply",
+          "type": "number",
+          "unit": "V",
+          "description": "Çalışma için en düşük besleme gerilimi.",
+          "default": 2.6,
+          "min": 0
+        },
+        {
+          "name": "supplyCurrent",
+          "type": "number",
+          "unit": "A",
+          "description": "Anma geriliminde çekilen besleme akımı.",
+          "default": 0.0015,
+          "min": 0
+        },
+        {
+          "name": "vilRatio",
+          "type": "number",
+          "unit": "",
+          "description": "Giriş alçak eşiği / besleme gerilimi.",
+          "default": 0.3,
+          "min": 0,
+          "max": 1
+        },
+        {
+          "name": "vihRatio",
+          "type": "number",
+          "unit": "",
+          "description": "Giriş yüksek eşiği / besleme gerilimi.",
+          "default": 0.7,
+          "min": 0,
+          "max": 1
+        },
+        {
+          "name": "outputResistance",
+          "type": "number",
+          "unit": "Ω",
+          "description": "Çıkış sürücü direnci.",
+          "default": 50,
+          "min": 0,
+          "exclusiveMin": true
+        },
+        {
+          "name": "transitionTime",
+          "type": "number",
+          "unit": "s",
+          "description": "Çıkış yükselme/düşme süresi.",
+          "default": 1e-8,
+          "min": 0,
+          "exclusiveMin": true
+        },
+        {
+          "name": "propagationDelay",
+          "type": "number",
+          "unit": "s",
+          "description": "Girişten çıkışa gecikme.",
+          "default": 5e-8,
+          "min": 0
+        },
+        {
+          "name": "pullUpResistance",
+          "type": "number",
+          "unit": "Ω",
+          "description": "Dahili çekme dirençlerinin değeri.",
+          "default": 35000,
+          "min": 0,
+          "exclusiveMin": true
+        }
+      ],
+      "limitations": [
+        "Gürültü, sıfır kayması ve sıcaklık sürüklenmesi modellenmez; ilk dönüşümler gerçek yongadaki gibi yerleşme beklemez.",
+        "Dönüşüm hızı RATE ucuyla 10 ya da 80 örnek/s seçilir.",
+        "Dahili AVDD regülatörü (VSUP, BASE, VFB) çalıştırılmaz: AVDD ucuna besleme verilmelidir."
+      ],
+      "validation": {
+        "reference": "Bilinen köprü geriliminde 24 bit değer, HX711 kitaplığıyla okuma",
+        "tests": [
+          "tests/models/converters.test.ts"
+        ]
+      }
+    },
+    {
+      "modelId": "hx711-module",
+      "aliases": [],
+      "displayName": {
+        "tr": "HX711 yük hücresi modülü",
+        "en": "HX711 load cell module"
+      },
+      "category": "sensor",
+      "domain": "mixed",
+      "capability": "validated-simplified",
+      "capabilityLabel": "Basitleştirilmiş ve doğrulanmış",
+      "fidelity": "behavioral",
+      "analyses": {
+        "dc": true,
+        "ac": true,
+        "transient": true,
+        "digital": true
+      },
+      "pins": [
+        {
+          "id": "ep",
+          "optional": true
+        },
+        {
+          "id": "en",
+          "optional": true
+        },
+        {
+          "id": "inan",
+          "aliases": [
+            "an"
+          ],
+          "optional": true
+        },
+        {
+          "id": "inap",
+          "aliases": [
+            "ap"
+          ],
+          "optional": true
+        },
+        {
+          "id": "inbn",
+          "aliases": [
+            "bn"
+          ],
+          "optional": true
+        },
+        {
+          "id": "inbp",
+          "aliases": [
+            "bp"
+          ],
+          "optional": true
+        },
+        {
+          "id": "gnd",
+          "role": "ground"
+        },
+        {
+          "id": "dout",
+          "aliases": [
+            "dt",
+            "data"
+          ],
+          "optional": true,
+          "digital": {
+            "direction": "output",
+            "drive": "push-pull"
+          }
+        },
+        {
+          "id": "pd_sck",
+          "aliases": [
+            "sck",
+            "clk"
+          ],
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "vcc",
+          "aliases": [
+            "vdd"
+          ],
+          "role": "power"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "excitationDrop",
+          "type": "number",
+          "unit": "V",
+          "description": "Besleme ile E+ arasındaki gerilim düşümü (kart üzerindeki regülatör).",
+          "default": 0.7,
+          "min": 0,
+          "max": 2
+        },
+        {
+          "name": "nominalSupply",
+          "type": "number",
+          "unit": "V",
+          "description": "Anma besleme gerilimi.",
+          "default": 5,
+          "min": 0,
+          "exclusiveMin": true
+        },
+        {
+          "name": "minSupply",
+          "type": "number",
+          "unit": "V",
+          "description": "Çalışma için en düşük besleme gerilimi.",
+          "default": 2.7,
+          "min": 0
+        },
+        {
+          "name": "supplyCurrent",
+          "type": "number",
+          "unit": "A",
+          "description": "Anma geriliminde çekilen besleme akımı.",
+          "default": 0.0016,
+          "min": 0
+        },
+        {
+          "name": "vilRatio",
+          "type": "number",
+          "unit": "",
+          "description": "Giriş alçak eşiği / besleme gerilimi.",
+          "default": 0.3,
+          "min": 0,
+          "max": 1
+        },
+        {
+          "name": "vihRatio",
+          "type": "number",
+          "unit": "",
+          "description": "Giriş yüksek eşiği / besleme gerilimi.",
+          "default": 0.7,
+          "min": 0,
+          "max": 1
+        },
+        {
+          "name": "outputResistance",
+          "type": "number",
+          "unit": "Ω",
+          "description": "Çıkış sürücü direnci.",
+          "default": 50,
+          "min": 0,
+          "exclusiveMin": true
+        },
+        {
+          "name": "transitionTime",
+          "type": "number",
+          "unit": "s",
+          "description": "Çıkış yükselme/düşme süresi.",
+          "default": 1e-8,
+          "min": 0,
+          "exclusiveMin": true
+        },
+        {
+          "name": "propagationDelay",
+          "type": "number",
+          "unit": "s",
+          "description": "Girişten çıkışa gecikme.",
+          "default": 5e-8,
+          "min": 0
+        },
+        {
+          "name": "pullUpResistance",
+          "type": "number",
+          "unit": "Ω",
+          "description": "Dahili çekme dirençlerinin değeri.",
+          "default": 35000,
+          "min": 0,
+          "exclusiveMin": true
+        }
+      ],
+      "limitations": [
+        "Gürültü, sıfır kayması ve sıcaklık sürüklenmesi modellenmez; ilk dönüşümler gerçek yongadaki gibi yerleşme beklemez.",
+        "Dönüşüm hızı RATE ucuyla 10 ya da 80 örnek/s seçilir.",
+        "Modülün RATE ucu kart üzerinde GND'dedir: 10 örnek/s."
+      ],
+      "validation": {
+        "reference": "Yük hücresiyle birlikte 24 bit değer, HX711 kitaplığıyla okuma",
+        "tests": [
+          "tests/models/converters.test.ts"
+        ]
+      }
+    },
+    {
+      "modelId": "ina219",
+      "aliases": [],
+      "displayName": {
+        "tr": "INA219 I²C akım ve güç ölçer",
+        "en": "INA219 I²C current and power monitor"
+      },
+      "category": "mixed-signal",
+      "domain": "mixed",
+      "capability": "validated-simplified",
+      "capabilityLabel": "Basitleştirilmiş ve doğrulanmış",
+      "fidelity": "behavioral",
+      "analyses": {
+        "dc": true,
+        "ac": true,
+        "transient": true,
+        "digital": true
+      },
+      "pins": [
+        {
+          "id": "a1",
+          "optional": true,
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "a0",
+          "optional": true,
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "sda",
+          "digital": {
+            "direction": "bidirectional",
+            "drive": "open-drain"
+          }
+        },
+        {
+          "id": "scl",
+          "digital": {
+            "direction": "bidirectional",
+            "drive": "open-drain"
+          }
+        },
+        {
+          "id": "vs",
+          "aliases": [
+            "vcc",
+            "vdd"
+          ],
+          "role": "power"
+        },
+        {
+          "id": "gnd",
+          "role": "ground"
+        },
+        {
+          "id": "inn",
+          "aliases": [
+            "vinn"
+          ],
+          "optional": true
+        },
+        {
+          "id": "inp",
+          "aliases": [
+            "vinp"
+          ],
+          "optional": true
+        }
+      ],
+      "parameters": [
+        {
+          "name": "nominalSupply",
+          "type": "number",
+          "unit": "V",
+          "description": "Anma besleme gerilimi.",
+          "default": 3.3,
+          "min": 0,
+          "exclusiveMin": true
+        },
+        {
+          "name": "minSupply",
+          "type": "number",
+          "unit": "V",
+          "description": "Çalışma için en düşük besleme gerilimi.",
+          "default": 3,
+          "min": 0
+        },
+        {
+          "name": "supplyCurrent",
+          "type": "number",
+          "unit": "A",
+          "description": "Anma geriliminde çekilen besleme akımı.",
+          "default": 0.0007,
+          "min": 0
+        },
+        {
+          "name": "vilRatio",
+          "type": "number",
+          "unit": "",
+          "description": "Giriş alçak eşiği / besleme gerilimi.",
+          "default": 0.3,
+          "min": 0,
+          "max": 1
+        },
+        {
+          "name": "vihRatio",
+          "type": "number",
+          "unit": "",
+          "description": "Giriş yüksek eşiği / besleme gerilimi.",
+          "default": 0.7,
+          "min": 0,
+          "max": 1
+        },
+        {
+          "name": "outputResistance",
+          "type": "number",
+          "unit": "Ω",
+          "description": "Çıkış sürücü direnci.",
+          "default": 50,
+          "min": 0,
+          "exclusiveMin": true
+        },
+        {
+          "name": "transitionTime",
+          "type": "number",
+          "unit": "s",
+          "description": "Çıkış yükselme/düşme süresi.",
+          "default": 1e-8,
+          "min": 0,
+          "exclusiveMin": true
+        },
+        {
+          "name": "propagationDelay",
+          "type": "number",
+          "unit": "s",
+          "description": "Girişten çıkışa gecikme.",
+          "default": 5e-8,
+          "min": 0
+        },
+        {
+          "name": "pullUpResistance",
+          "type": "number",
+          "unit": "Ω",
+          "description": "Dahili çekme dirençlerinin değeri.",
+          "default": 35000,
+          "min": 0,
+          "exclusiveMin": true
+        }
+      ],
+      "limitations": [
+        "Ölçüm, yazmaç okunduğu anda alınır; ortalama alma ve dönüşüm süresi modellenmez.",
+        "Kazanç ve bara aralığı yazmaçları ölçüm sınırını belirler; eşik uyarısı (ALERT) üretilmez."
+      ],
+      "validation": {
+        "reference": "Bilinen ölçü direnci geriliminde akım, gerilim ve güç yazmaçları",
+        "tests": [
+          "tests/models/converters.test.ts"
+        ]
+      }
+    },
+    {
+      "modelId": "ina226",
+      "aliases": [],
+      "displayName": {
+        "tr": "INA226 I²C akım ve güç ölçer",
+        "en": "INA226 I²C current and power monitor"
+      },
+      "category": "mixed-signal",
+      "domain": "mixed",
+      "capability": "validated-simplified",
+      "capabilityLabel": "Basitleştirilmiş ve doğrulanmış",
+      "fidelity": "behavioral",
+      "analyses": {
+        "dc": true,
+        "ac": true,
+        "transient": true,
+        "digital": true
+      },
+      "pins": [
+        {
+          "id": "a1",
+          "optional": true,
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "a0",
+          "optional": true,
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "alert",
+          "optional": true,
+          "digital": {
+            "direction": "output",
+            "drive": "open-drain"
+          }
+        },
+        {
+          "id": "vbus",
+          "optional": true
+        },
+        {
+          "id": "sda",
+          "digital": {
+            "direction": "bidirectional",
+            "drive": "open-drain"
+          }
+        },
+        {
+          "id": "scl",
+          "digital": {
+            "direction": "bidirectional",
+            "drive": "open-drain"
+          }
+        },
+        {
+          "id": "vs",
+          "aliases": [
+            "vcc",
+            "vdd"
+          ],
+          "role": "power"
+        },
+        {
+          "id": "gnd",
+          "role": "ground"
+        },
+        {
+          "id": "inn",
+          "aliases": [
+            "vinn"
+          ],
+          "optional": true
+        },
+        {
+          "id": "inp",
+          "aliases": [
+            "vinp"
+          ],
+          "optional": true
+        }
+      ],
+      "parameters": [
+        {
+          "name": "nominalSupply",
+          "type": "number",
+          "unit": "V",
+          "description": "Anma besleme gerilimi.",
+          "default": 3.3,
+          "min": 0,
+          "exclusiveMin": true
+        },
+        {
+          "name": "minSupply",
+          "type": "number",
+          "unit": "V",
+          "description": "Çalışma için en düşük besleme gerilimi.",
+          "default": 2.7,
+          "min": 0
+        },
+        {
+          "name": "supplyCurrent",
+          "type": "number",
+          "unit": "A",
+          "description": "Anma geriliminde çekilen besleme akımı.",
+          "default": 0.00033,
+          "min": 0
+        },
+        {
+          "name": "vilRatio",
+          "type": "number",
+          "unit": "",
+          "description": "Giriş alçak eşiği / besleme gerilimi.",
+          "default": 0.3,
+          "min": 0,
+          "max": 1
+        },
+        {
+          "name": "vihRatio",
+          "type": "number",
+          "unit": "",
+          "description": "Giriş yüksek eşiği / besleme gerilimi.",
+          "default": 0.7,
+          "min": 0,
+          "max": 1
+        },
+        {
+          "name": "outputResistance",
+          "type": "number",
+          "unit": "Ω",
+          "description": "Çıkış sürücü direnci.",
+          "default": 50,
+          "min": 0,
+          "exclusiveMin": true
+        },
+        {
+          "name": "transitionTime",
+          "type": "number",
+          "unit": "s",
+          "description": "Çıkış yükselme/düşme süresi.",
+          "default": 1e-8,
+          "min": 0,
+          "exclusiveMin": true
+        },
+        {
+          "name": "propagationDelay",
+          "type": "number",
+          "unit": "s",
+          "description": "Girişten çıkışa gecikme.",
+          "default": 5e-8,
+          "min": 0
+        },
+        {
+          "name": "pullUpResistance",
+          "type": "number",
+          "unit": "Ω",
+          "description": "Dahili çekme dirençlerinin değeri.",
+          "default": 35000,
+          "min": 0,
+          "exclusiveMin": true
+        }
+      ],
+      "limitations": [
+        "Ölçüm, yazmaç okunduğu anda alınır; ortalama alma ve dönüşüm süresi modellenmez.",
+        "Kazanç ve bara aralığı yazmaçları ölçüm sınırını belirler; eşik uyarısı (ALERT) üretilmez."
+      ],
+      "validation": {
+        "reference": "Bilinen ölçü direnci geriliminde akım, gerilim ve güç yazmaçları",
+        "tests": [
+          "tests/models/converters.test.ts"
+        ]
+      }
+    },
+    {
+      "modelId": "ina219-module",
+      "aliases": [],
+      "displayName": {
+        "tr": "INA219 I²C akım ve güç ölçer modülü",
+        "en": "INA219 I²C current and power monitor module"
+      },
+      "category": "mixed-signal",
+      "domain": "mixed",
+      "capability": "validated-simplified",
+      "capabilityLabel": "Basitleştirilmiş ve doğrulanmış",
+      "fidelity": "behavioral",
+      "analyses": {
+        "dc": true,
+        "ac": true,
+        "transient": true,
+        "digital": true
+      },
+      "pins": [
+        {
+          "id": "a1",
+          "optional": true,
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "a0",
+          "optional": true,
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "sda",
+          "digital": {
+            "direction": "bidirectional",
+            "drive": "open-drain"
+          }
+        },
+        {
+          "id": "scl",
+          "digital": {
+            "direction": "bidirectional",
+            "drive": "open-drain"
+          }
+        },
+        {
+          "id": "vs",
+          "aliases": [
+            "vcc",
+            "vdd"
+          ],
+          "role": "power"
+        },
+        {
+          "id": "gnd",
+          "role": "ground"
+        },
+        {
+          "id": "inn",
+          "aliases": [
+            "vinn"
+          ],
+          "optional": true
+        },
+        {
+          "id": "inp",
+          "aliases": [
+            "vinp"
+          ],
+          "optional": true
+        }
+      ],
+      "parameters": [
+        {
+          "name": "shuntResistance",
+          "type": "number",
+          "unit": "Ω",
+          "description": "Kart üzerindeki ölçü direnci.",
+          "default": 0.1,
+          "min": 0.0001
+        },
+        {
+          "name": "nominalSupply",
+          "type": "number",
+          "unit": "V",
+          "description": "Anma besleme gerilimi.",
+          "default": 3.3,
+          "min": 0,
+          "exclusiveMin": true
+        },
+        {
+          "name": "minSupply",
+          "type": "number",
+          "unit": "V",
+          "description": "Çalışma için en düşük besleme gerilimi.",
+          "default": 3,
+          "min": 0
+        },
+        {
+          "name": "supplyCurrent",
+          "type": "number",
+          "unit": "A",
+          "description": "Anma geriliminde çekilen besleme akımı.",
+          "default": 0.0007,
+          "min": 0
+        },
+        {
+          "name": "vilRatio",
+          "type": "number",
+          "unit": "",
+          "description": "Giriş alçak eşiği / besleme gerilimi.",
+          "default": 0.3,
+          "min": 0,
+          "max": 1
+        },
+        {
+          "name": "vihRatio",
+          "type": "number",
+          "unit": "",
+          "description": "Giriş yüksek eşiği / besleme gerilimi.",
+          "default": 0.7,
+          "min": 0,
+          "max": 1
+        },
+        {
+          "name": "outputResistance",
+          "type": "number",
+          "unit": "Ω",
+          "description": "Çıkış sürücü direnci.",
+          "default": 50,
+          "min": 0,
+          "exclusiveMin": true
+        },
+        {
+          "name": "transitionTime",
+          "type": "number",
+          "unit": "s",
+          "description": "Çıkış yükselme/düşme süresi.",
+          "default": 1e-8,
+          "min": 0,
+          "exclusiveMin": true
+        },
+        {
+          "name": "propagationDelay",
+          "type": "number",
+          "unit": "s",
+          "description": "Girişten çıkışa gecikme.",
+          "default": 5e-8,
+          "min": 0
+        },
+        {
+          "name": "pullUpResistance",
+          "type": "number",
+          "unit": "Ω",
+          "description": "Dahili çekme dirençlerinin değeri.",
+          "default": 35000,
+          "min": 0,
+          "exclusiveMin": true
+        }
+      ],
+      "limitations": [
+        "Ölçüm, yazmaç okunduğu anda alınır; ortalama alma ve dönüşüm süresi modellenmez.",
+        "Kazanç ve bara aralığı yazmaçları ölçüm sınırını belirler; eşik uyarısı (ALERT) üretilmez."
+      ],
+      "validation": {
+        "reference": "Bilinen ölçü direnci geriliminde akım, gerilim ve güç yazmaçları",
+        "tests": [
+          "tests/models/converters.test.ts"
         ]
       }
     },
@@ -47407,7 +51899,8 @@
           "name": "resetPressed",
           "type": "boolean",
           "description": "Sıfırlama düğmesi basılı: program durur, bırakılınca baştan başlar.",
-          "default": false
+          "default": false,
+          "live": true
         },
         {
           "name": "usbPowered",
@@ -48146,7 +52639,8 @@
           "name": "resetPressed",
           "type": "boolean",
           "description": "Sıfırlama düğmesi basılı: program durur, bırakılınca baştan başlar.",
-          "default": false
+          "default": false,
+          "live": true
         },
         {
           "name": "usbPowered",
@@ -48514,7 +53008,8 @@
           "name": "resetPressed",
           "type": "boolean",
           "description": "Sıfırlama düğmesi basılı: program durur, bırakılınca baştan başlar.",
-          "default": false
+          "default": false,
+          "live": true
         },
         {
           "name": "usbPowered",
@@ -48889,7 +53384,8 @@
           "name": "resetPressed",
           "type": "boolean",
           "description": "Sıfırlama düğmesi basılı: program durur, bırakılınca baştan başlar.",
-          "default": false
+          "default": false,
+          "live": true
         },
         {
           "name": "usbPowered",
@@ -49203,7 +53699,8 @@
           "name": "resetPressed",
           "type": "boolean",
           "description": "Sıfırlama düğmesi basılı: program durur, bırakılınca baştan başlar.",
-          "default": false
+          "default": false,
+          "live": true
         },
         {
           "name": "usbPowered",
@@ -49954,7 +54451,8 @@
           "name": "resetPressed",
           "type": "boolean",
           "description": "Sıfırlama düğmesi basılı: program durur, bırakılınca baştan başlar.",
-          "default": false
+          "default": false,
+          "live": true
         },
         {
           "name": "usbPowered",
@@ -50298,7 +54796,8 @@
           "name": "resetPressed",
           "type": "boolean",
           "description": "Sıfırlama düğmesi basılı: program durur, bırakılınca baştan başlar.",
-          "default": false
+          "default": false,
+          "live": true
         },
         {
           "name": "usbPowered",
@@ -50645,7 +55144,8 @@
           "name": "resetPressed",
           "type": "boolean",
           "description": "Sıfırlama düğmesi basılı: program durur, bırakılınca baştan başlar.",
-          "default": false
+          "default": false,
+          "live": true
         },
         {
           "name": "usbPowered",
@@ -50912,7 +55412,8 @@
           "name": "resetPressed",
           "type": "boolean",
           "description": "Sıfırlama düğmesi basılı: program durur, bırakılınca baştan başlar.",
-          "default": false
+          "default": false,
+          "live": true
         },
         {
           "name": "usbPowered",
@@ -51157,7 +55658,8 @@
           "name": "resetPressed",
           "type": "boolean",
           "description": "Sıfırlama düğmesi basılı: program durur, bırakılınca baştan başlar.",
-          "default": false
+          "default": false,
+          "live": true
         },
         {
           "name": "usbPowered",
@@ -51402,7 +55904,8 @@
           "name": "resetPressed",
           "type": "boolean",
           "description": "Sıfırlama düğmesi basılı: program durur, bırakılınca baştan başlar.",
-          "default": false
+          "default": false,
+          "live": true
         },
         {
           "name": "usbPowered",
@@ -51909,7 +56412,15 @@
           "name": "resetPressed",
           "type": "boolean",
           "description": "Sıfırlama düğmesi basılı: program durur, bırakılınca baştan başlar.",
-          "default": false
+          "default": false,
+          "live": true
+        },
+        {
+          "name": "buttonPressed",
+          "type": "boolean",
+          "description": "Karttaki kullanıcı düğmesi basılı: bağlı olduğu bacak GND’ye çekilir.",
+          "default": false,
+          "live": true
         },
         {
           "name": "usbPowered",
@@ -52276,7 +56787,15 @@
           "name": "resetPressed",
           "type": "boolean",
           "description": "Sıfırlama düğmesi basılı: program durur, bırakılınca baştan başlar.",
-          "default": false
+          "default": false,
+          "live": true
+        },
+        {
+          "name": "buttonPressed",
+          "type": "boolean",
+          "description": "Karttaki kullanıcı düğmesi basılı: bağlı olduğu bacak GND’ye çekilir.",
+          "default": false,
+          "live": true
         },
         {
           "name": "usbPowered",
@@ -52571,7 +57090,8 @@
           "name": "resetPressed",
           "type": "boolean",
           "description": "Sıfırlama düğmesi basılı: program durur, bırakılınca baştan başlar.",
-          "default": false
+          "default": false,
+          "live": true
         },
         {
           "name": "nominalSupply",
@@ -53034,7 +57554,8 @@
           "name": "resetPressed",
           "type": "boolean",
           "description": "Sıfırlama düğmesi basılı: program durur, bırakılınca baştan başlar.",
-          "default": false
+          "default": false,
+          "live": true
         },
         {
           "name": "usbPowered",
@@ -53497,7 +58018,8 @@
           "name": "resetPressed",
           "type": "boolean",
           "description": "Sıfırlama düğmesi basılı: program durur, bırakılınca baştan başlar.",
-          "default": false
+          "default": false,
+          "live": true
         },
         {
           "name": "usbPowered",
@@ -54048,7 +58570,8 @@
           "name": "resetPressed",
           "type": "boolean",
           "description": "Sıfırlama düğmesi basılı: program durur, bırakılınca baştan başlar.",
-          "default": false
+          "default": false,
+          "live": true
         },
         {
           "name": "nominalSupply",
@@ -54510,7 +59033,8 @@
           "name": "resetPressed",
           "type": "boolean",
           "description": "Sıfırlama düğmesi basılı: program durur, bırakılınca baştan başlar.",
-          "default": false
+          "default": false,
+          "live": true
         },
         {
           "name": "nominalSupply",
@@ -54970,7 +59494,8 @@
           "name": "resetPressed",
           "type": "boolean",
           "description": "Sıfırlama düğmesi basılı: program durur, bırakılınca baştan başlar.",
-          "default": false
+          "default": false,
+          "live": true
         },
         {
           "name": "nominalSupply",
@@ -55474,7 +59999,8 @@
           "name": "resetPressed",
           "type": "boolean",
           "description": "Sıfırlama düğmesi basılı: program durur, bırakılınca baştan başlar.",
-          "default": false
+          "default": false,
+          "live": true
         },
         {
           "name": "usbPowered",
@@ -56069,7 +60595,15 @@
           "name": "resetPressed",
           "type": "boolean",
           "description": "Sıfırlama düğmesi basılı: program durur, bırakılınca baştan başlar.",
-          "default": false
+          "default": false,
+          "live": true
+        },
+        {
+          "name": "buttonPressed",
+          "type": "boolean",
+          "description": "Karttaki kullanıcı düğmesi basılı: bağlı olduğu bacak GND’ye çekilir.",
+          "default": false,
+          "live": true
         },
         {
           "name": "usbPowered",
@@ -56348,7 +60882,8 @@
           "name": "resetPressed",
           "type": "boolean",
           "description": "Sıfırlama düğmesi basılı: program durur, bırakılınca baştan başlar.",
-          "default": false
+          "default": false,
+          "live": true
         },
         {
           "name": "nominalSupply",
@@ -56796,7 +61331,8 @@
           "name": "resetPressed",
           "type": "boolean",
           "description": "Sıfırlama düğmesi basılı: program durur, bırakılınca baştan başlar.",
-          "default": false
+          "default": false,
+          "live": true
         },
         {
           "name": "usbPowered",
@@ -57145,7 +61681,8 @@
           "name": "resetPressed",
           "type": "boolean",
           "description": "Sıfırlama düğmesi basılı: program durur, bırakılınca baştan başlar.",
-          "default": false
+          "default": false,
+          "live": true
         },
         {
           "name": "nominalSupply",
@@ -57451,6 +61988,22 @@
           }
         },
         {
+          "id": "adc6",
+          "optional": true,
+          "digital": {
+            "direction": "bidirectional",
+            "drive": "tri-state"
+          }
+        },
+        {
+          "id": "adc7",
+          "optional": true,
+          "digital": {
+            "direction": "bidirectional",
+            "drive": "tri-state"
+          }
+        },
+        {
           "id": "pc6",
           "optional": true,
           "digital": {
@@ -57468,7 +62021,8 @@
           "name": "resetPressed",
           "type": "boolean",
           "description": "Sıfırlama düğmesi basılı: program durur, bırakılınca baştan başlar.",
-          "default": false
+          "default": false,
+          "live": true
         },
         {
           "name": "nominalSupply",
@@ -57855,7 +62409,8 @@
           "name": "resetPressed",
           "type": "boolean",
           "description": "Sıfırlama düğmesi basılı: program durur, bırakılınca baştan başlar.",
-          "default": false
+          "default": false,
+          "live": true
         },
         {
           "name": "nominalSupply",
@@ -58268,7 +62823,8 @@
           "name": "resetPressed",
           "type": "boolean",
           "description": "Sıfırlama düğmesi basılı: program durur, bırakılınca baştan başlar.",
-          "default": false
+          "default": false,
+          "live": true
         },
         {
           "name": "nominalSupply",
@@ -58681,7 +63237,8 @@
           "name": "resetPressed",
           "type": "boolean",
           "description": "Sıfırlama düğmesi basılı: program durur, bırakılınca baştan başlar.",
-          "default": false
+          "default": false,
+          "live": true
         },
         {
           "name": "nominalSupply",
@@ -58863,7 +63420,8 @@
           "name": "resetPressed",
           "type": "boolean",
           "description": "Sıfırlama düğmesi basılı: program durur, bırakılınca baştan başlar.",
-          "default": false
+          "default": false,
+          "live": true
         },
         {
           "name": "nominalSupply",
@@ -59042,7 +63600,8 @@
           "name": "resetPressed",
           "type": "boolean",
           "description": "Sıfırlama düğmesi basılı: program durur, bırakılınca baştan başlar.",
-          "default": false
+          "default": false,
+          "live": true
         },
         {
           "name": "nominalSupply",
@@ -59272,7 +63831,8 @@
           "name": "resetPressed",
           "type": "boolean",
           "description": "Sıfırlama düğmesi basılı: program durur, bırakılınca baştan başlar.",
-          "default": false
+          "default": false,
+          "live": true
         },
         {
           "name": "nominalSupply",
@@ -59547,7 +64107,8 @@
           "name": "resetPressed",
           "type": "boolean",
           "description": "Sıfırlama düğmesi basılı: program durur, bırakılınca baştan başlar.",
-          "default": false
+          "default": false,
+          "live": true
         },
         {
           "name": "nominalSupply",
@@ -59971,7 +64532,8 @@
           "name": "resetPressed",
           "type": "boolean",
           "description": "Sıfırlama düğmesi basılı: program durur, bırakılınca baştan başlar.",
-          "default": false
+          "default": false,
+          "live": true
         },
         {
           "name": "nominalSupply",
@@ -60238,7 +64800,8 @@
           "name": "resetPressed",
           "type": "boolean",
           "description": "Sıfırlama düğmesi basılı: program durur, bırakılınca baştan başlar.",
-          "default": false
+          "default": false,
+          "live": true
         },
         {
           "name": "nominalSupply",
@@ -60425,7 +64988,8 @@
           "name": "resetPressed",
           "type": "boolean",
           "description": "Sıfırlama düğmesi basılı: program durur, bırakılınca baştan başlar.",
-          "default": false
+          "default": false,
+          "live": true
         },
         {
           "name": "nominalSupply",
@@ -60706,7 +65270,8 @@
           "name": "resetPressed",
           "type": "boolean",
           "description": "Sıfırlama düğmesi basılı: program durur, bırakılınca baştan başlar.",
-          "default": false
+          "default": false,
+          "live": true
         },
         {
           "name": "nominalSupply",
@@ -60987,7 +65552,8 @@
           "name": "resetPressed",
           "type": "boolean",
           "description": "Sıfırlama düğmesi basılı: program durur, bırakılınca baştan başlar.",
-          "default": false
+          "default": false,
+          "live": true
         },
         {
           "name": "nominalSupply",
@@ -61348,7 +65914,8 @@
           "name": "resetPressed",
           "type": "boolean",
           "description": "Sıfırlama düğmesi basılı: program durur, bırakılınca baştan başlar.",
-          "default": false
+          "default": false,
+          "live": true
         },
         {
           "name": "nominalSupply",
@@ -61798,7 +66365,8 @@
           "name": "resetPressed",
           "type": "boolean",
           "description": "Sıfırlama düğmesi basılı: program durur, bırakılınca baştan başlar.",
-          "default": false
+          "default": false,
+          "live": true
         },
         {
           "name": "nominalSupply",
@@ -62075,7 +66643,8 @@
           "name": "resetPressed",
           "type": "boolean",
           "description": "Sıfırlama düğmesi basılı: program durur, bırakılınca baştan başlar.",
-          "default": false
+          "default": false,
+          "live": true
         },
         {
           "name": "nominalSupply",
@@ -62508,7 +67077,8 @@
           "name": "resetPressed",
           "type": "boolean",
           "description": "Sıfırlama düğmesi basılı: program durur, bırakılınca baştan başlar.",
-          "default": false
+          "default": false,
+          "live": true
         },
         {
           "name": "nominalSupply",
@@ -62946,7 +67516,8 @@
           "name": "resetPressed",
           "type": "boolean",
           "description": "Sıfırlama düğmesi basılı: program durur, bırakılınca baştan başlar.",
-          "default": false
+          "default": false,
+          "live": true
         },
         {
           "name": "nominalSupply",
@@ -63379,7 +67950,8 @@
           "name": "resetPressed",
           "type": "boolean",
           "description": "Sıfırlama düğmesi basılı: program durur, bırakılınca baştan başlar.",
-          "default": false
+          "default": false,
+          "live": true
         },
         {
           "name": "nominalSupply",

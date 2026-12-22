@@ -16,9 +16,9 @@ kayıtlardır; elle yazılmış iddia içermez.
 
 ## Özet
 
-- Kayıtlı model: **303**
+- Kayıtlı model: **328**
 - Tam uygulanmış ve doğrulanmış: **23**
-- Basitleştirilmiş ve doğrulanmış: **275**
+- Basitleştirilmiş ve doğrulanmış: **300**
 - Deneysel: **0**
 - Uygulanmadı (yalnızca kayıt arayüzü): **5**
 
@@ -244,6 +244,31 @@ Simülasyon, fiziksel bir devrenin güvenliğini garanti etmez.
 | `tda2822m` | İki kanallı düşük gerilimli ses yükselteci (TDA2822M) | analog | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | — | `tests/models/audio.test.ts` |
 | `tda7294` | 100 W ses yükselteci, susturma ve bekleme girişli (TDA7294) | analog | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | — | `tests/models/audio.test.ts` |
 | `pam8403` | Süzgeçsiz D sınıfı stereo yükselteç (PAM8403) | analog | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | — | `tests/models/audio.test.ts` |
+| `mcp3002` | 2 kanallı 10 bit SPI ADC | mixed | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | ✓ | `tests/models/converters.test.ts` |
+| `mcp3004` | 4 kanallı 10 bit SPI ADC | mixed | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | ✓ | `tests/models/converters.test.ts` |
+| `mcp3008` | 8 kanallı 10 bit SPI ADC | mixed | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | ✓ | `tests/models/converters.test.ts` |
+| `mcp3202` | 2 kanallı 12 bit SPI ADC | mixed | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | ✓ | `tests/models/converters.test.ts` |
+| `mcp3204` | 4 kanallı 12 bit SPI ADC | mixed | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | ✓ | `tests/models/converters.test.ts` |
+| `mcp3208` | 8 kanallı 12 bit SPI ADC | mixed | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | ✓ | `tests/models/converters.test.ts` |
+| `mcp3201` | Tek kanallı 12 bit SPI ADC | mixed | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | ✓ | `tests/models/converters.test.ts` |
+| `adc0832` | İki kanallı 8 bit seri ADC | mixed | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | ✓ | `tests/models/converters.test.ts` |
+| `tlc549` | Tek kanallı 8 bit seri ADC | mixed | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | ✓ | `tests/models/converters.test.ts` |
+| `adc0804` | 8 bit paralel ADC | mixed | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | ✓ | `tests/models/converters.test.ts` |
+| `adc0809` | 8 kanallı 8 bit paralel ADC | mixed | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | ✓ | `tests/models/converters.test.ts` |
+| `ads1115` | 4 kanallı 16 bit I²C ADC | mixed | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | ✓ | `tests/models/converters.test.ts` |
+| `ads1015` | 4 kanallı 12 bit I²C ADC | mixed | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | ✓ | `tests/models/converters.test.ts` |
+| `pcf8591` | 4 kanallı 8 bit I²C ADC ve DAC | mixed | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | ✓ | `tests/models/converters.test.ts` |
+| `mcp4725` | 12 bit I²C DAC | mixed | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | ✓ | `tests/models/converters.test.ts` |
+| `mcp4921` | Tek çıkışlı 12 bit SPI DAC | mixed | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | ✓ | `tests/models/converters.test.ts` |
+| `mcp4922` | Çift çıkışlı 12 bit SPI DAC | mixed | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | ✓ | `tests/models/converters.test.ts` |
+| `mcp4822` | Çift çıkışlı 12 bit SPI DAC | mixed | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | ✓ | `tests/models/converters.test.ts` |
+| `tlc5615` | 10 bit seri DAC | mixed | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | ✓ | `tests/models/converters.test.ts` |
+| `dac0808` | 8 bit akım çıkışlı DAC | analog | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | — | `tests/models/converters.test.ts` |
+| `hx711` | 24 bit yük hücresi yükselteci | mixed | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | ✓ | `tests/models/converters.test.ts` |
+| `hx711-module` | HX711 yük hücresi modülü | mixed | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | ✓ | `tests/models/converters.test.ts` |
+| `ina219` | INA219 I²C akım ve güç ölçer | mixed | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | ✓ | `tests/models/converters.test.ts` |
+| `ina226` | INA226 I²C akım ve güç ölçer | mixed | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | ✓ | `tests/models/converters.test.ts` |
+| `ina219-module` | INA219 I²C akım ve güç ölçer modülü | mixed | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | ✓ | `tests/models/converters.test.ts` |
 | `photoresistor` | Fotodirenç (LDR) | analog | Basitleştirilmiş ve doğrulanmış | basitleştirilmiş eğitim modeli | ✓ | ✓ | ✓ | — | `tests/models/sensors.test.ts` |
 | `thermistor` | NTC termistör | analog | Basitleştirilmiş ve doğrulanmış | basitleştirilmiş eğitim modeli | ✓ | ✓ | ✓ | — | `tests/models/sensors.test.ts` |
 | `lm35` | LM35 sıcaklık sensörü | analog | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | — | `tests/models/sensors.test.ts` |
@@ -1317,6 +1342,185 @@ Doğrulama: Diodes Inc. PAM8403: kazanç 24 dB, köprü (BTL) çıkış, R_DS(on
 - Harmonik bozulma, gürültü, ısıl kapanma ve soğutucu hesabı benzetilmez.
 - Çıkış, belgelenen en büyük salınım ve akım sınırında kırpılır.
 - Çıkış anahtarlama dalgası (260 kHz PWM) yerine ortalama değer benzetilir; elektromanyetik girişim ve anahtarlama kaybı yoktur.
+
+### `mcp3002` — 2 kanallı 10 bit SPI ADC
+
+Doğrulama: Bilinen gerilimlerde kod: tek uçlu ve fark girişleri, Arduino programıyla okuma
+
+- Doğrusallık hatası, gürültü ve giriş örnekleme kondansatörünün yüklemesi modellenmez: dönüşüm idealdir.
+- Örnek, ayar bitlerinin sonuncusunda alınır; en yüksek saat hızı denetlenmez.
+
+### `mcp3004` — 4 kanallı 10 bit SPI ADC
+
+Doğrulama: Bilinen gerilimlerde kod: tek uçlu ve fark girişleri, Arduino programıyla okuma
+
+- Doğrusallık hatası, gürültü ve giriş örnekleme kondansatörünün yüklemesi modellenmez: dönüşüm idealdir.
+- Örnek, ayar bitlerinin sonuncusunda alınır; en yüksek saat hızı denetlenmez.
+
+### `mcp3008` — 8 kanallı 10 bit SPI ADC
+
+Doğrulama: Bilinen gerilimlerde kod: tek uçlu ve fark girişleri, Arduino programıyla okuma
+
+- Doğrusallık hatası, gürültü ve giriş örnekleme kondansatörünün yüklemesi modellenmez: dönüşüm idealdir.
+- Örnek, ayar bitlerinin sonuncusunda alınır; en yüksek saat hızı denetlenmez.
+
+### `mcp3202` — 2 kanallı 12 bit SPI ADC
+
+Doğrulama: Bilinen gerilimlerde kod: tek uçlu ve fark girişleri, Arduino programıyla okuma
+
+- Doğrusallık hatası, gürültü ve giriş örnekleme kondansatörünün yüklemesi modellenmez: dönüşüm idealdir.
+- Örnek, ayar bitlerinin sonuncusunda alınır; en yüksek saat hızı denetlenmez.
+
+### `mcp3204` — 4 kanallı 12 bit SPI ADC
+
+Doğrulama: Bilinen gerilimlerde kod: tek uçlu ve fark girişleri, Arduino programıyla okuma
+
+- Doğrusallık hatası, gürültü ve giriş örnekleme kondansatörünün yüklemesi modellenmez: dönüşüm idealdir.
+- Örnek, ayar bitlerinin sonuncusunda alınır; en yüksek saat hızı denetlenmez.
+
+### `mcp3208` — 8 kanallı 12 bit SPI ADC
+
+Doğrulama: Bilinen gerilimlerde kod: tek uçlu ve fark girişleri, Arduino programıyla okuma
+
+- Doğrusallık hatası, gürültü ve giriş örnekleme kondansatörünün yüklemesi modellenmez: dönüşüm idealdir.
+- Örnek, ayar bitlerinin sonuncusunda alınır; en yüksek saat hızı denetlenmez.
+
+### `mcp3201` — Tek kanallı 12 bit SPI ADC
+
+Doğrulama: Fark girişinin kodu ve ters sıralı ikinci kopya
+
+- Doğrusallık hatası, gürültü ve giriş örnekleme kondansatörünün yüklemesi modellenmez: dönüşüm idealdir.
+
+### `adc0832` — İki kanallı 8 bit seri ADC
+
+Doğrulama: İki kanalın kodu ve ters sıralı ikinci kopya
+
+- Doğrusallık hatası, gürültü ve giriş örnekleme kondansatörünün yüklemesi modellenmez: dönüşüm idealdir.
+
+### `tlc549` — Tek kanallı 8 bit seri ADC
+
+Takma adlar: `tlc548`
+
+Doğrulama: İkinci okumada giriş geriliminin kodu
+
+- Doğrusallık hatası, gürültü ve giriş örnekleme kondansatörünün yüklemesi modellenmez: dönüşüm idealdir.
+- Okunan bayt bir önceki dönüşümün sonucudur (gerçek yongadaki gibi); açılıştan sonraki ilk okuma 0 verir.
+
+### `adc0804` — 8 bit paralel ADC
+
+Takma adlar: `adc0803`, `adc0801`
+
+Doğrulama: Tek dönüşüm ve kendi kendine çalışan bağlantıda kod
+
+- Doğrusallık hatası, gürültü ve giriş örnekleme kondansatörünün yüklemesi modellenmez: dönüşüm idealdir.
+- CLK IN / CLK R uçlarındaki RC salıngacı çözülmez: dönüşüm süresi parametreden gelir.
+- Açılışta ~INTR düşük başlar; ~WR–~INTR bağlantısıyla kendi kendine çalışan devre dışarıdan tetik istemeden döner.
+
+### `adc0809` — 8 kanallı 8 bit paralel ADC
+
+Takma adlar: `adc0808`
+
+Doğrulama: Adresle seçilen kanalın kodu, EOC süresi
+
+- Doğrusallık hatası, gürültü ve giriş örnekleme kondansatörünün yüklemesi modellenmez: dönüşüm idealdir.
+- Dönüşüm, START düştükten sonraki 64 saat darbesinde biter; örnek o anda alınır.
+
+### `ads1115` — 4 kanallı 16 bit I²C ADC
+
+Doğrulama: Tek uçlu ve fark ölçümünde kod, Adafruit_ADS1X15 kitaplığıyla okuma
+
+- Doğrusallık hatası, gürültü ve giriş örnekleme kondansatörünün yüklemesi modellenmez: dönüşüm idealdir.
+- Adres ADDR ucuyla seçilir (GND 0x48, VDD 0x49, SDA 0x4A, SCL 0x4B); açık bırakılırsa 0x48.
+
+### `ads1015` — 4 kanallı 12 bit I²C ADC
+
+Doğrulama: Tek uçlu ve fark ölçümünde kod, Adafruit_ADS1X15 kitaplığıyla okuma
+
+- Doğrusallık hatası, gürültü ve giriş örnekleme kondansatörünün yüklemesi modellenmez: dönüşüm idealdir.
+- Adres ADDR ucuyla seçilir (GND 0x48, VDD 0x49, SDA 0x4A, SCL 0x4B); açık bırakılırsa 0x48.
+
+### `pcf8591` — 4 kanallı 8 bit I²C ADC ve DAC
+
+Doğrulama: Kanal kodları, kendiliğinden artan kanal ve AOUT gerilimi
+
+- Doğrusallık hatası, gürültü ve giriş örnekleme kondansatörünün yüklemesi modellenmez: dönüşüm idealdir.
+- Okunan ilk bayt bir önceki dönüşümün sonucudur (açılışta 0x80), gerçek yongadaki gibi.
+
+### `mcp4725` — 12 bit I²C DAC
+
+Doğrulama: Hızlı ve olağan yazmada çıkış gerilimi
+
+- Çıkış 1 Ω dirençli ideal bir kaynaktır; yerleşme süresi 6 µs yerine anlıktır.
+- EEPROM yazma süresi (25 ms) beklenmez.
+
+### `mcp4921` — Tek çıkışlı 12 bit SPI DAC
+
+Doğrulama: Kod, kazanç ve LDAC davranışına göre çıkış gerilimi
+
+- Çıkış 1 Ω dirençli ideal bir kaynaktır, beslemeyle sınırlıdır; yerleşme süresi modellenmez.
+
+### `mcp4922` — Çift çıkışlı 12 bit SPI DAC
+
+Doğrulama: Kod, kazanç ve LDAC davranışına göre çıkış gerilimi
+
+- Çıkış 1 Ω dirençli ideal bir kaynaktır, beslemeyle sınırlıdır; yerleşme süresi modellenmez.
+
+### `mcp4822` — Çift çıkışlı 12 bit SPI DAC
+
+Doğrulama: Kod, kazanç ve LDAC davranışına göre çıkış gerilimi
+
+- Çıkış 1 Ω dirençli ideal bir kaynaktır, beslemeyle sınırlıdır; yerleşme süresi modellenmez.
+
+### `tlc5615` — 10 bit seri DAC
+
+Doğrulama: V_OUT = 2·V_REF·kod/1024
+
+- Çıkış 1 Ω dirençli ideal bir kaynaktır, beslemeyle sınırlıdır; yerleşme süresi modellenmez.
+
+### `dac0808` — 8 bit akım çıkışlı DAC
+
+Takma adlar: `dac0800`, `mc1408`
+
+Doğrulama: Kod ve referans akımına göre çıkış akımı
+
+- Çıkış akımı I_REF·kod/256 olarak V_EE'ye çekilir; yerleşme süresi ve doğrusallık hatası modellenmez.
+
+### `hx711` — 24 bit yük hücresi yükselteci
+
+Doğrulama: Bilinen köprü geriliminde 24 bit değer, HX711 kitaplığıyla okuma
+
+- Gürültü, sıfır kayması ve sıcaklık sürüklenmesi modellenmez; ilk dönüşümler gerçek yongadaki gibi yerleşme beklemez.
+- Dönüşüm hızı RATE ucuyla 10 ya da 80 örnek/s seçilir.
+- Dahili AVDD regülatörü (VSUP, BASE, VFB) çalıştırılmaz: AVDD ucuna besleme verilmelidir.
+
+### `hx711-module` — HX711 yük hücresi modülü
+
+Doğrulama: Yük hücresiyle birlikte 24 bit değer, HX711 kitaplığıyla okuma
+
+- Gürültü, sıfır kayması ve sıcaklık sürüklenmesi modellenmez; ilk dönüşümler gerçek yongadaki gibi yerleşme beklemez.
+- Dönüşüm hızı RATE ucuyla 10 ya da 80 örnek/s seçilir.
+- Modülün RATE ucu kart üzerinde GND'dedir: 10 örnek/s.
+
+### `ina219` — INA219 I²C akım ve güç ölçer
+
+Doğrulama: Bilinen ölçü direnci geriliminde akım, gerilim ve güç yazmaçları
+
+- Ölçüm, yazmaç okunduğu anda alınır; ortalama alma ve dönüşüm süresi modellenmez.
+- Kazanç ve bara aralığı yazmaçları ölçüm sınırını belirler; eşik uyarısı (ALERT) üretilmez.
+
+### `ina226` — INA226 I²C akım ve güç ölçer
+
+Doğrulama: Bilinen ölçü direnci geriliminde akım, gerilim ve güç yazmaçları
+
+- Ölçüm, yazmaç okunduğu anda alınır; ortalama alma ve dönüşüm süresi modellenmez.
+- Kazanç ve bara aralığı yazmaçları ölçüm sınırını belirler; eşik uyarısı (ALERT) üretilmez.
+
+### `ina219-module` — INA219 I²C akım ve güç ölçer modülü
+
+Doğrulama: Bilinen ölçü direnci geriliminde akım, gerilim ve güç yazmaçları
+
+- Ölçüm, yazmaç okunduğu anda alınır; ortalama alma ve dönüşüm süresi modellenmez.
+- Kazanç ve bara aralığı yazmaçları ölçüm sınırını belirler; eşik uyarısı (ALERT) üretilmez.
 
 ### `photoresistor` — Fotodirenç (LDR)
 

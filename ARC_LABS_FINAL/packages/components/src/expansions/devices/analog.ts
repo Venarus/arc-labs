@@ -21,6 +21,29 @@ export const ANALOG_DEVICES: readonly DeviceRow[] = [
   { match: /^lm3915$/, family: 'led-driver', model: 'led-bar-driver', fixed: { scale: 'log' }, detail: 'Basamakları 3 dB aralıklı on basamaklı LED göstergesi.' },
   { match: /^lm3916$/, family: 'led-driver', model: 'led-bar-driver', fixed: { scale: 'vu' }, detail: 'VU ölçekli on basamaklı LED göstergesi.' },
 
+  /* ---- analog-to-digital and digital-to-analog converters */
+  { match: /^adc080[1-4]$/, family: 'adc', model: 'adc0804' },
+  { match: /^adc080[89]$/, family: 'adc', model: 'adc0809' },
+  { match: /^adc0832$/, family: 'adc', model: 'adc0832' },
+  { match: /^tlc549$/, family: 'adc', model: 'tlc549' },
+  ...['mcp3002', 'mcp3004', 'mcp3008', 'mcp3201', 'mcp3202', 'mcp3204', 'mcp3208'].map(
+    (model): DeviceRow => ({ match: new RegExp(`^${model}$`), family: 'adc', model }),
+  ),
+  { match: /^ads1115(-module)?$/, family: 'adc', model: 'ads1115' },
+  { match: /^ads1015(-module)?$/, family: 'adc', model: 'ads1015' },
+  { match: /^pcf8591$/, family: 'adc', model: 'pcf8591' },
+  { match: /^mcp4725$/, family: 'dac', model: 'mcp4725' },
+  { match: /^mcp4822$/, family: 'dac', model: 'mcp4822' },
+  { match: /^mcp4921$/, family: 'dac', model: 'mcp4921' },
+  { match: /^mcp4922$/, family: 'dac', model: 'mcp4922' },
+  { match: /^tlc5615$/, family: 'dac', model: 'tlc5615' },
+  { match: /^dac0808$/, family: 'dac', model: 'dac0808' },
+  { match: /^hx711$/, family: 'adc', model: 'hx711' },
+  { match: /^hx711-module$/, family: 'adc', model: 'hx711-module' },
+  { match: /^ina219$/, family: 'current-sensor', model: 'ina219' },
+  { match: /^ina226$/, family: 'current-sensor', model: 'ina226' },
+  { match: /^ina219-module$/, family: 'current-sensor', model: 'ina219-module', map: { resistance: 'shuntResistance' }, ratings: { maxCurrent: ['i_rated'] } },
+
   /* ---- function generators, delay */
   { match: /^icl8038$/, family: 'function-generator-ic', model: 'icl8038' },
   { match: /^xr2206$/, family: 'function-generator-ic', model: 'xr2206' },
