@@ -4,7 +4,7 @@
  */
 .nl-sim-workbench {
   display: grid;
-  grid-template-columns: 286px minmax(0, 1fr);
+  grid-template-rows: auto minmax(0, 1fr);
   height: 100%;
   min-height: 0;
   background: var(--nl-bg-1);
@@ -12,29 +12,17 @@
   font-size: var(--nl-text);
 }
 
+/* The bar above the panels. Its groups wrap to further lines when the workbench is narrow; nothing is cut off. */
 .nl-sim-sidebar {
+  position: relative;
   display: flex;
-  flex-direction: column;
-  gap: 8px;
-  min-height: 0;
-  padding: 10px 12px 12px;
-  overflow-y: auto;
-  border-right: 1px solid var(--nl-line-2);
-}
-
-/* The column scrolls when it is too short; its rows are never squeezed to make room (a field
-   with its control on a second line would be pressed onto its own label). */
-.nl-sim-sidebar > * {
-  flex-shrink: 0;
-}
-
-.nl-sim-sidebar h3 {
-  margin: 0 0 2px;
-  font-size: var(--nl-text-small);
-  font-weight: 600;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--nl-fg-2);
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 8px 16px;
+  min-width: 0;
+  padding: 8px 12px 9px;
+  border-bottom: 1px solid var(--nl-line-1);
+  background: linear-gradient(180deg, var(--nl-bg-2), var(--nl-bg-1));
 }
 
 .nl-sim-field {
@@ -73,13 +61,63 @@
   min-width: 0;
 }
 
-/* In the narrow analysis column a pin picker gets a line of its own under its label:
-   beside the label its two lists would be too narrow to read. */
-/* In the narrow sidebar a label stands above its control: side by side the control would be
-   too narrow for "Geçici durum (zaman)" or for the name of a pin. */
+/* In the bar a small label stands above its control. */
 .nl-sim-sidebar .nl-sim-field {
-  grid-template-columns: minmax(0, 1fr);
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
   gap: 3px;
+  width: 116px;
+  min-height: 0;
+}
+
+.nl-sim-sidebar .nl-sim-field__label {
+  font-size: var(--nl-text-caption);
+}
+
+.nl-sim-sidebar .nl-sim-field:has(.nl-select) {
+  width: 200px;
+}
+
+.nl-sim-sidebar .nl-sim-field:has(.nl-sim-pin) {
+  width: 340px;
+}
+
+.nl-sim-sidebar .nl-sim-field:has(.nl-sim-analysis__type) {
+  width: 236px;
+}
+
+.nl-sim-analysis {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 6px 10px;
+  min-width: 0;
+}
+
+.nl-sim-analysis__type {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 4px;
+}
+
+.nl-sim-analysis__type > .nl-select {
+  width: 100%;
+}
+
+.nl-sim-info {
+  display: grid;
+  width: 24px;
+  height: 24px;
+  place-items: center;
+  border-radius: 50%;
+  color: var(--nl-fg-3);
+  cursor: help;
+}
+
+.nl-sim-info:hover {
+  color: var(--nl-accent);
 }
 
 .nl-sim-note {
@@ -98,17 +136,36 @@
 }
 
 .nl-sim-run {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto auto;
-  gap: 6px;
-  margin-top: 6px;
+  display: flex;
+  flex: none;
+  gap: 4px;
+}
+
+.nl-sim-run .nl-button {
+  height: 32px;
+}
+
+.nl-sim-run .nl-button--primary {
+  min-width: 112px;
+  background: linear-gradient(180deg, var(--nl-accent-strong), var(--nl-accent));
+  color: #17110a;
+  font-weight: 600;
+}
+
+.nl-sim-run .nl-button--primary:hover:not(:disabled) {
+  filter: brightness(1.08);
+}
+
+.nl-sim-run .nl-button--primary:disabled {
+  background: var(--nl-bg-3);
+  color: var(--nl-fg-3);
 }
 
 .nl-sim-status {
   display: flex;
   align-items: center;
   gap: 8px;
-  min-height: 22px;
+  min-height: 32px;
 }
 
 .nl-sim-status__time {
@@ -117,11 +174,15 @@
   color: var(--nl-fg-1);
 }
 
+/* How far the run is: a line along the lower edge of the bar. */
 .nl-sim-progress {
-  position: relative;
-  height: 3px;
+  position: absolute;
+  right: 0;
+  bottom: -1px;
+  left: 0;
+  z-index: 1;
+  height: 2px;
   overflow: hidden;
-  border-radius: 2px;
   background: var(--nl-bg-3);
 }
 
@@ -148,11 +209,11 @@
 
 .nl-sim-display {
   display: flex;
-  flex-direction: column;
-  gap: 2px;
-  margin-top: auto;
-  padding-top: 8px;
-  border-top: 1px solid var(--nl-line-1);
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px 14px;
+  min-height: 32px;
+  margin-left: auto;
 }
 
 .nl-sim-main {
@@ -206,9 +267,8 @@
 .nl-sim-tabs {
   display: flex;
   flex: 1 1 auto;
-  gap: 2px;
   min-width: 0;
-  padding: 0 8px;
+  padding: 0 6px;
   overflow-x: auto;
   scrollbar-width: none;
 }
@@ -217,25 +277,57 @@
   display: none;
 }
 
-.nl-sim-tabs > button {
+.nl-sim-tabs__group {
+  display: flex;
   flex: none;
-  height: 32px;
+}
+
+.nl-sim-tabs__group + .nl-sim-tabs__group {
+  margin-left: 5px;
+  padding-left: 5px;
+  background: linear-gradient(var(--nl-line-2), var(--nl-line-2)) left center / 1px 16px no-repeat;
+}
+
+.nl-sim-tabs__group > button {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 6px;
+  height: 34px;
   padding: 0 10px;
   border: 0;
   border-bottom: 2px solid transparent;
   background: none;
   color: var(--nl-fg-2);
   font: inherit;
+  white-space: nowrap;
   cursor: pointer;
+  transition: color 90ms ease, background-color 90ms ease;
 }
 
-.nl-sim-tabs > button:hover {
+.nl-sim-tabs__group > button > svg {
+  opacity: 0.8;
+}
+
+.nl-sim-tabs__group > button:hover {
+  background: var(--nl-bg-2);
   color: var(--nl-fg-0);
 }
 
-.nl-sim-tabs > button.is-active {
+.nl-sim-tabs__group > button:focus-visible {
+  outline: 1px solid var(--nl-accent);
+  outline-offset: -2px;
+}
+
+.nl-sim-tabs__group > button.is-active {
   border-bottom-color: var(--nl-accent);
+  background: var(--nl-accent-soft);
   color: var(--nl-fg-0);
+}
+
+.nl-sim-tabs__group > button.is-active > svg {
+  color: var(--nl-accent-strong);
+  opacity: 1;
 }
 
 .nl-sim-banner {
@@ -683,43 +775,6 @@
   display: block;
 }
 
-/* Microcontroller ---------------------------------------------------------------------- */
-.nl-sim-mcu {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  padding: 10px 12px;
-}
-
-.nl-sim-board {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  padding: 10px 12px;
-  border: 1px solid var(--nl-line-2);
-  border-radius: var(--nl-radius-large);
-  background: var(--nl-bg-0);
-}
-
-.nl-sim-board__title {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.nl-sim-board__row {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px;
-}
-
-.nl-sim-board__firmware {
-  min-width: 200px;
-  font-family: var(--nl-font-mono);
-  font-size: var(--nl-text-small);
-}
-
 .nl-sim-file {
   position: relative;
   overflow: hidden;
@@ -731,12 +786,6 @@
   inset: 0;
   opacity: 0;
   cursor: pointer;
-}
-
-@media (max-width: 1100px) {
-  .nl-sim-workbench {
-    grid-template-columns: 240px minmax(0, 1fr);
-  }
 }
 
 /* A narrow workbench: the screen of the instrument comes first, in full width, and its settings

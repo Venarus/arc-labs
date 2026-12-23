@@ -1,5 +1,5 @@
 /**
- * Serial port: the computer's end of the USART line of an emulated board.
+ * Serial port: the computer's end of the serial line of a board.
  *
  * What the board writes comes from the run snapshot of the simulation service (serialLog.ts):
  * it is shown after every analysis, live or bounded. Text is sent to the board while a live
@@ -23,9 +23,9 @@ import {
   type SerialLineEnding,
 } from '../serialLog';
 import type { SimulationSettings } from '../settings';
+import { boardsOf } from './boards';
 import { saveTextFile, updateSettings, useProject, useRun, useService, useSettings, useTexts } from './environment';
 import { Field } from './fields';
-import { boardsOf } from './instruments';
 import type { StringKey } from './strings';
 
 /** Lines (or hexadecimal rows) drawn at most; the saved log holds everything the run kept. */
@@ -44,7 +44,8 @@ function updateMonitor(patch: Partial<Monitor>): void {
   updateSettings((settings) => ({ ...settings, instruments: { ...settings.instruments, serialMonitor: { ...settings.instruments.serialMonitor, ...patch } } }));
 }
 
-export function SerialPanel() {
+/** `boardId` fixes the board: beside its code there is nothing to choose. */
+export function SerialPanel({ boardId }: { boardId?: string } = {}) {
   const { s, locale } = useTexts();
   const service = useService();
   const project = useProject();
@@ -60,7 +61,7 @@ export function SerialPanel() {
   const historyIndex = useRef(-1);
   const output = useRef<HTMLDivElement | null>(null);
 
-  const boards = useMemo(() => (project ? boardsOf(project).filter((board) => board.emulated) : []), [project]);
+  const boards = useMemo(() => (project ? boardsOf(project).filter((candidate) => candidate.info.serialPorts.length > 0 && (boardId === undefined || candidate.id === boardId)) : []), [project, boardId]);
   const monitor = settings.instruments.serialMonitor;
   const board = boards.find((candidate) => candidate.id === monitor.componentId) ?? boards[0];
   const log = (board ? serial[board.id] : undefined) ?? EMPTY_SERIAL_LOG;
@@ -73,7 +74,7 @@ export function SerialPanel() {
   }, [log, autoscroll, view, timestamps]);
 
   if (!project) return <EmptyState title={s('noProject')} />;
-  if (!board) return <EmptyState title={s('noMcu')} text={s('serialHint')} />;
+  if (!board) return <EmptyState title={s(boardId === undefined ? 'noSerialBoard' : 'noSerialPort')} text={s('serialHint')} />;
 
   const live = analysisType === 'interactive' && (status === 'running' || status === 'paused');
   const port = log.port;

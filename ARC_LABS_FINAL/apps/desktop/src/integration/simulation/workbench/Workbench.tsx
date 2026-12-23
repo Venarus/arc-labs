@@ -1,4 +1,23 @@
-import { ChevronLeft, ChevronRight, CircleAlert, Pause, Play, Square, TriangleAlert } from 'lucide-react';
+import {
+  Activity,
+  AudioWaveform,
+  BatteryCharging,
+  Binary,
+  ChartSpline,
+  ChevronLeft,
+  ChevronRight,
+  CircleAlert,
+  CodeXml,
+  Gauge,
+  Info,
+  Pause,
+  Play,
+  SlidersHorizontal,
+  Square,
+  SquareTerminal,
+  Table2,
+  TriangleAlert,
+} from 'lucide-react';
 import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { readSimulationExtension } from '@notreda/components';
@@ -15,9 +34,11 @@ import { AC_INPUT_MODELS, DC_SWEEP_MODELS } from '../circuitTranslator';
 import { FUNCTION_GENERATOR_ID, POWER_SUPPLY_ID } from '../runPlan';
 import type { SimulationService } from '../service';
 import type { AnalysisSettings, SimulationSettings } from '../settings';
+import { boardsOf } from './boards';
+import { CodePanel } from './code';
 import { definitionOf, ServiceContext, updateSettings, useProject, useRun, useSettings, useTexts } from './environment';
 import { Field, NumberField, PinPicker } from './fields';
-import { GeneratorPanel, LogicPanel, McuPanel, MultimeterPanel, OscilloscopePanel, SupplyPanel } from './instruments';
+import { GeneratorPanel, LogicPanel, MultimeterPanel, OscilloscopePanel, SupplyPanel } from './instruments';
 import { ControlsPanel, PlotPanel, ResultsPanel } from './panels';
 import { SerialPanel } from './serial';
 import type { StringKey } from './strings';
@@ -25,24 +46,34 @@ import './workbench.css';
 
 const ANALYSES: readonly SimulationAnalysisType[] = ['dc-operating-point', 'transient', 'ac-sweep', 'dc-sweep', 'interactive'];
 
-const TABS = ['results', 'plot', 'controls', 'multimeter', 'oscilloscope', 'generator', 'supply', 'logic', 'mcu', 'serial'] as const;
-type TabId = (typeof TABS)[number];
+type TabId = 'mcu' | 'serial' | 'controls' | 'results' | 'plot' | 'multimeter' | 'oscilloscope' | 'generator' | 'supply' | 'logic';
 
-const PANELS: Record<TabId, () => ReactNode> = {
-  results: () => <ResultsPanel />,
-  plot: () => <PlotPanel />,
-  controls: () => <ControlsPanel />,
-  multimeter: () => <MultimeterPanel />,
-  oscilloscope: () => <OscilloscopePanel />,
-  generator: () => <GeneratorPanel />,
-  supply: () => <SupplyPanel />,
-  logic: () => <LogicPanel />,
-  mcu: () => <McuPanel />,
-  serial: () => <SerialPanel />,
-};
+/**
+ * The panels in the order they are used: write the program, operate the circuit, look at what came out,
+ * then measure with the instruments. A new panel is one more line here (and its label in strings.ts).
+ */
+const TAB_GROUPS: readonly (readonly { id: TabId; icon: ReactNode; panel: () => ReactNode }[])[] = [
+  [
+    { id: 'mcu', icon: <CodeXml {...ICON} />, panel: () => <CodePanel /> },
+    { id: 'serial', icon: <SquareTerminal {...ICON} />, panel: () => <SerialPanel /> },
+    { id: 'controls', icon: <SlidersHorizontal {...ICON} />, panel: () => <ControlsPanel /> },
+  ],
+  [
+    { id: 'results', icon: <Table2 {...ICON} />, panel: () => <ResultsPanel /> },
+    { id: 'plot', icon: <ChartSpline {...ICON} />, panel: () => <PlotPanel /> },
+  ],
+  [
+    { id: 'multimeter', icon: <Gauge {...ICON} />, panel: () => <MultimeterPanel /> },
+    { id: 'oscilloscope', icon: <Activity {...ICON} />, panel: () => <OscilloscopePanel /> },
+    { id: 'generator', icon: <AudioWaveform {...ICON} />, panel: () => <GeneratorPanel /> },
+    { id: 'supply', icon: <BatteryCharging {...ICON} />, panel: () => <SupplyPanel /> },
+    { id: 'logic', icon: <Binary {...ICON} />, panel: () => <LogicPanel /> },
+  ],
+];
+const TABS = TAB_GROUPS.flat();
 
-/** The tab stays selected while the user visits another workspace. */
-let rememberedTab: TabId = 'results';
+/** The tab stays selected while the user visits another workspace. Until one is chosen the circuit decides: with a board its program comes first. */
+let rememberedTab: TabId | null = null;
 
 function updateAnalysis<Key extends keyof AnalysisSettings>(key: Key, patch: Partial<AnalysisSettings[Key]>): void {
   updateSettings((settings) => ({ ...settings, analysis: { ...settings.analysis, [key]: { ...settings.analysis[key], ...patch } } }), `analysis:${key}:${Object.keys(patch).join(',')}`);
@@ -142,7 +173,8 @@ function AnalysisParameters({ type, settings, project }: { type: SimulationAnaly
   }
 }
 
-function AnalysisSidebar({ project }: { project: Project }) {
+/** The bar above the panels: run and stop, the analysis with its settings, and what the 3D view shows. */
+function RunBar({ project }: { project: Project }) {
   const { s, format } = useTexts();
   const settings = useSettings();
   const hostStatus = useStore(simulationStore, (state) => state.status);
@@ -156,26 +188,30 @@ function AnalysisSidebar({ project }: { project: Project }) {
 
   return (
     <aside className="nl-sim-sidebar" data-testid="sim-sidebar" data-status={status} data-analysis={type}>
-      <h3>{s('analysis')}</h3>
-      <Field label={s('analysisType')}>
-        <Select
-          value={type}
-          ariaLabel={s('analysisType')}
-          testId="sim-analysis-type"
-          disabled={running || paused}
-          options={ANALYSES.map((value) => ({ value, label: s(`analysis.${value}`) }))}
-          onChange={(analysis) => session.dispatch({ type: 'project/update-settings', simulation: { analysis } })}
-        />
-      </Field>
-      <p className="nl-sim-note">{s(`hint.${type}`)}</p>
-      <AnalysisParameters type={type} settings={settings} project={project} />
-
-      <div className="nl-sim-run">
+      <div className="nl-sim-run" role="group" aria-label={s('playGroup')}>
         <Button variant="primary" icon={<Play {...ICON} />} onClick={actions.startSimulation} disabled={running || sweepIncomplete || hostStatus === 'unavailable'} data-testid="sim-run">
           {paused ? s('resume') : s('run')}
         </Button>
         <Button variant="secondary" icon={<Pause {...ICON} />} onClick={actions.pauseSimulation} disabled={!running} data-testid="sim-pause" tip={s('pause')} />
         <Button variant="secondary" icon={<Square {...ICON} />} onClick={actions.stopSimulation} disabled={!running && !paused} data-testid="sim-stop" tip={s('stop')} />
+      </div>
+      <div className="nl-sim-analysis">
+        <Field label={s('analysisType')}>
+          <span className="nl-sim-analysis__type">
+            <Select
+              value={type}
+              ariaLabel={s('analysisType')}
+              testId="sim-analysis-type"
+              disabled={running || paused}
+              options={ANALYSES.map((value) => ({ value, label: s(`analysis.${value}`) }))}
+              onChange={(analysis) => session.dispatch({ type: 'project/update-settings', simulation: { analysis } })}
+            />
+            <span className="nl-sim-info" data-tip={s(`hint.${type}`)} role="img" aria-label={s(`hint.${type}`)}>
+              <Info {...ICON} />
+            </span>
+          </span>
+        </Field>
+        <AnalysisParameters type={type} settings={settings} project={project} />
       </div>
       <div className="nl-sim-status" data-testid="sim-status" data-status={status}>
         <span className="nl-badge" data-status={status === 'completed' ? 'completed' : status === 'failed' ? 'failed' : status === 'stopped' ? 'cancelled' : undefined}>
@@ -193,7 +229,7 @@ function AnalysisSidebar({ project }: { project: Project }) {
         </div>
       )}
 
-      <div className="nl-sim-display">
+      <div className="nl-sim-display" data-tip={s('labelsHint')}>
         <Switch
           checked={settings.display.netVoltages}
           label={s('showNetVoltages')}
@@ -206,15 +242,14 @@ function AnalysisSidebar({ project }: { project: Project }) {
           testId="sim-show-currents"
           onChange={(pinCurrents) => updateSettings((current) => ({ ...current, display: { ...current.display, pinCurrents } }))}
         />
-        {(settings.display.netVoltages || settings.display.pinCurrents) && <p className="nl-sim-note">{s('labelsHint')}</p>}
       </div>
     </aside>
   );
 }
 
 /**
- * The tabs of the workbench. Ten of them do not fit beside the analysis settings on an ordinary
- * screen: the strip scrolls, and while tabs are hidden on a side an arrow says so and brings them in.
+ * The tabs of the workbench, in groups. With both side panels of the application open they do not all fit
+ * on an ordinary screen: the strip scrolls, and while tabs are hidden on a side an arrow says so and brings them in.
  */
 function TabStrip({ tab, onSelect }: { tab: TabId; onSelect(id: TabId): void }) {
   const { s } = useTexts();
@@ -267,6 +302,7 @@ function TabStrip({ tab, onSelect }: { tab: TabId; onSelect(id: TabId): void }) 
       <div
         className="nl-sim-tabs"
         role="tablist"
+        aria-label={s('tabsLabel')}
         ref={strip}
         onScroll={measure}
         onWheel={(event) => {
@@ -274,10 +310,15 @@ function TabStrip({ tab, onSelect }: { tab: TabId; onSelect(id: TabId): void }) 
           if (strip.current && event.deltaY !== 0 && event.deltaX === 0) strip.current.scrollLeft += event.deltaY;
         }}
       >
-        {TABS.map((id) => (
-          <button key={id} type="button" role="tab" aria-selected={tab === id} className={tab === id ? 'is-active' : ''} data-testid={`sim-tab-${id}`} onClick={() => onSelect(id)}>
-            {s(`tab.${id}`)}
-          </button>
+        {TAB_GROUPS.map((group, index) => (
+          <div key={index} className="nl-sim-tabs__group" role="presentation">
+            {group.map(({ id, icon }) => (
+              <button key={id} type="button" role="tab" aria-selected={tab === id} className={tab === id ? 'is-active' : ''} data-testid={`sim-tab-${id}`} onClick={() => onSelect(id)}>
+                {icon}
+                {s(`tab.${id}`)}
+              </button>
+            ))}
+          </div>
         ))}
       </div>
       {hidden.overflowing && (
@@ -313,7 +354,7 @@ export function Workbench() {
   const { s } = useTexts();
   const project = useProject();
   const outdated = useRun((snapshot) => snapshot.outdated);
-  const [tab, setTab] = useState<TabId>(rememberedTab);
+  const [tab, setTab] = useState<TabId>(() => rememberedTab ?? (project && boardsOf(project).length > 0 ? 'mcu' : 'results'));
   if (!project) {
     return (
       <div className="nl-sim-workbench" data-testid="sim-workbench">
@@ -323,7 +364,7 @@ export function Workbench() {
   }
   return (
     <div className="nl-sim-workbench" data-testid="sim-workbench" data-tab={tab}>
-      <AnalysisSidebar project={project} />
+      <RunBar project={project} />
       <div className="nl-sim-main">
         <TabStrip
           tab={tab}
@@ -341,7 +382,7 @@ export function Workbench() {
         )}
         <div className="nl-sim-panel" role="tabpanel">
           <ErrorBoundary key={tab} fallback={(error) => <EmptyState title={error.message} />}>
-            {PANELS[tab]()}
+            {TABS.find((entry) => entry.id === tab)?.panel()}
           </ErrorBoundary>
         </div>
       </div>

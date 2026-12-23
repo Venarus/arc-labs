@@ -1,23 +1,20 @@
-import { Cpu, FileDown, FileUp, Trash2 } from 'lucide-react';
+import { FileDown, Trash2 } from 'lucide-react';
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { readSimulationExtension } from '@notreda/components';
-import type { PinReference, Project } from '@notreda/shared';
+import type { PinReference } from '@notreda/shared';
 import {
-  ATMEGA328P_FLASH_BYTES,
   captureLogicAnalyzer,
   captureOscilloscope,
   functionGeneratorOutput,
-  parseIntelHex,
   readPowerSupply,
   type MultimeterReading,
 } from '@notreda/simulation';
 import { Button, EmptyState, IconButton, Select, Switch } from '../../../renderer/ui/controls';
 import { ICON } from '../../../renderer/ui/icons';
 import { logicChannelTraces, POWER_SUPPLY_ID } from '../runPlan';
-import { LOGIC_CHANNEL_LIMIT, MAX_FIRMWARE_CHARACTERS, type GeneratorWaveform, type MultimeterModeSetting, type SimulationSettings } from '../settings';
+import { LOGIC_CHANNEL_LIMIT, type GeneratorWaveform, type MultimeterModeSetting, type SimulationSettings } from '../settings';
 import { createSignatureTracker } from '../signature';
 import { scopeCsv } from '../waveformExport';
-import { definitionOf, pinLabel, samePin, saveTextFile, updateSettings, useProject, useRun, useService, useSettings, useTexts, type SaveOutcome } from './environment';
+import { pinLabel, samePin, saveTextFile, updateSettings, useProject, useRun, useService, useSettings, useTexts, type SaveOutcome } from './environment';
 import { Field, NumberField, PinPicker } from './fields';
 import { LogicPlot, Plot, seriesColor, type LogicLane, type PlotSeries } from './Plot';
 
@@ -523,152 +520,6 @@ export function LogicPanel() {
           <EmptyState title={s('logicNoData')} text={s('logicHint')} />
         )}
       </div>
-    </div>
-  );
-}
-
-/* ------------------------------------------------------------------ */
-/* Microcontroller firmware                                            */
-/* ------------------------------------------------------------------ */
-
-const EMULATED_MODELS = new Set(['arduino-uno', 'arduino-nano']);
-
-interface ExampleProgram {
-  id: string;
-  name: { tr: string; en: string };
-  description: { tr: string; en: string };
-  hex: string;
-}
-
-/** Microcontroller boards of the circuit; `emulated` when their processor runs in the simulation. */
-export function boardsOf(project: Project): { id: string; reference: string; name: string; emulated: boolean }[] {
-  return project.components.flatMap((component) => {
-    const definition = definitionOf(component);
-    if (!definition || definition.category !== 'microcontrollers') return [];
-    const binding = readSimulationExtension(definition);
-    return [{ id: component.id, reference: component.reference, name: definition.name.tr, emulated: binding?.kind === 'model' && EMULATED_MODELS.has(binding.modelId) }];
-  });
-}
-
-/** Accepts the text only when the loader of the emulator can read it. */
-function checkedFirmware(text: string): { hex: string; size: number } {
-  if (text.length > MAX_FIRMWARE_CHARACTERS) throw new Error(`> ${MAX_FIRMWARE_CHARACTERS}`);
-  const image = parseIntelHex(text, { flashBytes: ATMEGA328P_FLASH_BYTES });
-  return { hex: text, size: image.size };
-}
-
-export function McuPanel() {
-  const { s, locale } = useTexts();
-  const service = useService();
-  const project = useProject();
-  const settings = useSettings();
-  const [examples, setExamples] = useState<ExampleProgram[]>([]);
-  const [message, setMessage] = useState<{ boardId: string; text: string; error: boolean } | null>(null);
-
-  useEffect(() => {
-    let cancelled = false;
-    fetch(service.assetUrl('firmware/index.json'))
-      .then((response) => (response.ok ? (response.json() as Promise<{ programs?: ExampleProgram[] }>) : Promise.reject(new Error(`HTTP ${response.status}`))))
-      .then((index) => {
-        if (!cancelled && Array.isArray(index.programs)) setExamples(index.programs);
-      })
-      .catch(() => undefined);
-    return () => {
-      cancelled = true;
-    };
-  }, [service]);
-
-  if (!project) return <EmptyState title={s('noProject')} />;
-  const boards = boardsOf(project);
-  if (boards.length === 0) return <EmptyState title={s('noMcu')} text={s('mcuHint')} />;
-
-  const store = (boardId: string, name: string, text: string): void => {
-    try {
-      const { hex, size } = checkedFirmware(text);
-      updateSettings((current) => ({ ...current, firmware: { ...current.firmware, [boardId]: { name, hex } } }));
-      setMessage({ boardId, text: `${s('firmwareLoaded')}: ${name} (${size} ${s('bytes')})`, error: false });
-    } catch (error) {
-      setMessage({ boardId, text: `${s('firmwareInvalid')}: ${error instanceof Error ? error.message : String(error)}`, error: true });
-    }
-  };
-
-  return (
-    <div className="nl-sim-mcu" data-testid="sim-mcu">
-      <p className="nl-sim-note">{s('mcuHint')}</p>
-      {boards.map((board) => {
-        const image = settings.firmware[board.id];
-        return (
-          <div className="nl-sim-board" key={board.id} data-board={board.reference} data-emulated={String(board.emulated)} data-firmware={image?.name ?? ''}>
-            <div className="nl-sim-board__title">
-              <Cpu {...ICON} />
-              <strong>{board.reference}</strong>
-              <span className="nl-sim-dim">{board.name}</span>
-            </div>
-            {board.emulated ? (
-              <div className="nl-sim-board__row">
-                <span className="nl-sim-board__firmware">
-                  {s('firmware')}: {image ? image.name : s('noFirmware')}
-                </span>
-                <Select
-                  value=""
-                  ariaLabel={s('exampleFirmware')}
-                  testId={`sim-mcu-example-${board.reference}`}
-                  options={[{ value: '', label: s('chooseExample') }, ...examples.map((example) => ({ value: example.id, label: example.name[locale] }))]}
-                  onChange={(exampleId) => {
-                    const example = examples.find((candidate) => candidate.id === exampleId);
-                    if (!example) return;
-                    fetch(service.assetUrl(`firmware/${example.hex}`))
-                      .then((response) => (response.ok ? response.text() : Promise.reject(new Error(`HTTP ${response.status}`))))
-                      .then((text) => store(board.id, example.hex, text))
-                      .catch((error: unknown) => setMessage({ boardId: board.id, text: error instanceof Error ? error.message : String(error), error: true }));
-                  }}
-                />
-                <label className="nl-button nl-button--secondary nl-sim-file">
-                  <FileUp {...ICON} />
-                  <span className="nl-button__label">{s('loadHex')}</span>
-                  <input
-                    type="file"
-                    accept=".hex,.ihex,text/plain"
-                    data-testid={`sim-mcu-file-${board.reference}`}
-                    onChange={(event) => {
-                      const file = event.target.files?.[0];
-                      event.target.value = '';
-                      if (!file) return;
-                      if (file.size > MAX_FIRMWARE_CHARACTERS) {
-                        setMessage({ boardId: board.id, text: s('firmwareInvalid'), error: true });
-                        return;
-                      }
-                      void file.text().then((text) => store(board.id, file.name, text));
-                    }}
-                  />
-                </label>
-                {image && (
-                  <IconButton
-                    label={s('remove')}
-                    icon={<Trash2 {...ICON} />}
-                    onClick={() =>
-                      updateSettings((current) => {
-                        const { [board.id]: _removed, ...rest } = current.firmware;
-                        return { ...current, firmware: rest };
-                      })
-                    }
-                  />
-                )}
-              </div>
-            ) : (
-              <p className="nl-sim-note nl-sim-warn">{s('unsupportedBoard')}</p>
-            )}
-            {message?.boardId === board.id && (
-              <p className={`nl-sim-note${message.error ? ' nl-sim-warn' : ''}`} data-testid="sim-mcu-message">
-                {message.text}
-              </p>
-            )}
-            {board.emulated && image && examples.some((example) => example.hex === image.name) && (
-              <p className="nl-sim-note">{examples.find((example) => example.hex === image.name)?.description[locale]}</p>
-            )}
-          </div>
-        );
-      })}
     </div>
   );
 }
