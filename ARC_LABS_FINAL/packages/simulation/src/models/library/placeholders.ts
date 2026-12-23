@@ -29,7 +29,6 @@ const PLACEHOLDERS: Placeholder[] = [
   // ('l293d' ve takma adları 'l298n', 'l298hn', 'l298p' olan 'l298'). Genel 'motor-driver' takma adı
   // belirli bir parçayı göstermediği için artık kullanılmaz.
   { modelId: 'rtc-ds3231', aliases: ['ds1307'], tr: 'Gerçek zaman saati', en: 'Real-time clock', category: 'digital-ic', reason: 'I²C protokol modeli uygulanmadı.' },
-  { modelId: 'eeprom-24c02', aliases: ['at24c02'], tr: 'I²C EEPROM', en: 'I²C EEPROM', category: 'digital-ic', reason: 'I²C protokol modeli uygulanmadı.' },
 ];
 
 export const PLACEHOLDER_MODELS: ComponentSimulationModel[] = PLACEHOLDERS.map((entry) => {

@@ -3,22 +3,22 @@
   "package": "@notreda/simulation",
   "generatedBy": "scripts/generate-catalog.ts",
   "summary": {
-    "total": 420,
+    "total": 443,
     "byCapability": {
       "validated-full": 23,
-      "validated-simplified": 393,
-      "not-implemented": 4
+      "validated-simplified": 417,
+      "not-implemented": 3
     },
     "byDomain": {
       "connectivity": 6,
       "analog": 193,
-      "mixed": 111,
+      "mixed": 135,
       "instrument": 4,
       "digital": 100,
       "microcontroller": 2,
-      "none": 4
+      "none": 3
     },
-    "simulationReady": 416
+    "simulationReady": 440
   },
   "models": [
     {
@@ -63964,6 +63964,6145 @@
       }
     },
     {
+      "modelId": "eeprom-24c02",
+      "aliases": [
+        "at24c02",
+        "at24c02c",
+        "24lc02b"
+      ],
+      "displayName": {
+        "tr": "I²C EEPROM (AT24C02C, 256 bayt)",
+        "en": "I²C EEPROM (AT24C02C, 256 bytes)"
+      },
+      "category": "digital-ic",
+      "domain": "mixed",
+      "capability": "validated-simplified",
+      "capabilityLabel": "Basitleştirilmiş ve doğrulanmış",
+      "fidelity": "behavioral",
+      "analyses": {
+        "dc": true,
+        "ac": true,
+        "transient": true,
+        "digital": true
+      },
+      "pins": [
+        {
+          "id": "a0",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "a1",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "a2",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "vss",
+          "aliases": [
+            "gnd"
+          ],
+          "role": "ground"
+        },
+        {
+          "id": "sda",
+          "digital": {
+            "direction": "bidirectional",
+            "drive": "open-drain"
+          }
+        },
+        {
+          "id": "scl",
+          "digital": {
+            "direction": "bidirectional",
+            "drive": "open-drain"
+          }
+        },
+        {
+          "id": "wp",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "vcc",
+          "aliases": [
+            "vdd"
+          ],
+          "role": "power"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "contents",
+          "type": "string",
+          "default": "",
+          "description": "Başlangıç içeriği: Intel HEX metni ya da boşlukla ayrılmış onaltılık baytlar. Boşsa bellek silinmiş durumdadır."
+        },
+        {
+          "name": "writeTime",
+          "type": "number",
+          "unit": "s",
+          "description": "Yazma süresi; bu sürede yonga meşguldür.",
+          "default": 0.005,
+          "min": 0
+        },
+        {
+          "name": "nominalSupply",
+          "type": "number",
+          "unit": "V",
+          "description": "Anma besleme gerilimi.",
+          "default": 5,
+          "min": 0,
+          "exclusiveMin": true
+        },
+        {
+          "name": "minSupply",
+          "type": "number",
+          "unit": "V",
+          "description": "Çalışma için en düşük besleme gerilimi.",
+          "default": 1.7,
+          "min": 0
+        },
+        {
+          "name": "supplyCurrent",
+          "type": "number",
+          "unit": "A",
+          "description": "Anma geriliminde çekilen besleme akımı.",
+          "default": 0.001,
+          "min": 0
+        },
+        {
+          "name": "vilRatio",
+          "type": "number",
+          "unit": "",
+          "description": "Giriş alçak eşiği / besleme gerilimi.",
+          "default": 0.3,
+          "min": 0,
+          "max": 1
+        },
+        {
+          "name": "vihRatio",
+          "type": "number",
+          "unit": "",
+          "description": "Giriş yüksek eşiği / besleme gerilimi.",
+          "default": 0.7,
+          "min": 0,
+          "max": 1
+        },
+        {
+          "name": "outputResistance",
+          "type": "number",
+          "unit": "Ω",
+          "description": "Çıkış sürücü direnci.",
+          "default": 50,
+          "min": 0,
+          "exclusiveMin": true
+        },
+        {
+          "name": "transitionTime",
+          "type": "number",
+          "unit": "s",
+          "description": "Çıkış yükselme/düşme süresi.",
+          "default": 1e-8,
+          "min": 0,
+          "exclusiveMin": true
+        },
+        {
+          "name": "propagationDelay",
+          "type": "number",
+          "unit": "s",
+          "description": "Girişten çıkışa gecikme.",
+          "default": 5e-8,
+          "min": 0
+        },
+        {
+          "name": "pullUpResistance",
+          "type": "number",
+          "unit": "Ω",
+          "description": "Dahili çekme dirençlerinin değeri.",
+          "default": 35000,
+          "min": 0,
+          "exclusiveMin": true
+        }
+      ],
+      "limitations": [
+        "Yazma ömrü ve veri saklama süresi modellenmez; içerik simülasyon yeniden başlatıldığında başlangıç durumuna döner.",
+        "Hat hızı sınırı denetlenmez; besleme akımı sabittir."
+      ],
+      "validation": {
+        "reference": "Bayt ve sayfa yazma, sayfa sonunda başa sarma, yazma sırasında adresin onaylanmaması, WP ile koruma ve A0–A2 adresleri veri sayfasıyla karşılaştırıldı.",
+        "tests": [
+          "tests/models/memories.test.ts"
+        ]
+      }
+    },
+    {
+      "modelId": "eeprom-24c32",
+      "aliases": [
+        "at24c32"
+      ],
+      "displayName": {
+        "tr": "I²C EEPROM (AT24C32, 4096 bayt)",
+        "en": "I²C EEPROM (AT24C32, 4096 bytes)"
+      },
+      "category": "digital-ic",
+      "domain": "mixed",
+      "capability": "validated-simplified",
+      "capabilityLabel": "Basitleştirilmiş ve doğrulanmış",
+      "fidelity": "behavioral",
+      "analyses": {
+        "dc": true,
+        "ac": true,
+        "transient": true,
+        "digital": true
+      },
+      "pins": [
+        {
+          "id": "a0",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "a1",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "a2",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "vss",
+          "aliases": [
+            "gnd"
+          ],
+          "role": "ground"
+        },
+        {
+          "id": "sda",
+          "digital": {
+            "direction": "bidirectional",
+            "drive": "open-drain"
+          }
+        },
+        {
+          "id": "scl",
+          "digital": {
+            "direction": "bidirectional",
+            "drive": "open-drain"
+          }
+        },
+        {
+          "id": "wp",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "vcc",
+          "aliases": [
+            "vdd"
+          ],
+          "role": "power"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "contents",
+          "type": "string",
+          "default": "",
+          "description": "Başlangıç içeriği: Intel HEX metni ya da boşlukla ayrılmış onaltılık baytlar. Boşsa bellek silinmiş durumdadır."
+        },
+        {
+          "name": "writeTime",
+          "type": "number",
+          "unit": "s",
+          "description": "Yazma süresi; bu sürede yonga meşguldür.",
+          "default": 0.005,
+          "min": 0
+        },
+        {
+          "name": "nominalSupply",
+          "type": "number",
+          "unit": "V",
+          "description": "Anma besleme gerilimi.",
+          "default": 5,
+          "min": 0,
+          "exclusiveMin": true
+        },
+        {
+          "name": "minSupply",
+          "type": "number",
+          "unit": "V",
+          "description": "Çalışma için en düşük besleme gerilimi.",
+          "default": 1.8,
+          "min": 0
+        },
+        {
+          "name": "supplyCurrent",
+          "type": "number",
+          "unit": "A",
+          "description": "Anma geriliminde çekilen besleme akımı.",
+          "default": 0.001,
+          "min": 0
+        },
+        {
+          "name": "vilRatio",
+          "type": "number",
+          "unit": "",
+          "description": "Giriş alçak eşiği / besleme gerilimi.",
+          "default": 0.3,
+          "min": 0,
+          "max": 1
+        },
+        {
+          "name": "vihRatio",
+          "type": "number",
+          "unit": "",
+          "description": "Giriş yüksek eşiği / besleme gerilimi.",
+          "default": 0.7,
+          "min": 0,
+          "max": 1
+        },
+        {
+          "name": "outputResistance",
+          "type": "number",
+          "unit": "Ω",
+          "description": "Çıkış sürücü direnci.",
+          "default": 50,
+          "min": 0,
+          "exclusiveMin": true
+        },
+        {
+          "name": "transitionTime",
+          "type": "number",
+          "unit": "s",
+          "description": "Çıkış yükselme/düşme süresi.",
+          "default": 1e-8,
+          "min": 0,
+          "exclusiveMin": true
+        },
+        {
+          "name": "propagationDelay",
+          "type": "number",
+          "unit": "s",
+          "description": "Girişten çıkışa gecikme.",
+          "default": 5e-8,
+          "min": 0
+        },
+        {
+          "name": "pullUpResistance",
+          "type": "number",
+          "unit": "Ω",
+          "description": "Dahili çekme dirençlerinin değeri.",
+          "default": 35000,
+          "min": 0,
+          "exclusiveMin": true
+        }
+      ],
+      "limitations": [
+        "Yazma ömrü ve veri saklama süresi modellenmez; içerik simülasyon yeniden başlatıldığında başlangıç durumuna döner.",
+        "Hat hızı sınırı denetlenmez; besleme akımı sabittir."
+      ],
+      "validation": {
+        "reference": "Bayt ve sayfa yazma, sayfa sonunda başa sarma, yazma sırasında adresin onaylanmaması, WP ile koruma ve A0–A2 adresleri veri sayfasıyla karşılaştırıldı.",
+        "tests": [
+          "tests/models/memories.test.ts"
+        ]
+      }
+    },
+    {
+      "modelId": "eeprom-24lc256",
+      "aliases": [
+        "24lc256",
+        "at24c256"
+      ],
+      "displayName": {
+        "tr": "I²C EEPROM (24LC256, 32768 bayt)",
+        "en": "I²C EEPROM (24LC256, 32768 bytes)"
+      },
+      "category": "digital-ic",
+      "domain": "mixed",
+      "capability": "validated-simplified",
+      "capabilityLabel": "Basitleştirilmiş ve doğrulanmış",
+      "fidelity": "behavioral",
+      "analyses": {
+        "dc": true,
+        "ac": true,
+        "transient": true,
+        "digital": true
+      },
+      "pins": [
+        {
+          "id": "a0",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "a1",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "a2",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "vss",
+          "aliases": [
+            "gnd"
+          ],
+          "role": "ground"
+        },
+        {
+          "id": "sda",
+          "digital": {
+            "direction": "bidirectional",
+            "drive": "open-drain"
+          }
+        },
+        {
+          "id": "scl",
+          "digital": {
+            "direction": "bidirectional",
+            "drive": "open-drain"
+          }
+        },
+        {
+          "id": "wp",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "vcc",
+          "aliases": [
+            "vdd"
+          ],
+          "role": "power"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "contents",
+          "type": "string",
+          "default": "",
+          "description": "Başlangıç içeriği: Intel HEX metni ya da boşlukla ayrılmış onaltılık baytlar. Boşsa bellek silinmiş durumdadır."
+        },
+        {
+          "name": "writeTime",
+          "type": "number",
+          "unit": "s",
+          "description": "Yazma süresi; bu sürede yonga meşguldür.",
+          "default": 0.005,
+          "min": 0
+        },
+        {
+          "name": "nominalSupply",
+          "type": "number",
+          "unit": "V",
+          "description": "Anma besleme gerilimi.",
+          "default": 5,
+          "min": 0,
+          "exclusiveMin": true
+        },
+        {
+          "name": "minSupply",
+          "type": "number",
+          "unit": "V",
+          "description": "Çalışma için en düşük besleme gerilimi.",
+          "default": 2.5,
+          "min": 0
+        },
+        {
+          "name": "supplyCurrent",
+          "type": "number",
+          "unit": "A",
+          "description": "Anma geriliminde çekilen besleme akımı.",
+          "default": 0.001,
+          "min": 0
+        },
+        {
+          "name": "vilRatio",
+          "type": "number",
+          "unit": "",
+          "description": "Giriş alçak eşiği / besleme gerilimi.",
+          "default": 0.3,
+          "min": 0,
+          "max": 1
+        },
+        {
+          "name": "vihRatio",
+          "type": "number",
+          "unit": "",
+          "description": "Giriş yüksek eşiği / besleme gerilimi.",
+          "default": 0.7,
+          "min": 0,
+          "max": 1
+        },
+        {
+          "name": "outputResistance",
+          "type": "number",
+          "unit": "Ω",
+          "description": "Çıkış sürücü direnci.",
+          "default": 50,
+          "min": 0,
+          "exclusiveMin": true
+        },
+        {
+          "name": "transitionTime",
+          "type": "number",
+          "unit": "s",
+          "description": "Çıkış yükselme/düşme süresi.",
+          "default": 1e-8,
+          "min": 0,
+          "exclusiveMin": true
+        },
+        {
+          "name": "propagationDelay",
+          "type": "number",
+          "unit": "s",
+          "description": "Girişten çıkışa gecikme.",
+          "default": 5e-8,
+          "min": 0
+        },
+        {
+          "name": "pullUpResistance",
+          "type": "number",
+          "unit": "Ω",
+          "description": "Dahili çekme dirençlerinin değeri.",
+          "default": 35000,
+          "min": 0,
+          "exclusiveMin": true
+        }
+      ],
+      "limitations": [
+        "Yazma ömrü ve veri saklama süresi modellenmez; içerik simülasyon yeniden başlatıldığında başlangıç durumuna döner.",
+        "Hat hızı sınırı denetlenmez; besleme akımı sabittir."
+      ],
+      "validation": {
+        "reference": "Bayt ve sayfa yazma, sayfa sonunda başa sarma, yazma sırasında adresin onaylanmaması, WP ile koruma ve A0–A2 adresleri veri sayfasıyla karşılaştırıldı.",
+        "tests": [
+          "tests/models/memories.test.ts"
+        ]
+      }
+    },
+    {
+      "modelId": "eeprom-25lc256",
+      "aliases": [
+        "25lc256",
+        "25aa256"
+      ],
+      "displayName": {
+        "tr": "SPI EEPROM (25LC256, 32 KB)",
+        "en": "SPI EEPROM (25LC256, 32 KB)"
+      },
+      "category": "digital-ic",
+      "domain": "mixed",
+      "capability": "validated-simplified",
+      "capabilityLabel": "Basitleştirilmiş ve doğrulanmış",
+      "fidelity": "behavioral",
+      "analyses": {
+        "dc": true,
+        "ac": true,
+        "transient": true,
+        "digital": true
+      },
+      "pins": [
+        {
+          "id": "cs",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "so",
+          "optional": true,
+          "digital": {
+            "direction": "output",
+            "drive": "tri-state"
+          }
+        },
+        {
+          "id": "wp",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "vss",
+          "aliases": [
+            "gnd"
+          ],
+          "role": "ground"
+        },
+        {
+          "id": "si",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "sck",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "hold",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "vcc",
+          "role": "power"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "contents",
+          "type": "string",
+          "default": "",
+          "description": "Başlangıç içeriği: Intel HEX metni ya da boşlukla ayrılmış onaltılık baytlar. Boşsa bellek silinmiş durumdadır."
+        },
+        {
+          "name": "writeTime",
+          "type": "number",
+          "unit": "s",
+          "description": "Yazma süresi; bu sürede yonga meşguldür.",
+          "default": 0.005,
+          "min": 0
+        },
+        {
+          "name": "nominalSupply",
+          "type": "number",
+          "unit": "V",
+          "description": "Anma besleme gerilimi.",
+          "default": 5,
+          "min": 0,
+          "exclusiveMin": true
+        },
+        {
+          "name": "minSupply",
+          "type": "number",
+          "unit": "V",
+          "description": "Çalışma için en düşük besleme gerilimi.",
+          "default": 2.5,
+          "min": 0
+        },
+        {
+          "name": "supplyCurrent",
+          "type": "number",
+          "unit": "A",
+          "description": "Anma geriliminde çekilen besleme akımı.",
+          "default": 0.001,
+          "min": 0
+        },
+        {
+          "name": "vilRatio",
+          "type": "number",
+          "unit": "",
+          "description": "Giriş alçak eşiği / besleme gerilimi.",
+          "default": 0.3,
+          "min": 0,
+          "max": 1
+        },
+        {
+          "name": "vihRatio",
+          "type": "number",
+          "unit": "",
+          "description": "Giriş yüksek eşiği / besleme gerilimi.",
+          "default": 0.7,
+          "min": 0,
+          "max": 1
+        },
+        {
+          "name": "outputResistance",
+          "type": "number",
+          "unit": "Ω",
+          "description": "Çıkış sürücü direnci.",
+          "default": 50,
+          "min": 0,
+          "exclusiveMin": true
+        },
+        {
+          "name": "transitionTime",
+          "type": "number",
+          "unit": "s",
+          "description": "Çıkış yükselme/düşme süresi.",
+          "default": 1e-8,
+          "min": 0,
+          "exclusiveMin": true
+        },
+        {
+          "name": "propagationDelay",
+          "type": "number",
+          "unit": "s",
+          "description": "Girişten çıkışa gecikme.",
+          "default": 5e-8,
+          "min": 0
+        },
+        {
+          "name": "pullUpResistance",
+          "type": "number",
+          "unit": "Ω",
+          "description": "Dahili çekme dirençlerinin değeri.",
+          "default": 35000,
+          "min": 0,
+          "exclusiveMin": true
+        }
+      ],
+      "limitations": [
+        "Yazma ömrü modellenmez; içerik simülasyon yeniden başlatıldığında başlangıç durumuna döner.",
+        "Saat hızı sınırı denetlenmez; besleme akımı sabittir."
+      ],
+      "validation": {
+        "reference": "WREN/WRITE/READ/RDSR/WRSR komutları, 64 baytlık sayfa sınırı, 5 ms yazma süresi, blok koruma bitleri, WP ve HOLD uçları denendi.",
+        "tests": [
+          "tests/models/memories.test.ts"
+        ]
+      }
+    },
+    {
+      "modelId": "sram-23lc1024",
+      "aliases": [
+        "23lc1024"
+      ],
+      "displayName": {
+        "tr": "SPI SRAM (23LC1024, 128 KB)",
+        "en": "SPI SRAM (23LC1024, 128 KB)"
+      },
+      "category": "digital-ic",
+      "domain": "mixed",
+      "capability": "validated-simplified",
+      "capabilityLabel": "Basitleştirilmiş ve doğrulanmış",
+      "fidelity": "behavioral",
+      "analyses": {
+        "dc": true,
+        "ac": true,
+        "transient": true,
+        "digital": true
+      },
+      "pins": [
+        {
+          "id": "cs",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "so",
+          "aliases": [
+            "so_sio1"
+          ],
+          "optional": true,
+          "digital": {
+            "direction": "output",
+            "drive": "tri-state"
+          }
+        },
+        {
+          "id": "sio2",
+          "role": "no-connect"
+        },
+        {
+          "id": "vss",
+          "aliases": [
+            "gnd"
+          ],
+          "role": "ground"
+        },
+        {
+          "id": "si",
+          "aliases": [
+            "si_sio0"
+          ],
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "sck",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "hold",
+          "aliases": [
+            "hold_sio3"
+          ],
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "vcc",
+          "role": "power"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "nominalSupply",
+          "type": "number",
+          "unit": "V",
+          "description": "Anma besleme gerilimi.",
+          "default": 5,
+          "min": 0,
+          "exclusiveMin": true
+        },
+        {
+          "name": "minSupply",
+          "type": "number",
+          "unit": "V",
+          "description": "Çalışma için en düşük besleme gerilimi.",
+          "default": 2.5,
+          "min": 0
+        },
+        {
+          "name": "supplyCurrent",
+          "type": "number",
+          "unit": "A",
+          "description": "Anma geriliminde çekilen besleme akımı.",
+          "default": 0.003,
+          "min": 0
+        },
+        {
+          "name": "vilRatio",
+          "type": "number",
+          "unit": "",
+          "description": "Giriş alçak eşiği / besleme gerilimi.",
+          "default": 0.3,
+          "min": 0,
+          "max": 1
+        },
+        {
+          "name": "vihRatio",
+          "type": "number",
+          "unit": "",
+          "description": "Giriş yüksek eşiği / besleme gerilimi.",
+          "default": 0.7,
+          "min": 0,
+          "max": 1
+        },
+        {
+          "name": "outputResistance",
+          "type": "number",
+          "unit": "Ω",
+          "description": "Çıkış sürücü direnci.",
+          "default": 50,
+          "min": 0,
+          "exclusiveMin": true
+        },
+        {
+          "name": "transitionTime",
+          "type": "number",
+          "unit": "s",
+          "description": "Çıkış yükselme/düşme süresi.",
+          "default": 1e-8,
+          "min": 0,
+          "exclusiveMin": true
+        },
+        {
+          "name": "propagationDelay",
+          "type": "number",
+          "unit": "s",
+          "description": "Girişten çıkışa gecikme.",
+          "default": 5e-8,
+          "min": 0
+        },
+        {
+          "name": "pullUpResistance",
+          "type": "number",
+          "unit": "Ω",
+          "description": "Dahili çekme dirençlerinin değeri.",
+          "default": 35000,
+          "min": 0,
+          "exclusiveMin": true
+        }
+      ],
+      "limitations": [
+        "İkili (SDI) ve dörtlü (SQI) veri yolu kipleri uygulanmadı.",
+        "Açılıştaki içerik tanımsızdır; model yinelenebilir ama rastgele görünen değerlerle başlar."
+      ],
+      "validation": {
+        "reference": "Bayt, sayfa ve ardışık kiplerde yazma/okuma ile kip kaydı (RDMR/WRMR) denendi.",
+        "tests": [
+          "tests/models/memories.test.ts"
+        ]
+      }
+    },
+    {
+      "modelId": "flash-w25q16",
+      "aliases": [
+        "w25q16jv",
+        "w25q16"
+      ],
+      "displayName": {
+        "tr": "SPI flaş bellek (W25Q16JV, 2 MB)",
+        "en": "SPI flash memory (W25Q16JV, 2 MB)"
+      },
+      "category": "digital-ic",
+      "domain": "mixed",
+      "capability": "validated-simplified",
+      "capabilityLabel": "Basitleştirilmiş ve doğrulanmış",
+      "fidelity": "behavioral",
+      "analyses": {
+        "dc": true,
+        "ac": true,
+        "transient": true,
+        "digital": true
+      },
+      "pins": [
+        {
+          "id": "cs",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "do",
+          "aliases": [
+            "do_io1",
+            "so"
+          ],
+          "optional": true,
+          "digital": {
+            "direction": "output",
+            "drive": "tri-state"
+          }
+        },
+        {
+          "id": "wp",
+          "aliases": [
+            "wp_io2"
+          ],
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "vss",
+          "aliases": [
+            "gnd"
+          ],
+          "role": "ground"
+        },
+        {
+          "id": "di",
+          "aliases": [
+            "di_io0",
+            "si"
+          ],
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "clk",
+          "aliases": [
+            "sck"
+          ],
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "hold",
+          "aliases": [
+            "hold_io3"
+          ],
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "vcc",
+          "role": "power"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "contents",
+          "type": "string",
+          "default": "",
+          "description": "Başlangıç içeriği: Intel HEX metni ya da boşlukla ayrılmış onaltılık baytlar. Boşsa bellek silinmiş durumdadır."
+        },
+        {
+          "name": "programTime",
+          "type": "number",
+          "unit": "s",
+          "description": "Sayfa yazma süresi.",
+          "default": 0.0004,
+          "min": 0
+        },
+        {
+          "name": "eraseTime",
+          "type": "number",
+          "unit": "s",
+          "description": "4 KB kesim silme süresi.",
+          "default": 0.045,
+          "min": 0
+        },
+        {
+          "name": "chipEraseTime",
+          "type": "number",
+          "unit": "s",
+          "description": "Bütün yongayı silme süresi.",
+          "default": 5,
+          "min": 0
+        },
+        {
+          "name": "nominalSupply",
+          "type": "number",
+          "unit": "V",
+          "description": "Anma besleme gerilimi.",
+          "default": 3.3,
+          "min": 0,
+          "exclusiveMin": true
+        },
+        {
+          "name": "minSupply",
+          "type": "number",
+          "unit": "V",
+          "description": "Çalışma için en düşük besleme gerilimi.",
+          "default": 2.7,
+          "min": 0
+        },
+        {
+          "name": "supplyCurrent",
+          "type": "number",
+          "unit": "A",
+          "description": "Anma geriliminde çekilen besleme akımı.",
+          "default": 0.005,
+          "min": 0
+        },
+        {
+          "name": "vilRatio",
+          "type": "number",
+          "unit": "",
+          "description": "Giriş alçak eşiği / besleme gerilimi.",
+          "default": 0.3,
+          "min": 0,
+          "max": 1
+        },
+        {
+          "name": "vihRatio",
+          "type": "number",
+          "unit": "",
+          "description": "Giriş yüksek eşiği / besleme gerilimi.",
+          "default": 0.7,
+          "min": 0,
+          "max": 1
+        },
+        {
+          "name": "outputResistance",
+          "type": "number",
+          "unit": "Ω",
+          "description": "Çıkış sürücü direnci.",
+          "default": 50,
+          "min": 0,
+          "exclusiveMin": true
+        },
+        {
+          "name": "transitionTime",
+          "type": "number",
+          "unit": "s",
+          "description": "Çıkış yükselme/düşme süresi.",
+          "default": 1e-8,
+          "min": 0,
+          "exclusiveMin": true
+        },
+        {
+          "name": "propagationDelay",
+          "type": "number",
+          "unit": "s",
+          "description": "Girişten çıkışa gecikme.",
+          "default": 5e-8,
+          "min": 0
+        },
+        {
+          "name": "pullUpResistance",
+          "type": "number",
+          "unit": "Ω",
+          "description": "Dahili çekme dirençlerinin değeri.",
+          "default": 35000,
+          "min": 0,
+          "exclusiveMin": true
+        }
+      ],
+      "limitations": [
+        "İkili ve dörtlü (dual/quad) okuma komutları, SFDP tablosu ve güvenlik kayıtları uygulanmadı.",
+        "Koruma bitlerinden yalnızca BP0–BP2 (üst bölge) değerlendirilir; TB, SEC ve tek tek blok kilitleri yok sayılır.",
+        "İçerik simülasyon yeniden başlatıldığında başlangıç durumuna döner."
+      ],
+      "validation": {
+        "reference": "JEDEC kimliği, silmeden yazmanın yalnızca bitleri 0 yapması, 256 baytlık sayfa sınırı, 4/32/64 KB ve tüm yonga silme, meşgul bayrağı ve güç tasarrufu komutları denendi.",
+        "tests": [
+          "tests/models/memories.test.ts"
+        ]
+      }
+    },
+    {
+      "modelId": "flash-w25q64",
+      "aliases": [
+        "w25q64jv",
+        "w25q64"
+      ],
+      "displayName": {
+        "tr": "SPI flaş bellek (W25Q64JV, 8 MB)",
+        "en": "SPI flash memory (W25Q64JV, 8 MB)"
+      },
+      "category": "digital-ic",
+      "domain": "mixed",
+      "capability": "validated-simplified",
+      "capabilityLabel": "Basitleştirilmiş ve doğrulanmış",
+      "fidelity": "behavioral",
+      "analyses": {
+        "dc": true,
+        "ac": true,
+        "transient": true,
+        "digital": true
+      },
+      "pins": [
+        {
+          "id": "cs",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "do",
+          "aliases": [
+            "do_io1",
+            "so"
+          ],
+          "optional": true,
+          "digital": {
+            "direction": "output",
+            "drive": "tri-state"
+          }
+        },
+        {
+          "id": "wp",
+          "aliases": [
+            "wp_io2"
+          ],
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "vss",
+          "aliases": [
+            "gnd"
+          ],
+          "role": "ground"
+        },
+        {
+          "id": "di",
+          "aliases": [
+            "di_io0",
+            "si"
+          ],
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "clk",
+          "aliases": [
+            "sck"
+          ],
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "hold",
+          "aliases": [
+            "hold_io3"
+          ],
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "vcc",
+          "role": "power"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "contents",
+          "type": "string",
+          "default": "",
+          "description": "Başlangıç içeriği: Intel HEX metni ya da boşlukla ayrılmış onaltılık baytlar. Boşsa bellek silinmiş durumdadır."
+        },
+        {
+          "name": "programTime",
+          "type": "number",
+          "unit": "s",
+          "description": "Sayfa yazma süresi.",
+          "default": 0.0004,
+          "min": 0
+        },
+        {
+          "name": "eraseTime",
+          "type": "number",
+          "unit": "s",
+          "description": "4 KB kesim silme süresi.",
+          "default": 0.045,
+          "min": 0
+        },
+        {
+          "name": "chipEraseTime",
+          "type": "number",
+          "unit": "s",
+          "description": "Bütün yongayı silme süresi.",
+          "default": 20,
+          "min": 0
+        },
+        {
+          "name": "nominalSupply",
+          "type": "number",
+          "unit": "V",
+          "description": "Anma besleme gerilimi.",
+          "default": 3.3,
+          "min": 0,
+          "exclusiveMin": true
+        },
+        {
+          "name": "minSupply",
+          "type": "number",
+          "unit": "V",
+          "description": "Çalışma için en düşük besleme gerilimi.",
+          "default": 2.7,
+          "min": 0
+        },
+        {
+          "name": "supplyCurrent",
+          "type": "number",
+          "unit": "A",
+          "description": "Anma geriliminde çekilen besleme akımı.",
+          "default": 0.005,
+          "min": 0
+        },
+        {
+          "name": "vilRatio",
+          "type": "number",
+          "unit": "",
+          "description": "Giriş alçak eşiği / besleme gerilimi.",
+          "default": 0.3,
+          "min": 0,
+          "max": 1
+        },
+        {
+          "name": "vihRatio",
+          "type": "number",
+          "unit": "",
+          "description": "Giriş yüksek eşiği / besleme gerilimi.",
+          "default": 0.7,
+          "min": 0,
+          "max": 1
+        },
+        {
+          "name": "outputResistance",
+          "type": "number",
+          "unit": "Ω",
+          "description": "Çıkış sürücü direnci.",
+          "default": 50,
+          "min": 0,
+          "exclusiveMin": true
+        },
+        {
+          "name": "transitionTime",
+          "type": "number",
+          "unit": "s",
+          "description": "Çıkış yükselme/düşme süresi.",
+          "default": 1e-8,
+          "min": 0,
+          "exclusiveMin": true
+        },
+        {
+          "name": "propagationDelay",
+          "type": "number",
+          "unit": "s",
+          "description": "Girişten çıkışa gecikme.",
+          "default": 5e-8,
+          "min": 0
+        },
+        {
+          "name": "pullUpResistance",
+          "type": "number",
+          "unit": "Ω",
+          "description": "Dahili çekme dirençlerinin değeri.",
+          "default": 35000,
+          "min": 0,
+          "exclusiveMin": true
+        }
+      ],
+      "limitations": [
+        "İkili ve dörtlü (dual/quad) okuma komutları, SFDP tablosu ve güvenlik kayıtları uygulanmadı.",
+        "Koruma bitlerinden yalnızca BP0–BP2 (üst bölge) değerlendirilir; TB, SEC ve tek tek blok kilitleri yok sayılır.",
+        "İçerik simülasyon yeniden başlatıldığında başlangıç durumuna döner."
+      ],
+      "validation": {
+        "reference": "JEDEC kimliği, silmeden yazmanın yalnızca bitleri 0 yapması, 256 baytlık sayfa sınırı, 4/32/64 KB ve tüm yonga silme, meşgul bayrağı ve güç tasarrufu komutları denendi.",
+        "tests": [
+          "tests/models/memories.test.ts"
+        ]
+      }
+    },
+    {
+      "modelId": "eeprom-93lc46b",
+      "aliases": [
+        "93lc46b",
+        "93c46"
+      ],
+      "displayName": {
+        "tr": "Microwire EEPROM (93LC46B, 64 × 16 bit)",
+        "en": "Microwire EEPROM (93LC46B, 64 × 16 bit)"
+      },
+      "category": "digital-ic",
+      "domain": "mixed",
+      "capability": "validated-simplified",
+      "capabilityLabel": "Basitleştirilmiş ve doğrulanmış",
+      "fidelity": "behavioral",
+      "analyses": {
+        "dc": true,
+        "ac": true,
+        "transient": true,
+        "digital": true
+      },
+      "pins": [
+        {
+          "id": "cs",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "clk",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "di",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "do",
+          "optional": true,
+          "digital": {
+            "direction": "output",
+            "drive": "tri-state"
+          }
+        },
+        {
+          "id": "vss",
+          "aliases": [
+            "gnd"
+          ],
+          "role": "ground"
+        },
+        {
+          "id": "vcc",
+          "role": "power"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "contents",
+          "type": "string",
+          "default": "",
+          "description": "Başlangıç içeriği: Intel HEX metni ya da boşlukla ayrılmış onaltılık baytlar. Boşsa bellek silinmiş durumdadır."
+        },
+        {
+          "name": "writeTime",
+          "type": "number",
+          "unit": "s",
+          "description": "Yazma süresi; bu sürede yonga meşguldür.",
+          "default": 0.002,
+          "min": 0
+        },
+        {
+          "name": "nominalSupply",
+          "type": "number",
+          "unit": "V",
+          "description": "Anma besleme gerilimi.",
+          "default": 5,
+          "min": 0,
+          "exclusiveMin": true
+        },
+        {
+          "name": "minSupply",
+          "type": "number",
+          "unit": "V",
+          "description": "Çalışma için en düşük besleme gerilimi.",
+          "default": 2.5,
+          "min": 0
+        },
+        {
+          "name": "supplyCurrent",
+          "type": "number",
+          "unit": "A",
+          "description": "Anma geriliminde çekilen besleme akımı.",
+          "default": 0.001,
+          "min": 0
+        },
+        {
+          "name": "vilRatio",
+          "type": "number",
+          "unit": "",
+          "description": "Giriş alçak eşiği / besleme gerilimi.",
+          "default": 0.3,
+          "min": 0,
+          "max": 1
+        },
+        {
+          "name": "vihRatio",
+          "type": "number",
+          "unit": "",
+          "description": "Giriş yüksek eşiği / besleme gerilimi.",
+          "default": 0.7,
+          "min": 0,
+          "max": 1
+        },
+        {
+          "name": "outputResistance",
+          "type": "number",
+          "unit": "Ω",
+          "description": "Çıkış sürücü direnci.",
+          "default": 50,
+          "min": 0,
+          "exclusiveMin": true
+        },
+        {
+          "name": "transitionTime",
+          "type": "number",
+          "unit": "s",
+          "description": "Çıkış yükselme/düşme süresi.",
+          "default": 1e-8,
+          "min": 0,
+          "exclusiveMin": true
+        },
+        {
+          "name": "propagationDelay",
+          "type": "number",
+          "unit": "s",
+          "description": "Girişten çıkışa gecikme.",
+          "default": 2e-7,
+          "min": 0
+        },
+        {
+          "name": "pullUpResistance",
+          "type": "number",
+          "unit": "Ω",
+          "description": "Dahili çekme dirençlerinin değeri.",
+          "default": 35000,
+          "min": 0,
+          "exclusiveMin": true
+        }
+      ],
+      "limitations": [
+        "Yazma ömrü modellenmez; içerik simülasyon yeniden başlatıldığında başlangıç durumuna döner.",
+        "Düzen 16 bittir (B türü); sözcüğün ilk baytı üst bayttır."
+      ],
+      "validation": {
+        "reference": "EWEN/EWDS kilidi, WRITE, READ (öndeki sıfır biti ve ardışık okuma), ERASE, ERAL, WRAL komutları ve DO hazır bilgisi denendi.",
+        "tests": [
+          "tests/models/memories.test.ts"
+        ]
+      }
+    },
+    {
+      "modelId": "sram-6116",
+      "aliases": [
+        "6116"
+      ],
+      "displayName": {
+        "tr": "SRAM (6116, 2 KB)",
+        "en": "SRAM (6116, 2 KB)"
+      },
+      "category": "digital-ic",
+      "domain": "mixed",
+      "capability": "validated-simplified",
+      "capabilityLabel": "Basitleştirilmiş ve doğrulanmış",
+      "fidelity": "behavioral",
+      "analyses": {
+        "dc": true,
+        "ac": true,
+        "transient": true,
+        "digital": true
+      },
+      "pins": [
+        {
+          "id": "a0",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "a1",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "a2",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "a3",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "a4",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "a5",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "a6",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "a7",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "a8",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "a9",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "a10",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "d0",
+          "aliases": [
+            "i_o0"
+          ],
+          "digital": {
+            "direction": "bidirectional",
+            "drive": "tri-state"
+          }
+        },
+        {
+          "id": "d1",
+          "aliases": [
+            "i_o1"
+          ],
+          "digital": {
+            "direction": "bidirectional",
+            "drive": "tri-state"
+          }
+        },
+        {
+          "id": "d2",
+          "aliases": [
+            "i_o2"
+          ],
+          "digital": {
+            "direction": "bidirectional",
+            "drive": "tri-state"
+          }
+        },
+        {
+          "id": "d3",
+          "aliases": [
+            "i_o3"
+          ],
+          "digital": {
+            "direction": "bidirectional",
+            "drive": "tri-state"
+          }
+        },
+        {
+          "id": "d4",
+          "aliases": [
+            "i_o4"
+          ],
+          "digital": {
+            "direction": "bidirectional",
+            "drive": "tri-state"
+          }
+        },
+        {
+          "id": "d5",
+          "aliases": [
+            "i_o5"
+          ],
+          "digital": {
+            "direction": "bidirectional",
+            "drive": "tri-state"
+          }
+        },
+        {
+          "id": "d6",
+          "aliases": [
+            "i_o6"
+          ],
+          "digital": {
+            "direction": "bidirectional",
+            "drive": "tri-state"
+          }
+        },
+        {
+          "id": "d7",
+          "aliases": [
+            "i_o7"
+          ],
+          "digital": {
+            "direction": "bidirectional",
+            "drive": "tri-state"
+          }
+        },
+        {
+          "id": "ce",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "oe",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "we",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "gnd",
+          "aliases": [
+            "vss"
+          ],
+          "role": "ground"
+        },
+        {
+          "id": "vcc",
+          "role": "power"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "nominalSupply",
+          "type": "number",
+          "unit": "V",
+          "description": "Anma besleme gerilimi.",
+          "default": 5,
+          "min": 0,
+          "exclusiveMin": true
+        },
+        {
+          "name": "minSupply",
+          "type": "number",
+          "unit": "V",
+          "description": "Çalışma için en düşük besleme gerilimi.",
+          "default": 4.5,
+          "min": 0
+        },
+        {
+          "name": "supplyCurrent",
+          "type": "number",
+          "unit": "A",
+          "description": "Anma geriliminde çekilen besleme akımı.",
+          "default": 0.035,
+          "min": 0
+        },
+        {
+          "name": "vilRatio",
+          "type": "number",
+          "unit": "",
+          "description": "Giriş alçak eşiği / besleme gerilimi.",
+          "default": 0.16,
+          "min": 0,
+          "max": 1
+        },
+        {
+          "name": "vihRatio",
+          "type": "number",
+          "unit": "",
+          "description": "Giriş yüksek eşiği / besleme gerilimi.",
+          "default": 0.4,
+          "min": 0,
+          "max": 1
+        },
+        {
+          "name": "outputResistance",
+          "type": "number",
+          "unit": "Ω",
+          "description": "Çıkış sürücü direnci.",
+          "default": 50,
+          "min": 0,
+          "exclusiveMin": true
+        },
+        {
+          "name": "transitionTime",
+          "type": "number",
+          "unit": "s",
+          "description": "Çıkış yükselme/düşme süresi.",
+          "default": 5e-9,
+          "min": 0,
+          "exclusiveMin": true
+        },
+        {
+          "name": "propagationDelay",
+          "type": "number",
+          "unit": "s",
+          "description": "Girişten çıkışa gecikme.",
+          "default": 1.5e-7,
+          "min": 0
+        },
+        {
+          "name": "pullUpResistance",
+          "type": "number",
+          "unit": "Ω",
+          "description": "Dahili çekme dirençlerinin değeri.",
+          "default": 35000,
+          "min": 0,
+          "exclusiveMin": true
+        }
+      ],
+      "limitations": [
+        "Açılıştaki içerik tanımsızdır; model yinelenebilir ama rastgele görünen değerlerle başlar.",
+        "Bütün okuma yolları için tek bir erişim süresi kullanılır."
+      ],
+      "validation": {
+        "reference": "Adres boyunca yazılan değerlerin geri okunması, OE/WE/CE ile veri yolunun bırakılması ve erişim süresi denendi.",
+        "tests": [
+          "tests/models/memories.test.ts"
+        ]
+      }
+    },
+    {
+      "modelId": "sram-6264",
+      "aliases": [
+        "6264"
+      ],
+      "displayName": {
+        "tr": "SRAM (6264, 8 KB)",
+        "en": "SRAM (6264, 8 KB)"
+      },
+      "category": "digital-ic",
+      "domain": "mixed",
+      "capability": "validated-simplified",
+      "capabilityLabel": "Basitleştirilmiş ve doğrulanmış",
+      "fidelity": "behavioral",
+      "analyses": {
+        "dc": true,
+        "ac": true,
+        "transient": true,
+        "digital": true
+      },
+      "pins": [
+        {
+          "id": "a0",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "a1",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "a2",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "a3",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "a4",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "a5",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "a6",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "a7",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "a8",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "a9",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "a10",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "a11",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "a12",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "d0",
+          "aliases": [
+            "i_o0"
+          ],
+          "digital": {
+            "direction": "bidirectional",
+            "drive": "tri-state"
+          }
+        },
+        {
+          "id": "d1",
+          "aliases": [
+            "i_o1"
+          ],
+          "digital": {
+            "direction": "bidirectional",
+            "drive": "tri-state"
+          }
+        },
+        {
+          "id": "d2",
+          "aliases": [
+            "i_o2"
+          ],
+          "digital": {
+            "direction": "bidirectional",
+            "drive": "tri-state"
+          }
+        },
+        {
+          "id": "d3",
+          "aliases": [
+            "i_o3"
+          ],
+          "digital": {
+            "direction": "bidirectional",
+            "drive": "tri-state"
+          }
+        },
+        {
+          "id": "d4",
+          "aliases": [
+            "i_o4"
+          ],
+          "digital": {
+            "direction": "bidirectional",
+            "drive": "tri-state"
+          }
+        },
+        {
+          "id": "d5",
+          "aliases": [
+            "i_o5"
+          ],
+          "digital": {
+            "direction": "bidirectional",
+            "drive": "tri-state"
+          }
+        },
+        {
+          "id": "d6",
+          "aliases": [
+            "i_o6"
+          ],
+          "digital": {
+            "direction": "bidirectional",
+            "drive": "tri-state"
+          }
+        },
+        {
+          "id": "d7",
+          "aliases": [
+            "i_o7"
+          ],
+          "digital": {
+            "direction": "bidirectional",
+            "drive": "tri-state"
+          }
+        },
+        {
+          "id": "ce1",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "ce2",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "oe",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "we",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "gnd",
+          "aliases": [
+            "vss"
+          ],
+          "role": "ground"
+        },
+        {
+          "id": "vcc",
+          "role": "power"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "nominalSupply",
+          "type": "number",
+          "unit": "V",
+          "description": "Anma besleme gerilimi.",
+          "default": 5,
+          "min": 0,
+          "exclusiveMin": true
+        },
+        {
+          "name": "minSupply",
+          "type": "number",
+          "unit": "V",
+          "description": "Çalışma için en düşük besleme gerilimi.",
+          "default": 4.5,
+          "min": 0
+        },
+        {
+          "name": "supplyCurrent",
+          "type": "number",
+          "unit": "A",
+          "description": "Anma geriliminde çekilen besleme akımı.",
+          "default": 0.03,
+          "min": 0
+        },
+        {
+          "name": "vilRatio",
+          "type": "number",
+          "unit": "",
+          "description": "Giriş alçak eşiği / besleme gerilimi.",
+          "default": 0.16,
+          "min": 0,
+          "max": 1
+        },
+        {
+          "name": "vihRatio",
+          "type": "number",
+          "unit": "",
+          "description": "Giriş yüksek eşiği / besleme gerilimi.",
+          "default": 0.4,
+          "min": 0,
+          "max": 1
+        },
+        {
+          "name": "outputResistance",
+          "type": "number",
+          "unit": "Ω",
+          "description": "Çıkış sürücü direnci.",
+          "default": 50,
+          "min": 0,
+          "exclusiveMin": true
+        },
+        {
+          "name": "transitionTime",
+          "type": "number",
+          "unit": "s",
+          "description": "Çıkış yükselme/düşme süresi.",
+          "default": 5e-9,
+          "min": 0,
+          "exclusiveMin": true
+        },
+        {
+          "name": "propagationDelay",
+          "type": "number",
+          "unit": "s",
+          "description": "Girişten çıkışa gecikme.",
+          "default": 7e-8,
+          "min": 0
+        },
+        {
+          "name": "pullUpResistance",
+          "type": "number",
+          "unit": "Ω",
+          "description": "Dahili çekme dirençlerinin değeri.",
+          "default": 35000,
+          "min": 0,
+          "exclusiveMin": true
+        }
+      ],
+      "limitations": [
+        "Açılıştaki içerik tanımsızdır; model yinelenebilir ama rastgele görünen değerlerle başlar.",
+        "Bütün okuma yolları için tek bir erişim süresi kullanılır."
+      ],
+      "validation": {
+        "reference": "Adres boyunca yazılan değerlerin geri okunması, OE/WE/CE ile veri yolunun bırakılması ve erişim süresi denendi.",
+        "tests": [
+          "tests/models/memories.test.ts"
+        ]
+      }
+    },
+    {
+      "modelId": "sram-62256",
+      "aliases": [
+        "62256"
+      ],
+      "displayName": {
+        "tr": "SRAM (62256, 32 KB)",
+        "en": "SRAM (62256, 32 KB)"
+      },
+      "category": "digital-ic",
+      "domain": "mixed",
+      "capability": "validated-simplified",
+      "capabilityLabel": "Basitleştirilmiş ve doğrulanmış",
+      "fidelity": "behavioral",
+      "analyses": {
+        "dc": true,
+        "ac": true,
+        "transient": true,
+        "digital": true
+      },
+      "pins": [
+        {
+          "id": "a0",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "a1",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "a2",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "a3",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "a4",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "a5",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "a6",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "a7",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "a8",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "a9",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "a10",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "a11",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "a12",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "a13",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "a14",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "d0",
+          "aliases": [
+            "i_o0"
+          ],
+          "digital": {
+            "direction": "bidirectional",
+            "drive": "tri-state"
+          }
+        },
+        {
+          "id": "d1",
+          "aliases": [
+            "i_o1"
+          ],
+          "digital": {
+            "direction": "bidirectional",
+            "drive": "tri-state"
+          }
+        },
+        {
+          "id": "d2",
+          "aliases": [
+            "i_o2"
+          ],
+          "digital": {
+            "direction": "bidirectional",
+            "drive": "tri-state"
+          }
+        },
+        {
+          "id": "d3",
+          "aliases": [
+            "i_o3"
+          ],
+          "digital": {
+            "direction": "bidirectional",
+            "drive": "tri-state"
+          }
+        },
+        {
+          "id": "d4",
+          "aliases": [
+            "i_o4"
+          ],
+          "digital": {
+            "direction": "bidirectional",
+            "drive": "tri-state"
+          }
+        },
+        {
+          "id": "d5",
+          "aliases": [
+            "i_o5"
+          ],
+          "digital": {
+            "direction": "bidirectional",
+            "drive": "tri-state"
+          }
+        },
+        {
+          "id": "d6",
+          "aliases": [
+            "i_o6"
+          ],
+          "digital": {
+            "direction": "bidirectional",
+            "drive": "tri-state"
+          }
+        },
+        {
+          "id": "d7",
+          "aliases": [
+            "i_o7"
+          ],
+          "digital": {
+            "direction": "bidirectional",
+            "drive": "tri-state"
+          }
+        },
+        {
+          "id": "ce",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "oe",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "we",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "gnd",
+          "aliases": [
+            "vss"
+          ],
+          "role": "ground"
+        },
+        {
+          "id": "vcc",
+          "role": "power"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "nominalSupply",
+          "type": "number",
+          "unit": "V",
+          "description": "Anma besleme gerilimi.",
+          "default": 5,
+          "min": 0,
+          "exclusiveMin": true
+        },
+        {
+          "name": "minSupply",
+          "type": "number",
+          "unit": "V",
+          "description": "Çalışma için en düşük besleme gerilimi.",
+          "default": 4.5,
+          "min": 0
+        },
+        {
+          "name": "supplyCurrent",
+          "type": "number",
+          "unit": "A",
+          "description": "Anma geriliminde çekilen besleme akımı.",
+          "default": 0.03,
+          "min": 0
+        },
+        {
+          "name": "vilRatio",
+          "type": "number",
+          "unit": "",
+          "description": "Giriş alçak eşiği / besleme gerilimi.",
+          "default": 0.16,
+          "min": 0,
+          "max": 1
+        },
+        {
+          "name": "vihRatio",
+          "type": "number",
+          "unit": "",
+          "description": "Giriş yüksek eşiği / besleme gerilimi.",
+          "default": 0.4,
+          "min": 0,
+          "max": 1
+        },
+        {
+          "name": "outputResistance",
+          "type": "number",
+          "unit": "Ω",
+          "description": "Çıkış sürücü direnci.",
+          "default": 50,
+          "min": 0,
+          "exclusiveMin": true
+        },
+        {
+          "name": "transitionTime",
+          "type": "number",
+          "unit": "s",
+          "description": "Çıkış yükselme/düşme süresi.",
+          "default": 5e-9,
+          "min": 0,
+          "exclusiveMin": true
+        },
+        {
+          "name": "propagationDelay",
+          "type": "number",
+          "unit": "s",
+          "description": "Girişten çıkışa gecikme.",
+          "default": 7e-8,
+          "min": 0
+        },
+        {
+          "name": "pullUpResistance",
+          "type": "number",
+          "unit": "Ω",
+          "description": "Dahili çekme dirençlerinin değeri.",
+          "default": 35000,
+          "min": 0,
+          "exclusiveMin": true
+        }
+      ],
+      "limitations": [
+        "Açılıştaki içerik tanımsızdır; model yinelenebilir ama rastgele görünen değerlerle başlar.",
+        "Bütün okuma yolları için tek bir erişim süresi kullanılır."
+      ],
+      "validation": {
+        "reference": "Adres boyunca yazılan değerlerin geri okunması, OE/WE/CE ile veri yolunun bırakılması ve erişim süresi denendi.",
+        "tests": [
+          "tests/models/memories.test.ts"
+        ]
+      }
+    },
+    {
+      "modelId": "eeprom-28c64",
+      "aliases": [
+        "at28c64b"
+      ],
+      "displayName": {
+        "tr": "Paralel EEPROM (AT28C64B, 8 KB)",
+        "en": "Parallel EEPROM (AT28C64B, 8 KB)"
+      },
+      "category": "digital-ic",
+      "domain": "mixed",
+      "capability": "validated-simplified",
+      "capabilityLabel": "Basitleştirilmiş ve doğrulanmış",
+      "fidelity": "behavioral",
+      "analyses": {
+        "dc": true,
+        "ac": true,
+        "transient": true,
+        "digital": true
+      },
+      "pins": [
+        {
+          "id": "a0",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "a1",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "a2",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "a3",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "a4",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "a5",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "a6",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "a7",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "a8",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "a9",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "a10",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "a11",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "a12",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "d0",
+          "aliases": [
+            "i_o0"
+          ],
+          "digital": {
+            "direction": "bidirectional",
+            "drive": "tri-state"
+          }
+        },
+        {
+          "id": "d1",
+          "aliases": [
+            "i_o1"
+          ],
+          "digital": {
+            "direction": "bidirectional",
+            "drive": "tri-state"
+          }
+        },
+        {
+          "id": "d2",
+          "aliases": [
+            "i_o2"
+          ],
+          "digital": {
+            "direction": "bidirectional",
+            "drive": "tri-state"
+          }
+        },
+        {
+          "id": "d3",
+          "aliases": [
+            "i_o3"
+          ],
+          "digital": {
+            "direction": "bidirectional",
+            "drive": "tri-state"
+          }
+        },
+        {
+          "id": "d4",
+          "aliases": [
+            "i_o4"
+          ],
+          "digital": {
+            "direction": "bidirectional",
+            "drive": "tri-state"
+          }
+        },
+        {
+          "id": "d5",
+          "aliases": [
+            "i_o5"
+          ],
+          "digital": {
+            "direction": "bidirectional",
+            "drive": "tri-state"
+          }
+        },
+        {
+          "id": "d6",
+          "aliases": [
+            "i_o6"
+          ],
+          "digital": {
+            "direction": "bidirectional",
+            "drive": "tri-state"
+          }
+        },
+        {
+          "id": "d7",
+          "aliases": [
+            "i_o7"
+          ],
+          "digital": {
+            "direction": "bidirectional",
+            "drive": "tri-state"
+          }
+        },
+        {
+          "id": "ce",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "oe",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "we",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "gnd",
+          "aliases": [
+            "vss"
+          ],
+          "role": "ground"
+        },
+        {
+          "id": "vcc",
+          "role": "power"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "contents",
+          "type": "string",
+          "default": "",
+          "description": "Başlangıç içeriği: Intel HEX metni ya da boşlukla ayrılmış onaltılık baytlar. Boşsa bellek silinmiş durumdadır."
+        },
+        {
+          "name": "writeTime",
+          "type": "number",
+          "unit": "s",
+          "description": "Yazma süresi; bu sürede yonga meşguldür.",
+          "default": 0.005,
+          "min": 0
+        },
+        {
+          "name": "nominalSupply",
+          "type": "number",
+          "unit": "V",
+          "description": "Anma besleme gerilimi.",
+          "default": 5,
+          "min": 0,
+          "exclusiveMin": true
+        },
+        {
+          "name": "minSupply",
+          "type": "number",
+          "unit": "V",
+          "description": "Çalışma için en düşük besleme gerilimi.",
+          "default": 4.5,
+          "min": 0
+        },
+        {
+          "name": "supplyCurrent",
+          "type": "number",
+          "unit": "A",
+          "description": "Anma geriliminde çekilen besleme akımı.",
+          "default": 0.03,
+          "min": 0
+        },
+        {
+          "name": "vilRatio",
+          "type": "number",
+          "unit": "",
+          "description": "Giriş alçak eşiği / besleme gerilimi.",
+          "default": 0.16,
+          "min": 0,
+          "max": 1
+        },
+        {
+          "name": "vihRatio",
+          "type": "number",
+          "unit": "",
+          "description": "Giriş yüksek eşiği / besleme gerilimi.",
+          "default": 0.4,
+          "min": 0,
+          "max": 1
+        },
+        {
+          "name": "outputResistance",
+          "type": "number",
+          "unit": "Ω",
+          "description": "Çıkış sürücü direnci.",
+          "default": 50,
+          "min": 0,
+          "exclusiveMin": true
+        },
+        {
+          "name": "transitionTime",
+          "type": "number",
+          "unit": "s",
+          "description": "Çıkış yükselme/düşme süresi.",
+          "default": 5e-9,
+          "min": 0,
+          "exclusiveMin": true
+        },
+        {
+          "name": "propagationDelay",
+          "type": "number",
+          "unit": "s",
+          "description": "Girişten çıkışa gecikme.",
+          "default": 1.5e-7,
+          "min": 0
+        },
+        {
+          "name": "pullUpResistance",
+          "type": "number",
+          "unit": "Ω",
+          "description": "Dahili çekme dirençlerinin değeri.",
+          "default": 35000,
+          "min": 0,
+          "exclusiveMin": true
+        }
+      ],
+      "limitations": [
+        "Yazma ömrü modellenmez; içerik simülasyon yeniden başlatıldığında başlangıç durumuna döner.",
+        "Bütün okuma yolları için tek bir erişim süresi kullanılır."
+      ],
+      "validation": {
+        "reference": "Bayt ve sayfa yazma, yazma sırasında I/O7 tümleyeni ve I/O6 değişimi, yazılım veri koruması ve erişim süresi denendi.",
+        "tests": [
+          "tests/models/memories.test.ts"
+        ]
+      }
+    },
+    {
+      "modelId": "eeprom-28c256",
+      "aliases": [
+        "at28c256"
+      ],
+      "displayName": {
+        "tr": "Paralel EEPROM (AT28C256, 32 KB)",
+        "en": "Parallel EEPROM (AT28C256, 32 KB)"
+      },
+      "category": "digital-ic",
+      "domain": "mixed",
+      "capability": "validated-simplified",
+      "capabilityLabel": "Basitleştirilmiş ve doğrulanmış",
+      "fidelity": "behavioral",
+      "analyses": {
+        "dc": true,
+        "ac": true,
+        "transient": true,
+        "digital": true
+      },
+      "pins": [
+        {
+          "id": "a0",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "a1",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "a2",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "a3",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "a4",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "a5",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "a6",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "a7",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "a8",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "a9",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "a10",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "a11",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "a12",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "a13",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "a14",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "d0",
+          "aliases": [
+            "i_o0"
+          ],
+          "digital": {
+            "direction": "bidirectional",
+            "drive": "tri-state"
+          }
+        },
+        {
+          "id": "d1",
+          "aliases": [
+            "i_o1"
+          ],
+          "digital": {
+            "direction": "bidirectional",
+            "drive": "tri-state"
+          }
+        },
+        {
+          "id": "d2",
+          "aliases": [
+            "i_o2"
+          ],
+          "digital": {
+            "direction": "bidirectional",
+            "drive": "tri-state"
+          }
+        },
+        {
+          "id": "d3",
+          "aliases": [
+            "i_o3"
+          ],
+          "digital": {
+            "direction": "bidirectional",
+            "drive": "tri-state"
+          }
+        },
+        {
+          "id": "d4",
+          "aliases": [
+            "i_o4"
+          ],
+          "digital": {
+            "direction": "bidirectional",
+            "drive": "tri-state"
+          }
+        },
+        {
+          "id": "d5",
+          "aliases": [
+            "i_o5"
+          ],
+          "digital": {
+            "direction": "bidirectional",
+            "drive": "tri-state"
+          }
+        },
+        {
+          "id": "d6",
+          "aliases": [
+            "i_o6"
+          ],
+          "digital": {
+            "direction": "bidirectional",
+            "drive": "tri-state"
+          }
+        },
+        {
+          "id": "d7",
+          "aliases": [
+            "i_o7"
+          ],
+          "digital": {
+            "direction": "bidirectional",
+            "drive": "tri-state"
+          }
+        },
+        {
+          "id": "ce",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "oe",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "we",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "gnd",
+          "aliases": [
+            "vss"
+          ],
+          "role": "ground"
+        },
+        {
+          "id": "vcc",
+          "role": "power"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "contents",
+          "type": "string",
+          "default": "",
+          "description": "Başlangıç içeriği: Intel HEX metni ya da boşlukla ayrılmış onaltılık baytlar. Boşsa bellek silinmiş durumdadır."
+        },
+        {
+          "name": "writeTime",
+          "type": "number",
+          "unit": "s",
+          "description": "Yazma süresi; bu sürede yonga meşguldür.",
+          "default": 0.005,
+          "min": 0
+        },
+        {
+          "name": "nominalSupply",
+          "type": "number",
+          "unit": "V",
+          "description": "Anma besleme gerilimi.",
+          "default": 5,
+          "min": 0,
+          "exclusiveMin": true
+        },
+        {
+          "name": "minSupply",
+          "type": "number",
+          "unit": "V",
+          "description": "Çalışma için en düşük besleme gerilimi.",
+          "default": 4.5,
+          "min": 0
+        },
+        {
+          "name": "supplyCurrent",
+          "type": "number",
+          "unit": "A",
+          "description": "Anma geriliminde çekilen besleme akımı.",
+          "default": 0.03,
+          "min": 0
+        },
+        {
+          "name": "vilRatio",
+          "type": "number",
+          "unit": "",
+          "description": "Giriş alçak eşiği / besleme gerilimi.",
+          "default": 0.16,
+          "min": 0,
+          "max": 1
+        },
+        {
+          "name": "vihRatio",
+          "type": "number",
+          "unit": "",
+          "description": "Giriş yüksek eşiği / besleme gerilimi.",
+          "default": 0.4,
+          "min": 0,
+          "max": 1
+        },
+        {
+          "name": "outputResistance",
+          "type": "number",
+          "unit": "Ω",
+          "description": "Çıkış sürücü direnci.",
+          "default": 50,
+          "min": 0,
+          "exclusiveMin": true
+        },
+        {
+          "name": "transitionTime",
+          "type": "number",
+          "unit": "s",
+          "description": "Çıkış yükselme/düşme süresi.",
+          "default": 5e-9,
+          "min": 0,
+          "exclusiveMin": true
+        },
+        {
+          "name": "propagationDelay",
+          "type": "number",
+          "unit": "s",
+          "description": "Girişten çıkışa gecikme.",
+          "default": 1.5e-7,
+          "min": 0
+        },
+        {
+          "name": "pullUpResistance",
+          "type": "number",
+          "unit": "Ω",
+          "description": "Dahili çekme dirençlerinin değeri.",
+          "default": 35000,
+          "min": 0,
+          "exclusiveMin": true
+        }
+      ],
+      "limitations": [
+        "Yazma ömrü modellenmez; içerik simülasyon yeniden başlatıldığında başlangıç durumuna döner.",
+        "Bütün okuma yolları için tek bir erişim süresi kullanılır."
+      ],
+      "validation": {
+        "reference": "Bayt ve sayfa yazma, yazma sırasında I/O7 tümleyeni ve I/O6 değişimi, yazılım veri koruması ve erişim süresi denendi.",
+        "tests": [
+          "tests/models/memories.test.ts"
+        ]
+      }
+    },
+    {
+      "modelId": "eprom-27c64",
+      "aliases": [
+        "27c64"
+      ],
+      "displayName": {
+        "tr": "EPROM (27C64, 8 KB)",
+        "en": "EPROM (27C64, 8 KB)"
+      },
+      "category": "digital-ic",
+      "domain": "mixed",
+      "capability": "validated-simplified",
+      "capabilityLabel": "Basitleştirilmiş ve doğrulanmış",
+      "fidelity": "behavioral",
+      "analyses": {
+        "dc": true,
+        "ac": true,
+        "transient": true,
+        "digital": true
+      },
+      "pins": [
+        {
+          "id": "a0",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "a1",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "a2",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "a3",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "a4",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "a5",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "a6",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "a7",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "a8",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "a9",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "a10",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "a11",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "a12",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "d0",
+          "aliases": [
+            "o0"
+          ],
+          "optional": true,
+          "digital": {
+            "direction": "output",
+            "drive": "tri-state"
+          }
+        },
+        {
+          "id": "d1",
+          "aliases": [
+            "o1"
+          ],
+          "optional": true,
+          "digital": {
+            "direction": "output",
+            "drive": "tri-state"
+          }
+        },
+        {
+          "id": "d2",
+          "aliases": [
+            "o2"
+          ],
+          "optional": true,
+          "digital": {
+            "direction": "output",
+            "drive": "tri-state"
+          }
+        },
+        {
+          "id": "d3",
+          "aliases": [
+            "o3"
+          ],
+          "optional": true,
+          "digital": {
+            "direction": "output",
+            "drive": "tri-state"
+          }
+        },
+        {
+          "id": "d4",
+          "aliases": [
+            "o4"
+          ],
+          "optional": true,
+          "digital": {
+            "direction": "output",
+            "drive": "tri-state"
+          }
+        },
+        {
+          "id": "d5",
+          "aliases": [
+            "o5"
+          ],
+          "optional": true,
+          "digital": {
+            "direction": "output",
+            "drive": "tri-state"
+          }
+        },
+        {
+          "id": "d6",
+          "aliases": [
+            "o6"
+          ],
+          "optional": true,
+          "digital": {
+            "direction": "output",
+            "drive": "tri-state"
+          }
+        },
+        {
+          "id": "d7",
+          "aliases": [
+            "o7"
+          ],
+          "optional": true,
+          "digital": {
+            "direction": "output",
+            "drive": "tri-state"
+          }
+        },
+        {
+          "id": "ce",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "oe",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "pgm",
+          "optional": true,
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "vpp",
+          "role": "no-connect"
+        },
+        {
+          "id": "gnd",
+          "aliases": [
+            "vss"
+          ],
+          "role": "ground"
+        },
+        {
+          "id": "vcc",
+          "role": "power"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "contents",
+          "type": "string",
+          "default": "",
+          "description": "Başlangıç içeriği: Intel HEX metni ya da boşlukla ayrılmış onaltılık baytlar. Boşsa bellek silinmiş durumdadır."
+        },
+        {
+          "name": "nominalSupply",
+          "type": "number",
+          "unit": "V",
+          "description": "Anma besleme gerilimi.",
+          "default": 5,
+          "min": 0,
+          "exclusiveMin": true
+        },
+        {
+          "name": "minSupply",
+          "type": "number",
+          "unit": "V",
+          "description": "Çalışma için en düşük besleme gerilimi.",
+          "default": 4.5,
+          "min": 0
+        },
+        {
+          "name": "supplyCurrent",
+          "type": "number",
+          "unit": "A",
+          "description": "Anma geriliminde çekilen besleme akımı.",
+          "default": 0.02,
+          "min": 0
+        },
+        {
+          "name": "vilRatio",
+          "type": "number",
+          "unit": "",
+          "description": "Giriş alçak eşiği / besleme gerilimi.",
+          "default": 0.16,
+          "min": 0,
+          "max": 1
+        },
+        {
+          "name": "vihRatio",
+          "type": "number",
+          "unit": "",
+          "description": "Giriş yüksek eşiği / besleme gerilimi.",
+          "default": 0.4,
+          "min": 0,
+          "max": 1
+        },
+        {
+          "name": "outputResistance",
+          "type": "number",
+          "unit": "Ω",
+          "description": "Çıkış sürücü direnci.",
+          "default": 50,
+          "min": 0,
+          "exclusiveMin": true
+        },
+        {
+          "name": "transitionTime",
+          "type": "number",
+          "unit": "s",
+          "description": "Çıkış yükselme/düşme süresi.",
+          "default": 5e-9,
+          "min": 0,
+          "exclusiveMin": true
+        },
+        {
+          "name": "propagationDelay",
+          "type": "number",
+          "unit": "s",
+          "description": "Girişten çıkışa gecikme.",
+          "default": 1.5e-7,
+          "min": 0
+        },
+        {
+          "name": "pullUpResistance",
+          "type": "number",
+          "unit": "Ω",
+          "description": "Dahili çekme dirençlerinin değeri.",
+          "default": 35000,
+          "min": 0,
+          "exclusiveMin": true
+        }
+      ],
+      "limitations": [
+        "Morötesi silme ve yüksek gerilimle programlama modellenmez; içerik \"contents\" ayarıyla verilir.",
+        "Bütün okuma yolları için tek bir erişim süresi kullanılır."
+      ],
+      "validation": {
+        "reference": "Verilen içeriğin adreslerden okunması, CE/OE ile veri yolunun bırakılması ve erişim süresi denendi.",
+        "tests": [
+          "tests/models/memories.test.ts"
+        ]
+      }
+    },
+    {
+      "modelId": "eprom-27c256",
+      "aliases": [
+        "27c256"
+      ],
+      "displayName": {
+        "tr": "EPROM (27C256, 32 KB)",
+        "en": "EPROM (27C256, 32 KB)"
+      },
+      "category": "digital-ic",
+      "domain": "mixed",
+      "capability": "validated-simplified",
+      "capabilityLabel": "Basitleştirilmiş ve doğrulanmış",
+      "fidelity": "behavioral",
+      "analyses": {
+        "dc": true,
+        "ac": true,
+        "transient": true,
+        "digital": true
+      },
+      "pins": [
+        {
+          "id": "a0",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "a1",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "a2",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "a3",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "a4",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "a5",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "a6",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "a7",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "a8",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "a9",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "a10",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "a11",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "a12",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "a13",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "a14",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "d0",
+          "aliases": [
+            "o0"
+          ],
+          "optional": true,
+          "digital": {
+            "direction": "output",
+            "drive": "tri-state"
+          }
+        },
+        {
+          "id": "d1",
+          "aliases": [
+            "o1"
+          ],
+          "optional": true,
+          "digital": {
+            "direction": "output",
+            "drive": "tri-state"
+          }
+        },
+        {
+          "id": "d2",
+          "aliases": [
+            "o2"
+          ],
+          "optional": true,
+          "digital": {
+            "direction": "output",
+            "drive": "tri-state"
+          }
+        },
+        {
+          "id": "d3",
+          "aliases": [
+            "o3"
+          ],
+          "optional": true,
+          "digital": {
+            "direction": "output",
+            "drive": "tri-state"
+          }
+        },
+        {
+          "id": "d4",
+          "aliases": [
+            "o4"
+          ],
+          "optional": true,
+          "digital": {
+            "direction": "output",
+            "drive": "tri-state"
+          }
+        },
+        {
+          "id": "d5",
+          "aliases": [
+            "o5"
+          ],
+          "optional": true,
+          "digital": {
+            "direction": "output",
+            "drive": "tri-state"
+          }
+        },
+        {
+          "id": "d6",
+          "aliases": [
+            "o6"
+          ],
+          "optional": true,
+          "digital": {
+            "direction": "output",
+            "drive": "tri-state"
+          }
+        },
+        {
+          "id": "d7",
+          "aliases": [
+            "o7"
+          ],
+          "optional": true,
+          "digital": {
+            "direction": "output",
+            "drive": "tri-state"
+          }
+        },
+        {
+          "id": "ce",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "oe",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "vpp",
+          "role": "no-connect"
+        },
+        {
+          "id": "gnd",
+          "aliases": [
+            "vss"
+          ],
+          "role": "ground"
+        },
+        {
+          "id": "vcc",
+          "role": "power"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "contents",
+          "type": "string",
+          "default": "",
+          "description": "Başlangıç içeriği: Intel HEX metni ya da boşlukla ayrılmış onaltılık baytlar. Boşsa bellek silinmiş durumdadır."
+        },
+        {
+          "name": "nominalSupply",
+          "type": "number",
+          "unit": "V",
+          "description": "Anma besleme gerilimi.",
+          "default": 5,
+          "min": 0,
+          "exclusiveMin": true
+        },
+        {
+          "name": "minSupply",
+          "type": "number",
+          "unit": "V",
+          "description": "Çalışma için en düşük besleme gerilimi.",
+          "default": 4.5,
+          "min": 0
+        },
+        {
+          "name": "supplyCurrent",
+          "type": "number",
+          "unit": "A",
+          "description": "Anma geriliminde çekilen besleme akımı.",
+          "default": 0.02,
+          "min": 0
+        },
+        {
+          "name": "vilRatio",
+          "type": "number",
+          "unit": "",
+          "description": "Giriş alçak eşiği / besleme gerilimi.",
+          "default": 0.16,
+          "min": 0,
+          "max": 1
+        },
+        {
+          "name": "vihRatio",
+          "type": "number",
+          "unit": "",
+          "description": "Giriş yüksek eşiği / besleme gerilimi.",
+          "default": 0.4,
+          "min": 0,
+          "max": 1
+        },
+        {
+          "name": "outputResistance",
+          "type": "number",
+          "unit": "Ω",
+          "description": "Çıkış sürücü direnci.",
+          "default": 50,
+          "min": 0,
+          "exclusiveMin": true
+        },
+        {
+          "name": "transitionTime",
+          "type": "number",
+          "unit": "s",
+          "description": "Çıkış yükselme/düşme süresi.",
+          "default": 5e-9,
+          "min": 0,
+          "exclusiveMin": true
+        },
+        {
+          "name": "propagationDelay",
+          "type": "number",
+          "unit": "s",
+          "description": "Girişten çıkışa gecikme.",
+          "default": 1.5e-7,
+          "min": 0
+        },
+        {
+          "name": "pullUpResistance",
+          "type": "number",
+          "unit": "Ω",
+          "description": "Dahili çekme dirençlerinin değeri.",
+          "default": 35000,
+          "min": 0,
+          "exclusiveMin": true
+        }
+      ],
+      "limitations": [
+        "Morötesi silme ve yüksek gerilimle programlama modellenmez; içerik \"contents\" ayarıyla verilir.",
+        "Bütün okuma yolları için tek bir erişim süresi kullanılır."
+      ],
+      "validation": {
+        "reference": "Verilen içeriğin adreslerden okunması, CE/OE ile veri yolunun bırakılması ve erişim süresi denendi.",
+        "tests": [
+          "tests/models/memories.test.ts"
+        ]
+      }
+    },
+    {
+      "modelId": "eprom-27c512",
+      "aliases": [
+        "27c512"
+      ],
+      "displayName": {
+        "tr": "EPROM (27C512, 64 KB)",
+        "en": "EPROM (27C512, 64 KB)"
+      },
+      "category": "digital-ic",
+      "domain": "mixed",
+      "capability": "validated-simplified",
+      "capabilityLabel": "Basitleştirilmiş ve doğrulanmış",
+      "fidelity": "behavioral",
+      "analyses": {
+        "dc": true,
+        "ac": true,
+        "transient": true,
+        "digital": true
+      },
+      "pins": [
+        {
+          "id": "a0",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "a1",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "a2",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "a3",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "a4",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "a5",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "a6",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "a7",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "a8",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "a9",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "a10",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "a11",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "a12",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "a13",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "a14",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "a15",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "d0",
+          "aliases": [
+            "o0"
+          ],
+          "optional": true,
+          "digital": {
+            "direction": "output",
+            "drive": "tri-state"
+          }
+        },
+        {
+          "id": "d1",
+          "aliases": [
+            "o1"
+          ],
+          "optional": true,
+          "digital": {
+            "direction": "output",
+            "drive": "tri-state"
+          }
+        },
+        {
+          "id": "d2",
+          "aliases": [
+            "o2"
+          ],
+          "optional": true,
+          "digital": {
+            "direction": "output",
+            "drive": "tri-state"
+          }
+        },
+        {
+          "id": "d3",
+          "aliases": [
+            "o3"
+          ],
+          "optional": true,
+          "digital": {
+            "direction": "output",
+            "drive": "tri-state"
+          }
+        },
+        {
+          "id": "d4",
+          "aliases": [
+            "o4"
+          ],
+          "optional": true,
+          "digital": {
+            "direction": "output",
+            "drive": "tri-state"
+          }
+        },
+        {
+          "id": "d5",
+          "aliases": [
+            "o5"
+          ],
+          "optional": true,
+          "digital": {
+            "direction": "output",
+            "drive": "tri-state"
+          }
+        },
+        {
+          "id": "d6",
+          "aliases": [
+            "o6"
+          ],
+          "optional": true,
+          "digital": {
+            "direction": "output",
+            "drive": "tri-state"
+          }
+        },
+        {
+          "id": "d7",
+          "aliases": [
+            "o7"
+          ],
+          "optional": true,
+          "digital": {
+            "direction": "output",
+            "drive": "tri-state"
+          }
+        },
+        {
+          "id": "ce",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "oe",
+          "aliases": [
+            "oe_vpp"
+          ],
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "gnd",
+          "aliases": [
+            "vss"
+          ],
+          "role": "ground"
+        },
+        {
+          "id": "vcc",
+          "role": "power"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "contents",
+          "type": "string",
+          "default": "",
+          "description": "Başlangıç içeriği: Intel HEX metni ya da boşlukla ayrılmış onaltılık baytlar. Boşsa bellek silinmiş durumdadır."
+        },
+        {
+          "name": "nominalSupply",
+          "type": "number",
+          "unit": "V",
+          "description": "Anma besleme gerilimi.",
+          "default": 5,
+          "min": 0,
+          "exclusiveMin": true
+        },
+        {
+          "name": "minSupply",
+          "type": "number",
+          "unit": "V",
+          "description": "Çalışma için en düşük besleme gerilimi.",
+          "default": 4.5,
+          "min": 0
+        },
+        {
+          "name": "supplyCurrent",
+          "type": "number",
+          "unit": "A",
+          "description": "Anma geriliminde çekilen besleme akımı.",
+          "default": 0.02,
+          "min": 0
+        },
+        {
+          "name": "vilRatio",
+          "type": "number",
+          "unit": "",
+          "description": "Giriş alçak eşiği / besleme gerilimi.",
+          "default": 0.16,
+          "min": 0,
+          "max": 1
+        },
+        {
+          "name": "vihRatio",
+          "type": "number",
+          "unit": "",
+          "description": "Giriş yüksek eşiği / besleme gerilimi.",
+          "default": 0.4,
+          "min": 0,
+          "max": 1
+        },
+        {
+          "name": "outputResistance",
+          "type": "number",
+          "unit": "Ω",
+          "description": "Çıkış sürücü direnci.",
+          "default": 50,
+          "min": 0,
+          "exclusiveMin": true
+        },
+        {
+          "name": "transitionTime",
+          "type": "number",
+          "unit": "s",
+          "description": "Çıkış yükselme/düşme süresi.",
+          "default": 5e-9,
+          "min": 0,
+          "exclusiveMin": true
+        },
+        {
+          "name": "propagationDelay",
+          "type": "number",
+          "unit": "s",
+          "description": "Girişten çıkışa gecikme.",
+          "default": 1.5e-7,
+          "min": 0
+        },
+        {
+          "name": "pullUpResistance",
+          "type": "number",
+          "unit": "Ω",
+          "description": "Dahili çekme dirençlerinin değeri.",
+          "default": 35000,
+          "min": 0,
+          "exclusiveMin": true
+        }
+      ],
+      "limitations": [
+        "Morötesi silme ve yüksek gerilimle programlama modellenmez; içerik \"contents\" ayarıyla verilir.",
+        "Bütün okuma yolları için tek bir erişim süresi kullanılır."
+      ],
+      "validation": {
+        "reference": "Verilen içeriğin adreslerden okunması, CE/OE ile veri yolunun bırakılması ve erişim süresi denendi.",
+        "tests": [
+          "tests/models/memories.test.ts"
+        ]
+      }
+    },
+    {
+      "modelId": "pcf8574",
+      "aliases": [
+        "pcf8574t"
+      ],
+      "displayName": {
+        "tr": "I²C 8 bit giriş/çıkış genişletici (PCF8574)",
+        "en": "I²C 8-bit I/O expander (PCF8574)"
+      },
+      "category": "digital-ic",
+      "domain": "mixed",
+      "capability": "validated-simplified",
+      "capabilityLabel": "Basitleştirilmiş ve doğrulanmış",
+      "fidelity": "behavioral",
+      "analyses": {
+        "dc": true,
+        "ac": true,
+        "transient": true,
+        "digital": true
+      },
+      "pins": [
+        {
+          "id": "a0",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "a1",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "a2",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "p0",
+          "digital": {
+            "direction": "bidirectional",
+            "drive": "open-drain"
+          }
+        },
+        {
+          "id": "p1",
+          "digital": {
+            "direction": "bidirectional",
+            "drive": "open-drain"
+          }
+        },
+        {
+          "id": "p2",
+          "digital": {
+            "direction": "bidirectional",
+            "drive": "open-drain"
+          }
+        },
+        {
+          "id": "p3",
+          "digital": {
+            "direction": "bidirectional",
+            "drive": "open-drain"
+          }
+        },
+        {
+          "id": "p4",
+          "digital": {
+            "direction": "bidirectional",
+            "drive": "open-drain"
+          }
+        },
+        {
+          "id": "p5",
+          "digital": {
+            "direction": "bidirectional",
+            "drive": "open-drain"
+          }
+        },
+        {
+          "id": "p6",
+          "digital": {
+            "direction": "bidirectional",
+            "drive": "open-drain"
+          }
+        },
+        {
+          "id": "p7",
+          "digital": {
+            "direction": "bidirectional",
+            "drive": "open-drain"
+          }
+        },
+        {
+          "id": "vss",
+          "aliases": [
+            "gnd"
+          ],
+          "role": "ground"
+        },
+        {
+          "id": "int",
+          "optional": true,
+          "digital": {
+            "direction": "output",
+            "drive": "open-drain"
+          }
+        },
+        {
+          "id": "scl",
+          "digital": {
+            "direction": "bidirectional",
+            "drive": "open-drain"
+          }
+        },
+        {
+          "id": "sda",
+          "digital": {
+            "direction": "bidirectional",
+            "drive": "open-drain"
+          }
+        },
+        {
+          "id": "vdd",
+          "aliases": [
+            "vcc"
+          ],
+          "role": "power"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "nominalSupply",
+          "type": "number",
+          "unit": "V",
+          "description": "Anma besleme gerilimi.",
+          "default": 5,
+          "min": 0,
+          "exclusiveMin": true
+        },
+        {
+          "name": "minSupply",
+          "type": "number",
+          "unit": "V",
+          "description": "Çalışma için en düşük besleme gerilimi.",
+          "default": 2.5,
+          "min": 0
+        },
+        {
+          "name": "supplyCurrent",
+          "type": "number",
+          "unit": "A",
+          "description": "Anma geriliminde çekilen besleme akımı.",
+          "default": 0.00004,
+          "min": 0
+        },
+        {
+          "name": "vilRatio",
+          "type": "number",
+          "unit": "",
+          "description": "Giriş alçak eşiği / besleme gerilimi.",
+          "default": 0.3,
+          "min": 0,
+          "max": 1
+        },
+        {
+          "name": "vihRatio",
+          "type": "number",
+          "unit": "",
+          "description": "Giriş yüksek eşiği / besleme gerilimi.",
+          "default": 0.7,
+          "min": 0,
+          "max": 1
+        },
+        {
+          "name": "outputResistance",
+          "type": "number",
+          "unit": "Ω",
+          "description": "Çıkış sürücü direnci.",
+          "default": 40,
+          "min": 0,
+          "exclusiveMin": true
+        },
+        {
+          "name": "transitionTime",
+          "type": "number",
+          "unit": "s",
+          "description": "Çıkış yükselme/düşme süresi.",
+          "default": 1e-8,
+          "min": 0,
+          "exclusiveMin": true
+        },
+        {
+          "name": "propagationDelay",
+          "type": "number",
+          "unit": "s",
+          "description": "Girişten çıkışa gecikme.",
+          "default": 5e-8,
+          "min": 0
+        },
+        {
+          "name": "pullUpResistance",
+          "type": "number",
+          "unit": "Ω",
+          "description": "Dahili çekme dirençlerinin değeri.",
+          "default": 50000,
+          "min": 0,
+          "exclusiveMin": true
+        }
+      ],
+      "limitations": [
+        "Yüksek düzey yalnızca zayıf akım kaynağıyla (dirençle) tutulur; yükselen kenardaki kısa süreli güçlü çekme modellenmez.",
+        "Kesme ucu, giriş değiştikten 4 µs sonra çekilir; okuma ya da yazma sırasındaki kaybolan kesme koşulları modellenmez."
+      ],
+      "validation": {
+        "reference": "Yazılan düzeyler, 1 yazılmış bacaktan giriş okuma, adres bacakları ve kesme ucu denendi.",
+        "tests": [
+          "tests/models/port-expanders.test.ts"
+        ]
+      }
+    },
+    {
+      "modelId": "pcf8574a",
+      "aliases": [
+        "pcf8574at"
+      ],
+      "displayName": {
+        "tr": "I²C 8 bit giriş/çıkış genişletici (PCF8574A)",
+        "en": "I²C 8-bit I/O expander (PCF8574A)"
+      },
+      "category": "digital-ic",
+      "domain": "mixed",
+      "capability": "validated-simplified",
+      "capabilityLabel": "Basitleştirilmiş ve doğrulanmış",
+      "fidelity": "behavioral",
+      "analyses": {
+        "dc": true,
+        "ac": true,
+        "transient": true,
+        "digital": true
+      },
+      "pins": [
+        {
+          "id": "a0",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "a1",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "a2",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "p0",
+          "digital": {
+            "direction": "bidirectional",
+            "drive": "open-drain"
+          }
+        },
+        {
+          "id": "p1",
+          "digital": {
+            "direction": "bidirectional",
+            "drive": "open-drain"
+          }
+        },
+        {
+          "id": "p2",
+          "digital": {
+            "direction": "bidirectional",
+            "drive": "open-drain"
+          }
+        },
+        {
+          "id": "p3",
+          "digital": {
+            "direction": "bidirectional",
+            "drive": "open-drain"
+          }
+        },
+        {
+          "id": "p4",
+          "digital": {
+            "direction": "bidirectional",
+            "drive": "open-drain"
+          }
+        },
+        {
+          "id": "p5",
+          "digital": {
+            "direction": "bidirectional",
+            "drive": "open-drain"
+          }
+        },
+        {
+          "id": "p6",
+          "digital": {
+            "direction": "bidirectional",
+            "drive": "open-drain"
+          }
+        },
+        {
+          "id": "p7",
+          "digital": {
+            "direction": "bidirectional",
+            "drive": "open-drain"
+          }
+        },
+        {
+          "id": "vss",
+          "aliases": [
+            "gnd"
+          ],
+          "role": "ground"
+        },
+        {
+          "id": "int",
+          "optional": true,
+          "digital": {
+            "direction": "output",
+            "drive": "open-drain"
+          }
+        },
+        {
+          "id": "scl",
+          "digital": {
+            "direction": "bidirectional",
+            "drive": "open-drain"
+          }
+        },
+        {
+          "id": "sda",
+          "digital": {
+            "direction": "bidirectional",
+            "drive": "open-drain"
+          }
+        },
+        {
+          "id": "vdd",
+          "aliases": [
+            "vcc"
+          ],
+          "role": "power"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "nominalSupply",
+          "type": "number",
+          "unit": "V",
+          "description": "Anma besleme gerilimi.",
+          "default": 5,
+          "min": 0,
+          "exclusiveMin": true
+        },
+        {
+          "name": "minSupply",
+          "type": "number",
+          "unit": "V",
+          "description": "Çalışma için en düşük besleme gerilimi.",
+          "default": 2.5,
+          "min": 0
+        },
+        {
+          "name": "supplyCurrent",
+          "type": "number",
+          "unit": "A",
+          "description": "Anma geriliminde çekilen besleme akımı.",
+          "default": 0.00004,
+          "min": 0
+        },
+        {
+          "name": "vilRatio",
+          "type": "number",
+          "unit": "",
+          "description": "Giriş alçak eşiği / besleme gerilimi.",
+          "default": 0.3,
+          "min": 0,
+          "max": 1
+        },
+        {
+          "name": "vihRatio",
+          "type": "number",
+          "unit": "",
+          "description": "Giriş yüksek eşiği / besleme gerilimi.",
+          "default": 0.7,
+          "min": 0,
+          "max": 1
+        },
+        {
+          "name": "outputResistance",
+          "type": "number",
+          "unit": "Ω",
+          "description": "Çıkış sürücü direnci.",
+          "default": 40,
+          "min": 0,
+          "exclusiveMin": true
+        },
+        {
+          "name": "transitionTime",
+          "type": "number",
+          "unit": "s",
+          "description": "Çıkış yükselme/düşme süresi.",
+          "default": 1e-8,
+          "min": 0,
+          "exclusiveMin": true
+        },
+        {
+          "name": "propagationDelay",
+          "type": "number",
+          "unit": "s",
+          "description": "Girişten çıkışa gecikme.",
+          "default": 5e-8,
+          "min": 0
+        },
+        {
+          "name": "pullUpResistance",
+          "type": "number",
+          "unit": "Ω",
+          "description": "Dahili çekme dirençlerinin değeri.",
+          "default": 50000,
+          "min": 0,
+          "exclusiveMin": true
+        }
+      ],
+      "limitations": [
+        "Yüksek düzey yalnızca zayıf akım kaynağıyla (dirençle) tutulur; yükselen kenardaki kısa süreli güçlü çekme modellenmez.",
+        "Kesme ucu, giriş değiştikten 4 µs sonra çekilir; okuma ya da yazma sırasındaki kaybolan kesme koşulları modellenmez."
+      ],
+      "validation": {
+        "reference": "Yazılan düzeyler, 1 yazılmış bacaktan giriş okuma, adres bacakları ve kesme ucu denendi.",
+        "tests": [
+          "tests/models/port-expanders.test.ts"
+        ]
+      }
+    },
+    {
+      "modelId": "pcf8575",
+      "aliases": [],
+      "displayName": {
+        "tr": "I²C 16 bit giriş/çıkış genişletici (PCF8575)",
+        "en": "I²C 16-bit I/O expander (PCF8575)"
+      },
+      "category": "digital-ic",
+      "domain": "mixed",
+      "capability": "validated-simplified",
+      "capabilityLabel": "Basitleştirilmiş ve doğrulanmış",
+      "fidelity": "behavioral",
+      "analyses": {
+        "dc": true,
+        "ac": true,
+        "transient": true,
+        "digital": true
+      },
+      "pins": [
+        {
+          "id": "int",
+          "optional": true,
+          "digital": {
+            "direction": "output",
+            "drive": "open-drain"
+          }
+        },
+        {
+          "id": "a1",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "a2",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "p00",
+          "digital": {
+            "direction": "bidirectional",
+            "drive": "open-drain"
+          }
+        },
+        {
+          "id": "p01",
+          "digital": {
+            "direction": "bidirectional",
+            "drive": "open-drain"
+          }
+        },
+        {
+          "id": "p02",
+          "digital": {
+            "direction": "bidirectional",
+            "drive": "open-drain"
+          }
+        },
+        {
+          "id": "p03",
+          "digital": {
+            "direction": "bidirectional",
+            "drive": "open-drain"
+          }
+        },
+        {
+          "id": "p04",
+          "digital": {
+            "direction": "bidirectional",
+            "drive": "open-drain"
+          }
+        },
+        {
+          "id": "p05",
+          "digital": {
+            "direction": "bidirectional",
+            "drive": "open-drain"
+          }
+        },
+        {
+          "id": "p06",
+          "digital": {
+            "direction": "bidirectional",
+            "drive": "open-drain"
+          }
+        },
+        {
+          "id": "p07",
+          "digital": {
+            "direction": "bidirectional",
+            "drive": "open-drain"
+          }
+        },
+        {
+          "id": "vss",
+          "aliases": [
+            "gnd"
+          ],
+          "role": "ground"
+        },
+        {
+          "id": "p10",
+          "digital": {
+            "direction": "bidirectional",
+            "drive": "open-drain"
+          }
+        },
+        {
+          "id": "p11",
+          "digital": {
+            "direction": "bidirectional",
+            "drive": "open-drain"
+          }
+        },
+        {
+          "id": "p12",
+          "digital": {
+            "direction": "bidirectional",
+            "drive": "open-drain"
+          }
+        },
+        {
+          "id": "p13",
+          "digital": {
+            "direction": "bidirectional",
+            "drive": "open-drain"
+          }
+        },
+        {
+          "id": "p14",
+          "digital": {
+            "direction": "bidirectional",
+            "drive": "open-drain"
+          }
+        },
+        {
+          "id": "p15",
+          "digital": {
+            "direction": "bidirectional",
+            "drive": "open-drain"
+          }
+        },
+        {
+          "id": "p16",
+          "digital": {
+            "direction": "bidirectional",
+            "drive": "open-drain"
+          }
+        },
+        {
+          "id": "p17",
+          "digital": {
+            "direction": "bidirectional",
+            "drive": "open-drain"
+          }
+        },
+        {
+          "id": "a0",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "scl",
+          "digital": {
+            "direction": "bidirectional",
+            "drive": "open-drain"
+          }
+        },
+        {
+          "id": "sda",
+          "digital": {
+            "direction": "bidirectional",
+            "drive": "open-drain"
+          }
+        },
+        {
+          "id": "vdd",
+          "aliases": [
+            "vcc"
+          ],
+          "role": "power"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "nominalSupply",
+          "type": "number",
+          "unit": "V",
+          "description": "Anma besleme gerilimi.",
+          "default": 5,
+          "min": 0,
+          "exclusiveMin": true
+        },
+        {
+          "name": "minSupply",
+          "type": "number",
+          "unit": "V",
+          "description": "Çalışma için en düşük besleme gerilimi.",
+          "default": 2.5,
+          "min": 0
+        },
+        {
+          "name": "supplyCurrent",
+          "type": "number",
+          "unit": "A",
+          "description": "Anma geriliminde çekilen besleme akımı.",
+          "default": 0.0001,
+          "min": 0
+        },
+        {
+          "name": "vilRatio",
+          "type": "number",
+          "unit": "",
+          "description": "Giriş alçak eşiği / besleme gerilimi.",
+          "default": 0.3,
+          "min": 0,
+          "max": 1
+        },
+        {
+          "name": "vihRatio",
+          "type": "number",
+          "unit": "",
+          "description": "Giriş yüksek eşiği / besleme gerilimi.",
+          "default": 0.7,
+          "min": 0,
+          "max": 1
+        },
+        {
+          "name": "outputResistance",
+          "type": "number",
+          "unit": "Ω",
+          "description": "Çıkış sürücü direnci.",
+          "default": 40,
+          "min": 0,
+          "exclusiveMin": true
+        },
+        {
+          "name": "transitionTime",
+          "type": "number",
+          "unit": "s",
+          "description": "Çıkış yükselme/düşme süresi.",
+          "default": 1e-8,
+          "min": 0,
+          "exclusiveMin": true
+        },
+        {
+          "name": "propagationDelay",
+          "type": "number",
+          "unit": "s",
+          "description": "Girişten çıkışa gecikme.",
+          "default": 5e-8,
+          "min": 0
+        },
+        {
+          "name": "pullUpResistance",
+          "type": "number",
+          "unit": "Ω",
+          "description": "Dahili çekme dirençlerinin değeri.",
+          "default": 50000,
+          "min": 0,
+          "exclusiveMin": true
+        }
+      ],
+      "limitations": [
+        "Yüksek düzey yalnızca zayıf akım kaynağıyla (dirençle) tutulur; yükselen kenardaki kısa süreli güçlü çekme modellenmez.",
+        "Kesme ucu, giriş değiştikten 4 µs sonra çekilir; okuma ya da yazma sırasındaki kaybolan kesme koşulları modellenmez."
+      ],
+      "validation": {
+        "reference": "İki kapının sırayla yazılması ve okunması, adres bacakları ve kesme ucu denendi.",
+        "tests": [
+          "tests/models/port-expanders.test.ts"
+        ]
+      }
+    },
+    {
+      "modelId": "mcp23008",
+      "aliases": [],
+      "displayName": {
+        "tr": "I²C 8 bit giriş/çıkış genişletici (MCP23008)",
+        "en": "I²C 8-bit I/O expander (MCP23008)"
+      },
+      "category": "digital-ic",
+      "domain": "mixed",
+      "capability": "validated-simplified",
+      "capabilityLabel": "Basitleştirilmiş ve doğrulanmış",
+      "fidelity": "behavioral",
+      "analyses": {
+        "dc": true,
+        "ac": true,
+        "transient": true,
+        "digital": true
+      },
+      "pins": [
+        {
+          "id": "scl",
+          "digital": {
+            "direction": "bidirectional",
+            "drive": "open-drain"
+          }
+        },
+        {
+          "id": "sda",
+          "digital": {
+            "direction": "bidirectional",
+            "drive": "open-drain"
+          }
+        },
+        {
+          "id": "a2",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "a1",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "a0",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "reset",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "int",
+          "optional": true,
+          "digital": {
+            "direction": "output",
+            "drive": "tri-state"
+          }
+        },
+        {
+          "id": "vss",
+          "aliases": [
+            "gnd"
+          ],
+          "role": "ground"
+        },
+        {
+          "id": "gp0",
+          "digital": {
+            "direction": "bidirectional",
+            "drive": "tri-state"
+          }
+        },
+        {
+          "id": "gp1",
+          "digital": {
+            "direction": "bidirectional",
+            "drive": "tri-state"
+          }
+        },
+        {
+          "id": "gp2",
+          "digital": {
+            "direction": "bidirectional",
+            "drive": "tri-state"
+          }
+        },
+        {
+          "id": "gp3",
+          "digital": {
+            "direction": "bidirectional",
+            "drive": "tri-state"
+          }
+        },
+        {
+          "id": "gp4",
+          "digital": {
+            "direction": "bidirectional",
+            "drive": "tri-state"
+          }
+        },
+        {
+          "id": "gp5",
+          "digital": {
+            "direction": "bidirectional",
+            "drive": "tri-state"
+          }
+        },
+        {
+          "id": "gp6",
+          "digital": {
+            "direction": "bidirectional",
+            "drive": "tri-state"
+          }
+        },
+        {
+          "id": "gp7",
+          "digital": {
+            "direction": "bidirectional",
+            "drive": "tri-state"
+          }
+        },
+        {
+          "id": "vdd",
+          "aliases": [
+            "vcc"
+          ],
+          "role": "power"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "nominalSupply",
+          "type": "number",
+          "unit": "V",
+          "description": "Anma besleme gerilimi.",
+          "default": 5,
+          "min": 0,
+          "exclusiveMin": true
+        },
+        {
+          "name": "minSupply",
+          "type": "number",
+          "unit": "V",
+          "description": "Çalışma için en düşük besleme gerilimi.",
+          "default": 1.8,
+          "min": 0
+        },
+        {
+          "name": "supplyCurrent",
+          "type": "number",
+          "unit": "A",
+          "description": "Anma geriliminde çekilen besleme akımı.",
+          "default": 0.001,
+          "min": 0
+        },
+        {
+          "name": "vilRatio",
+          "type": "number",
+          "unit": "",
+          "description": "Giriş alçak eşiği / besleme gerilimi.",
+          "default": 0.2,
+          "min": 0,
+          "max": 1
+        },
+        {
+          "name": "vihRatio",
+          "type": "number",
+          "unit": "",
+          "description": "Giriş yüksek eşiği / besleme gerilimi.",
+          "default": 0.8,
+          "min": 0,
+          "max": 1
+        },
+        {
+          "name": "outputResistance",
+          "type": "number",
+          "unit": "Ω",
+          "description": "Çıkış sürücü direnci.",
+          "default": 40,
+          "min": 0,
+          "exclusiveMin": true
+        },
+        {
+          "name": "transitionTime",
+          "type": "number",
+          "unit": "s",
+          "description": "Çıkış yükselme/düşme süresi.",
+          "default": 1e-8,
+          "min": 0,
+          "exclusiveMin": true
+        },
+        {
+          "name": "propagationDelay",
+          "type": "number",
+          "unit": "s",
+          "description": "Girişten çıkışa gecikme.",
+          "default": 5e-8,
+          "min": 0
+        },
+        {
+          "name": "pullUpResistance",
+          "type": "number",
+          "unit": "Ω",
+          "description": "Dahili çekme dirençlerinin değeri.",
+          "default": 100000,
+          "min": 0,
+          "exclusiveMin": true
+        }
+      ],
+      "limitations": [
+        "Giriş örneklemesi anlıktır; INT ve veri çıkışının süreleri veri sayfasındaki 0,6–1 µs yerine yayılım gecikmesiyle verilir."
+      ],
+      "validation": {
+        "reference": "Yön, çekme direnci, ters çevirme, çıkış ve kesme yazmaçları ile adres bacakları denendi.",
+        "tests": [
+          "tests/models/port-expanders.test.ts"
+        ]
+      }
+    },
+    {
+      "modelId": "mcp23017",
+      "aliases": [],
+      "displayName": {
+        "tr": "I²C 16 bit giriş/çıkış genişletici (MCP23017)",
+        "en": "I²C 16-bit I/O expander (MCP23017)"
+      },
+      "category": "digital-ic",
+      "domain": "mixed",
+      "capability": "validated-simplified",
+      "capabilityLabel": "Basitleştirilmiş ve doğrulanmış",
+      "fidelity": "behavioral",
+      "analyses": {
+        "dc": true,
+        "ac": true,
+        "transient": true,
+        "digital": true
+      },
+      "pins": [
+        {
+          "id": "gpb0",
+          "digital": {
+            "direction": "bidirectional",
+            "drive": "tri-state"
+          }
+        },
+        {
+          "id": "gpb1",
+          "digital": {
+            "direction": "bidirectional",
+            "drive": "tri-state"
+          }
+        },
+        {
+          "id": "gpb2",
+          "digital": {
+            "direction": "bidirectional",
+            "drive": "tri-state"
+          }
+        },
+        {
+          "id": "gpb3",
+          "digital": {
+            "direction": "bidirectional",
+            "drive": "tri-state"
+          }
+        },
+        {
+          "id": "gpb4",
+          "digital": {
+            "direction": "bidirectional",
+            "drive": "tri-state"
+          }
+        },
+        {
+          "id": "gpb5",
+          "digital": {
+            "direction": "bidirectional",
+            "drive": "tri-state"
+          }
+        },
+        {
+          "id": "gpb6",
+          "digital": {
+            "direction": "bidirectional",
+            "drive": "tri-state"
+          }
+        },
+        {
+          "id": "gpb7",
+          "digital": {
+            "direction": "bidirectional",
+            "drive": "tri-state"
+          }
+        },
+        {
+          "id": "vdd",
+          "aliases": [
+            "vcc"
+          ],
+          "role": "power"
+        },
+        {
+          "id": "vss",
+          "aliases": [
+            "gnd"
+          ],
+          "role": "ground"
+        },
+        {
+          "id": "scl",
+          "digital": {
+            "direction": "bidirectional",
+            "drive": "open-drain"
+          }
+        },
+        {
+          "id": "sda",
+          "digital": {
+            "direction": "bidirectional",
+            "drive": "open-drain"
+          }
+        },
+        {
+          "id": "a0",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "a1",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "a2",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "reset",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "intb",
+          "optional": true,
+          "digital": {
+            "direction": "output",
+            "drive": "tri-state"
+          }
+        },
+        {
+          "id": "inta",
+          "optional": true,
+          "digital": {
+            "direction": "output",
+            "drive": "tri-state"
+          }
+        },
+        {
+          "id": "gpa0",
+          "digital": {
+            "direction": "bidirectional",
+            "drive": "tri-state"
+          }
+        },
+        {
+          "id": "gpa1",
+          "digital": {
+            "direction": "bidirectional",
+            "drive": "tri-state"
+          }
+        },
+        {
+          "id": "gpa2",
+          "digital": {
+            "direction": "bidirectional",
+            "drive": "tri-state"
+          }
+        },
+        {
+          "id": "gpa3",
+          "digital": {
+            "direction": "bidirectional",
+            "drive": "tri-state"
+          }
+        },
+        {
+          "id": "gpa4",
+          "digital": {
+            "direction": "bidirectional",
+            "drive": "tri-state"
+          }
+        },
+        {
+          "id": "gpa5",
+          "digital": {
+            "direction": "bidirectional",
+            "drive": "tri-state"
+          }
+        },
+        {
+          "id": "gpa6",
+          "digital": {
+            "direction": "bidirectional",
+            "drive": "tri-state"
+          }
+        },
+        {
+          "id": "gpa7",
+          "digital": {
+            "direction": "bidirectional",
+            "drive": "tri-state"
+          }
+        }
+      ],
+      "parameters": [
+        {
+          "name": "nominalSupply",
+          "type": "number",
+          "unit": "V",
+          "description": "Anma besleme gerilimi.",
+          "default": 5,
+          "min": 0,
+          "exclusiveMin": true
+        },
+        {
+          "name": "minSupply",
+          "type": "number",
+          "unit": "V",
+          "description": "Çalışma için en düşük besleme gerilimi.",
+          "default": 1.8,
+          "min": 0
+        },
+        {
+          "name": "supplyCurrent",
+          "type": "number",
+          "unit": "A",
+          "description": "Anma geriliminde çekilen besleme akımı.",
+          "default": 0.001,
+          "min": 0
+        },
+        {
+          "name": "vilRatio",
+          "type": "number",
+          "unit": "",
+          "description": "Giriş alçak eşiği / besleme gerilimi.",
+          "default": 0.2,
+          "min": 0,
+          "max": 1
+        },
+        {
+          "name": "vihRatio",
+          "type": "number",
+          "unit": "",
+          "description": "Giriş yüksek eşiği / besleme gerilimi.",
+          "default": 0.8,
+          "min": 0,
+          "max": 1
+        },
+        {
+          "name": "outputResistance",
+          "type": "number",
+          "unit": "Ω",
+          "description": "Çıkış sürücü direnci.",
+          "default": 40,
+          "min": 0,
+          "exclusiveMin": true
+        },
+        {
+          "name": "transitionTime",
+          "type": "number",
+          "unit": "s",
+          "description": "Çıkış yükselme/düşme süresi.",
+          "default": 1e-8,
+          "min": 0,
+          "exclusiveMin": true
+        },
+        {
+          "name": "propagationDelay",
+          "type": "number",
+          "unit": "s",
+          "description": "Girişten çıkışa gecikme.",
+          "default": 5e-8,
+          "min": 0
+        },
+        {
+          "name": "pullUpResistance",
+          "type": "number",
+          "unit": "Ω",
+          "description": "Dahili çekme dirençlerinin değeri.",
+          "default": 100000,
+          "min": 0,
+          "exclusiveMin": true
+        }
+      ],
+      "limitations": [
+        "Giriş örneklemesi anlıktır; INT ve veri çıkışının süreleri veri sayfasındaki 0,6–1 µs yerine yayılım gecikmesiyle verilir."
+      ],
+      "validation": {
+        "reference": "Yön, çekme direnci, ters çevirme, çıkış ve kesme yazmaçları ile adres bacakları denendi.",
+        "tests": [
+          "tests/models/port-expanders.test.ts"
+        ]
+      }
+    },
+    {
+      "modelId": "mcp23s17",
+      "aliases": [],
+      "displayName": {
+        "tr": "SPI 16 bit giriş/çıkış genişletici (MCP23S17)",
+        "en": "SPI 16-bit I/O expander (MCP23S17)"
+      },
+      "category": "digital-ic",
+      "domain": "mixed",
+      "capability": "validated-simplified",
+      "capabilityLabel": "Basitleştirilmiş ve doğrulanmış",
+      "fidelity": "behavioral",
+      "analyses": {
+        "dc": true,
+        "ac": true,
+        "transient": true,
+        "digital": true
+      },
+      "pins": [
+        {
+          "id": "gpb0",
+          "digital": {
+            "direction": "bidirectional",
+            "drive": "tri-state"
+          }
+        },
+        {
+          "id": "gpb1",
+          "digital": {
+            "direction": "bidirectional",
+            "drive": "tri-state"
+          }
+        },
+        {
+          "id": "gpb2",
+          "digital": {
+            "direction": "bidirectional",
+            "drive": "tri-state"
+          }
+        },
+        {
+          "id": "gpb3",
+          "digital": {
+            "direction": "bidirectional",
+            "drive": "tri-state"
+          }
+        },
+        {
+          "id": "gpb4",
+          "digital": {
+            "direction": "bidirectional",
+            "drive": "tri-state"
+          }
+        },
+        {
+          "id": "gpb5",
+          "digital": {
+            "direction": "bidirectional",
+            "drive": "tri-state"
+          }
+        },
+        {
+          "id": "gpb6",
+          "digital": {
+            "direction": "bidirectional",
+            "drive": "tri-state"
+          }
+        },
+        {
+          "id": "gpb7",
+          "digital": {
+            "direction": "bidirectional",
+            "drive": "tri-state"
+          }
+        },
+        {
+          "id": "vdd",
+          "aliases": [
+            "vcc"
+          ],
+          "role": "power"
+        },
+        {
+          "id": "vss",
+          "aliases": [
+            "gnd"
+          ],
+          "role": "ground"
+        },
+        {
+          "id": "cs",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "sck",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "si",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "so",
+          "optional": true,
+          "digital": {
+            "direction": "output",
+            "drive": "tri-state"
+          }
+        },
+        {
+          "id": "a0",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "a1",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "a2",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "reset",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "intb",
+          "optional": true,
+          "digital": {
+            "direction": "output",
+            "drive": "tri-state"
+          }
+        },
+        {
+          "id": "inta",
+          "optional": true,
+          "digital": {
+            "direction": "output",
+            "drive": "tri-state"
+          }
+        },
+        {
+          "id": "gpa0",
+          "digital": {
+            "direction": "bidirectional",
+            "drive": "tri-state"
+          }
+        },
+        {
+          "id": "gpa1",
+          "digital": {
+            "direction": "bidirectional",
+            "drive": "tri-state"
+          }
+        },
+        {
+          "id": "gpa2",
+          "digital": {
+            "direction": "bidirectional",
+            "drive": "tri-state"
+          }
+        },
+        {
+          "id": "gpa3",
+          "digital": {
+            "direction": "bidirectional",
+            "drive": "tri-state"
+          }
+        },
+        {
+          "id": "gpa4",
+          "digital": {
+            "direction": "bidirectional",
+            "drive": "tri-state"
+          }
+        },
+        {
+          "id": "gpa5",
+          "digital": {
+            "direction": "bidirectional",
+            "drive": "tri-state"
+          }
+        },
+        {
+          "id": "gpa6",
+          "digital": {
+            "direction": "bidirectional",
+            "drive": "tri-state"
+          }
+        },
+        {
+          "id": "gpa7",
+          "digital": {
+            "direction": "bidirectional",
+            "drive": "tri-state"
+          }
+        }
+      ],
+      "parameters": [
+        {
+          "name": "nominalSupply",
+          "type": "number",
+          "unit": "V",
+          "description": "Anma besleme gerilimi.",
+          "default": 5,
+          "min": 0,
+          "exclusiveMin": true
+        },
+        {
+          "name": "minSupply",
+          "type": "number",
+          "unit": "V",
+          "description": "Çalışma için en düşük besleme gerilimi.",
+          "default": 1.8,
+          "min": 0
+        },
+        {
+          "name": "supplyCurrent",
+          "type": "number",
+          "unit": "A",
+          "description": "Anma geriliminde çekilen besleme akımı.",
+          "default": 0.001,
+          "min": 0
+        },
+        {
+          "name": "vilRatio",
+          "type": "number",
+          "unit": "",
+          "description": "Giriş alçak eşiği / besleme gerilimi.",
+          "default": 0.2,
+          "min": 0,
+          "max": 1
+        },
+        {
+          "name": "vihRatio",
+          "type": "number",
+          "unit": "",
+          "description": "Giriş yüksek eşiği / besleme gerilimi.",
+          "default": 0.8,
+          "min": 0,
+          "max": 1
+        },
+        {
+          "name": "outputResistance",
+          "type": "number",
+          "unit": "Ω",
+          "description": "Çıkış sürücü direnci.",
+          "default": 40,
+          "min": 0,
+          "exclusiveMin": true
+        },
+        {
+          "name": "transitionTime",
+          "type": "number",
+          "unit": "s",
+          "description": "Çıkış yükselme/düşme süresi.",
+          "default": 1e-8,
+          "min": 0,
+          "exclusiveMin": true
+        },
+        {
+          "name": "propagationDelay",
+          "type": "number",
+          "unit": "s",
+          "description": "Girişten çıkışa gecikme.",
+          "default": 5e-8,
+          "min": 0
+        },
+        {
+          "name": "pullUpResistance",
+          "type": "number",
+          "unit": "Ω",
+          "description": "Dahili çekme dirençlerinin değeri.",
+          "default": 100000,
+          "min": 0,
+          "exclusiveMin": true
+        }
+      ],
+      "limitations": [
+        "Giriş örneklemesi anlıktır; INT ve veri çıkışının süreleri veri sayfasındaki 0,6–1 µs yerine yayılım gecikmesiyle verilir."
+      ],
+      "validation": {
+        "reference": "Yön, çekme direnci, ters çevirme, çıkış ve kesme yazmaçları ile adres bacakları denendi.",
+        "tests": [
+          "tests/models/port-expanders.test.ts"
+        ]
+      }
+    },
+    {
+      "modelId": "pca9685",
+      "aliases": [],
+      "displayName": {
+        "tr": "16 kanallı I²C PWM sürücü (PCA9685)",
+        "en": "16-channel I²C PWM driver (PCA9685)"
+      },
+      "category": "digital-ic",
+      "domain": "mixed",
+      "capability": "validated-simplified",
+      "capabilityLabel": "Basitleştirilmiş ve doğrulanmış",
+      "fidelity": "behavioral",
+      "analyses": {
+        "dc": true,
+        "ac": true,
+        "transient": true,
+        "digital": true
+      },
+      "pins": [
+        {
+          "id": "a0",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "a1",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "a2",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "a3",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "a4",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "led0",
+          "optional": true,
+          "digital": {
+            "direction": "output",
+            "drive": "tri-state"
+          }
+        },
+        {
+          "id": "led1",
+          "optional": true,
+          "digital": {
+            "direction": "output",
+            "drive": "tri-state"
+          }
+        },
+        {
+          "id": "led2",
+          "optional": true,
+          "digital": {
+            "direction": "output",
+            "drive": "tri-state"
+          }
+        },
+        {
+          "id": "led3",
+          "optional": true,
+          "digital": {
+            "direction": "output",
+            "drive": "tri-state"
+          }
+        },
+        {
+          "id": "led4",
+          "optional": true,
+          "digital": {
+            "direction": "output",
+            "drive": "tri-state"
+          }
+        },
+        {
+          "id": "led5",
+          "optional": true,
+          "digital": {
+            "direction": "output",
+            "drive": "tri-state"
+          }
+        },
+        {
+          "id": "led6",
+          "optional": true,
+          "digital": {
+            "direction": "output",
+            "drive": "tri-state"
+          }
+        },
+        {
+          "id": "led7",
+          "optional": true,
+          "digital": {
+            "direction": "output",
+            "drive": "tri-state"
+          }
+        },
+        {
+          "id": "led8",
+          "optional": true,
+          "digital": {
+            "direction": "output",
+            "drive": "tri-state"
+          }
+        },
+        {
+          "id": "led9",
+          "optional": true,
+          "digital": {
+            "direction": "output",
+            "drive": "tri-state"
+          }
+        },
+        {
+          "id": "led10",
+          "optional": true,
+          "digital": {
+            "direction": "output",
+            "drive": "tri-state"
+          }
+        },
+        {
+          "id": "led11",
+          "optional": true,
+          "digital": {
+            "direction": "output",
+            "drive": "tri-state"
+          }
+        },
+        {
+          "id": "led12",
+          "optional": true,
+          "digital": {
+            "direction": "output",
+            "drive": "tri-state"
+          }
+        },
+        {
+          "id": "led13",
+          "optional": true,
+          "digital": {
+            "direction": "output",
+            "drive": "tri-state"
+          }
+        },
+        {
+          "id": "led14",
+          "optional": true,
+          "digital": {
+            "direction": "output",
+            "drive": "tri-state"
+          }
+        },
+        {
+          "id": "led15",
+          "optional": true,
+          "digital": {
+            "direction": "output",
+            "drive": "tri-state"
+          }
+        },
+        {
+          "id": "vss",
+          "aliases": [
+            "gnd"
+          ],
+          "role": "ground"
+        },
+        {
+          "id": "oe",
+          "aliases": [
+            "noe"
+          ],
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "a5",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "extclk",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "scl",
+          "digital": {
+            "direction": "bidirectional",
+            "drive": "open-drain"
+          }
+        },
+        {
+          "id": "sda",
+          "digital": {
+            "direction": "bidirectional",
+            "drive": "open-drain"
+          }
+        },
+        {
+          "id": "vdd",
+          "aliases": [
+            "vcc"
+          ],
+          "role": "power"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "nominalSupply",
+          "type": "number",
+          "unit": "V",
+          "description": "Anma besleme gerilimi.",
+          "default": 5,
+          "min": 0,
+          "exclusiveMin": true
+        },
+        {
+          "name": "minSupply",
+          "type": "number",
+          "unit": "V",
+          "description": "Çalışma için en düşük besleme gerilimi.",
+          "default": 2.3,
+          "min": 0
+        },
+        {
+          "name": "supplyCurrent",
+          "type": "number",
+          "unit": "A",
+          "description": "Anma geriliminde çekilen besleme akımı.",
+          "default": 0.006,
+          "min": 0
+        },
+        {
+          "name": "vilRatio",
+          "type": "number",
+          "unit": "",
+          "description": "Giriş alçak eşiği / besleme gerilimi.",
+          "default": 0.3,
+          "min": 0,
+          "max": 1
+        },
+        {
+          "name": "vihRatio",
+          "type": "number",
+          "unit": "",
+          "description": "Giriş yüksek eşiği / besleme gerilimi.",
+          "default": 0.7,
+          "min": 0,
+          "max": 1
+        },
+        {
+          "name": "outputResistance",
+          "type": "number",
+          "unit": "Ω",
+          "description": "Çıkış sürücü direnci.",
+          "default": 25,
+          "min": 0,
+          "exclusiveMin": true
+        },
+        {
+          "name": "transitionTime",
+          "type": "number",
+          "unit": "s",
+          "description": "Çıkış yükselme/düşme süresi.",
+          "default": 1e-8,
+          "min": 0,
+          "exclusiveMin": true
+        },
+        {
+          "name": "propagationDelay",
+          "type": "number",
+          "unit": "s",
+          "description": "Girişten çıkışa gecikme.",
+          "default": 5e-8,
+          "min": 0
+        },
+        {
+          "name": "pullUpResistance",
+          "type": "number",
+          "unit": "Ω",
+          "description": "Dahili çekme dirençlerinin değeri.",
+          "default": 35000,
+          "min": 0,
+          "exclusiveMin": true
+        }
+      ],
+      "limitations": [
+        "Yeni görev oranı bir sonraki PWM çevriminin başında uygulanır; kapatma ve sürekli açık bitleri hemen etkilidir.",
+        "Yazılım sıfırlaması (genel çağrı adresi 0x00, 0x06) ve harici saat girişi (EXTCLK) desteklenmez."
+      ],
+      "validation": {
+        "reference": "Ön bölücü frekansı, kanal görev oranları, tümünü ayarlama, sürekli açık/kapalı bitleri, OE ve açık kollektör kipi denendi.",
+        "tests": [
+          "tests/models/port-expanders.test.ts"
+        ]
+      }
+    },
+    {
+      "modelId": "pca9685-module",
+      "aliases": [
+        "pca9685-servo-driver-board"
+      ],
+      "displayName": {
+        "tr": "16 kanallı servo sürücü kartı (PCA9685)",
+        "en": "16-channel servo driver board (PCA9685)"
+      },
+      "category": "module",
+      "domain": "mixed",
+      "capability": "validated-simplified",
+      "capabilityLabel": "Basitleştirilmiş ve doğrulanmış",
+      "fidelity": "behavioral",
+      "analyses": {
+        "dc": true,
+        "ac": true,
+        "transient": true,
+        "digital": true
+      },
+      "pins": [
+        {
+          "id": "gnd",
+          "role": "ground"
+        },
+        {
+          "id": "oe",
+          "aliases": [
+            "noe"
+          ],
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "scl",
+          "digital": {
+            "direction": "bidirectional",
+            "drive": "open-drain"
+          }
+        },
+        {
+          "id": "sda",
+          "digital": {
+            "direction": "bidirectional",
+            "drive": "open-drain"
+          }
+        },
+        {
+          "id": "vcc",
+          "role": "power"
+        },
+        {
+          "id": "vp",
+          "aliases": [
+            "v"
+          ],
+          "optional": true
+        },
+        {
+          "id": "pwm0",
+          "optional": true,
+          "digital": {
+            "direction": "output",
+            "drive": "tri-state"
+          }
+        },
+        {
+          "id": "pwm1",
+          "optional": true,
+          "digital": {
+            "direction": "output",
+            "drive": "tri-state"
+          }
+        },
+        {
+          "id": "pwm2",
+          "optional": true,
+          "digital": {
+            "direction": "output",
+            "drive": "tri-state"
+          }
+        },
+        {
+          "id": "pwm3",
+          "optional": true,
+          "digital": {
+            "direction": "output",
+            "drive": "tri-state"
+          }
+        },
+        {
+          "id": "pwm4",
+          "optional": true,
+          "digital": {
+            "direction": "output",
+            "drive": "tri-state"
+          }
+        },
+        {
+          "id": "pwm5",
+          "optional": true,
+          "digital": {
+            "direction": "output",
+            "drive": "tri-state"
+          }
+        },
+        {
+          "id": "pwm6",
+          "optional": true,
+          "digital": {
+            "direction": "output",
+            "drive": "tri-state"
+          }
+        },
+        {
+          "id": "pwm7",
+          "optional": true,
+          "digital": {
+            "direction": "output",
+            "drive": "tri-state"
+          }
+        },
+        {
+          "id": "pwm8",
+          "optional": true,
+          "digital": {
+            "direction": "output",
+            "drive": "tri-state"
+          }
+        },
+        {
+          "id": "pwm9",
+          "optional": true,
+          "digital": {
+            "direction": "output",
+            "drive": "tri-state"
+          }
+        },
+        {
+          "id": "pwm10",
+          "optional": true,
+          "digital": {
+            "direction": "output",
+            "drive": "tri-state"
+          }
+        },
+        {
+          "id": "pwm11",
+          "optional": true,
+          "digital": {
+            "direction": "output",
+            "drive": "tri-state"
+          }
+        },
+        {
+          "id": "pwm12",
+          "optional": true,
+          "digital": {
+            "direction": "output",
+            "drive": "tri-state"
+          }
+        },
+        {
+          "id": "pwm13",
+          "optional": true,
+          "digital": {
+            "direction": "output",
+            "drive": "tri-state"
+          }
+        },
+        {
+          "id": "pwm14",
+          "optional": true,
+          "digital": {
+            "direction": "output",
+            "drive": "tri-state"
+          }
+        },
+        {
+          "id": "pwm15",
+          "optional": true,
+          "digital": {
+            "direction": "output",
+            "drive": "tri-state"
+          }
+        }
+      ],
+      "parameters": [
+        {
+          "name": "addressJumpers",
+          "type": "number",
+          "unit": "",
+          "description": "Lehim köprüleriyle verilen adres eki (0–63); adres 0x40 + bu değerdir.",
+          "default": 0,
+          "min": 0,
+          "max": 63
+        },
+        {
+          "name": "nominalSupply",
+          "type": "number",
+          "unit": "V",
+          "description": "Anma besleme gerilimi.",
+          "default": 5,
+          "min": 0,
+          "exclusiveMin": true
+        },
+        {
+          "name": "minSupply",
+          "type": "number",
+          "unit": "V",
+          "description": "Çalışma için en düşük besleme gerilimi.",
+          "default": 2.3,
+          "min": 0
+        },
+        {
+          "name": "supplyCurrent",
+          "type": "number",
+          "unit": "A",
+          "description": "Anma geriliminde çekilen besleme akımı.",
+          "default": 0.01,
+          "min": 0
+        },
+        {
+          "name": "vilRatio",
+          "type": "number",
+          "unit": "",
+          "description": "Giriş alçak eşiği / besleme gerilimi.",
+          "default": 0.3,
+          "min": 0,
+          "max": 1
+        },
+        {
+          "name": "vihRatio",
+          "type": "number",
+          "unit": "",
+          "description": "Giriş yüksek eşiği / besleme gerilimi.",
+          "default": 0.7,
+          "min": 0,
+          "max": 1
+        },
+        {
+          "name": "outputResistance",
+          "type": "number",
+          "unit": "Ω",
+          "description": "Çıkış sürücü direnci.",
+          "default": 245,
+          "min": 0,
+          "exclusiveMin": true
+        },
+        {
+          "name": "transitionTime",
+          "type": "number",
+          "unit": "s",
+          "description": "Çıkış yükselme/düşme süresi.",
+          "default": 1e-8,
+          "min": 0,
+          "exclusiveMin": true
+        },
+        {
+          "name": "propagationDelay",
+          "type": "number",
+          "unit": "s",
+          "description": "Girişten çıkışa gecikme.",
+          "default": 5e-8,
+          "min": 0
+        },
+        {
+          "name": "pullUpResistance",
+          "type": "number",
+          "unit": "Ω",
+          "description": "Dahili çekme dirençlerinin değeri.",
+          "default": 10000,
+          "min": 0,
+          "exclusiveMin": true
+        }
+      ],
+      "limitations": [
+        "Yeni görev oranı bir sonraki PWM çevriminin başında uygulanır; kapatma ve sürekli açık bitleri hemen etkilidir.",
+        "Yazılım sıfırlaması (genel çağrı adresi 0x00, 0x06) ve harici saat girişi (EXTCLK) desteklenmez.",
+        "Çıkışlardaki 220 Ω dirençler modele katılıdır; V+ klemensinin ters bağlanma koruması modellenmez."
+      ],
+      "validation": {
+        "reference": "Servo darbe genişliği ve adres köprüsü denendi.",
+        "tests": [
+          "tests/models/port-expanders.test.ts"
+        ]
+      }
+    },
+    {
       "modelId": "arduino-uno",
       "aliases": [
         "arduino-uno-r3",
@@ -81229,32 +87368,6 @@
       "displayName": {
         "tr": "Gerçek zaman saati",
         "en": "Real-time clock"
-      },
-      "category": "digital-ic",
-      "domain": "none",
-      "capability": "not-implemented",
-      "capabilityLabel": "Uygulanmadı",
-      "fidelity": "none",
-      "analyses": {
-        "dc": false,
-        "ac": false,
-        "transient": false,
-        "digital": false
-      },
-      "pins": [],
-      "parameters": [],
-      "limitations": [
-        "Uygulanmadı: I²C protokol modeli uygulanmadı. Bileşen simülasyonda açık devre sayılır ve tanılama ile bildirilir."
-      ]
-    },
-    {
-      "modelId": "eeprom-24c02",
-      "aliases": [
-        "at24c02"
-      ],
-      "displayName": {
-        "tr": "I²C EEPROM",
-        "en": "I²C EEPROM"
       },
       "category": "digital-ic",
       "domain": "none",

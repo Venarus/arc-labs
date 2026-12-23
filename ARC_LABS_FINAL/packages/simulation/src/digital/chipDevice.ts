@@ -141,7 +141,13 @@ export type ChipProgram = (io: ChipIo) => ChipBehavior;
 
 interface InputSlot {
   signal: number;
+  /** Ağı olmayan bacağın okunan düzeyi: sürülüyorsa sürülen, bırakılmışsa çekilen düzey. */
   constant: LogicValue;
+  /** Dahili çekmenin düzeyi (çekme yoksa X). */
+  idle: LogicValue;
+  /** Yonganın bağlanmamış bacağa verdiği düzey; Z bırakılmış demektir. */
+  driven: LogicValue;
+  openDrain: boolean;
   current: LogicValue;
   previous: LogicValue;
 }
@@ -266,7 +272,7 @@ export class ChipDevice implements DigitalDevice, ChipIo {
     // Dahili çekmesi olmayan salt giriş boş bırakılmışsa bağlam bunu tanılama olarak bildirir.
     const signal = connected || (pin.kind === 'input' && pin.pull === undefined) ? ctx.input(pin.id) : -1;
     if (signal >= 0) sensitive.add(signal);
-    const slot: InputSlot = { signal, constant: idle, current: X, previous: X };
+    const slot: InputSlot = { signal, constant: idle, idle, driven: Z, openDrain: pin.kind === 'open-drain-io', current: X, previous: X };
     this.slots.set(pin.id, slot);
     this.slotList.push(slot);
   }
@@ -376,24 +382,35 @@ export class ChipDevice implements DigitalDevice, ChipIo {
     return this.edges && slot.previous === H && slot.current === L;
   }
 
-  private level(output: OutputSlot, value: LogicValue | boolean): LogicValue {
+  private level(output: { openDrain: boolean }, value: LogicValue | boolean): LogicValue {
     const level: LogicValue = value === true ? H : value === false ? L : value;
     return output.openDrain && level === H ? Z : level;
+  }
+
+  /** Bağlanmamış bacağın düzeyi gecikmesiz güncellenir; yonga geri okuduğunda kendi çıkışını görür. */
+  private setLoose(name: string, value: LogicValue | boolean): void {
+    const slot = this.slots.get(name);
+    if (slot === undefined || slot.signal >= 0) return;
+    slot.driven = this.level(slot, value);
+    slot.constant = slot.driven === Z ? slot.idle : slot.driven;
   }
 
   set(name: string, value: LogicValue | boolean): void {
     const output = this.drivers.get(name);
     if (output !== undefined) this.kernel.schedule(output.driver, this.level(output, value), this.delayPs);
+    else this.setLoose(name, value);
   }
 
   setAfter(name: string, value: LogicValue | boolean, seconds: number): void {
     const output = this.drivers.get(name);
     if (output !== undefined) this.kernel.schedule(output.driver, this.level(output, value), secondsToPs(seconds));
+    else this.setLoose(name, value);
   }
 
   setAt(name: string, value: LogicValue | boolean, timePs: number): void {
     const output = this.drivers.get(name);
     if (output !== undefined) this.kernel.scheduleAt(output.driver, this.level(output, value), timePs);
+    else this.setLoose(name, value);
   }
 
   setNum(names: readonly string[], value: number): void {
@@ -444,7 +461,9 @@ export class ChipDevice implements DigitalDevice, ChipIo {
       else this.kernel.scheduleAt(driver, level, timePs);
     }
     const slot = this.slots.get(pin);
-    if (slot !== undefined && slot.signal < 0) slot.constant = level === Z ? X : level;
+    if (slot === undefined || slot.signal >= 0) return;
+    slot.idle = level === Z ? X : level;
+    if (slot.driven === Z) slot.constant = slot.idle;
   }
 
   report(code: DiagnosticCode, params: Record<string, string | number> = {}): void {

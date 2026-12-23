@@ -15,6 +15,8 @@ import { EXTENDED_MODELS } from './library/extended.ts';
 import { FAMILY_MODELS } from './library/families.ts';
 import { GATE_DRIVER_MODELS } from './library/gateDrivers.ts';
 import { LOGIC_FAMILY_MODELS } from './library/logic-family.ts';
+import { MEMORY_MODELS } from './library/memories.ts';
+import { PORT_EXPANDER_MODELS } from './library/portExpanders.ts';
 import { MODULE_MODELS } from './library/modules.ts';
 import { MOTOR_DRIVER_MODELS } from './library/motorDrivers.ts';
 import { OPTO_MODELS } from './library/opto.ts';
@@ -55,6 +57,8 @@ export function builtinModels(): ComponentSimulationModel[] {
     ...CHARGER_MODELS,
     ...DIGITAL_MODELS,
     ...LOGIC_FAMILY_MODELS,
+    ...MEMORY_MODELS,
+    ...PORT_EXPANDER_MODELS,
     ...MICROCONTROLLER_MODELS,
     ...BOARD_MODELS,
     ...PLACEHOLDER_MODELS,

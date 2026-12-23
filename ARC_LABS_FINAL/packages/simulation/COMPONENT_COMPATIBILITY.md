@@ -16,11 +16,11 @@ kayıtlardır; elle yazılmış iddia içermez.
 
 ## Özet
 
-- Kayıtlı model: **420**
+- Kayıtlı model: **443**
 - Tam uygulanmış ve doğrulanmış: **23**
-- Basitleştirilmiş ve doğrulanmış: **393**
+- Basitleştirilmiş ve doğrulanmış: **417**
 - Deneysel: **0**
-- Uygulanmadı (yalnızca kayıt arayüzü): **4**
+- Uygulanmadı (yalnızca kayıt arayüzü): **3**
 
 PC 3 bileşen kütüphanesindeki 100 bileşen türünün TAMAMI simülasyona hazır DEĞİLDİR. Bir bileşen tanımı, `simulation.modelId`
 alanıyla (veya tanım kimliği / takma adıyla) aşağıdaki modellerden birine eşlenirse simüle edilir; aksi halde açıkça bildirilir.
@@ -520,6 +520,30 @@ Simülasyon, fiziksel bir devrenin güvenliğini garanti etmez.
 | `74x245` | 74x245 sekizli çift yönlü veri yolu alıcı-vericisi | digital | Basitleştirilmiş ve doğrulanmış | davranışsal | — | — | — | ✓ | `tests/digital/logic-family.test.ts` |
 | `cd4049` | CD4049 altılı evirici tampon / seviye dönüştürücü | digital | Basitleştirilmiş ve doğrulanmış | davranışsal | — | — | — | ✓ | `tests/digital/logic-family.test.ts` |
 | `cd4050` | CD4050 altılı tampon / seviye dönüştürücü | digital | Basitleştirilmiş ve doğrulanmış | davranışsal | — | — | — | ✓ | `tests/digital/logic-family.test.ts` |
+| `eeprom-24c02` | I²C EEPROM (AT24C02C, 256 bayt) | mixed | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | ✓ | `tests/models/memories.test.ts` |
+| `eeprom-24c32` | I²C EEPROM (AT24C32, 4096 bayt) | mixed | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | ✓ | `tests/models/memories.test.ts` |
+| `eeprom-24lc256` | I²C EEPROM (24LC256, 32768 bayt) | mixed | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | ✓ | `tests/models/memories.test.ts` |
+| `eeprom-25lc256` | SPI EEPROM (25LC256, 32 KB) | mixed | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | ✓ | `tests/models/memories.test.ts` |
+| `sram-23lc1024` | SPI SRAM (23LC1024, 128 KB) | mixed | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | ✓ | `tests/models/memories.test.ts` |
+| `flash-w25q16` | SPI flaş bellek (W25Q16JV, 2 MB) | mixed | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | ✓ | `tests/models/memories.test.ts` |
+| `flash-w25q64` | SPI flaş bellek (W25Q64JV, 8 MB) | mixed | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | ✓ | `tests/models/memories.test.ts` |
+| `eeprom-93lc46b` | Microwire EEPROM (93LC46B, 64 × 16 bit) | mixed | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | ✓ | `tests/models/memories.test.ts` |
+| `sram-6116` | SRAM (6116, 2 KB) | mixed | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | ✓ | `tests/models/memories.test.ts` |
+| `sram-6264` | SRAM (6264, 8 KB) | mixed | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | ✓ | `tests/models/memories.test.ts` |
+| `sram-62256` | SRAM (62256, 32 KB) | mixed | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | ✓ | `tests/models/memories.test.ts` |
+| `eeprom-28c64` | Paralel EEPROM (AT28C64B, 8 KB) | mixed | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | ✓ | `tests/models/memories.test.ts` |
+| `eeprom-28c256` | Paralel EEPROM (AT28C256, 32 KB) | mixed | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | ✓ | `tests/models/memories.test.ts` |
+| `eprom-27c64` | EPROM (27C64, 8 KB) | mixed | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | ✓ | `tests/models/memories.test.ts` |
+| `eprom-27c256` | EPROM (27C256, 32 KB) | mixed | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | ✓ | `tests/models/memories.test.ts` |
+| `eprom-27c512` | EPROM (27C512, 64 KB) | mixed | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | ✓ | `tests/models/memories.test.ts` |
+| `pcf8574` | I²C 8 bit giriş/çıkış genişletici (PCF8574) | mixed | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | ✓ | `tests/models/port-expanders.test.ts` |
+| `pcf8574a` | I²C 8 bit giriş/çıkış genişletici (PCF8574A) | mixed | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | ✓ | `tests/models/port-expanders.test.ts` |
+| `pcf8575` | I²C 16 bit giriş/çıkış genişletici (PCF8575) | mixed | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | ✓ | `tests/models/port-expanders.test.ts` |
+| `mcp23008` | I²C 8 bit giriş/çıkış genişletici (MCP23008) | mixed | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | ✓ | `tests/models/port-expanders.test.ts` |
+| `mcp23017` | I²C 16 bit giriş/çıkış genişletici (MCP23017) | mixed | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | ✓ | `tests/models/port-expanders.test.ts` |
+| `mcp23s17` | SPI 16 bit giriş/çıkış genişletici (MCP23S17) | mixed | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | ✓ | `tests/models/port-expanders.test.ts` |
+| `pca9685` | 16 kanallı I²C PWM sürücü (PCA9685) | mixed | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | ✓ | `tests/models/port-expanders.test.ts` |
+| `pca9685-module` | 16 kanallı servo sürücü kartı (PCA9685) | mixed | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | ✓ | `tests/models/port-expanders.test.ts` |
 | `arduino-uno` | Arduino Uno R3 | microcontroller | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | ✓ | `tests/mcu/mcu.test.ts`, `tests/sketch/boards.test.ts` |
 | `arduino-nano` | Arduino Nano (Classic) | microcontroller | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | ✓ | `tests/mcu/mcu.test.ts`, `tests/sketch/boards.test.ts` |
 | `arduino-pro-mini` | Arduino Pro Mini (5 V, 16 MHz) | mixed | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | ✓ | `tests/sketch/boards.test.ts` |
@@ -568,7 +592,6 @@ Simülasyon, fiziksel bir devrenin güvenliğini garanti etmez.
 | `oled-ssd1306` | OLED ekran (SSD1306) | none | Uygulanmadı | — | — | — | — | — | — |
 | `neopixel` | Adreslenebilir LED (WS2812) | none | Uygulanmadı | — | — | — | — | — | — |
 | `rtc-ds3231` | Gerçek zaman saati | none | Uygulanmadı | — | — | — | — | — | — |
-| `eeprom-24c02` | I²C EEPROM | none | Uygulanmadı | — | — | — | — | — | — |
 
 ## Model sınırlamaları
 
@@ -4082,6 +4105,212 @@ Doğrulama: CD4050 doğruluk tablosu: altı bağımsız tampon (A → G ... F �
 - Karma sinyal analizinde girişler ideal eşik algılayıcı (giriş akımı ve kapasitesi yok), çıkışlar besleme raylarından beslenen dirençli sürücüdür; kısa devre akımı sınırı ve koruma diyotları modellenmez.
 - Saf sayısal analizde besleme bacakları denetlenmez (bileşen beslenmiş kabul edilir).
 - Girişlerin besleme geriliminin üstüne çıkabilmesi (seviye düşürme) modellenmez: eşikler besleme gerilimine göredir.
+
+### `eeprom-24c02` — I²C EEPROM (AT24C02C, 256 bayt)
+
+Takma adlar: `at24c02`, `at24c02c`, `24lc02b`
+
+Doğrulama: Bayt ve sayfa yazma, sayfa sonunda başa sarma, yazma sırasında adresin onaylanmaması, WP ile koruma ve A0–A2 adresleri veri sayfasıyla karşılaştırıldı.
+
+- Yazma ömrü ve veri saklama süresi modellenmez; içerik simülasyon yeniden başlatıldığında başlangıç durumuna döner.
+- Hat hızı sınırı denetlenmez; besleme akımı sabittir.
+
+### `eeprom-24c32` — I²C EEPROM (AT24C32, 4096 bayt)
+
+Takma adlar: `at24c32`
+
+Doğrulama: Bayt ve sayfa yazma, sayfa sonunda başa sarma, yazma sırasında adresin onaylanmaması, WP ile koruma ve A0–A2 adresleri veri sayfasıyla karşılaştırıldı.
+
+- Yazma ömrü ve veri saklama süresi modellenmez; içerik simülasyon yeniden başlatıldığında başlangıç durumuna döner.
+- Hat hızı sınırı denetlenmez; besleme akımı sabittir.
+
+### `eeprom-24lc256` — I²C EEPROM (24LC256, 32768 bayt)
+
+Takma adlar: `24lc256`, `at24c256`
+
+Doğrulama: Bayt ve sayfa yazma, sayfa sonunda başa sarma, yazma sırasında adresin onaylanmaması, WP ile koruma ve A0–A2 adresleri veri sayfasıyla karşılaştırıldı.
+
+- Yazma ömrü ve veri saklama süresi modellenmez; içerik simülasyon yeniden başlatıldığında başlangıç durumuna döner.
+- Hat hızı sınırı denetlenmez; besleme akımı sabittir.
+
+### `eeprom-25lc256` — SPI EEPROM (25LC256, 32 KB)
+
+Takma adlar: `25lc256`, `25aa256`
+
+Doğrulama: WREN/WRITE/READ/RDSR/WRSR komutları, 64 baytlık sayfa sınırı, 5 ms yazma süresi, blok koruma bitleri, WP ve HOLD uçları denendi.
+
+- Yazma ömrü modellenmez; içerik simülasyon yeniden başlatıldığında başlangıç durumuna döner.
+- Saat hızı sınırı denetlenmez; besleme akımı sabittir.
+
+### `sram-23lc1024` — SPI SRAM (23LC1024, 128 KB)
+
+Takma adlar: `23lc1024`
+
+Doğrulama: Bayt, sayfa ve ardışık kiplerde yazma/okuma ile kip kaydı (RDMR/WRMR) denendi.
+
+- İkili (SDI) ve dörtlü (SQI) veri yolu kipleri uygulanmadı.
+- Açılıştaki içerik tanımsızdır; model yinelenebilir ama rastgele görünen değerlerle başlar.
+
+### `flash-w25q16` — SPI flaş bellek (W25Q16JV, 2 MB)
+
+Takma adlar: `w25q16jv`, `w25q16`
+
+Doğrulama: JEDEC kimliği, silmeden yazmanın yalnızca bitleri 0 yapması, 256 baytlık sayfa sınırı, 4/32/64 KB ve tüm yonga silme, meşgul bayrağı ve güç tasarrufu komutları denendi.
+
+- İkili ve dörtlü (dual/quad) okuma komutları, SFDP tablosu ve güvenlik kayıtları uygulanmadı.
+- Koruma bitlerinden yalnızca BP0–BP2 (üst bölge) değerlendirilir; TB, SEC ve tek tek blok kilitleri yok sayılır.
+- İçerik simülasyon yeniden başlatıldığında başlangıç durumuna döner.
+
+### `flash-w25q64` — SPI flaş bellek (W25Q64JV, 8 MB)
+
+Takma adlar: `w25q64jv`, `w25q64`
+
+Doğrulama: JEDEC kimliği, silmeden yazmanın yalnızca bitleri 0 yapması, 256 baytlık sayfa sınırı, 4/32/64 KB ve tüm yonga silme, meşgul bayrağı ve güç tasarrufu komutları denendi.
+
+- İkili ve dörtlü (dual/quad) okuma komutları, SFDP tablosu ve güvenlik kayıtları uygulanmadı.
+- Koruma bitlerinden yalnızca BP0–BP2 (üst bölge) değerlendirilir; TB, SEC ve tek tek blok kilitleri yok sayılır.
+- İçerik simülasyon yeniden başlatıldığında başlangıç durumuna döner.
+
+### `eeprom-93lc46b` — Microwire EEPROM (93LC46B, 64 × 16 bit)
+
+Takma adlar: `93lc46b`, `93c46`
+
+Doğrulama: EWEN/EWDS kilidi, WRITE, READ (öndeki sıfır biti ve ardışık okuma), ERASE, ERAL, WRAL komutları ve DO hazır bilgisi denendi.
+
+- Yazma ömrü modellenmez; içerik simülasyon yeniden başlatıldığında başlangıç durumuna döner.
+- Düzen 16 bittir (B türü); sözcüğün ilk baytı üst bayttır.
+
+### `sram-6116` — SRAM (6116, 2 KB)
+
+Takma adlar: `6116`
+
+Doğrulama: Adres boyunca yazılan değerlerin geri okunması, OE/WE/CE ile veri yolunun bırakılması ve erişim süresi denendi.
+
+- Açılıştaki içerik tanımsızdır; model yinelenebilir ama rastgele görünen değerlerle başlar.
+- Bütün okuma yolları için tek bir erişim süresi kullanılır.
+
+### `sram-6264` — SRAM (6264, 8 KB)
+
+Takma adlar: `6264`
+
+Doğrulama: Adres boyunca yazılan değerlerin geri okunması, OE/WE/CE ile veri yolunun bırakılması ve erişim süresi denendi.
+
+- Açılıştaki içerik tanımsızdır; model yinelenebilir ama rastgele görünen değerlerle başlar.
+- Bütün okuma yolları için tek bir erişim süresi kullanılır.
+
+### `sram-62256` — SRAM (62256, 32 KB)
+
+Takma adlar: `62256`
+
+Doğrulama: Adres boyunca yazılan değerlerin geri okunması, OE/WE/CE ile veri yolunun bırakılması ve erişim süresi denendi.
+
+- Açılıştaki içerik tanımsızdır; model yinelenebilir ama rastgele görünen değerlerle başlar.
+- Bütün okuma yolları için tek bir erişim süresi kullanılır.
+
+### `eeprom-28c64` — Paralel EEPROM (AT28C64B, 8 KB)
+
+Takma adlar: `at28c64b`
+
+Doğrulama: Bayt ve sayfa yazma, yazma sırasında I/O7 tümleyeni ve I/O6 değişimi, yazılım veri koruması ve erişim süresi denendi.
+
+- Yazma ömrü modellenmez; içerik simülasyon yeniden başlatıldığında başlangıç durumuna döner.
+- Bütün okuma yolları için tek bir erişim süresi kullanılır.
+
+### `eeprom-28c256` — Paralel EEPROM (AT28C256, 32 KB)
+
+Takma adlar: `at28c256`
+
+Doğrulama: Bayt ve sayfa yazma, yazma sırasında I/O7 tümleyeni ve I/O6 değişimi, yazılım veri koruması ve erişim süresi denendi.
+
+- Yazma ömrü modellenmez; içerik simülasyon yeniden başlatıldığında başlangıç durumuna döner.
+- Bütün okuma yolları için tek bir erişim süresi kullanılır.
+
+### `eprom-27c64` — EPROM (27C64, 8 KB)
+
+Takma adlar: `27c64`
+
+Doğrulama: Verilen içeriğin adreslerden okunması, CE/OE ile veri yolunun bırakılması ve erişim süresi denendi.
+
+- Morötesi silme ve yüksek gerilimle programlama modellenmez; içerik "contents" ayarıyla verilir.
+- Bütün okuma yolları için tek bir erişim süresi kullanılır.
+
+### `eprom-27c256` — EPROM (27C256, 32 KB)
+
+Takma adlar: `27c256`
+
+Doğrulama: Verilen içeriğin adreslerden okunması, CE/OE ile veri yolunun bırakılması ve erişim süresi denendi.
+
+- Morötesi silme ve yüksek gerilimle programlama modellenmez; içerik "contents" ayarıyla verilir.
+- Bütün okuma yolları için tek bir erişim süresi kullanılır.
+
+### `eprom-27c512` — EPROM (27C512, 64 KB)
+
+Takma adlar: `27c512`
+
+Doğrulama: Verilen içeriğin adreslerden okunması, CE/OE ile veri yolunun bırakılması ve erişim süresi denendi.
+
+- Morötesi silme ve yüksek gerilimle programlama modellenmez; içerik "contents" ayarıyla verilir.
+- Bütün okuma yolları için tek bir erişim süresi kullanılır.
+
+### `pcf8574` — I²C 8 bit giriş/çıkış genişletici (PCF8574)
+
+Takma adlar: `pcf8574t`
+
+Doğrulama: Yazılan düzeyler, 1 yazılmış bacaktan giriş okuma, adres bacakları ve kesme ucu denendi.
+
+- Yüksek düzey yalnızca zayıf akım kaynağıyla (dirençle) tutulur; yükselen kenardaki kısa süreli güçlü çekme modellenmez.
+- Kesme ucu, giriş değiştikten 4 µs sonra çekilir; okuma ya da yazma sırasındaki kaybolan kesme koşulları modellenmez.
+
+### `pcf8574a` — I²C 8 bit giriş/çıkış genişletici (PCF8574A)
+
+Takma adlar: `pcf8574at`
+
+Doğrulama: Yazılan düzeyler, 1 yazılmış bacaktan giriş okuma, adres bacakları ve kesme ucu denendi.
+
+- Yüksek düzey yalnızca zayıf akım kaynağıyla (dirençle) tutulur; yükselen kenardaki kısa süreli güçlü çekme modellenmez.
+- Kesme ucu, giriş değiştikten 4 µs sonra çekilir; okuma ya da yazma sırasındaki kaybolan kesme koşulları modellenmez.
+
+### `pcf8575` — I²C 16 bit giriş/çıkış genişletici (PCF8575)
+
+Doğrulama: İki kapının sırayla yazılması ve okunması, adres bacakları ve kesme ucu denendi.
+
+- Yüksek düzey yalnızca zayıf akım kaynağıyla (dirençle) tutulur; yükselen kenardaki kısa süreli güçlü çekme modellenmez.
+- Kesme ucu, giriş değiştikten 4 µs sonra çekilir; okuma ya da yazma sırasındaki kaybolan kesme koşulları modellenmez.
+
+### `mcp23008` — I²C 8 bit giriş/çıkış genişletici (MCP23008)
+
+Doğrulama: Yön, çekme direnci, ters çevirme, çıkış ve kesme yazmaçları ile adres bacakları denendi.
+
+- Giriş örneklemesi anlıktır; INT ve veri çıkışının süreleri veri sayfasındaki 0,6–1 µs yerine yayılım gecikmesiyle verilir.
+
+### `mcp23017` — I²C 16 bit giriş/çıkış genişletici (MCP23017)
+
+Doğrulama: Yön, çekme direnci, ters çevirme, çıkış ve kesme yazmaçları ile adres bacakları denendi.
+
+- Giriş örneklemesi anlıktır; INT ve veri çıkışının süreleri veri sayfasındaki 0,6–1 µs yerine yayılım gecikmesiyle verilir.
+
+### `mcp23s17` — SPI 16 bit giriş/çıkış genişletici (MCP23S17)
+
+Doğrulama: Yön, çekme direnci, ters çevirme, çıkış ve kesme yazmaçları ile adres bacakları denendi.
+
+- Giriş örneklemesi anlıktır; INT ve veri çıkışının süreleri veri sayfasındaki 0,6–1 µs yerine yayılım gecikmesiyle verilir.
+
+### `pca9685` — 16 kanallı I²C PWM sürücü (PCA9685)
+
+Doğrulama: Ön bölücü frekansı, kanal görev oranları, tümünü ayarlama, sürekli açık/kapalı bitleri, OE ve açık kollektör kipi denendi.
+
+- Yeni görev oranı bir sonraki PWM çevriminin başında uygulanır; kapatma ve sürekli açık bitleri hemen etkilidir.
+- Yazılım sıfırlaması (genel çağrı adresi 0x00, 0x06) ve harici saat girişi (EXTCLK) desteklenmez.
+
+### `pca9685-module` — 16 kanallı servo sürücü kartı (PCA9685)
+
+Takma adlar: `pca9685-servo-driver-board`
+
+Doğrulama: Servo darbe genişliği ve adres köprüsü denendi.
+
+- Yeni görev oranı bir sonraki PWM çevriminin başında uygulanır; kapatma ve sürekli açık bitleri hemen etkilidir.
+- Yazılım sıfırlaması (genel çağrı adresi 0x00, 0x06) ve harici saat girişi (EXTCLK) desteklenmez.
+- Çıkışlardaki 220 Ω dirençler modele katılıdır; V+ klemensinin ters bağlanma koruması modellenmez.
 
 ### `arduino-uno` — Arduino Uno R3
 
