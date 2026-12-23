@@ -3,22 +3,22 @@
   "package": "@notreda/simulation",
   "generatedBy": "scripts/generate-catalog.ts",
   "summary": {
-    "total": 470,
+    "total": 479,
     "byCapability": {
       "validated-full": 23,
-      "validated-simplified": 446,
+      "validated-simplified": 455,
       "not-implemented": 1
     },
     "byDomain": {
       "connectivity": 6,
-      "analog": 203,
-      "mixed": 154,
+      "analog": 205,
+      "mixed": 161,
       "instrument": 4,
       "digital": 100,
       "microcontroller": 2,
       "none": 1
     },
-    "simulationReady": 469
+    "simulationReady": 478
   },
   "models": [
     {
@@ -71170,6 +71170,1600 @@
         "reference": "8N1 çerçeve zamanlaması ve iki yönlü bayt aktarımı",
         "tests": [
           "tests/models/links.test.ts"
+        ]
+      }
+    },
+    {
+      "modelId": "74hc123",
+      "aliases": [
+        "74hc123a",
+        "cd74hc123"
+      ],
+      "displayName": {
+        "tr": "İkili yeniden tetiklenebilir tek atım (74HC123)",
+        "en": "Dual retriggerable monostable (74HC123)"
+      },
+      "category": "logic",
+      "domain": "mixed",
+      "capability": "validated-simplified",
+      "capabilityLabel": "Basitleştirilmiş ve doğrulanmış",
+      "fidelity": "behavioral",
+      "analyses": {
+        "dc": true,
+        "ac": true,
+        "transient": true,
+        "digital": true
+      },
+      "pins": [
+        {
+          "id": "n1a",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "1b",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "n1clr",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "n1q",
+          "optional": true,
+          "digital": {
+            "direction": "output",
+            "drive": "push-pull"
+          }
+        },
+        {
+          "id": "2q",
+          "optional": true,
+          "digital": {
+            "direction": "output",
+            "drive": "push-pull"
+          }
+        },
+        {
+          "id": "2cext"
+        },
+        {
+          "id": "2rext_cext"
+        },
+        {
+          "id": "gnd",
+          "role": "ground"
+        },
+        {
+          "id": "n2a",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "2b",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "n2clr",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "n2q",
+          "optional": true,
+          "digital": {
+            "direction": "output",
+            "drive": "push-pull"
+          }
+        },
+        {
+          "id": "1q",
+          "optional": true,
+          "digital": {
+            "direction": "output",
+            "drive": "push-pull"
+          }
+        },
+        {
+          "id": "1cext"
+        },
+        {
+          "id": "1rext_cext"
+        },
+        {
+          "id": "vcc",
+          "role": "power"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "widthFactor",
+          "type": "number",
+          "unit": "",
+          "description": "Darbe süresi çarpanı K: t = K·R·C. Nexperia 74HC123: K = 0,45 (V_CC = 5 V, C_EXT ≥ 10 nF)",
+          "default": 0.45,
+          "min": 0.05,
+          "max": 5
+        },
+        {
+          "name": "dischargeResistance",
+          "type": "number",
+          "unit": "Ω",
+          "description": "Kondansatörü boşaltan transistörün iç direnci.",
+          "default": 30,
+          "min": 0,
+          "exclusiveMin": true
+        },
+        {
+          "name": "nominalSupply",
+          "type": "number",
+          "unit": "V",
+          "description": "Anma besleme gerilimi.",
+          "default": 5,
+          "min": 0,
+          "exclusiveMin": true
+        },
+        {
+          "name": "minSupply",
+          "type": "number",
+          "unit": "V",
+          "description": "Çalışma için en düşük besleme gerilimi.",
+          "default": 2,
+          "min": 0
+        },
+        {
+          "name": "supplyCurrent",
+          "type": "number",
+          "unit": "A",
+          "description": "Anma geriliminde çekilen besleme akımı.",
+          "default": 0.0001,
+          "min": 0
+        },
+        {
+          "name": "vilRatio",
+          "type": "number",
+          "unit": "",
+          "description": "Giriş alçak eşiği / besleme gerilimi.",
+          "default": 0.3,
+          "min": 0,
+          "max": 1
+        },
+        {
+          "name": "vihRatio",
+          "type": "number",
+          "unit": "",
+          "description": "Giriş yüksek eşiği / besleme gerilimi.",
+          "default": 0.7,
+          "min": 0,
+          "max": 1
+        },
+        {
+          "name": "outputResistance",
+          "type": "number",
+          "unit": "Ω",
+          "description": "Çıkış sürücü direnci.",
+          "default": 60,
+          "min": 0,
+          "exclusiveMin": true
+        },
+        {
+          "name": "transitionTime",
+          "type": "number",
+          "unit": "s",
+          "description": "Çıkış yükselme/düşme süresi.",
+          "default": 1e-8,
+          "min": 0,
+          "exclusiveMin": true
+        },
+        {
+          "name": "propagationDelay",
+          "type": "number",
+          "unit": "s",
+          "description": "Girişten çıkışa gecikme.",
+          "default": 2.5e-8,
+          "min": 0
+        },
+        {
+          "name": "pullUpResistance",
+          "type": "number",
+          "unit": "Ω",
+          "description": "Dahili çekme dirençlerinin değeri.",
+          "default": 35000,
+          "min": 0,
+          "exclusiveMin": true
+        }
+      ],
+      "limitations": [
+        "Süre bağıntısı C_EXT ≥ 10 nF içindir; küçük kondansatörlerde gerçek parçada K büyür.",
+        "Büyük kondansatörün boşalma süresi (30 Ω·C·3) darbeye eklenir."
+      ],
+      "validation": {
+        "reference": "Nexperia 74HC123: K = 0,45 (V_CC = 5 V, C_EXT ≥ 10 nF); yeniden tetikleme, ~CLR ile kesme ve ~CLR yükselen kenarıyla tetikleme",
+        "tests": [
+          "tests/models/timers-and-pots.test.ts"
+        ]
+      }
+    },
+    {
+      "modelId": "74ls123",
+      "aliases": [
+        "sn74ls123",
+        "dm74ls123"
+      ],
+      "displayName": {
+        "tr": "İkili yeniden tetiklenebilir tek atım (74LS123)",
+        "en": "Dual retriggerable monostable (74LS123)"
+      },
+      "category": "logic",
+      "domain": "mixed",
+      "capability": "validated-simplified",
+      "capabilityLabel": "Basitleştirilmiş ve doğrulanmış",
+      "fidelity": "behavioral",
+      "analyses": {
+        "dc": true,
+        "ac": true,
+        "transient": true,
+        "digital": true
+      },
+      "pins": [
+        {
+          "id": "n1a",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "1b",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "n1clr",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "n1q",
+          "optional": true,
+          "digital": {
+            "direction": "output",
+            "drive": "push-pull"
+          }
+        },
+        {
+          "id": "2q",
+          "optional": true,
+          "digital": {
+            "direction": "output",
+            "drive": "push-pull"
+          }
+        },
+        {
+          "id": "2cext"
+        },
+        {
+          "id": "2rext_cext"
+        },
+        {
+          "id": "gnd",
+          "role": "ground"
+        },
+        {
+          "id": "n2a",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "2b",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "n2clr",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "n2q",
+          "optional": true,
+          "digital": {
+            "direction": "output",
+            "drive": "push-pull"
+          }
+        },
+        {
+          "id": "1q",
+          "optional": true,
+          "digital": {
+            "direction": "output",
+            "drive": "push-pull"
+          }
+        },
+        {
+          "id": "1cext"
+        },
+        {
+          "id": "1rext_cext"
+        },
+        {
+          "id": "vcc",
+          "role": "power"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "widthFactor",
+          "type": "number",
+          "unit": "",
+          "description": "Darbe süresi çarpanı K: t = K·R·C. Fairchild DM74LS123: K ≈ 0,37 (C_EXT > 1000 pF)",
+          "default": 0.37,
+          "min": 0.05,
+          "max": 5
+        },
+        {
+          "name": "dischargeResistance",
+          "type": "number",
+          "unit": "Ω",
+          "description": "Kondansatörü boşaltan transistörün iç direnci.",
+          "default": 30,
+          "min": 0,
+          "exclusiveMin": true
+        },
+        {
+          "name": "nominalSupply",
+          "type": "number",
+          "unit": "V",
+          "description": "Anma besleme gerilimi.",
+          "default": 5,
+          "min": 0,
+          "exclusiveMin": true
+        },
+        {
+          "name": "minSupply",
+          "type": "number",
+          "unit": "V",
+          "description": "Çalışma için en düşük besleme gerilimi.",
+          "default": 4.75,
+          "min": 0
+        },
+        {
+          "name": "supplyCurrent",
+          "type": "number",
+          "unit": "A",
+          "description": "Anma geriliminde çekilen besleme akımı.",
+          "default": 0.012,
+          "min": 0
+        },
+        {
+          "name": "vilRatio",
+          "type": "number",
+          "unit": "",
+          "description": "Giriş alçak eşiği / besleme gerilimi.",
+          "default": 0.16,
+          "min": 0,
+          "max": 1
+        },
+        {
+          "name": "vihRatio",
+          "type": "number",
+          "unit": "",
+          "description": "Giriş yüksek eşiği / besleme gerilimi.",
+          "default": 0.4,
+          "min": 0,
+          "max": 1
+        },
+        {
+          "name": "outputResistance",
+          "type": "number",
+          "unit": "Ω",
+          "description": "Çıkış sürücü direnci.",
+          "default": 40,
+          "min": 0,
+          "exclusiveMin": true
+        },
+        {
+          "name": "transitionTime",
+          "type": "number",
+          "unit": "s",
+          "description": "Çıkış yükselme/düşme süresi.",
+          "default": 1e-8,
+          "min": 0,
+          "exclusiveMin": true
+        },
+        {
+          "name": "propagationDelay",
+          "type": "number",
+          "unit": "s",
+          "description": "Girişten çıkışa gecikme.",
+          "default": 2.5e-8,
+          "min": 0
+        },
+        {
+          "name": "pullUpResistance",
+          "type": "number",
+          "unit": "Ω",
+          "description": "Dahili çekme dirençlerinin değeri.",
+          "default": 35000,
+          "min": 0,
+          "exclusiveMin": true
+        }
+      ],
+      "limitations": [
+        "Süre bağıntısı C_EXT ≥ 10 nF içindir; küçük kondansatörlerde gerçek parçada K büyür.",
+        "Büyük kondansatörün boşalma süresi (30 Ω·C·3) darbeye eklenir."
+      ],
+      "validation": {
+        "reference": "Fairchild DM74LS123: K ≈ 0,37 (C_EXT > 1000 pF); yeniden tetikleme, ~CLR ile kesme ve ~CLR yükselen kenarıyla tetikleme",
+        "tests": [
+          "tests/models/timers-and-pots.test.ts"
+        ]
+      }
+    },
+    {
+      "modelId": "cd14538b",
+      "aliases": [
+        "cd14538",
+        "cd4538",
+        "mc14538"
+      ],
+      "displayName": {
+        "tr": "İkili hassas tek atım (CD14538B)",
+        "en": "Dual precision monostable (CD14538B)"
+      },
+      "category": "logic",
+      "domain": "mixed",
+      "capability": "validated-simplified",
+      "capabilityLabel": "Basitleştirilmiş ve doğrulanmış",
+      "fidelity": "behavioral",
+      "analyses": {
+        "dc": true,
+        "ac": true,
+        "transient": true,
+        "digital": true
+      },
+      "pins": [
+        {
+          "id": "t1a"
+        },
+        {
+          "id": "t2a"
+        },
+        {
+          "id": "nrsta",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "ptra",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "ntra",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "qa",
+          "optional": true,
+          "digital": {
+            "direction": "output",
+            "drive": "push-pull"
+          }
+        },
+        {
+          "id": "nqa",
+          "optional": true,
+          "digital": {
+            "direction": "output",
+            "drive": "push-pull"
+          }
+        },
+        {
+          "id": "vss",
+          "role": "ground"
+        },
+        {
+          "id": "nqb",
+          "optional": true,
+          "digital": {
+            "direction": "output",
+            "drive": "push-pull"
+          }
+        },
+        {
+          "id": "qb",
+          "optional": true,
+          "digital": {
+            "direction": "output",
+            "drive": "push-pull"
+          }
+        },
+        {
+          "id": "ntrb",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "ptrb",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "nrstb",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "t2b"
+        },
+        {
+          "id": "t1b"
+        },
+        {
+          "id": "vdd",
+          "aliases": [
+            "vcc"
+          ],
+          "role": "power"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "widthFactor",
+          "type": "number",
+          "unit": "",
+          "description": "Darbe süresi çarpanı K: t = K·R·C. CD14538B: t = R·C.",
+          "default": 1,
+          "min": 0.05,
+          "max": 5
+        },
+        {
+          "name": "dischargeResistance",
+          "type": "number",
+          "unit": "Ω",
+          "description": "Kondansatörü boşaltan transistörün iç direnci.",
+          "default": 60,
+          "min": 0,
+          "exclusiveMin": true
+        },
+        {
+          "name": "nominalSupply",
+          "type": "number",
+          "unit": "V",
+          "description": "Anma besleme gerilimi.",
+          "default": 5,
+          "min": 0,
+          "exclusiveMin": true
+        },
+        {
+          "name": "minSupply",
+          "type": "number",
+          "unit": "V",
+          "description": "Çalışma için en düşük besleme gerilimi.",
+          "default": 3,
+          "min": 0
+        },
+        {
+          "name": "supplyCurrent",
+          "type": "number",
+          "unit": "A",
+          "description": "Anma geriliminde çekilen besleme akımı.",
+          "default": 0.00002,
+          "min": 0
+        },
+        {
+          "name": "vilRatio",
+          "type": "number",
+          "unit": "",
+          "description": "Giriş alçak eşiği / besleme gerilimi.",
+          "default": 0.3,
+          "min": 0,
+          "max": 1
+        },
+        {
+          "name": "vihRatio",
+          "type": "number",
+          "unit": "",
+          "description": "Giriş yüksek eşiği / besleme gerilimi.",
+          "default": 0.7,
+          "min": 0,
+          "max": 1
+        },
+        {
+          "name": "outputResistance",
+          "type": "number",
+          "unit": "Ω",
+          "description": "Çıkış sürücü direnci.",
+          "default": 400,
+          "min": 0,
+          "exclusiveMin": true
+        },
+        {
+          "name": "transitionTime",
+          "type": "number",
+          "unit": "s",
+          "description": "Çıkış yükselme/düşme süresi.",
+          "default": 1e-8,
+          "min": 0,
+          "exclusiveMin": true
+        },
+        {
+          "name": "propagationDelay",
+          "type": "number",
+          "unit": "s",
+          "description": "Girişten çıkışa gecikme.",
+          "default": 1.5e-7,
+          "min": 0
+        },
+        {
+          "name": "pullUpResistance",
+          "type": "number",
+          "unit": "Ω",
+          "description": "Dahili çekme dirençlerinin değeri.",
+          "default": 35000,
+          "min": 0,
+          "exclusiveMin": true
+        }
+      ],
+      "limitations": [
+        "Kondansatörün boşalma süresi (60 Ω·C·3) darbeye eklenir."
+      ],
+      "validation": {
+        "reference": "TI SCHS093: T = R_X·C_X; +TR yükselen ve −TR düşen kenarla tetikleme, ~RESET ile kesme",
+        "tests": [
+          "tests/models/timers-and-pots.test.ts"
+        ]
+      }
+    },
+    {
+      "modelId": "cd4046b",
+      "aliases": [
+        "cd4046",
+        "4046",
+        "hef4046"
+      ],
+      "displayName": {
+        "tr": "Faz kilitlemeli döngü (CD4046B)",
+        "en": "Phase-locked loop (CD4046B)"
+      },
+      "category": "analog-ic",
+      "domain": "analog",
+      "capability": "validated-simplified",
+      "capabilityLabel": "Basitleştirilmiş ve doğrulanmış",
+      "fidelity": "behavioral",
+      "analyses": {
+        "dc": true,
+        "ac": true,
+        "transient": true,
+        "digital": false
+      },
+      "pins": [
+        {
+          "id": "pcp"
+        },
+        {
+          "id": "pc1"
+        },
+        {
+          "id": "comp_in"
+        },
+        {
+          "id": "vco_out"
+        },
+        {
+          "id": "inh"
+        },
+        {
+          "id": "c1a"
+        },
+        {
+          "id": "c1b"
+        },
+        {
+          "id": "vss",
+          "role": "ground"
+        },
+        {
+          "id": "vco_in"
+        },
+        {
+          "id": "dem"
+        },
+        {
+          "id": "r1"
+        },
+        {
+          "id": "r2"
+        },
+        {
+          "id": "pc2"
+        },
+        {
+          "id": "sig_in"
+        },
+        {
+          "id": "zener"
+        },
+        {
+          "id": "vdd",
+          "aliases": [
+            "vcc"
+          ],
+          "role": "power"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "strayCapacitance",
+          "type": "number",
+          "unit": "F",
+          "description": "VCO kondansatörüne eklenen iç sığa.",
+          "default": 3.2e-11,
+          "min": 1e-12
+        },
+        {
+          "name": "followerDrop",
+          "type": "number",
+          "unit": "V",
+          "description": "Demodülatör çıkışının VCO_IN’den farkı.",
+          "default": 1.5,
+          "min": 0
+        },
+        {
+          "name": "zenerVoltage",
+          "type": "number",
+          "unit": "V",
+          "description": "İç zener gerilimi.",
+          "default": 7,
+          "min": 1
+        }
+      ],
+      "limitations": [
+        "VCO frekansı veri sayfası bağıntısını tam doğrusal izler; gerçek parçada VCO_IN ≈ 1 V altında durur ve uçlarda eğrilir.",
+        "C1A/C1B uçlarındaki dalga ±V_DD/4 arasındadır; gerçek parçada −0,7 V … V_DD/2’dir (frekans aynıdır).",
+        "DC çözümünde osilatör durur."
+      ],
+      "validation": {
+        "reference": "TI SCHS043: f_min = 1/[R2·(C1 + 32 pF)], f_max = f_min + 1/[R1·(C1 + 32 pF)]; PC1 XOR, PC2 faz-frekans algılayıcı",
+        "tests": [
+          "tests/models/timers-and-pots.test.ts"
+        ]
+      }
+    },
+    {
+      "modelId": "cd4047b",
+      "aliases": [
+        "cd4047",
+        "4047",
+        "hef4047"
+      ],
+      "displayName": {
+        "tr": "Kararsız / tek atımlı multivibratör (CD4047B)",
+        "en": "Astable / monostable multivibrator (CD4047B)"
+      },
+      "category": "logic",
+      "domain": "mixed",
+      "capability": "validated-simplified",
+      "capabilityLabel": "Basitleştirilmiş ve doğrulanmış",
+      "fidelity": "behavioral",
+      "analyses": {
+        "dc": true,
+        "ac": true,
+        "transient": true,
+        "digital": true
+      },
+      "pins": [
+        {
+          "id": "c"
+        },
+        {
+          "id": "r"
+        },
+        {
+          "id": "rc_com"
+        },
+        {
+          "id": "nastable",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "astable",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "ntrig",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "vss",
+          "role": "ground"
+        },
+        {
+          "id": "ptrig",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "ext_rst",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "q",
+          "optional": true,
+          "digital": {
+            "direction": "output",
+            "drive": "push-pull"
+          }
+        },
+        {
+          "id": "nq",
+          "optional": true,
+          "digital": {
+            "direction": "output",
+            "drive": "push-pull"
+          }
+        },
+        {
+          "id": "retrig",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "osc",
+          "optional": true,
+          "digital": {
+            "direction": "output",
+            "drive": "push-pull"
+          }
+        },
+        {
+          "id": "vdd",
+          "aliases": [
+            "vcc"
+          ],
+          "role": "power"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "timingResistance",
+          "type": "number",
+          "unit": "Ω",
+          "description": "Zamanlama uçlarının çıkış direnci.",
+          "default": 100,
+          "min": 0,
+          "exclusiveMin": true
+        },
+        {
+          "name": "nominalSupply",
+          "type": "number",
+          "unit": "V",
+          "description": "Anma besleme gerilimi.",
+          "default": 5,
+          "min": 0,
+          "exclusiveMin": true
+        },
+        {
+          "name": "minSupply",
+          "type": "number",
+          "unit": "V",
+          "description": "Çalışma için en düşük besleme gerilimi.",
+          "default": 3,
+          "min": 0
+        },
+        {
+          "name": "supplyCurrent",
+          "type": "number",
+          "unit": "A",
+          "description": "Anma geriliminde çekilen besleme akımı.",
+          "default": 0.00002,
+          "min": 0
+        },
+        {
+          "name": "vilRatio",
+          "type": "number",
+          "unit": "",
+          "description": "Giriş alçak eşiği / besleme gerilimi.",
+          "default": 0.3,
+          "min": 0,
+          "max": 1
+        },
+        {
+          "name": "vihRatio",
+          "type": "number",
+          "unit": "",
+          "description": "Giriş yüksek eşiği / besleme gerilimi.",
+          "default": 0.7,
+          "min": 0,
+          "max": 1
+        },
+        {
+          "name": "outputResistance",
+          "type": "number",
+          "unit": "Ω",
+          "description": "Çıkış sürücü direnci.",
+          "default": 400,
+          "min": 0,
+          "exclusiveMin": true
+        },
+        {
+          "name": "transitionTime",
+          "type": "number",
+          "unit": "s",
+          "description": "Çıkış yükselme/düşme süresi.",
+          "default": 1e-8,
+          "min": 0,
+          "exclusiveMin": true
+        },
+        {
+          "name": "propagationDelay",
+          "type": "number",
+          "unit": "s",
+          "description": "Girişten çıkışa gecikme.",
+          "default": 1.5e-7,
+          "min": 0
+        },
+        {
+          "name": "pullUpResistance",
+          "type": "number",
+          "unit": "Ω",
+          "description": "Dahili çekme dirençlerinin değeri.",
+          "default": 35000,
+          "min": 0,
+          "exclusiveMin": true
+        }
+      ],
+      "limitations": [
+        "RETRIGGER girişi süreyi bir osilatör periyodu (2,2·R·C) uzatır.",
+        "DC çözümünde osilatör durur."
+      ],
+      "validation": {
+        "reference": "TI SCHS044: OSC periyodu 2,2·R·C, Q periyodu 4,4·R·C, tek atım 2,48·R·C",
+        "tests": [
+          "tests/models/timers-and-pots.test.ts"
+        ]
+      }
+    },
+    {
+      "modelId": "cd4541b",
+      "aliases": [
+        "cd4541",
+        "4541",
+        "mc14541"
+      ],
+      "displayName": {
+        "tr": "Programlanabilir zamanlayıcı (CD4541B)",
+        "en": "Programmable timer (CD4541B)"
+      },
+      "category": "logic",
+      "domain": "mixed",
+      "capability": "validated-simplified",
+      "capabilityLabel": "Basitleştirilmiş ve doğrulanmış",
+      "fidelity": "behavioral",
+      "analyses": {
+        "dc": true,
+        "ac": true,
+        "transient": true,
+        "digital": true
+      },
+      "pins": [
+        {
+          "id": "rtc"
+        },
+        {
+          "id": "ctc"
+        },
+        {
+          "id": "rs"
+        },
+        {
+          "id": "ar",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "mr",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "vss",
+          "role": "ground"
+        },
+        {
+          "id": "q",
+          "optional": true,
+          "digital": {
+            "direction": "output",
+            "drive": "push-pull"
+          }
+        },
+        {
+          "id": "q_nq_sel",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "mode",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "a",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "b",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "vdd",
+          "aliases": [
+            "vcc"
+          ],
+          "role": "power"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "timingResistance",
+          "type": "number",
+          "unit": "Ω",
+          "description": "Zamanlama uçlarının çıkış direnci.",
+          "default": 100,
+          "min": 0,
+          "exclusiveMin": true
+        },
+        {
+          "name": "nominalSupply",
+          "type": "number",
+          "unit": "V",
+          "description": "Anma besleme gerilimi.",
+          "default": 5,
+          "min": 0,
+          "exclusiveMin": true
+        },
+        {
+          "name": "minSupply",
+          "type": "number",
+          "unit": "V",
+          "description": "Çalışma için en düşük besleme gerilimi.",
+          "default": 3,
+          "min": 0
+        },
+        {
+          "name": "supplyCurrent",
+          "type": "number",
+          "unit": "A",
+          "description": "Anma geriliminde çekilen besleme akımı.",
+          "default": 0.00002,
+          "min": 0
+        },
+        {
+          "name": "vilRatio",
+          "type": "number",
+          "unit": "",
+          "description": "Giriş alçak eşiği / besleme gerilimi.",
+          "default": 0.3,
+          "min": 0,
+          "max": 1
+        },
+        {
+          "name": "vihRatio",
+          "type": "number",
+          "unit": "",
+          "description": "Giriş yüksek eşiği / besleme gerilimi.",
+          "default": 0.7,
+          "min": 0,
+          "max": 1
+        },
+        {
+          "name": "outputResistance",
+          "type": "number",
+          "unit": "Ω",
+          "description": "Çıkış sürücü direnci.",
+          "default": 400,
+          "min": 0,
+          "exclusiveMin": true
+        },
+        {
+          "name": "transitionTime",
+          "type": "number",
+          "unit": "s",
+          "description": "Çıkış yükselme/düşme süresi.",
+          "default": 1e-8,
+          "min": 0,
+          "exclusiveMin": true
+        },
+        {
+          "name": "propagationDelay",
+          "type": "number",
+          "unit": "s",
+          "description": "Girişten çıkışa gecikme.",
+          "default": 3e-7,
+          "min": 0
+        },
+        {
+          "name": "pullUpResistance",
+          "type": "number",
+          "unit": "Ω",
+          "description": "Dahili çekme dirençlerinin değeri.",
+          "default": 35000,
+          "min": 0,
+          "exclusiveMin": true
+        }
+      ],
+      "limitations": [
+        "Osilatör periyodu 2,3·R_TC·C_TC’dir; R_S yalnızca giriş akımını sınırlar.",
+        "Sayaç kalkışta her zaman sıfırlanır; AR ucu yalnızca belgelidir.",
+        "65536’ya bölmede binlerce osilatör çevrimi çözülür; uzun süreler yavaş ilerler."
+      ],
+      "validation": {
+        "reference": "TI SCHS085: f = 1/(2,3·R_TC·C_TC); A/B = 00 → 2^13, 01 → 2^10, 10 → 2^8, 11 → 2^16; tek çevrimde yarım periyot sonra çıkış döner",
+        "tests": [
+          "tests/models/timers-and-pots.test.ts"
+        ]
+      }
+    },
+    {
+      "modelId": "mcp41010",
+      "aliases": [],
+      "displayName": {
+        "tr": "SPI sayısal potansiyometre (MCP41010, 10 kΩ, 256 basamak)",
+        "en": "SPI digital potentiometer (MCP41010, 10 kΩ, 256 steps)"
+      },
+      "category": "analog-ic",
+      "domain": "mixed",
+      "capability": "validated-simplified",
+      "capabilityLabel": "Basitleştirilmiş ve doğrulanmış",
+      "fidelity": "behavioral",
+      "analyses": {
+        "dc": true,
+        "ac": true,
+        "transient": true,
+        "digital": true
+      },
+      "pins": [
+        {
+          "id": "cs",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "sck",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "si",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "vss",
+          "role": "ground"
+        },
+        {
+          "id": "pa0"
+        },
+        {
+          "id": "pw0"
+        },
+        {
+          "id": "pb0"
+        },
+        {
+          "id": "vdd",
+          "aliases": [
+            "vcc"
+          ],
+          "role": "power"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "totalResistance",
+          "type": "number",
+          "unit": "Ω",
+          "description": "Uçtan uca direnç.",
+          "default": 10000,
+          "min": 0,
+          "exclusiveMin": true
+        },
+        {
+          "name": "wiperResistance",
+          "type": "number",
+          "unit": "Ω",
+          "description": "Sürgü anahtarının direnci.",
+          "default": 52,
+          "min": 0,
+          "exclusiveMin": true
+        },
+        {
+          "name": "nominalSupply",
+          "type": "number",
+          "unit": "V",
+          "description": "Anma besleme gerilimi.",
+          "default": 5,
+          "min": 0,
+          "exclusiveMin": true
+        },
+        {
+          "name": "minSupply",
+          "type": "number",
+          "unit": "V",
+          "description": "Çalışma için en düşük besleme gerilimi.",
+          "default": 2.7,
+          "min": 0
+        },
+        {
+          "name": "supplyCurrent",
+          "type": "number",
+          "unit": "A",
+          "description": "Anma geriliminde çekilen besleme akımı.",
+          "default": 0.00034,
+          "min": 0
+        },
+        {
+          "name": "vilRatio",
+          "type": "number",
+          "unit": "",
+          "description": "Giriş alçak eşiği / besleme gerilimi.",
+          "default": 0.3,
+          "min": 0,
+          "max": 1
+        },
+        {
+          "name": "vihRatio",
+          "type": "number",
+          "unit": "",
+          "description": "Giriş yüksek eşiği / besleme gerilimi.",
+          "default": 0.7,
+          "min": 0,
+          "max": 1
+        },
+        {
+          "name": "outputResistance",
+          "type": "number",
+          "unit": "Ω",
+          "description": "Çıkış sürücü direnci.",
+          "default": 50,
+          "min": 0,
+          "exclusiveMin": true
+        },
+        {
+          "name": "transitionTime",
+          "type": "number",
+          "unit": "s",
+          "description": "Çıkış yükselme/düşme süresi.",
+          "default": 1e-8,
+          "min": 0,
+          "exclusiveMin": true
+        },
+        {
+          "name": "propagationDelay",
+          "type": "number",
+          "unit": "s",
+          "description": "Girişten çıkışa gecikme.",
+          "default": 5e-8,
+          "min": 0
+        },
+        {
+          "name": "pullUpResistance",
+          "type": "number",
+          "unit": "Ω",
+          "description": "Dahili çekme dirençlerinin değeri.",
+          "default": 35000,
+          "min": 0,
+          "exclusiveMin": true
+        }
+      ],
+      "limitations": [
+        "Direnç uçları besleme rayları arasında kalmalıdır (gerçek parçada koruma diyotları iletir)."
+      ],
+      "validation": {
+        "reference": "Microchip DS11195: R_WB = R_AB·D/256 + R_W; 16 bitlik çerçeve, C1C0 = 01 yaz, 10 kapat; açılışta D = 0x80",
+        "tests": [
+          "tests/models/timers-and-pots.test.ts"
+        ]
+      }
+    },
+    {
+      "modelId": "x9c103",
+      "aliases": [
+        "x9c103s",
+        "x9c103p"
+      ],
+      "displayName": {
+        "tr": "Yukarı/aşağı sayısal potansiyometre (X9C103, 10 kΩ, 100 basamak)",
+        "en": "Up/down digital potentiometer (X9C103, 10 kΩ, 100 taps)"
+      },
+      "category": "analog-ic",
+      "domain": "mixed",
+      "capability": "validated-simplified",
+      "capabilityLabel": "Basitleştirilmiş ve doğrulanmış",
+      "fidelity": "behavioral",
+      "analyses": {
+        "dc": true,
+        "ac": true,
+        "transient": true,
+        "digital": true
+      },
+      "pins": [
+        {
+          "id": "inc",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "u_d",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "vh_rh",
+          "aliases": [
+            "vh"
+          ]
+        },
+        {
+          "id": "vss",
+          "role": "ground"
+        },
+        {
+          "id": "vw_rw",
+          "aliases": [
+            "vw"
+          ]
+        },
+        {
+          "id": "vl_rl",
+          "aliases": [
+            "vl"
+          ]
+        },
+        {
+          "id": "cs",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "vcc",
+          "role": "power"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "totalResistance",
+          "type": "number",
+          "unit": "Ω",
+          "description": "Uçtan uca direnç.",
+          "default": 10000,
+          "min": 0,
+          "exclusiveMin": true
+        },
+        {
+          "name": "wiperResistance",
+          "type": "number",
+          "unit": "Ω",
+          "description": "Sürgü anahtarının direnci.",
+          "default": 40,
+          "min": 0,
+          "exclusiveMin": true
+        },
+        {
+          "name": "wiperStart",
+          "type": "number",
+          "unit": "%",
+          "description": "Enerji verildiğinde kalıcı bellekten okunan sürgü konumu.",
+          "default": 50,
+          "min": 0,
+          "max": 100,
+          "live": true
+        },
+        {
+          "name": "nominalSupply",
+          "type": "number",
+          "unit": "V",
+          "description": "Anma besleme gerilimi.",
+          "default": 5,
+          "min": 0,
+          "exclusiveMin": true
+        },
+        {
+          "name": "minSupply",
+          "type": "number",
+          "unit": "V",
+          "description": "Çalışma için en düşük besleme gerilimi.",
+          "default": 4.5,
+          "min": 0
+        },
+        {
+          "name": "supplyCurrent",
+          "type": "number",
+          "unit": "A",
+          "description": "Anma geriliminde çekilen besleme akımı.",
+          "default": 0.001,
+          "min": 0
+        },
+        {
+          "name": "vilRatio",
+          "type": "number",
+          "unit": "",
+          "description": "Giriş alçak eşiği / besleme gerilimi.",
+          "default": 0.16,
+          "min": 0,
+          "max": 1
+        },
+        {
+          "name": "vihRatio",
+          "type": "number",
+          "unit": "",
+          "description": "Giriş yüksek eşiği / besleme gerilimi.",
+          "default": 0.4,
+          "min": 0,
+          "max": 1
+        },
+        {
+          "name": "outputResistance",
+          "type": "number",
+          "unit": "Ω",
+          "description": "Çıkış sürücü direnci.",
+          "default": 50,
+          "min": 0,
+          "exclusiveMin": true
+        },
+        {
+          "name": "transitionTime",
+          "type": "number",
+          "unit": "s",
+          "description": "Çıkış yükselme/düşme süresi.",
+          "default": 1e-8,
+          "min": 0,
+          "exclusiveMin": true
+        },
+        {
+          "name": "propagationDelay",
+          "type": "number",
+          "unit": "s",
+          "description": "Girişten çıkışa gecikme.",
+          "default": 5e-8,
+          "min": 0
+        },
+        {
+          "name": "pullUpResistance",
+          "type": "number",
+          "unit": "Ω",
+          "description": "Dahili çekme dirençlerinin değeri.",
+          "default": 35000,
+          "min": 0,
+          "exclusiveMin": true
+        }
+      ],
+      "limitations": [
+        "CS yükselirken INC yüksekse konum kalıcı belleğe yazılır; bellek yalnızca çalışma süresince saklanır."
+      ],
+      "validation": {
+        "reference": "Renesas FN8222: INC düşen kenarında bir basamak, 99 direnç dilimi, R_W = 40 Ω; uçlarda durur",
+        "tests": [
+          "tests/models/timers-and-pots.test.ts"
+        ]
+      }
+    },
+    {
+      "modelId": "txb0104",
+      "aliases": [
+        "txb0104pwr"
+      ],
+      "displayName": {
+        "tr": "Yönü kendi bulan 4 kanallı seviye çevirici (TXB0104)",
+        "en": "Auto-direction 4-channel level translator (TXB0104)"
+      },
+      "category": "logic",
+      "domain": "analog",
+      "capability": "validated-simplified",
+      "capabilityLabel": "Basitleştirilmiş ve doğrulanmış",
+      "fidelity": "behavioral",
+      "analyses": {
+        "dc": true,
+        "ac": true,
+        "transient": true,
+        "digital": false
+      },
+      "pins": [
+        {
+          "id": "vcca",
+          "role": "power"
+        },
+        {
+          "id": "a1"
+        },
+        {
+          "id": "a2"
+        },
+        {
+          "id": "a3"
+        },
+        {
+          "id": "a4"
+        },
+        {
+          "id": "gnd",
+          "role": "ground"
+        },
+        {
+          "id": "oe"
+        },
+        {
+          "id": "b1"
+        },
+        {
+          "id": "b2"
+        },
+        {
+          "id": "b3"
+        },
+        {
+          "id": "b4"
+        },
+        {
+          "id": "vccb"
+        }
+      ],
+      "parameters": [],
+      "limitations": [
+        "Her iki uç da 4 kΩ ile tutulur; 50 kΩ’dan küçük çekme dirençleriyle ya da açık kollektörlü (I²C) hatlarla kullanılmaz.",
+        "Kenar hızlandırıcısı 15 ns süren 50 Ω’luk sürücüdür."
+      ],
+      "validation": {
+        "reference": "TI SCES650: iki yönlü çeviri, 4 kΩ tutma direnci, OE düşükken bütün uçlar yüksek empedans",
+        "tests": [
+          "tests/models/timers-and-pots.test.ts"
         ]
       }
     },

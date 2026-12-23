@@ -16,9 +16,9 @@ kayıtlardır; elle yazılmış iddia içermez.
 
 ## Özet
 
-- Kayıtlı model: **470**
+- Kayıtlı model: **479**
 - Tam uygulanmış ve doğrulanmış: **23**
-- Basitleştirilmiş ve doğrulanmış: **446**
+- Basitleştirilmiş ve doğrulanmış: **455**
 - Deneysel: **0**
 - Uygulanmadı (yalnızca kayıt arayüzü): **1**
 
@@ -558,6 +558,15 @@ Simülasyon, fiziksel bir devrenin güvenliğini garanti etmez.
 | `ch340c` | USB - seri dönüştürücü (CH340C) | mixed | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | ✓ | `tests/models/links.test.ts` |
 | `ch340g` | USB - seri dönüştürücü (CH340G) | mixed | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | ✓ | `tests/models/links.test.ts` |
 | `ft232rl` | USB - seri dönüştürücü (FT232RL) | mixed | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | ✓ | `tests/models/links.test.ts` |
+| `74hc123` | İkili yeniden tetiklenebilir tek atım (74HC123) | mixed | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | ✓ | `tests/models/timers-and-pots.test.ts` |
+| `74ls123` | İkili yeniden tetiklenebilir tek atım (74LS123) | mixed | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | ✓ | `tests/models/timers-and-pots.test.ts` |
+| `cd14538b` | İkili hassas tek atım (CD14538B) | mixed | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | ✓ | `tests/models/timers-and-pots.test.ts` |
+| `cd4046b` | Faz kilitlemeli döngü (CD4046B) | analog | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | — | `tests/models/timers-and-pots.test.ts` |
+| `cd4047b` | Kararsız / tek atımlı multivibratör (CD4047B) | mixed | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | ✓ | `tests/models/timers-and-pots.test.ts` |
+| `cd4541b` | Programlanabilir zamanlayıcı (CD4541B) | mixed | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | ✓ | `tests/models/timers-and-pots.test.ts` |
+| `mcp41010` | SPI sayısal potansiyometre (MCP41010, 10 kΩ, 256 basamak) | mixed | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | ✓ | `tests/models/timers-and-pots.test.ts` |
+| `x9c103` | Yukarı/aşağı sayısal potansiyometre (X9C103, 10 kΩ, 100 basamak) | mixed | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | ✓ | `tests/models/timers-and-pots.test.ts` |
+| `txb0104` | Yönü kendi bulan 4 kanallı seviye çevirici (TXB0104) | analog | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | — | `tests/models/timers-and-pots.test.ts` |
 | `pcf8574` | I²C 8 bit giriş/çıkış genişletici (PCF8574) | mixed | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | ✓ | `tests/models/port-expanders.test.ts` |
 | `pcf8574a` | I²C 8 bit giriş/çıkış genişletici (PCF8574A) | mixed | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | ✓ | `tests/models/port-expanders.test.ts` |
 | `pcf8575` | I²C 16 bit giriş/çıkış genişletici (PCF8575) | mixed | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | ✓ | `tests/models/port-expanders.test.ts` |
@@ -4478,6 +4487,84 @@ Doğrulama: 8N1 çerçeve zamanlaması ve iki yönlü bayt aktarımı
 - Akış denetimi girişleri okunmaz; DTR ve RTS terminal açıkmış gibi alçaktadır.
 - Yonga USB hattından beslenir: devrede VCC'ye 5 V, VCCIO'ya mantık düzeyi (5 V ya da 3V3OUT) verilmelidir.
 - CBUS uçları fabrika ayarındadır: CBUS0 TX LED, CBUS1 RX LED, CBUS2 TXDEN, CBUS3 PWREN#, CBUS4 SLEEP#. EEPROM ayarları ve bit-bang kipi yoktur.
+
+### `74hc123` — İkili yeniden tetiklenebilir tek atım (74HC123)
+
+Takma adlar: `74hc123a`, `cd74hc123`
+
+Doğrulama: Nexperia 74HC123: K = 0,45 (V_CC = 5 V, C_EXT ≥ 10 nF); yeniden tetikleme, ~CLR ile kesme ve ~CLR yükselen kenarıyla tetikleme
+
+- Süre bağıntısı C_EXT ≥ 10 nF içindir; küçük kondansatörlerde gerçek parçada K büyür.
+- Büyük kondansatörün boşalma süresi (30 Ω·C·3) darbeye eklenir.
+
+### `74ls123` — İkili yeniden tetiklenebilir tek atım (74LS123)
+
+Takma adlar: `sn74ls123`, `dm74ls123`
+
+Doğrulama: Fairchild DM74LS123: K ≈ 0,37 (C_EXT > 1000 pF); yeniden tetikleme, ~CLR ile kesme ve ~CLR yükselen kenarıyla tetikleme
+
+- Süre bağıntısı C_EXT ≥ 10 nF içindir; küçük kondansatörlerde gerçek parçada K büyür.
+- Büyük kondansatörün boşalma süresi (30 Ω·C·3) darbeye eklenir.
+
+### `cd14538b` — İkili hassas tek atım (CD14538B)
+
+Takma adlar: `cd14538`, `cd4538`, `mc14538`
+
+Doğrulama: TI SCHS093: T = R_X·C_X; +TR yükselen ve −TR düşen kenarla tetikleme, ~RESET ile kesme
+
+- Kondansatörün boşalma süresi (60 Ω·C·3) darbeye eklenir.
+
+### `cd4046b` — Faz kilitlemeli döngü (CD4046B)
+
+Takma adlar: `cd4046`, `4046`, `hef4046`
+
+Doğrulama: TI SCHS043: f_min = 1/[R2·(C1 + 32 pF)], f_max = f_min + 1/[R1·(C1 + 32 pF)]; PC1 XOR, PC2 faz-frekans algılayıcı
+
+- VCO frekansı veri sayfası bağıntısını tam doğrusal izler; gerçek parçada VCO_IN ≈ 1 V altında durur ve uçlarda eğrilir.
+- C1A/C1B uçlarındaki dalga ±V_DD/4 arasındadır; gerçek parçada −0,7 V … V_DD/2’dir (frekans aynıdır).
+- DC çözümünde osilatör durur.
+
+### `cd4047b` — Kararsız / tek atımlı multivibratör (CD4047B)
+
+Takma adlar: `cd4047`, `4047`, `hef4047`
+
+Doğrulama: TI SCHS044: OSC periyodu 2,2·R·C, Q periyodu 4,4·R·C, tek atım 2,48·R·C
+
+- RETRIGGER girişi süreyi bir osilatör periyodu (2,2·R·C) uzatır.
+- DC çözümünde osilatör durur.
+
+### `cd4541b` — Programlanabilir zamanlayıcı (CD4541B)
+
+Takma adlar: `cd4541`, `4541`, `mc14541`
+
+Doğrulama: TI SCHS085: f = 1/(2,3·R_TC·C_TC); A/B = 00 → 2^13, 01 → 2^10, 10 → 2^8, 11 → 2^16; tek çevrimde yarım periyot sonra çıkış döner
+
+- Osilatör periyodu 2,3·R_TC·C_TC’dir; R_S yalnızca giriş akımını sınırlar.
+- Sayaç kalkışta her zaman sıfırlanır; AR ucu yalnızca belgelidir.
+- 65536’ya bölmede binlerce osilatör çevrimi çözülür; uzun süreler yavaş ilerler.
+
+### `mcp41010` — SPI sayısal potansiyometre (MCP41010, 10 kΩ, 256 basamak)
+
+Doğrulama: Microchip DS11195: R_WB = R_AB·D/256 + R_W; 16 bitlik çerçeve, C1C0 = 01 yaz, 10 kapat; açılışta D = 0x80
+
+- Direnç uçları besleme rayları arasında kalmalıdır (gerçek parçada koruma diyotları iletir).
+
+### `x9c103` — Yukarı/aşağı sayısal potansiyometre (X9C103, 10 kΩ, 100 basamak)
+
+Takma adlar: `x9c103s`, `x9c103p`
+
+Doğrulama: Renesas FN8222: INC düşen kenarında bir basamak, 99 direnç dilimi, R_W = 40 Ω; uçlarda durur
+
+- CS yükselirken INC yüksekse konum kalıcı belleğe yazılır; bellek yalnızca çalışma süresince saklanır.
+
+### `txb0104` — Yönü kendi bulan 4 kanallı seviye çevirici (TXB0104)
+
+Takma adlar: `txb0104pwr`
+
+Doğrulama: TI SCES650: iki yönlü çeviri, 4 kΩ tutma direnci, OE düşükken bütün uçlar yüksek empedans
+
+- Her iki uç da 4 kΩ ile tutulur; 50 kΩ’dan küçük çekme dirençleriyle ya da açık kollektörlü (I²C) hatlarla kullanılmaz.
+- Kenar hızlandırıcısı 15 ns süren 50 Ω’luk sürücüdür.
 
 ### `pcf8574` — I²C 8 bit giriş/çıkış genişletici (PCF8574)
 

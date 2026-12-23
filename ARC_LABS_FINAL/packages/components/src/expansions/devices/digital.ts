@@ -41,6 +41,15 @@ const LINKS: readonly (readonly [family: string, models: readonly string[]])[] =
   ['usb-serial', ['ch340c', 'ch340g', 'ft232rl']],
 ];
 
+/** Zamanlayıcılar, faz kilitli çevrim ve seviye çeviriciler: bacak adları modelle aynıdır. */
+const TIMERS: readonly (readonly [family: string, models: readonly string[]])[] = [
+  ['monostable', ['74hc123', '74ls123', 'cd14538b']],
+  ['multivibrator', ['cd4047b']],
+  ['phase-locked-loop', ['cd4046b']],
+  ['programmable-timer', ['cd4541b']],
+  ['level-shifter', ['txb0104']],
+];
+
 /** Sayısal entegreler: bellekler, port genişleticiler, saatler, PWM üreteçleri, hat sürücüler. */
 export const DIGITAL_DEVICES: readonly DeviceRow[] = [
   ...MEMORIES.map(([match, model]): DeviceRow => ({ match, family: 'memory', model })),
@@ -48,7 +57,9 @@ export const DIGITAL_DEVICES: readonly DeviceRow[] = [
   ...CLOCKS.map((model): DeviceRow => ({ match: new RegExp(`^${model}$`), family: 'real-time-clock', model, inputs: { clockSet: false } })),
   { match: /^pca9685$/, family: 'pwm-driver', model: 'pca9685' },
   { match: /^pca9685-servo-driver-board$/, family: 'pwm-driver', model: 'pca9685-module' },
-  ...LINKS.flatMap(([family, models]) =>
+  ...[...LINKS, ...TIMERS].flatMap(([family, models]) =>
     models.map((model): DeviceRow => ({ match: new RegExp(`^${model}$`), family, model })),
   ),
+  { match: /^mcp41010$/, family: 'digital-potentiometer', model: 'mcp41010', map: { resistance: 'totalResistance' } },
+  { match: /^x9c103$/, family: 'digital-potentiometer', model: 'x9c103', map: { resistance: 'totalResistance' }, inputs: { wiperStart: 50 } },
 ];
