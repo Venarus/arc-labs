@@ -14,6 +14,7 @@ import type { NotredaModule } from '@notreda/core/src/integration/moduleTypes';
 import { CONTRACT_VERSION, type SimulationAnalysisType } from '@notreda/shared';
 import simulationPackage from '@notreda/simulation/package.json';
 import { SimulationService } from '../integration/simulation/service';
+import { visualsStore } from '../integration/simulation/visuals';
 import { browserWorkers } from '../integration/simulation/workers';
 import { reportDiagnostic } from '../renderer/app/stores';
 
@@ -32,6 +33,11 @@ const adapter: NotredaModule<'@notreda/simulation'> = {
   activate(context) {
     const active = new SimulationService(context, browserWorkers);
     service = active;
+    // The screens of the 3D view show the pictures of the run.
+    active.store.subscribe(() => {
+      const { visuals } = active.store.getState();
+      if (visualsStore.getState().visuals !== visuals) visualsStore.setState({ visuals });
+    });
     // File > Export: the circuit as the engine solves it, as a SPICE3 netlist. The generator of
     // the engine is loaded when the format is first used.
     context.exchange.registerExporter({
@@ -59,6 +65,7 @@ const adapter: NotredaModule<'@notreda/simulation'> = {
   deactivate() {
     service?.dispose();
     service = null;
+    visualsStore.setState({ visuals: {} });
   },
 };
 

@@ -6,6 +6,7 @@
  */
 import { traceHeight } from './displays';
 import type { CharacterLcdContent, DisplayContent, GeneratorContent, MultimeterContent, OscilloscopeContent, SupplyContent } from './displays';
+import { paintPixels } from './screens/pixels';
 
 /** The part of the 2D canvas API the painters use (a real context, or a recorder in tests). */
 export type Painter = Pick<
@@ -312,6 +313,9 @@ export function paintDisplay(ctx: Painter, width: number, height: number, conten
       break;
     case 'character-lcd':
       paintCharacterLcd(ctx, width, height, content);
+      break;
+    case 'graphic':
+      paintPixels(ctx, width, height, content.image);
       break;
   }
   ctx.restore();

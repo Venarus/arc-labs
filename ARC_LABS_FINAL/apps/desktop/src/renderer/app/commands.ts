@@ -7,7 +7,7 @@
  * selected part needs a selected part, the camera commands need the 3D bench.
  */
 import type { Selection } from '@notreda/core/src/integration/moduleTypes';
-import { VIEW_ORIENTATIONS } from '@notreda/core/src/integration/moduleApis';
+import { VIEW_ORIENTATIONS, type ViewportTool } from '@notreda/core/src/integration/moduleApis';
 import { LAYOUT_WORKSPACES, SETTINGS_LIMITS, type LayoutWorkspace, type SavedLayout } from '@notreda/core/src/shared/settings';
 import type { Project, SimulationAnalysisType } from '@notreda/shared';
 import { actions, dispatchSafely } from './actions';
@@ -28,10 +28,11 @@ import {
   setOrientation,
   setSelection,
   setWorkspace,
+  showSimulationPanel,
   toggleFavorite,
   updateSettings,
 } from './services';
-import { isEditorWorkspace, libraryStore, panelOpen, settingsStore, simulationStore, uiStore, WORKSPACES, type SimulationStatus, type WorkspaceId } from './stores';
+import { isEditorWorkspace, libraryStore, panelOpen, settingsStore, SIMULATION_PANELS, simulationStore, uiStore, WORKSPACES, type SimulationStatus, type WorkspaceId } from './stores';
 
 export interface AppCommandContext {
   screen: 'welcome' | 'workspace';
@@ -351,7 +352,33 @@ commandCatalogue.register('simulation', (context) => {
       );
     }
   }
+  for (const panel of SIMULATION_PANELS) {
+    list.push(
+      command(`simulation.panel:${panel}`, 'simulation', 'showPanel', () => showSimulationPanel(panel), {
+        params: { panel: t(`panels.${panel}`) },
+        keywords: ['panel', 'sekme', 'tab', panel],
+      }),
+    );
+  }
   return list;
+});
+
+/** The tools of the 3D bench with the key each one has there. */
+const BENCH_TOOLS: readonly { tool: ViewportTool; label: string; shortcut?: string }[] = [
+  { tool: 'select', label: 'viewport.toolSelect', shortcut: 'S' },
+  { tool: 'move', label: 'viewport.toolMove', shortcut: 'T' },
+  { tool: 'rotate', label: 'viewport.toolRotate', shortcut: 'D' },
+  { tool: 'wire', label: 'viewport.toolWire', shortcut: 'K' },
+  { tool: 'pan', label: 'viewport.toolPan' },
+  { tool: 'orbit', label: 'viewport.toolOrbit' },
+];
+
+commandCatalogue.register('bench-tools', (context) => {
+  if (!context.laboratory || !context.canPlace) return [];
+  const current = uiStore.getState().tool;
+  return BENCH_TOOLS.filter(({ tool }) => tool !== current).map(({ tool, label, shortcut }) =>
+    command(`view.tool:${tool}`, 'view', 'benchTool', () => uiStore.setState({ tool }), { params: { tool: i18n.tx(label) }, ...(shortcut ? { shortcut } : {}), keywords: ['araç', 'tool', tool] }),
+  );
 });
 
 /** The simulation history of the project (diagnostics panel); available without the simulation module too. */

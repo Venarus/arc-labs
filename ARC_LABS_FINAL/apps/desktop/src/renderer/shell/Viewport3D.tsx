@@ -9,7 +9,9 @@ import { useModules, useSession, useStore, useT } from '../app/hooks';
 import { dispatchEdit, registry, resolveDefinition, setDragPlacementHandler, setOrientation, setPlacementHandler, setSelection, viewportBus } from '../app/services';
 import { libraryStore, settingsStore, simulationStore, uiStore } from '../app/stores';
 import { unplacedComponents, unresolvedConnections } from '../../integration/eda/unresolved';
+import { ScreenDock } from '../../integration/simulation/screens/Screens';
 import { readSimulationSettings } from '../../integration/simulation/settings';
+import { visualsStore } from '../../integration/simulation/visuals';
 import { Button, EmptyState, IconButton } from '../ui/controls';
 import { ICON } from '../ui/icons';
 import { WireColorPalette } from '../ui/WireColorPalette';
@@ -211,19 +213,21 @@ export function Viewport3D() {
   }, [view, computed, display.netVoltages, display.pinCurrents]);
 
   // The screens of instruments and display modules show what the simulation reported for them:
-  // the reading of a multimeter, the traces of an oscilloscope, the characters of an LCD.
+  // the reading of a multimeter, the traces of an oscilloscope, the characters of an LCD, the
+  // pixels of an OLED.
   const displays = useMemo(() => (view ? new ComponentDisplays(view, resolveDefinition) : null), [view]);
   useEffect(() => () => displays?.dispose(), [displays]);
   const document_ = useSession((state) => state.document);
+  const visuals = useStore(visualsStore, (state) => state.visuals);
   useEffect(() => {
     if (!displays) return;
-    guarded('setComponentDisplay', () => displays.update(document_, computed));
+    guarded('setComponentDisplay', () => displays.update(document_, computed, visuals));
     // How many screens the bench has and how many of them show a picture, for diagnostics and tests.
     const { screens, lit, paints } = displays.getStatistics();
     mounted.containerRef.current?.setAttribute('data-screens', `${lit}/${screens}`);
     mounted.containerRef.current?.setAttribute('data-screen-paints', String(paints));
     // `definitions` is a dependency on purpose: a screen appears once its definition is known.
-  }, [displays, document_, computed, definitions, mounted.containerRef]);
+  }, [displays, document_, computed, visuals, definitions, mounted.containerRef]);
 
   // The colour of the wires that are drawn next. A selected wire shows its own colour in the
   // palette, and choosing a colour there recolours it - one command, one undo step; the two
@@ -413,6 +417,7 @@ export function Viewport3D() {
       )}
 
       {engineAvailable && mounted.status !== 'failed' && <UnresolvedNotice />}
+      {engineAvailable && mounted.status === 'ready' && <ScreenDock project={document_} result={computed} />}
 
       {/* An empty bench says how a circuit is started; the note goes with the first part. */}
       {engineAvailable && mounted.status === 'ready' && components !== null && components.length === 0 && (

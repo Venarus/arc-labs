@@ -563,6 +563,8 @@ export class ServoMotor extends StampedElement {
     return {
       state: {
         angleDeg: this.angle,
+        // The same angle as `servo.write()` counts it: from the end stop, not from the middle.
+        positionDeg: this.angle - this.parameters.angleMin,
         targetDeg: this.target,
         pulseWidth: this.pulseWidth,
         moving: this.moving,

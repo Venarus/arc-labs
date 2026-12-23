@@ -12,6 +12,7 @@
  */
 import type { LibraryDisplay } from '@notreda/components';
 import type { ParameterValue } from '@notreda/shared';
+import type { ComponentVisualState, ScreenImage } from '@notreda/simulation';
 
 export type Quantities = Readonly<Record<string, number | string | boolean>>;
 export type Parameters = Readonly<Record<string, ParameterValue>>;
@@ -81,7 +82,13 @@ export interface CharacterLcdContent {
   cursor: number;
 }
 
-export type DisplayContent = MultimeterContent | OscilloscopeContent | GeneratorContent | SupplyContent | CharacterLcdContent;
+/** The pixels of a graphic display, as its controller drives them. */
+export interface GraphicContent {
+  kind: 'graphic';
+  image: ScreenImage;
+}
+
+export type DisplayContent = MultimeterContent | OscilloscopeContent | GeneratorContent | SupplyContent | CharacterLcdContent | GraphicContent;
 
 /** Number of points and vertical counts of an oscilloscope trace as the engine encodes it. */
 const TRACE_CENTRE = 128;
@@ -353,16 +360,16 @@ function characterLcd(display: LibraryDisplay, quantities: Quantities | null): C
 }
 
 /** Screen types this module draws. A model with another type keeps its own dark screen. */
-export const SUPPORTED_DISPLAY_TYPES: readonly string[] = ['multimeter', 'oscilloscope', 'function-generator', 'instrument-readout', 'character-lcd'];
+export const SUPPORTED_DISPLAY_TYPES: readonly string[] = ['multimeter', 'oscilloscope', 'function-generator', 'instrument-readout', 'character-lcd', 'graphic-oled'];
 
 /**
  * The content of the screen of a component, or null when the screen is dark: the instrument is
  * switched off, the module is not powered, or the application has no model of the display.
  *
  * `quantities` is what the simulation reported for the component with its last result, or null
- * when no result of the present circuit exists.
+ * when no result of the present circuit exists; `visual` carries the pixels of a graphic display.
  */
-export function displayContent(display: LibraryDisplay, parameters: Parameters, quantities: Quantities | null): DisplayContent | null {
+export function displayContent(display: LibraryDisplay, parameters: Parameters, quantities: Quantities | null, visual?: ComponentVisualState): DisplayContent | null {
   switch (display.type) {
     case 'multimeter':
       return multimeter(parameters, quantities);
@@ -374,6 +381,8 @@ export function displayContent(display: LibraryDisplay, parameters: Parameters, 
       return supply(parameters, quantities);
     case 'character-lcd':
       return characterLcd(display, quantities);
+    case 'graphic-oled':
+      return visual?.screen ? { kind: 'graphic', image: visual.screen } : null;
     default:
       return null;
   }
@@ -382,7 +391,7 @@ export function displayContent(display: LibraryDisplay, parameters: Parameters, 
 /** Pixel size of the canvas of a screen: wide enough to read, no larger than the screen deserves. */
 export function displayResolution(display: LibraryDisplay): { width: number; height: number } {
   const [widthMm, heightMm] = display.sizeMm;
-  const width = display.type === 'oscilloscope' ? 512 : display.type === 'character-lcd' ? 512 : 320;
+  const width = display.type === 'oscilloscope' || display.type === 'character-lcd' || display.type === 'graphic-oled' ? 512 : 320;
   return { width, height: Math.max(32, Math.round((width * heightMm) / widthMm)) };
 }
 

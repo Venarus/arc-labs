@@ -10,6 +10,7 @@ import {
   CodeXml,
   Gauge,
   Info,
+  MonitorSmartphone,
   PanelBottom,
   PanelRight,
   Pause,
@@ -28,7 +29,7 @@ import type { Project, SimulationAnalysisType } from '@notreda/shared';
 import { actions } from '../../../renderer/app/actions';
 import { useStore } from '../../../renderer/app/hooks';
 import { session } from '../../../renderer/app/services';
-import { simulationStore, uiStore } from '../../../renderer/app/stores';
+import { simulationStore, uiStore, type SimulationPanel } from '../../../renderer/app/stores';
 import { Button, EmptyState, IconButton, Select, Switch } from '../../../renderer/ui/controls';
 import { ErrorBoundary } from '../../../renderer/ui/ErrorBoundary';
 import { ICON } from '../../../renderer/ui/icons';
@@ -43,23 +44,24 @@ import { definitionOf, ServiceContext, updateSettings, useProject, useRun, useSe
 import { Field, NumberField, PinPicker } from './fields';
 import { GeneratorPanel, LogicPanel, MultimeterPanel, OscilloscopePanel, SupplyPanel } from './instruments';
 import { PlotPanel, ResultsPanel } from './panels';
+import { ScreensPanel } from './screens';
 import { SerialPanel } from './serial';
 import type { StringKey } from './strings';
 import './workbench.css';
 
 const ANALYSES: readonly SimulationAnalysisType[] = ['dc-operating-point', 'transient', 'ac-sweep', 'dc-sweep', 'interactive'];
 
-type TabId = 'mcu' | 'serial' | 'controls' | 'results' | 'plot' | 'multimeter' | 'oscilloscope' | 'generator' | 'supply' | 'logic';
-
 /**
  * The panels in the order they are used: write the program, operate the circuit, look at what came out,
- * then measure with the instruments. A new panel is one more line here (and its label in strings.ts).
+ * then measure with the instruments. A new panel is one more line here, its id in `SIMULATION_PANELS`
+ * (stores.ts), its label in strings.ts and its name for the command palette in `commands.panels`.
  */
-const TAB_GROUPS: readonly (readonly { id: TabId; icon: ReactNode; panel: () => ReactNode }[])[] = [
+const TAB_GROUPS: readonly (readonly { id: SimulationPanel; icon: ReactNode; panel: () => ReactNode }[])[] = [
   [
     { id: 'mcu', icon: <CodeXml {...ICON} />, panel: () => <CodePanel /> },
     { id: 'serial', icon: <SquareTerminal {...ICON} />, panel: () => <SerialPanel /> },
     { id: 'controls', icon: <SlidersHorizontal {...ICON} />, panel: () => <ControlsPanel /> },
+    { id: 'screens', icon: <MonitorSmartphone {...ICON} />, panel: () => <ScreensPanel /> },
   ],
   [
     { id: 'results', icon: <Table2 {...ICON} />, panel: () => <ResultsPanel /> },
@@ -74,9 +76,6 @@ const TAB_GROUPS: readonly (readonly { id: TabId; icon: ReactNode; panel: () => 
   ],
 ];
 const TABS = TAB_GROUPS.flat();
-
-/** The tab stays selected while the user visits another workspace. Until one is chosen the circuit decides: with a board its program comes first. */
-let rememberedTab: TabId | null = null;
 
 function updateAnalysis<Key extends keyof AnalysisSettings>(key: Key, patch: Partial<AnalysisSettings[Key]>): void {
   updateSettings((settings) => ({ ...settings, analysis: { ...settings.analysis, [key]: { ...settings.analysis[key], ...patch } } }), `analysis:${key}:${Object.keys(patch).join(',')}`);
@@ -266,7 +265,7 @@ function RunBar({ project }: { project: Project }) {
  * The tabs of the workbench, in groups. With both side panels of the application open they do not all fit
  * on an ordinary screen: the strip scrolls, and while tabs are hidden on a side an arrow says so and brings them in.
  */
-function TabStrip({ tab, onSelect }: { tab: TabId; onSelect(id: TabId): void }) {
+function TabStrip({ tab, onSelect }: { tab: SimulationPanel; onSelect(id: SimulationPanel): void }) {
   const { s } = useTexts();
   const strip = useRef<HTMLDivElement | null>(null);
   const [hidden, setHidden] = useState({ overflowing: false, before: false, after: false });
@@ -369,7 +368,10 @@ export function Workbench() {
   const { s } = useTexts();
   const project = useProject();
   const outdated = useRun((snapshot) => snapshot.outdated);
-  const [tab, setTab] = useState<TabId>(() => rememberedTab ?? (project && boardsOf(project).length > 0 ? 'mcu' : 'results'));
+  // The chosen panel stays while the user visits another workspace. Until one is chosen the circuit decides: with a board its program comes first.
+  const chosen = useStore(uiStore, (state) => state.simulationPanel);
+  const [first] = useState<SimulationPanel>(() => (project && boardsOf(project).length > 0 ? 'mcu' : 'results'));
+  const tab = chosen ?? first;
   if (!project) {
     return (
       <div className="nl-sim-workbench" data-testid="sim-workbench">
@@ -381,13 +383,7 @@ export function Workbench() {
     <div className="nl-sim-workbench" data-testid="sim-workbench" data-tab={tab}>
       <RunBar project={project} />
       <div className="nl-sim-main">
-        <TabStrip
-          tab={tab}
-          onSelect={(id) => {
-            rememberedTab = id;
-            setTab(id);
-          }}
-        />
+        <TabStrip tab={tab} onSelect={(simulationPanel) => uiStore.setState({ simulationPanel })} />
         <FailureBanner />
         {outdated && (
           <div className="nl-sim-banner" role="status" data-testid="sim-outdated">

@@ -30,6 +30,7 @@ import {
   simulationStore,
   uiStore,
   type DialogState,
+  type SimulationPanel,
   type WorkspaceId,
 } from './stores';
 
@@ -159,6 +160,11 @@ export function navigateSelection(direction: -1 | 1): boolean {
 
 export function setWorkspace(workspace: WorkspaceId): void {
   uiStore.setState({ workspace });
+}
+
+/** Shows the simulation workspace with one of its panels: the code, the serial port, an instrument … */
+export function showSimulationPanel(panel: SimulationPanel): void {
+  uiStore.setState({ workspace: 'simulation', simulationPanel: panel });
 }
 
 export type ViewportCommand =

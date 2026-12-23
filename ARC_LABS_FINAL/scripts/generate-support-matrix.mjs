@@ -52,7 +52,7 @@ const footprints = createDefaultFootprintLibrary();
 
 const SIMULATION_READY = new Set(['validated-full', 'validated-simplified', 'experimental']);
 /** Screen types the application draws from simulation results (apps/desktop/src/integration/simulation/displays.ts). */
-const DRAWN_SCREENS = new Set(['multimeter', 'oscilloscope', 'function-generator', 'instrument-readout', 'character-lcd']);
+const DRAWN_SCREENS = new Set(['multimeter', 'oscilloscope', 'function-generator', 'instrument-readout', 'character-lcd', 'graphic-oled']);
 
 /** Every component with the package it belongs to and the binding that package gives it. */
 const entries = catalog.components.map((entry) => ({ entry, packageId: catalog.packageId, binding: bindingOf(entry.id), packageFootprints: null, family: null }));

@@ -1,0 +1,217 @@
+/* Screens of the running circuit ------------------------------------------- */
+
+/* A picture drawn on a canvas (screens/painter.ts). It shrinks with its card and never grows blurred. */
+.nl-screen {
+  display: block;
+  max-width: 100%;
+  max-height: 100%;
+  margin: 0 auto;
+  border-radius: 3px;
+  object-fit: contain;
+}
+
+/* The small screens over the 3D view. Only the cards take clicks; the bench below stays usable. */
+.nl-screendock {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+  max-width: min(420px, calc(100% - 24px));
+  pointer-events: none;
+}
+
+.nl-screendock > header {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 3px 2px 9px;
+  border: 1px solid var(--nl-line-2);
+  border-radius: var(--nl-radius-large);
+  background: rgba(17, 17, 19, 0.94);
+  color: var(--nl-fg-2);
+  font-size: var(--nl-text-small);
+  pointer-events: auto;
+}
+
+.nl-screendock > header > span {
+  margin-right: 4px;
+}
+
+.nl-screendock__cards {
+  display: flex;
+  flex-flow: row wrap-reverse;
+  align-items: flex-end;
+  justify-content: flex-end;
+  gap: 6px;
+}
+
+.nl-screendock__card {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  max-width: 200px;
+  padding: 6px;
+  border: 1px solid var(--nl-line-2);
+  border-radius: var(--nl-radius-large);
+  background: rgba(17, 17, 19, 0.94);
+  color: var(--nl-fg-2);
+  font: inherit;
+  font-size: var(--nl-text-caption);
+  text-align: left;
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+.nl-screendock__card .nl-screen {
+  max-height: 96px;
+}
+
+.nl-screendock__card > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.nl-screendock__card b,
+.nl-screencard__name b,
+.nl-activity b {
+  color: var(--nl-fg-0);
+  font-weight: 600;
+}
+
+.nl-screendock__card:hover,
+.nl-screencard:hover,
+.nl-activity:hover {
+  border-color: var(--nl-line-3);
+}
+
+.nl-screendock__card[data-selected='true'],
+.nl-screencard[data-selected='true'],
+.nl-activity[data-selected='true'] {
+  border-color: var(--nl-accent);
+}
+
+.nl-screendock__more {
+  padding: 4px 9px;
+  border: 1px solid var(--nl-line-2);
+  border-radius: var(--nl-radius-large);
+  background: rgba(17, 17, 19, 0.94);
+  color: var(--nl-accent);
+  font: inherit;
+  font-size: var(--nl-text-small);
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+/* The panel with every screen ---------------------------------------------- */
+.nl-screens {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 12px 14px 16px;
+}
+
+.nl-screens__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 10px;
+}
+
+.nl-screencard {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 8px;
+  min-width: 0;
+  padding: 10px;
+  border: 1px solid var(--nl-line-2);
+  border-radius: var(--nl-radius-large);
+  background: var(--nl-bg-0);
+  color: var(--nl-fg-2);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.nl-screencard .nl-screen {
+  max-height: 260px;
+}
+
+.nl-screencard__name {
+  overflow: hidden;
+  font-size: var(--nl-text-small);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.nl-screens__activities h3 {
+  margin: 0 0 8px;
+  color: var(--nl-fg-2);
+  font-size: var(--nl-text-small);
+  font-weight: 550;
+}
+
+.nl-screens__activities > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.nl-activity {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 26px;
+  padding: 0 10px 0 7px;
+  border: 1px solid var(--nl-line-2);
+  border-radius: 13px;
+  background: var(--nl-bg-1);
+  color: var(--nl-fg-3);
+  font: inherit;
+  font-size: var(--nl-text-small);
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+}
+
+.nl-activity[data-on='true'] {
+  color: var(--nl-fg-1);
+}
+
+.nl-activity__icon {
+  display: inline-flex;
+  color: var(--nl-fg-3);
+}
+
+.nl-activity[data-on='true'] .nl-activity__icon {
+  color: var(--nl-accent);
+}
+
+/* A lamp shines in its own colour and as strongly as the part does. */
+.nl-activity[data-kind='light'] .nl-activity__icon {
+  width: 11px;
+  height: 11px;
+  border: 1px solid var(--nl-line-3);
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--lamp) calc(var(--lamp-level) * 100%), var(--nl-bg-3));
+  box-shadow: 0 0 calc(var(--lamp-level) * 9px) color-mix(in srgb, var(--lamp) calc(var(--lamp-level) * 100%), transparent);
+}
+
+.nl-activity[data-kind='light'] .nl-activity__icon svg {
+  display: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .nl-activity[data-kind='motor'][data-on='true'] .nl-activity__icon svg {
+    animation: nl-turn 1.4s linear infinite;
+  }
+}
+
+@keyframes nl-turn {
+  to {
+    transform: rotate(360deg);
+  }
+}

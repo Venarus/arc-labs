@@ -1,6 +1,6 @@
 /**
  * The screens of the components in the 3D view: the reading of a multimeter, the traces of an
- * oscilloscope, the characters of an LCD.
+ * oscilloscope, the characters of an LCD, the pixels of an OLED.
  *
  * For every component whose model has a screen the manager keeps one small canvas, draws on it
  * what the simulation reported for the component, and hands it to the 3D view. A canvas is
@@ -8,6 +8,7 @@
  */
 import { readLibraryExtension, type LibraryDisplay } from '@notreda/components';
 import type { ComponentDefinition, ComponentInstance, ParameterValue, Project, SimulationResult } from '@notreda/shared';
+import type { ComponentVisualState } from '@notreda/simulation';
 import { displayContent, displayResolution, SUPPORTED_DISPLAY_TYPES, type Quantities } from '../../integration/simulation/displays';
 import { paintDisplay, type Painter } from '../../integration/simulation/displayPainter';
 
@@ -65,9 +66,10 @@ export class ComponentDisplays {
 
   /**
    * Brings every screen up to date with the project and with the newest result of the
-   * simulation (`null` when there is none for the circuit as it is).
+   * simulation (`null` when there is none for the circuit as it is). `visuals` holds the pixels
+   * of the graphic displays, which are too large for the quantities of a result.
    */
-  update(project: Project | null, result: SimulationResult | null): void {
+  update(project: Project | null, result: SimulationResult | null, visuals: Readonly<Record<string, ComponentVisualState>> = {}): void {
     if (!this.supported) return;
     const components = project?.components ?? [];
     if (components !== this.lastComponents) {
@@ -86,7 +88,7 @@ export class ComponentDisplays {
     }
     for (const screen of this.screens) {
       const { component } = screen;
-      const content = displayContent(screen.display, { ...screen.defaults, ...component.parameters }, states.get(component.id) ?? null);
+      const content = displayContent(screen.display, { ...screen.defaults, ...component.parameters }, states.get(component.id) ?? null, result ? visuals[component.id] : undefined);
       const entry = this.entries.get(component.id);
       if (!content) {
         // A dark screen: the model shows its own glass.

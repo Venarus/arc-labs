@@ -41,6 +41,10 @@ export type DialogState =
 
 export type BottomTab = 'messages' | 'errors' | 'warnings' | 'simulation' | 'history';
 
+/** The panels of the simulation workbench, in the order of their tabs. */
+export const SIMULATION_PANELS = ['mcu', 'serial', 'controls', 'screens', 'results', 'plot', 'multimeter', 'oscilloscope', 'generator', 'supply', 'logic'] as const;
+export type SimulationPanel = (typeof SIMULATION_PANELS)[number];
+
 export interface UiState {
   screen: 'welcome' | 'workspace';
   workspace: WorkspaceId;
@@ -62,6 +66,8 @@ export interface UiState {
   simulationSplit: number;
   /** Where the simulation workbench stands: below the 3D laboratory, or at its right with the full height for code and plots. */
   simulationLayout: 'bottom' | 'side';
+  /** The panel of the simulation workbench; null until one is chosen: the circuit decides which one comes first. */
+  simulationPanel: SimulationPanel | null;
   leftTab: 'library' | 'project';
   /** Library categories the user expanded; kept while the application runs. */
   libraryExpanded: readonly ComponentCategoryId[];
@@ -93,6 +99,7 @@ export const uiStore = createStore<UiState>({
   bottomPanelHeight: DEFAULT_SETTINGS.ui.bottomPanelHeight,
   simulationSplit: 0.48,
   simulationLayout: 'bottom',
+  simulationPanel: null,
   leftTab: 'library',
   libraryExpanded: [],
   bottomTab: 'messages',
