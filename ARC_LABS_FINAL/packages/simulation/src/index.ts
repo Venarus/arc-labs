@@ -99,6 +99,10 @@ export * from './spice/index.ts';
 /* Mikrodenetleyici emülasyonu */
 export * from './microcontrollers/index.ts';
 
+/* Arduino programı (kod düzenleyici için) */
+export { checkBoardSketch, sketchBoardInfo } from './sketch/editor.ts';
+export type { SketchBoardInfo, SketchPin, SketchProblem } from './sketch/editor.ts';
+
 /* Entegrasyon yardımcıları */
 export { ProjectBuilder, parsePinShorthand } from './integration/projectBuilder.ts';
 export { ProjectValidationError, sanitizeDefinitions, sanitizeProject } from './integration/projectValidator.ts';

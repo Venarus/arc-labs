@@ -78,6 +78,10 @@ export interface InstrumentSource {
 export interface TranslateOptions {
   /** Compiled firmware (Intel HEX text) per microcontroller component ID. */
   firmware?: Readonly<Record<string, string>>;
+  /** Arduino source per component ID of a board; a board with firmware runs the firmware. */
+  sketches?: Readonly<Record<string, string>>;
+  /** Contents (Intel HEX or hexadecimal bytes) per component ID of a memory chip. */
+  memories?: Readonly<Record<string, string>>;
   /** Virtual sources to connect for this run. */
   sources?: readonly InstrumentSource[];
   /** AC sweep: the source whose amplitude is the reference of the transfer function. */
@@ -218,7 +222,7 @@ function liveSyncInterval(timeStep: number): number {
 function engineInstance(
   component: TranslatedComponent,
   instance: ComponentInstance,
-  firmware: string | undefined,
+  { firmware, sketches, memories }: TranslateOptions,
   liveTimeStep: number | undefined,
 ): { instance: EngineInstance; environment: ComponentEnvironment | null } {
   const binding = component.binding as ModelBinding;
@@ -228,10 +232,16 @@ function engineInstance(
     if (value === undefined) continue;
     parameters[modelParameter] = applyTransform(binding.transforms?.[parameterId], value);
   }
-  if (firmware !== undefined) {
-    parameters.firmware = firmware;
+  const image = firmware?.[instance.id];
+  const sketch = sketches?.[instance.id];
+  const contents = memories?.[instance.id];
+  if (image !== undefined) {
+    parameters.firmware = image;
     if (liveTimeStep !== undefined) parameters.syncInterval = liveSyncInterval(liveTimeStep);
+  } else if (sketch !== undefined) {
+    parameters.sketch = sketch;
   }
+  if (contents !== undefined) parameters.contents = contents;
 
   let environment: ComponentEnvironment | null = null;
   for (const [parameterId, input] of Object.entries(binding.environment ?? {})) {
@@ -335,7 +345,7 @@ export function translateCircuit(request: SimulationRequest, options: TranslateO
     if (component.role === 'connectivity') continue;
     if (component.role === 'model' && definition) {
       if (!engineDefinitions.has(definition.id)) engineDefinitions.set(definition.id, engineDefinition(definition, component.binding as ModelBinding));
-      const translated = engineInstance(component, instance, options.firmware?.[instance.id], request.analysis.type === 'interactive' ? request.analysis.timeStep : undefined);
+      const translated = engineInstance(component, instance, options, request.analysis.type === 'interactive' ? request.analysis.timeStep : undefined);
       engineComponents.push(translated.instance);
       if (translated.environment) (environment.components ??= {})[instance.id] = translated.environment;
       // The reference input of an AC sweep needs an amplitude; the user chose this source.

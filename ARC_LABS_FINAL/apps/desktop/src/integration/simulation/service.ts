@@ -19,7 +19,7 @@ import { createStore } from '@notreda/core/src/core/store/createStore';
 import type { SimulationObserver, SimulationSession, SimulationSessionState } from '@notreda/core/src/integration/moduleApis';
 import type { ModuleContext } from '@notreda/core/src/integration/moduleTypes';
 import type { PinReference, Project, SimulationAnalysis, SimulationAnalysisType, SimulationRequest, SimulationResult } from '@notreda/shared';
-import type { MultimeterConfig, RemoteSimulationHandle, SimulationProgress, SimulationResult as EngineResult, SimulationWorkerClient } from '@notreda/simulation';
+import type { ComponentVisualState, MultimeterConfig, RemoteSimulationHandle, SimulationProgress, SimulationResult as EngineResult, SimulationWorkerClient } from '@notreda/simulation';
 import { isBlocked, type TranslatedCircuit } from './circuitTranslator';
 import type { MeasuredReading, MeasureRequest, MeasureResponse } from './instrument.worker';
 import { createDiagnosticTranslator, failedResult, toContractResult, toLiveResult } from './resultTranslator';
@@ -51,6 +51,13 @@ export interface RunSnapshot {
    * during the run (see serialLog.ts). Kept for the whole run, across restarts of a live run.
    */
   serial: Readonly<Record<string, SerialLog>>;
+  /**
+   * What the parts look like at this moment, by component ID: screens, digits, lamps. An entry
+   * keeps its identity as long as nothing visible changed.
+   */
+  visuals: Readonly<Record<string, ComponentVisualState>>;
+  /** Arduino source the engine was given at the last (re)start, by component ID. */
+  sketches: Readonly<Record<string, string>>;
 }
 
 /** The worker the multimeter readings are computed in, as far as the service uses it. */
@@ -80,7 +87,7 @@ export interface SimulationServiceOptions {
 const DEFAULT_LOAD_TIMEOUT_MS = 20_000;
 const DEFAULT_STOP_TIMEOUT_MS = 4_000;
 
-const IDLE: RunSnapshot = { status: 'idle', analysisType: null, fraction: null, simulatedTime: null, plan: null, native: null, result: null, live: false, outdated: false, serial: {} };
+const IDLE: RunSnapshot = { status: 'idle', analysisType: null, fraction: null, simulatedTime: null, plan: null, native: null, result: null, live: false, outdated: false, serial: {}, visuals: {}, sketches: {} };
 
 interface ActiveRun {
   observer: SimulationObserver;
@@ -109,10 +116,23 @@ interface ActiveRun {
 
 const describe = (error: unknown): string => (error instanceof Error ? error.message : String(error));
 
-/** The part of the settings a running simulation depends on. */
+/**
+ * The part of the settings a running simulation follows. The Arduino source is not part of it:
+ * a program that is being typed is handed over when the user uploads it (`reload`), as on a real
+ * board.
+ */
 function runSettingsKey(settings: SimulationSettings): string {
   const firmware = Object.entries(settings.firmware).map(([componentId, image]) => `${componentId}:${image.name}:${image.hex.length}`);
-  return JSON.stringify([settings.analysis, settings.instruments.functionGenerator, settings.instruments.powerSupply, settings.instruments.oscilloscope.channels, settings.instruments.logicAnalyzer, firmware]);
+  const memories = Object.entries(settings.memories).map(([componentId, image]) => `${componentId}:${image.name}:${image.contents.length}`);
+  return JSON.stringify([settings.analysis, settings.instruments.functionGenerator, settings.instruments.powerSupply, settings.instruments.oscilloscope.channels, settings.instruments.logicAnalyzer, firmware, memories]);
+}
+
+const lampsOf = ({ screen: _screen, ...rest }: ComponentVisualState): string => JSON.stringify(rest);
+
+/** Two states that look the same; the pixels of a screen are compared only when its revision is the same. */
+function looksTheSame(a: ComponentVisualState, b: ComponentVisualState): boolean {
+  if (a.screen?.revision !== b.screen?.revision || a.screen?.data !== b.screen?.data || a.screen?.brightness !== b.screen?.brightness) return false;
+  return lampsOf(a) === lampsOf(b);
 }
 
 export class SimulationService {
@@ -245,7 +265,7 @@ export class SimulationService {
       run.parameters = parameterSignature(plan.request.circuit);
       run.signature = circuitSignature(plan.request.circuit);
       run.settingsKey = runSettingsKey(settings);
-      this.store.setState({ plan, analysisType: plan.request.analysis.type });
+      this.store.setState({ plan, analysisType: plan.request.analysis.type, sketches: plan.sketches });
 
       // A request the translation knows cannot be solved (an AC sweep without an input, a sweep
       // of a source that is not connected) ends here, with the note that says what is missing.
@@ -327,7 +347,24 @@ export class SimulationService {
     }
     const serial = this.absorbSerialStates(progress.components, plan, simulatedTime);
     if (serial) patch.serial = serial;
+    patch.visuals = this.visualsOf(progress.components, plan);
     this.store.setState(patch);
+  }
+
+  /** What the parts of the circuit look like; unchanged parts keep the object they had. */
+  private visualsOf(components: Readonly<Record<string, { visual?: ComponentVisualState }>> | undefined, plan: RunPlan): Readonly<Record<string, ComponentVisualState>> {
+    const before = this.store.getState().visuals;
+    if (!components) return before;
+    const after: Record<string, ComponentVisualState> = {};
+    let changed = false;
+    for (const [componentId, { visual }] of Object.entries(components)) {
+      if (!visual || !plan.circuit.components.has(componentId)) continue;
+      const old = before[componentId];
+      const same = old !== undefined && looksTheSame(old, visual);
+      after[componentId] = same ? old : visual;
+      if (!same) changed = true;
+    }
+    return changed || Object.keys(after).length !== Object.keys(before).length ? after : before;
   }
 
   /**
@@ -391,6 +428,7 @@ export class SimulationService {
       // The time the run really reached, not the time of its last progress report.
       simulatedTime: native && Number.isFinite(native.simulationTime) ? native.simulationTime : this.store.getState().simulatedTime,
       ...(serial ? { serial } : {}),
+      visuals: native && run.plan ? this.visualsOf(native.components, run.plan) : {},
     });
     run.observer.onResult(result);
     run.observer.onStateChange?.(state);
@@ -402,7 +440,7 @@ export class SimulationService {
     run.handle = null;
     run.state = 'failed';
     this.context.logger.error('Simulation failed', describe(error));
-    this.store.setState({ status: 'failed', live: false });
+    this.store.setState({ status: 'failed', live: false, visuals: {} });
     // The worker may be unusable after an error of its own; the next run gets a new one.
     this.dropClient();
     run.observer.onError({ code: error instanceof Error ? error.name : 'SIMULATION_ERROR', message: describe(error) });
@@ -497,6 +535,18 @@ export class SimulationService {
   private requestFor(document: Project, previous: SimulationRequest): SimulationRequest {
     const { request } = buildSimulationRequest(document, (definitionId) => this.context.definitions.resolve(definitionId), previous.analysis);
     return { ...request, id: previous.id };
+  }
+
+  /**
+   * Starts the running live simulation again with the project as it is now (the "upload" of a
+   * changed program). Returns false when no live simulation is running.
+   */
+  reload(): boolean {
+    const run = this.active;
+    const document = this.context.project.getDocument();
+    if (!run?.interactive || !run.plan || !document) return false;
+    this.restart(run, document);
+    return true;
   }
 
   /** A live simulation continues with the changed circuit: the running job is replaced. */

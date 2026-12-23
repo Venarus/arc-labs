@@ -6,8 +6,9 @@
  * Pure functions without worker or DOM, so the cross-module tests run exactly this code.
  */
 import type { ComponentInstance, ParameterValue, PinReference, SimulationAnalysisType, SimulationRequest } from '@notreda/shared';
-import { createDefaultRegistry, functionGeneratorParameters, isLiveParameter, type ModelRegistry, type ParameterMap } from '@notreda/simulation';
+import { functionGeneratorParameters, isLiveParameter, type ParameterMap } from '@notreda/simulation';
 import { AC_INPUT_MODELS, engineStateFor, INSTRUMENT_PREFIX, translateCircuit, type InstrumentSource, type TranslatedCircuit, type TranslatedComponent } from './circuitTranslator';
+import { modelRegistry, programmableModel } from './programmable';
 import { analysisFromSettings, type SimulationSettings } from './settings';
 
 export const FUNCTION_GENERATOR_ID = `${INSTRUMENT_PREFIX}fg`;
@@ -19,6 +20,8 @@ export interface RunPlan {
   circuit: TranslatedCircuit;
   /** Oscilloscope channel index -> ID of the recorded signal, for channels that are connected. */
   scopeSignals: ReadonlyMap<number, string>;
+  /** Arduino source the boards of this run were given, by component ID. */
+  sketches: Readonly<Record<string, string>>;
 }
 
 /** The virtual sources that are switched on and connected with both leads. */
@@ -85,11 +88,18 @@ export function planRun(hostRequest: SimulationRequest, settings: SimulationSett
   const acOutputNetId = netOf(settings.analysis.ac.output);
   if (acOutputNetId !== undefined && !probeNetIds.includes(acOutputNetId)) probeNetIds.push(acOutputNetId);
 
-  const present = new Set(request.circuit.components.map((component) => component.id));
-  const firmware: Record<string, string> = {};
-  for (const [componentId, image] of Object.entries(settings.firmware)) {
-    if (present.has(componentId)) firmware[componentId] = image.hex;
-  }
+  // Programs and memory contents go to parts that take them. What the project keeps for a part that
+  // was deleted or replaced by another one is left out.
+  const textsOf = <File>(files: Readonly<Record<string, File>>, kind: 'board' | 'memory', read: (file: File) => string): Record<string, string> =>
+    Object.fromEntries(
+      Object.entries(files).flatMap(([componentId, file]) => {
+        const modelId = lookup.components.get(componentId)?.binding?.modelId;
+        return modelId !== undefined && programmableModel(modelId)?.kind === kind ? [[componentId, read(file)]] : [];
+      }),
+    );
+  const firmware = textsOf(settings.firmware, 'board', (image) => image.hex);
+  const sketches = Object.fromEntries(Object.entries(textsOf(settings.sketches, 'board', (sketch) => sketch.source)).filter(([componentId]) => firmware[componentId] === undefined));
+  const memories = textsOf(settings.memories, 'memory', (image) => image.contents);
 
   // The reference input of an AC sweep: the chosen source of the circuit when it is an independent
   // source (a battery), otherwise the function generator when it is connected.
@@ -98,6 +108,8 @@ export function planRun(hostRequest: SimulationRequest, settings: SimulationSett
 
   const circuit = translateCircuit(request, {
     firmware,
+    sketches,
+    memories,
     sources,
     probeNetIds,
     digitalPins: settings.instruments.logicAnalyzer.channels,
@@ -111,7 +123,7 @@ export function planRun(hostRequest: SimulationRequest, settings: SimulationSett
     const signal = circuit.voltageProbes.get(netId);
     if (signal !== undefined) scopeSignals.set(index, signal);
   }
-  return { request, circuit, scopeSignals };
+  return { request, circuit, scopeSignals, sketches };
 }
 
 /* ------------------------------------------------------------------ */
@@ -177,12 +189,7 @@ export function logicChannelTraces(digital: readonly RecordedLogicTrace[], circu
 /* ------------------------------------------------------------------ */
 
 /** Which values a running simulation can take over is a property of the engine's models. */
-let registry: ModelRegistry | null = null;
-
-function takesOverLive(modelId: string, modelParameter: string): boolean {
-  registry ??= createDefaultRegistry();
-  return isLiveParameter(registry, modelId, modelParameter);
-}
+export const takesOverLive = (modelId: string, modelParameter: string): boolean => isLiveParameter(modelRegistry(), modelId, modelParameter);
 
 export type LiveUpdate = { kind: 'state'; updates: { componentId: string; state: ParameterMap }[] } | { kind: 'restart' };
 

@@ -1,6 +1,6 @@
 /**
- * What the simulation workspace remembers in the project: the parameters of every analysis,
- * the configuration of the virtual instruments and the firmware of microcontrollers.
+ * What the simulation workspace remembers in the project: the parameters of every analysis, the
+ * configuration of the virtual instruments, the programs of the boards and the contents of memories.
  *
  * Stored in `project.extensions['@notreda/simulation']`, so it is saved, restored, undone and
  * validated with the project. The data of a project file is untrusted: `readSimulationSettings`
@@ -14,6 +14,12 @@ export const SIMULATION_SETTINGS_VERSION = '1.0.0';
 
 /** Upper bound of a stored firmware image (Intel HEX text): 32 KiB flash is about 90 kB of text. */
 export const MAX_FIRMWARE_CHARACTERS = 512 * 1024;
+/** Upper bound of the source text of one board. */
+export const MAX_SKETCH_CHARACTERS = 256 * 1024;
+/** Upper bound of the contents of a memory chip (Intel HEX or hexadecimal bytes): 512 KiB of data is about 1.5 MB of text. */
+export const MAX_MEMORY_CHARACTERS = 2 * 1024 * 1024;
+/** Programs and memory images one project may hold. */
+const MAX_PROGRAMMED_PARTS = 64;
 
 export type TransientStart = 'operating-point' | 'zero-state';
 export type MultimeterModeSetting = 'dc-voltage' | 'ac-voltage' | 'dc-current' | 'ac-current' | 'resistance' | 'continuity' | 'diode';
@@ -72,12 +78,30 @@ export interface FirmwareImage {
   hex: string;
 }
 
+/** Arduino source of a board. A board with a firmware image runs the image. */
+export interface SketchFile {
+  /** File name shown to the user (no path). */
+  name: string;
+  source: string;
+}
+
+/** What a memory chip holds when the simulation starts. */
+export interface MemoryImage {
+  name: string;
+  /** Intel HEX text or hexadecimal bytes separated by blanks. */
+  contents: string;
+}
+
 export interface SimulationSettings {
   formatVersion: string;
   analysis: AnalysisSettings;
   instruments: InstrumentSettings;
   /** Firmware per microcontroller component ID. */
   firmware: Record<string, FirmwareImage>;
+  /** Arduino source per component ID of a board that runs sketches. */
+  sketches: Record<string, SketchFile>;
+  /** Contents per component ID of a memory chip. */
+  memories: Record<string, MemoryImage>;
   display: { netVoltages: boolean; pinCurrents: boolean };
 }
 
@@ -106,6 +130,8 @@ export function defaultSimulationSettings(): SimulationSettings {
       serialMonitor: { componentId: null, baud: 9600, lineEnding: 'lf' },
     },
     firmware: {},
+    sketches: {},
+    memories: {},
     display: { netVoltages: false, pinCurrents: false },
   };
 }
@@ -150,6 +176,27 @@ export function isIntelHexText(text: string): boolean {
   return records > 0;
 }
 
+/** True for text a memory chip can be filled with: Intel HEX, or bytes in hexadecimal form. */
+export function isMemoryText(text: string): boolean {
+  if (text.trim() === '' || text.length > MAX_MEMORY_CHARACTERS) return false;
+  if (text.trimStart().startsWith(':')) return /^[:0-9A-Fa-f\s]+$/.test(text);
+  return /^(?:(?:0x)?[0-9A-Fa-f]{1,2}(?:[\s,;]+|$))+$/i.test(text.trim()) || /^(?:[0-9A-Fa-f]{2})+$/.test(text.trim());
+}
+
+const fileName = (name: string): string => name.replace(/[\\/]/g, '_').slice(0, 120);
+
+/** Reads a map "component ID -> file" of a project; entries that are not well-formed are left out. */
+function filesPerComponent<File>(raw: unknown, read: (entry: Record<string, unknown>, name: string) => File | null): Record<string, File> {
+  const files: Record<string, File> = {};
+  if (!isRecord(raw)) return files;
+  for (const [componentId, entry] of Object.entries(raw).slice(0, MAX_PROGRAMMED_PARTS)) {
+    if (!isId(componentId) || !isRecord(entry) || typeof entry.name !== 'string') continue;
+    const file = read(entry, fileName(entry.name));
+    if (file !== null) files[componentId] = file;
+  }
+  return files;
+}
+
 export function sanitizeSimulationSettings(raw: unknown): SimulationSettings {
   const defaults = defaultSimulationSettings();
   if (!isRecord(raw)) return defaults;
@@ -181,15 +228,9 @@ export function sanitizeSimulationSettings(raw: unknown): SimulationSettings {
     };
   });
 
-  const firmware: Record<string, FirmwareImage> = {};
-  if (isRecord(raw.firmware)) {
-    for (const [componentId, image] of Object.entries(raw.firmware).slice(0, 64)) {
-      if (!isId(componentId) || !isRecord(image)) continue;
-      const { name, hex } = image;
-      if (typeof name !== 'string' || typeof hex !== 'string' || !isIntelHexText(hex)) continue;
-      firmware[componentId] = { name: name.replace(/[\\/]/g, '_').slice(0, 120), hex };
-    }
-  }
+  const firmware = filesPerComponent<FirmwareImage>(raw.firmware, ({ hex }, name) => (typeof hex === 'string' && isIntelHexText(hex) ? { name, hex } : null));
+  const sketches = filesPerComponent<SketchFile>(raw.sketches, ({ source }, name) => (typeof source === 'string' && source.length <= MAX_SKETCH_CHARACTERS ? { name, source } : null));
+  const memories = filesPerComponent<MemoryImage>(raw.memories, ({ contents }, name) => (typeof contents === 'string' && isMemoryText(contents) ? { name, contents } : null));
 
   const timePerDivision = oscilloscope.timePerDivision;
   const startFrequency = numberIn(ac.startFrequency, d.analysis.ac.startFrequency, 1e-6, 1e12);
@@ -264,6 +305,8 @@ export function sanitizeSimulationSettings(raw: unknown): SimulationSettings {
       },
     },
     firmware,
+    sketches,
+    memories,
     display: { netVoltages: bool(display.netVoltages, false), pinCurrents: bool(display.pinCurrents, false) },
   };
 }
