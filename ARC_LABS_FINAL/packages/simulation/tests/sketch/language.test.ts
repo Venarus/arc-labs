@@ -94,6 +94,22 @@ describe('kart kodu: dil çekirdeği', () => {
     )).toEqual(['ab5-q']);
   });
 
+  it('türemiş sınıfın write() tanımı temel sınıftaki öteki write() biçimlerini gizlemez', () => {
+    expect(lines(
+      'Port port; uint8_t bytes[3] = {1, 2, 3}; port.write((uint8_t)9); port.write(bytes, 3); out(port.count);',
+      `class Sink { public: virtual size_t write(uint8_t c) = 0; size_t write(const uint8_t* data, size_t n) { for (size_t i = 0; i < n; i++) write(data[i]); return n; } };
+       class Port : public Sink { public: int count = 0; size_t write(uint8_t c) { count++; return 1; } using Sink::write; };`,
+    )).toEqual(['4']);
+  });
+
+  it('ad uzayları düzleştirilir; değişken aynı adlı türü gizler', () => {
+    expect(lines('Kit::Button b = Kit::Button(); out(b.pin); out(Kit::twice(4)); int Button = 7; out(Button + 1);', 'namespace Kit { class Button { public: int pin = 3; }; int twice(int a) { return 2 * a; } }')).toEqual(['3', '8', '8']);
+  });
+
+  it('çok boyutlu dizi, ögesinin işaretçisine açıkça dönüştürülebilir', () => {
+    expect(lines("char* flat = (char*)keys; out(flat[5]); out(keys[2][1]);", "char keys[4][3] = {{'1','2','3'}, {'4','5','6'}, {'7','8','9'}, {'*','0','#'}};")).toEqual(['6', '8']);
+  });
+
   it('işlev kullanılmadan önce bildirilmek zorunda değildir (Arduino gibi)', () => {
     expect(runLanguage('void setup() { a(); stop(); }\nvoid loop() {}\nvoid a() { out(value); }\nint value = 5;').lines).toEqual(['5']);
   });

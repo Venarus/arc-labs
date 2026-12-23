@@ -10,7 +10,8 @@ import type { BoardProfile } from '../profiles.ts';
 import { ACTUATOR_LIBRARIES } from './actuators.ts';
 import { busLibraries } from './buses.ts';
 import { CHARACTER_LIBRARIES } from './characters.ts';
+import { SENSOR_LIBRARIES } from './sensors.ts';
 
 export function librariesFor(profile: BoardProfile): SketchLibrary[] {
-  return [...busLibraries(profile), ...ACTUATOR_LIBRARIES, ...CHARACTER_LIBRARIES];
+  return [...busLibraries(profile), ...ACTUATOR_LIBRARIES, ...CHARACTER_LIBRARIES, ...SENSOR_LIBRARIES];
 }

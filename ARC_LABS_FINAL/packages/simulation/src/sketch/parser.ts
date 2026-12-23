@@ -33,16 +33,17 @@ interface Declarator {
 
 export class Parser {
   readonly program: Program = { functions: new Map(), globals: [], structs: new Map(), constants: new Map() };
-  private readonly tokens: readonly Token[];
+  private readonly tokens: Token[];
   private readonly arch: Architecture;
-  private readonly scopes: Map<string, Type>[] = [new Map()];
+  /** Tür adları, iç içe geçme sırasıyla; `null` aynı adlı bir değişkenin türü gizlediğini söyler. */
+  private readonly scopes: Map<string, Type | null>[] = [new Map()];
   private index = 0;
   private lambdas = 0;
 
   constructor(tokens: readonly Token[], arch: Architecture) {
-    this.tokens = tokens;
+    this.tokens = [...tokens];
     this.arch = arch;
-    const root = this.scopes[0] as Map<string, Type>;
+    const root = this.scopes[0] as Map<string, Type | null>;
     root.set('String', STRING);
     root.set('any', ANY);
     root.set('handle', HANDLE);
@@ -119,6 +120,7 @@ export class Parser {
   private findType(name: string): Type | undefined {
     for (let i = this.scopes.length - 1; i >= 0; i--) {
       const type = this.scopes[i]?.get(name);
+      if (type === null) return undefined;
       // `any` ve `handle` yalnız kitaplıkların türüdür; kullanıcı bu adları değişkenlerinde kullanabilir.
       if (type !== undefined && !((type === ANY || type === HANDLE) && this.peek().file === '')) return type;
     }
@@ -126,7 +128,23 @@ export class Parser {
   }
 
   private defineType(name: string, type: Type): void {
-    (this.scopes[this.scopes.length - 1] as Map<string, Type>).set(name, type);
+    (this.scopes[this.scopes.length - 1] as Map<string, Type | null>).set(name, type);
+  }
+
+  /** Bir değişken, aynı adlı türü kendi kapsamında gizler ("int Button;" sonrasında `Button` değişkendir). */
+  private hideType(name: string): void {
+    if (this.findType(name) !== undefined) (this.scopes[this.scopes.length - 1] as Map<string, Type | null>).set(name, null);
+  }
+
+  /** Ad uzayları düzleştirilir: içindekiler geneldir, bundan sonraki "Ad::" önekleri atılır. */
+  private flatten(name: string): void {
+    let kept = this.index;
+    for (let read = this.index; read < this.tokens.length; read++) {
+      const token = this.tokens[read] as Token;
+      if (token.kind === 'id' && token.text === name && this.tokens[read + 1]?.text === '::') read += 1;
+      else this.tokens[kept++] = token;
+    }
+    this.tokens.length = kept;
   }
 
   /** `offset` konumunda bir tür adı mı başlıyor? */
@@ -347,7 +365,7 @@ export class Parser {
     }
     if (token.text === 'namespace' && token.kind === 'id') {
       this.next();
-      if (!this.is('{')) this.next();
+      if (!this.is('{')) this.flatten(this.next().text);
       this.expect('{');
       while (!this.accept('}')) this.external();
       return;
@@ -438,6 +456,7 @@ export class Parser {
     if (this.accept('=')) init = this.initializer();
     else if (this.is('{')) init = this.initializer();
     else if (this.accept('(')) args = this.callArguments(')');
+    if (owner === null) this.hideType(declared.name);
     const pointed = declared.type.kind === 'ptr' || (declared.type.kind === 'arr' && declared.type.of.kind === 'ptr');
     return {
       name: declared.name, type: declared.type, init, args, at: declared.at, owner,

@@ -9,7 +9,7 @@ import type { SourcePosition } from './lexer.ts';
 import { OP } from './opcodes.ts';
 import type { Opcode } from './opcodes.ts';
 import {
-  ANY, BOOL, CHAR, STRING, VOID, array, derivesFrom, int, isByte, isInteger, isNumeric, isPointer, isScalar, pointer, sameType, sizeOf, slotsOf, typeName, wrapNumber,
+  ANY, BOOL, CHAR, STRING, VOID, array, derivesFrom, elementOf, int, isByte, isInteger, isNumeric, isPointer, isScalar, pointer, sameType, sizeOf, slotsOf, typeName, wrapNumber,
 } from './types.ts';
 import type { Architecture, Field, StructDef, Type } from './types.ts';
 
@@ -1286,6 +1286,8 @@ export class Compiler {
         if (sameType(a, b) || a.kind === 'void' || b.kind === 'void' || (isByte(a) && isByte(b)) || a.kind === 'fn' || b.kind === 'fn') return;
         if (a.kind === 'int' && b.kind === 'int' && a.size === b.size) return;
         if (a.kind === 'struct' && b.kind === 'struct' && (derivesFrom(a.def, b.def) || (explicit && derivesFrom(b.def, a.def)))) return;
+        // Çok boyutlu dizi belleğe ardışık yerleşir: (char *)tablo ilk ögesini gösterir.
+        if (explicit && a.kind === 'arr' && sameType(elementOf(a), b)) return;
         this.fail(`${typeName(from)} ${typeName(to)} türüne dönüştürülemez: yorumlayıcı belleği bayt bayt yeniden yorumlayamaz. Değerleri kaydırma işlemleriyle (>> 8, & 0xFF) baytlara ayırın.`, at);
       }
       if (isInteger(from) && explicit) return;

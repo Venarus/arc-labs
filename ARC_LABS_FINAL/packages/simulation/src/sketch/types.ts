@@ -86,6 +86,8 @@ export const isNumeric = (type: Type): boolean => isInteger(type) || type.kind =
 export const isPointer = (type: Type): boolean => type.kind === 'ptr' || type.kind === 'arr' || type.kind === 'fn';
 /** Değeri tek göze sığan tür. */
 export const isScalar = (type: Type): boolean => type.kind !== 'struct' && type.kind !== 'arr';
+/** İç içe dizilerin en içteki öge türü. */
+export const elementOf = (type: Type): Type => (type.kind === 'arr' ? elementOf(type.of) : type);
 export const isByte = (type: Type): boolean => type.kind === 'bool' || (type.kind === 'int' && type.size === 1);
 
 export function slotsOf(type: Type): number {
