@@ -16,6 +16,7 @@ import { FAMILY_MODELS } from './library/families.ts';
 import { GATE_DRIVER_MODELS } from './library/gateDrivers.ts';
 import { LOGIC_FAMILY_MODELS } from './library/logic-family.ts';
 import { CLOCK_MODELS } from './library/clocks.ts';
+import { LINK_MODELS } from './library/links.ts';
 import { MEMORY_MODELS } from './library/memories.ts';
 import { DISPLAY_DRIVER_MODELS } from './library/displayDrivers.ts';
 import { PORT_EXPANDER_MODELS } from './library/portExpanders.ts';
@@ -61,6 +62,7 @@ export function builtinModels(): ComponentSimulationModel[] {
     ...LOGIC_FAMILY_MODELS,
     ...MEMORY_MODELS,
     ...CLOCK_MODELS,
+    ...LINK_MODELS,
     ...PORT_EXPANDER_MODELS,
     ...DISPLAY_DRIVER_MODELS,
     ...MICROCONTROLLER_MODELS,

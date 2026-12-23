@@ -32,11 +32,23 @@ const PORT_EXPANDERS = [
 
 const CLOCKS = ['ds1302', 'ds1307', 'ds3231', 'pcf8563'] as const;
 
-/** Sayısal entegreler: bellekler, port genişleticiler, saatler, PWM üreteçleri. */
+/** Hat sürücüler ve USB köprüleri: kapalı çevrim seviyeleri ve gerçek veri çerçeveleri modelden gelir. */
+const LINKS: readonly (readonly [family: string, models: readonly string[]])[] = [
+  ['rs232-transceiver', ['max232', 'max3232']],
+  ['rs485-transceiver', ['max485', 'max3485', 'sn75176b', 'sp3485']],
+  ['can-transceiver', ['mcp2551', 'tja1050', 'sn65hvd230']],
+  ['can-controller', ['mcp2515']],
+  ['usb-serial', ['ch340c', 'ch340g', 'ft232rl']],
+];
+
+/** Sayısal entegreler: bellekler, port genişleticiler, saatler, PWM üreteçleri, hat sürücüler. */
 export const DIGITAL_DEVICES: readonly DeviceRow[] = [
   ...MEMORIES.map(([match, model]): DeviceRow => ({ match, family: 'memory', model })),
   ...PORT_EXPANDERS.map((model): DeviceRow => ({ match: new RegExp(`^${model}$`), family: 'port-expander', model })),
   ...CLOCKS.map((model): DeviceRow => ({ match: new RegExp(`^${model}$`), family: 'real-time-clock', model, inputs: { clockSet: false } })),
   { match: /^pca9685$/, family: 'pwm-driver', model: 'pca9685' },
   { match: /^pca9685-servo-driver-board$/, family: 'pwm-driver', model: 'pca9685-module' },
+  ...LINKS.flatMap(([family, models]) =>
+    models.map((model): DeviceRow => ({ match: new RegExp(`^${model}$`), family, model })),
+  ),
 ];

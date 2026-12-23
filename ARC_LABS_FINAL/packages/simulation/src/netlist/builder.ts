@@ -13,7 +13,7 @@ import { PotentialUnionFind, UnionFind } from '../connectivity/unionFind.ts';
 import type { DiagnosticCollector } from '../diagnostics/collector.ts';
 import { Resistor } from '../models/elements/passive.ts';
 import type { ModelRegistry } from '../models/registry.ts';
-import type { AnalogBuildContext, MixedBuildHooks, ResolvedEnvironment } from '../models/types.ts';
+import type { AnalogBuildContext, ComponentSimulationModel, MixedBuildHooks, ResolvedEnvironment } from '../models/types.ts';
 import type {
   ComponentDefinition,
   EnvironmentInputs,
@@ -33,6 +33,20 @@ const ISOLATED_REFERENCE_RESISTANCE = 1;
 
 /** Bu değere kadar bir seri direnç veri hattını kesmez (sonlandırma / koruma direnci), Ω. */
 const MAX_BUS_SERIES_RESISTANCE = 1000;
+
+const PIN_IDS = new WeakMap<ComponentSimulationModel, ReadonlyMap<string, string>>();
+
+/** Modelin bacak adları (kimlik ya da takma ad) -> bacak kimliği. */
+function pinIdsOf(model: ComponentSimulationModel): ReadonlyMap<string, string> {
+  let ids = PIN_IDS.get(model);
+  if (ids === undefined) {
+    const entries = new Map<string, string>();
+    for (const spec of model.pins) for (const alias of spec.aliases ?? []) entries.set(alias, spec.id);
+    for (const spec of model.pins) entries.set(spec.id, spec.id);
+    PIN_IDS.set(model, (ids = entries));
+  }
+  return ids;
+}
 
 /** Seri veri yolları (I²C, SPI, UART) için hattın nereye uzandığını ve ölçüldüğünü bildirir. */
 function noteBusRole(mixed: MixedBuildHooks, element: AnalogElement): void {
@@ -206,7 +220,15 @@ export function compileProject(project: Project, options: CompileOptions): Compi
     if (resolved.status !== 'electrical' || model === null) continue;
     if (connectivity.disconnectedComponentIds.has(componentId)) continue;
     const privateNodes = new Map<string, number>();
-    const nodeOfModelPin = (pin: string): number => {
+    const pinIds = pinIdsOf(model);
+    // Yanlış yazılmış bacak adı sessizce boşta bir düğüm açmasın: modeli yazan kişi hatayı hemen görür.
+    const pinIdOf = (name: string): string => {
+      const id = pinIds.get(name);
+      if (id === undefined) throw new Error(`"${model.modelId}" modelinin "${name}" adlı bir bacağı yok.`);
+      return id;
+    };
+    const nodeOfModelPin = (name: string): number => {
+      const pin = pinIdOf(name);
       const definitionPin = resolved.definitionPinOf.get(pin);
       if (definitionPin !== undefined) {
         const node = pinNodes.get(definitionPin);
@@ -221,8 +243,9 @@ export function compileProject(project: Project, options: CompileOptions): Compi
       }
       return node;
     };
-    const isModelPinConnected = (pin: string): boolean => {
-      const definitionPin = resolved.definitionPinOf.get(pin);
+    // Modelde hiç bulunmayan bacak "bağlı değil" sayılır: ortak model kodu isteğe bağlı bacakları böyle sorar.
+    const isModelPinConnected = (name: string): boolean => {
+      const definitionPin = resolved.definitionPinOf.get(pinIds.get(name) ?? name);
       if (definitionPin === undefined) return false;
       const nodeIndex = connectivity.nodeOfPin(componentId, definitionPin);
       if (nodeIndex === undefined) return false;

@@ -111,6 +111,8 @@ export const SENSOR_DEVICES: readonly DeviceRow[] = [
   { match: /^dfplayer-mini$/, family: 'audio-module', model: 'dfplayer-mini', detail: 'Kartta parça dosyası yoktur; her parça ayrı bir ton olarak çalar.' },
   { match: /^max98357a-i2s-amplifier$/, family: 'audio-module', model: 'max98357a' },
   { match: /^ad9833-module$/, family: 'function-generator', model: 'ad9833', map: { clock: 'clockFrequency' } },
+  { match: /^max485-module$/, family: 'rs485-transceiver', model: 'max485-module' },
+  { match: /^mcp2515-can-module$/, family: 'can-controller', model: 'mcp2515-can-module' },
   { match: /^logic-level-converter-4ch$/, family: 'level-shifter', model: 'logic-level-converter' },
   { match: /^txs0108e(-module)?$/, family: 'level-shifter', model: 'txs0108e' },
 ];

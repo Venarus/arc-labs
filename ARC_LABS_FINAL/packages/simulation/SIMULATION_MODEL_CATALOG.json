@@ -3,22 +3,22 @@
   "package": "@notreda/simulation",
   "generatedBy": "scripts/generate-catalog.ts",
   "summary": {
-    "total": 455,
+    "total": 470,
     "byCapability": {
       "validated-full": 23,
-      "validated-simplified": 431,
+      "validated-simplified": 446,
       "not-implemented": 1
     },
     "byDomain": {
       "connectivity": 6,
-      "analog": 193,
-      "mixed": 149,
+      "analog": 203,
+      "mixed": 154,
       "instrument": 4,
       "digital": 100,
       "microcontroller": 2,
       "none": 1
     },
-    "simulationReady": 454
+    "simulationReady": 469
   },
   "models": [
     {
@@ -69246,6 +69246,1930 @@
         "reference": "Komut baytı, tekli ve blok aktarım, CH ve WP bitleri, 31 baytlık RAM; shiftOut/shiftIn ile denendi.",
         "tests": [
           "tests/models/clocks.test.ts"
+        ]
+      }
+    },
+    {
+      "modelId": "max232",
+      "aliases": [
+        "max232n",
+        "rs232-transceiver"
+      ],
+      "displayName": {
+        "tr": "RS-232 düzey dönüştürücü (MAX232)",
+        "en": "RS-232 line driver / receiver (MAX232)"
+      },
+      "category": "digital",
+      "domain": "analog",
+      "capability": "validated-simplified",
+      "capabilityLabel": "Basitleştirilmiş ve doğrulanmış",
+      "fidelity": "behavioral",
+      "analyses": {
+        "dc": true,
+        "ac": true,
+        "transient": true,
+        "digital": false
+      },
+      "pins": [
+        {
+          "id": "c1p",
+          "optional": true
+        },
+        {
+          "id": "vsp",
+          "aliases": [
+            "vp"
+          ],
+          "optional": true
+        },
+        {
+          "id": "c1n",
+          "optional": true
+        },
+        {
+          "id": "c2p",
+          "optional": true
+        },
+        {
+          "id": "c2n",
+          "optional": true
+        },
+        {
+          "id": "vsn",
+          "aliases": [
+            "vn"
+          ],
+          "optional": true
+        },
+        {
+          "id": "t2out",
+          "optional": true
+        },
+        {
+          "id": "r2in",
+          "optional": true
+        },
+        {
+          "id": "r2out",
+          "optional": true
+        },
+        {
+          "id": "t2in",
+          "optional": true
+        },
+        {
+          "id": "t1in",
+          "optional": true
+        },
+        {
+          "id": "r1out",
+          "optional": true
+        },
+        {
+          "id": "r1in",
+          "optional": true
+        },
+        {
+          "id": "t1out",
+          "optional": true
+        },
+        {
+          "id": "gnd",
+          "role": "ground"
+        },
+        {
+          "id": "vcc",
+          "role": "power"
+        }
+      ],
+      "parameters": [],
+      "limitations": [
+        "Şarj pompası ortalama değeriyle modellenir: C1 ve C2 bağlıysa çalışır, anahtarlama dalgalanması ve kondansatör değerinin etkisi yoktur.",
+        "Sürücü çıkışı 3 kΩ yükte yaklaşık ±7 V; kısa devre koruması yalnızca iç dirençle temsil edilir."
+      ],
+      "validation": {
+        "reference": "Veri sayfasındaki sürücü çıkış gerilimi, alıcı eşikleri ve 5 kΩ giriş direnci",
+        "tests": [
+          "tests/models/links.test.ts"
+        ]
+      }
+    },
+    {
+      "modelId": "max3232",
+      "aliases": [
+        "max3232n"
+      ],
+      "displayName": {
+        "tr": "RS-232 düzey dönüştürücü (MAX3232)",
+        "en": "RS-232 line driver / receiver (MAX3232)"
+      },
+      "category": "digital",
+      "domain": "analog",
+      "capability": "validated-simplified",
+      "capabilityLabel": "Basitleştirilmiş ve doğrulanmış",
+      "fidelity": "behavioral",
+      "analyses": {
+        "dc": true,
+        "ac": true,
+        "transient": true,
+        "digital": false
+      },
+      "pins": [
+        {
+          "id": "c1p",
+          "optional": true
+        },
+        {
+          "id": "vsp",
+          "aliases": [
+            "vp"
+          ],
+          "optional": true
+        },
+        {
+          "id": "c1n",
+          "optional": true
+        },
+        {
+          "id": "c2p",
+          "optional": true
+        },
+        {
+          "id": "c2n",
+          "optional": true
+        },
+        {
+          "id": "vsn",
+          "aliases": [
+            "vn"
+          ],
+          "optional": true
+        },
+        {
+          "id": "t2out",
+          "optional": true
+        },
+        {
+          "id": "r2in",
+          "optional": true
+        },
+        {
+          "id": "r2out",
+          "optional": true
+        },
+        {
+          "id": "t2in",
+          "optional": true
+        },
+        {
+          "id": "t1in",
+          "optional": true
+        },
+        {
+          "id": "r1out",
+          "optional": true
+        },
+        {
+          "id": "r1in",
+          "optional": true
+        },
+        {
+          "id": "t1out",
+          "optional": true
+        },
+        {
+          "id": "gnd",
+          "role": "ground"
+        },
+        {
+          "id": "vcc",
+          "role": "power"
+        }
+      ],
+      "parameters": [],
+      "limitations": [
+        "Şarj pompası ortalama değeriyle modellenir: C1 ve C2 bağlıysa çalışır, anahtarlama dalgalanması ve kondansatör değerinin etkisi yoktur.",
+        "Sürücü çıkışı 3 kΩ yükte yaklaşık ±5,3 V; kısa devre koruması yalnızca iç dirençle temsil edilir."
+      ],
+      "validation": {
+        "reference": "Veri sayfasındaki sürücü çıkış gerilimi, alıcı eşikleri ve 5 kΩ giriş direnci",
+        "tests": [
+          "tests/models/links.test.ts"
+        ]
+      }
+    },
+    {
+      "modelId": "max485",
+      "aliases": [
+        "rs485-transceiver",
+        "max485e"
+      ],
+      "displayName": {
+        "tr": "RS-485 alıcı-verici (MAX485)",
+        "en": "RS-485 transceiver (MAX485)"
+      },
+      "category": "digital",
+      "domain": "analog",
+      "capability": "validated-simplified",
+      "capabilityLabel": "Basitleştirilmiş ve doğrulanmış",
+      "fidelity": "behavioral",
+      "analyses": {
+        "dc": true,
+        "ac": true,
+        "transient": true,
+        "digital": false
+      },
+      "pins": [
+        {
+          "id": "ro",
+          "aliases": [
+            "r"
+          ],
+          "optional": true
+        },
+        {
+          "id": "re",
+          "aliases": [
+            "n_re"
+          ],
+          "optional": true
+        },
+        {
+          "id": "de",
+          "optional": true
+        },
+        {
+          "id": "di",
+          "aliases": [
+            "d"
+          ],
+          "optional": true
+        },
+        {
+          "id": "gnd",
+          "role": "ground"
+        },
+        {
+          "id": "a",
+          "optional": true
+        },
+        {
+          "id": "b",
+          "optional": true
+        },
+        {
+          "id": "vcc",
+          "role": "power"
+        }
+      ],
+      "parameters": [],
+      "limitations": [
+        "Hat gecikmesi ve yansıma modellenmez; sonlandırma direnci yalnızca gerilim bölücü olarak etki eder.",
+        "Alıcı eşiği −90 mV / −20 mV aralığındadır; açık hat bu nedenle yüksek (boşta) okunur. Isıl kapanma yoktur."
+      ],
+      "validation": {
+        "reference": "54 Ω yükte fark gerilimi, alıcı eşikleri ve üç durumlu çıkış (veri sayfası)",
+        "tests": [
+          "tests/models/links.test.ts"
+        ]
+      }
+    },
+    {
+      "modelId": "sn75176b",
+      "aliases": [
+        "sn75176"
+      ],
+      "displayName": {
+        "tr": "RS-485 alıcı-verici (SN75176B)",
+        "en": "RS-485 transceiver (SN75176B)"
+      },
+      "category": "digital",
+      "domain": "analog",
+      "capability": "validated-simplified",
+      "capabilityLabel": "Basitleştirilmiş ve doğrulanmış",
+      "fidelity": "behavioral",
+      "analyses": {
+        "dc": true,
+        "ac": true,
+        "transient": true,
+        "digital": false
+      },
+      "pins": [
+        {
+          "id": "ro",
+          "aliases": [
+            "r"
+          ],
+          "optional": true
+        },
+        {
+          "id": "re",
+          "aliases": [
+            "n_re"
+          ],
+          "optional": true
+        },
+        {
+          "id": "de",
+          "optional": true
+        },
+        {
+          "id": "di",
+          "aliases": [
+            "d"
+          ],
+          "optional": true
+        },
+        {
+          "id": "gnd",
+          "role": "ground"
+        },
+        {
+          "id": "a",
+          "optional": true
+        },
+        {
+          "id": "b",
+          "optional": true
+        },
+        {
+          "id": "vcc",
+          "role": "power"
+        }
+      ],
+      "parameters": [],
+      "limitations": [
+        "Hat gecikmesi ve yansıma modellenmez; sonlandırma direnci yalnızca gerilim bölücü olarak etki eder.",
+        "Alıcı eşiği −90 mV / −20 mV aralığındadır; açık hat bu nedenle yüksek (boşta) okunur. Isıl kapanma yoktur."
+      ],
+      "validation": {
+        "reference": "54 Ω yükte fark gerilimi, alıcı eşikleri ve üç durumlu çıkış (veri sayfası)",
+        "tests": [
+          "tests/models/links.test.ts"
+        ]
+      }
+    },
+    {
+      "modelId": "max3485",
+      "aliases": [],
+      "displayName": {
+        "tr": "RS-485 alıcı-verici (MAX3485)",
+        "en": "RS-485 transceiver (MAX3485)"
+      },
+      "category": "digital",
+      "domain": "analog",
+      "capability": "validated-simplified",
+      "capabilityLabel": "Basitleştirilmiş ve doğrulanmış",
+      "fidelity": "behavioral",
+      "analyses": {
+        "dc": true,
+        "ac": true,
+        "transient": true,
+        "digital": false
+      },
+      "pins": [
+        {
+          "id": "ro",
+          "aliases": [
+            "r"
+          ],
+          "optional": true
+        },
+        {
+          "id": "re",
+          "aliases": [
+            "n_re"
+          ],
+          "optional": true
+        },
+        {
+          "id": "de",
+          "optional": true
+        },
+        {
+          "id": "di",
+          "aliases": [
+            "d"
+          ],
+          "optional": true
+        },
+        {
+          "id": "gnd",
+          "role": "ground"
+        },
+        {
+          "id": "a",
+          "optional": true
+        },
+        {
+          "id": "b",
+          "optional": true
+        },
+        {
+          "id": "vcc",
+          "role": "power"
+        }
+      ],
+      "parameters": [],
+      "limitations": [
+        "Hat gecikmesi ve yansıma modellenmez; sonlandırma direnci yalnızca gerilim bölücü olarak etki eder.",
+        "Alıcı eşiği −90 mV / −20 mV aralığındadır; açık hat bu nedenle yüksek (boşta) okunur. Isıl kapanma yoktur."
+      ],
+      "validation": {
+        "reference": "54 Ω yükte fark gerilimi, alıcı eşikleri ve üç durumlu çıkış (veri sayfası)",
+        "tests": [
+          "tests/models/links.test.ts"
+        ]
+      }
+    },
+    {
+      "modelId": "sp3485",
+      "aliases": [],
+      "displayName": {
+        "tr": "RS-485 alıcı-verici (SP3485)",
+        "en": "RS-485 transceiver (SP3485)"
+      },
+      "category": "digital",
+      "domain": "analog",
+      "capability": "validated-simplified",
+      "capabilityLabel": "Basitleştirilmiş ve doğrulanmış",
+      "fidelity": "behavioral",
+      "analyses": {
+        "dc": true,
+        "ac": true,
+        "transient": true,
+        "digital": false
+      },
+      "pins": [
+        {
+          "id": "ro",
+          "aliases": [
+            "r"
+          ],
+          "optional": true
+        },
+        {
+          "id": "re",
+          "aliases": [
+            "n_re"
+          ],
+          "optional": true
+        },
+        {
+          "id": "de",
+          "optional": true
+        },
+        {
+          "id": "di",
+          "aliases": [
+            "d"
+          ],
+          "optional": true
+        },
+        {
+          "id": "gnd",
+          "role": "ground"
+        },
+        {
+          "id": "a",
+          "optional": true
+        },
+        {
+          "id": "b",
+          "optional": true
+        },
+        {
+          "id": "vcc",
+          "role": "power"
+        }
+      ],
+      "parameters": [],
+      "limitations": [
+        "Hat gecikmesi ve yansıma modellenmez; sonlandırma direnci yalnızca gerilim bölücü olarak etki eder.",
+        "Alıcı eşiği −90 mV / −20 mV aralığındadır; açık hat bu nedenle yüksek (boşta) okunur. Isıl kapanma yoktur."
+      ],
+      "validation": {
+        "reference": "54 Ω yükte fark gerilimi, alıcı eşikleri ve üç durumlu çıkış (veri sayfası)",
+        "tests": [
+          "tests/models/links.test.ts"
+        ]
+      }
+    },
+    {
+      "modelId": "max485-module",
+      "aliases": [
+        "rs485-module"
+      ],
+      "displayName": {
+        "tr": "RS-485 modülü (MAX485)",
+        "en": "RS-485 module (MAX485)"
+      },
+      "category": "module",
+      "domain": "analog",
+      "capability": "validated-simplified",
+      "capabilityLabel": "Basitleştirilmiş ve doğrulanmış",
+      "fidelity": "behavioral",
+      "analyses": {
+        "dc": true,
+        "ac": true,
+        "transient": true,
+        "digital": false
+      },
+      "pins": [
+        {
+          "id": "ro",
+          "aliases": [
+            "r"
+          ],
+          "optional": true
+        },
+        {
+          "id": "re",
+          "aliases": [
+            "n_re"
+          ],
+          "optional": true
+        },
+        {
+          "id": "de",
+          "optional": true
+        },
+        {
+          "id": "di",
+          "aliases": [
+            "d"
+          ],
+          "optional": true
+        },
+        {
+          "id": "gnd",
+          "role": "ground"
+        },
+        {
+          "id": "a",
+          "optional": true
+        },
+        {
+          "id": "b",
+          "optional": true
+        },
+        {
+          "id": "vcc",
+          "role": "power"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "terminator",
+          "type": "boolean",
+          "description": "Karttaki 120 Ω sonlandırma direnci takılı.",
+          "default": true
+        }
+      ],
+      "limitations": [
+        "Hat gecikmesi ve yansıma modellenmez; sonlandırma direnci yalnızca gerilim bölücü olarak etki eder.",
+        "Alıcı eşiği −90 mV / −20 mV aralığındadır; açık hat bu nedenle yüksek (boşta) okunur. Isıl kapanma yoktur."
+      ],
+      "validation": {
+        "reference": "54 Ω yükte fark gerilimi, alıcı eşikleri ve üç durumlu çıkış (veri sayfası)",
+        "tests": [
+          "tests/models/links.test.ts"
+        ]
+      }
+    },
+    {
+      "modelId": "mcp2551",
+      "aliases": [
+        "can-transceiver"
+      ],
+      "displayName": {
+        "tr": "CAN alıcı-verici (MCP2551)",
+        "en": "CAN transceiver (MCP2551)"
+      },
+      "category": "digital",
+      "domain": "analog",
+      "capability": "validated-simplified",
+      "capabilityLabel": "Basitleştirilmiş ve doğrulanmış",
+      "fidelity": "behavioral",
+      "analyses": {
+        "dc": true,
+        "ac": true,
+        "transient": true,
+        "digital": false
+      },
+      "pins": [
+        {
+          "id": "txd",
+          "optional": true
+        },
+        {
+          "id": "vss",
+          "aliases": [
+            "gnd"
+          ],
+          "role": "ground"
+        },
+        {
+          "id": "vdd",
+          "aliases": [
+            "vcc"
+          ],
+          "role": "power"
+        },
+        {
+          "id": "rxd",
+          "optional": true
+        },
+        {
+          "id": "vref",
+          "optional": true
+        },
+        {
+          "id": "canl",
+          "optional": true
+        },
+        {
+          "id": "canh",
+          "optional": true
+        },
+        {
+          "id": "rs",
+          "optional": true
+        }
+      ],
+      "parameters": [],
+      "limitations": [
+        "RS bacağı boşta ya da VDD'de iken yonga beklemededir (sürücü kapalı); hızlı kip için GND'ye bağlanır.",
+        "TXD'nin uzun süre baskın kalmasında hattı bırakan zamanlayıcı ve eğim (slope) denetimi modellenmez."
+      ],
+      "validation": {
+        "reference": "60 Ω yükte baskın ve çekinik hat gerilimleri, alıcı eşikleri (veri sayfası)",
+        "tests": [
+          "tests/models/links.test.ts"
+        ]
+      }
+    },
+    {
+      "modelId": "tja1050",
+      "aliases": [],
+      "displayName": {
+        "tr": "CAN alıcı-verici (TJA1050)",
+        "en": "CAN transceiver (TJA1050)"
+      },
+      "category": "digital",
+      "domain": "analog",
+      "capability": "validated-simplified",
+      "capabilityLabel": "Basitleştirilmiş ve doğrulanmış",
+      "fidelity": "behavioral",
+      "analyses": {
+        "dc": true,
+        "ac": true,
+        "transient": true,
+        "digital": false
+      },
+      "pins": [
+        {
+          "id": "txd",
+          "optional": true
+        },
+        {
+          "id": "gnd",
+          "aliases": [
+            "vss"
+          ],
+          "role": "ground"
+        },
+        {
+          "id": "vcc",
+          "aliases": [
+            "vdd"
+          ],
+          "role": "power"
+        },
+        {
+          "id": "rxd",
+          "optional": true
+        },
+        {
+          "id": "vref",
+          "optional": true
+        },
+        {
+          "id": "canl",
+          "optional": true
+        },
+        {
+          "id": "canh",
+          "optional": true
+        },
+        {
+          "id": "s",
+          "optional": true
+        }
+      ],
+      "parameters": [],
+      "limitations": [
+        "S bacağı yüksekken sessiz kip: hat sürülmez, alıcı çalışmaya devam eder.",
+        "TXD'nin uzun süre baskın kalmasında hattı bırakan zamanlayıcı ve eğim (slope) denetimi modellenmez."
+      ],
+      "validation": {
+        "reference": "60 Ω yükte baskın ve çekinik hat gerilimleri, alıcı eşikleri (veri sayfası)",
+        "tests": [
+          "tests/models/links.test.ts"
+        ]
+      }
+    },
+    {
+      "modelId": "sn65hvd230",
+      "aliases": [
+        "vp230"
+      ],
+      "displayName": {
+        "tr": "CAN alıcı-verici (SN65HVD230)",
+        "en": "CAN transceiver (SN65HVD230)"
+      },
+      "category": "digital",
+      "domain": "analog",
+      "capability": "validated-simplified",
+      "capabilityLabel": "Basitleştirilmiş ve doğrulanmış",
+      "fidelity": "behavioral",
+      "analyses": {
+        "dc": true,
+        "ac": true,
+        "transient": true,
+        "digital": false
+      },
+      "pins": [
+        {
+          "id": "txd",
+          "aliases": [
+            "d"
+          ],
+          "optional": true
+        },
+        {
+          "id": "gnd",
+          "aliases": [
+            "vss"
+          ],
+          "role": "ground"
+        },
+        {
+          "id": "vcc",
+          "aliases": [
+            "vdd"
+          ],
+          "role": "power"
+        },
+        {
+          "id": "rxd",
+          "aliases": [
+            "r"
+          ],
+          "optional": true
+        },
+        {
+          "id": "vref",
+          "optional": true
+        },
+        {
+          "id": "canl",
+          "optional": true
+        },
+        {
+          "id": "canh",
+          "optional": true
+        },
+        {
+          "id": "rs",
+          "optional": true
+        }
+      ],
+      "parameters": [],
+      "limitations": [
+        "RS bacağı boşta ya da VCC'de iken yonga beklemededir (sürücü kapalı); hızlı kip için GND'ye bağlanır.",
+        "TXD'nin uzun süre baskın kalmasında hattı bırakan zamanlayıcı ve eğim (slope) denetimi modellenmez."
+      ],
+      "validation": {
+        "reference": "60 Ω yükte baskın ve çekinik hat gerilimleri, alıcı eşikleri (veri sayfası)",
+        "tests": [
+          "tests/models/links.test.ts"
+        ]
+      }
+    },
+    {
+      "modelId": "mcp2515",
+      "aliases": [
+        "can-controller"
+      ],
+      "displayName": {
+        "tr": "CAN denetleyicisi (MCP2515)",
+        "en": "CAN controller (MCP2515)"
+      },
+      "category": "digital",
+      "domain": "mixed",
+      "capability": "validated-simplified",
+      "capabilityLabel": "Basitleştirilmiş ve doğrulanmış",
+      "fidelity": "behavioral",
+      "analyses": {
+        "dc": true,
+        "ac": true,
+        "transient": true,
+        "digital": true
+      },
+      "pins": [
+        {
+          "id": "txcan",
+          "optional": true,
+          "digital": {
+            "direction": "output",
+            "drive": "push-pull"
+          }
+        },
+        {
+          "id": "rxcan",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "clkout",
+          "aliases": [
+            "clkout_sof"
+          ],
+          "optional": true,
+          "digital": {
+            "direction": "output",
+            "drive": "push-pull"
+          }
+        },
+        {
+          "id": "tx0rts",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "tx1rts",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "tx2rts",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "osc2"
+        },
+        {
+          "id": "osc1"
+        },
+        {
+          "id": "vss",
+          "aliases": [
+            "gnd"
+          ],
+          "role": "ground"
+        },
+        {
+          "id": "rx1bf",
+          "optional": true,
+          "digital": {
+            "direction": "output",
+            "drive": "tri-state"
+          }
+        },
+        {
+          "id": "rx0bf",
+          "optional": true,
+          "digital": {
+            "direction": "output",
+            "drive": "tri-state"
+          }
+        },
+        {
+          "id": "int",
+          "optional": true,
+          "digital": {
+            "direction": "output",
+            "drive": "push-pull"
+          }
+        },
+        {
+          "id": "sck",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "si",
+          "aliases": [
+            "mosi"
+          ],
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "so",
+          "aliases": [
+            "miso"
+          ],
+          "optional": true,
+          "digital": {
+            "direction": "output",
+            "drive": "tri-state"
+          }
+        },
+        {
+          "id": "cs",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "reset",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "vdd",
+          "aliases": [
+            "vcc"
+          ],
+          "role": "power"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "crystalFrequency",
+          "type": "number",
+          "unit": "Hz",
+          "description": "Denetleyicinin kristali; bit hızı buna göre hesaplanır.",
+          "default": 16000000,
+          "min": 1000000,
+          "max": 40000000
+        },
+        {
+          "name": "nominalSupply",
+          "type": "number",
+          "unit": "V",
+          "description": "Anma besleme gerilimi.",
+          "default": 5,
+          "min": 0,
+          "exclusiveMin": true
+        },
+        {
+          "name": "minSupply",
+          "type": "number",
+          "unit": "V",
+          "description": "Çalışma için en düşük besleme gerilimi.",
+          "default": 2.7,
+          "min": 0
+        },
+        {
+          "name": "supplyCurrent",
+          "type": "number",
+          "unit": "A",
+          "description": "Anma geriliminde çekilen besleme akımı.",
+          "default": 0.005,
+          "min": 0
+        },
+        {
+          "name": "vilRatio",
+          "type": "number",
+          "unit": "",
+          "description": "Giriş alçak eşiği / besleme gerilimi.",
+          "default": 0.3,
+          "min": 0,
+          "max": 1
+        },
+        {
+          "name": "vihRatio",
+          "type": "number",
+          "unit": "",
+          "description": "Giriş yüksek eşiği / besleme gerilimi.",
+          "default": 0.7,
+          "min": 0,
+          "max": 1
+        },
+        {
+          "name": "outputResistance",
+          "type": "number",
+          "unit": "Ω",
+          "description": "Çıkış sürücü direnci.",
+          "default": 50,
+          "min": 0,
+          "exclusiveMin": true
+        },
+        {
+          "name": "transitionTime",
+          "type": "number",
+          "unit": "s",
+          "description": "Çıkış yükselme/düşme süresi.",
+          "default": 1e-8,
+          "min": 0,
+          "exclusiveMin": true
+        },
+        {
+          "name": "propagationDelay",
+          "type": "number",
+          "unit": "s",
+          "description": "Girişten çıkışa gecikme.",
+          "default": 5e-8,
+          "min": 0
+        },
+        {
+          "name": "pullUpResistance",
+          "type": "number",
+          "unit": "Ω",
+          "description": "Dahili çekme dirençlerinin değeri.",
+          "default": 35000,
+          "min": 0,
+          "exclusiveMin": true
+        }
+      ],
+      "limitations": [
+        "CAN çerçeveleri bit bit gönderilir: bit doldurma, CRC, tahkim, onay, hata çerçevesi ve hata sayaçları gerçek kurallarla çalışır.",
+        "Kristal hatası yoktur; bu nedenle bit içinde yeniden eşitleme (SJW) ve üçlü örnekleme etkisizdir. CLKOUT saat çıkışı üretilmez.",
+        "OSC1/OSC2 uçlarına kristal bağlı değilse denetleyici SPI'dan yanıt verir ama hatta katılmaz."
+      ],
+      "validation": {
+        "reference": "Yazmaç haritası, SPI komutları ve bit zamanlaması (veri sayfası DS21801)",
+        "tests": [
+          "tests/models/links.test.ts"
+        ]
+      }
+    },
+    {
+      "modelId": "mcp2515-can-module",
+      "aliases": [
+        "can-module"
+      ],
+      "displayName": {
+        "tr": "CAN modülü (MCP2515 + TJA1050)",
+        "en": "CAN bus module (MCP2515 + TJA1050)"
+      },
+      "category": "module",
+      "domain": "mixed",
+      "capability": "validated-simplified",
+      "capabilityLabel": "Basitleştirilmiş ve doğrulanmış",
+      "fidelity": "behavioral",
+      "analyses": {
+        "dc": true,
+        "ac": true,
+        "transient": true,
+        "digital": true
+      },
+      "pins": [
+        {
+          "id": "int",
+          "optional": true,
+          "digital": {
+            "direction": "output",
+            "drive": "push-pull"
+          }
+        },
+        {
+          "id": "sck",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "si",
+          "aliases": [
+            "mosi"
+          ],
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "so",
+          "aliases": [
+            "miso"
+          ],
+          "optional": true,
+          "digital": {
+            "direction": "output",
+            "drive": "tri-state"
+          }
+        },
+        {
+          "id": "cs",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "gnd",
+          "role": "ground"
+        },
+        {
+          "id": "vcc",
+          "role": "power"
+        },
+        {
+          "id": "canh",
+          "aliases": [
+            "h"
+          ]
+        },
+        {
+          "id": "canl",
+          "aliases": [
+            "l"
+          ]
+        }
+      ],
+      "parameters": [
+        {
+          "name": "crystalFrequency",
+          "type": "number",
+          "unit": "Hz",
+          "description": "Denetleyicinin kristali; bit hızı buna göre hesaplanır.",
+          "default": 8000000,
+          "min": 1000000,
+          "max": 40000000
+        },
+        {
+          "name": "terminator",
+          "type": "boolean",
+          "description": "J1 atlaması takılı: 120 Ω sonlandırma direnci hatta.",
+          "default": true
+        },
+        {
+          "name": "nominalSupply",
+          "type": "number",
+          "unit": "V",
+          "description": "Anma besleme gerilimi.",
+          "default": 5,
+          "min": 0,
+          "exclusiveMin": true
+        },
+        {
+          "name": "minSupply",
+          "type": "number",
+          "unit": "V",
+          "description": "Çalışma için en düşük besleme gerilimi.",
+          "default": 4.5,
+          "min": 0
+        },
+        {
+          "name": "supplyCurrent",
+          "type": "number",
+          "unit": "A",
+          "description": "Anma geriliminde çekilen besleme akımı.",
+          "default": 0.012,
+          "min": 0
+        },
+        {
+          "name": "vilRatio",
+          "type": "number",
+          "unit": "",
+          "description": "Giriş alçak eşiği / besleme gerilimi.",
+          "default": 0.3,
+          "min": 0,
+          "max": 1
+        },
+        {
+          "name": "vihRatio",
+          "type": "number",
+          "unit": "",
+          "description": "Giriş yüksek eşiği / besleme gerilimi.",
+          "default": 0.7,
+          "min": 0,
+          "max": 1
+        },
+        {
+          "name": "outputResistance",
+          "type": "number",
+          "unit": "Ω",
+          "description": "Çıkış sürücü direnci.",
+          "default": 50,
+          "min": 0,
+          "exclusiveMin": true
+        },
+        {
+          "name": "transitionTime",
+          "type": "number",
+          "unit": "s",
+          "description": "Çıkış yükselme/düşme süresi.",
+          "default": 1e-8,
+          "min": 0,
+          "exclusiveMin": true
+        },
+        {
+          "name": "propagationDelay",
+          "type": "number",
+          "unit": "s",
+          "description": "Girişten çıkışa gecikme.",
+          "default": 5e-8,
+          "min": 0
+        },
+        {
+          "name": "pullUpResistance",
+          "type": "number",
+          "unit": "Ω",
+          "description": "Dahili çekme dirençlerinin değeri.",
+          "default": 35000,
+          "min": 0,
+          "exclusiveMin": true
+        }
+      ],
+      "limitations": [
+        "CAN çerçeveleri bit bit gönderilir: bit doldurma, CRC, tahkim, onay, hata çerçevesi ve hata sayaçları gerçek kurallarla çalışır.",
+        "Kristal hatası yoktur; bu nedenle bit içinde yeniden eşitleme (SJW) ve üçlü örnekleme etkisizdir. CLKOUT saat çıkışı üretilmez.",
+        "Karttaki RESET, RXnBF ve TXnRTS uçları dışarı çıkarılmamıştır. Çoğu kartta 8 MHz kristal bulunur; başka değer `crystalFrequency` ile seçilir."
+      ],
+      "validation": {
+        "reference": "İki düğüm arasında standart ve genişletilmiş çerçeve aktarımı, tahkim ve onay hatası",
+        "tests": [
+          "tests/models/links.test.ts"
+        ]
+      }
+    },
+    {
+      "modelId": "ch340c",
+      "aliases": [],
+      "displayName": {
+        "tr": "USB - seri dönüştürücü (CH340C)",
+        "en": "USB to serial converter (CH340C)"
+      },
+      "category": "module",
+      "domain": "mixed",
+      "capability": "validated-simplified",
+      "capabilityLabel": "Basitleştirilmiş ve doğrulanmış",
+      "fidelity": "behavioral",
+      "analyses": {
+        "dc": true,
+        "ac": true,
+        "transient": true,
+        "digital": true
+      },
+      "pins": [
+        {
+          "id": "gnd",
+          "role": "ground"
+        },
+        {
+          "id": "txd",
+          "aliases": [
+            "tx"
+          ],
+          "optional": true,
+          "digital": {
+            "direction": "output",
+            "drive": "push-pull"
+          }
+        },
+        {
+          "id": "rxd",
+          "aliases": [
+            "rx"
+          ],
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "v3"
+        },
+        {
+          "id": "udp"
+        },
+        {
+          "id": "udn"
+        },
+        {
+          "id": "cts",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "dsr",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "ri",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "dcd",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "dtr",
+          "optional": true,
+          "digital": {
+            "direction": "output",
+            "drive": "push-pull"
+          }
+        },
+        {
+          "id": "rts",
+          "optional": true,
+          "digital": {
+            "direction": "output",
+            "drive": "push-pull"
+          }
+        },
+        {
+          "id": "r232",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "vcc",
+          "role": "power"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "baudRate",
+          "type": "number",
+          "unit": "bit/s",
+          "description": "Bilgisayardaki terminalin hızı.",
+          "default": 9600,
+          "min": 300,
+          "max": 2000000
+        },
+        {
+          "name": "nominalSupply",
+          "type": "number",
+          "unit": "V",
+          "description": "Anma besleme gerilimi.",
+          "default": 5,
+          "min": 0,
+          "exclusiveMin": true
+        },
+        {
+          "name": "minSupply",
+          "type": "number",
+          "unit": "V",
+          "description": "Çalışma için en düşük besleme gerilimi.",
+          "default": 3,
+          "min": 0
+        },
+        {
+          "name": "supplyCurrent",
+          "type": "number",
+          "unit": "A",
+          "description": "Anma geriliminde çekilen besleme akımı.",
+          "default": 0.012,
+          "min": 0
+        },
+        {
+          "name": "vilRatio",
+          "type": "number",
+          "unit": "",
+          "description": "Giriş alçak eşiği / besleme gerilimi.",
+          "default": 0.16,
+          "min": 0,
+          "max": 1
+        },
+        {
+          "name": "vihRatio",
+          "type": "number",
+          "unit": "",
+          "description": "Giriş yüksek eşiği / besleme gerilimi.",
+          "default": 0.4,
+          "min": 0,
+          "max": 1
+        },
+        {
+          "name": "outputResistance",
+          "type": "number",
+          "unit": "Ω",
+          "description": "Çıkış sürücü direnci.",
+          "default": 50,
+          "min": 0,
+          "exclusiveMin": true
+        },
+        {
+          "name": "transitionTime",
+          "type": "number",
+          "unit": "s",
+          "description": "Çıkış yükselme/düşme süresi.",
+          "default": 1e-8,
+          "min": 0,
+          "exclusiveMin": true
+        },
+        {
+          "name": "propagationDelay",
+          "type": "number",
+          "unit": "s",
+          "description": "Girişten çıkışa gecikme.",
+          "default": 5e-8,
+          "min": 0
+        },
+        {
+          "name": "pullUpResistance",
+          "type": "number",
+          "unit": "Ω",
+          "description": "Dahili çekme dirençlerinin değeri.",
+          "default": 35000,
+          "min": 0,
+          "exclusiveMin": true
+        }
+      ],
+      "limitations": [
+        "USB sürücüsü ve numaralandırma modellenmez: bilgisayar tarafı, uygulamadaki seri konsoldur; hız ayarı `baudRate` ile seçilir.",
+        "Akış denetimi girişleri okunmaz; DTR ve RTS terminal açıkmış gibi alçaktadır.",
+        "Yonga USB hattından beslenir: devrede VCC'ye 5 V (ya da 3,3 V) verilmelidir. R232 bacağının ters çevirme işlevi yoktur."
+      ],
+      "validation": {
+        "reference": "8N1 çerçeve zamanlaması ve iki yönlü bayt aktarımı",
+        "tests": [
+          "tests/models/links.test.ts"
+        ]
+      }
+    },
+    {
+      "modelId": "ch340g",
+      "aliases": [
+        "ch340"
+      ],
+      "displayName": {
+        "tr": "USB - seri dönüştürücü (CH340G)",
+        "en": "USB to serial converter (CH340G)"
+      },
+      "category": "module",
+      "domain": "mixed",
+      "capability": "validated-simplified",
+      "capabilityLabel": "Basitleştirilmiş ve doğrulanmış",
+      "fidelity": "behavioral",
+      "analyses": {
+        "dc": true,
+        "ac": true,
+        "transient": true,
+        "digital": true
+      },
+      "pins": [
+        {
+          "id": "gnd",
+          "role": "ground"
+        },
+        {
+          "id": "txd",
+          "aliases": [
+            "tx"
+          ],
+          "optional": true,
+          "digital": {
+            "direction": "output",
+            "drive": "push-pull"
+          }
+        },
+        {
+          "id": "rxd",
+          "aliases": [
+            "rx"
+          ],
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "v3"
+        },
+        {
+          "id": "udp"
+        },
+        {
+          "id": "udn"
+        },
+        {
+          "id": "xi"
+        },
+        {
+          "id": "xo"
+        },
+        {
+          "id": "cts",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "dsr",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "ri",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "dcd",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "dtr",
+          "optional": true,
+          "digital": {
+            "direction": "output",
+            "drive": "push-pull"
+          }
+        },
+        {
+          "id": "rts",
+          "optional": true,
+          "digital": {
+            "direction": "output",
+            "drive": "push-pull"
+          }
+        },
+        {
+          "id": "r232",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "vcc",
+          "role": "power"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "baudRate",
+          "type": "number",
+          "unit": "bit/s",
+          "description": "Bilgisayardaki terminalin hızı.",
+          "default": 9600,
+          "min": 300,
+          "max": 2000000
+        },
+        {
+          "name": "nominalSupply",
+          "type": "number",
+          "unit": "V",
+          "description": "Anma besleme gerilimi.",
+          "default": 5,
+          "min": 0,
+          "exclusiveMin": true
+        },
+        {
+          "name": "minSupply",
+          "type": "number",
+          "unit": "V",
+          "description": "Çalışma için en düşük besleme gerilimi.",
+          "default": 3,
+          "min": 0
+        },
+        {
+          "name": "supplyCurrent",
+          "type": "number",
+          "unit": "A",
+          "description": "Anma geriliminde çekilen besleme akımı.",
+          "default": 0.012,
+          "min": 0
+        },
+        {
+          "name": "vilRatio",
+          "type": "number",
+          "unit": "",
+          "description": "Giriş alçak eşiği / besleme gerilimi.",
+          "default": 0.16,
+          "min": 0,
+          "max": 1
+        },
+        {
+          "name": "vihRatio",
+          "type": "number",
+          "unit": "",
+          "description": "Giriş yüksek eşiği / besleme gerilimi.",
+          "default": 0.4,
+          "min": 0,
+          "max": 1
+        },
+        {
+          "name": "outputResistance",
+          "type": "number",
+          "unit": "Ω",
+          "description": "Çıkış sürücü direnci.",
+          "default": 50,
+          "min": 0,
+          "exclusiveMin": true
+        },
+        {
+          "name": "transitionTime",
+          "type": "number",
+          "unit": "s",
+          "description": "Çıkış yükselme/düşme süresi.",
+          "default": 1e-8,
+          "min": 0,
+          "exclusiveMin": true
+        },
+        {
+          "name": "propagationDelay",
+          "type": "number",
+          "unit": "s",
+          "description": "Girişten çıkışa gecikme.",
+          "default": 5e-8,
+          "min": 0
+        },
+        {
+          "name": "pullUpResistance",
+          "type": "number",
+          "unit": "Ω",
+          "description": "Dahili çekme dirençlerinin değeri.",
+          "default": 35000,
+          "min": 0,
+          "exclusiveMin": true
+        }
+      ],
+      "limitations": [
+        "USB sürücüsü ve numaralandırma modellenmez: bilgisayar tarafı, uygulamadaki seri konsoldur; hız ayarı `baudRate` ile seçilir.",
+        "Akış denetimi girişleri okunmaz; DTR ve RTS terminal açıkmış gibi alçaktadır.",
+        "Yonga USB hattından beslenir: devrede VCC'ye 5 V (ya da 3,3 V) verilmelidir. R232 bacağının ters çevirme işlevi yoktur.",
+        "XI/XO uçlarına 12 MHz kristal bağlı değilse yonga çalışmaz."
+      ],
+      "validation": {
+        "reference": "8N1 çerçeve zamanlaması ve iki yönlü bayt aktarımı",
+        "tests": [
+          "tests/models/links.test.ts"
+        ]
+      }
+    },
+    {
+      "modelId": "ft232rl",
+      "aliases": [
+        "ft232"
+      ],
+      "displayName": {
+        "tr": "USB - seri dönüştürücü (FT232RL)",
+        "en": "USB to serial converter (FT232RL)"
+      },
+      "category": "module",
+      "domain": "mixed",
+      "capability": "validated-simplified",
+      "capabilityLabel": "Basitleştirilmiş ve doğrulanmış",
+      "fidelity": "behavioral",
+      "analyses": {
+        "dc": true,
+        "ac": true,
+        "transient": true,
+        "digital": true
+      },
+      "pins": [
+        {
+          "id": "vccio",
+          "role": "power"
+        },
+        {
+          "id": "gnd",
+          "role": "ground"
+        },
+        {
+          "id": "txd",
+          "aliases": [
+            "tx"
+          ],
+          "optional": true,
+          "digital": {
+            "direction": "output",
+            "drive": "push-pull"
+          }
+        },
+        {
+          "id": "dtr",
+          "optional": true,
+          "digital": {
+            "direction": "output",
+            "drive": "push-pull"
+          }
+        },
+        {
+          "id": "rts",
+          "optional": true,
+          "digital": {
+            "direction": "output",
+            "drive": "push-pull"
+          }
+        },
+        {
+          "id": "rxd",
+          "aliases": [
+            "rx"
+          ],
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "ri",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "dsr",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "dcd",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "cts",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "cbus4",
+          "optional": true,
+          "digital": {
+            "direction": "output",
+            "drive": "push-pull"
+          }
+        },
+        {
+          "id": "cbus2",
+          "optional": true,
+          "digital": {
+            "direction": "output",
+            "drive": "push-pull"
+          }
+        },
+        {
+          "id": "cbus3",
+          "optional": true,
+          "digital": {
+            "direction": "output",
+            "drive": "push-pull"
+          }
+        },
+        {
+          "id": "usbdp"
+        },
+        {
+          "id": "usbdm"
+        },
+        {
+          "id": "3v3out"
+        },
+        {
+          "id": "reset",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "vcc"
+        },
+        {
+          "id": "cbus1",
+          "optional": true,
+          "digital": {
+            "direction": "output",
+            "drive": "push-pull"
+          }
+        },
+        {
+          "id": "cbus0",
+          "optional": true,
+          "digital": {
+            "direction": "output",
+            "drive": "push-pull"
+          }
+        },
+        {
+          "id": "agnd"
+        },
+        {
+          "id": "test"
+        },
+        {
+          "id": "osci"
+        },
+        {
+          "id": "osco"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "baudRate",
+          "type": "number",
+          "unit": "bit/s",
+          "description": "Bilgisayardaki terminalin hızı.",
+          "default": 9600,
+          "min": 300,
+          "max": 2000000
+        },
+        {
+          "name": "nominalSupply",
+          "type": "number",
+          "unit": "V",
+          "description": "Anma besleme gerilimi.",
+          "default": 5,
+          "min": 0,
+          "exclusiveMin": true
+        },
+        {
+          "name": "minSupply",
+          "type": "number",
+          "unit": "V",
+          "description": "Çalışma için en düşük besleme gerilimi.",
+          "default": 1.8,
+          "min": 0
+        },
+        {
+          "name": "supplyCurrent",
+          "type": "number",
+          "unit": "A",
+          "description": "Anma geriliminde çekilen besleme akımı.",
+          "default": 0.001,
+          "min": 0
+        },
+        {
+          "name": "vilRatio",
+          "type": "number",
+          "unit": "",
+          "description": "Giriş alçak eşiği / besleme gerilimi.",
+          "default": 0.16,
+          "min": 0,
+          "max": 1
+        },
+        {
+          "name": "vihRatio",
+          "type": "number",
+          "unit": "",
+          "description": "Giriş yüksek eşiği / besleme gerilimi.",
+          "default": 0.4,
+          "min": 0,
+          "max": 1
+        },
+        {
+          "name": "outputResistance",
+          "type": "number",
+          "unit": "Ω",
+          "description": "Çıkış sürücü direnci.",
+          "default": 50,
+          "min": 0,
+          "exclusiveMin": true
+        },
+        {
+          "name": "transitionTime",
+          "type": "number",
+          "unit": "s",
+          "description": "Çıkış yükselme/düşme süresi.",
+          "default": 1e-8,
+          "min": 0,
+          "exclusiveMin": true
+        },
+        {
+          "name": "propagationDelay",
+          "type": "number",
+          "unit": "s",
+          "description": "Girişten çıkışa gecikme.",
+          "default": 5e-8,
+          "min": 0
+        },
+        {
+          "name": "pullUpResistance",
+          "type": "number",
+          "unit": "Ω",
+          "description": "Dahili çekme dirençlerinin değeri.",
+          "default": 35000,
+          "min": 0,
+          "exclusiveMin": true
+        }
+      ],
+      "limitations": [
+        "USB sürücüsü ve numaralandırma modellenmez: bilgisayar tarafı, uygulamadaki seri konsoldur; hız ayarı `baudRate` ile seçilir.",
+        "Akış denetimi girişleri okunmaz; DTR ve RTS terminal açıkmış gibi alçaktadır.",
+        "Yonga USB hattından beslenir: devrede VCC'ye 5 V, VCCIO'ya mantık düzeyi (5 V ya da 3V3OUT) verilmelidir.",
+        "CBUS uçları fabrika ayarındadır: CBUS0 TX LED, CBUS1 RX LED, CBUS2 TXDEN, CBUS3 PWREN#, CBUS4 SLEEP#. EEPROM ayarları ve bit-bang kipi yoktur."
+      ],
+      "validation": {
+        "reference": "8N1 çerçeve zamanlaması ve iki yönlü bayt aktarımı",
+        "tests": [
+          "tests/models/links.test.ts"
         ]
       }
     },

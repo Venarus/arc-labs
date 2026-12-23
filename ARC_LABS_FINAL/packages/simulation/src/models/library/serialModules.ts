@@ -212,6 +212,9 @@ const hc06 = chip({
 /* USB - seri dönüştürücüler                                             */
 /* ------------------------------------------------------------------ */
 
+/** TX/RX LED'inin bir baytta yanık kaldığı süre (s). */
+const LED_PULSE = 20e-3;
+
 /** Bilgisayara USB ile bağlı seri dönüştürücü: konsol, hattın öteki ucudur. */
 export function usbSerial(options: {
   id: string;
@@ -226,6 +229,15 @@ export function usbSerial(options: {
   handshake: string[];
   internalSupply?: boolean;
   logic?: { vil: number; vih: number; dropHigh?: number };
+  limits?: string[];
+  /** Yonganın çevresindeki dirençler, iç düzenleyici … */
+  build?: (p: PartBuilder) => void;
+  /** Kristal bacağı: bağlı değilse yonga çalışmaz. */
+  crystal?: string;
+  /** Mantık beslemesinden ayrı çekirdek beslemesi (en az 3 V). */
+  core?: string;
+  /** LED ve yön çıkışları: gönderirken ve alırken alçak, hat sürülürken yüksek. */
+  activity?: { sending: string; receiving: string; enable: string; awake: string };
 }): ComponentSimulationModel {
   return chip({
     id: options.id,
@@ -241,25 +253,51 @@ export function usbSerial(options: {
     limits: [
       'USB sürücüsü ve numaralandırma modellenmez: bilgisayar tarafı, uygulamadaki seri konsoldur; hız ayarı `baudRate` ile seçilir.',
       'Akış denetimi girişleri okunmaz; DTR ve RTS terminal açıkmış gibi alçaktadır.',
+      ...(options.limits ?? []),
     ],
     check: '8N1 çerçeve zamanlaması ve iki yönlü bayt aktarımı',
     tests: options.tests ?? TESTS,
     build(p: PartBuilder) {
       if (options.feeds !== undefined && p.connected(options.feeds)) p.v('usb', options.feeds, 'gnd', 5, 0.25);
+      options.build?.(p);
     },
     program(io) {
       const terminal = new Terminal();
       const baud = (): number => io.number('baudRate');
-      const uart = serveUart(io, { rx: 'rxd', tx: 'txd', baud, receive: (byte) => terminal.write(byte) });
+      const core = options.core === undefined ? null : io.sense(options.core);
+      const running = (): boolean => (options.crystal === undefined || io.connected(options.crystal)) && (core === null || core() >= 3);
+      const { activity } = options;
+      const receiving = io.timer();
+      const sending = io.timer();
+      const uart = serveUart(io, {
+        rx: 'rxd',
+        tx: 'txd',
+        baud,
+        receive(byte) {
+          if (!running()) return;
+          terminal.write(byte);
+          if (activity !== undefined) receiving.start(LED_PULSE);
+        },
+      });
       return {
         reset() {
           for (const pin of options.handshake) if (io.connected(pin)) io.set(pin, false);
         },
         step() {
           const typed = io.take('serialInput');
-          if (typed.length > 0) uart.send(typed);
+          if (typed.length > 0 && running()) {
+            uart.send(typed);
+            if (activity !== undefined) sending.start(Math.max(LED_PULSE, (10 * typed.length) / baud()));
+          }
+          if (activity === undefined) return;
+          receiving.due();
+          sending.due();
+          io.set(activity.receiving, !receiving.active);
+          io.set(activity.sending, !sending.active);
+          io.set(activity.enable, sending.active);
+          io.set(activity.awake, running());
         },
-        describe: () => terminal.describe(baud()),
+        describe: () => ({ ...terminal.describe(baud()), running: running() }),
       };
     },
   });

@@ -16,9 +16,9 @@ kayıtlardır; elle yazılmış iddia içermez.
 
 ## Özet
 
-- Kayıtlı model: **455**
+- Kayıtlı model: **470**
 - Tam uygulanmış ve doğrulanmış: **23**
-- Basitleştirilmiş ve doğrulanmış: **431**
+- Basitleştirilmiş ve doğrulanmış: **446**
 - Deneysel: **0**
 - Uygulanmadı (yalnızca kayıt arayüzü): **1**
 
@@ -543,6 +543,21 @@ Simülasyon, fiziksel bir devrenin güvenliğini garanti etmez.
 | `pcf8563` | Gerçek zamanlı saat (PCF8563) | mixed | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | ✓ | `tests/models/clocks.test.ts` |
 | `ds1302` | Üç telli gerçek zamanlı saat (DS1302) | mixed | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | ✓ | `tests/models/clocks.test.ts` |
 | `ds1302-module` | Gerçek zamanlı saat modülü (DS1302) | mixed | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | ✓ | `tests/models/clocks.test.ts` |
+| `max232` | RS-232 düzey dönüştürücü (MAX232) | analog | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | — | `tests/models/links.test.ts` |
+| `max3232` | RS-232 düzey dönüştürücü (MAX3232) | analog | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | — | `tests/models/links.test.ts` |
+| `max485` | RS-485 alıcı-verici (MAX485) | analog | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | — | `tests/models/links.test.ts` |
+| `sn75176b` | RS-485 alıcı-verici (SN75176B) | analog | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | — | `tests/models/links.test.ts` |
+| `max3485` | RS-485 alıcı-verici (MAX3485) | analog | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | — | `tests/models/links.test.ts` |
+| `sp3485` | RS-485 alıcı-verici (SP3485) | analog | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | — | `tests/models/links.test.ts` |
+| `max485-module` | RS-485 modülü (MAX485) | analog | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | — | `tests/models/links.test.ts` |
+| `mcp2551` | CAN alıcı-verici (MCP2551) | analog | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | — | `tests/models/links.test.ts` |
+| `tja1050` | CAN alıcı-verici (TJA1050) | analog | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | — | `tests/models/links.test.ts` |
+| `sn65hvd230` | CAN alıcı-verici (SN65HVD230) | analog | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | — | `tests/models/links.test.ts` |
+| `mcp2515` | CAN denetleyicisi (MCP2515) | mixed | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | ✓ | `tests/models/links.test.ts` |
+| `mcp2515-can-module` | CAN modülü (MCP2515 + TJA1050) | mixed | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | ✓ | `tests/models/links.test.ts` |
+| `ch340c` | USB - seri dönüştürücü (CH340C) | mixed | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | ✓ | `tests/models/links.test.ts` |
+| `ch340g` | USB - seri dönüştürücü (CH340G) | mixed | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | ✓ | `tests/models/links.test.ts` |
+| `ft232rl` | USB - seri dönüştürücü (FT232RL) | mixed | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | ✓ | `tests/models/links.test.ts` |
 | `pcf8574` | I²C 8 bit giriş/çıkış genişletici (PCF8574) | mixed | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | ✓ | `tests/models/port-expanders.test.ts` |
 | `pcf8574a` | I²C 8 bit giriş/çıkış genişletici (PCF8574A) | mixed | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | ✓ | `tests/models/port-expanders.test.ts` |
 | `pcf8575` | I²C 16 bit giriş/çıkış genişletici (PCF8575) | mixed | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | ✓ | `tests/models/port-expanders.test.ts` |
@@ -4329,6 +4344,140 @@ Takma adlar: `ds1302-rtc-module`
 Doğrulama: Komut baytı, tekli ve blok aktarım, CH ve WP bitleri, 31 baytlık RAM; shiftOut/shiftIn ile denendi.
 
 - Takvim benzetim zamanıyla ilerler; bilgisayarın saati okunmaz ve kristal hatası (ppm) modellenmez.
+
+### `max232` — RS-232 düzey dönüştürücü (MAX232)
+
+Takma adlar: `max232n`, `rs232-transceiver`
+
+Doğrulama: Veri sayfasındaki sürücü çıkış gerilimi, alıcı eşikleri ve 5 kΩ giriş direnci
+
+- Şarj pompası ortalama değeriyle modellenir: C1 ve C2 bağlıysa çalışır, anahtarlama dalgalanması ve kondansatör değerinin etkisi yoktur.
+- Sürücü çıkışı 3 kΩ yükte yaklaşık ±7 V; kısa devre koruması yalnızca iç dirençle temsil edilir.
+
+### `max3232` — RS-232 düzey dönüştürücü (MAX3232)
+
+Takma adlar: `max3232n`
+
+Doğrulama: Veri sayfasındaki sürücü çıkış gerilimi, alıcı eşikleri ve 5 kΩ giriş direnci
+
+- Şarj pompası ortalama değeriyle modellenir: C1 ve C2 bağlıysa çalışır, anahtarlama dalgalanması ve kondansatör değerinin etkisi yoktur.
+- Sürücü çıkışı 3 kΩ yükte yaklaşık ±5,3 V; kısa devre koruması yalnızca iç dirençle temsil edilir.
+
+### `max485` — RS-485 alıcı-verici (MAX485)
+
+Takma adlar: `rs485-transceiver`, `max485e`
+
+Doğrulama: 54 Ω yükte fark gerilimi, alıcı eşikleri ve üç durumlu çıkış (veri sayfası)
+
+- Hat gecikmesi ve yansıma modellenmez; sonlandırma direnci yalnızca gerilim bölücü olarak etki eder.
+- Alıcı eşiği −90 mV / −20 mV aralığındadır; açık hat bu nedenle yüksek (boşta) okunur. Isıl kapanma yoktur.
+
+### `sn75176b` — RS-485 alıcı-verici (SN75176B)
+
+Takma adlar: `sn75176`
+
+Doğrulama: 54 Ω yükte fark gerilimi, alıcı eşikleri ve üç durumlu çıkış (veri sayfası)
+
+- Hat gecikmesi ve yansıma modellenmez; sonlandırma direnci yalnızca gerilim bölücü olarak etki eder.
+- Alıcı eşiği −90 mV / −20 mV aralığındadır; açık hat bu nedenle yüksek (boşta) okunur. Isıl kapanma yoktur.
+
+### `max3485` — RS-485 alıcı-verici (MAX3485)
+
+Doğrulama: 54 Ω yükte fark gerilimi, alıcı eşikleri ve üç durumlu çıkış (veri sayfası)
+
+- Hat gecikmesi ve yansıma modellenmez; sonlandırma direnci yalnızca gerilim bölücü olarak etki eder.
+- Alıcı eşiği −90 mV / −20 mV aralığındadır; açık hat bu nedenle yüksek (boşta) okunur. Isıl kapanma yoktur.
+
+### `sp3485` — RS-485 alıcı-verici (SP3485)
+
+Doğrulama: 54 Ω yükte fark gerilimi, alıcı eşikleri ve üç durumlu çıkış (veri sayfası)
+
+- Hat gecikmesi ve yansıma modellenmez; sonlandırma direnci yalnızca gerilim bölücü olarak etki eder.
+- Alıcı eşiği −90 mV / −20 mV aralığındadır; açık hat bu nedenle yüksek (boşta) okunur. Isıl kapanma yoktur.
+
+### `max485-module` — RS-485 modülü (MAX485)
+
+Takma adlar: `rs485-module`
+
+Doğrulama: 54 Ω yükte fark gerilimi, alıcı eşikleri ve üç durumlu çıkış (veri sayfası)
+
+- Hat gecikmesi ve yansıma modellenmez; sonlandırma direnci yalnızca gerilim bölücü olarak etki eder.
+- Alıcı eşiği −90 mV / −20 mV aralığındadır; açık hat bu nedenle yüksek (boşta) okunur. Isıl kapanma yoktur.
+
+### `mcp2551` — CAN alıcı-verici (MCP2551)
+
+Takma adlar: `can-transceiver`
+
+Doğrulama: 60 Ω yükte baskın ve çekinik hat gerilimleri, alıcı eşikleri (veri sayfası)
+
+- RS bacağı boşta ya da VDD'de iken yonga beklemededir (sürücü kapalı); hızlı kip için GND'ye bağlanır.
+- TXD'nin uzun süre baskın kalmasında hattı bırakan zamanlayıcı ve eğim (slope) denetimi modellenmez.
+
+### `tja1050` — CAN alıcı-verici (TJA1050)
+
+Doğrulama: 60 Ω yükte baskın ve çekinik hat gerilimleri, alıcı eşikleri (veri sayfası)
+
+- S bacağı yüksekken sessiz kip: hat sürülmez, alıcı çalışmaya devam eder.
+- TXD'nin uzun süre baskın kalmasında hattı bırakan zamanlayıcı ve eğim (slope) denetimi modellenmez.
+
+### `sn65hvd230` — CAN alıcı-verici (SN65HVD230)
+
+Takma adlar: `vp230`
+
+Doğrulama: 60 Ω yükte baskın ve çekinik hat gerilimleri, alıcı eşikleri (veri sayfası)
+
+- RS bacağı boşta ya da VCC'de iken yonga beklemededir (sürücü kapalı); hızlı kip için GND'ye bağlanır.
+- TXD'nin uzun süre baskın kalmasında hattı bırakan zamanlayıcı ve eğim (slope) denetimi modellenmez.
+
+### `mcp2515` — CAN denetleyicisi (MCP2515)
+
+Takma adlar: `can-controller`
+
+Doğrulama: Yazmaç haritası, SPI komutları ve bit zamanlaması (veri sayfası DS21801)
+
+- CAN çerçeveleri bit bit gönderilir: bit doldurma, CRC, tahkim, onay, hata çerçevesi ve hata sayaçları gerçek kurallarla çalışır.
+- Kristal hatası yoktur; bu nedenle bit içinde yeniden eşitleme (SJW) ve üçlü örnekleme etkisizdir. CLKOUT saat çıkışı üretilmez.
+- OSC1/OSC2 uçlarına kristal bağlı değilse denetleyici SPI'dan yanıt verir ama hatta katılmaz.
+
+### `mcp2515-can-module` — CAN modülü (MCP2515 + TJA1050)
+
+Takma adlar: `can-module`
+
+Doğrulama: İki düğüm arasında standart ve genişletilmiş çerçeve aktarımı, tahkim ve onay hatası
+
+- CAN çerçeveleri bit bit gönderilir: bit doldurma, CRC, tahkim, onay, hata çerçevesi ve hata sayaçları gerçek kurallarla çalışır.
+- Kristal hatası yoktur; bu nedenle bit içinde yeniden eşitleme (SJW) ve üçlü örnekleme etkisizdir. CLKOUT saat çıkışı üretilmez.
+- Karttaki RESET, RXnBF ve TXnRTS uçları dışarı çıkarılmamıştır. Çoğu kartta 8 MHz kristal bulunur; başka değer `crystalFrequency` ile seçilir.
+
+### `ch340c` — USB - seri dönüştürücü (CH340C)
+
+Doğrulama: 8N1 çerçeve zamanlaması ve iki yönlü bayt aktarımı
+
+- USB sürücüsü ve numaralandırma modellenmez: bilgisayar tarafı, uygulamadaki seri konsoldur; hız ayarı `baudRate` ile seçilir.
+- Akış denetimi girişleri okunmaz; DTR ve RTS terminal açıkmış gibi alçaktadır.
+- Yonga USB hattından beslenir: devrede VCC'ye 5 V (ya da 3,3 V) verilmelidir. R232 bacağının ters çevirme işlevi yoktur.
+
+### `ch340g` — USB - seri dönüştürücü (CH340G)
+
+Takma adlar: `ch340`
+
+Doğrulama: 8N1 çerçeve zamanlaması ve iki yönlü bayt aktarımı
+
+- USB sürücüsü ve numaralandırma modellenmez: bilgisayar tarafı, uygulamadaki seri konsoldur; hız ayarı `baudRate` ile seçilir.
+- Akış denetimi girişleri okunmaz; DTR ve RTS terminal açıkmış gibi alçaktadır.
+- Yonga USB hattından beslenir: devrede VCC'ye 5 V (ya da 3,3 V) verilmelidir. R232 bacağının ters çevirme işlevi yoktur.
+- XI/XO uçlarına 12 MHz kristal bağlı değilse yonga çalışmaz.
+
+### `ft232rl` — USB - seri dönüştürücü (FT232RL)
+
+Takma adlar: `ft232`
+
+Doğrulama: 8N1 çerçeve zamanlaması ve iki yönlü bayt aktarımı
+
+- USB sürücüsü ve numaralandırma modellenmez: bilgisayar tarafı, uygulamadaki seri konsoldur; hız ayarı `baudRate` ile seçilir.
+- Akış denetimi girişleri okunmaz; DTR ve RTS terminal açıkmış gibi alçaktadır.
+- Yonga USB hattından beslenir: devrede VCC'ye 5 V, VCCIO'ya mantık düzeyi (5 V ya da 3V3OUT) verilmelidir.
+- CBUS uçları fabrika ayarındadır: CBUS0 TX LED, CBUS1 RX LED, CBUS2 TXDEN, CBUS3 PWREN#, CBUS4 SLEEP#. EEPROM ayarları ve bit-bang kipi yoktur.
 
 ### `pcf8574` — I²C 8 bit giriş/çıkış genişletici (PCF8574)
 
