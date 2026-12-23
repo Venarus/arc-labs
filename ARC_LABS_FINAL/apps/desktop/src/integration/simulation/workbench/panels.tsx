@@ -1,9 +1,8 @@
 import { CircleAlert, FileDown, Info, TriangleAlert } from 'lucide-react';
 import { useMemo, useState } from 'react';
-import { readLibraryExtension, readSimulationExtension } from '@notreda/components';
-import type { ComponentInstance, ParameterDefinition, ParameterValue, Project, SimulationResult } from '@notreda/shared';
-import { session, setSelection } from '../../../renderer/app/services';
-import { Button, EmptyState, Select, Switch } from '../../../renderer/ui/controls';
+import type { Project, SimulationResult } from '@notreda/shared';
+import { setSelection } from '../../../renderer/app/services';
+import { Button, EmptyState } from '../../../renderer/ui/controls';
 import { ICON } from '../../../renderer/ui/icons';
 import type { RunSnapshot } from '../service';
 import { csvTable, type CsvColumn } from '../waveformExport';
@@ -326,111 +325,6 @@ export function PlotPanel() {
           )}
         </p>
       ) : null}
-    </div>
-  );
-}
-
-/* ------------------------------------------------------------------ */
-/* Controls                                                            */
-/* ------------------------------------------------------------------ */
-
-interface ControlEntry {
-  component: ComponentInstance;
-  parameter: ParameterDefinition;
-  value: ParameterValue;
-}
-
-/** Parameters a user changes while experimenting: moving parts and the surroundings of sensors. */
-function interactiveParameters(project: Project): ControlEntry[] {
-  const entries: ControlEntry[] = [];
-  for (const component of project.components) {
-    const definition = definitionOf(component);
-    if (!definition) continue;
-    const simulation = readSimulationExtension(definition);
-    if (simulation?.kind !== 'model') continue;
-    const library = readLibraryExtension(definition);
-    const ids = new Set<string>([...(library?.movableParts ?? []).map((part) => part.parameter), ...Object.keys(simulation.environment ?? {})]);
-    for (const parameter of definition.parameters) {
-      if (!ids.has(parameter.id)) continue;
-      entries.push({ component, parameter, value: component.parameters[parameter.id] ?? parameter.default });
-    }
-  }
-  return entries;
-}
-
-function setParameter(entry: ControlEntry, value: ParameterValue, coalesce: boolean): void {
-  try {
-    session.dispatch(
-      { type: 'component/set-parameter', componentId: entry.component.id, parameterId: entry.parameter.id, value },
-      coalesce ? { coalesceKey: `simulation-control:${entry.component.id}:${entry.parameter.id}` } : {},
-    );
-  } catch {
-    // An out-of-range value is refused by the project; the control keeps showing the stored value.
-  }
-}
-
-export function ControlsPanel() {
-  const { s, format } = useTexts();
-  const project = useProject();
-  const entries = useMemo(() => (project ? interactiveParameters(project) : []), [project]);
-  if (!project) return <EmptyState title={s('noProject')} />;
-  if (entries.length === 0) return <EmptyState title={s('noControls')} text={s('controlsHint')} />;
-
-  return (
-    <div className="nl-sim-controls" data-testid="sim-controls">
-      <p className="nl-sim-note">{s('controlsHint')}</p>
-      <div className="nl-sim-controls__grid">
-        {entries.map((entry) => {
-          const { component, parameter, value } = entry;
-          const key = `${component.id}:${parameter.id}`;
-          const title = `${component.reference} · ${parameter.name.tr}`;
-          if (parameter.kind === 'boolean') {
-            return (
-              <div className="nl-sim-control" key={key} data-control={`${component.reference}.${parameter.id}`}>
-                <Switch checked={value === true} label={title} onChange={(checked) => setParameter(entry, checked, false)} testId={`sim-control-${component.reference}-${parameter.id}`} />
-              </div>
-            );
-          }
-          if (parameter.kind === 'enum') {
-            return (
-              <div className="nl-sim-control" key={key} data-control={`${component.reference}.${parameter.id}`}>
-                <span className="nl-sim-control__title">{title}</span>
-                <Select
-                  value={String(value)}
-                  ariaLabel={title}
-                  options={(parameter.options ?? []).map((option) => ({ value: String(option.value), label: option.label?.tr ?? String(option.value) }))}
-                  onChange={(next) => {
-                    const option = (parameter.options ?? []).find((candidate) => String(candidate.value) === next);
-                    if (option) setParameter(entry, option.value, false);
-                  }}
-                />
-              </div>
-            );
-          }
-          if ((parameter.kind === 'number' || parameter.kind === 'integer') && typeof value === 'number' && parameter.min !== undefined && parameter.max !== undefined) {
-            const span = parameter.max - parameter.min;
-            return (
-              <div className="nl-sim-control" key={key} data-control={`${component.reference}.${parameter.id}`}>
-                <span className="nl-sim-control__title">
-                  {title}
-                  <em>{format(value, parameter.unit ?? '', 4)}</em>
-                </span>
-                <input
-                  type="range"
-                  aria-label={title}
-                  min={parameter.min}
-                  max={parameter.max}
-                  step={parameter.kind === 'integer' ? 1 : span / 200}
-                  value={value}
-                  data-testid={`sim-control-${component.reference}-${parameter.id}`}
-                  onChange={(event) => setParameter(entry, Number(event.target.value), true)}
-                />
-              </div>
-            );
-          }
-          return null;
-        })}
-      </div>
     </div>
   );
 }

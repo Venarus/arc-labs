@@ -60,6 +60,8 @@ export interface UiState {
   bottomPanelHeight: number;
   /** Share of the centre the simulation workbench takes below the 3D laboratory (0..1); kept while the application runs. */
   simulationSplit: number;
+  /** Where the simulation workbench stands: below the 3D laboratory, or at its right with the full height for code and plots. */
+  simulationLayout: 'bottom' | 'side';
   leftTab: 'library' | 'project';
   /** Library categories the user expanded; kept while the application runs. */
   libraryExpanded: readonly ComponentCategoryId[];
@@ -90,6 +92,7 @@ export const uiStore = createStore<UiState>({
   rightPanelWidth: DEFAULT_SETTINGS.ui.rightPanelWidth,
   bottomPanelHeight: DEFAULT_SETTINGS.ui.bottomPanelHeight,
   simulationSplit: 0.48,
+  simulationLayout: 'bottom',
   leftTab: 'library',
   libraryExpanded: [],
   bottomTab: 'messages',

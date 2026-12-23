@@ -292,6 +292,8 @@ const tr = {
   layoutSide: 'Paneli yana al',
   layoutBottom: 'Paneli alta al',
   controlsSearch: 'Parça ara…',
+  holdKey: 'Basılı tut',
+  showIn3d: '3D görünümde seç',
   controlsReset: 'Başlangıç değerine dön',
   restartNeeded: 'Yeniden başlatınca geçerli olur',
   parameters: 'Ayarlar',
@@ -305,6 +307,7 @@ const tr = {
   showValues: 'Değerleri göster',
   tabsLabel: 'Simülasyon panelleri',
   firmwareAbove: 'Yüklü HEX yazılımı soldaki şeritte gösteriliyor.',
+  serialMatch: 'Hızı {baud} yap',
 } as const;
 
 export type StringKey = keyof typeof tr;
@@ -602,6 +605,8 @@ const en: Record<StringKey, string> = {
   layoutSide: 'Move the panel to the side',
   layoutBottom: 'Move the panel to the bottom',
   controlsSearch: 'Find a part…',
+  holdKey: 'Hold down',
+  showIn3d: 'Select in the 3D view',
   controlsReset: 'Back to the default value',
   restartNeeded: 'Takes effect after a restart',
   parameters: 'Settings',
@@ -615,6 +620,7 @@ const en: Record<StringKey, string> = {
   showValues: 'Show values',
   tabsLabel: 'Simulation panels',
   firmwareAbove: 'The loaded HEX firmware is shown in the strip on the left.',
+  serialMatch: 'Set speed to {baud}',
 };
 
 export const STRINGS: Record<'tr' | 'en', Record<StringKey, string>> = { tr, en };

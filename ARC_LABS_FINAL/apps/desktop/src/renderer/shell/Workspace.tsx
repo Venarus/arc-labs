@@ -60,25 +60,27 @@ function ResizeHandle({ target }: { target: ResizeTarget }) {
 const SPLIT_LIMITS = { min: 0.25, max: 0.75 };
 
 /**
- * The line between the 3D laboratory and the simulation workbench. Dragging it gives the one more
- * room and the other less; a double click restores the even split. Arrow keys move it in small steps.
+ * The line between the 3D laboratory and the simulation workbench, which stands below the laboratory or
+ * at its right. Dragging the line gives the one more room and the other less; a double click restores the
+ * even split. Arrow keys move it in small steps.
  */
 function SplitHandle({ label }: { label: string }) {
   const dragging = useRef(false);
   const split = useStore(uiStore, (state) => state.simulationSplit);
+  const beside = useStore(uiStore, (state) => state.simulationLayout) === 'side';
   const setSplit = (share: number): void => uiStore.setState({ simulationSplit: Math.min(SPLIT_LIMITS.max, Math.max(SPLIT_LIMITS.min, share)) });
   const follow = (event: ReactPointerEvent<HTMLDivElement>): void => {
     const centre = event.currentTarget.closest('.nl-center');
     if (!centre) return;
     const box = centre.getBoundingClientRect();
-    if (box.height > 0) setSplit((box.bottom - event.clientY) / box.height);
+    if (box.height > 0 && box.width > 0) setSplit(beside ? (box.right - event.clientX) / box.width : (box.bottom - event.clientY) / box.height);
   };
   return (
     <div
       className="nl-center__handle"
       role="separator"
       tabIndex={0}
-      aria-orientation="horizontal"
+      aria-orientation={beside ? 'vertical' : 'horizontal'}
       aria-label={label}
       aria-valuemin={Math.round(SPLIT_LIMITS.min * 100)}
       aria-valuemax={Math.round(SPLIT_LIMITS.max * 100)}
@@ -101,8 +103,8 @@ function SplitHandle({ label }: { label: string }) {
       }}
       onDoubleClick={() => setSplit(0.48)}
       onKeyDown={(event) => {
-        if (event.key === 'ArrowUp') setSplit(split + 0.04);
-        else if (event.key === 'ArrowDown') setSplit(split - 0.04);
+        if (event.key === (beside ? 'ArrowLeft' : 'ArrowUp')) setSplit(split + 0.04);
+        else if (event.key === (beside ? 'ArrowRight' : 'ArrowDown')) setSplit(split - 0.04);
         else return;
         event.preventDefault();
       }}
@@ -154,14 +156,16 @@ export function Workspace() {
   const bottomOpen = useStore(uiStore, (state) => state.bottomPanelOpen);
   const fullscreen = useStore(uiStore, (state) => state.workspaceFullscreen);
   const simulationSplit = useStore(uiStore, (state) => state.simulationSplit);
+  const simulationLayout = useStore(uiStore, (state) => state.simulationLayout);
   useResponsivePanels();
 
   // The 3D laboratory stays mounted between "3D Tasarım" and "Simülasyon": the simulation
-  // workspace shows the same scene above the analysis and instrument panels.
+  // workspace shows the same scene above (or left of) the analysis and instrument panels.
   const showsLaboratory = workspace === 'design3d' || workspace === 'simulation';
   const center = (
     <div
-      className={`nl-center${workspace === 'simulation' ? ' nl-center--split' : ''}`}
+      className={`nl-center${workspace === 'simulation' ? ` nl-center--split nl-center--${simulationLayout}` : ''}`}
+      data-layout={workspace === 'simulation' ? simulationLayout : undefined}
       style={workspace === 'simulation' ? ({ '--nl-split': `${(simulationSplit * 100).toFixed(1)}%` } as CSSProperties) : undefined}
     >
       {showsLaboratory && (

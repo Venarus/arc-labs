@@ -10,6 +10,8 @@ import {
   CodeXml,
   Gauge,
   Info,
+  PanelBottom,
+  PanelRight,
   Pause,
   Play,
   SlidersHorizontal,
@@ -26,8 +28,8 @@ import type { Project, SimulationAnalysisType } from '@notreda/shared';
 import { actions } from '../../../renderer/app/actions';
 import { useStore } from '../../../renderer/app/hooks';
 import { session } from '../../../renderer/app/services';
-import { simulationStore } from '../../../renderer/app/stores';
-import { Button, EmptyState, Select, Switch } from '../../../renderer/ui/controls';
+import { simulationStore, uiStore } from '../../../renderer/app/stores';
+import { Button, EmptyState, IconButton, Select, Switch } from '../../../renderer/ui/controls';
 import { ErrorBoundary } from '../../../renderer/ui/ErrorBoundary';
 import { ICON } from '../../../renderer/ui/icons';
 import { AC_INPUT_MODELS, DC_SWEEP_MODELS } from '../circuitTranslator';
@@ -36,10 +38,11 @@ import type { SimulationService } from '../service';
 import type { AnalysisSettings, SimulationSettings } from '../settings';
 import { boardsOf } from './boards';
 import { CodePanel } from './code';
+import { ControlsPanel } from './controls';
 import { definitionOf, ServiceContext, updateSettings, useProject, useRun, useSettings, useTexts } from './environment';
 import { Field, NumberField, PinPicker } from './fields';
 import { GeneratorPanel, LogicPanel, MultimeterPanel, OscilloscopePanel, SupplyPanel } from './instruments';
-import { ControlsPanel, PlotPanel, ResultsPanel } from './panels';
+import { PlotPanel, ResultsPanel } from './panels';
 import { SerialPanel } from './serial';
 import type { StringKey } from './strings';
 import './workbench.css';
@@ -181,6 +184,7 @@ function RunBar({ project }: { project: Project }) {
   const status = useRun((snapshot) => snapshot.status);
   const fraction = useRun((snapshot) => snapshot.fraction);
   const simulatedTime = useRun((snapshot) => snapshot.simulatedTime);
+  const layout = useStore(uiStore, (state) => state.simulationLayout);
   const type = project.settings.simulation.analysis;
   const running = hostStatus === 'running';
   const paused = hostStatus === 'paused';
@@ -229,18 +233,29 @@ function RunBar({ project }: { project: Project }) {
         </div>
       )}
 
-      <div className="nl-sim-display" data-tip={s('labelsHint')}>
-        <Switch
-          checked={settings.display.netVoltages}
-          label={s('showNetVoltages')}
-          testId="sim-show-voltages"
-          onChange={(netVoltages) => updateSettings((current) => ({ ...current, display: { ...current.display, netVoltages } }))}
-        />
-        <Switch
-          checked={settings.display.pinCurrents}
-          label={s('showPinCurrents')}
-          testId="sim-show-currents"
-          onChange={(pinCurrents) => updateSettings((current) => ({ ...current, display: { ...current.display, pinCurrents } }))}
+      <div className="nl-sim-display">
+        <span data-tip={`${s('showNetVoltages')}. ${s('labelsHint')}`}>
+          <Switch
+            checked={settings.display.netVoltages}
+            label={s('voltagesShort')}
+            testId="sim-show-voltages"
+            onChange={(netVoltages) => updateSettings((current) => ({ ...current, display: { ...current.display, netVoltages } }))}
+          />
+        </span>
+        <span data-tip={`${s('showPinCurrents')}. ${s('labelsHint')}`}>
+          <Switch
+            checked={settings.display.pinCurrents}
+            label={s('currentsShort')}
+            testId="sim-show-currents"
+            onChange={(pinCurrents) => updateSettings((current) => ({ ...current, display: { ...current.display, pinCurrents } }))}
+          />
+        </span>
+        <IconButton
+          label={s(layout === 'side' ? 'layoutBottom' : 'layoutSide')}
+          icon={layout === 'side' ? <PanelBottom {...ICON} /> : <PanelRight {...ICON} />}
+          data-testid="sim-layout"
+          data-layout={layout}
+          onClick={() => uiStore.setState({ simulationLayout: layout === 'side' ? 'bottom' : 'side' })}
         />
       </div>
     </aside>

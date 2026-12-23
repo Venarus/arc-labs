@@ -173,11 +173,15 @@
   grid-template-rows: minmax(0, 1fr);
 }
 
-.nl-center--split {
+.nl-center--bottom {
   grid-template-rows: minmax(120px, 1fr) minmax(220px, var(--nl-split, 48%));
 }
 
-/* The line between the two surfaces is a handle: dragging it shares the height anew. */
+.nl-center--side {
+  grid-template-columns: minmax(220px, 1fr) minmax(380px, var(--nl-split, 48%));
+}
+
+/* The line between the two surfaces is a handle: dragging it shares the height (or the width) anew. */
 .nl-center__handle {
   position: absolute;
   top: -3px;
@@ -200,6 +204,23 @@
   content: '';
 }
 
+.nl-center--side .nl-center__handle {
+  top: 0;
+  right: auto;
+  bottom: 0;
+  left: -3px;
+  width: 6px;
+  height: auto;
+  cursor: ew-resize;
+}
+
+.nl-center--side .nl-center__handle::after {
+  top: calc(50% - 16px);
+  left: 1px;
+  width: 3px;
+  height: 32px;
+}
+
 .nl-center__handle:hover,
 .nl-center__handle:active,
 .nl-center__handle:focus-visible {
@@ -213,8 +234,12 @@
   min-height: 0;
 }
 
-.nl-center--split > .nl-center__cell + .nl-center__cell {
+.nl-center--bottom > .nl-center__cell + .nl-center__cell {
   border-top: 1px solid var(--nl-line-2);
+}
+
+.nl-center--side > .nl-center__cell + .nl-center__cell {
+  border-left: 1px solid var(--nl-line-2);
 }
 
 .nl-workspace__bottom {

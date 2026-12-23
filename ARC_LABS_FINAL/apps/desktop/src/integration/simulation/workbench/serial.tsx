@@ -8,7 +8,7 @@
  */
 import { Eraser, Save, Send } from 'lucide-react';
 import { useEffect, useMemo, useRef, useState, type KeyboardEvent } from 'react';
-import { Button, EmptyState, Select, Switch } from '../../../renderer/ui/controls';
+import { Button, EmptyState, IconButton, Select, Switch } from '../../../renderer/ui/controls';
 import { ICON } from '../../../renderer/ui/icons';
 import {
   compareBaud,
@@ -44,7 +44,7 @@ function updateMonitor(patch: Partial<Monitor>): void {
   updateSettings((settings) => ({ ...settings, instruments: { ...settings.instruments, serialMonitor: { ...settings.instruments.serialMonitor, ...patch } } }));
 }
 
-/** `boardId` fixes the board: beside its code there is nothing to choose. */
+/** `boardId` fixes the board: beside its code there is nothing to choose, and the monitor shows its short form - speed, text, input. */
 export function SerialPanel({ boardId }: { boardId?: string } = {}) {
   const { s, locale } = useTexts();
   const service = useService();
@@ -53,7 +53,9 @@ export function SerialPanel({ boardId }: { boardId?: string } = {}) {
   const status = useRun((snapshot) => snapshot.status);
   const analysisType = useRun((snapshot) => snapshot.analysisType);
   const serial = useRun((snapshot) => snapshot.serial);
-  const [view, setView] = useState<ViewMode>(remembered.view);
+  const compact = boardId !== undefined;
+  const [chosenView, setView] = useState<ViewMode>(remembered.view);
+  const view = compact ? 'text' : chosenView;
   const [timestamps, setTimestamps] = useState(remembered.timestamps);
   const [autoscroll, setAutoscroll] = useState(remembered.autoscroll);
   const [input, setInput] = useState('');
@@ -133,9 +135,32 @@ export function SerialPanel({ boardId }: { boardId?: string } = {}) {
   const empty = log.entries.length === 0;
   const tone = verdict?.verdict === 'match' ? 'completed' : verdict?.verdict === 'marginal' ? 'cancelled' : 'failed';
 
+  const lineEndingSelect = (
+    <Select<SerialLineEnding>
+      value={monitor.lineEnding}
+      ariaLabel={s('serialLineEnding')}
+      testId="sim-serial-ending"
+      options={SERIAL_LINE_ENDINGS.map((ending) => ({ value: ending, label: s(`lineEnding.${ending}` as StringKey) }))}
+      onChange={(lineEnding) => updateMonitor({ lineEnding })}
+    />
+  );
+  const badge = verdict && (
+    <span className="nl-badge" data-status={tone} data-testid="sim-serial-verdict" data-verdict={verdict.verdict}>
+      {s(`serialVerdict.${verdict.verdict}` as StringKey)} ({verdict.error >= 0 ? '+' : '−'}
+      {number(Math.abs(verdict.error) * 100, 2)} %)
+    </span>
+  );
+  const matchSpeed =
+    port?.baud && verdict && verdict.verdict !== 'match' ? (
+      <button type="button" className="nl-link" data-testid="sim-serial-match" onClick={() => updateMonitor({ baud: port.baud ?? monitor.baud })}>
+        {s('serialMatch').replace('{baud}', String(port.baud))}
+      </button>
+    ) : null;
+
   return (
     <div
       className="nl-sim-serial"
+      data-compact={compact}
       data-testid="sim-serial"
       data-board={board.reference}
       data-received={log.received}
@@ -156,89 +181,119 @@ export function SerialPanel({ boardId }: { boardId?: string } = {}) {
             />
           </Field>
         )}
-        <Field label={s('serialBaud')}>
-          <Select value={String(monitor.baud)} ariaLabel={s('serialBaud')} testId="sim-serial-baud" options={baudOptions} onChange={(value) => updateMonitor({ baud: Number(value) })} />
-        </Field>
-        <Field label={s('serialView')}>
-          <Select
-            value={view}
-            ariaLabel={s('serialView')}
-            testId="sim-serial-view"
-            options={[
-              { value: 'text', label: s('serialViewText') },
-              { value: 'hex', label: s('serialViewHex') },
-            ]}
+        {compact ? (
+          <>
+            <Select
+              value={String(monitor.baud)}
+              ariaLabel={s('serialBaud')}
+              testId="sim-serial-baud"
+              options={baudOptions.map((option) => ({ ...option, label: `${option.label} baud` }))}
+              onChange={(value) => updateMonitor({ baud: Number(value) })}
+            />
+            {lineEndingSelect}
+          </>
+        ) : (
+          <Field label={s('serialBaud')}>
+            <Select value={String(monitor.baud)} ariaLabel={s('serialBaud')} testId="sim-serial-baud" options={baudOptions} onChange={(value) => updateMonitor({ baud: Number(value) })} />
+          </Field>
+        )}
+        {!compact && (
+          <Field label={s('serialView')}>
+            <Select
+              value={view}
+              ariaLabel={s('serialView')}
+              testId="sim-serial-view"
+              options={[
+                { value: 'text', label: s('serialViewText') },
+                { value: 'hex', label: s('serialViewHex') },
+              ]}
+              onChange={(next) => {
+                remember({ view: next });
+                setView(next);
+              }}
+            />
+          </Field>
+        )}
+        {!compact && (
+          <Switch
+            checked={timestamps}
+            label={s('serialTimestamps')}
+            testId="sim-serial-timestamps"
             onChange={(next) => {
-              remember({ view: next });
-              setView(next);
+              remember({ timestamps: next });
+              setTimestamps(next);
             }}
           />
-        </Field>
-        <Switch
-          checked={timestamps}
-          label={s('serialTimestamps')}
-          testId="sim-serial-timestamps"
-          onChange={(next) => {
-            remember({ timestamps: next });
-            setTimestamps(next);
-          }}
-        />
-        <Switch
-          checked={autoscroll}
-          label={s('serialAutoscroll')}
-          testId="sim-serial-autoscroll"
-          onChange={(next) => {
-            remember({ autoscroll: next });
-            setAutoscroll(next);
-          }}
-        />
-        <span className="nl-sim-serial__actions">
-          <Button icon={<Eraser {...ICON} />} disabled={empty} data-testid="sim-serial-clear" onClick={() => service.clearSerial(board.id)}>
-            {s('serialClear')}
-          </Button>
-          <Button icon={<Save {...ICON} />} disabled={empty} data-testid="sim-serial-save" onClick={() => void save()}>
-            {s('serialSave')}
-          </Button>
-        </span>
-      </div>
-
-      <div className="nl-sim-serial__status" data-testid="sim-serial-status">
-        {port?.baud ? (
-          <span data-testid="sim-serial-firmware-rate" data-baud={port.baud}>
-            {s('serialFirmwareRate')}: <strong>{number(port.baud, 0)} bit/s</strong>
-            {port.format ? ` · ${port.format}` : ''}
+        )}
+        {!compact && (
+          <Switch
+            checked={autoscroll}
+            label={s('serialAutoscroll')}
+            testId="sim-serial-autoscroll"
+            onChange={(next) => {
+              remember({ autoscroll: next });
+              setAutoscroll(next);
+            }}
+          />
+        )}
+        {compact ? (
+          <span className="nl-sim-serial__actions">
+            <IconButton label={s('serialClear')} icon={<Eraser {...ICON} />} disabled={empty} data-testid="sim-serial-clear" onClick={() => service.clearSerial(board.id)} />
+            <IconButton label={s('serialSave')} icon={<Save {...ICON} />} disabled={empty} data-testid="sim-serial-save" onClick={() => void save()} />
           </span>
         ) : (
-          <span className="nl-sim-dim">{s('serialPortOff')}</span>
-        )}
-        {verdict && (
-          <span className="nl-badge" data-status={tone} data-testid="sim-serial-verdict" data-verdict={verdict.verdict}>
-            {s(`serialVerdict.${verdict.verdict}` as StringKey)} ({verdict.error >= 0 ? '+' : '−'}
-            {number(Math.abs(verdict.error) * 100, 2)} %)
-          </span>
-        )}
-        <span>
-          {s('serialReceived')}: {log.received} {s('bytes')}
-        </span>
-        <span>
-          {s('serialSent')}: {log.sent} {s('bytes')}
-        </span>
-        {log.lost > 0 && (
-          <span className="nl-sim-serial__warn">
-            {s('serialLost')}: {log.lost} {s('bytes')}
-          </span>
-        )}
-        {port && port.pending > 0 && (
-          <span>
-            {s('serialPending')}: {port.pending} {s('bytes')}
-          </span>
-        )}
-        {port && port.inputDropped > 0 && (
-          <span className="nl-sim-serial__warn">
-            {s('serialInputDropped')}: {port.inputDropped}
+          <span className="nl-sim-serial__actions">
+            <Button icon={<Eraser {...ICON} />} disabled={empty} data-testid="sim-serial-clear" onClick={() => service.clearSerial(board.id)}>
+              {s('serialClear')}
+            </Button>
+            <Button icon={<Save {...ICON} />} disabled={empty} data-testid="sim-serial-save" onClick={() => void save()}>
+              {s('serialSave')}
+            </Button>
           </span>
         )}
       </div>
+
+      {compact && matchSpeed && (
+        <div className="nl-sim-serial__status">
+          {badge}
+          {matchSpeed}
+        </div>
+      )}
+      {!compact && (
+        <div className="nl-sim-serial__status" data-testid="sim-serial-status">
+          {port?.baud ? (
+            <span data-testid="sim-serial-firmware-rate" data-baud={port.baud}>
+              {s('serialFirmwareRate')}: <strong>{number(port.baud, 0)} bit/s</strong>
+              {port.format ? ` · ${port.format}` : ''}
+            </span>
+          ) : (
+            <span className="nl-sim-dim">{s('serialPortOff')}</span>
+          )}
+          {badge}
+          {matchSpeed}
+          <span>
+            {s('serialReceived')}: {log.received} {s('bytes')}
+          </span>
+          <span>
+            {s('serialSent')}: {log.sent} {s('bytes')}
+          </span>
+          {log.lost > 0 && (
+            <span className="nl-sim-serial__warn">
+              {s('serialLost')}: {log.lost} {s('bytes')}
+            </span>
+          )}
+          {port && port.pending > 0 && (
+            <span>
+              {s('serialPending')}: {port.pending} {s('bytes')}
+            </span>
+          )}
+          {port && port.inputDropped > 0 && (
+            <span className="nl-sim-serial__warn">
+              {s('serialInputDropped')}: {port.inputDropped}
+            </span>
+          )}
+        </div>
+      )}
 
       <div className="nl-sim-serial__output" ref={output} role="log" aria-live="polite" data-testid="sim-serial-output" data-view={view}>
         {(log.trimmed > 0 || cut) && <div className="nl-sim-serial__note">{log.trimmed > 0 ? s('serialTrimmed') : s('serialShowingLast')}</div>}
@@ -277,16 +332,14 @@ export function SerialPanel({ boardId }: { boardId?: string } = {}) {
             onKeyDown={onKeyDown}
           />
         </div>
-        <Select<SerialLineEnding>
-          value={monitor.lineEnding}
-          ariaLabel={s('serialLineEnding')}
-          testId="sim-serial-ending"
-          options={SERIAL_LINE_ENDINGS.map((ending) => ({ value: ending, label: s(`lineEnding.${ending}` as StringKey) }))}
-          onChange={(lineEnding) => updateMonitor({ lineEnding })}
-        />
-        <Button variant="primary" icon={<Send {...ICON} />} disabled={!live} data-testid="sim-serial-send" onClick={send}>
-          {s('serialSend')}
-        </Button>
+        {!compact && lineEndingSelect}
+        {compact ? (
+          <IconButton label={s('serialSend')} icon={<Send {...ICON} />} disabled={!live} data-testid="sim-serial-send" onClick={send} />
+        ) : (
+          <Button variant="primary" icon={<Send {...ICON} />} disabled={!live} data-testid="sim-serial-send" onClick={send}>
+            {s('serialSend')}
+          </Button>
+        )}
       </div>
       {live && port && !port.receiver && <p className="nl-sim-note nl-sim-serial__warn">{s('serialReceiverOff')}</p>}
       {message && (
@@ -294,7 +347,7 @@ export function SerialPanel({ boardId }: { boardId?: string } = {}) {
           {message.text}
         </p>
       )}
-      <p className="nl-sim-note">{s('serialHint')}</p>
+      {!compact && <p className="nl-sim-note">{s('serialHint')}</p>}
     </div>
   );
 }
