@@ -106,6 +106,12 @@ export class BoardPin {
   }
 }
 
+/** SPI ekranına giden bir bölüm: komut ya da veri baytları. */
+export interface Packet {
+  readonly bytes: Uint8Array;
+  readonly data: boolean;
+}
+
 interface Action {
   readonly at: number;
   readonly run: (at: number) => void;
@@ -686,6 +692,11 @@ export class SketchBoard implements ChipBehavior {
    * bacakları gerçekten oynatır.
    */
   sendDirect(sck: BoardPin, mosi: BoardPin, cs: BoardPin | null, dc: BoardPin | null, bytes: Uint8Array, data: boolean, bitPs: number): boolean | Pending {
+    return this.sendPackets(sck, mosi, cs, dc, [{ bytes, data }], bitPs);
+  }
+
+  /** Ard arda gelen komut ve veri bölümlerini tek aktarımda verir. */
+  sendPackets(sck: BoardPin, mosi: BoardPin, cs: BoardPin | null, dc: BoardPin | null, packets: readonly Packet[], bitPs: number): boolean | Pending {
     const { io } = this;
     const nets = { cs: cs?.net ?? -1, dc: dc?.net ?? -1 };
     const find = () => io.buses.spiDirect(sck.net, mosi.net, nets);
@@ -693,8 +704,10 @@ export class SketchBoard implements ChipBehavior {
     return this.sync(() => {
       const endpoint = find();
       if (endpoint === null) return false;
-      endpoint.send?.(bytes, data);
-      this.vm.time += 8 * bytes.length * bitPs;
+      for (const { bytes, data } of packets) {
+        endpoint.send?.(bytes, data);
+        this.vm.time += 8 * bytes.length * bitPs;
+      }
       return true;
     }) as boolean | Pending;
   }

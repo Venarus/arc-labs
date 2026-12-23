@@ -397,6 +397,12 @@ export class SpiBus {
     return received;
   }
 
+  /** Birimin saat ve veri çıkışı; kartın öntanımlı SPI bacağı yoksa null. */
+  lines(): { readonly sck: BoardPin; readonly mosi: BoardPin } | null {
+    const { sck, mosi } = this;
+    return sck === null || mosi === null ? null : { sck, mosi };
+  }
+
   /** Ekran denetleyicisine doğrudan gönderim; hattaki birim bulunamazsa false. */
   direct(cs: number, dc: number, bytes: Uint8Array, data: boolean): unknown {
     const { board, sck, mosi } = this;

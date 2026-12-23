@@ -16,7 +16,7 @@ const NAMED_CASTS = new Set(['static_cast', 'reinterpret_cast', 'const_cast', 'd
 const LEVELS: readonly (readonly string[])[] = [
   ['||'], ['&&'], ['|'], ['^'], ['&'], ['==', '!='], ['<', '>', '<=', '>='], ['<<', '>>'], ['+', '-'], ['*', '/', '%'],
 ];
-const OVERLOADABLE = ['()', '[]', '+', '-', '*', '/', '%', '==', '!=', '<', '>', '<=', '>=', '=', '+=', '-=', '*=', '/=', '!', '++', '--', '<<', '>>', '&', '|', '^', '&&', '||', '->'];
+const OVERLOADABLE = ['()', '[]', '+', '-', '*', '/', '%', '==', '!=', '<', '>', '<=', '>=', '=', '+=', '-=', '*=', '/=', '%=', '&=', '|=', '^=', '!', '++', '--', '<<', '>>', '&', '|', '^', '&&', '||', '->'];
 
 interface Specifiers {
   type: Type;
@@ -1011,6 +1011,15 @@ export class Parser {
         let name = this.next().text;
         if (name === 'operator') name = this.operatorName();
         value = { kind: 'member', object: value, name, arrow: at.text === '->', at };
+        // FastLED.addLeds<WS2812B, 6, GRB>(leds, N): şablon bağımsız değişkenleri çağrının başına eklenir.
+        if (name === 'addLeds' && this.accept('<')) {
+          const leading: Expr[] = [];
+          do leading.push(this.postfix(this.primary()));
+          while (this.accept(','));
+          this.expect('>');
+          this.expect('(');
+          value = { kind: 'call', callee: value, args: [...leading, ...this.callArguments(')')], at };
+        }
       } else if (at.text === '++' || at.text === '--') {
         this.next();
         value = { kind: 'inc', op: at.text, prefix: false, arg: value, at };
