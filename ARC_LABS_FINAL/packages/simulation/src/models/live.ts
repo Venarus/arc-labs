@@ -17,6 +17,7 @@ const LIVE_BY_MODEL: Readonly<Record<string, readonly string[]>> = {
   'ir-receiver': ['irSignalPresent'],
   'soil-moisture-sensor': ['soilMoisture'],
   multimeter: ['mode'],
+  'multimeter-handheld': ['mode'],
   // Sinyal üretecinin dalga biçimi koşu başlarken belirlenir: ayarları koşuyu yeniden başlatır.
   oscilloscope: ['timeDiv', 'voltsDiv1', 'voltsDiv2', 'triggerLevel', 'triggerSource', 'running'],
   'arduino-uno': ['resetPressed'],

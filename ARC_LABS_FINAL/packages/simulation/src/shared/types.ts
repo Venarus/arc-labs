@@ -429,6 +429,8 @@ export interface ScreenImage {
   revision: number;
   /** Tek renkli ekranlarda yanan pikselin rengi (#rrggbb). */
   color?: string;
+  /** Işığı yansıtan ekranlarda (LCD) zeminin rengi (#rrggbb); verilmezse siyahtır. */
+  background?: string;
   /** Arka aydınlatma ya da genel parlaklık, 0..1. */
   brightness?: number;
 }

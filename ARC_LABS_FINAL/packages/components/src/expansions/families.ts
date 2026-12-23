@@ -20,7 +20,7 @@
  * A part the rules do not recognise stays without a model and is reported as unsupported; nothing
  * here turns an unknown part into a wire or an open circuit.
  */
-import type { LocalizedNote, SimulationBinding, SimulationModelBinding } from '../bindings/types.js';
+import type { LocalizedNote, SimulationBinding, SimulationModelBinding, ValueTransform } from '../bindings/types.js';
 import type { ComponentDefinition, ElectricalParameter, ParameterValue } from '../shared/types.js';
 import { DEVICE_INPUTS, DEVICE_TABLES, pinKey, type DeviceRow } from './devices/index.js';
 
@@ -160,6 +160,8 @@ interface Draft {
   parameters?: Record<string, string>;
   fixed?: Record<string, string | number | boolean>;
   environment?: Record<string, string>;
+  /** Library parameter -> 'number' where a choice list ("0.001", "0.002" ...) sets a numeric value of the model. */
+  transforms?: Record<string, ValueTransform>;
   ratings?: Record<string, string>;
   detail?: string;
   add?: ElectricalParameter[];
@@ -230,7 +232,7 @@ const THERMAL_VOLTAGE = 0.025852;
 const CONNECTIVITY_GROUPS = new Set([
   'pin-headers', 'socket-headers', 'wire-to-board-connectors', 'ic-sockets', 'box-headers-idc', 'coaxial-connectors', 'terminal-blocks',
   'splicing-connectors', 'usb-connectors', 'binding-posts', 'fuse-holders', 'jumper-shunts', 'power-jacks', 'antennas', 'heat-sinks',
-  'perforated-prototype-boards', 'battery-holders',
+  'perforated-prototype-boards', 'battery-holders', 'soldering-equipment',
 ]);
 
 const CAPACITOR_GROUPS = new Set(['ceramic-capacitors', 'film-capacitors', 'safety-x-y-capacitors', 'electrolytic-capacitors', 'tantalum-capacitors', 'polymer-capacitors', 'supercapacitors']);
@@ -1274,13 +1276,19 @@ const devices = (models: FamilyModelLookup): Rule => (part): RuleResult => {
   const parameters: Record<string, string> = {};
   for (const [libraryParameter, modelParameter] of Object.entries(row.map ?? {})) if (part.has(libraryParameter)) parameters[libraryParameter] = modelParameter;
   const environment: Record<string, string> = {};
+  const transforms: Record<string, ValueTransform> = {};
   const add: ElectricalParameter[] = [];
   for (const [id, start] of Object.entries(row.inputs ?? {})) {
     const input = DEVICE_INPUTS[id];
     if (!input) throw new FamilyRuleError(`${part.definition.id}: the device tables know no input "${id}"`);
     add.push(added(id, input.name, start, input));
-    if (input.environment !== undefined) environment[id] = input.environment;
-    else parameters[id] = input.model ?? id;
+    if (input.environment !== undefined) {
+      environment[id] = input.environment;
+      continue;
+    }
+    const name = input.model ?? id;
+    parameters[id] = name;
+    if (input.choices && model.parameters.find((parameter) => parameter.name === name)?.type === 'number') transforms[id] = 'number';
   }
   const limits = row.ratings ? ratings(part, row.ratings) : undefined;
   return {
@@ -1292,6 +1300,7 @@ const devices = (models: FamilyModelLookup): Rule => (part): RuleResult => {
     add,
     joinedPins,
     ...(Object.keys(environment).length > 0 ? { environment } : {}),
+    ...(Object.keys(transforms).length > 0 ? { transforms } : {}),
     ...(limits ? { ratings: limits } : {}),
     ...(row.detail !== undefined ? { detail: row.detail } : {}),
     ...(row.light ? { light: true } : {}),
@@ -1338,6 +1347,10 @@ function validate(part: Part, draft: Draft, model: FamilyModelInfo): void {
     if (!modelParameters.has(modelParameter)) fail(`the model has no parameter "${modelParameter}"`);
     // The start value and the limits the user can reach.
     const parameter = added.get(libraryParameter) ?? part.parameter(libraryParameter);
+    if (draft.transforms?.[libraryParameter] === 'number') {
+      for (const choice of [parameter?.default, ...(parameter?.options ?? [])]) accepts(modelParameter, Number(choice));
+      continue;
+    }
     accepts(modelParameter, parameter?.default);
     for (const limit of [parameter?.min, parameter?.max]) if (typeof limit === 'number') accepts(modelParameter, limit);
   }
@@ -1371,6 +1384,7 @@ export function deriveExpansionSimulation(definition: ComponentDefinition, model
       ...(unconnected.length > 0 ? { unconnectedModelPins: unconnected } : {}),
       ...(draft.parameters && Object.keys(draft.parameters).length > 0 ? { parameters: draft.parameters } : {}),
       ...(draft.fixed && Object.keys(draft.fixed).length > 0 ? { fixed: draft.fixed } : {}),
+      ...(draft.transforms ? { transforms: draft.transforms } : {}),
       ...(draft.environment ? { environment: draft.environment } : {}),
       ...(draft.ratings ? { ratings: draft.ratings } : {}),
       note: draft.datasheet ? datasheetNote(draft.datasheet.source, draft.datasheet.pinoutVerified, draft.detail) : note(draft.detail),

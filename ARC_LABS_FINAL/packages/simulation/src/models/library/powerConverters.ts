@@ -31,11 +31,11 @@ const dcDcModule = part({
   pins: 'inp:p inn:g outp:a outn:a',
   params: [
     enumParam('topology', ['buck', 'boost'], 'buck', 'Düşürücü (buck) ya da yükseltici (boost).'),
-    live(numberParam('outputVoltage', 'V', 'Trimpotla ayarlanan çıkış gerilimi.', { default: 5, min: 0.8, max: 37 })),
+    live(numberParam('outputVoltage', 'V', 'Ayarlanan çıkış gerilimi (trimpot ya da ön panel).', { default: 5, min: 0, max: 60 })),
     numberParam('minimumInput', 'V', 'Dönüştürücünün çalışmaya başladığı en düşük giriş gerilimi.', { default: 4.5, min: 0.5 }),
     numberParam('minimumOutput', 'V', 'Trimpotla inilebilen en düşük çıkış.', { default: 0.8, min: 0 }),
     numberParam('maximumOutput', 'V', 'Trimpotla çıkılabilen en yüksek çıkış.', { default: 37, min: 1 }),
-    numberParam('currentLimit', 'A', 'Çıkış (buck) ya da giriş bobini (boost) akım sınırı.', { default: 3, min: 0.05 }),
+    live(numberParam('currentLimit', 'A', 'Çıkış (buck) ya da giriş bobini (boost) akım sınırı.', { default: 3, min: 0.01, max: 50 })),
     numberParam('efficiency', '', 'Güç verimi.', { default: 0.9, min: 0.3, max: 1 }),
     numberParam('dropout', 'V', 'Buck modülde girişle çıkış arasında gereken en az fark.', { default: 1.2, min: 0 }),
     numberParam('outputResistance', 'Ω', 'Çıkışın yük altındaki iç direnci.', { default: 0.02, min: 1e-4 }),
@@ -50,7 +50,8 @@ const dcDcModule = part({
   build(p) {
     const boost = p.text('topology') === 'boost';
     const [lowest, highest] = [p.num('minimumOutput'), p.num('maximumOutput')];
-    const [limit, efficiency, dropout] = [p.num('currentLimit'), p.num('efficiency'), p.num('dropout')];
+    const [efficiency, dropout] = [p.num('efficiency'), p.num('dropout')];
+    const limit = (): number => p.num('currentLimit');
     const quiescent = p.num('quiescentCurrent');
     element(p, 'converter', 'dc-dc-converter', ['inp', 'inn', 'outp', 'outn'], (t) => {
       const running = follow(above(t.inp, t.inn, p.num('minimumInput'), 0.2), 1e-5);
@@ -66,7 +67,7 @@ const dcDcModule = part({
           return share * (boost ? setting() : lesser(input - dropout, setting(), 0.05));
         },
         p.num('outputResistance'),
-        (v) => (boost ? (limit * efficiency * Math.max(v(t.inp, t.inn), 0.1)) / Math.max(setting(), 0.5) : limit),
+        (v) => (boost ? (limit() * efficiency * Math.max(v(t.inp, t.inn), 0.1)) / Math.max(setting(), 0.5) : limit()),
       );
       let delivered = 0;
       return {

@@ -305,22 +305,47 @@ const COLOUR_NAMES: Readonly<Record<string, { tr: string; en: string }>> = {
   '#8b8d90': { tr: 'Gri', en: 'Grey' },
 };
 
-const OPTION_LABELS: Readonly<Record<string, Readonly<Record<string, { tr: string; en: string }>>>> = {
+type OptionLabels = Readonly<Record<string, { tr: string; en: string }>>;
+
+/** Selector of a multimeter. */
+const METER_MODES: OptionLabels = {
+  off: { tr: 'Kapalı', en: 'Off' },
+  'dc-voltage': { tr: 'DC gerilim (V⎓)', en: 'DC voltage (V⎓)' },
+  'ac-voltage': { tr: 'AC gerilim (V~)', en: 'AC voltage (V~)' },
+  'dc-current': { tr: 'DC akım (A⎓)', en: 'DC current (A⎓)' },
+  'ac-current': { tr: 'AC akım (A~)', en: 'AC current (A~)' },
+  resistance: { tr: 'Direnç (Ω)', en: 'Resistance (Ω)' },
+  continuity: { tr: 'Süreklilik (sesli)', en: 'Continuity (beeper)' },
+  diode: { tr: 'Diyot sınaması', en: 'Diode test' },
+  frequency: { tr: 'Frekans (Hz)', en: 'Frequency (Hz)' },
+};
+
+const WAVEFORMS: OptionLabels = {
+  sine: { tr: 'Sinüs', en: 'Sine' },
+  square: { tr: 'Kare', en: 'Square' },
+  triangle: { tr: 'Üçgen', en: 'Triangle' },
+};
+
+const SCOPE_CHANNELS: OptionLabels = Object.fromEntries(
+  ['1', '2', '3', '4'].map((channel) => [channel, { tr: `Kanal ${channel}`, en: `Channel ${channel}` }]),
+);
+
+const NO_KEY: OptionLabels = { none: { tr: 'Basılı değil', en: 'Not pressed' } };
+
+/** What the options of a choice list are called, by parameter ID. */
+const OPTION_LABELS: Readonly<Record<string, OptionLabels>> = {
   taper: { linear: { tr: 'Doğrusal', en: 'Linear' }, audio: { tr: 'Logaritmik (ses)', en: 'Logarithmic (audio)' } },
   position: { '1': { tr: 'Konum 1 (ortak uç – 1)', en: 'Position 1 (common to 1)' }, '3': { tr: 'Konum 3 (ortak uç – 3)', en: 'Position 3 (common to 3)' } },
-  // Selector of the bench multimeter.
-  mode: {
-    off: { tr: 'Kapalı', en: 'Off' },
-    'dc-voltage': { tr: 'DC gerilim (V⎓)', en: 'DC voltage (V⎓)' },
-    'ac-voltage': { tr: 'AC gerilim (V~)', en: 'AC voltage (V~)' },
-    'dc-current': { tr: 'DC akım (A⎓)', en: 'DC current (A⎓)' },
-    'ac-current': { tr: 'AC akım (A~)', en: 'AC current (A~)' },
-    resistance: { tr: 'Direnç (Ω)', en: 'Resistance (Ω)' },
-    continuity: { tr: 'Süreklilik (sesli)', en: 'Continuity (beeper)' },
-    diode: { tr: 'Diyot sınaması', en: 'Diode test' },
-    frequency: { tr: 'Frekans (Hz)', en: 'Frequency (Hz)' },
-  },
-  waveform: { sine: { tr: 'Sinüs', en: 'Sine' }, square: { tr: 'Kare', en: 'Square' }, triangle: { tr: 'Üçgen', en: 'Triangle' } },
+  mode: METER_MODES,
+  meterMode: METER_MODES,
+  waveform: WAVEFORMS,
+  waveform1: WAVEFORMS,
+  waveform2: WAVEFORMS,
+  triggerSource: SCOPE_CHANNELS,
+  triggerSource4: SCOPE_CHANNELS,
+  conversion: { averaged: { tr: 'Ortalama (hızlı)', en: 'Averaged (fast)' }, switching: { tr: 'Anahtarlamalı (ayrıntılı)', en: 'Switching (detailed)' } },
+  key: NO_KEY,
+  remoteKey: NO_KEY,
 };
 
 /** Options that are numbers written as decimal strings (the steps of a range switch), by parameter ID: unit and what one step is per. */
@@ -328,6 +353,8 @@ const NUMERIC_OPTION_UNITS: Readonly<Record<string, { unit: string; per: { tr: s
   timeDiv: { unit: 's', per: { tr: '/böl', en: '/div' } },
   voltsDiv1: { unit: 'V', per: { tr: '/böl', en: '/div' } },
   voltsDiv2: { unit: 'V', per: { tr: '/böl', en: '/div' } },
+  voltsDiv3: { unit: 'V', per: { tr: '/böl', en: '/div' } },
+  voltsDiv4: { unit: 'V', per: { tr: '/böl', en: '/div' } },
   range: { unit: 'Hz', per: null, prefix: '×' },
 };
 

@@ -6,6 +6,29 @@ import type { DeviceInput } from './types.js';
 
 const CELSIUS = { unit: 'degC', unitSymbol: '°C' } as const;
 const PERCENT = { unit: 'percent', unitSymbol: '%' } as const;
+const VOLT = { unit: 'V', unitSymbol: 'V' } as const;
+
+/** 1-2-5 adımlı ölçek düğmesi. Adımlar, düğmenin çevresine yazıldığı gibi ondalık metindir. */
+const VOLTS_PER_DIVISION = ['0.01', '0.02', '0.05', '0.1', '0.2', '0.5', '1', '2', '5', '10'];
+const SECONDS_PER_DIVISION = [
+  '0.000001', '0.000002', '0.000005', '0.00001', '0.00002', '0.00005', '0.0001', '0.0002', '0.0005',
+  '0.001', '0.002', '0.005', '0.01', '0.02', '0.05', '0.1', '0.2', '0.5',
+];
+
+const voltsPerDivision = (channel: number): DeviceInput => ({
+  name: { tr: `Kanal ${channel} ölçeği`, en: `Channel ${channel} scale` },
+  choices: VOLTS_PER_DIVISION,
+});
+
+/** Üretecin bir kanalı: ayar değişince koşu yeniden başlar (dalga biçimi başlangıçta kurulur). */
+const generatorChannel = (channel: 1 | 2): Record<string, DeviceInput> => ({
+  [`waveform${channel}`]: { name: { tr: `Kanal ${channel} dalga biçimi`, en: `Channel ${channel} waveform` }, choices: ['sine', 'square', 'triangle'], startValue: true },
+  [`frequency${channel}`]: { name: { tr: `Kanal ${channel} frekansı`, en: `Channel ${channel} frequency` }, unit: 'Hz', unitSymbol: 'Hz', min: 0.01, max: 25e6, startValue: true },
+  [`amplitude${channel}`]: { name: { tr: `Kanal ${channel} genliği (tepe)`, en: `Channel ${channel} amplitude (peak)` }, ...VOLT, min: 0, max: 10, startValue: true },
+  [`offset${channel}`]: { name: { tr: `Kanal ${channel} DC ofseti`, en: `Channel ${channel} DC offset` }, ...VOLT, min: -10, max: 10, startValue: true },
+  [`dutyCycle${channel}`]: { name: { tr: `Kanal ${channel} görev oranı`, en: `Channel ${channel} duty cycle` }, unit: 'ratio', min: 0.01, max: 0.99, note: 'Yalnızca kare dalgada geçerlidir.', startValue: true },
+  [`output${channel}`]: { name: { tr: `Kanal ${channel} çıkışı açık`, en: `Channel ${channel} output on` }, startValue: true },
+});
 
 export const DEVICE_INPUTS: Readonly<Record<string, DeviceInput>> = {
   /* ---- environment */
@@ -78,6 +101,9 @@ export const DEVICE_INPUTS: Readonly<Record<string, DeviceInput>> = {
   /* ---- controls */
   pressed: { name: { tr: 'Basılı', en: 'Pressed' } },
   touched: { name: { tr: 'Dokunuluyor', en: 'Touched' } },
+  touchX: { name: { tr: 'Dokunulan yer (yatay)', en: 'Touch position (horizontal)' }, ...PERCENT, min: 0, max: 100 },
+  touchY: { name: { tr: 'Dokunulan yer (dikey)', en: 'Touch position (vertical)' }, ...PERCENT, min: 0, max: 100 },
+  contrast: { name: { tr: 'Karşıtlık (trimpot)', en: 'Contrast (trimmer)' }, ...PERCENT, min: 0, max: 100, note: '16×2 LCD için 5–20 arası uygundur.' },
   angle: { name: { tr: 'Mil açısı', en: 'Shaft angle' }, unit: 'deg', unitSymbol: '°', min: -3600, max: 3600 },
   x: { name: { tr: 'X ekseni', en: 'X axis' }, unit: 'ratio', min: -1, max: 1, note: '−1: sol uç, 0: orta, 1: sağ uç.' },
   y: { name: { tr: 'Y ekseni', en: 'Y axis' }, unit: 'ratio', min: -1, max: 1, note: '−1: alt uç, 0: orta, 1: üst uç.' },
@@ -100,6 +126,27 @@ export const DEVICE_INPUTS: Readonly<Record<string, DeviceInput>> = {
     choices: ['averaged', 'switching'],
     note: 'averaged: anahtarlama döneminin ortalaması (hızlı). switching: her anahtarlama ayrı ayrı (bobin dalgalanması görünür, yavaş).',
   },
+
+  /* ---- front panels of instruments */
+  meterMode: {
+    name: { tr: 'Ölçüm', en: 'Measurement' },
+    choices: ['off', 'dc-voltage', 'ac-voltage', 'dc-current', 'ac-current', 'resistance', 'continuity', 'diode', 'frequency'],
+    model: 'mode',
+  },
+  timeDiv: { name: { tr: 'Zaman tabanı', en: 'Time base' }, choices: SECONDS_PER_DIVISION },
+  voltsDiv1: voltsPerDivision(1),
+  voltsDiv2: voltsPerDivision(2),
+  voltsDiv3: voltsPerDivision(3),
+  voltsDiv4: voltsPerDivision(4),
+  triggerSource: { name: { tr: 'Tetik kaynağı', en: 'Trigger source' }, choices: ['1', '2'] },
+  triggerSource4: { name: { tr: 'Tetik kaynağı', en: 'Trigger source' }, choices: ['1', '2', '3', '4'], model: 'triggerSource' },
+  triggerLevel: { name: { tr: 'Tetik seviyesi', en: 'Trigger level' }, ...VOLT, min: -50, max: 50 },
+  running: { name: { tr: 'Süpürme çalışıyor', en: 'Sweep running' } },
+  ...generatorChannel(1),
+  ...generatorChannel(2),
+  setVoltage: { name: { tr: 'Ayarlanan gerilim', en: 'Set voltage' }, ...VOLT, min: 0, max: 50, model: 'outputVoltage' },
+  setCurrent: { name: { tr: 'Ayarlanan akım sınırı', en: 'Set current limit' }, unit: 'A', unitSymbol: 'A', min: 0.05, max: 5, model: 'currentLimit' },
+  plugged: { name: { tr: "USB'ye takılı", en: 'Plugged into USB' }, startValue: true },
 
   /* ---- values of a series part */
   wiperStart: { name: { tr: 'Başlangıç konumu', en: 'Start position' }, ...PERCENT, min: 0, max: 100, startValue: true },

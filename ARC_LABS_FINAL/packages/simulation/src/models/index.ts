@@ -20,11 +20,12 @@ import { LINK_MODELS } from './library/links.ts';
 import { TIMER_AND_POT_MODELS } from './library/timersAndPots.ts';
 import { MEMORY_MODELS } from './library/memories.ts';
 import { DISPLAY_DRIVER_MODELS } from './library/displayDrivers.ts';
+import { GRAPHIC_DISPLAY_MODELS } from './library/graphicDisplays.ts';
+import { LAB_INSTRUMENT_MODELS } from './library/labInstruments.ts';
 import { PORT_EXPANDER_MODELS } from './library/portExpanders.ts';
 import { MODULE_MODELS } from './library/modules.ts';
 import { MOTOR_DRIVER_MODELS } from './library/motorDrivers.ts';
 import { OPTO_MODELS } from './library/opto.ts';
-import { PLACEHOLDER_MODELS } from './library/placeholders.ts';
 import { POWER_CONVERTER_MODELS } from './library/powerConverters.ts';
 import { PWM_CONTROLLER_MODELS } from './library/pwmControllers.ts';
 import { SEMICONDUCTOR_MODELS } from './library/semiconductors.ts';
@@ -67,9 +68,10 @@ export function builtinModels(): ComponentSimulationModel[] {
     ...TIMER_AND_POT_MODELS,
     ...PORT_EXPANDER_MODELS,
     ...DISPLAY_DRIVER_MODELS,
+    ...GRAPHIC_DISPLAY_MODELS,
+    ...LAB_INSTRUMENT_MODELS,
     ...MICROCONTROLLER_MODELS,
     ...BOARD_MODELS,
-    ...PLACEHOLDER_MODELS,
   ];
 }
 

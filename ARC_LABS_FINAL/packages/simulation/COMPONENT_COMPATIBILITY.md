@@ -16,11 +16,11 @@ kayıtlardır; elle yazılmış iddia içermez.
 
 ## Özet
 
-- Kayıtlı model: **479**
+- Kayıtlı model: **496**
 - Tam uygulanmış ve doğrulanmış: **23**
-- Basitleştirilmiş ve doğrulanmış: **455**
+- Basitleştirilmiş ve doğrulanmış: **473**
 - Deneysel: **0**
-- Uygulanmadı (yalnızca kayıt arayüzü): **1**
+- Uygulanmadı (yalnızca kayıt arayüzü): **0**
 
 PC 3 bileşen kütüphanesindeki 100 bileşen türünün TAMAMI simülasyona hazır DEĞİLDİR. Bir bileşen tanımı, `simulation.modelId`
 alanıyla (veya tanım kimliği / takma adıyla) aşağıdaki modellerden birine eşlenirse simüle edilir; aksi halde açıkça bildirilir.
@@ -582,6 +582,24 @@ Simülasyon, fiziksel bir devrenin güvenliğini garanti etmez.
 | `tm1637-module` | 4 haneli gösterge modülü (TM1637) | mixed | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | ✓ | `tests/models/display-drivers.test.ts` |
 | `ws2811` | Adreslenebilir üç kanallı LED sürücü (WS2811) | mixed | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | ✓ | `tests/models/display-drivers.test.ts` |
 | `ws2812b` | Adreslenebilir RGB LED (WS2812B / SK6812) | mixed | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | ✓ | `tests/models/display-drivers.test.ts` |
+| `oled-ssd1306` | OLED ekran modülü 128×64 (SSD1306, I²C) | mixed | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | ✓ | `tests/models/graphic-displays.test.ts` |
+| `oled-ssd1306-128x32` | OLED ekran modülü 128×32 (SSD1306, I²C) | mixed | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | ✓ | `tests/models/graphic-displays.test.ts` |
+| `oled-sh1106` | OLED ekran modülü 128×64 (SH1106, I²C) | mixed | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | ✓ | `tests/models/graphic-displays.test.ts` |
+| `oled-ssd1306-spi` | OLED ekran modülü 128×64 (SSD1306, SPI) | mixed | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | ✓ | `tests/models/graphic-displays.test.ts` |
+| `tft-st7735-80x160` | Renkli TFT modülü 80×160 (ST7735, SPI) | mixed | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | ✓ | `tests/models/graphic-displays.test.ts` |
+| `tft-st7735-128x160` | Renkli TFT modülü 128×160 (ST7735, SPI) | mixed | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | ✓ | `tests/models/graphic-displays.test.ts` |
+| `tft-st7789-240x240` | Renkli TFT modülü 240×240 (ST7789, SPI) | mixed | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | ✓ | `tests/models/graphic-displays.test.ts` |
+| `tft-ili9341` | Dokunmatik TFT modülü 240×320 (ILI9341, SPI) | mixed | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | ✓ | `tests/models/graphic-displays.test.ts` |
+| `tft-ili9488` | Dokunmatik TFT modülü 320×480 (ILI9488, SPI) | mixed | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | ✓ | `tests/models/graphic-displays.test.ts` |
+| `lcd-pcd8544` | Nokia 5110 grafik LCD modülü 84×48 (PCD8544) | mixed | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | ✓ | `tests/models/graphic-displays.test.ts` |
+| `lcd-i2c-backpack` | I²C karakter LCD sırt kartı (PCF8574) | mixed | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | ✓ | `tests/models/graphic-displays.test.ts` |
+| `multimeter-handheld` | El tipi multimetre (dört yuvalı) | instrument | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | — | `tests/models/lab-instruments.test.ts` |
+| `oscilloscope-4-channel` | Osiloskop (2–4 kanal) | instrument | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | — | `tests/models/lab-instruments.test.ts` |
+| `function-generator-2-channel` | Fonksiyon üreteci (iki kanal) | instrument | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | — | `tests/models/lab-instruments.test.ts` |
+| `panel-meter` | İbreli panel ölçer (DC) | analog | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | — | `tests/models/lab-instruments.test.ts` |
+| `panel-voltmeter` | Dijital panel voltmetre (3 telli) | analog | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | — | `tests/models/lab-instruments.test.ts` |
+| `logic-analyzer` | Mantık çözümleyici (8 kanal) | mixed | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | ✓ | `tests/models/lab-instruments.test.ts` |
+| `usb-programmer` | USB programlayıcı kart | analog | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | — | `tests/models/lab-instruments.test.ts` |
 | `arduino-uno` | Arduino Uno R3 | microcontroller | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | ✓ | `tests/mcu/mcu.test.ts`, `tests/sketch/boards.test.ts` |
 | `arduino-nano` | Arduino Nano (Classic) | microcontroller | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | ✓ | `tests/mcu/mcu.test.ts`, `tests/sketch/boards.test.ts` |
 | `arduino-pro-mini` | Arduino Pro Mini (5 V, 16 MHz) | mixed | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | ✓ | `tests/sketch/boards.test.ts` |
@@ -627,7 +645,6 @@ Simülasyon, fiziksel bir devrenin güvenliğini garanti etmez.
 | `mcu-8085` | Intel 8085 | mixed | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | ✓ | `tests/sketch/boards.test.ts` |
 | `mcu-z80` | Zilog Z80 | mixed | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | ✓ | `tests/sketch/boards.test.ts` |
 | `mcu-65c02` | WDC 65C02 | mixed | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | ✓ | `tests/sketch/boards.test.ts` |
-| `oled-ssd1306` | OLED ekran (SSD1306) | none | Uygulanmadı | — | — | — | — | — | — |
 
 ## Model sınırlamaları
 
@@ -4690,6 +4707,175 @@ Doğrulama: Bit zamanlaması, zincirleme, çekilen akım ve 50 µs sıfırlama a
 - Renk kanalları ortalama akımla modellenir: \( I = N_{LED}\,(0{,}6\,\text{mA}) + \sum I_{kanal}\,d/255 \); PWM dalgası üretilmez.
 - Veri sırası yeşil–kırmızı–mavidir. 3,3 V’luk kartla 5 V beslemede çalışır (V_IH = 2,7 V), eski WS2812 sürümleri 3,5 V ister.
 - SK6812’nin dört kanallı (RGBW) türü modellenmez.
+
+### `oled-ssd1306` — OLED ekran modülü 128×64 (SSD1306, I²C)
+
+Takma adlar: `oled`, `oled-128x64`
+
+Doğrulama: Adresleme kipleri, yön ve ters görüntü komutları, doldurma pompası, COM yerleşimi ve besleme akımı denendi.
+
+- Donanımsal kaydırma komutları kabul edilir ama görüntü kaydırılmaz.
+- Enerji verildiğinde belleğin rastgele içeriği yerine boş görüntü varsayılır.
+
+### `oled-ssd1306-128x32` — OLED ekran modülü 128×32 (SSD1306, I²C)
+
+Takma adlar: `oled-128x32`, `oled-0_91-i2c`
+
+Doğrulama: Adresleme kipleri, yön ve ters görüntü komutları, doldurma pompası, COM yerleşimi ve besleme akımı denendi.
+
+- Donanımsal kaydırma komutları kabul edilir ama görüntü kaydırılmaz.
+- Enerji verildiğinde belleğin rastgele içeriği yerine boş görüntü varsayılır.
+
+### `oled-sh1106` — OLED ekran modülü 128×64 (SH1106, I²C)
+
+Takma adlar: `oled-1_3-i2c`
+
+Doğrulama: Adresleme kipleri, yön ve ters görüntü komutları, doldurma pompası, COM yerleşimi ve besleme akımı denendi.
+
+- Donanımsal kaydırma komutları kabul edilir ama görüntü kaydırılmaz.
+- Enerji verildiğinde belleğin rastgele içeriği yerine boş görüntü varsayılır.
+
+### `oled-ssd1306-spi` — OLED ekran modülü 128×64 (SSD1306, SPI)
+
+Takma adlar: `oled-spi`
+
+Doğrulama: SPI ile komut ve veri, sıfırlama ucu ve görüntü denendi.
+
+- Donanımsal kaydırma komutları kabul edilir ama görüntü kaydırılmaz.
+- Enerji verildiğinde belleğin rastgele içeriği yerine boş görüntü varsayılır.
+
+### `tft-st7735-80x160` — Renkli TFT modülü 80×160 (ST7735, SPI)
+
+Takma adlar: `tft-0_96-st7735`
+
+Doğrulama: Pencere, yön, renk sırası, renk derinliği, ters renk, kaydırma, sıfırlama ve arka aydınlatma denendi.
+
+- Cam, belleğin 26. sütunundan ve 1. satırından başlar (Adafruit INITR_MINI160x80_PLUGIN yerleşimi).
+- Görüntü belleğinin geri okunması (RAMRD) ve gama ayarları modellenmez.
+- Girişler 3,3 V içindir: 5 V çıkışlı kartla sürerken gerçek devrede seviye çevirici gerekir, model bunu denetlemez.
+
+### `tft-st7735-128x160` — Renkli TFT modülü 128×160 (ST7735, SPI)
+
+Takma adlar: `tft-1_8-st7735`
+
+Doğrulama: Pencere, yön, renk sırası, renk derinliği, ters renk, kaydırma, sıfırlama ve arka aydınlatma denendi.
+
+- Yerleşim ve renk sırası siyah etiketli panelinkidir (Adafruit INITR_BLACKTAB); yeşil etiketliler 2 sütun, 1 satır kayıktır.
+- Görüntü belleğinin geri okunması (RAMRD) ve gama ayarları modellenmez.
+- Girişler 3,3 V içindir: 5 V çıkışlı kartla sürerken gerçek devrede seviye çevirici gerekir, model bunu denetlemez.
+
+### `tft-st7789-240x240` — Renkli TFT modülü 240×240 (ST7789, SPI)
+
+Takma adlar: `tft-1_3-st7789`
+
+Doğrulama: Pencere, yön, renk sırası, renk derinliği, ters renk, kaydırma, sıfırlama ve arka aydınlatma denendi.
+
+- Seçim ucu olmayan gerçek modüller SPI kip 2 ya da 3 ister; model kip 0 ile de çalışır.
+- Görüntü belleğinin geri okunması (RAMRD) ve gama ayarları modellenmez.
+- Girişler 3,3 V içindir: 5 V çıkışlı kartla sürerken gerçek devrede seviye çevirici gerekir, model bunu denetlemez.
+
+### `tft-ili9341` — Dokunmatik TFT modülü 240×320 (ILI9341, SPI)
+
+Takma adlar: `tft-2_4-ili9341`, `tft-2_8-ili9341`
+
+Doğrulama: Pencere, yön, renk sırası, renk derinliği, ters renk, kaydırma, sıfırlama ve arka aydınlatma denendi.
+
+- Dokunmatik ham değerleri 200…3800 aralığındadır (soldan sağa, yukarıdan aşağı); gerçek modüller tek tek ayarlanmalıdır.
+- Görüntü belleğinin geri okunması (RAMRD) ve gama ayarları modellenmez.
+- Girişler 3,3 V içindir: 5 V çıkışlı kartla sürerken gerçek devrede seviye çevirici gerekir, model bunu denetlemez.
+
+### `tft-ili9488` — Dokunmatik TFT modülü 320×480 (ILI9488, SPI)
+
+Takma adlar: `tft-3_5-ili9488`
+
+Doğrulama: Pencere, yön, renk sırası, renk derinliği, ters renk, kaydırma, sıfırlama ve arka aydınlatma denendi.
+
+- Dokunmatik ham değerleri 200…3800 aralığındadır (soldan sağa, yukarıdan aşağı); gerçek modüller tek tek ayarlanmalıdır.
+- Seri hattan 18 bit (piksel başına 3 bayt) ya da 3 bit renk kabul eder; 16 bit renk gerçek entegrede de çalışmaz.
+- Görüntü belleğinin geri okunması (RAMRD) ve gama ayarları modellenmez.
+- Girişler 3,3 V içindir: 5 V çıkışlı kartla sürerken gerçek devrede seviye çevirici gerekir, model bunu denetlemez.
+
+### `lcd-pcd8544` — Nokia 5110 grafik LCD modülü 84×48 (PCD8544)
+
+Takma adlar: `nokia-5110-lcd`, `pcd8544`
+
+Doğrulama: Yatay ve dikey adresleme, karşıtlık, ters görüntü ve kapalı kip denendi.
+
+- Karşıtlık, V_LCD = 3,06 V + 0,06 V · V_OP bağıntısıyla hesaplanır; sıcaklık katsayısı ve eğim oranı (bias) etkisizdir.
+- Arka ışık ucu LED anodu sayılır (3,3 V verilince yanar); bazı kartlarda uç ters çalışır.
+
+### `lcd-i2c-backpack` — I²C karakter LCD sırt kartı (PCF8574)
+
+Takma adlar: `pcf8574-lcd-backpack`
+
+Doğrulama: LCD2004 ile metin yazma, meşgul bayrağı okuma, arka ışık ve karşıtlık denendi.
+
+- Yarı çift yönlü çıkışların yükselen kenardaki kısa süreli güçlü çekmesi modellenmez.
+- D0–D3 kartta bağlı değildir; LCD 4 bit kipinde sürülür.
+
+### `multimeter-handheld` — El tipi multimetre (dört yuvalı)
+
+Takma adlar: `multimeter-4-jack`
+
+Doğrulama: Gerilim, akım ve direnç okumaları; mA ve A yuvalarının şönt düşümü
+
+- Alet devrenin bir parçasıdır: gerilim kiplerinde VΩ–COM arasında 10 MΩ, A–COM arasında her kipte 0,1 Ω şönt vardır; direnç, süreklilik ve diyot kiplerinde VΩ–COM arasına sınama kaynağı bağlanır (0,5 V / 1 kΩ ve 2,8 V / 2,2 kΩ).
+- Ortalama, gerçek etkin değer ve frekans, geçici durum analizinde bir ölçüm penceresi (varsayılan 0,2 s) üzerinden hesaplanır; pencere dolana kadar o ana kadarki değer gösterilir. DC çalışma noktasında AC ve frekans okuması 0'dır.
+- Otomatik kademe varsayılır (kademe hatası, sayım çözünürlüğü, doğruluk sınıfı yoktur). Sigorta atması modellenmez: aşırı akım yalnızca uyarı olarak bildirilir. Kapasite, sıcaklık ve transistör sınama kipleri yoktur.
+- mA yuvasına kablo takılıysa akım oradan (1 Ω şönt, 0,4 A sigorta) ölçülür; A yuvası bu sırada yalnızca 0,1 Ω'luk bir şönttür.
+
+### `oscilloscope-4-channel` — Osiloskop (2–4 kanal)
+
+Takma adlar: `scope-4-channel`
+
+Doğrulama: Dört kanalda tepe-tepe, etkin değer ve frekans; ortak tetikle hizalı izler
+
+- Her kanal toprağa göre 1 MΩ giriş direncidir (giriş kapasitesi ve prob zayıflatması modellenmez); iki kanalın toprağı ortaktır.
+- Yakalama: yükselen kenar tetiği, süpürme başına 120 nokta (10 bölme), kabul edilen zaman adımları arasında doğrusal ara değerleme. Tetik gelmezse serbest süpürme yapılır. Ön tetik belleği, tek atış kipi ve bant genişliği sınırı yoktur.
+- İz yalnızca geçici durum ve canlı simülasyonda oluşur; DC çalışma noktasında kanalın seviyesinde düz çizgi gösterilir.
+- Bütün kanallar aynı tetikle süpürülür. Dış tetik (EXT) girişi yalnızca 1 MΩ'luk bir yüktür, tetik kaynağı olarak seçilemez.
+- Toprak ucu olmayan alette ölçüm devrenin toprağına göredir.
+
+### `function-generator-2-channel` — Fonksiyon üreteci (iki kanal)
+
+Takma adlar: `dds-generator-2-channel`
+
+Doğrulama: Her kanalda tepe, etkin değer, frekans, görev oranı ve 50 Ω yük bölücüsü
+
+- İdeal dalga biçimi kaynağı ve 50 Ω çıkış direnci: genlik yüksüz tepe değeridir, yük altında bölünür. Bozulma, örnekleme basamakları ve bant genişliği modellenmez.
+- Kanalların toprağı ortaktır ve devrenin toprağına bağlıdır. Kipleme, süpürme ve keyfî dalga biçimi yoktur; dış giriş (EXT) yalnızca yüktür.
+- AC (frekans) taramasında giriş kaynağı olarak tek kanallı üreteç ya da AC gerilim kaynağı kullanılır.
+- Ayarlar çalışırken değiştirilirse canlı simülasyon yeni değerlerle yeniden başlar.
+
+### `panel-meter` — İbreli panel ölçer (DC)
+
+Doğrulama: Voltmetrenin çektiği akım, ampermetrenin gerilim düşümü ve ibre konumu
+
+- Bobin, tam skala akımından (voltmetre) ya da 75 mV'luk şöntten (ampermetre) hesaplanan bir dirençtir. İbre birinci dereceden gecikmeyle yerine oturur; salınım ve skala hatası (% 2,5 sınıfı) yoktur.
+- İbre ters akımda sola, tam skalanın üstünde sağa dayanır.
+
+### `panel-voltmeter` — Dijital panel voltmetre (3 telli)
+
+Doğrulama: Ondalık basamak geçişleri, besleme alt sınırı, aralık aşımı ve giriş direnci
+
+- Üç haneli gösterge 10 V altında iki, 100 V altında bir ondalık basamak verir. Ölçüm 0,3 s'de bir yenilenir; doğruluk sınıfı ve ayar trimpotu yoktur.
+
+### `logic-analyzer` — Mantık çözümleyici (8 kanal)
+
+Takma adlar: `logic-analyzer-8`
+
+Doğrulama: Kare dalgaların frekansı, geçiş sayısı, kanal seviyeleri ve ekran izi
+
+- Geçiş anları örnekleme dönemine (24 MHz'te 41,7 ns) yuvarlanır; kanal başına son 1024 geçiş saklanır. Eşik 0,8 V / 1,5 V'tur.
+- Protokol çözme bilgisayardaki programın işidir ve yoktur. CLK girişi örneklemede kullanılmaz.
+- Yakalama 1. kanalın yükselen kenarına hizalanır; kenar yoksa son ekran genişliği gösterilir.
+
+### `usb-programmer` — USB programlayıcı kart
+
+Doğrulama: Besleme uçlarının gerilimi ve akım sınırı, veri uçlarının yüksek direnci
+
+- Kartın devreye etkisi beslemesidir: USB'den 5 V (0,5 A) ve düzenleyiciden 3,3 V (0,2 A). Programlama sinyalleri üretilmez, veri uçları yüksek dirençlidir.
+- Denetleyicinin programı benzetimde "Kod" sekmesinden verilir; programlayıcıya gerek yoktur.
 
 ### `arduino-uno` — Arduino Uno R3
 

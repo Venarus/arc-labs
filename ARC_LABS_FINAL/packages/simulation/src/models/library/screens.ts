@@ -15,7 +15,7 @@ export function toBase64(bytes: Uint8Array): string {
   return btoa(text);
 }
 
-export type ScreenLook = Pick<ScreenImage, 'color' | 'brightness'>;
+export type ScreenLook = Pick<ScreenImage, 'color' | 'background' | 'brightness'>;
 
 export class Screen {
   private readonly width: number;

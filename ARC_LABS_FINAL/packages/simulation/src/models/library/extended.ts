@@ -1071,34 +1071,40 @@ export const benchMultimeterModel: ComponentSimulationModel = {
   validation: validated('Pil gerilimi, seri akım, direnç, diyot ileri gerilimi, etkin değer ve frekans okumalarının analitik karşılaştırması', INSTRUMENT_TESTS),
   buildAnalog(ctx: AnalogBuildContext): void {
     const p = ctx.params;
-    const mode = stateString(ctx.state, p, 'mode', 'dc-voltage');
-    if (!isMeterMode(mode)) throw new ParameterError('mode', mode, `Bilinmeyen ölçüm kipi. Geçerli: ${METER_MODES.join(', ')}.`);
-    ctx.add(
-      new Multimeter(
-        ctx.elementId(),
-        ctx.componentId,
-        [ctx.node('v'), ctx.node('com'), ctx.node('a')],
-        ['v', 'com', 'a'],
-        {
-          inputResistance: p.num('inputResistance'),
-          shuntResistance: p.num('shuntResistance'),
-          ohmsVoltage: p.num('ohmsVoltage'),
-          ohmsResistance: p.num('ohmsResistance'),
-          diodeVoltage: p.num('diodeVoltage'),
-          diodeResistance: p.num('diodeResistance'),
-          continuityThreshold: p.num('continuityThreshold'),
-          maxResistance: p.num('maxResistance'),
-          maxCurrent: p.num('maxCurrent'),
-          window: p.num('window'),
-          voltageJackConnected: ctx.isConnected('v'),
-          currentJackConnected: ctx.isConnected('a'),
-          commonConnected: ctx.isConnected('com'),
-        },
-        mode,
-      ),
-    );
+    addMultimeter(ctx, { pin: 'a', shuntResistance: p.num('shuntResistance'), maxCurrent: p.num('maxCurrent') });
   },
 };
+
+/** Multimetreyi, akımı ölçen yuvasıyla birlikte devreye ekler. */
+export function addMultimeter(ctx: AnalogBuildContext, currentJack: { pin: string; shuntResistance: number; maxCurrent: number }): void {
+  const p = ctx.params;
+  const mode = stateString(ctx.state, p, 'mode', 'dc-voltage');
+  if (!isMeterMode(mode)) throw new ParameterError('mode', mode, `Bilinmeyen ölçüm kipi. Geçerli: ${METER_MODES.join(', ')}.`);
+  ctx.add(
+    new Multimeter(
+      ctx.elementId(),
+      ctx.componentId,
+      [ctx.node('v'), ctx.node('com'), ctx.node(currentJack.pin)],
+      ['v', 'com', currentJack.pin],
+      {
+        inputResistance: p.num('inputResistance'),
+        shuntResistance: currentJack.shuntResistance,
+        ohmsVoltage: p.num('ohmsVoltage'),
+        ohmsResistance: p.num('ohmsResistance'),
+        diodeVoltage: p.num('diodeVoltage'),
+        diodeResistance: p.num('diodeResistance'),
+        continuityThreshold: p.num('continuityThreshold'),
+        maxResistance: p.num('maxResistance'),
+        maxCurrent: currentJack.maxCurrent,
+        window: p.num('window'),
+        voltageJackConnected: ctx.isConnected('v'),
+        currentJackConnected: ctx.isConnected(currentJack.pin),
+        commonConnected: ctx.isConnected('com'),
+      },
+      mode,
+    ),
+  );
+}
 
 export const benchOscilloscopeModel: ComponentSimulationModel = {
   modelId: 'oscilloscope',
@@ -1134,7 +1140,7 @@ export const benchOscilloscopeModel: ComponentSimulationModel = {
       voltsDiv1: p.num('voltsDiv1'),
       voltsDiv2: p.num('voltsDiv2'),
       triggerLevel: p.num('triggerLevel'),
-      triggerSource: (p.num('triggerSource') >= 1.5 ? 2 : 1) as 1 | 2,
+      triggerSource: p.num('triggerSource') >= 1.5 ? 2 : 1,
       running: p.bool('running'),
     };
     ctx.add(
@@ -1150,7 +1156,19 @@ export const benchOscilloscopeModel: ComponentSimulationModel = {
   },
 };
 
-const GENERATOR_WAVEFORMS = ['sine', 'square', 'triangle'] as const;
+export const GENERATOR_WAVEFORMS = ['sine', 'square', 'triangle'] as const;
+
+/** Tezgâh üretecinin dalga biçimi. */
+export function generatorWaveform(kind: string, options: { offset: number; amplitude: number; frequency: number; dutyCycle: number }): WaveformSpec {
+  const { offset, amplitude, frequency, dutyCycle } = options;
+  if (kind === 'square') {
+    if (!(dutyCycle > 0 && dutyCycle < 1)) throw new ParameterError('dutyCycle', dutyCycle, 'Görev oranı 0 ile 1 arasında (hariç) olmalı.');
+    return squareWave(offset, amplitude, frequency, dutyCycle, {});
+  }
+  if (kind === 'triangle') return { type: 'triangle', offset, amplitude, frequency, symmetry: 0.5 };
+  if (kind === 'sine') return { type: 'sine', offset, amplitude, frequency };
+  throw new ParameterError('waveform', kind, `Bilinmeyen dalga biçimi. Geçerli: ${GENERATOR_WAVEFORMS.join(', ')}.`);
+}
 
 /** Tezgâh fonksiyon üretecinin frekansı: kadran × kademe. */
 export function benchGeneratorFrequency(params: ParamReader): number {
@@ -1197,19 +1215,7 @@ export const benchFunctionGeneratorModel: ComponentSimulationModel = {
     }
     const frequency = benchGeneratorFrequency(p);
     const [amplitude, offset] = [p.num('amplitude'), p.num('offset')];
-    const kind = p.str('waveform');
-    let waveform: WaveformSpec;
-    if (kind === 'square') {
-      const duty = p.num('dutyCycle');
-      if (!(duty > 0 && duty < 1)) throw new ParameterError('dutyCycle', duty, 'Görev oranı 0 ile 1 arasında (hariç) olmalı.');
-      waveform = squareWave(offset, amplitude, frequency, duty, {});
-    } else if (kind === 'triangle') {
-      waveform = { type: 'triangle', offset, amplitude, frequency, symmetry: 0.5 };
-    } else if (kind === 'sine') {
-      waveform = { type: 'sine', offset, amplitude, frequency };
-    } else {
-      throw new ParameterError('waveform', kind, `Bilinmeyen dalga biçimi. Geçerli: ${GENERATOR_WAVEFORMS.join(', ')}.`);
-    }
+    const waveform = generatorWaveform(p.str('waveform'), { offset, amplitude, frequency, dutyCycle: p.num('dutyCycle') });
     ctx.add(
       new VoltageSource(ctx.elementId(), ctx.componentId, out, gnd, { waveform, seriesResistance: p.num('outputResistance'), acMagnitude: p.numOr('acMagnitude', 0) }, ['out', 'gnd']),
     );

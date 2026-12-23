@@ -1292,6 +1292,15 @@ export const COMPONENT_BINDINGS: Readonly<Record<string, ComponentBinding>> = {
   },
   'display-oled-ssd1306': {
     role: 'part',
+    simulation: {
+      kind: 'model',
+      modelId: 'oled-ssd1306',
+      pinMap: { gnd: 'gnd', vcc: 'vcc', scl: 'scl', sda: 'sda' },
+      parameters: { supplyVoltage: 'nominalSupply', i2cAddress: 'i2cAddress' },
+      note: {
+        tr: 'SSD1306 komut kümesi ve görüntü belleği modellenir: ekrandaki her nokta, kodun gönderdiği baytlardan gelir. Donanımın kaydırma (scroll) komutları kabul edilir ama görüntüyü oynatmaz.',
+      },
+    },
     schematic: {
       symbolId: 'oled_ssd1306_i2c',
       pinMap: { SCL: 'scl', SDA: 'sda', VCC: 'vcc', GND: 'gnd' },

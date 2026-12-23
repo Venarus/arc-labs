@@ -308,6 +308,17 @@ export interface OscilloscopeParameters {
   inputResistance: number;
   channel1Connected: boolean;
   channel2Connected: boolean;
+  /** Bu çiftin ilk kanalının numarası; dört kanallı aletin ikinci çiftinde 3'tür. */
+  firstChannel?: 1 | 3;
+  /** Aynı aletin kanal çiftleri arasındaki ortak tetik. */
+  sync?: SweepSync;
+}
+
+/** Süpürmeyi başlatan kanal çifti anı buraya yazar, öteki çift aynı andan başlar. */
+export interface SweepSync {
+  count: number;
+  start: number;
+  triggered: boolean;
 }
 
 export interface OscilloscopeSettings {
@@ -318,7 +329,7 @@ export interface OscilloscopeSettings {
   voltsDiv2: number;
   /** Tetik seviyesi (V) ve kaynağı. */
   triggerLevel: number;
-  triggerSource: 1 | 2;
+  triggerSource: number;
   /** false: ekran dondurulur (çalıştır/durdur düğmesi). */
   running: boolean;
 }
@@ -332,16 +343,16 @@ function finitePositive(value: unknown, fallback: number): number {
 }
 
 /** Durum alanlarından osiloskop ayarlarını okur (eksik ya da geçersiz alanlar `base`'den gelir). */
-export function scopeSettingsFrom(state: ParameterMap, base: OscilloscopeSettings): OscilloscopeSettings {
+export function scopeSettingsFrom(state: ParameterMap, base: OscilloscopeSettings, firstChannel: 1 | 3 = 1): OscilloscopeSettings {
   const level = state.triggerLevel;
-  const source = state.triggerSource;
+  const source = typeof state.triggerSource === 'string' ? Number(state.triggerSource.replace(/^ch/, '')) : state.triggerSource;
   const running = state.running;
   return {
     timeDiv: finitePositive(state.timeDiv, base.timeDiv),
-    voltsDiv1: finitePositive(state.voltsDiv1, base.voltsDiv1),
-    voltsDiv2: finitePositive(state.voltsDiv2, base.voltsDiv2),
+    voltsDiv1: finitePositive(state[`voltsDiv${firstChannel}`], base.voltsDiv1),
+    voltsDiv2: finitePositive(state[`voltsDiv${firstChannel + 1}`], base.voltsDiv2),
     triggerLevel: typeof level === 'number' && Number.isFinite(level) ? level : base.triggerLevel,
-    triggerSource: source === 2 || source === '2' || source === 'ch2' ? 2 : source === 1 || source === '1' || source === 'ch1' ? 1 : base.triggerSource,
+    triggerSource: typeof source === 'number' && Number.isInteger(source) && source >= 1 && source <= 4 ? source : base.triggerSource,
     running: typeof running === 'boolean' ? running : base.running,
   };
 }
@@ -395,6 +406,8 @@ export class Oscilloscope implements AnalogElement {
   private lastTime = 0;
   private last: [number, number] = [0, 0];
   private transient = false;
+  private readonly first: 1 | 3;
+  private syncSeen = 0;
 
   /** `nodes`: [CH1, CH2, GND]. */
   constructor(id: string, componentId: string, nodes: readonly number[], pins: readonly (string | null)[], parameters: OscilloscopeParameters, settings: OscilloscopeSettings) {
@@ -406,6 +419,7 @@ export class Oscilloscope implements AnalogElement {
     this.pins = pins.slice();
     this.parameters = parameters;
     this.settings = settings;
+    this.first = parameters.firstChannel ?? 1;
     this.windows = this.createWindows();
   }
 
@@ -469,6 +483,17 @@ export class Oscilloscope implements AnalogElement {
     this.triggered = triggered;
   }
 
+  /** Süpürmeyi başlatır ve öteki kanal çiftine duyurur. */
+  private lead(time: number, triggered: boolean): void {
+    this.startSweep(time, triggered);
+    const sync = this.parameters.sync;
+    if (sync === undefined) return;
+    sync.count += 1;
+    sync.start = time;
+    sync.triggered = triggered;
+    this.syncSeen = sync.count;
+  }
+
   /** [önceki, şimdi] aralığına düşen örnek anlarını doldurur. */
   private sample(time: number, values: [number, number]): void {
     const interval = this.sweepDuration / SCOPE_POINTS;
@@ -499,17 +524,23 @@ export class Oscilloscope implements AnalogElement {
     this.windows[1].push(ctx.time, values[1]);
     if (this.settings.running) {
       const dt = ctx.time - this.lastTime;
-      if (!this.sweeping && dt > 0) {
-        const source = this.settings.triggerSource === 2 ? 1 : 0;
+      const source = this.settings.triggerSource - this.first;
+      const sync = this.parameters.sync;
+      if (sync !== undefined && source !== 0 && source !== 1) {
+        if (sync.count !== this.syncSeen) {
+          this.syncSeen = sync.count;
+          this.startSweep(sync.start, sync.triggered);
+        }
+      } else if (!this.sweeping && dt > 0) {
         const level = this.settings.triggerLevel;
-        const before = this.last[source];
-        const after = values[source];
+        const before = this.last[source === 1 ? 1 : 0];
+        const after = values[source === 1 ? 1 : 0];
         if (before < level && after >= level) {
           const fraction = after !== before ? (level - before) / (after - before) : 1;
-          this.startSweep(this.lastTime + fraction * dt, true);
+          this.lead(this.lastTime + fraction * dt, true);
         } else if (ctx.time - this.armedSince >= this.sweepDuration) {
           // Otomatik kip: tetik gelmedi, serbest süpürme.
-          this.startSweep(this.lastTime, false);
+          this.lead(this.lastTime, false);
         }
       }
       if (this.sweeping) this.sample(ctx.time, values);
@@ -519,7 +550,7 @@ export class Oscilloscope implements AnalogElement {
   }
 
   setComponentState(state: ParameterMap, time: number): boolean {
-    const next = scopeSettingsFrom(state, this.settings);
+    const next = scopeSettingsFrom(state, this.settings, this.first);
     const timeBaseChanged = next.timeDiv !== this.settings.timeDiv;
     this.settings = next;
     if (timeBaseChanged) {
@@ -561,11 +592,11 @@ export class Oscilloscope implements AnalogElement {
 
   describeComponent(x: Float64Array): ComponentDescription {
     const state: Record<string, string | number | boolean> = {
-      trace1: this.trace(0, x),
-      trace2: this.trace(1, x),
+      [`trace${this.first}`]: this.trace(0, x),
+      [`trace${this.first + 1}`]: this.trace(1, x),
       timeDiv: this.settings.timeDiv,
-      voltsDiv1: this.settings.voltsDiv1,
-      voltsDiv2: this.settings.voltsDiv2,
+      [`voltsDiv${this.first}`]: this.settings.voltsDiv1,
+      [`voltsDiv${this.first + 1}`]: this.settings.voltsDiv2,
       triggerLevel: this.settings.triggerLevel,
       running: this.settings.running,
       triggered: this.triggered,
@@ -573,7 +604,7 @@ export class Oscilloscope implements AnalogElement {
     };
     const instant = this.read(x);
     for (const channel of [0, 1] as const) {
-      const key = channel + 1;
+      const key = this.first + channel;
       const statistics = this.transient ? this.windows[channel].statistics() : null;
       state[`vpp${key}`] = statistics ? statistics.max - statistics.min : 0;
       state[`vmean${key}`] = statistics ? statistics.mean : instant[channel];
