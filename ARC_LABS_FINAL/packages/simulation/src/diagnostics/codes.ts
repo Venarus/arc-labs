@@ -43,6 +43,7 @@ export const DIAGNOSTIC_CODES = {
   CONN_SELF_SHORTED: info('connectivity'),
   CONN_MULTIPLE_CIRCUITS: info('connectivity'),
   CONN_ISOLATED_CIRCUIT: info('connectivity'),
+  CONN_LOOSE_NODE: info('connectivity'),
 
   // Model
   MODEL_UNSUPPORTED: warning('model'),

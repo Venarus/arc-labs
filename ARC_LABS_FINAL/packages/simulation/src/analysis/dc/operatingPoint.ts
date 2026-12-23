@@ -7,8 +7,10 @@
  */
 
 import type { DiagnosticCollector } from '../../diagnostics/collector.ts';
-import type { ConvergenceInfo } from '../../shared/types.ts';
-import type { AnalogSystem, NewtonOutcome } from '../../solver/analogSystem.ts';
+import type { ConvergenceInfo, NumericalOptions } from '../../shared/types.ts';
+import { AnalogSystem } from '../../solver/analogSystem.ts';
+import type { NewtonOutcome } from '../../solver/analogSystem.ts';
+import type { Circuit } from '../../solver/circuit.ts';
 
 export interface OperatingPointResult {
   converged: boolean;
@@ -30,6 +32,23 @@ export interface OperatingPointOptions {
 }
 
 const MAX_STATE_ITERATIONS = 24;
+
+/** Çözümlemelerin analog sistemi. Boşta düğüm bağı devreye girerse bu bir kez bildirilir. */
+export function createSystem(circuit: Circuit, options: NumericalOptions, diagnostics: DiagnosticCollector): AnalogSystem {
+  const system = new AnalogSystem(circuit, options);
+  system.onLooseNode = (unknown) => {
+    const component = system.componentOfUnknown(unknown);
+    const pin = system.pinOfUnknown(unknown);
+    const label = unknown < system.nodeUnknowns ? system.nodeLabel(unknown) : null;
+    diagnostics.add('CONN_LOOSE_NODE', {
+      params: { node: label ?? system.describeUnknown(unknown) },
+      componentIds: component === null || component === '__engine__' ? [] : [component],
+      pins: pin === null ? [] : [pin],
+      netIds: component === null && label !== null ? [label] : [],
+    });
+  };
+  return system;
+}
 
 function resetIterationMemory(system: AnalogSystem): void {
   for (const element of system.circuit.elements) element.reject?.();

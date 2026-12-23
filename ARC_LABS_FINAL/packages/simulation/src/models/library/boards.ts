@@ -31,7 +31,8 @@ const THREE_DROP = 0.15;
 export const SKETCH_PARAMETER: ParameterSpec = {
   name: 'sketch',
   type: 'string',
-  description: 'Kartta çalışacak Arduino programı (kaynak metni). Verilmezse kart çalışmaz.',
+  default: '',
+  description: 'Kartta çalışacak Arduino programı (kaynak metni). Boşsa kart programsızdır: beslenir ama hiçbir bacağını sürmez.',
 };
 
 export const SKETCH_LIMITS = [

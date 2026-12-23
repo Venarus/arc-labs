@@ -6,7 +6,7 @@
 
 import { AcSweepRun } from '../analysis/ac/acAnalysis.ts';
 import { DcSweepRun, convergenceFromSystem } from '../analysis/dc/dcAnalysis.ts';
-import { solveOperatingPoint } from '../analysis/dc/operatingPoint.ts';
+import { createSystem, solveOperatingPoint } from '../analysis/dc/operatingPoint.ts';
 import { buildSnapshot } from '../analysis/results.ts';
 import type { SolutionSnapshot } from '../analysis/results.ts';
 import type { AnalysisRun } from '../analysis/run.ts';
@@ -34,7 +34,7 @@ import type {
   SweepResult,
   WaveformSet,
 } from '../shared/types.ts';
-import { AnalogSystem } from '../solver/analogSystem.ts';
+import type { AnalogSystem } from '../solver/analogSystem.ts';
 
 export interface AnalysisContext {
   project: Project;
@@ -107,7 +107,7 @@ class DcRun implements AnalysisRun {
   constructor(compiled: CompiledCircuit, numerical: NumericalOptions, diagnostics: DiagnosticCollector) {
     this.compiled = compiled;
     this.diagnostics = diagnostics;
-    this.system = new AnalogSystem(compiled.circuit, numerical);
+    this.system = createSystem(compiled.circuit, numerical, diagnostics);
     this.convergence = convergenceFromSystem(this.system, false, 'none', 0, Number.NaN, Number.NaN);
   }
 

@@ -51,25 +51,28 @@ const modelBindingOf = (id: string) => {
 };
 
 describe('aile modelleri: türetme', () => {
-  it('1.690 parçanın 1.093’ünü bir modele bağlar (1.088 aile + 5 veri sayfasına dayalı), 112’sini iletken sayar, 485’ini modelsiz bırakır', () => {
+  it('1.690 parçanın tamamını bağlar: 1.577’si bir modele (1.572 aile + 5 veri sayfasına dayalı), 113’ü iletkene; modelsiz parça kalmaz', () => {
     let model = 0;
     let connectivity = 0;
-    let none = 0;
+    const unbound: string[] = [];
     for (const id of definitions.keys()) {
       const binding = bindingOf(id);
       if (binding?.kind === 'model') model += 1;
       else if (binding?.kind === 'connectivity') connectivity += 1;
-      else none += 1;
+      else unbound.push(id);
     }
-    expect({ model, connectivity, none }).toEqual({ model: 1093, connectivity: 112, none: 485 });
-    // Aile katmanı 104 iletkeni kendi tanır; sekizini paket zaten iletken olarak bağlamıştır.
+    expect(unbound).toEqual([]);
+    expect({ model, connectivity }).toEqual({ model: 1577, connectivity: 113 });
+    // Aile katmanı 105 iletkeni kendi tanır; sekizini paket zaten iletken olarak bağlamıştır.
     const families: Record<string, number> = {};
     for (const family of expansion.families.values()) families[family] = (families[family] ?? 0) + 1;
-    expect(families.connector).toBe(104);
-    expect(Object.values(families).reduce((sum, count) => sum + count, 0)).toBe(1197);
-    expect(families).toMatchObject({ bjt: 125, mosfet: 88, opamp: 119, 'logic-gate': 72, capacitor: 55, 'linear-regulator': 31, 'adjustable-regulator': 10 });
-    // Veri sayfasına dayalı parçaya özgü kurallar (L293D, L298N, L79xx, L79Lxx, LM337).
-    expect(families).toMatchObject({ 'motor-driver': 2, 'negative-linear-regulator': 2, 'negative-adjustable-regulator': 1 });
+    expect(families.connector).toBe(105);
+    expect(Object.values(families).reduce((sum, count) => sum + count, 0)).toBe(1682);
+    expect(families).toMatchObject({ bjt: 130, mosfet: 103, opamp: 121, 'logic-gate': 72, capacitor: 55, 'linear-regulator': 32, 'adjustable-regulator': 10 });
+    // Tablolardan gelen aygıtlar (src/expansions/devices): kartlar, sensörler, göstergeler, bellekler.
+    expect(families).toMatchObject({ microcontroller: 69, 'microcontroller-board': 21, memory: 19, 'graphic-display': 10, 'real-time-clock': 10, 'gas-sensor': 9 });
+    // Negatif düzenleyiciler veri sayfaları okunmuş kendi modellerine gider (L79xx, L79Lxx, LM337).
+    expect(families).toMatchObject({ 'motor-driver': 8, 'negative-linear-regulator': 2, 'negative-adjustable-regulator': 1 });
   });
 
   it('modeller olmadan paket olduğu gibi yüklenir: hiçbir parça aile modeli almaz', async () => {
@@ -135,9 +138,11 @@ describe('aile modelleri: türetme', () => {
           problems.push(`${id}: ${parameterId} -> ${modelParameter} eşlemesi kırık`);
           continue;
         }
-        // Ayarlanabilir parametre örneğin değeriyle, karakteristik değer tanımın değeriyle modele gider.
-        for (const value of [parameter.default, parameter.min, parameter.max]) {
-          const reason = refused(spec, value);
+        // Ayarlanabilir parametre örneğin değeriyle, karakteristik değer tanımın değeriyle modele gider;
+        // seçenek listesi ("0.001", "0.002" ...) sayısal bir parametreye sayıya çevrilerek verilir.
+        const numeric = binding.transforms?.[parameterId] === 'number';
+        for (const value of [parameter.default, parameter.min, parameter.max, ...(parameter.options ?? [])]) {
+          const reason = refused(spec, numeric && value !== null && value !== undefined ? Number(value) : value);
           if (reason) problems.push(`${id}: ${parameterId} -> ${modelParameter}: ${reason}`);
         }
       }
@@ -145,8 +150,9 @@ describe('aile modelleri: türetme', () => {
     expect(problems.slice(0, 20)).toEqual([]);
   });
 
-  it('model için değeri olmayan parçaya model uydurmaz: mikrodenetleyiciler ve bellekler modelsizdir; negatif düzenleyiciler yalnızca veri sayfası okunmuş serilerde kendi modellerine bağlanır', () => {
-    expect(bindingOf('ntc.pas.l-cmc-uu10_5')).toBeUndefined();
+  it('parçayı işlevine uymayan bir modele bağlamaz: ortak mod bobini bobin sayılmaz, negatif düzenleyici pozitif modele gitmez', () => {
+    // İki sargısı kuplajlı olan bobin iki ayrı bobin değildir: kendi modeli vardır.
+    expect(modelBindingOf('ntc.pas.l-cmc-uu10_5').modelId).toBe('common-mode-choke');
     // Negatif düzenleyiciler pozitif modele değil, veri sayfaları okunmuş negatif modellere bağlanır.
     const negative: Record<string, string> = {
       'ntc.pwr.lm337.to-220': 'negative-adjustable-regulator',
@@ -161,11 +167,6 @@ describe('aile modelleri: türetme', () => {
     for (const [id, definition] of definitions) {
       const binding = bindingOf(id);
       if (binding?.kind === 'model' && binding.modelId.startsWith('negative-')) expect(/negati/i.test(definition.names.en ?? ''), id).toBe(true);
-    }
-    const unbound = [...definitions.entries()].filter(([id]) => bindingOf(id) === undefined);
-    const groups = new Set(unbound.map(([, definition]) => definition.classification?.group?.id));
-    for (const group of ['microcontrollers', 'adc-ics', 'eeprom-memories', 'switching-regulators']) {
-      if ([...definitions.values()].some((definition) => definition.classification?.group?.id === group)) expect(groups.has(group), group).toBe(true);
     }
     // Negatif çıkışlı hiçbir düzenleyici pozitif modele bağlanmaz.
     for (const [id, definition] of definitions) {
@@ -289,10 +290,10 @@ describe('aile modelleri: ışık veren parçalar', () => {
 
   it('LED ailesindeki her parçada modelin LED malzemesini ışık veren malzeme olarak bildirir', () => {
     const lit = [...definitions.keys()].filter((id) => emitters(id).length > 0).sort();
-    expect(lit).toHaveLength(14);
+    expect(lit).toHaveLength(16);
     for (const id of lit) {
       const binding = modelBindingOf(id);
-      expect(['led', 'rgb-led'], id).toContain(binding.modelId);
+      expect(['led', 'rgb-led', 'rgb-led-discrete', 'led-bicolor'], id).toContain(binding.modelId);
       // Malzeme modelin kendi malzemesidir; paketin dosyasında böyle bir bildirim yoktur.
       const [emitter] = emitters(id);
       expect((definitions.get(id) as ComponentDefinition).materials, id).toContain(emitter?.material);
@@ -304,8 +305,8 @@ describe('aile modelleri: ışık veren parçalar', () => {
     expect(emitters('ntc.dsc.led-5mm-rgb-ca')).toEqual([{ material: 'led_clear', role: 'light-emitter', parameter: null, colour: '#ffffff' }]);
   });
 
-  it('benzetilmeyen ya da hangi malzemenin ışıdığı belli olmayan parçaya ışık bildirmez', () => {
-    // LED malzemesi taşıyan ama LED modeline bağlanmayan parçalar: göstergeli modüller, kartlar.
+  it('ışığı görünmeyen, ışığını yüzünden alan ya da hangi malzemenin ışıdığı belli olmayan parçaya ışık bildirmez', () => {
+    // Röle modülünün gösterge LED'i, LED'leri tek tek yanan halka (displayFace) ve kızılötesi LED.
     for (const id of ['ntc.dmr.relay-module-2-channel', 'ntc.dmr.ws2812b-led-ring-12', 'ntc.dsc.tsal6200']) {
       expect((sources.get(id) as ComponentDefinition).materials.some((material) => material.startsWith('led_')), id).toBe(true);
       expect(emitters(id), id).toEqual([]);
@@ -395,8 +396,18 @@ describe('veri sayfasına dayalı parçaya özgü kurallar', () => {
     expect(expansion.partData.get('ntc.pwr.l298n.multiwatt-15')).toBe('datasheet');
   });
 
-  it('veri sayfası okunmamış sürücüler modelsiz kalır; aile bağlamaları paket verisi olarak işaretlenir', () => {
-    for (const id of ['ntc.pwr.sn754410.dip-16', 'ntc.pwr.drv8833.tssop-16', 'ntc.pwr.l9110s.soic-8', 'ntc.sen.l298n-module']) expect(bindingOf(id), id).toBeUndefined();
+  it('veri sayfası okunmamış sürücüler benzerlerinin modeline bağlanır ve bunu söyler: değerleri paket verisi olarak işaretlenir', () => {
+    for (const [id, modelId] of [
+      ['ntc.pwr.sn754410.dip-16', 'l293d'],
+      ['ntc.pwr.drv8833.tssop-16', 'drv8833'],
+      ['ntc.pwr.l9110s.soic-8', 'l9110s'],
+      ['ntc.sen.l298n-module', 'l298n-module'],
+    ] as const) {
+      const binding = modelBindingOf(id);
+      expect(binding.modelId, id).toBe(modelId);
+      expect(binding.note?.tr, id).toMatch(/^Aile modeli:.*henüz doğrulanmamıştır/);
+      expect(expansion.partData.get(id), id).toBe('package');
+    }
     const sources = new Set(expansion.partData.values());
     expect([...sources].sort()).toEqual(['datasheet', 'package']);
     expect([...expansion.partData.values()].filter((value) => value === 'datasheet')).toHaveLength(5);

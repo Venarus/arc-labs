@@ -9,8 +9,8 @@ import { Lab } from './lab';
  *
  *   BT1+ --jumper--> strip 1 --> SW1 --> strip 5 --> R1 --> strip 12 --> D1 --> strip 20 --jumper--> BT1-
  */
-export async function buildReferenceCircuit(name = 'Referans devre'): Promise<Lab> {
-  const lab = await Lab.create(name);
+export async function buildReferenceCircuit(name = 'Referans devre', options: { unmodelled?: boolean } = {}): Promise<Lab> {
+  const lab = await Lab.create(name, options);
   lab.add('breadboard-half-400');
   lab.add('battery-9v');
   lab.add('button-tactile-6mm');

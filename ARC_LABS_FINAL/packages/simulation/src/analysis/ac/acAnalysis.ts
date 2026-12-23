@@ -23,11 +23,11 @@ import type {
   ResonanceInfo,
   SimulationLimits,
 } from '../../shared/types.ts';
-import { AnalogSystem } from '../../solver/analogSystem.ts';
+import type { AnalogSystem } from '../../solver/analogSystem.ts';
 import type { AcLoadContext, AnalogElement } from '../../solver/circuit.ts';
 import type { ComplexLinearSystem } from '../../solver/matrix.ts';
 import { convergenceFromSystem } from '../dc/dcAnalysis.ts';
-import { solveOperatingPoint } from '../dc/operatingPoint.ts';
+import { createSystem, solveOperatingPoint } from '../dc/operatingPoint.ts';
 import { resolveProbe, resolveProbes } from '../probes.ts';
 import type { ResolvedProbe } from '../probes.ts';
 import { buildSnapshot } from '../results.ts';
@@ -111,7 +111,7 @@ export class AcSweepRun implements AnalysisRun {
     this.compiled = compiled;
     this.spec = spec;
     this.diagnostics = diagnostics;
-    this.system = new AnalogSystem(compiled.circuit, options);
+    this.system = createSystem(compiled.circuit, options, diagnostics);
     this.convergence = convergenceFromSystem(this.system, false, 'none', 0, Number.NaN, Number.NaN);
 
     if (!this.validate(limits)) return;
@@ -297,7 +297,10 @@ export class AcSweepRun implements AnalysisRun {
     context.omega = 2 * Math.PI * frequency;
     const elements = this.compiled.circuit.elements;
     for (let i = 0; i < elements.length; i++) (elements[i] as AnalogElement).loadAc?.(context);
-    const status = complexSystem.solve(this.solutionRe, this.solutionIm);
+    if (this.system.nodeShunt > 0) this.system.loadNodeShunt(complexSystem.Are);
+    const solve = () => complexSystem.solve(this.solutionRe, this.solutionIm);
+    let status = solve();
+    if (!status.ok) status = this.system.retryTied(complexSystem.Are, status, solve);
     if (!status.ok) {
       if (!quiet) {
         this.diagnostics.add('NUM_SINGULAR_MATRIX', {

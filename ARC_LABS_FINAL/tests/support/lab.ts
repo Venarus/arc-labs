@@ -27,7 +27,7 @@ import type {
 import { createSimulationEngine, type SimulationResult as EngineResult } from '@notreda/simulation';
 import { isBlocked, translateCircuit, type TranslatedCircuit, type TranslateOptions } from '../../apps/desktop/src/integration/simulation/circuitTranslator';
 import { createDiagnosticTranslator, failedResult, toContractResult } from '../../apps/desktop/src/integration/simulation/resultTranslator';
-import { loadFullLibrary, loadLibrary, type TestLibrary } from './library';
+import { loadFullLibrary, loadLibrary, withUnmodelledPart, type TestLibrary } from './library';
 
 /** A pin written as "R1.1" (reference designator, dot, pin ID) or as a pin reference. */
 export type PinSpec = string | PinReference;
@@ -51,9 +51,18 @@ export class Lab {
     this.session.load(createEmptyProject({ name, appVersion: '0.0.0-test' }));
   }
 
-  /** A bench with the core library, or with the expansion packages as well. */
-  static async create(name = 'Test devresi', options: { expansions?: boolean } = {}): Promise<Lab> {
-    return new Lab(await (options.expansions ? loadFullLibrary() : loadLibrary()), name);
+  /**
+   * A bench with the core library, or with the expansion packages as well; `unmodelled` adds the
+   * part `UNMODELLED_PART`, which has pins and a 3D model but nothing the simulation can compute.
+   */
+  static async create(name = 'Test devresi', options: { expansions?: boolean; unmodelled?: boolean } = {}): Promise<Lab> {
+    const library = await (options.expansions ? loadFullLibrary() : loadLibrary());
+    return new Lab(options.unmodelled ? withUnmodelledPart(library) : library, name);
+  }
+
+  /** An empty bench with the same library. */
+  fresh(name = 'Test devresi'): Lab {
+    return new Lab(this.library, name);
   }
 
   get project(): Project {

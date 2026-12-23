@@ -10,7 +10,7 @@
 import type { ComponentSimulationModel } from '../types.ts';
 import type { ChipIo } from '../../digital/chipDevice.ts';
 import { frameTarget, serveSpi } from '../../digital/protocols/spi.ts';
-import { Ramp } from '../elements/functional.ts';
+import { Ramp, softplus } from '../elements/functional.ts';
 import { live, numberParam } from './helpers.ts';
 import { chip, part, TTL_INPUTS } from './part.ts';
 import type { PartBuilder } from './part.ts';
@@ -384,10 +384,12 @@ function relaxation(p: PartBuilder, sense: string, same: string, inverse: string
       },
       currents(f) {
         const level = f.level(phase);
-        const volts = f.v(supply, ground);
+        // Beslemesi açık ya da ters bırakılan tümdevre çıkışlarını sürmez.
+        const volts = softplus(f.v(supply, ground), 0.05);
         f.drive(straight, ground, supply, level * volts, ohms);
         f.drive(inverted, ground, supply, (1 - level) * volts, ohms);
         f.resistor(input, ground, 1e10);
+        f.resistor(supply, ground, 1e8);
       },
     };
   });

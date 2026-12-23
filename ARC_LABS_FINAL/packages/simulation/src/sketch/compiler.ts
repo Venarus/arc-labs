@@ -596,7 +596,7 @@ export class Compiler {
       }
       case 'cast':
       case 'construct': {
-        const arg = e.kind === 'cast' ? e.arg : e.args[0];
+        const arg = e.kind === 'cast' ? e.arg : e.args.length === 1 ? e.args[0] : undefined;
         if (arg === undefined || !isNumeric(e.to)) return undefined;
         const value = this.constantOf(arg);
         return value === undefined ? undefined : wrapNumber(value, e.to);

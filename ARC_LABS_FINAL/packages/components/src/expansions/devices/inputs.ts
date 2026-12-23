@@ -132,6 +132,7 @@ export const DEVICE_INPUTS: Readonly<Record<string, DeviceInput>> = {
     name: { tr: 'Ölçüm', en: 'Measurement' },
     choices: ['off', 'dc-voltage', 'ac-voltage', 'dc-current', 'ac-current', 'resistance', 'continuity', 'diode', 'frequency'],
     model: 'mode',
+    startValue: true,
   },
   timeDiv: { name: { tr: 'Zaman tabanı', en: 'Time base' }, choices: SECONDS_PER_DIVISION },
   voltsDiv1: voltsPerDivision(1),

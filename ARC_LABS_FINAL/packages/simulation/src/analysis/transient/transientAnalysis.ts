@@ -41,10 +41,10 @@ import type {
   Waveform,
   WaveformSet,
 } from '../../shared/types.ts';
-import { AnalogSystem } from '../../solver/analogSystem.ts';
+import type { AnalogSystem } from '../../solver/analogSystem.ts';
 import type { AcceptContext, AnalogElement, EventContext } from '../../solver/circuit.ts';
 import { convergenceFromSystem } from '../dc/dcAnalysis.ts';
-import { reportSolveFailure, solveOperatingPoint } from '../dc/operatingPoint.ts';
+import { createSystem, reportSolveFailure, solveOperatingPoint } from '../dc/operatingPoint.ts';
 import { resolveProbes } from '../probes.ts';
 import type { ResolvedProbe } from '../probes.ts';
 import { buildSnapshot, checkRatingsAt } from '../results.ts';
@@ -188,7 +188,7 @@ export class TransientRun implements AnalysisRun {
     this.limits = limits;
     this.diagnostics = diagnostics;
     this.coSimulator = runOptions.coSimulator ?? null;
-    this.system = new AnalogSystem(compiled.circuit, options);
+    this.system = createSystem(compiled.circuit, options, diagnostics);
     this.elements = compiled.circuit.elements;
     this.acceptors = this.elements.filter((element) => element.accept !== undefined);
     this.committers = this.elements.filter((element) => element.commit !== undefined);

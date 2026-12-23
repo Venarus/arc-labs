@@ -34,9 +34,9 @@ describe('capability indicators of the component library', () => {
       }).length;
     // Every component has a validated 3D model.
     expect(count('model3d', 'full')).toBe(103);
-    // 79 validated simulation models; one experimental model and eight conductors (breadboards, jumper wires, header, battery holder).
-    expect(count('simulation', 'full')).toBe(79);
-    expect(count('simulation', 'partial')).toBe(9);
+    // All 103 are simulated: 95 by a validated model, eight are conductors (breadboards, jumper wires, header, battery holder).
+    expect(count('simulation', 'full')).toBe(95);
+    expect(count('simulation', 'partial')).toBe(8);
     // Schematic: 65 drawn symbols; 17 unverified ones and 14 generated block symbols count as restricted.
     expect(count('schematic', 'full')).toBe(65);
     expect(count('schematic', 'partial')).toBe(31);

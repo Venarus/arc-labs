@@ -232,6 +232,9 @@ const tda7294 = part({
     p.r('rboot', 'bootstrap', 'out', 1e6);
     p.r('rlink1', 'pvs', '#p', 1e6);
     p.r('rlink2', '#p', 'nvs', 1e6);
+    // Güç katının ayrı besleme uçları: bağlanmadıklarında gerilimleri toprağa oturur.
+    p.r('rpower1', 'pvsp', 'stby_gnd', 1e6);
+    p.r('rpower2', 'pwvsn', 'stby_gnd', 1e6);
     p.f('gate', 'mute', ['stby_gnd', 'inp', 'mute', 'stby', '#x', 'pvs', 'nvs', '#o', 'out'], (...pins) => {
       const [gnd, input, mute, standby, inner, high, low, stage, out] = pins as [number, number, number, number, number, number, number, number, number];
       const above = (pin: number) => ({

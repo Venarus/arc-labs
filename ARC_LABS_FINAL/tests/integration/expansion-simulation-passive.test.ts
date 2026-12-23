@@ -16,7 +16,7 @@ describeFamilies('expansion-simulation-passive', 'Genişleme paketi – pasif pa
   'fuse-resettable': 4,
   'resistor-network-sip': 4,
   'resistor-network-isolated': 3,
-  crystal: 12,
+  crystal: 14,
   battery: 13,
   speaker: 3,
   'buzzer-passive': 1,

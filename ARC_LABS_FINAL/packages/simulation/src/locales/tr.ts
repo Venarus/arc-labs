@@ -76,6 +76,10 @@ export const TR_DIAGNOSTICS: Record<DiagnosticCode, DiagnosticText> = {
     message: 'Yalıtılmış devre: "{componentId}" kaynağının beslediği bölümün toprakla iletken bağlantısı yok.',
     hint: 'Bu bölümün gerilimleri kendi referansına ("{node}" düğümü, 0 V) göre hesaplandı.',
   },
+  CONN_LOOSE_NODE: {
+    message: '"{node}" düğümünün gerilimini hiçbir bağlantı belirlemiyor; hesap sürsün diye düğümler toprağa 1 TΩ ile bağlandı.',
+    hint: 'Çoğunlukla bağlanmamış bir besleme bacağındandır. Bu bağ devrenin geri kalanının sonucunu değiştirmez.',
+  },
 
   MODEL_UNSUPPORTED: {
     message: 'Bu bileşen henüz simülasyonu desteklemiyor: "{componentId}" ({definitionId}).',

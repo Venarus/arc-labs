@@ -1,9 +1,12 @@
 /**
- * Simulation of the expansion packages as a whole: which parts are bound to a family model, that
- * every binding fits the model of the engine it names, that every bound family has a reference
- * circuit in the suites `expansion-simulation-*`, that pure conductors conduct, and that a part
- * without a model is reported instead of being simulated as something it is not.
+ * Simulation of the expansion packages as a whole: that every part is bound to a model or is a
+ * plain conductor, that every binding fits the model of the engine it names, that every bound model
+ * is tested - by a reference circuit in the suites `expansion-simulation-*` or in the engine's own
+ * test suite -, that pure conductors conduct, and that a part without a model is reported instead of
+ * being simulated as something it is not.
  */
+import { readdirSync, readFileSync } from 'node:fs';
+import path from 'node:path';
 import { electricalPinOf, readLibraryExtension, readSimulationExtension } from '@notreda/components';
 import type { ComponentDefinition } from '@notreda/shared';
 import { createDefaultRegistry } from '@notreda/simulation';
@@ -15,7 +18,7 @@ import { PASSIVE_RECIPES } from '../support/family-circuits/passive';
 import { SEMICONDUCTOR_RECIPES } from '../support/family-circuits/semiconductor';
 import { REFERENCE_KELVIN } from '../support/families';
 import { Lab, simulate } from '../support/lab';
-import { loadFullLibrary, loadLibrary, readAsset, type TestLibrary } from '../support/library';
+import { loadFullLibrary, loadLibrary, readAsset, UNMODELLED_PART, withUnmodelledPart, workspaceRoot, type TestLibrary } from '../support/library';
 
 const RECIPES = { ...PASSIVE_RECIPES, ...SEMICONDUCTOR_RECIPES, ...ANALOG_RECIPES, ...LOGIC_RECIPES };
 
@@ -38,20 +41,33 @@ describe('simulation of the expansion packages', () => {
   const conductors = () => expansion.filter((definition) => readSimulationExtension(definition)?.kind === 'connectivity');
   const unbound = () => expansion.filter((definition) => readSimulationExtension(definition) === null);
 
-  it('binds 1093 parts to models (1088 family, 5 datasheet-specific), treats 112 as conductors and leaves 485 without a model', () => {
+  it('binds 1577 parts to models (1572 family or device, 5 datasheet-specific), treats 113 as conductors and leaves none without a model', () => {
     expect(expansion).toHaveLength(1690);
-    expect(bound()).toHaveLength(1093);
-    expect(conductors()).toHaveLength(112);
-    expect(unbound()).toHaveLength(485);
+    expect(unbound().map((definition) => definition.id)).toEqual([]);
+    expect(bound()).toHaveLength(1577);
+    expect(conductors()).toHaveLength(113);
     const models = new Set(bound().map((entry) => entry.binding.modelId));
-    // 138 family models and the L293D, L298 and two negative regulator models.
-    expect(models.size).toBe(142);
+    expect(models.size).toBe(433);
     for (const modelId of models) expect(registry.get(modelId), `model "${modelId}"`).toBeDefined();
   });
 
-  it('has a reference circuit for every family model that is bound', () => {
+  it('has a reference circuit or a test in the engine for every model that is bound', () => {
     const models = [...new Set(bound().map((entry) => entry.binding.modelId))].sort();
-    expect(models.filter((modelId) => !(modelId in RECIPES))).toEqual([]);
+    // A model has to be named by a circuit of the engine's own suite, in whichever file that circuit is.
+    const engine = path.join(workspaceRoot, 'packages/simulation');
+    const suite = readdirSync(path.join(engine, 'tests'), { recursive: true, encoding: 'utf8' })
+      .filter((file) => file.endsWith('.test.ts'))
+      .map((file) => readFileSync(path.join(engine, 'tests', file), 'utf8'))
+      .join('\n');
+    // The boards are tested as a list: `every-board.test.ts` runs its sketches on every profile there is.
+    expect(readFileSync(path.join(engine, 'tests/sketch/every-board.test.ts'), 'utf8')).toContain('...BOARD_PROFILES]');
+    const untested = models.filter((modelId) => {
+      const model = registry.get(modelId);
+      if (modelId in RECIPES || model?.parameters.some((parameter) => parameter.name === 'sketch')) return false;
+      const names = [modelId, ...(model?.aliases ?? [])].map((name) => name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
+      return !new RegExp(`(?<![\\w-])(?:${names.join('|')})(?![\\w-])`).test(suite);
+    });
+    expect(untested).toEqual([]);
     // No circuit without parts either: a family that lost all its parts would go unnoticed.
     expect(Object.keys(RECIPES).filter((modelId) => !models.includes(modelId))).toEqual([]);
   });
@@ -107,10 +123,14 @@ describe('simulation of the expansion packages', () => {
         if (!spec) problems.push(`${definition.id}: "${binding.modelId}" has no parameter "${modelParameter}"`);
         if (!parameter) problems.push(`${definition.id}: "${parameterId}" is mapped but is not a parameter of the part`);
         if (!spec || !parameter) continue;
-        // The default and the limits the user can reach must all be values the model accepts.
-        for (const [label, value] of [['default', parameter.default], ['minimum', parameter.min], ['maximum', parameter.max]] as const) {
+        // A list of numbers ("0.001") reaches the model as a number, the way the circuit translator hands it over.
+        const handedOver = (value: unknown): unknown => (binding.transforms?.[parameterId] === 'number' && typeof value === 'string' && value.trim() !== '' ? Number(value) : value);
+        // The default, the limits and the choices the user can reach must all be values the model accepts.
+        const reachable: [string, unknown][] = [['default', parameter.default], ['minimum', parameter.min], ['maximum', parameter.max]];
+        for (const option of parameter.options ?? []) reachable.push([`choice "${String(option.value)}"`, option.value]);
+        for (const [label, value] of reachable) {
           if (value === undefined || value === null) continue;
-          const reason = inRange(spec, value);
+          const reason = inRange(spec, handedOver(value));
           if (reason) problems.push(`${definition.id}: ${label} of "${parameterId}" -> "${modelParameter}": ${reason}`);
         }
         if (modelParameter in binding.fixed) problems.push(`${definition.id}: "${modelParameter}" is both editable and fixed`);
@@ -145,8 +165,8 @@ describe('simulation of the expansion packages', () => {
   });
 
   /** A divider of two 1 kΩ resistors on a 5 V supply at 25 °C: the circuit the next tests put a part into. */
-  async function divider(name: string): Promise<Lab> {
-    const lab = await Lab.create(name, { expansions: true });
+  async function divider(name: string, options: { unmodelled?: boolean } = {}): Promise<Lab> {
+    const lab = await Lab.create(name, { expansions: true, ...options });
     lab.session.dispatch({ type: 'project/update-settings', simulation: { temperature: REFERENCE_KELVIN } });
     lab.add('power-supply-lab', { reference: 'PS1', parameters: { voltage: 5, outputEnabled: true } });
     lab.add('resistor-axial', { reference: 'R1', parameters: { resistance: 1000 } });
@@ -184,37 +204,31 @@ describe('simulation of the expansion packages', () => {
     expect(joined).toBeGreaterThanOrEqual(5);
   }, 300_000);
 
-  it('reports every part without a model and leaves it open, instead of simulating it as something else', async () => {
-    const problems: string[] = [];
-    for (const definition of unbound()) {
-      const capabilities = describeCapabilities(library.support.get(definition.id), readLibraryExtension(definition)?.role ?? 'part', { pinDataUnverified: true });
-      if (capabilities.find((entry) => entry.id === 'simulation')?.note !== 'simulationNone') problems.push(`${definition.id}: the library does not say "no simulation model"`);
-      if (definition.pins.length < 2) continue;
-      const lab = await divider(definition.id);
-      lab.add(definition.id, { reference: 'U1' });
-      lab.wire('PS1.pos', 'R1.1');
-      // Across the lower resistor: a part that conducted would pull the divider away from 2.5 V.
-      lab.wire('R1.2', `U1.${definition.pins[0]?.id}`);
-      lab.wire(`U1.${definition.pins[1]?.id}`, 'PS1.neg');
-      const run = await simulate(lab);
-      const unsupported = run.result.diagnostics.filter((diagnostic) => diagnostic.code === 'MODEL_UNSUPPORTED');
-      if (unsupported.length !== 1) problems.push(`${definition.id}: ${unsupported.length} MODEL_UNSUPPORTED notes (${run.codes().join(', ')})`);
-      else if (unsupported[0]?.severity !== 'warning') problems.push(`${definition.id}: the note is "${unsupported[0]?.severity}"`);
-      if (run.result.status !== 'completed') problems.push(`${definition.id}: ${run.result.status}`);
-      // Pins the part joins inside its body still conduct: that is connectivity, not behaviour.
-      const sameNode = lab.sameNet(`U1.${definition.pins[0]?.id}`, `U1.${definition.pins[1]?.id}`);
-      const expected = sameNode ? 0 : 2.5;
-      if (run.result.status === 'completed' && Math.abs(run.voltageBetween('R1.2', 'PS1.neg') - expected) > 1e-9) problems.push(`${definition.id}: the divider reads ${run.voltageBetween('R1.2', 'PS1.neg')} V`);
-    }
-    expect(problems.slice(0, 20)).toEqual([]);
-  }, 300_000);
+  it('reports a part without a model and leaves it open, instead of simulating it as something else', async () => {
+    // No shipped part is without a model; a package somebody writes can bring one.
+    const extended = withUnmodelledPart(library);
+    const definition = extended.get(UNMODELLED_PART);
+    const capabilities = describeCapabilities(extended.support.get(definition.id), readLibraryExtension(definition)?.role ?? 'part', { pinDataUnverified: true });
+    expect(capabilities.find((entry) => entry.id === 'simulation')).toMatchObject({ level: 'none', note: 'simulationNone' });
+
+    const lab = await divider(definition.id, { unmodelled: true });
+    lab.add(definition.id, { reference: 'U1' });
+    lab.wire('PS1.pos', 'R1.1');
+    // Across the lower resistor: a part that conducted would pull the divider away from 2.5 V.
+    lab.wire('R1.2', `U1.${definition.pins[0]?.id}`);
+    lab.wire(`U1.${definition.pins[1]?.id}`, 'PS1.neg');
+    const run = await simulate(lab);
+    expect(run.result.status).toBe('completed');
+    expect(run.result.diagnostics.filter((diagnostic) => diagnostic.code === 'MODEL_UNSUPPORTED').map((diagnostic) => diagnostic.severity)).toEqual(['warning']);
+    expect(run.voltageBetween('R1.2', 'PS1.neg')).toBeCloseTo(2.5, 9);
+  });
 
   it('reports the brightness of every LED of the packages: what the body of its 3D model shines with', async () => {
     const leds = [...library.definitions.values()].filter((definition) => {
       const binding = readSimulationExtension(definition);
       return /^ntc\./.test(definition.id) && binding?.kind === 'model' && binding.modelId === 'led';
     });
-    expect(leds.length).toBe(13);
+    expect(leds.length).toBe(14);
     for (const definition of leds) {
       const binding = readSimulationExtension(definition);
       if (binding?.kind !== 'model') throw new Error(`${definition.id} has no model`);
@@ -239,8 +253,11 @@ describe('simulation of the expansion packages', () => {
       // The same LED the wrong way round stays dark.
       const reversed = await circuit(false);
       expect(Number(reversed.quantities('D1').brightness), `${definition.id} reversed`).toBeLessThan(1e-4);
-      // And the definition tells the 3D view which material of the model that brightness lights.
-      expect(definition.extensions?.['@notreda/engine3d'], definition.id).toMatchObject({ visualBindings: [{ kind: 'emissive', channel: 'brightness' }] });
+      // And the definition tells the 3D view which material of the model that brightness lights. The
+      // light of an infrared LED cannot be seen, so its body stays dark.
+      const { visualBindings = [] } = (definition.extensions?.['@notreda/engine3d'] ?? {}) as { visualBindings?: unknown[] };
+      if (definition.id === 'ntc.dsc.tsal6200') expect(visualBindings, definition.id).toEqual([]);
+      else expect(visualBindings, definition.id).toMatchObject([{ kind: 'emissive', channel: 'brightness' }]);
     }
   }, 120_000);
 

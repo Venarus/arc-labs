@@ -10,6 +10,7 @@
  * KCL/KVL artığıyla doğrulanmış olur. Başarısızlık asla gizlenmez.
  */
 
+import type { FactorStatus } from '../math/dense.ts';
 import type { NumericalOptions } from '../shared/types.ts';
 import { thermalVoltage } from '../shared/constants.ts';
 import type { AnalogElement, Circuit, LoadContext, SetupContext } from './circuit.ts';
@@ -43,6 +44,14 @@ export class AnalogSystem {
   readonly hasNonlinear: boolean;
   /** gmin adımlama için tüm düğüm köşegenlerine eklenen iletkenlik. */
   diagonalGmin = 0;
+  /**
+   * Boşta kalan düğümlerin bağı. Netlist kurulurken bulunamayan bir boşta düğüm (beslemesi bağlanmamış
+   * bir tümdevrenin çıkışı gibi) matrisi tekil yaparsa bütün düğümler bu iletkenlikle toprağa bağlanır
+   * ve bağ çözümlemenin sonuna kadar kalır. Gerekmedikçe 0'dır: sağlıklı devrelerin sonucu değişmez.
+   */
+  nodeShunt = 0;
+  /** Bağ ilk gerektiğinde, tekilliği yaratan bilinmeyenle çağrılır. */
+  onLooseNode: ((unknown: number) => void) | null = null;
   totalIterations = 0;
 
   private readonly xNew: Float64Array;
@@ -131,6 +140,7 @@ export class AnalogSystem {
     this.real.clear();
     ctx.limited = false;
     for (let i = 0; i < elements.length; i++) (elements[i] as AnalogElement).load(ctx);
+    if (this.nodeShunt > 0) this.loadNodeShunt(this.real.A);
     if (this.diagonalGmin > 0) {
       const { A, b } = this.real;
       const { diagonalHandles: handles, anchor } = this;
@@ -141,6 +151,33 @@ export class AnalogSystem {
         if (anchor !== null) b[i] = (b[i] as number) + g * (anchor[i] as number);
       }
     }
+  }
+
+  /** Boşta düğüm bağını verilen değer dizisinin (gerçek ya da karmaşık sistemin gerçel kısmı) köşegenine ekler. */
+  loadNodeShunt(values: Float64Array): void {
+    const handles = this.diagonalHandles;
+    for (let i = 0; i < handles.length; i++) {
+      const handle = handles[i] as number;
+      values[handle] = (values[handle] as number) + this.nodeShunt;
+    }
+  }
+
+  /**
+   * Tekil kalan bir çözümü, bütün düğümleri toprağa zayıfça bağlayarak bir kez daha dener. İdeal kaynak
+   * döngüleri dal bilinmeyenlerinde tekildir; bağ onları çözmez ve hata olduğu gibi kalır.
+   */
+  retryTied(values: Float64Array, failed: FactorStatus, solve: () => FactorStatus): FactorStatus {
+    const conductance = this.options.floatingNodeConductance;
+    if (this.nodeShunt > 0 || this.diagonalGmin > 0 || !(conductance > 0)) return failed;
+    this.nodeShunt = conductance;
+    this.loadNodeShunt(values);
+    const status = solve();
+    if (!status.ok) {
+      this.nodeShunt = 0;
+      return failed;
+    }
+    this.onLooseNode?.(failed.singularColumn);
+    return status;
   }
 
   /**
@@ -209,7 +246,8 @@ export class AnalogSystem {
         worstUnknown = residual.worstRow;
       }
 
-      const status = real.solve(xNew);
+      let status = real.solve(xNew);
+      if (!status.ok) status = this.retryTied(real.A, status, () => real.solve(xNew));
       if (!status.ok) {
         return {
           converged: false,
@@ -263,13 +301,33 @@ export class AnalogSystem {
   /** Bilinmeyen indeksi için okunabilir ad (tanılama iletileri için). */
   describeUnknown(index: number): string {
     if (index < 0) return '?';
-    if (index < this.nodeUnknowns) return `V(${this.circuit.nodeNames[index + 1] ?? index})`;
+    if (index < this.nodeUnknowns) return `V(${this.nodeLabel(index) ?? index})`;
     return `I(${this.circuit.branchLabels[index - this.nodeUnknowns] ?? index})`;
   }
 
-  /** Bilinmeyen indeksinden etkilenen bileşen kimliği (dal bilinmeyenleri için). */
+  /** Düğümün kullanıcıya gösterilen adı: ağ adı ya da tek başına kalan bacak (`U1.vcc`). */
+  nodeLabel(index: number): string | null {
+    return this.circuit.nodeNames[index + 1]?.replace(/^node:/, '') ?? null;
+  }
+
+  /** Hiçbir ağa bağlı olmayan bir bacağın kendi düğümüyse (`node:<bileşen>.<bacak>`) o bacak. */
+  pinOfUnknown(index: number): { componentId: string; pinId: string } | null {
+    if (index < 0 || index >= this.nodeUnknowns) return null;
+    const match = /^node:(.+)\.([^.]+)$/.exec(this.circuit.nodeNames[index + 1] ?? '');
+    const [componentId, pinId] = [match?.[1], match?.[2]];
+    if (componentId === undefined || pinId === undefined) return null;
+    return this.elements.some((element) => element.componentId === componentId) ? { componentId, pinId } : null;
+  }
+
+  /** Bilinmeyenin ait olduğu bileşen: dal bilinmeyenleri, bileşenlerin iç düğümleri ve boştaki bacakları için. */
   componentOfUnknown(index: number): string | null {
-    if (index < this.nodeUnknowns) return null;
+    if (index < 0) return null;
+    if (index < this.nodeUnknowns) {
+      const pin = this.pinOfUnknown(index);
+      if (pin !== null) return pin.componentId;
+      const owner = /^(.+)#/.exec(this.circuit.nodeNames[index + 1] ?? '')?.[1];
+      return owner !== undefined && this.elements.some((element) => element.componentId === owner) ? owner : null;
+    }
     const label = this.circuit.branchLabels[index - this.nodeUnknowns];
     if (label === undefined) return null;
     const elementId = label.slice(0, label.lastIndexOf('#'));

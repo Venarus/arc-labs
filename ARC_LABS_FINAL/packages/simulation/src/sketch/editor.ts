@@ -62,9 +62,12 @@ function profileFor(modelId: string): BoardProfile | undefined {
   return HEX_MODELS.has(modelId) ? UNO_PROFILE : profileOf(modelId);
 }
 
-/** Programdaki yazım: STM32 bacakları adlarıyla (PC13), analog kanal sayan kartlarda A0…, ötekiler numarayla. */
+/** Yonganın veri sayfasındaki bacak adları: STM32 PC13, PIC RA0 / GP2, MSP430 P1_3. */
+const PORT_NAME = /^(?:P[A-K]\d+|R[A-E]\d|GP\d|P\d_\d)$/;
+
+/** Programdaki yazım: veri sayfasındaki adı olan bacaklar onunla, analog kanal sayan kartlarda A0…, ötekiler numarayla. */
 function codeOf(profile: BoardProfile, number: number): string {
-  const port = Object.entries(profile.names).find(([name, value]) => value === number && /^P[A-K]\d+$/.test(name));
+  const port = Object.entries(profile.names).find(([name, value]) => value === number && PORT_NAME.test(name));
   if (port !== undefined) return port[0];
   const channel = profile.family.channels ? profile.analog.indexOf(number) : -1;
   return channel >= 0 ? `A${channel}` : String(number);

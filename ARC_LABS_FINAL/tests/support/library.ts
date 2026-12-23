@@ -62,6 +62,24 @@ function createLibrary(
   return { catalog, definitions, support, packages, footprints, resolver: (definitionId) => definitions.get(definitionId), get };
 }
 
+/** Identifier of the part `withUnmodelledPart` adds. */
+export const UNMODELLED_PART = 'test-part-without-model';
+
+/**
+ * The library with one more part: a copy of the DHT11 without a simulation model. Every part the
+ * application ships is simulated or is a conductor, but a project file or a package somebody writes
+ * can bring one that is neither - and then the application has to say so instead of guessing.
+ */
+export function withUnmodelledPart(library: TestLibrary): TestLibrary {
+  const like = library.get('sensor-dht11');
+  const extensions = Object.fromEntries(Object.entries(like.extensions ?? {}).filter(([key]) => key !== '@notreda/simulation'));
+  const definition: ComponentDefinition = { ...like, id: UNMODELLED_PART, name: { tr: 'Modeli olmayan parça', en: 'Part without a model' }, extensions };
+  const support = new Map(library.support);
+  const known = support.get(like.id);
+  if (known) support.set(definition.id, { ...known, simulation: 'none' });
+  return createLibrary(library.catalog, new Map(library.definitions).set(definition.id, definition), support, library.packages, library.footprints);
+}
+
 let cached: Promise<TestLibrary> | null = null;
 let cachedFull: Promise<TestLibrary> | null = null;
 

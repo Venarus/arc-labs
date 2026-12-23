@@ -24,9 +24,9 @@ describe('simulation bindings of the component library', () => {
       return binding?.kind === 'model' ? [{ definition, binding }] : [];
     });
 
-  it('binds 80 components to models that exist in the engine', () => {
+  it('binds 95 components to models that exist in the engine', () => {
     const bound = modelBindings();
-    expect(bound).toHaveLength(80);
+    expect(bound).toHaveLength(95);
     for (const { definition, binding } of bound) expect(registry.get(binding.modelId), `${definition.id}: model "${binding.modelId}"`).toBeDefined();
     // Eight more components are plain conductors (breadboards, jumper wires, pin header, battery holder).
     const conductors = [...library.definitions.values()].filter((definition) => bindingOf(definition.id)?.simulation?.kind === 'connectivity');

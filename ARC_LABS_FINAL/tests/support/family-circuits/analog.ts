@@ -375,25 +375,33 @@ function darlingtonArray(channels: number): FamilyRecipe {
     circuit: `Darlington dizisi (${channels} kanal): 5 V lojik girişle 1 kΩ yük`,
     async run(part, recorder) {
       const load = 1e3;
+      // A board around the chip brings out some of its channels: those are driven, and the binding must
+      // name every pin of the chip the board leaves open. The chip itself has all of them.
+      const wired: number[] = [];
+      for (let channel = 1; channel <= channels; channel += 1) {
+        if (part.has(`in${channel}`) && part.has(`out${channel}`)) wired.push(channel);
+        else expect(part.binding.unconnectedModelPins, `${part.id}: channel ${channel}`).toEqual(expect.arrayContaining([`in${channel}`, `out${channel}`]));
+      }
+      expect(wired, part.id).toHaveLength(/-board$/.test(part.id) ? 4 : channels);
       for (const oddOn of [true, false]) {
         const bench = await Bench.create(part, { supply: 5 });
         bench.wire(bench.pin('gnd'), bench.low);
         bench.wire(bench.pin('com'), bench.high);
-        const on: boolean[] = [];
-        for (let channel = 1; channel <= channels; channel += 1) {
+        const on = new Map<number, boolean>();
+        for (const channel of wired) {
           const driven = (channel % 2 === 1) === oddOn;
           bench.wire(bench.pin(`in${channel}`), driven ? bench.high : bench.low);
           bench.resistor(bench.high, bench.pin(`out${channel}`), load);
-          on.push(driven);
+          on.set(channel, driven);
         }
         const run = await bench.dc();
         const supply = run.voltageBetween(bench.high, bench.low);
-        for (const [index, driven] of on.entries()) {
-          const output = run.voltageBetween(bench.pin(`out${index + 1}`), bench.low);
+        for (const [channel, driven] of on) {
+          const output = run.voltageBetween(bench.pin(`out${channel}`), bench.low);
           if (driven) {
             // A saturated Darlington: one junction drop plus the saturation of the first transistor.
-            expect(output, `${part.id}: channel ${index + 1} on`).toBeGreaterThan(0.5);
-            expect(output, `${part.id}: channel ${index + 1} on`).toBeLessThan(1.2);
+            expect(output, `${part.id}: channel ${channel} on`).toBeGreaterThan(0.5);
+            expect(output, `${part.id}: channel ${channel} on`).toBeLessThan(1.2);
           } else {
             recorder.check({ circuit: this.circuit, quantity: 'Kesimdeki kanalın çıkışı', unit: 'V', reference: 'yük direncinden akım akmaz: V+', part: part.id, expected: supply, actual: output, tolerance: 1e-5 });
           }

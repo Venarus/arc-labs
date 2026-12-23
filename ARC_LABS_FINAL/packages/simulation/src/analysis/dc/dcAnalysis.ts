@@ -13,7 +13,7 @@ import type {
   SweepResult,
   Waveform,
 } from '../../shared/types.ts';
-import { AnalogSystem } from '../../solver/analogSystem.ts';
+import type { AnalogSystem } from '../../solver/analogSystem.ts';
 import type { AnalogElement } from '../../solver/circuit.ts';
 import { resolveProbes } from '../probes.ts';
 import type { ResolvedProbe } from '../probes.ts';
@@ -21,7 +21,7 @@ import { buildSnapshot } from '../results.ts';
 import type { SolutionSnapshot } from '../results.ts';
 import { runToCompletion } from '../run.ts';
 import type { AnalysisRun } from '../run.ts';
-import { solveOperatingPoint } from './operatingPoint.ts';
+import { createSystem, solveOperatingPoint } from './operatingPoint.ts';
 
 export interface DcAnalysisOutput {
   ok: boolean;
@@ -56,7 +56,7 @@ export function runDcAnalysis(
   options: NumericalOptions,
   diagnostics: DiagnosticCollector,
 ): DcAnalysisOutput {
-  const system = new AnalogSystem(compiled.circuit, options);
+  const system = createSystem(compiled.circuit, options, diagnostics);
   const op = solveOperatingPoint(system, diagnostics);
   const convergence = convergenceFromSystem(
     system,
@@ -116,7 +116,7 @@ export class DcSweepRun implements AnalysisRun {
     this.compiled = compiled;
     this.spec = spec;
     this.diagnostics = diagnostics;
-    this.system = new AnalogSystem(compiled.circuit, options);
+    this.system = createSystem(compiled.circuit, options, diagnostics);
 
     const component = compiled.components.get(spec.sourceComponentId);
     const sourceElement = component?.elements.find((element) => element.setSourceValue !== undefined);

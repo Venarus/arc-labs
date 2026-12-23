@@ -106,6 +106,15 @@ describe('kart kodu: dil çekirdeği', () => {
     expect(lines('Kit::Button b = Kit::Button(); out(b.pin); out(Kit::twice(4)); int Button = 7; out(Button + 1);', 'namespace Kit { class Button { public: int pin = 3; }; int twice(int a) { return 2 * a; } }')).toEqual(['3', '8', '8']);
   });
 
+  it('parametre, kurucu listesi, lambda ve aralık döngüsü değişkeni de aynı adlı türü gizler', () => {
+    const before = [
+      'int half(unsigned int word) { return word / 2; }',
+      'class Frame { public: unsigned int value; Frame(unsigned int word) : value(word + 1) { value = value * word; } int with(int byte) { return value + byte; } };',
+    ].join('\n');
+    expect(lines('out(half(18)); Frame frame(4); out(frame.value); out(frame.with(5)); out(word(1, 2));', before)).toEqual(['9', '20', '25', '258']);
+    expect(lines('int all[] = {3, 4}; for (int word : all) out(word + 1); auto twice = [](int byte) { return byte * 2; }; out(twice(6)); word last = 9; out(last);')).toEqual(['4', '5', '12', '9']);
+  });
+
   it('çok boyutlu dizi, ögesinin işaretçisine açıkça dönüştürülebilir', () => {
     expect(lines("char* flat = (char*)keys; out(flat[5]); out(keys[2][1]);", "char keys[4][3] = {{'1','2','3'}, {'4','5','6'}, {'7','8','9'}, {'*','0','#'}};")).toEqual(['6', '8']);
   });

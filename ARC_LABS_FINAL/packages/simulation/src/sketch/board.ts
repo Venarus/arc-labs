@@ -23,6 +23,7 @@ import type { EdgeQueue } from '../digital/waveforms.ts';
 import { compileSketch } from './compile.ts';
 import type { SketchTarget } from './compile.ts';
 import { SketchErrors } from './compiler.ts';
+import { analogPinNumber, pinNumber } from './profiles.ts';
 import type { BoardProfile, McuFamily } from './profiles.ts';
 import { Pending, SketchFault } from './runtime.ts';
 import type { Wait } from './runtime.ts';
@@ -176,7 +177,8 @@ export class SketchBoard implements ChipBehavior {
     this.queue = { scheduleAt: (driver, value, timePs) => this.edgeAt(this.pin(driver), value, timePs) };
     for (const pin of profile.pins) this.pins.set(pin.number, new BoardPin(pin.id, pin.number, io));
     const hidden = [profile.led, ...(profile.spi ?? []), ...profile.i2c.flat(), ...profile.analog, ...profile.uarts.flatMap((uart) => [uart.rx, uart.tx])];
-    for (const number of [...hidden, ...Object.values(profile.names), ...Object.values(profile.ports).flat()]) {
+    const named = Object.values(profile.names).map((value) => pinNumber(profile, value));
+    for (const number of [...hidden, ...named, ...Object.values(profile.ports).flat()]) {
       if (number >= 0 && !this.pins.has(number)) this.pins.set(number, new BoardPin(`#${number}`, number, null));
     }
     for (const number of profile.analog) {
@@ -505,7 +507,7 @@ export class SketchBoard implements ChipBehavior {
   /* ------------------------------ bacaklar ------------------------------ */
 
   pin(number: number): BoardPin {
-    const pin = this.pins.get(number);
+    const pin = this.pins.get(pinNumber(this.profile, number));
     if (pin !== undefined) return pin;
     throw new SketchFault(`${this.profile.tr}: ${number} numaralı bacak yok.`);
   }
@@ -620,7 +622,7 @@ export class SketchBoard implements ChipBehavior {
     this.vm.time += this.family.ioPs;
     if (pin === null) return 0;
     if (mode < INPUT || mode > OPEN_DRAIN) throw new SketchFault(`pinMode: ${mode} geçerli bir kip değil (INPUT, OUTPUT, INPUT_PULLUP).`);
-    if (mode === OUTPUT && this.profile.inputOnly.has(number)) throw new SketchFault(`${pin.id.toUpperCase()} yalnızca giriş olarak kullanılabilir.`);
+    if (mode === OUTPUT && this.profile.inputOnly.has(pin.number)) throw new SketchFault(`${pin.id.toUpperCase()} yalnızca giriş olarak kullanılabilir.`);
     const latch = mode === INPUT_PULLUP || mode === OPEN_DRAIN ? true : mode === INPUT ? false : pin.latch;
     return this.drive(pin, mode, latch);
   }
@@ -739,7 +741,7 @@ export class SketchBoard implements ChipBehavior {
       });
     }
     // Donanım PWM'i olmayan AVR bacağında analogWrite, değere göre LOW ya da HIGH yazar.
-    if (!this.profile.pwm.has(number)) return this.drive(pin, OUTPUT, code > full / 2);
+    if (!this.profile.pwm.has(pin.number)) return this.drive(pin, OUTPUT, code > full / 2);
     if (code === 0) return this.drive(pin, OUTPUT, false);
     if (code === full) return this.drive(pin, OUTPUT, true);
     const fast = this.family.avr && (number === 5 || number === 6) && this.pwmHz === 490 ? 2 : 1;
@@ -769,8 +771,8 @@ export class SketchBoard implements ChipBehavior {
   }
 
   analogPin(number: number): BoardPin {
-    const channel = this.family.channels && number < this.profile.analog.length ? this.profile.analog[number] : number;
-    if (channel === undefined || !this.profile.analog.includes(channel)) {
+    const channel = analogPinNumber(this.profile, number);
+    if (channel === undefined) {
       throw new SketchFault(`analogRead: ${number} numaralı bacakta analog giriş yok${this.profile.analog.length === 0 ? ' (bu denetleyicinin analog girişi yoktur)' : ''}.`);
     }
     return this.pin(channel);

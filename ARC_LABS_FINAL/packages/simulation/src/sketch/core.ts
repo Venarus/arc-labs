@@ -714,6 +714,7 @@ export const CORE_SOURCE = `
 #define sq(x) ((x) * (x))
 #define lowByte(w) ((uint8_t)((w) & 0xff))
 #define highByte(w) ((uint8_t)((w) >> 8))
+#define word(...) makeWord(__VA_ARGS__)
 #define bitRead(value, bit) (((value) >> (bit)) & 0x01)
 #define bitSet(value, bit) ((value) |= (1UL << (bit)))
 #define bitClear(value, bit) ((value) &= ~(1UL << (bit)))

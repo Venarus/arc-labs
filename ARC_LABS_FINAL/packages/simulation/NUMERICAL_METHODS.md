@@ -68,6 +68,11 @@ gerektiğinde `NUM_CONVERGENCE_AID` bilgi kaydı eklenir. Hiçbiri yakınsamazsa
 
 - **Boşta düğümler:** toprağa DC yolu olmayan düğümler bağlantı analizinde bulunur (`CONN_FLOATING_NODE`) ve sistemi tekil
   yapmamaları için `floatingNodeConductance` (10⁻¹² S) ile toprağa bağlanır.
+- **Gerilimi belirlenmemiş düğümler** (beslemesi bağlanmamış bir tümdevrenin iç düğümleri gibi) bağlantıya bakılarak
+  bulunamaz; ancak çözüm sırasında tekil matris olarak ortaya çıkar. Bu durumda `AnalogSystem.retryTied` bütün düğümleri
+  bir kez `floatingNodeConductance` ile toprağa bağlayıp yeniden dener. İşe yararsa bağ analiz boyunca kalır ve
+  `CONN_LOOSE_NODE` bilgisi sorunlu bacağı adıyla bildirir; yaramazsa (ideal kaynak döngüsü) bağ geri alınır ve
+  `NUM_SINGULAR_MATRIX` hatası olduğu gibi kalır. Tekil olmayan devrelerin sonucuna dokunulmaz.
 - **Çakışan ideal gerilim kaynakları** (paralel farklı kaynaklar, kaynak döngüleri) yapısal olarak algılanır (`SRC_VOLTAGE_CONFLICT`).
 - **DC taraması:** kaynak değeri adım adım değiştirilir; her nokta bir önceki çözümden başlatılır (süreklilik).
 - **Sonuç büyüklükleri:** düğüm gerilimleri, bacak akımları (bacaktan bileşenin içine), bileşen gücü, kaynak akımı/gücü ve
@@ -160,7 +165,7 @@ Fiziksel sabitler CODATA 2018 tam değerleridir; ısıl gerilim `V_t = kT/q`, an
 | `reltol` | 10⁻⁶ | Newton göreli tolerans (SPICE varsayılanı 10⁻³'ten sıkı) |
 | `vntol` / `abstol` | 10⁻⁶ V / 10⁻¹² A | mutlak toleranslar |
 | `gmin` | 10⁻¹² S | eklemlere paralel en küçük iletkenlik |
-| `floatingNodeConductance` | 10⁻¹² S | boşta düğümlerin toprağa bağlandığı iletkenlik |
+| `floatingNodeConductance` | 10⁻¹² S | boşta ve gerilimi belirlenmemiş düğümlerin toprağa bağlandığı iletkenlik (0: bağlanmaz) |
 | `maxDcIterations` / `maxTransientIterations` | 200 / 30 | Newton yineleme sınırları |
 | `lteReltol` / `lteAbstol` | 10⁻⁴ / 10⁻⁶ | yerel kesme hatası toleransları |
 | `denseThreshold` | 40 | yoğun ↔ seyrek çözücü eşiği |

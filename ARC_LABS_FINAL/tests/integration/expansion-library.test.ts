@@ -122,12 +122,12 @@ describe('expansion packages of the component library', () => {
     expect(tally).toEqual({
       // The models match their metadata; the note says that the dimensions were not compared with the makers' documents.
       model3d: { model3dDataUnverified: 1690 },
-      // 1088 parts are simulated by the model of their family with the values the package gives - never
-      // shown as validated, because nobody has reviewed those values; 5 by a part-specific model whose
-      // values come from the manufacturer's datasheet (L293D, L298N, L79xx, L79Lxx, LM337); 112
-      // connectors and holders only connect; 485 parts have no model and say so
+      // 1572 parts are simulated by the model of their family or device with the values the package
+      // gives - never shown as validated, because nobody has reviewed those values; 5 by a
+      // part-specific model whose values come from the manufacturer's datasheet (L293D, L298N, L79xx,
+      // L79Lxx, LM337); 113 connectors and holders only connect. No part is left without a model
       // (tests/integration/expansion-simulation.test.ts).
-      simulation: { simulationDataUnverified: 1088, simulationDatasheetModel: 5, simulationConnectivity: 112, simulationNone: 485 },
+      simulation: { simulationDataUnverified: 1572, simulationDatasheetModel: 5, simulationConnectivity: 113 },
       // A drawn generic symbol or a generated block - never "verified", because the pin functions are not.
       schematic: { schematicPinsUnverified: 536, schematicBlockPinsUnverified: 1142, schematicPrototyping: 12 },
       // 739 verified land patterns of the package, 106 rows of wire pads for parts that stay off the
@@ -153,13 +153,13 @@ describe('expansion packages of the component library', () => {
       // Pin numbers of the part on symbol and pads.
       expect(eda?.numbering, definition.id).toBe('part');
       expect(eda?.footprintId, definition.id).toBeDefined();
-      // A part is simulated by its family model, is a plain conductor, or has no model at all.
+      // A part is simulated by the model of its family or device, or is a plain conductor.
       const kind = simulation?.kind ?? 'none';
       simulated[kind] = (simulated[kind] ?? 0) + 1;
       withFootprint += 1;
     }
     expect(withFootprint).toBe(1678);
-    expect(simulated).toEqual({ model: 1093, connectivity: 101, none: 484 });
+    expect(simulated).toEqual({ model: 1577, connectivity: 101 });
     // Heat sinks and a soldering station have no pins; perforated boards, a jumper cap and wire
     // splices only connect what is plugged into them.
     expect(aids.sort()).toEqual([

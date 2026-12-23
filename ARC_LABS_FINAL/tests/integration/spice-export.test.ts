@@ -14,7 +14,7 @@ import { defaultSimulationSettings } from '../../apps/desktop/src/integration/si
 import { writeSpiceNetlist } from '../../apps/desktop/src/integration/simulation/spiceExport';
 import { buildReferenceCircuit } from '../support/circuits';
 import { Lab, simulate } from '../support/lab';
-import { workspaceRoot } from '../support/library';
+import { UNMODELLED_PART, workspaceRoot } from '../support/library';
 
 const OPTIONS = { title: 'Referans Devre', appVersion: '0.0.0-test' };
 
@@ -74,11 +74,11 @@ describe('SPICE netlist of the project', () => {
   });
 
   it('writes the analysis chosen in the project and says what SPICE cannot express', async () => {
-    const lab = await Lab.create('RC ve Arduino');
+    const lab = await Lab.create('RC ve bilinmeyen parça', { unmodelled: true });
     lab.add('battery-9v');
     lab.add('resistor-axial', { parameters: { resistance: 10_000 } });
     lab.add('capacitor-electrolytic-radial', { parameters: { capacitance: 1e-4 } });
-    lab.add('sensor-dht11');
+    lab.add(UNMODELLED_PART);
     lab.wire('BT1.pos', 'R1.1');
     lab.wire('R1.2', 'C1.pos');
     lab.wire('C1.neg', 'BT1.neg');
@@ -90,7 +90,7 @@ describe('SPICE netlist of the project', () => {
     expect(transient.text.split('\n')[0]).toBe('* RC Sarj Devresi - Arc Labs 0.9.0');
     expect(transient.text).toMatch(/^\.tran 0\.01 5 0 \S+ uic$/m);
     expect(transient.text).toMatch(/^cC1 \S+ \S+ 0\.0001( ic=0)?$/im);
-    // The sensor has no simulation model: it is named, in the result and in the file.
+    // The part without a simulation model is named, in the result and in the file.
     expect(transient.complete).toBe(false);
     expect(transient.notes.some((note) => note.startsWith('U1: simülasyon modeli yok'))).toBe(true);
     expect(transient.text).toMatch(/^\* Not: U1: simulasyon modeli yok/m);
@@ -102,6 +102,26 @@ describe('SPICE netlist of the project', () => {
     const live = writeSpiceNetlist(planRun(lab.request({ type: 'interactive', timeStep: 1e-4 }), settings), OPTIONS);
     expect(live.text).toMatch(/^\.op$/m);
     expect(live.notes.some((note) => note.startsWith('Canlı analizin SPICE karşılığı yoktur'))).toBe(true);
+  });
+
+  it('names a board or a chip once, not every element it is made of', async () => {
+    const lab = await Lab.create('Kart ve sensör');
+    lab.add('board-arduino-uno-r3', { reference: 'A1' });
+    lab.add('sensor-dht22', { reference: 'U1' });
+    lab.add('resistor-axial', { parameters: { resistance: 10_000 } });
+    lab.wire('A1.5v', 'U1.vdd');
+    lab.wire('A1.gnd', 'U1.gnd');
+    lab.wire('A1.d2', 'U1.data');
+    lab.wire('A1.5v', 'R1.1');
+    lab.wire('R1.2', 'A1.d2');
+    const netlist = writeSpiceNetlist(planRun(lab.request({ type: 'dc-operating-point' }), defaultSimulationSettings()), OPTIONS);
+
+    expect(netlist.complete).toBe(false);
+    expect(netlist.notes).toEqual([
+      'A1, U1: kart, çip ve sayısal parçaların SPICE karşılığı yoktur; netliste yalnızca bacaklarındaki direnç ve kaynaklar yazıldı.',
+    ]);
+    // What SPICE can express is in the file: the pull-up resistor between the supply and the data line.
+    expect(netlist.text).toMatch(/^rR1 \S+ \S+ 10000$/im);
   });
 
   it('is accepted by ngspice, which computes the voltages of the project from it', async () => {

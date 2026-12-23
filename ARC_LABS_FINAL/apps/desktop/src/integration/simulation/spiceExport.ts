@@ -142,7 +142,17 @@ export function writeSpiceNetlist(plan: RunPlan, options: SpiceNetlistOptions): 
   for (const component of plan.circuit.components.values()) {
     if (component.role === 'unsupported') notes.push(`${component.reference}: simülasyon modeli yok; devrede açık devre sayılır ve netliste yazılmadı.`);
   }
-  for (const diagnostic of generated.diagnostics) notes.push(diagnostic.message);
+  // A board or a chip is made of a dozen elements SPICE has no equivalent for: one line names the parts.
+  const behavioural = new Set<string>();
+  for (const diagnostic of generated.diagnostics) {
+    const components = diagnostic.code === 'SPICE_UNSUPPORTED' ? (diagnostic.componentIds ?? []) : [];
+    if (components.length === 0) notes.push(diagnostic.message);
+    for (const name of components) behavioural.add(name);
+  }
+  if (behavioural.size > 0) {
+    const references = source.components.filter((component) => behavioural.has(renamedComponent(component.id))).map((component) => component.reference ?? component.id);
+    notes.push(`${references.join(', ')}: kart, çip ve sayısal parçaların SPICE karşılığı yoktur; netliste yalnızca bacaklarındaki direnç ve kaynaklar yazıldı.`);
+  }
   for (const note of plan.circuit.notes) if (note.severity === 'error') notes.push(note.message);
   if (replaced) {
     notes.push(

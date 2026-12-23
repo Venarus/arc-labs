@@ -30,7 +30,7 @@ export interface McuFamily {
   readonly eepromBytes: number;
   /** AVR davranışı: giriş bacağına HIGH yazmak çekme direncini açar, kesmeler numarayla anılır. */
   readonly avr: boolean;
-  /** analogRead(0) A0 demektir. */
+  /** analogRead(0) A0 demektir; false: analogRead() bacak numarası alır. */
   readonly channels: boolean;
   readonly clock: number;
   readonly supply: readonly [min: number, nominal: number, amps: number];
@@ -127,7 +127,7 @@ const AVR: McuFamily = {
 };
 
 /** Küçük 8 bit denetleyiciler (8051, PIC, MSP430): Arduino benzeri dille sürülür. */
-const SMALL_MCU: McuFamily = { ...AVR, avr: false, references: {}, defines: {}, pwmHz: 1000, eepromBytes: 256, supply: [2.2, 5, 0.008] };
+const SMALL_MCU: McuFamily = { ...AVR, avr: false, channels: false, references: {}, defines: {}, pwmHz: 1000, eepromBytes: 256, supply: [2.2, 5, 0.008] };
 
 const ARM: McuFamily = {
   name: 'ARM Cortex-M',
@@ -242,15 +242,40 @@ interface ProfileSpec {
   notes?: string[];
 }
 
+/** Kanal sayan kartlarda `A…` adlarının işareti (aşağıdaki `analogNames`). */
+const ANALOG_NAME = 0x80;
+
+/**
+ * `A0`… adlarının değerleri. Genellikle bacağın numarasıdır. Kanal sayan bir kartta bu numara aynı zamanda
+ * başka bir kanalın sırasıysa (ATtiny85: A1 = PB2, analogRead(2) = A2 = PB4) ad, ATTinyCore'daki gibi
+ * 0x80 | kanal olur; yoksa analogRead(A1) öteki bacağı okurdu.
+ */
+function analogNames(analog: readonly number[], channels: boolean): Record<string, number> {
+  return Object.fromEntries(
+    analog.map((number, channel) => {
+      const ambiguous = channels && number < analog.length && analog[number] !== number;
+      return [`A${channel}`, ambiguous ? ANALOG_NAME | channel : number];
+    }),
+  );
+}
+
+/** Programdaki bir sayının gösterdiği bacak: `A…` adıysa kanalın bacağı, değilse kendisi. */
+export function pinNumber(profile: BoardProfile, value: number): number {
+  if (!profile.family.channels || (value & ANALOG_NAME) === 0) return value;
+  return profile.analog[value & ~ANALOG_NAME] ?? value;
+}
+
+/** analogRead() değişkeninin gösterdiği bacak; analog girişi yoksa undefined. */
+export function analogPinNumber(profile: BoardProfile, value: number): number | undefined {
+  const number = profile.family.channels && value < profile.analog.length ? profile.analog[value] : pinNumber(profile, value);
+  return number !== undefined && profile.analog.includes(number) ? number : undefined;
+}
+
 function profile(id: string, spec: ProfileSpec): BoardProfile {
   const i2c = numbers(spec.i2c);
   const spi = numbers(spec.spi);
   const analog = numbers(spec.analog);
   const pins = readPins(spec.pins);
-  const names: Record<string, number> = {};
-  analog.forEach((number, channel) => {
-    names[`A${channel}`] = number;
-  });
   return {
     id,
     aliases: spec.aliases ?? [],
@@ -273,7 +298,7 @@ function profile(id: string, spec: ProfileSpec): BoardProfile {
       const [rx, tx] = wires === 'usb' ? [-1, -1] : wires.split(',').map(Number);
       return { name, rx: rx ?? -1, tx: tx ?? -1 };
     }),
-    names: { ...names, ...spec.names },
+    names: { ...analogNames(analog, spec.family.channels), ...spec.names },
     ports: readPorts(spec.ports),
     reset: spec.reset === undefined ? 'reset' : spec.reset,
     resetActiveHigh: spec.resetActiveHigh ?? false,

@@ -11,11 +11,11 @@ contact sizes), `COMPONENT_INVENTORY.csv`; cited documents: `DATASHEET_REFERENCE
 | --- | ---: | ---: | ---: |
 | NOT_STARTED | 0 | 0 | 0 |
 | IN_PROGRESS | 0 | 5 | 5 |
-| MODEL_CREATED | 15 | 484 | 499 |
-| ELECTRICAL_MODEL_CREATED | 21 | 0 | 21 |
-| INTEGRATION_TESTED | 34 | 1201 | 1235 |
+| MODEL_CREATED | 0 | 0 | 0 |
+| ELECTRICAL_MODEL_CREATED | 29 | 0 | 29 |
+| INTEGRATION_TESTED | 40 | 1685 | 1725 |
 | DATASHEET_VERIFIED | 12 | 0 | 12 |
-| COMPLETE | 21 | 0 | 21 |
+| COMPLETE | 22 | 0 | 22 |
 
 ## Capabilities
 
@@ -24,13 +24,10 @@ contact sizes), `COMPONENT_INVENTORY.csv`; cited documents: `DATASHEET_REFERENCE
 | 3D model | validated | 1793 |
 | Blender source (.blend) | present | 103 |
 | Blender source (.blend) | absent | 1690 |
-| Simulation | connectivity | 120 |
-| Simulation | experimental | 1 |
-| Simulation | none | 499 |
-| Simulation | not-applicable | 1 |
+| Simulation | connectivity | 121 |
 | Simulation | validated-full | 147 |
-| Simulation | validated-simplified | 1025 |
-| Simulation | family model with unverified part data | 1088 |
+| Simulation | validated-simplified | 1525 |
+| Simulation | family model with unverified part data | 1572 |
 | Schematic symbol | datasheet | 21 |
 | Schematic symbol | generated-block | 1156 |
 | Schematic symbol | generic | 580 |
@@ -41,9 +38,9 @@ contact sizes), `COMPONENT_INVENTORY.csv`; cited documents: `DATASHEET_REFERENCE
 | PCB footprint | not-applicable | 19 |
 | PCB footprint | unverified | 835 |
 | PCB footprint | verified | 787 |
-| 3D interaction | animated | 20 |
-| 3D interaction | interactive | 35 |
-| 3D interaction | static | 1738 |
+| 3D interaction | animated | 23 |
+| 3D interaction | interactive | 71 |
+| 3D interaction | static | 1699 |
 | Breadboard | compatible | 838 |
 | Dimensions | datasheet-read | 34 |
 | Dimensions | engineering-knowledge | 19 |
@@ -58,15 +55,13 @@ contact sizes), `COMPONENT_INVENTORY.csv`; cited documents: `DATASHEET_REFERENCE
 
 | Gap | Components |
 | --- | ---: |
-| electrical data not verified | 1234 |
-| pin mapping not compared with a manufacturer document | 1209 |
-| no simulation model | 499 |
-| no PCB footprint | 21 |
+| electrical data not verified | 1724 |
+| pin mapping not compared with a manufacturer document | 1696 |
+| no PCB footprint | 29 |
+| schematic symbol unverified | 6 |
 | schematic symbol generated-block | 6 |
-| schematic symbol unverified | 5 |
 | schematic symbol generic | 3 |
 | dimensions nominal-generic | 3 |
-| simulation model not validated with verified part data | 1 |
 | footprint unverified | 1 |
 
 ## Components reviewed in the development programme (5)
@@ -79,114 +74,7 @@ contact sizes), `COMPONENT_INVENTORY.csv`; cited documents: `DATASHEET_REFERENCE
 | ntc.pwr.l79xx.to-220 | 2026-12-20 | electrical-model, simulation-binding | IN_PROGRESS | pin mapping not compared with a manufacturer document (requires-validation) |
 | ntc.pwr.lm337.to-220 | 2026-12-20 | pinout, electrical-model, simulation-binding | IN_PROGRESS | dimensions nominal-generic; schematic symbol generated-block (not datasheet-verified) |
 
-## Components without a simulation model (499)
+## Components without a simulation model (0)
 
 | Group | Components |
 | --- | ---: |
-| microcontrollers | 66 |
-| adcs-and-dacs | 32 |
-| interface-ics | 21 |
-| memory-ics | 19 |
-| switching-regulators | 17 |
-| development-boards | 15 |
-| optocouplers | 14 |
-| mosfets | 14 |
-| i-o-expanders | 12 |
-| gas-sensors | 11 |
-| temperature-sensors | 11 |
-| gate-drivers | 10 |
-| audio-amplifiers | 9 |
-| display-drivers | 9 |
-| development-board | 8 |
-| real-time-clock-ics | 7 |
-| motor-driver-modules | 7 |
-| wireless-modules | 7 |
-| digital-timers | 6 |
-| remote-control-ics | 6 |
-| seven-segment-displays | 6 |
-| tft-displays | 6 |
-| addressable-leds | 6 |
-| dc-dc-converter-modules | 6 |
-| pwm-controllers | 6 |
-| sensor | 5 |
-| dual-transistors | 5 |
-| multimeters | 5 |
-| hall-effect-sensors | 5 |
-| interface-modules | 5 |
-| current-sense-ics | 4 |
-| digital-potentiometers | 4 |
-| single-board-computers | 4 |
-| battery-charger-ics | 4 |
-| light-sensors | 4 |
-| stepper-motors | 3 |
-| lcd-displays | 3 |
-| oled-displays | 3 |
-| relay-modules | 3 |
-| panel-meters | 3 |
-| oscilloscopes | 3 |
-| microprocessors | 3 |
-| motor-driver-ics | 3 |
-| humidity-sensors | 3 |
-| real-time-clock-modules | 3 |
-| optical-sensors | 3 |
-| distance-sensors | 3 |
-| infrared-sensors | 3 |
-| transconductance-amplifiers | 2 |
-| function-generator-ics | 2 |
-| comparators | 2 |
-| pll-ics | 2 |
-| voltage-references | 2 |
-| level-shifters | 2 |
-| dot-matrix-displays | 2 |
-| keypads | 2 |
-| ultrasonic-transducers | 2 |
-| leds | 2 |
-| esd-protection-diodes | 2 |
-| function-generators | 2 |
-| programmers | 2 |
-| peripheral-ics | 2 |
-| wireless-mcu-modules | 2 |
-| battery-protection-ics | 2 |
-| charge-pumps | 2 |
-| current-sensors | 2 |
-| adc-modules | 2 |
-| audio-modules | 2 |
-| force-sensors | 2 |
-| accelerometers | 2 |
-| pressure-sensors | 2 |
-| sound-sensors | 2 |
-| soil-and-water-sensors | 2 |
-| passive | 1 |
-| output | 1 |
-| analog-multipliers | 1 |
-| converter-ics | 1 |
-| rf-ics | 1 |
-| audio-effect-ics | 1 |
-| telecom-ics | 1 |
-| microphones | 1 |
-| led-bar-graphs | 1 |
-| joysticks | 1 |
-| rotary-encoders | 1 |
-| relays | 1 |
-| touch-key-modules | 1 |
-| diacs | 1 |
-| phototransistors | 1 |
-| photodiodes | 1 |
-| infrared-leds | 1 |
-| power-supplies | 1 |
-| logic-analyzers | 1 |
-| common-mode-chokes | 1 |
-| photoresistors | 1 |
-| ac-dc-power-modules | 1 |
-| linear-regulators | 1 |
-| off-line-switchers | 1 |
-| signal-generator-modules | 1 |
-| magnetometers | 1 |
-| inertial-measurement-units | 1 |
-| power-switch-modules | 1 |
-| touch-sensors | 1 |
-| biometric-sensors | 1 |
-| storage-modules | 1 |
-| gps-modules | 1 |
-| rfid-modules | 1 |
-| motion-sensors | 1 |

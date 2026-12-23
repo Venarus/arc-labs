@@ -66,6 +66,10 @@ export const EN_DIAGNOSTICS: Record<DiagnosticCode, DiagnosticText> = {
     message: 'Isolated circuit: the section fed by source "{componentId}" has no conductive connection to ground.',
     hint: 'Its voltages were computed against its own reference (node "{node}", 0 V).',
   },
+  CONN_LOOSE_NODE: {
+    message: 'Nothing sets the voltage of node "{node}"; nodes were tied to ground through 1 TΩ so that the calculation could go on.',
+    hint: 'Usually a supply pin is not connected. The tie does not change the results of the rest of the circuit.',
+  },
 
   MODEL_UNSUPPORTED: {
     message: 'This component does not support simulation yet: "{componentId}" ({definitionId}).',

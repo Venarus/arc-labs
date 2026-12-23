@@ -14,6 +14,7 @@ import { diodeLoopCurrent, relativeError } from '../support/analytic';
 import { buildReferenceCircuit } from '../support/circuits';
 import { createEdaBench } from '../support/eda';
 import { Lab, simulate } from '../support/lab';
+import { UNMODELLED_PART } from '../support/library';
 
 const RED_LED = { forwardVoltage: 2.0, forwardCurrent: 0.02, n: 2.0, rs: 8 };
 const EDA_KEY = '@notreda/pcb-schematic';
@@ -113,10 +114,10 @@ describe('invalid connections', () => {
 
 describe('components the simulation cannot compute', () => {
   it('leaves a component without a model out and says so', async () => {
-    const lab = await buildReferenceCircuit();
+    const lab = await buildReferenceCircuit('Referans devre', { unmodelled: true });
     lab.setParameter('SW1', 'pressed', true);
-    lab.add('sensor-dht11', { reference: 'U7' });
-    const pins = lab.library.get('sensor-dht11').pins.map((pin) => pin.id);
+    lab.add(UNMODELLED_PART, { reference: 'U7' });
+    const pins = lab.library.get(UNMODELLED_PART).pins.map((pin) => pin.id);
     lab.wire(`U7.${pins[0]}`, 'BB1.b1');
     const run = await simulate(lab);
     expect(run.result.status).toBe('completed');

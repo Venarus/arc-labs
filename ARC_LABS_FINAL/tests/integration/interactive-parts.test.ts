@@ -410,7 +410,9 @@ describe('controls and screens of the library models', () => {
         'ntc.dsc.led-3mm': red,
         'ntc.dsc.led-5730': white,
         'ntc.dsc.led-5mm-flat': red,
-        // The clear body of the RGB LED takes the colour the simulation mixes.
+        // The clear body of the RGB and two-colour LEDs takes the colour the simulation mixes.
+        'ntc.dsc.led-5050-rgb': ['material:led_clear brightness #ffffff'],
+        'ntc.dsc.led-5mm-bicolor': ['material:led_clear brightness #ffffff'],
         'ntc.dsc.led-5mm-rgb-ca': ['material:led_clear brightness #ffffff'],
         'ntc.dsc.led-8mm': red,
         'ntc.dsc.led-rect-2x5x7': red,

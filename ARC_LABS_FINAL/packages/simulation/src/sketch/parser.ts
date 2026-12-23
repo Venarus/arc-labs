@@ -136,6 +136,12 @@ export class Parser {
     if (this.findType(name) !== undefined) (this.scopes[this.scopes.length - 1] as Map<string, Type | null>).set(name, null);
   }
 
+  /** Parametreler, aynı adlı türleri işlevin geri kalanında gizler ("void send(unsigned int word)"). */
+  private openParameters(params: readonly Parameter[]): void {
+    this.scopes.push(new Map());
+    for (const param of params) if (param.name !== '') this.hideType(param.name);
+  }
+
   /** Ad uzayları düzleştirilir: içindekiler geneldir, bundan sonraki "Ad::" önekleri atılır. */
   private flatten(name: string): void {
     let kept = this.index;
@@ -489,6 +495,7 @@ export class Parser {
       if (word === 'default') fn.body = { kind: 'block', body: [], at: fn.at };
     }
     if (role === 'constructor' && this.accept(':')) {
+      this.openParameters(params);
       do {
         const at = this.peek();
         const name = this.identifier('Üye adı');
@@ -496,6 +503,7 @@ export class Parser {
         if (close === ')') this.expect('(');
         fn.inits.push({ name, args: this.callArguments(close), at });
       } while (this.accept(','));
+      this.scopes.pop();
     }
     const added = this.addFunction(fn);
     if (this.is('{')) {
@@ -504,13 +512,13 @@ export class Parser {
         // ilki geçerlidir. 16 bitte ya da aynı türlerle yazılmış ikinci gövde gerçek bir yinelemedir.
         if (this.arch.intSize === 2 && fn.at.file === '') this.fail(`"${fn.name}" işlevi iki kez tanımlanmış.`, fn.at);
         if (owner !== null) this.scopes.push(owner.types);
-        this.block();
+        this.functionBody(params);
         if (owner !== null) this.scopes.pop();
         return;
       }
       added.inits = fn.inits;
       if (owner !== null) this.scopes.push(owner.types);
-      added.body = this.block();
+      added.body = this.functionBody(params);
       if (owner !== null) this.scopes.pop();
     } else if (fn.body === null) {
       this.expect(';');
@@ -673,6 +681,13 @@ export class Parser {
 
   /* ------------------------------- Deyimler ------------------------------- */
 
+  private functionBody(params: readonly Parameter[]): Stmt {
+    this.openParameters(params);
+    const body = this.block();
+    this.scopes.pop();
+    return body;
+  }
+
   private block(): Stmt {
     const at = this.peek();
     this.expect('{');
@@ -820,6 +835,7 @@ export class Parser {
           const variable: VariableDecl = { name: declared.name, type: declared.type, init: null, args: null, at: declared.at, owner: null, isStatic: false, isConst: false, isExtern: false };
           const range = this.initializer();
           this.expect(')');
+          this.hideType(declared.name);
           const body = this.statement();
           this.scopes.pop();
           return { kind: 'each', variable, range, body, at };
@@ -1106,7 +1122,7 @@ export class Parser {
     const fn: FunctionDecl = {
       name: `lambda#${this.lambdas++}`, owner: null, ret, params, variadic: false, body: null, inits: [], at, index: -1, isStatic: false, isVirtual: false, role: 'plain',
     };
-    fn.body = this.block();
+    fn.body = this.functionBody(params);
     return { kind: 'lambda', fn, at };
   }
 }
