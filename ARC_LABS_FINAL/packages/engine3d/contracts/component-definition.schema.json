@@ -384,7 +384,9 @@
               "emissive",
               "translate",
               "rotate",
-              "visibility"
+              "visibility",
+              "display",
+              "color"
             ]
           },
           "node": {
@@ -412,6 +414,13 @@
           },
           "threshold": {
             "type": "number"
+          },
+          "surface": {
+            "description": "kind display: a glass that shows the picture (default), or lamps that keep their material and take their light from it.",
+            "enum": [
+              "screen",
+              "lamps"
+            ]
           }
         },
         "additionalProperties": false,

@@ -52,7 +52,8 @@ function paintLamps(ctx: Painter, width: number, height: number, picture: Extrac
 
 const DIGIT_WIDTH = 66;
 const DIGIT_HEIGHT = 108;
-const LED_RED: Rgb = [255, 62, 48];
+/** Light of a red LED at full brightness. */
+export const LED_RED: Rgb = [255, 62, 48];
 const LED_OFF: Rgb = [40, 20, 20];
 
 /** The two ends of every segment in a digit 40 wide and 80 high. */

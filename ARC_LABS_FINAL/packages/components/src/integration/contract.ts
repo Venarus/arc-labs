@@ -428,6 +428,8 @@ interface EngineVisualBinding {
   axis?: ContractVec3;
   distance?: number;
   pivot?: ContractVec3;
+  /** kind 'display': a glass that shows the picture, or lamps that take their light from it. */
+  surface?: 'screen' | 'lamps';
 }
 
 /**
@@ -586,7 +588,7 @@ function visualBindings(definition: ComponentDefinition): EngineVisualBinding[] 
   // The screen of an instrument or a display module: the application draws what the simulation
   // reports onto this node. Without a picture the model keeps its own dark screen.
   const display = displayOf(definition);
-  if (display) bindings.push({ id: 'display', kind: 'display', node: display.node, channel: 'display' });
+  if (display) bindings.push({ id: 'display', kind: 'display', node: display.node, channel: 'display', ...(display.surface === 'lamps' ? { surface: 'lamps' } : {}) });
   // A material that takes the colour of a parameter - the insulation of a jumper wire, the lens of
   // an LED - is painted with the colour the user chose for the part.
   definition.dynamicMaterials.forEach((dynamic, index) => {
@@ -602,7 +604,10 @@ function visualBindings(definition: ComponentDefinition): EngineVisualBinding[] 
 export interface LibraryDisplay {
   /** Node of the model that carries the picture, with UV 0..1 across the visible window. */
   node: string;
-  /** "multimeter", "oscilloscope", "function-generator", "instrument-readout", "character-lcd", "graphic-oled". */
+  /**
+   * "multimeter", "oscilloscope", "function-generator", "instrument-readout", "character-lcd",
+   * "graphic-oled", or "picture": whatever the simulation reports for the part, laid out as `digits` says.
+   */
   type: string;
   /** Size of the visible window in millimetres (width, height). */
   sizeMm: [number, number];
@@ -610,6 +615,19 @@ export interface LibraryDisplay {
   rows?: number;
   pixels?: [number, number];
   divisions?: [number, number];
+  /** `lamps`: the picture is the light of separate lamps (segments, LEDs) of the model. A glass otherwise. */
+  surface?: 'lamps';
+  /** Where the seven-segment digits stand on the visible window, in millimetres. */
+  digits?: LibraryDigits;
+}
+
+export interface LibraryDigits {
+  /** Left edge of every digit. */
+  left: readonly number[];
+  /** Width and height of a digit without its decimal point. */
+  size: readonly [number, number];
+  /** Middle of the colon, when the display has one. */
+  colon?: number;
 }
 
 const isPair = (value: unknown): value is [number, number] =>
@@ -618,7 +636,7 @@ const isPair = (value: unknown): value is [number, number] =>
 function displayOf(definition: ComponentDefinition): LibraryDisplay | null {
   const raw = definition.extensions.display;
   if (!raw || typeof raw !== 'object') return null;
-  const { node, type, visibleWindowMm, activeAreaMm, columns, rows, pixels, divisions } = raw as Record<string, unknown>;
+  const { node, type, visibleWindowMm, activeAreaMm, columns, rows, pixels, divisions, surface, digits } = raw as Record<string, unknown>;
   if (typeof node !== 'string' || typeof type !== 'string') return null;
   const size = isPair(visibleWindowMm) ? visibleWindowMm : isPair(activeAreaMm) ? activeAreaMm : null;
   if (!size) return null;
@@ -629,6 +647,9 @@ function displayOf(definition: ComponentDefinition): LibraryDisplay | null {
   }
   if (isPair(pixels)) display.pixels = [pixels[0], pixels[1]];
   if (isPair(divisions)) display.divisions = [divisions[0], divisions[1]];
+  if (surface === 'lamps') display.surface = 'lamps';
+  // Measured by this package (expansions/devices/faces.ts), not read from the metadata of a part.
+  if (digits && typeof digits === 'object') display.digits = digits as LibraryDigits;
   return display;
 }
 

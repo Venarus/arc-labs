@@ -322,7 +322,7 @@ export class SceneController {
     const display = this.displays.get(component.id);
     if (display) {
       for (const node of definition?.displayNodes ?? []) {
-        visual.setDisplay(node, display.texture);
+        visual.setDisplay(node, display.texture, definition?.lampNodes.has(node));
       }
     }
     // A definition without a model stays a box; there is nothing to load for it.
@@ -551,7 +551,7 @@ export class SceneController {
       this.displays.set(componentId, { source, texture });
       const visual = this.visuals.get(componentId);
       for (const node of definition.displayNodes) {
-        visual?.setDisplay(node, texture);
+        visual?.setDisplay(node, texture, definition.lampNodes.has(node));
       }
     }
     return true;

@@ -10,6 +10,7 @@ import { assetUnitToMillimeters } from '../shared/units';
 import { MaterialLibrary, texturesOf } from './MaterialLibrary';
 import { refineLibraryMaterial } from './materialRefinement';
 import { describeUnsafePath, relativeDirectory, resolveAssetUrl } from './pathSafety';
+import { pictureFrame, projectPicture } from './pictureProjection';
 import { refineLibraryGeometry } from './shadingRefinement';
 
 /**
@@ -749,6 +750,16 @@ export class AssetManager {
     for (const node of dynamicNodes.values()) {
       for (const part of node.parts) {
         node.bounds.union(partBox.copy(part.geometry.boundingBox as Box3).applyMatrix4(part.matrix));
+      }
+    }
+    for (const nodeName of definition.displayNodes) {
+      const node = dynamicNodes.get(nodeName);
+      if (!node || node.parts.every((part) => part.geometry.getAttribute('uv'))) {
+        continue;
+      }
+      const frame = pictureFrame(node.bounds, bounds);
+      for (const part of node.parts) {
+        projectPicture(part.geometry, part.matrix, node.bounds, frame);
       }
     }
     const assetSize = bounds.getSize(new Vector3());

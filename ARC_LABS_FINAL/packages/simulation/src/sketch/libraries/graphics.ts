@@ -802,11 +802,12 @@ const SSD1306: SketchLibrary = {
 #define SSD1306_BLACK 0
 #define SSD1306_WHITE 1
 #define SSD1306_INVERSE 2
-#ifndef BLACK
+#undef BLACK
+#undef WHITE
+#undef INVERSE
 #define BLACK SSD1306_BLACK
 #define WHITE SSD1306_WHITE
 #define INVERSE SSD1306_INVERSE
-#endif
 #define SSD1306_EXTERNALVCC 0x01
 #define SSD1306_SWITCHCAPVCC 0x02
 #define SSD1306_SETCONTRAST 0x81
@@ -889,11 +890,12 @@ const SH110X: SketchLibrary = {
 #define SH110X_BLACK 0
 #define SH110X_WHITE 1
 #define SH110X_INVERSE 2
-#ifndef BLACK
+#undef BLACK
+#undef WHITE
+#undef INVERSE
 #define BLACK SH110X_BLACK
 #define WHITE SH110X_WHITE
 #define INVERSE SH110X_INVERSE
-#endif
 #ifndef SH1106_SWITCHCAPVCC
 #define SH1106_SWITCHCAPVCC 0x02
 #endif
@@ -969,10 +971,10 @@ const PCD8544: SketchLibrary = {
   source: `
 #include <notreda_display_port.h>
 
-#ifndef BLACK
+#undef BLACK
+#undef WHITE
 #define BLACK 1
 #define WHITE 0
-#endif
 #define LCDWIDTH 84
 #define LCDHEIGHT 48
 

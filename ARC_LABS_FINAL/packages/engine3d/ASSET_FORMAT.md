@@ -106,6 +106,16 @@ kept apart from the static parts, so they can be changed per instance.
 | `translate` | The node moves along `axis` by `distance` millimetres times the channel | `axis`, `distance` |
 | `rotate` | The node turns about `axis` through `pivot` by the channel in degrees | `axis`, `pivot` |
 | `visibility` | The node is shown when the channel is at or above `threshold` (default 0.5) | `threshold` |
+| `color` | The node takes the colour the user chose for the part (a parameter of the definition) | – |
+| `display` | The node shows a canvas supplied by the host (`setComponentDisplay`) | `surface` |
+
+`node` may also address a material: `material:led_clear` stands for every mesh with that material.
+
+A `display` with `surface: "screen"` (the default) shows the picture unlit in place of the material. With
+`surface: "lamps"` the material stays and takes its light from the picture: the segments of a digit or the
+lenses of an LED ring shine one by one. The picture is placed by the texture coordinates of the node (UV
+0..1, v = 0 at the top); a node without texture coordinates gets them from its bounds, seen from the side it
+faces.
 
 Channels: `brightness`, `angleDeg`, `closed`, `energized`, or a name looked up in
 `ComponentVisualState.channels`. A binding whose node is missing in the asset is an error

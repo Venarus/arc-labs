@@ -1,6 +1,6 @@
 /**
  * The screens of the components in the 3D view: the reading of a multimeter, the traces of an
- * oscilloscope, the characters of an LCD, the pixels of an OLED.
+ * oscilloscope, the characters of an LCD, the pixels of an OLED, the lamps of an LED ring.
  *
  * For every component whose model has a screen the manager keeps one small canvas, draws on it
  * what the simulation reported for the component, and hands it to the 3D view. A canvas is
@@ -9,8 +9,10 @@
 import { readLibraryExtension, type LibraryDisplay } from '@notreda/components';
 import type { ComponentDefinition, ComponentInstance, ParameterValue, Project, SimulationResult } from '@notreda/shared';
 import type { ComponentVisualState } from '@notreda/simulation';
+import type { Painter } from '../../integration/simulation/displayPainter';
 import { displayContent, displayResolution, SUPPORTED_DISPLAY_TYPES, type Quantities } from '../../integration/simulation/displays';
-import { paintDisplay, type Painter } from '../../integration/simulation/displayPainter';
+import { faceSize, paintFace } from '../../integration/simulation/screens/face';
+import { pictureKey, pictureOf, type Picture } from '../../integration/simulation/screens/pictures';
 
 /** The part of the 3D view the manager uses. */
 export interface DisplayTarget {
@@ -34,6 +36,7 @@ interface Entry {
 
 interface Screen {
   component: ComponentInstance;
+  definition: ComponentDefinition;
   display: LibraryDisplay;
   defaults: Record<string, ParameterValue>;
 }
@@ -87,10 +90,10 @@ export class ComponentDisplays {
       for (const state of result.componentStates ?? []) states.set(state.componentId, state.quantities);
     }
     for (const screen of this.screens) {
-      const { component } = screen;
-      const content = displayContent(screen.display, { ...screen.defaults, ...component.parameters }, states.get(component.id) ?? null, result ? visuals[component.id] : undefined);
+      const { component, display } = screen;
+      const picture = shownBy(screen, states.get(component.id) ?? null, result ? visuals[component.id] : undefined);
       const entry = this.entries.get(component.id);
-      if (!content) {
+      if (!picture) {
         // A dark screen: the model shows its own glass.
         if (entry?.shown) {
           this.target.setComponentDisplay?.(component.id, null);
@@ -99,13 +102,13 @@ export class ComponentDisplays {
         }
         continue;
       }
-      const signature = JSON.stringify(content);
+      const signature = pictureKey(picture);
       if (entry?.shown && entry.signature === signature) continue;
-      const current = entry ?? this.createEntry(component.id, screen.display);
+      const current = this.entryFor(component.id, faceSize(picture, display));
       if (!current) continue;
       const context = current.canvas.getContext('2d');
       if (!context) continue;
-      paintDisplay(context, current.canvas.width, current.canvas.height, content);
+      paintFace(context, current.canvas.width, current.canvas.height, picture, display);
       this.paints += 1;
       current.signature = signature;
       if (!current.shown) {
@@ -136,13 +139,16 @@ export class ComponentDisplays {
       if (!definition || !display || !SUPPORTED_DISPLAY_TYPES.includes(display.type)) continue;
       const defaults: Record<string, ParameterValue> = {};
       for (const parameter of definition.parameters) defaults[parameter.id] = parameter.default;
-      screens.push({ component, display, defaults });
+      screens.push({ component, definition, display, defaults });
     }
     return screens;
   }
 
-  private createEntry(componentId: string, display: LibraryDisplay): Entry | null {
-    const { width, height } = displayResolution(display);
+  /** The canvas of a component in the size its picture needs. */
+  private entryFor(componentId: string, { width, height }: { width: number; height: number }): Entry | null {
+    const known = this.entries.get(componentId);
+    if (known?.canvas.width === width && known.canvas.height === height) return known;
+    this.release(componentId);
     let canvas: DisplayCanvas;
     try {
       canvas = this.createCanvas(width, height);
@@ -163,6 +169,13 @@ export class ComponentDisplays {
     entry.canvas.width = 0;
     entry.canvas.height = 0;
   }
+}
+
+/** What the screen of a component shows now; null while it is dark. */
+function shownBy({ component, definition, display, defaults }: Screen, quantities: Quantities | null, visual: ComponentVisualState | undefined): Picture | null {
+  if (display.type === 'picture') return pictureOf(definition, component.parameters, visual, quantities);
+  const content = displayContent(display, { ...defaults, ...component.parameters }, quantities, visual);
+  return content && { kind: 'content', content, ...displayResolution(display) };
 }
 
 function defaultCanvas(width: number, height: number): DisplayCanvas {

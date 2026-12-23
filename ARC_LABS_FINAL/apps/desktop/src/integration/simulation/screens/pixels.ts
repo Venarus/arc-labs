@@ -24,17 +24,23 @@ function bytesOf(base64: string): Uint8Array {
   return bytes;
 }
 
+/**
+ * The colour of a pixel that is not lit. Glass that reflects light can be read without its backlight;
+ * a display that glows is black.
+ */
+export function paperOf({ background, brightness = 1 }: ScreenImage): Rgb {
+  return background ? mix([0, 0, 0], colorOf(background), 0.45 + 0.55 * brightness) : [0, 0, 0];
+}
+
 /** The colour of every pixel, row by row, as the screen shows it. */
 export function decodePixels(image: ScreenImage): Rgb[] {
   const { width, height, format } = image;
   const bytes = bytesOf(image.data);
   const count = width * height;
   const brightness = image.brightness ?? 1;
-  const back = colorOf(image.background ?? '#000000');
-  // Glass that reflects light can be read without its backlight; a display that glows cannot.
-  const paper: Rgb = image.background ? mix([0, 0, 0], back, 0.45 + 0.55 * brightness) : back;
+  const paper = paperOf(image);
   const lit = colorOf(image.color ?? '#ffffff');
-  const ink: Rgb = image.background ? lit : mix(back, lit, seen(brightness));
+  const ink: Rgb = image.background ? lit : mix(paper, lit, seen(brightness));
   const pixels = new Array<Rgb>(count);
   if (format === 'mono') {
     const stride = Math.ceil(width / 8);
@@ -68,8 +74,8 @@ export function decodePixels(image: ScreenImage): Rgb[] {
 /** Side of one pixel of a graphic display on the canvas, chosen so that every size stays sharp. */
 export const pixelSide = ({ width, height }: ScreenImage): number => Math.max(1, Math.min(6, Math.floor(480 / Math.max(width, height * 1.4))));
 
-/** Paints the pixels of a display over the whole canvas; equal neighbours are drawn in one stroke. */
-export function paintPixels(ctx: Painter, width: number, height: number, image: ScreenImage): void {
+/** Paints the pixels of a display over an area of the canvas; equal neighbours are drawn in one stroke. */
+export function paintPixels(ctx: Painter, width: number, height: number, image: ScreenImage, left = 0, top = 0): void {
   const pixels = decodePixels(image);
   const stepX = width / image.width;
   const stepY = height / image.height;
@@ -80,14 +86,14 @@ export function paintPixels(ctx: Painter, width: number, height: number, image: 
       const next = column < image.width ? pixels[row * image.width + column]! : null;
       if (next && next[0] === color[0] && next[1] === color[1] && next[2] === color[2]) continue;
       ctx.fillStyle = css(color);
-      ctx.fillRect(start * stepX, row * stepY, (column - start) * stepX, stepY);
+      ctx.fillRect(left + start * stepX, top + row * stepY, (column - start) * stepX, stepY);
       start = column;
     }
   }
   // The dark lines between the pixels of a coarse display.
   if (image.format === 'mono' && stepX >= 3) {
     ctx.fillStyle = 'rgba(0, 0, 0, 0.28)';
-    for (let column = 0; column < image.width; column += 1) ctx.fillRect(column * stepX, 0, 1, height);
-    for (let row = 0; row < image.height; row += 1) ctx.fillRect(0, row * stepY, width, 1);
+    for (let column = 0; column < image.width; column += 1) ctx.fillRect(left + column * stepX, top, 1, height);
+    for (let row = 0; row < image.height; row += 1) ctx.fillRect(left, top + row * stepY, width, 1);
   }
 }

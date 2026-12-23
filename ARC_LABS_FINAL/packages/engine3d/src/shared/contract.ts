@@ -197,7 +197,15 @@ export interface VisualBinding {
   pivot?: Vec3;
   /** visibility: node is visible when the channel value is >= threshold (default 0.5). */
   threshold?: number;
+  /**
+   * display: what shines. A `screen` (the default) shows the picture in place of its own material;
+   * `lamps` - the segments of a digit, the lenses of an LED ring - keep their material and take
+   * their light from the picture, so that a dark lamp still looks like the lamp of the model.
+   */
+  surface?: DisplaySurface;
 }
+
+export type DisplaySurface = 'screen' | 'lamps';
 
 /**
  * How a part of the model that the user operates with the pointer changes a property:

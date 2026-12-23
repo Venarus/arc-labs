@@ -118,6 +118,27 @@ void loop() {}`,
     expect(problems(run)).toEqual([]);
     expect(area(screenOf(run), 0, 0, 5, 7)).toEqual(LETTER_A);
   });
+
+  it('OLED kitaplığıyla birlikte: BLACK son eklenen başlığınkidir, LCD yazısı yine koyudur', () => {
+    const run = bench({
+      V1: dc('vcc', 3.3),
+      V5: dc('v5', 5),
+      U1: uno(
+        `#include <SPI.h>
+#include <Wire.h>
+#include <Adafruit_GFX.h>
+#include <Adafruit_SSD1306.h>
+#include <Adafruit_PCD8544.h>
+Adafruit_PCD8544 display = Adafruit_PCD8544(9, 10, 8);
+void setup() { display.begin(); display.setContrast(60); display.clearDisplay(); display.setTextColor(BLACK); display.setCursor(0, 0); display.print("A"); display.display(); }
+void loop() {}`,
+        SPI,
+      ),
+      U2: ['lcd-pcd8544', { gnd: '0', vcc: 'vcc', clk: 'sck', din: 'mosi', dc: 'dc', ce: 'cs', rst: 'res' }],
+    }).tran(0.12);
+    expect(problems(run)).toEqual([]);
+    expect(area(screenOf(run), 0, 0, 5, 7)).toEqual(LETTER_A);
+  });
 });
 
 describe('Renkli ekran kitaplıkları', () => {

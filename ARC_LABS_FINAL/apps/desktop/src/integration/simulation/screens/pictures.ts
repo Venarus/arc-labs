@@ -79,7 +79,7 @@ const LCD_SIZES: Readonly<Record<number, readonly [columns: number, rows: number
   80: [20, 4],
 };
 
-/** A character LCD that has no screen node in its 3D model: its size follows from what it shows. */
+/** A character LCD whose metadata does not state its cells: they follow from what it shows. */
 function lcdPicture(quantities: Quantities): Picture | null {
   if (typeof quantities.displayCodes !== 'string') return null;
   const size = LCD_SIZES[quantities.displayCodes.length / 2];
@@ -96,7 +96,7 @@ export function pictureOf(definition: ComponentDefinition, parameters: Readonly<
   if (visual?.segments) return segmentPicture(visual.segments);
   if (!quantities) return null;
   const display = readLibraryExtension(definition)?.display;
-  if (!display) return lcdPicture(quantities);
+  if (!display || display.type === 'picture') return lcdPicture(quantities);
   const defaults = Object.fromEntries(definition.parameters.map((parameter) => [parameter.id, parameter.default]));
   const content = displayContent(display, { ...defaults, ...parameters }, quantities);
   return content && { kind: 'content', content, ...displayResolution(display) };

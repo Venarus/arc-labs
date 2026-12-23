@@ -54,6 +54,39 @@ export interface NodeHit {
   distance: number;
 }
 
+/** Share of its own colour a lamp shows while it is dark: LED plastic looks dull next to one that shines. */
+const DARK_LAMP = 0.3;
+/** Where a lamp shines, its light is what is seen of it and not the plastic under it: the colour stays pure. */
+const OUTSHINE = `#include <emissivemap_fragment>
+	diffuseColor.rgb *= 1.0 - smoothstep( 0.0, 0.2, max( totalEmissiveRadiance.r, max( totalEmissiveRadiance.g, totalEmissiveRadiance.b ) ) );`;
+
+function screenMaterial(picture: Texture): Material {
+  const material = new MeshBasicMaterial({ map: picture, toneMapped: false });
+  material.name = 'notreda-display';
+  return material;
+}
+
+/** The material of a lamp, lit by the picture; null for a material that cannot shine. */
+function lampMaterial(own: Material, picture: Texture): Material | null {
+  if (!(own as MeshStandardMaterial).isMeshStandardMaterial) return null;
+  const material = own.clone() as MeshStandardMaterial;
+  material.name = 'notreda-lamps';
+  material.color.multiplyScalar(DARK_LAMP);
+  material.emissive.setScalar(1);
+  material.emissiveMap = picture;
+  material.emissiveIntensity = 1;
+  // Tone mapping turns bright colours pale; the colour of a lamp is the one the picture gives it.
+  material.toneMapped = false;
+  material.onBeforeCompile = (shader) => {
+    shader.fragmentShader = shader.fragmentShader.replace('#include <emissivemap_fragment>', OUTSHINE);
+  };
+  material.customProgramCacheKey = () => 'notreda-lamps';
+  // A clear lens lets the light through to the eye, not the board behind it.
+  material.transparent = false;
+  material.opacity = 1;
+  return material;
+}
+
 const WHITE = new Color(1, 1, 1);
 const ZERO_SCALE = new Matrix4().makeScale(0, 0, 0);
 const scratchMatrix = new Matrix4();
@@ -449,10 +482,11 @@ export class ComponentVisual {
   /**
    * Draws a picture on a node of the model (the screen of an instrument) or, with null, returns
    * the node to its own material. The picture is shown as it is: unlit and without tone mapping,
-   * the way a lit screen looks. The texture belongs to the caller.
+   * the way a lit screen looks. With `lamps` it is the light of the node instead: the lamps keep
+   * their material and shine in the colours of the picture. The texture belongs to the caller.
    * @returns false when the model has no such node.
    */
-  setDisplay(nodeName: string, texture: Texture | null): boolean {
+  setDisplay(nodeName: string, texture: Texture | null, lamps = false): boolean {
     const state = this.dynamic.get(nodeName);
     if (this.disposed || !state) {
       return false;
@@ -463,11 +497,10 @@ export class ComponentVisual {
     this.demote(state);
     state.display = texture;
     if (texture) {
-      const material = new MeshBasicMaterial({ map: texture, toneMapped: false });
-      material.name = 'notreda-display';
-      state.materials.push(material);
       const slots: PartSlot[] = [];
       for (const slot of state.slots) {
+        const material = (lamps && lampMaterial(slot.part.material, texture)) || screenMaterial(texture);
+        state.materials.push(material);
         this.destroySlot(slot);
         slots.push(this.createSlot(slot.part, material, true));
       }

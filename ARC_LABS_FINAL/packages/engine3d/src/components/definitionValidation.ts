@@ -326,6 +326,9 @@ export function validateComponentDefinition(input: unknown): ValidationIssue[] {
         if (binding.kind === 'translate' && !(typeof binding.distance === 'number' && Number.isFinite(binding.distance))) {
           fail(`visual-binding-distance:${binding.id}`, `${path}/distance`);
         }
+        if (binding.surface !== undefined && binding.surface !== 'screen' && binding.surface !== 'lamps') {
+          fail(`visual-binding-surface:${binding.id}`, `${path}/surface`);
+        }
       });
     }
   }

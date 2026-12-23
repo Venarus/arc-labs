@@ -110,6 +110,8 @@ export interface ResolvedDefinition {
   readonly controlsByNode: ReadonlyMap<string, readonly PartControl[]>;
   /** Nodes that show a picture supplied by the host (the screen of an instrument). */
   readonly displayNodes: readonly string[];
+  /** Those of them whose picture is the light of separate lamps (see `VisualBinding.surface`). */
+  readonly lampNodes: ReadonlySet<string>;
 }
 
 const DEFAULT_DIRECTION = new Vector3(0, -1, 0);
@@ -200,7 +202,7 @@ export function resolveDefinition(definition: ComponentDefinition): ResolvedDefi
       controlsByNode.set(control.node, [control]);
     }
   }
-  const displayNodes = (definition.visualBindings ?? []).filter((binding) => binding.kind === 'display').map((binding) => binding.node);
+  const displays = (definition.visualBindings ?? []).filter((binding) => binding.kind === 'display');
 
   return {
     definition,
@@ -218,7 +220,8 @@ export function resolveDefinition(definition: ComponentDefinition): ResolvedDefi
     bindingNodes: new Set((definition.visualBindings ?? []).map((binding) => binding.node)),
     controls,
     controlsByNode,
-    displayNodes: Array.from(new Set(displayNodes)),
+    displayNodes: Array.from(new Set(displays.map((binding) => binding.node))),
+    lampNodes: new Set(displays.filter((binding) => binding.surface === 'lamps').map((binding) => binding.node)),
   };
 }
 

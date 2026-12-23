@@ -9,6 +9,8 @@ import { POWER_DEVICES } from './power.js';
 import { SENSOR_DEVICES } from './sensors.js';
 import type { DeviceRow } from './types.js';
 
+export { displayFace } from './faces.js';
+export type { DigitLayout, DisplayFace } from './faces.js';
 export { DEVICE_INPUTS } from './inputs.js';
 export { pinKey } from './types.js';
 export type { DeviceInput, DeviceRow } from './types.js';

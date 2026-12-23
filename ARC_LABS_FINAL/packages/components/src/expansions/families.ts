@@ -22,7 +22,7 @@
  */
 import type { LocalizedNote, SimulationBinding, SimulationModelBinding, ValueTransform } from '../bindings/types.js';
 import type { ComponentDefinition, ElectricalParameter, ParameterValue } from '../shared/types.js';
-import { DEVICE_INPUTS, DEVICE_TABLES, pinKey, type DeviceRow } from './devices/index.js';
+import { DEVICE_INPUTS, DEVICE_TABLES, displayFace, pinKey, type DeviceRow, type DisplayFace } from './devices/index.js';
 
 /** What this module needs to know about a model of the simulation engine. */
 export interface FamilyModelInfo {
@@ -60,6 +60,8 @@ export interface FamilyDerivation {
    * pins of a module) where the package does not say so. Library pin IDs.
    */
   joinedPins: string[][];
+  /** What the 3D model shows of the picture the simulation reports; null for a part that shows none. */
+  face: DisplayFace | null;
 }
 
 /** A thing the rules got wrong about a part: a programming error, reported by the library tests. */
@@ -1372,7 +1374,7 @@ export function deriveExpansionSimulation(definition: ComponentDefinition, model
   for (const rule of rules) {
     const draft = rule(part);
     if (draft === null) continue;
-    if (draft === 'connectivity') return { family: 'connector', simulation: { kind: 'connectivity' }, partData: 'package', addedParameters: [], promotedParameters: [], lightEmitters: [], joinedPins: [] };
+    if (draft === 'connectivity') return { family: 'connector', simulation: { kind: 'connectivity' }, partData: 'package', addedParameters: [], promotedParameters: [], lightEmitters: [], joinedPins: [], face: null };
     const model = models(draft.modelId);
     if (!model) throw new FamilyRuleError(`${definition.id}: the simulation model "${draft.modelId}" does not exist`);
     validate(part, draft, model);
@@ -1389,14 +1391,17 @@ export function deriveExpansionSimulation(definition: ComponentDefinition, model
       ...(draft.ratings ? { ratings: draft.ratings } : {}),
       note: draft.datasheet ? datasheetNote(draft.datasheet.source, draft.datasheet.pinoutVerified, draft.detail) : note(draft.detail),
     };
+    const face = displayFace(part.slug) ?? null;
     return {
       family: draft.family,
       simulation,
       partData: draft.datasheet ? 'datasheet' : 'package',
       addedParameters: draft.add ?? [],
       promotedParameters: draft.promote ?? [],
-      lightEmitters: draft.light ? lightEmitters(part) : [],
+      // The lamps of a display shine one by one, with its picture, and not all together.
+      lightEmitters: draft.light && !face ? lightEmitters(part) : [],
       joinedPins: draft.joinedPins ?? [],
+      face,
     };
   }
   return null;
@@ -1417,13 +1422,13 @@ function mergeConnections(groups: readonly (readonly string[])[]): string[][] {
 /**
  * The definition as the family sees it: the parameters the family adds are appended, the values it
  * lets the user choose become configurable, the material that gives the light of the part is
- * declared as a light emitter, and pins that are one node inside the part are declared connected.
- * The definition given is not changed.
+ * declared as a light emitter, the face of a display is declared as its screen, and pins that are one
+ * node inside the part are declared connected. The definition given is not changed.
  */
 export function withFamilyParameters(definition: ComponentDefinition, derivation: FamilyDerivation): ComponentDefinition {
   const declared = new Set(definition.dynamicMaterials.map((dynamic) => dynamic.material));
   const emitters = derivation.lightEmitters.filter((emitter) => !declared.has(emitter.material));
-  if (derivation.addedParameters.length === 0 && derivation.promotedParameters.length === 0 && emitters.length === 0 && derivation.joinedPins.length === 0) return definition;
+  if (derivation.addedParameters.length === 0 && derivation.promotedParameters.length === 0 && emitters.length === 0 && derivation.joinedPins.length === 0 && !derivation.face) return definition;
   const promoted = new Set(derivation.promotedParameters);
   const parameters = definition.electrical.parameters.map((parameter) =>
     promoted.has(parameter.id) ? { ...parameter, kind: 'configurable' as const, editable: true } : parameter,
@@ -1433,5 +1438,11 @@ export function withFamilyParameters(definition: ComponentDefinition, derivation
     electrical: { ...definition.electrical, parameters: [...parameters, ...derivation.addedParameters.map((parameter) => ({ ...parameter }))] },
     dynamicMaterials: [...definition.dynamicMaterials, ...emitters.map((emitter) => ({ material: emitter.material, role: 'light-emitter', parameter: null, colour: emitter.colour }))],
     ...(derivation.joinedPins.length > 0 ? { internalConnections: mergeConnections([...definition.internalConnections, ...derivation.joinedPins]) } : {}),
+    ...(derivation.face ? { extensions: { ...definition.extensions, display: libraryDisplay(derivation.face) } } : {}),
   };
+}
+
+/** The face in the form the library metadata states a screen (`extensions.display`). */
+function libraryDisplay({ material, surface, sizeMm, digits }: DisplayFace): Record<string, unknown> {
+  return { node: `material:${material}`, type: 'picture', visibleWindowMm: [...sizeMm], surface, ...(digits ? { digits } : {}) };
 }

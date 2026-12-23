@@ -359,8 +359,11 @@ function characterLcd(display: LibraryDisplay, quantities: Quantities | null): C
   };
 }
 
-/** Screen types this module draws. A model with another type keeps its own dark screen. */
-export const SUPPORTED_DISPLAY_TYPES: readonly string[] = ['multimeter', 'oscilloscope', 'function-generator', 'instrument-readout', 'character-lcd', 'graphic-oled'];
+/**
+ * Screen types the application draws. A model with another type keeps its own dark screen. A "picture"
+ * shows whatever the simulation reports for the part: see screens/pictures.ts and screens/face.ts.
+ */
+export const SUPPORTED_DISPLAY_TYPES: readonly string[] = ['multimeter', 'oscilloscope', 'function-generator', 'instrument-readout', 'character-lcd', 'graphic-oled', 'picture'];
 
 /**
  * The content of the screen of a component, or null when the screen is dark: the instrument is
