@@ -27,7 +27,6 @@ const PLACEHOLDERS: Placeholder[] = [
   // 'l298n' / 'l293d' yer tutucusu kaldırıldı: gerçek modeller src/models/library/drivers.ts içindedir
   // ('l293d' ve takma adları 'l298n', 'l298hn', 'l298p' olan 'l298'). Genel 'motor-driver' takma adı
   // belirli bir parçayı göstermediği için artık kullanılmaz.
-  { modelId: 'rtc-ds3231', aliases: ['ds1307'], tr: 'Gerçek zaman saati', en: 'Real-time clock', category: 'digital-ic', reason: 'I²C protokol modeli uygulanmadı.' },
 ];
 
 export const PLACEHOLDER_MODELS: ComponentSimulationModel[] = PLACEHOLDERS.map((entry) => {

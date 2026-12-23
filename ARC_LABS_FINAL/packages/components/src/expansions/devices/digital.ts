@@ -30,10 +30,13 @@ const PORT_EXPANDERS = [
   'mcp23s17',
 ] as const;
 
-/** Sayısal entegreler: bellekler, port genişleticiler, PWM üreteçleri. */
+const CLOCKS = ['ds1302', 'ds1307', 'ds3231', 'pcf8563'] as const;
+
+/** Sayısal entegreler: bellekler, port genişleticiler, saatler, PWM üreteçleri. */
 export const DIGITAL_DEVICES: readonly DeviceRow[] = [
   ...MEMORIES.map(([match, model]): DeviceRow => ({ match, family: 'memory', model })),
   ...PORT_EXPANDERS.map((model): DeviceRow => ({ match: new RegExp(`^${model}$`), family: 'port-expander', model })),
+  ...CLOCKS.map((model): DeviceRow => ({ match: new RegExp(`^${model}$`), family: 'real-time-clock', model, inputs: { clockSet: false } })),
   { match: /^pca9685$/, family: 'pwm-driver', model: 'pca9685' },
   { match: /^pca9685-servo-driver-board$/, family: 'pwm-driver', model: 'pca9685-module' },
 ];

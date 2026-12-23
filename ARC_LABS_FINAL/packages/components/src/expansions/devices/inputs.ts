@@ -102,5 +102,10 @@ export const DEVICE_INPUTS: Readonly<Record<string, DeviceInput>> = {
   },
 
   /* ---- values of a series part */
-  wiperStart: { name: { tr: 'Başlangıç konumu', en: 'Start position' }, ...PERCENT, min: 0, max: 100 },
+  wiperStart: { name: { tr: 'Başlangıç konumu', en: 'Start position' }, ...PERCENT, min: 0, max: 100, startValue: true },
+  clockSet: {
+    name: { tr: 'Saat önceden ayarlı', en: 'Clock already set' },
+    note: 'Kapalıyken parça kutudan çıktığı gibidir: saati kod ayarlar. Açıkken takvim 2026-01-01 12:00:00 anından yürür.',
+    startValue: true,
+  },
 };

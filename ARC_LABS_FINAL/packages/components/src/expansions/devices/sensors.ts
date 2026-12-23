@@ -89,6 +89,11 @@ export const SENSOR_DEVICES: readonly DeviceRow[] = [
   { match: /^load-cell-5-kg$/, family: 'force-sensor', model: 'load-cell', fixed: { capacity: 5 }, map: { resistance: 'resistance' }, inputs: { load: 0 } },
   onBus(/^max30102-module$/, 'pulse-sensor', 'max30102', { inputs: { fingerPresent: true, heartRate: 72, bloodOxygen: 98 } }),
 
+  /* ---- clocks */
+  { match: /^ds1302-rtc-module$/, family: 'real-time-clock', model: 'ds1302-module', inputs: { clockSet: false } },
+  { match: /^ds1307-rtc-module$/, family: 'real-time-clock', model: 'ds1307-module', inputs: { clockSet: false } },
+  { match: /^ds3231-rtc-module$/, family: 'real-time-clock', model: 'ds3231-module', inputs: { clockSet: false, temperature: 25 } },
+
   /* ---- communication */
   { match: /^hc-05$/, family: 'radio-module', model: 'hc-05', inputs: { linked: true } },
   { match: /^hc-06$/, family: 'radio-module', model: 'hc-06', inputs: { linked: true } },

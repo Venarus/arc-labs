@@ -30,6 +30,8 @@ export interface DeviceInput {
   model?: string;
   /** Environment input of the simulation that receives the value instead of a model parameter. */
   environment?: string;
+  /** Read once when the circuit starts: changing it during a live run starts the run again. */
+  startValue?: true;
 }
 
 export interface DeviceRow {

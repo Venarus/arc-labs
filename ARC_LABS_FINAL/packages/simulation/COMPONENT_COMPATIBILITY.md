@@ -16,11 +16,11 @@ kayıtlardır; elle yazılmış iddia içermez.
 
 ## Özet
 
-- Kayıtlı model: **449**
+- Kayıtlı model: **455**
 - Tam uygulanmış ve doğrulanmış: **23**
-- Basitleştirilmiş ve doğrulanmış: **424**
+- Basitleştirilmiş ve doğrulanmış: **431**
 - Deneysel: **0**
-- Uygulanmadı (yalnızca kayıt arayüzü): **2**
+- Uygulanmadı (yalnızca kayıt arayüzü): **1**
 
 PC 3 bileşen kütüphanesindeki 100 bileşen türünün TAMAMI simülasyona hazır DEĞİLDİR. Bir bileşen tanımı, `simulation.modelId`
 alanıyla (veya tanım kimliği / takma adıyla) aşağıdaki modellerden birine eşlenirse simüle edilir; aksi halde açıkça bildirilir.
@@ -536,6 +536,13 @@ Simülasyon, fiziksel bir devrenin güvenliğini garanti etmez.
 | `eprom-27c64` | EPROM (27C64, 8 KB) | mixed | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | ✓ | `tests/models/memories.test.ts` |
 | `eprom-27c256` | EPROM (27C256, 32 KB) | mixed | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | ✓ | `tests/models/memories.test.ts` |
 | `eprom-27c512` | EPROM (27C512, 64 KB) | mixed | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | ✓ | `tests/models/memories.test.ts` |
+| `ds1307` | Gerçek zamanlı saat (DS1307) | mixed | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | ✓ | `tests/models/clocks.test.ts` |
+| `ds1307-module` | Gerçek zamanlı saat modülü (DS1307 + AT24C32) | mixed | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | ✓ | `tests/models/clocks.test.ts` |
+| `ds3231` | Sıcaklık denkleştirmeli gerçek zamanlı saat (DS3231) | mixed | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | ✓ | `tests/models/clocks.test.ts` |
+| `ds3231-module` | Gerçek zamanlı saat modülü (DS3231 + AT24C32) | mixed | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | ✓ | `tests/models/clocks.test.ts` |
+| `pcf8563` | Gerçek zamanlı saat (PCF8563) | mixed | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | ✓ | `tests/models/clocks.test.ts` |
+| `ds1302` | Üç telli gerçek zamanlı saat (DS1302) | mixed | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | ✓ | `tests/models/clocks.test.ts` |
+| `ds1302-module` | Gerçek zamanlı saat modülü (DS1302) | mixed | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | ✓ | `tests/models/clocks.test.ts` |
 | `pcf8574` | I²C 8 bit giriş/çıkış genişletici (PCF8574) | mixed | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | ✓ | `tests/models/port-expanders.test.ts` |
 | `pcf8574a` | I²C 8 bit giriş/çıkış genişletici (PCF8574A) | mixed | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | ✓ | `tests/models/port-expanders.test.ts` |
 | `pcf8575` | I²C 16 bit giriş/çıkış genişletici (PCF8575) | mixed | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | ✓ | `tests/models/port-expanders.test.ts` |
@@ -597,7 +604,6 @@ Simülasyon, fiziksel bir devrenin güvenliğini garanti etmez.
 | `mcu-z80` | Zilog Z80 | mixed | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | ✓ | `tests/sketch/boards.test.ts` |
 | `mcu-65c02` | WDC 65C02 | mixed | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | ✓ | `tests/sketch/boards.test.ts` |
 | `oled-ssd1306` | OLED ekran (SSD1306) | none | Uygulanmadı | — | — | — | — | — | — |
-| `rtc-ds3231` | Gerçek zaman saati | none | Uygulanmadı | — | — | — | — | — | — |
 
 ## Model sınırlamaları
 
@@ -4257,6 +4263,72 @@ Doğrulama: Verilen içeriğin adreslerden okunması, CE/OE ile veri yolunun bı
 
 - Morötesi silme ve yüksek gerilimle programlama modellenmez; içerik "contents" ayarıyla verilir.
 - Bütün okuma yolları için tek bir erişim süresi kullanılır.
+
+### `ds1307` — Gerçek zamanlı saat (DS1307)
+
+Doğrulama: CH biti, BCD takvim, 12/24 saat, SQW frekansları ve 56 baytlık RAM; Arduino Wire ile denendi.
+
+- Takvim benzetim zamanıyla ilerler; bilgisayarın saati okunmaz ve kristal hatası (ppm) modellenmez.
+- X1–X2 arasına kristal bağlanmazsa osilatör çalışmaz ve saat ilerlemez.
+
+### `ds1307-module` — Gerçek zamanlı saat modülü (DS1307 + AT24C32)
+
+Takma adlar: `ds1307-rtc-module`, `tiny-rtc`
+
+Doğrulama: CH biti, BCD takvim, 12/24 saat, SQW frekansları ve 56 baytlık RAM; Arduino Wire ile denendi.
+
+- Takvim benzetim zamanıyla ilerler; bilgisayarın saati okunmaz ve kristal hatası (ppm) modellenmez.
+- Modüldeki AT24C32 EEPROM’u da yanıt verir; pilin boşalması modellenmez.
+- DS ucu (boş DS18B20 yuvası) yalnızca iki soketi birbirine bağlar.
+
+### `ds3231` — Sıcaklık denkleştirmeli gerçek zamanlı saat (DS3231)
+
+Takma adlar: `rtc-ds3231`
+
+Doğrulama: OSF biti, iki alarm, INT/SQW çıkışı, sıcaklık yazmaçları (0,25 °C) ve takvim; Arduino Wire ile denendi.
+
+Gerekli çevresel girişler: `temperatureC` (verilmezse `ENV_INPUT_MISSING`; değer uydurulmaz)
+
+- Takvim benzetim zamanıyla ilerler; bilgisayarın saati okunmaz ve kristal hatası (ppm) modellenmez.
+- Yaşlanma yazmacı saklanır ama frekansı değiştirmez; RST ucu ve düğme sıfırlaması modellenmez.
+
+### `ds3231-module` — Gerçek zamanlı saat modülü (DS3231 + AT24C32)
+
+Takma adlar: `ds3231-rtc-module`, `zs-042`
+
+Doğrulama: OSF biti, iki alarm, INT/SQW çıkışı, sıcaklık yazmaçları (0,25 °C) ve takvim; Arduino Wire ile denendi.
+
+Gerekli çevresel girişler: `temperatureC` (verilmezse `ENV_INPUT_MISSING`; değer uydurulmaz)
+
+- Takvim benzetim zamanıyla ilerler; bilgisayarın saati okunmaz ve kristal hatası (ppm) modellenmez.
+- Modüldeki AT24C32 EEPROM’u da yanıt verir; pilin boşalması modellenmez.
+- Yaşlanma yazmacı saklanır ama frekansı değiştirmez; RST ucu ve düğme sıfırlaması modellenmez.
+
+### `pcf8563` — Gerçek zamanlı saat (PCF8563)
+
+Takma adlar: `bm8563`
+
+Doğrulama: VL biti, BCD takvim, alarm, geri sayaç ve CLKOUT frekansları; Arduino Wire ile denendi.
+
+- Takvim benzetim zamanıyla ilerler; bilgisayarın saati okunmaz ve kristal hatası (ppm) modellenmez.
+- OSCI–OSCO arasına kristal bağlanmazsa osilatör çalışmaz ve saat ilerlemez.
+- Yedek pil girişi yoktur; besleme kesilince saat sıfırlanır.
+
+### `ds1302` — Üç telli gerçek zamanlı saat (DS1302)
+
+Doğrulama: Komut baytı, tekli ve blok aktarım, CH ve WP bitleri, 31 baytlık RAM; shiftOut/shiftIn ile denendi.
+
+- Takvim benzetim zamanıyla ilerler; bilgisayarın saati okunmaz ve kristal hatası (ppm) modellenmez.
+- X1–X2 arasına kristal bağlanmazsa saat ilerlemez. Haberleşme için VCC2 beslenmelidir; VCC1 yalnız yedektir.
+- Yavaş şarj (trickle) yazmacı saklanır, akım akıtmaz.
+
+### `ds1302-module` — Gerçek zamanlı saat modülü (DS1302)
+
+Takma adlar: `ds1302-rtc-module`
+
+Doğrulama: Komut baytı, tekli ve blok aktarım, CH ve WP bitleri, 31 baytlık RAM; shiftOut/shiftIn ile denendi.
+
+- Takvim benzetim zamanıyla ilerler; bilgisayarın saati okunmaz ve kristal hatası (ppm) modellenmez.
 
 ### `pcf8574` — I²C 8 bit giriş/çıkış genişletici (PCF8574)
 

@@ -3,22 +3,22 @@
   "package": "@notreda/simulation",
   "generatedBy": "scripts/generate-catalog.ts",
   "summary": {
-    "total": 449,
+    "total": 455,
     "byCapability": {
       "validated-full": 23,
-      "validated-simplified": 424,
-      "not-implemented": 2
+      "validated-simplified": 431,
+      "not-implemented": 1
     },
     "byDomain": {
       "connectivity": 6,
       "analog": 193,
-      "mixed": 142,
+      "mixed": 149,
       "instrument": 4,
       "digital": 100,
       "microcontroller": 2,
-      "none": 2
+      "none": 1
     },
-    "simulationReady": 447
+    "simulationReady": 454
   },
   "models": [
     {
@@ -67955,6 +67955,1301 @@
       }
     },
     {
+      "modelId": "ds1307",
+      "aliases": [],
+      "displayName": {
+        "tr": "Gerçek zamanlı saat (DS1307)",
+        "en": "Real-time clock (DS1307)"
+      },
+      "category": "digital-ic",
+      "domain": "mixed",
+      "capability": "validated-simplified",
+      "capabilityLabel": "Basitleştirilmiş ve doğrulanmış",
+      "fidelity": "behavioral",
+      "analyses": {
+        "dc": true,
+        "ac": true,
+        "transient": true,
+        "digital": true
+      },
+      "pins": [
+        {
+          "id": "x1",
+          "optional": true
+        },
+        {
+          "id": "x2",
+          "optional": true
+        },
+        {
+          "id": "vbat",
+          "aliases": [
+            "bat"
+          ],
+          "optional": true
+        },
+        {
+          "id": "gnd",
+          "role": "ground"
+        },
+        {
+          "id": "sda",
+          "digital": {
+            "direction": "bidirectional",
+            "drive": "open-drain"
+          }
+        },
+        {
+          "id": "scl",
+          "digital": {
+            "direction": "bidirectional",
+            "drive": "open-drain"
+          }
+        },
+        {
+          "id": "sqw",
+          "aliases": [
+            "sqw_out"
+          ],
+          "optional": true,
+          "digital": {
+            "direction": "output",
+            "drive": "open-drain"
+          }
+        },
+        {
+          "id": "vcc",
+          "role": "power"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "clockSet",
+          "type": "boolean",
+          "description": "Saat önceden ayarlı: takvim `initialTime` anından yürür. Kapalıyken parça ayarsızdır.",
+          "default": false
+        },
+        {
+          "name": "initialTime",
+          "type": "string",
+          "default": "2026-01-01T12:00:00",
+          "description": "Saat önceden ayarlıysa başlangıç anı (YYYY-AA-GGTSS:DD:SS)."
+        },
+        {
+          "name": "nominalSupply",
+          "type": "number",
+          "unit": "V",
+          "description": "Anma besleme gerilimi.",
+          "default": 5,
+          "min": 0,
+          "exclusiveMin": true
+        },
+        {
+          "name": "minSupply",
+          "type": "number",
+          "unit": "V",
+          "description": "Çalışma için en düşük besleme gerilimi.",
+          "default": 4.5,
+          "min": 0
+        },
+        {
+          "name": "supplyCurrent",
+          "type": "number",
+          "unit": "A",
+          "description": "Anma geriliminde çekilen besleme akımı.",
+          "default": 0.0015,
+          "min": 0
+        },
+        {
+          "name": "vilRatio",
+          "type": "number",
+          "unit": "",
+          "description": "Giriş alçak eşiği / besleme gerilimi.",
+          "default": 0.3,
+          "min": 0,
+          "max": 1
+        },
+        {
+          "name": "vihRatio",
+          "type": "number",
+          "unit": "",
+          "description": "Giriş yüksek eşiği / besleme gerilimi.",
+          "default": 0.7,
+          "min": 0,
+          "max": 1
+        },
+        {
+          "name": "outputResistance",
+          "type": "number",
+          "unit": "Ω",
+          "description": "Çıkış sürücü direnci.",
+          "default": 50,
+          "min": 0,
+          "exclusiveMin": true
+        },
+        {
+          "name": "transitionTime",
+          "type": "number",
+          "unit": "s",
+          "description": "Çıkış yükselme/düşme süresi.",
+          "default": 1e-8,
+          "min": 0,
+          "exclusiveMin": true
+        },
+        {
+          "name": "propagationDelay",
+          "type": "number",
+          "unit": "s",
+          "description": "Girişten çıkışa gecikme.",
+          "default": 5e-8,
+          "min": 0
+        },
+        {
+          "name": "pullUpResistance",
+          "type": "number",
+          "unit": "Ω",
+          "description": "Dahili çekme dirençlerinin değeri.",
+          "default": 35000,
+          "min": 0,
+          "exclusiveMin": true
+        }
+      ],
+      "limitations": [
+        "Takvim benzetim zamanıyla ilerler; bilgisayarın saati okunmaz ve kristal hatası (ppm) modellenmez.",
+        "X1–X2 arasına kristal bağlanmazsa osilatör çalışmaz ve saat ilerlemez."
+      ],
+      "validation": {
+        "reference": "CH biti, BCD takvim, 12/24 saat, SQW frekansları ve 56 baytlık RAM; Arduino Wire ile denendi.",
+        "tests": [
+          "tests/models/clocks.test.ts"
+        ]
+      }
+    },
+    {
+      "modelId": "ds1307-module",
+      "aliases": [
+        "ds1307-rtc-module",
+        "tiny-rtc"
+      ],
+      "displayName": {
+        "tr": "Gerçek zamanlı saat modülü (DS1307 + AT24C32)",
+        "en": "Real-time clock module (DS1307 + AT24C32)"
+      },
+      "category": "module",
+      "domain": "mixed",
+      "capability": "validated-simplified",
+      "capabilityLabel": "Basitleştirilmiş ve doğrulanmış",
+      "fidelity": "behavioral",
+      "analyses": {
+        "dc": true,
+        "ac": true,
+        "transient": true,
+        "digital": true
+      },
+      "pins": [
+        {
+          "id": "vcc",
+          "role": "power"
+        },
+        {
+          "id": "gnd",
+          "role": "ground"
+        },
+        {
+          "id": "sda",
+          "digital": {
+            "direction": "bidirectional",
+            "drive": "open-drain"
+          }
+        },
+        {
+          "id": "scl",
+          "digital": {
+            "direction": "bidirectional",
+            "drive": "open-drain"
+          }
+        },
+        {
+          "id": "sqw",
+          "aliases": [
+            "sq",
+            "sqw_out"
+          ],
+          "optional": true,
+          "digital": {
+            "direction": "output",
+            "drive": "open-drain"
+          }
+        },
+        {
+          "id": "bat",
+          "aliases": [
+            "vbat"
+          ],
+          "optional": true
+        },
+        {
+          "id": "ds",
+          "optional": true
+        }
+      ],
+      "parameters": [
+        {
+          "name": "clockSet",
+          "type": "boolean",
+          "description": "Saat önceden ayarlı: takvim `initialTime` anından yürür. Kapalıyken parça ayarsızdır.",
+          "default": false
+        },
+        {
+          "name": "initialTime",
+          "type": "string",
+          "default": "2026-01-01T12:00:00",
+          "description": "Saat önceden ayarlıysa başlangıç anı (YYYY-AA-GGTSS:DD:SS)."
+        },
+        {
+          "name": "batteryInstalled",
+          "type": "boolean",
+          "description": "Modüldeki pil takılı: besleme kesilince saat sürer.",
+          "default": true
+        },
+        {
+          "name": "writeTime",
+          "type": "number",
+          "unit": "s",
+          "description": "EEPROM sayfa yazma süresi.",
+          "default": 0.005,
+          "min": 0
+        },
+        {
+          "name": "contents",
+          "type": "string",
+          "default": "",
+          "description": "EEPROM başlangıç içeriği (Intel HEX ya da onaltılık baytlar)."
+        },
+        {
+          "name": "busPullUp",
+          "type": "number",
+          "unit": "Ω",
+          "description": "Kart üzerindeki SDA ve SCL çekme dirençleri (0: kartta yok).",
+          "default": 0,
+          "min": 0
+        },
+        {
+          "name": "nominalSupply",
+          "type": "number",
+          "unit": "V",
+          "description": "Anma besleme gerilimi.",
+          "default": 5,
+          "min": 0,
+          "exclusiveMin": true
+        },
+        {
+          "name": "minSupply",
+          "type": "number",
+          "unit": "V",
+          "description": "Çalışma için en düşük besleme gerilimi.",
+          "default": 4.5,
+          "min": 0
+        },
+        {
+          "name": "supplyCurrent",
+          "type": "number",
+          "unit": "A",
+          "description": "Anma geriliminde çekilen besleme akımı.",
+          "default": 0.0015,
+          "min": 0
+        },
+        {
+          "name": "vilRatio",
+          "type": "number",
+          "unit": "",
+          "description": "Giriş alçak eşiği / besleme gerilimi.",
+          "default": 0.3,
+          "min": 0,
+          "max": 1
+        },
+        {
+          "name": "vihRatio",
+          "type": "number",
+          "unit": "",
+          "description": "Giriş yüksek eşiği / besleme gerilimi.",
+          "default": 0.7,
+          "min": 0,
+          "max": 1
+        },
+        {
+          "name": "outputResistance",
+          "type": "number",
+          "unit": "Ω",
+          "description": "Çıkış sürücü direnci.",
+          "default": 50,
+          "min": 0,
+          "exclusiveMin": true
+        },
+        {
+          "name": "transitionTime",
+          "type": "number",
+          "unit": "s",
+          "description": "Çıkış yükselme/düşme süresi.",
+          "default": 1e-8,
+          "min": 0,
+          "exclusiveMin": true
+        },
+        {
+          "name": "propagationDelay",
+          "type": "number",
+          "unit": "s",
+          "description": "Girişten çıkışa gecikme.",
+          "default": 5e-8,
+          "min": 0
+        },
+        {
+          "name": "pullUpResistance",
+          "type": "number",
+          "unit": "Ω",
+          "description": "Dahili çekme dirençlerinin değeri.",
+          "default": 35000,
+          "min": 0,
+          "exclusiveMin": true
+        }
+      ],
+      "limitations": [
+        "Takvim benzetim zamanıyla ilerler; bilgisayarın saati okunmaz ve kristal hatası (ppm) modellenmez.",
+        "Modüldeki AT24C32 EEPROM’u da yanıt verir; pilin boşalması modellenmez.",
+        "DS ucu (boş DS18B20 yuvası) yalnızca iki soketi birbirine bağlar."
+      ],
+      "validation": {
+        "reference": "CH biti, BCD takvim, 12/24 saat, SQW frekansları ve 56 baytlık RAM; Arduino Wire ile denendi.",
+        "tests": [
+          "tests/models/clocks.test.ts"
+        ]
+      }
+    },
+    {
+      "modelId": "ds3231",
+      "aliases": [
+        "rtc-ds3231"
+      ],
+      "displayName": {
+        "tr": "Sıcaklık denkleştirmeli gerçek zamanlı saat (DS3231)",
+        "en": "Temperature-compensated real-time clock (DS3231)"
+      },
+      "category": "digital-ic",
+      "domain": "mixed",
+      "capability": "validated-simplified",
+      "capabilityLabel": "Basitleştirilmiş ve doğrulanmış",
+      "fidelity": "behavioral",
+      "analyses": {
+        "dc": true,
+        "ac": true,
+        "transient": true,
+        "digital": true
+      },
+      "pins": [
+        {
+          "id": "k32",
+          "aliases": [
+            "32khz",
+            "32k"
+          ],
+          "optional": true,
+          "digital": {
+            "direction": "output",
+            "drive": "open-drain"
+          }
+        },
+        {
+          "id": "vcc",
+          "role": "power"
+        },
+        {
+          "id": "sqw",
+          "aliases": [
+            "int_sqw"
+          ],
+          "optional": true,
+          "digital": {
+            "direction": "output",
+            "drive": "open-drain"
+          }
+        },
+        {
+          "id": "rst",
+          "optional": true,
+          "digital": {
+            "direction": "bidirectional",
+            "drive": "open-drain"
+          }
+        },
+        {
+          "id": "gnd",
+          "role": "ground"
+        },
+        {
+          "id": "vbat",
+          "aliases": [
+            "bat"
+          ],
+          "optional": true
+        },
+        {
+          "id": "sda",
+          "digital": {
+            "direction": "bidirectional",
+            "drive": "open-drain"
+          }
+        },
+        {
+          "id": "scl",
+          "digital": {
+            "direction": "bidirectional",
+            "drive": "open-drain"
+          }
+        }
+      ],
+      "parameters": [
+        {
+          "name": "clockSet",
+          "type": "boolean",
+          "description": "Saat önceden ayarlı: takvim `initialTime` anından yürür. Kapalıyken parça ayarsızdır.",
+          "default": false
+        },
+        {
+          "name": "initialTime",
+          "type": "string",
+          "default": "2026-01-01T12:00:00",
+          "description": "Saat önceden ayarlıysa başlangıç anı (YYYY-AA-GGTSS:DD:SS)."
+        },
+        {
+          "name": "nominalSupply",
+          "type": "number",
+          "unit": "V",
+          "description": "Anma besleme gerilimi.",
+          "default": 3.3,
+          "min": 0,
+          "exclusiveMin": true
+        },
+        {
+          "name": "minSupply",
+          "type": "number",
+          "unit": "V",
+          "description": "Çalışma için en düşük besleme gerilimi.",
+          "default": 2.3,
+          "min": 0
+        },
+        {
+          "name": "supplyCurrent",
+          "type": "number",
+          "unit": "A",
+          "description": "Anma geriliminde çekilen besleme akımı.",
+          "default": 0.0002,
+          "min": 0
+        },
+        {
+          "name": "vilRatio",
+          "type": "number",
+          "unit": "",
+          "description": "Giriş alçak eşiği / besleme gerilimi.",
+          "default": 0.3,
+          "min": 0,
+          "max": 1
+        },
+        {
+          "name": "vihRatio",
+          "type": "number",
+          "unit": "",
+          "description": "Giriş yüksek eşiği / besleme gerilimi.",
+          "default": 0.7,
+          "min": 0,
+          "max": 1
+        },
+        {
+          "name": "outputResistance",
+          "type": "number",
+          "unit": "Ω",
+          "description": "Çıkış sürücü direnci.",
+          "default": 50,
+          "min": 0,
+          "exclusiveMin": true
+        },
+        {
+          "name": "transitionTime",
+          "type": "number",
+          "unit": "s",
+          "description": "Çıkış yükselme/düşme süresi.",
+          "default": 1e-8,
+          "min": 0,
+          "exclusiveMin": true
+        },
+        {
+          "name": "propagationDelay",
+          "type": "number",
+          "unit": "s",
+          "description": "Girişten çıkışa gecikme.",
+          "default": 5e-8,
+          "min": 0
+        },
+        {
+          "name": "pullUpResistance",
+          "type": "number",
+          "unit": "Ω",
+          "description": "Dahili çekme dirençlerinin değeri.",
+          "default": 35000,
+          "min": 0,
+          "exclusiveMin": true
+        }
+      ],
+      "limitations": [
+        "Takvim benzetim zamanıyla ilerler; bilgisayarın saati okunmaz ve kristal hatası (ppm) modellenmez.",
+        "Yaşlanma yazmacı saklanır ama frekansı değiştirmez; RST ucu ve düğme sıfırlaması modellenmez."
+      ],
+      "validation": {
+        "reference": "OSF biti, iki alarm, INT/SQW çıkışı, sıcaklık yazmaçları (0,25 °C) ve takvim; Arduino Wire ile denendi.",
+        "tests": [
+          "tests/models/clocks.test.ts"
+        ]
+      },
+      "environmentInputs": [
+        "temperatureC"
+      ]
+    },
+    {
+      "modelId": "ds3231-module",
+      "aliases": [
+        "ds3231-rtc-module",
+        "zs-042"
+      ],
+      "displayName": {
+        "tr": "Gerçek zamanlı saat modülü (DS3231 + AT24C32)",
+        "en": "Real-time clock module (DS3231 + AT24C32)"
+      },
+      "category": "module",
+      "domain": "mixed",
+      "capability": "validated-simplified",
+      "capabilityLabel": "Basitleştirilmiş ve doğrulanmış",
+      "fidelity": "behavioral",
+      "analyses": {
+        "dc": true,
+        "ac": true,
+        "transient": true,
+        "digital": true
+      },
+      "pins": [
+        {
+          "id": "k32",
+          "aliases": [
+            "32k",
+            "32khz"
+          ],
+          "optional": true,
+          "digital": {
+            "direction": "output",
+            "drive": "open-drain"
+          }
+        },
+        {
+          "id": "sqw",
+          "aliases": [
+            "int_sqw"
+          ],
+          "optional": true,
+          "digital": {
+            "direction": "output",
+            "drive": "open-drain"
+          }
+        },
+        {
+          "id": "scl",
+          "digital": {
+            "direction": "bidirectional",
+            "drive": "open-drain"
+          }
+        },
+        {
+          "id": "sda",
+          "digital": {
+            "direction": "bidirectional",
+            "drive": "open-drain"
+          }
+        },
+        {
+          "id": "vcc",
+          "role": "power"
+        },
+        {
+          "id": "gnd",
+          "role": "ground"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "clockSet",
+          "type": "boolean",
+          "description": "Saat önceden ayarlı: takvim `initialTime` anından yürür. Kapalıyken parça ayarsızdır.",
+          "default": false
+        },
+        {
+          "name": "initialTime",
+          "type": "string",
+          "default": "2026-01-01T12:00:00",
+          "description": "Saat önceden ayarlıysa başlangıç anı (YYYY-AA-GGTSS:DD:SS)."
+        },
+        {
+          "name": "batteryInstalled",
+          "type": "boolean",
+          "description": "Modüldeki pil takılı: besleme kesilince saat sürer.",
+          "default": true
+        },
+        {
+          "name": "writeTime",
+          "type": "number",
+          "unit": "s",
+          "description": "EEPROM sayfa yazma süresi.",
+          "default": 0.005,
+          "min": 0
+        },
+        {
+          "name": "contents",
+          "type": "string",
+          "default": "",
+          "description": "EEPROM başlangıç içeriği (Intel HEX ya da onaltılık baytlar)."
+        },
+        {
+          "name": "busPullUp",
+          "type": "number",
+          "unit": "Ω",
+          "description": "Kart üzerindeki SDA ve SCL çekme dirençleri (0: kartta yok).",
+          "default": 0,
+          "min": 0
+        },
+        {
+          "name": "nominalSupply",
+          "type": "number",
+          "unit": "V",
+          "description": "Anma besleme gerilimi.",
+          "default": 3.3,
+          "min": 0,
+          "exclusiveMin": true
+        },
+        {
+          "name": "minSupply",
+          "type": "number",
+          "unit": "V",
+          "description": "Çalışma için en düşük besleme gerilimi.",
+          "default": 2.3,
+          "min": 0
+        },
+        {
+          "name": "supplyCurrent",
+          "type": "number",
+          "unit": "A",
+          "description": "Anma geriliminde çekilen besleme akımı.",
+          "default": 0.0002,
+          "min": 0
+        },
+        {
+          "name": "vilRatio",
+          "type": "number",
+          "unit": "",
+          "description": "Giriş alçak eşiği / besleme gerilimi.",
+          "default": 0.3,
+          "min": 0,
+          "max": 1
+        },
+        {
+          "name": "vihRatio",
+          "type": "number",
+          "unit": "",
+          "description": "Giriş yüksek eşiği / besleme gerilimi.",
+          "default": 0.7,
+          "min": 0,
+          "max": 1
+        },
+        {
+          "name": "outputResistance",
+          "type": "number",
+          "unit": "Ω",
+          "description": "Çıkış sürücü direnci.",
+          "default": 50,
+          "min": 0,
+          "exclusiveMin": true
+        },
+        {
+          "name": "transitionTime",
+          "type": "number",
+          "unit": "s",
+          "description": "Çıkış yükselme/düşme süresi.",
+          "default": 1e-8,
+          "min": 0,
+          "exclusiveMin": true
+        },
+        {
+          "name": "propagationDelay",
+          "type": "number",
+          "unit": "s",
+          "description": "Girişten çıkışa gecikme.",
+          "default": 5e-8,
+          "min": 0
+        },
+        {
+          "name": "pullUpResistance",
+          "type": "number",
+          "unit": "Ω",
+          "description": "Dahili çekme dirençlerinin değeri.",
+          "default": 35000,
+          "min": 0,
+          "exclusiveMin": true
+        }
+      ],
+      "limitations": [
+        "Takvim benzetim zamanıyla ilerler; bilgisayarın saati okunmaz ve kristal hatası (ppm) modellenmez.",
+        "Modüldeki AT24C32 EEPROM’u da yanıt verir; pilin boşalması modellenmez.",
+        "Yaşlanma yazmacı saklanır ama frekansı değiştirmez; RST ucu ve düğme sıfırlaması modellenmez."
+      ],
+      "validation": {
+        "reference": "OSF biti, iki alarm, INT/SQW çıkışı, sıcaklık yazmaçları (0,25 °C) ve takvim; Arduino Wire ile denendi.",
+        "tests": [
+          "tests/models/clocks.test.ts"
+        ]
+      },
+      "environmentInputs": [
+        "temperatureC"
+      ]
+    },
+    {
+      "modelId": "pcf8563",
+      "aliases": [
+        "bm8563"
+      ],
+      "displayName": {
+        "tr": "Gerçek zamanlı saat (PCF8563)",
+        "en": "Real-time clock (PCF8563)"
+      },
+      "category": "digital-ic",
+      "domain": "mixed",
+      "capability": "validated-simplified",
+      "capabilityLabel": "Basitleştirilmiş ve doğrulanmış",
+      "fidelity": "behavioral",
+      "analyses": {
+        "dc": true,
+        "ac": true,
+        "transient": true,
+        "digital": true
+      },
+      "pins": [
+        {
+          "id": "osci",
+          "aliases": [
+            "x1"
+          ],
+          "optional": true
+        },
+        {
+          "id": "osco",
+          "aliases": [
+            "x2"
+          ],
+          "optional": true
+        },
+        {
+          "id": "int",
+          "optional": true,
+          "digital": {
+            "direction": "output",
+            "drive": "open-drain"
+          }
+        },
+        {
+          "id": "gnd",
+          "aliases": [
+            "vss"
+          ],
+          "role": "ground"
+        },
+        {
+          "id": "sda",
+          "digital": {
+            "direction": "bidirectional",
+            "drive": "open-drain"
+          }
+        },
+        {
+          "id": "scl",
+          "digital": {
+            "direction": "bidirectional",
+            "drive": "open-drain"
+          }
+        },
+        {
+          "id": "clkout",
+          "optional": true,
+          "digital": {
+            "direction": "output",
+            "drive": "open-drain"
+          }
+        },
+        {
+          "id": "vdd",
+          "aliases": [
+            "vcc"
+          ],
+          "role": "power"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "clockSet",
+          "type": "boolean",
+          "description": "Saat önceden ayarlı: takvim `initialTime` anından yürür. Kapalıyken parça ayarsızdır.",
+          "default": false
+        },
+        {
+          "name": "initialTime",
+          "type": "string",
+          "default": "2026-01-01T12:00:00",
+          "description": "Saat önceden ayarlıysa başlangıç anı (YYYY-AA-GGTSS:DD:SS)."
+        },
+        {
+          "name": "nominalSupply",
+          "type": "number",
+          "unit": "V",
+          "description": "Anma besleme gerilimi.",
+          "default": 3.3,
+          "min": 0,
+          "exclusiveMin": true
+        },
+        {
+          "name": "minSupply",
+          "type": "number",
+          "unit": "V",
+          "description": "Çalışma için en düşük besleme gerilimi.",
+          "default": 1.8,
+          "min": 0
+        },
+        {
+          "name": "supplyCurrent",
+          "type": "number",
+          "unit": "A",
+          "description": "Anma geriliminde çekilen besleme akımı.",
+          "default": 0.00025,
+          "min": 0
+        },
+        {
+          "name": "vilRatio",
+          "type": "number",
+          "unit": "",
+          "description": "Giriş alçak eşiği / besleme gerilimi.",
+          "default": 0.3,
+          "min": 0,
+          "max": 1
+        },
+        {
+          "name": "vihRatio",
+          "type": "number",
+          "unit": "",
+          "description": "Giriş yüksek eşiği / besleme gerilimi.",
+          "default": 0.7,
+          "min": 0,
+          "max": 1
+        },
+        {
+          "name": "outputResistance",
+          "type": "number",
+          "unit": "Ω",
+          "description": "Çıkış sürücü direnci.",
+          "default": 50,
+          "min": 0,
+          "exclusiveMin": true
+        },
+        {
+          "name": "transitionTime",
+          "type": "number",
+          "unit": "s",
+          "description": "Çıkış yükselme/düşme süresi.",
+          "default": 1e-8,
+          "min": 0,
+          "exclusiveMin": true
+        },
+        {
+          "name": "propagationDelay",
+          "type": "number",
+          "unit": "s",
+          "description": "Girişten çıkışa gecikme.",
+          "default": 5e-8,
+          "min": 0
+        },
+        {
+          "name": "pullUpResistance",
+          "type": "number",
+          "unit": "Ω",
+          "description": "Dahili çekme dirençlerinin değeri.",
+          "default": 35000,
+          "min": 0,
+          "exclusiveMin": true
+        }
+      ],
+      "limitations": [
+        "Takvim benzetim zamanıyla ilerler; bilgisayarın saati okunmaz ve kristal hatası (ppm) modellenmez.",
+        "OSCI–OSCO arasına kristal bağlanmazsa osilatör çalışmaz ve saat ilerlemez.",
+        "Yedek pil girişi yoktur; besleme kesilince saat sıfırlanır."
+      ],
+      "validation": {
+        "reference": "VL biti, BCD takvim, alarm, geri sayaç ve CLKOUT frekansları; Arduino Wire ile denendi.",
+        "tests": [
+          "tests/models/clocks.test.ts"
+        ]
+      }
+    },
+    {
+      "modelId": "ds1302",
+      "aliases": [],
+      "displayName": {
+        "tr": "Üç telli gerçek zamanlı saat (DS1302)",
+        "en": "Three-wire real-time clock (DS1302)"
+      },
+      "category": "digital-ic",
+      "domain": "mixed",
+      "capability": "validated-simplified",
+      "capabilityLabel": "Basitleştirilmiş ve doğrulanmış",
+      "fidelity": "behavioral",
+      "analyses": {
+        "dc": true,
+        "ac": true,
+        "transient": true,
+        "digital": true
+      },
+      "pins": [
+        {
+          "id": "vcc2",
+          "aliases": [
+            "vcc"
+          ],
+          "role": "power"
+        },
+        {
+          "id": "x1",
+          "optional": true
+        },
+        {
+          "id": "x2",
+          "optional": true
+        },
+        {
+          "id": "gnd",
+          "role": "ground"
+        },
+        {
+          "id": "ce",
+          "aliases": [
+            "rst"
+          ],
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "io",
+          "aliases": [
+            "i_o",
+            "dat"
+          ],
+          "digital": {
+            "direction": "bidirectional",
+            "drive": "tri-state"
+          }
+        },
+        {
+          "id": "sclk",
+          "aliases": [
+            "clk"
+          ],
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "vcc1",
+          "aliases": [
+            "bat"
+          ],
+          "optional": true
+        }
+      ],
+      "parameters": [
+        {
+          "name": "clockSet",
+          "type": "boolean",
+          "description": "Saat önceden ayarlı: takvim `initialTime` anından yürür. Kapalıyken parça ayarsızdır.",
+          "default": false
+        },
+        {
+          "name": "initialTime",
+          "type": "string",
+          "default": "2026-01-01T12:00:00",
+          "description": "Saat önceden ayarlıysa başlangıç anı (YYYY-AA-GGTSS:DD:SS)."
+        },
+        {
+          "name": "nominalSupply",
+          "type": "number",
+          "unit": "V",
+          "description": "Anma besleme gerilimi.",
+          "default": 5,
+          "min": 0,
+          "exclusiveMin": true
+        },
+        {
+          "name": "minSupply",
+          "type": "number",
+          "unit": "V",
+          "description": "Çalışma için en düşük besleme gerilimi.",
+          "default": 2,
+          "min": 0
+        },
+        {
+          "name": "supplyCurrent",
+          "type": "number",
+          "unit": "A",
+          "description": "Anma geriliminde çekilen besleme akımı.",
+          "default": 0.0003,
+          "min": 0
+        },
+        {
+          "name": "vilRatio",
+          "type": "number",
+          "unit": "",
+          "description": "Giriş alçak eşiği / besleme gerilimi.",
+          "default": 0.3,
+          "min": 0,
+          "max": 1
+        },
+        {
+          "name": "vihRatio",
+          "type": "number",
+          "unit": "",
+          "description": "Giriş yüksek eşiği / besleme gerilimi.",
+          "default": 0.7,
+          "min": 0,
+          "max": 1
+        },
+        {
+          "name": "outputResistance",
+          "type": "number",
+          "unit": "Ω",
+          "description": "Çıkış sürücü direnci.",
+          "default": 50,
+          "min": 0,
+          "exclusiveMin": true
+        },
+        {
+          "name": "transitionTime",
+          "type": "number",
+          "unit": "s",
+          "description": "Çıkış yükselme/düşme süresi.",
+          "default": 1e-8,
+          "min": 0,
+          "exclusiveMin": true
+        },
+        {
+          "name": "propagationDelay",
+          "type": "number",
+          "unit": "s",
+          "description": "Girişten çıkışa gecikme.",
+          "default": 5e-8,
+          "min": 0
+        },
+        {
+          "name": "pullUpResistance",
+          "type": "number",
+          "unit": "Ω",
+          "description": "Dahili çekme dirençlerinin değeri.",
+          "default": 40000,
+          "min": 0,
+          "exclusiveMin": true
+        }
+      ],
+      "limitations": [
+        "Takvim benzetim zamanıyla ilerler; bilgisayarın saati okunmaz ve kristal hatası (ppm) modellenmez.",
+        "X1–X2 arasına kristal bağlanmazsa saat ilerlemez. Haberleşme için VCC2 beslenmelidir; VCC1 yalnız yedektir.",
+        "Yavaş şarj (trickle) yazmacı saklanır, akım akıtmaz."
+      ],
+      "validation": {
+        "reference": "Komut baytı, tekli ve blok aktarım, CH ve WP bitleri, 31 baytlık RAM; shiftOut/shiftIn ile denendi.",
+        "tests": [
+          "tests/models/clocks.test.ts"
+        ]
+      }
+    },
+    {
+      "modelId": "ds1302-module",
+      "aliases": [
+        "ds1302-rtc-module"
+      ],
+      "displayName": {
+        "tr": "Gerçek zamanlı saat modülü (DS1302)",
+        "en": "Real-time clock module (DS1302)"
+      },
+      "category": "module",
+      "domain": "mixed",
+      "capability": "validated-simplified",
+      "capabilityLabel": "Basitleştirilmiş ve doğrulanmış",
+      "fidelity": "behavioral",
+      "analyses": {
+        "dc": true,
+        "ac": true,
+        "transient": true,
+        "digital": true
+      },
+      "pins": [
+        {
+          "id": "vcc",
+          "aliases": [
+            "vcc2"
+          ],
+          "role": "power"
+        },
+        {
+          "id": "gnd",
+          "role": "ground"
+        },
+        {
+          "id": "sclk",
+          "aliases": [
+            "clk"
+          ],
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "io",
+          "aliases": [
+            "dat",
+            "i_o"
+          ],
+          "digital": {
+            "direction": "bidirectional",
+            "drive": "tri-state"
+          }
+        },
+        {
+          "id": "ce",
+          "aliases": [
+            "rst"
+          ],
+          "digital": {
+            "direction": "input"
+          }
+        }
+      ],
+      "parameters": [
+        {
+          "name": "clockSet",
+          "type": "boolean",
+          "description": "Saat önceden ayarlı: takvim `initialTime` anından yürür. Kapalıyken parça ayarsızdır.",
+          "default": false
+        },
+        {
+          "name": "initialTime",
+          "type": "string",
+          "default": "2026-01-01T12:00:00",
+          "description": "Saat önceden ayarlıysa başlangıç anı (YYYY-AA-GGTSS:DD:SS)."
+        },
+        {
+          "name": "batteryInstalled",
+          "type": "boolean",
+          "description": "Modüldeki pil takılı: besleme kesilince saat sürer.",
+          "default": true
+        },
+        {
+          "name": "nominalSupply",
+          "type": "number",
+          "unit": "V",
+          "description": "Anma besleme gerilimi.",
+          "default": 5,
+          "min": 0,
+          "exclusiveMin": true
+        },
+        {
+          "name": "minSupply",
+          "type": "number",
+          "unit": "V",
+          "description": "Çalışma için en düşük besleme gerilimi.",
+          "default": 2,
+          "min": 0
+        },
+        {
+          "name": "supplyCurrent",
+          "type": "number",
+          "unit": "A",
+          "description": "Anma geriliminde çekilen besleme akımı.",
+          "default": 0.0003,
+          "min": 0
+        },
+        {
+          "name": "vilRatio",
+          "type": "number",
+          "unit": "",
+          "description": "Giriş alçak eşiği / besleme gerilimi.",
+          "default": 0.3,
+          "min": 0,
+          "max": 1
+        },
+        {
+          "name": "vihRatio",
+          "type": "number",
+          "unit": "",
+          "description": "Giriş yüksek eşiği / besleme gerilimi.",
+          "default": 0.7,
+          "min": 0,
+          "max": 1
+        },
+        {
+          "name": "outputResistance",
+          "type": "number",
+          "unit": "Ω",
+          "description": "Çıkış sürücü direnci.",
+          "default": 50,
+          "min": 0,
+          "exclusiveMin": true
+        },
+        {
+          "name": "transitionTime",
+          "type": "number",
+          "unit": "s",
+          "description": "Çıkış yükselme/düşme süresi.",
+          "default": 1e-8,
+          "min": 0,
+          "exclusiveMin": true
+        },
+        {
+          "name": "propagationDelay",
+          "type": "number",
+          "unit": "s",
+          "description": "Girişten çıkışa gecikme.",
+          "default": 5e-8,
+          "min": 0
+        },
+        {
+          "name": "pullUpResistance",
+          "type": "number",
+          "unit": "Ω",
+          "description": "Dahili çekme dirençlerinin değeri.",
+          "default": 40000,
+          "min": 0,
+          "exclusiveMin": true
+        }
+      ],
+      "limitations": [
+        "Takvim benzetim zamanıyla ilerler; bilgisayarın saati okunmaz ve kristal hatası (ppm) modellenmez."
+      ],
+      "validation": {
+        "reference": "Komut baytı, tekli ve blok aktarım, CH ve WP bitleri, 31 baytlık RAM; shiftOut/shiftIn ile denendi.",
+        "tests": [
+          "tests/models/clocks.test.ts"
+        ]
+      }
+    },
+    {
       "modelId": "pcf8574",
       "aliases": [
         "pcf8574t"
@@ -88652,32 +89947,6 @@
       "parameters": [],
       "limitations": [
         "Uygulanmadı: I²C/SPI ekran denetleyici modeli uygulanmadı. Bileşen simülasyonda açık devre sayılır ve tanılama ile bildirilir."
-      ]
-    },
-    {
-      "modelId": "rtc-ds3231",
-      "aliases": [
-        "ds1307"
-      ],
-      "displayName": {
-        "tr": "Gerçek zaman saati",
-        "en": "Real-time clock"
-      },
-      "category": "digital-ic",
-      "domain": "none",
-      "capability": "not-implemented",
-      "capabilityLabel": "Uygulanmadı",
-      "fidelity": "none",
-      "analyses": {
-        "dc": false,
-        "ac": false,
-        "transient": false,
-        "digital": false
-      },
-      "pins": [],
-      "parameters": [],
-      "limitations": [
-        "Uygulanmadı: I²C protokol modeli uygulanmadı. Bileşen simülasyonda açık devre sayılır ve tanılama ile bildirilir."
       ]
     }
   ]
