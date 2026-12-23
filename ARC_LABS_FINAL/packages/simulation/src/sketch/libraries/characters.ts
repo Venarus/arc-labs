@@ -258,7 +258,7 @@ public:
   }
   void __line(int pin, bool high) {
     if (high) pinMode(pin, INPUT_PULLUP);
-    else { pinMode(pin, OUTPUT); digitalWrite(pin, LOW); }
+    else { digitalWrite(pin, LOW); pinMode(pin, OUTPUT); }
   }
   void bitDelay() { delayMicroseconds(__wait); }
   void start() { __line(__dio, false); bitDelay(); }

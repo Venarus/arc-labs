@@ -3,22 +3,22 @@
   "package": "@notreda/simulation",
   "generatedBy": "scripts/generate-catalog.ts",
   "summary": {
-    "total": 443,
+    "total": 449,
     "byCapability": {
       "validated-full": 23,
-      "validated-simplified": 417,
-      "not-implemented": 3
+      "validated-simplified": 424,
+      "not-implemented": 2
     },
     "byDomain": {
       "connectivity": 6,
       "analog": 193,
-      "mixed": 135,
+      "mixed": 142,
       "instrument": 4,
       "digital": 100,
       "microcontroller": 2,
-      "none": 3
+      "none": 2
     },
-    "simulationReady": 440
+    "simulationReady": 447
   },
   "models": [
     {
@@ -70103,6 +70103,1327 @@
       }
     },
     {
+      "modelId": "max7219",
+      "aliases": [
+        "max7221"
+      ],
+      "displayName": {
+        "tr": "8 haneli LED gösterge sürücüsü (MAX7219)",
+        "en": "8-digit LED display driver (MAX7219)"
+      },
+      "category": "digital-ic",
+      "domain": "mixed",
+      "capability": "validated-simplified",
+      "capabilityLabel": "Basitleştirilmiş ve doğrulanmış",
+      "fidelity": "behavioral",
+      "analyses": {
+        "dc": true,
+        "ac": true,
+        "transient": true,
+        "digital": true
+      },
+      "pins": [
+        {
+          "id": "din",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "dig0",
+          "optional": true
+        },
+        {
+          "id": "dig4",
+          "optional": true
+        },
+        {
+          "id": "gnd",
+          "role": "ground"
+        },
+        {
+          "id": "dig6",
+          "optional": true
+        },
+        {
+          "id": "dig2",
+          "optional": true
+        },
+        {
+          "id": "dig3",
+          "optional": true
+        },
+        {
+          "id": "dig7",
+          "optional": true
+        },
+        {
+          "id": "dig5",
+          "optional": true
+        },
+        {
+          "id": "dig1",
+          "optional": true
+        },
+        {
+          "id": "load",
+          "aliases": [
+            "load_cs",
+            "cs",
+            "ncs"
+          ],
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "clk",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "seg_a",
+          "aliases": [
+            "a"
+          ],
+          "optional": true
+        },
+        {
+          "id": "seg_f",
+          "aliases": [
+            "f"
+          ],
+          "optional": true
+        },
+        {
+          "id": "seg_b",
+          "aliases": [
+            "b"
+          ],
+          "optional": true
+        },
+        {
+          "id": "seg_g",
+          "aliases": [
+            "g"
+          ],
+          "optional": true
+        },
+        {
+          "id": "iset",
+          "optional": true
+        },
+        {
+          "id": "vp",
+          "aliases": [
+            "v",
+            "vcc"
+          ],
+          "role": "power"
+        },
+        {
+          "id": "seg_c",
+          "aliases": [
+            "c"
+          ],
+          "optional": true
+        },
+        {
+          "id": "seg_e",
+          "aliases": [
+            "e"
+          ],
+          "optional": true
+        },
+        {
+          "id": "seg_dp",
+          "aliases": [
+            "dp"
+          ],
+          "optional": true
+        },
+        {
+          "id": "seg_d",
+          "aliases": [
+            "d"
+          ],
+          "optional": true
+        },
+        {
+          "id": "dout",
+          "optional": true,
+          "digital": {
+            "direction": "output",
+            "drive": "push-pull"
+          }
+        }
+      ],
+      "parameters": [
+        {
+          "name": "scanRate",
+          "type": "number",
+          "unit": "Hz",
+          "description": "Sekiz hanenin tarama hızı. Gerçek yonga yaklaşık 800 Hz tarar; daha düşük değer benzetimi hızlandırır.",
+          "default": 100,
+          "min": 10,
+          "max": 2000
+        },
+        {
+          "name": "nominalSupply",
+          "type": "number",
+          "unit": "V",
+          "description": "Anma besleme gerilimi.",
+          "default": 5,
+          "min": 0,
+          "exclusiveMin": true
+        },
+        {
+          "name": "minSupply",
+          "type": "number",
+          "unit": "V",
+          "description": "Çalışma için en düşük besleme gerilimi.",
+          "default": 4,
+          "min": 0
+        },
+        {
+          "name": "supplyCurrent",
+          "type": "number",
+          "unit": "A",
+          "description": "Anma geriliminde çekilen besleme akımı.",
+          "default": 0.008,
+          "min": 0
+        },
+        {
+          "name": "vilRatio",
+          "type": "number",
+          "unit": "",
+          "description": "Giriş alçak eşiği / besleme gerilimi.",
+          "default": 0.16,
+          "min": 0,
+          "max": 1
+        },
+        {
+          "name": "vihRatio",
+          "type": "number",
+          "unit": "",
+          "description": "Giriş yüksek eşiği / besleme gerilimi.",
+          "default": 0.7,
+          "min": 0,
+          "max": 1
+        },
+        {
+          "name": "outputResistance",
+          "type": "number",
+          "unit": "Ω",
+          "description": "Çıkış sürücü direnci.",
+          "default": 100,
+          "min": 0,
+          "exclusiveMin": true
+        },
+        {
+          "name": "transitionTime",
+          "type": "number",
+          "unit": "s",
+          "description": "Çıkış yükselme/düşme süresi.",
+          "default": 1e-8,
+          "min": 0,
+          "exclusiveMin": true
+        },
+        {
+          "name": "propagationDelay",
+          "type": "number",
+          "unit": "s",
+          "description": "Girişten çıkışa gecikme.",
+          "default": 5e-8,
+          "min": 0
+        },
+        {
+          "name": "pullUpResistance",
+          "type": "number",
+          "unit": "Ω",
+          "description": "Dahili çekme dirençlerinin değeri.",
+          "default": 35000,
+          "min": 0,
+          "exclusiveMin": true
+        }
+      ],
+      "limitations": [
+        "DIN’den gelen bitler LOAD yükselişinde yazmaca geçer; MAX7221’in CS seçimi ve eğim denetimi modellenmez.",
+        "Parlaklık (1/32 … 31/32 PWM) ortalama akım olarak uygulanır; 1/32’lik dilimler tek tek üretilmez.",
+        "Tepe segment akımı ISET direncinden \\( 40\\,\\text{mA}\\,(11{,}8\\,\\text{k}\\Omega / R_{SET})^{0{,}8} \\) ile bulunur (veri sayfası tablosuna ±%5).",
+        "Tarama hızı parametredir (varsayılan 100 Hz); akım ortalamaları bundan etkilenmez."
+      ],
+      "validation": {
+        "reference": "R_SET tablosu, Code B çözümü, tarama sınırı, parlaklık oranı ve DOUT zinciri denendi.",
+        "tests": [
+          "tests/models/display-drivers.test.ts"
+        ]
+      }
+    },
+    {
+      "modelId": "max7219-digit-module",
+      "aliases": [
+        "max7219-8-digit-display"
+      ],
+      "displayName": {
+        "tr": "8 haneli 7 segment gösterge modülü (MAX7219)",
+        "en": "8-digit 7-segment display module (MAX7219)"
+      },
+      "category": "display",
+      "domain": "mixed",
+      "capability": "validated-simplified",
+      "capabilityLabel": "Basitleştirilmiş ve doğrulanmış",
+      "fidelity": "behavioral",
+      "analyses": {
+        "dc": true,
+        "ac": true,
+        "transient": true,
+        "digital": true
+      },
+      "pins": [
+        {
+          "id": "vcc",
+          "aliases": [
+            "vp",
+            "v"
+          ],
+          "role": "power"
+        },
+        {
+          "id": "gnd",
+          "aliases": [
+            "g"
+          ],
+          "role": "ground"
+        },
+        {
+          "id": "din",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "load",
+          "aliases": [
+            "cs",
+            "load_cs"
+          ],
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "clk",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "dout",
+          "optional": true,
+          "digital": {
+            "direction": "output",
+            "drive": "push-pull"
+          }
+        }
+      ],
+      "parameters": [
+        {
+          "name": "segmentCurrent",
+          "type": "number",
+          "unit": "A",
+          "description": "Kart üzerindeki R_SET ile ayarlı tepe segment akımı (10 kΩ ≈ 45 mA).",
+          "default": 0.04,
+          "min": 0,
+          "max": 0.1
+        },
+        {
+          "name": "nominalSupply",
+          "type": "number",
+          "unit": "V",
+          "description": "Anma besleme gerilimi.",
+          "default": 5,
+          "min": 0,
+          "exclusiveMin": true
+        },
+        {
+          "name": "minSupply",
+          "type": "number",
+          "unit": "V",
+          "description": "Çalışma için en düşük besleme gerilimi.",
+          "default": 4,
+          "min": 0
+        },
+        {
+          "name": "supplyCurrent",
+          "type": "number",
+          "unit": "A",
+          "description": "Anma geriliminde çekilen besleme akımı.",
+          "default": 0.008,
+          "min": 0
+        },
+        {
+          "name": "vilRatio",
+          "type": "number",
+          "unit": "",
+          "description": "Giriş alçak eşiği / besleme gerilimi.",
+          "default": 0.16,
+          "min": 0,
+          "max": 1
+        },
+        {
+          "name": "vihRatio",
+          "type": "number",
+          "unit": "",
+          "description": "Giriş yüksek eşiği / besleme gerilimi.",
+          "default": 0.7,
+          "min": 0,
+          "max": 1
+        },
+        {
+          "name": "outputResistance",
+          "type": "number",
+          "unit": "Ω",
+          "description": "Çıkış sürücü direnci.",
+          "default": 100,
+          "min": 0,
+          "exclusiveMin": true
+        },
+        {
+          "name": "transitionTime",
+          "type": "number",
+          "unit": "s",
+          "description": "Çıkış yükselme/düşme süresi.",
+          "default": 1e-8,
+          "min": 0,
+          "exclusiveMin": true
+        },
+        {
+          "name": "propagationDelay",
+          "type": "number",
+          "unit": "s",
+          "description": "Girişten çıkışa gecikme.",
+          "default": 5e-8,
+          "min": 0
+        },
+        {
+          "name": "pullUpResistance",
+          "type": "number",
+          "unit": "Ω",
+          "description": "Dahili çekme dirençlerinin değeri.",
+          "default": 35000,
+          "min": 0,
+          "exclusiveMin": true
+        }
+      ],
+      "limitations": [
+        "DIN’den gelen bitler LOAD yükselişinde yazmaca geçer; MAX7221’in CS seçimi ve eğim denetimi modellenmez.",
+        "Parlaklık (1/32 … 31/32 PWM) ortalama akım olarak uygulanır; 1/32’lik dilimler tek tek üretilmez.",
+        "Tarama tek tek üretilmez: görüntü yazmaçlardan, besleme akımı yanan LED sayısından hesaplanır."
+      ],
+      "validation": {
+        "reference": "LedControl ile sayı ve karakter yazma, zincirleme iki modül denendi.",
+        "tests": [
+          "tests/models/display-drivers.test.ts"
+        ]
+      }
+    },
+    {
+      "modelId": "max7219-matrix-module",
+      "aliases": [
+        "max7219-dot-matrix-module"
+      ],
+      "displayName": {
+        "tr": "8×8 LED matris modülü (MAX7219)",
+        "en": "8×8 LED matrix module (MAX7219)"
+      },
+      "category": "display",
+      "domain": "mixed",
+      "capability": "validated-simplified",
+      "capabilityLabel": "Basitleştirilmiş ve doğrulanmış",
+      "fidelity": "behavioral",
+      "analyses": {
+        "dc": true,
+        "ac": true,
+        "transient": true,
+        "digital": true
+      },
+      "pins": [
+        {
+          "id": "vcc",
+          "aliases": [
+            "vp",
+            "v"
+          ],
+          "role": "power"
+        },
+        {
+          "id": "gnd",
+          "aliases": [
+            "g"
+          ],
+          "role": "ground"
+        },
+        {
+          "id": "din",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "load",
+          "aliases": [
+            "cs",
+            "load_cs"
+          ],
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "clk",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "dout",
+          "optional": true,
+          "digital": {
+            "direction": "output",
+            "drive": "push-pull"
+          }
+        }
+      ],
+      "parameters": [
+        {
+          "name": "segmentCurrent",
+          "type": "number",
+          "unit": "A",
+          "description": "Kart üzerindeki R_SET ile ayarlı tepe segment akımı (10 kΩ ≈ 45 mA).",
+          "default": 0.04,
+          "min": 0,
+          "max": 0.1
+        },
+        {
+          "name": "nominalSupply",
+          "type": "number",
+          "unit": "V",
+          "description": "Anma besleme gerilimi.",
+          "default": 5,
+          "min": 0,
+          "exclusiveMin": true
+        },
+        {
+          "name": "minSupply",
+          "type": "number",
+          "unit": "V",
+          "description": "Çalışma için en düşük besleme gerilimi.",
+          "default": 4,
+          "min": 0
+        },
+        {
+          "name": "supplyCurrent",
+          "type": "number",
+          "unit": "A",
+          "description": "Anma geriliminde çekilen besleme akımı.",
+          "default": 0.008,
+          "min": 0
+        },
+        {
+          "name": "vilRatio",
+          "type": "number",
+          "unit": "",
+          "description": "Giriş alçak eşiği / besleme gerilimi.",
+          "default": 0.16,
+          "min": 0,
+          "max": 1
+        },
+        {
+          "name": "vihRatio",
+          "type": "number",
+          "unit": "",
+          "description": "Giriş yüksek eşiği / besleme gerilimi.",
+          "default": 0.7,
+          "min": 0,
+          "max": 1
+        },
+        {
+          "name": "outputResistance",
+          "type": "number",
+          "unit": "Ω",
+          "description": "Çıkış sürücü direnci.",
+          "default": 100,
+          "min": 0,
+          "exclusiveMin": true
+        },
+        {
+          "name": "transitionTime",
+          "type": "number",
+          "unit": "s",
+          "description": "Çıkış yükselme/düşme süresi.",
+          "default": 1e-8,
+          "min": 0,
+          "exclusiveMin": true
+        },
+        {
+          "name": "propagationDelay",
+          "type": "number",
+          "unit": "s",
+          "description": "Girişten çıkışa gecikme.",
+          "default": 5e-8,
+          "min": 0
+        },
+        {
+          "name": "pullUpResistance",
+          "type": "number",
+          "unit": "Ω",
+          "description": "Dahili çekme dirençlerinin değeri.",
+          "default": 35000,
+          "min": 0,
+          "exclusiveMin": true
+        }
+      ],
+      "limitations": [
+        "DIN’den gelen bitler LOAD yükselişinde yazmaca geçer; MAX7221’in CS seçimi ve eğim denetimi modellenmez.",
+        "Parlaklık (1/32 … 31/32 PWM) ortalama akım olarak uygulanır; 1/32’lik dilimler tek tek üretilmez.",
+        "Tarama tek tek üretilmez: görüntü yazmaçlardan, besleme akımı yanan LED sayısından hesaplanır."
+      ],
+      "validation": {
+        "reference": "Satır/sütun yerleşimi ve parlaklık LedControl ile denendi.",
+        "tests": [
+          "tests/models/display-drivers.test.ts"
+        ]
+      }
+    },
+    {
+      "modelId": "tm1637",
+      "aliases": [],
+      "displayName": {
+        "tr": "6 haneli LED sürücü ve tuş tarayıcı (TM1637)",
+        "en": "6-digit LED driver with key scan (TM1637)"
+      },
+      "category": "digital-ic",
+      "domain": "mixed",
+      "capability": "validated-simplified",
+      "capabilityLabel": "Basitleştirilmiş ve doğrulanmış",
+      "fidelity": "behavioral",
+      "analyses": {
+        "dc": true,
+        "ac": true,
+        "transient": true,
+        "digital": true
+      },
+      "pins": [
+        {
+          "id": "gnd",
+          "role": "ground"
+        },
+        {
+          "id": "seg1",
+          "aliases": [
+            "sg1",
+            "seg1_ks1"
+          ],
+          "optional": true
+        },
+        {
+          "id": "seg2",
+          "aliases": [
+            "sg2"
+          ],
+          "optional": true
+        },
+        {
+          "id": "seg3",
+          "aliases": [
+            "sg3"
+          ],
+          "optional": true
+        },
+        {
+          "id": "seg4",
+          "aliases": [
+            "sg4"
+          ],
+          "optional": true
+        },
+        {
+          "id": "seg5",
+          "aliases": [
+            "sg5"
+          ],
+          "optional": true
+        },
+        {
+          "id": "seg6",
+          "aliases": [
+            "sg6"
+          ],
+          "optional": true
+        },
+        {
+          "id": "seg7",
+          "aliases": [
+            "sg7"
+          ],
+          "optional": true
+        },
+        {
+          "id": "seg8",
+          "aliases": [
+            "sg8"
+          ],
+          "optional": true
+        },
+        {
+          "id": "grid6",
+          "optional": true
+        },
+        {
+          "id": "grid5",
+          "optional": true
+        },
+        {
+          "id": "grid4",
+          "optional": true
+        },
+        {
+          "id": "grid3",
+          "optional": true
+        },
+        {
+          "id": "grid2",
+          "optional": true
+        },
+        {
+          "id": "grid1",
+          "optional": true
+        },
+        {
+          "id": "vdd",
+          "aliases": [
+            "vcc"
+          ],
+          "role": "power"
+        },
+        {
+          "id": "dio",
+          "digital": {
+            "direction": "bidirectional",
+            "drive": "open-drain"
+          }
+        },
+        {
+          "id": "clk",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "k1",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "k2",
+          "digital": {
+            "direction": "input"
+          }
+        }
+      ],
+      "parameters": [
+        {
+          "name": "scanRate",
+          "type": "number",
+          "unit": "Hz",
+          "description": "Altı hanenin tarama hızı; düşük değer benzetimi hızlandırır.",
+          "default": 100,
+          "min": 10,
+          "max": 2000
+        },
+        {
+          "name": "nominalSupply",
+          "type": "number",
+          "unit": "V",
+          "description": "Anma besleme gerilimi.",
+          "default": 5,
+          "min": 0,
+          "exclusiveMin": true
+        },
+        {
+          "name": "minSupply",
+          "type": "number",
+          "unit": "V",
+          "description": "Çalışma için en düşük besleme gerilimi.",
+          "default": 3.3,
+          "min": 0
+        },
+        {
+          "name": "supplyCurrent",
+          "type": "number",
+          "unit": "A",
+          "description": "Anma geriliminde çekilen besleme akımı.",
+          "default": 0.0015,
+          "min": 0
+        },
+        {
+          "name": "vilRatio",
+          "type": "number",
+          "unit": "",
+          "description": "Giriş alçak eşiği / besleme gerilimi.",
+          "default": 0.3,
+          "min": 0,
+          "max": 1
+        },
+        {
+          "name": "vihRatio",
+          "type": "number",
+          "unit": "",
+          "description": "Giriş yüksek eşiği / besleme gerilimi.",
+          "default": 0.7,
+          "min": 0,
+          "max": 1
+        },
+        {
+          "name": "outputResistance",
+          "type": "number",
+          "unit": "Ω",
+          "description": "Çıkış sürücü direnci.",
+          "default": 80,
+          "min": 0,
+          "exclusiveMin": true
+        },
+        {
+          "name": "transitionTime",
+          "type": "number",
+          "unit": "s",
+          "description": "Çıkış yükselme/düşme süresi.",
+          "default": 1e-8,
+          "min": 0,
+          "exclusiveMin": true
+        },
+        {
+          "name": "propagationDelay",
+          "type": "number",
+          "unit": "s",
+          "description": "Girişten çıkışa gecikme.",
+          "default": 5e-8,
+          "min": 0
+        },
+        {
+          "name": "pullUpResistance",
+          "type": "number",
+          "unit": "Ω",
+          "description": "Dahili çekme dirençlerinin değeri.",
+          "default": 10000,
+          "min": 0,
+          "exclusiveMin": true
+        }
+      ],
+      "limitations": [
+        "Ortak anotlu göstergeler içindir: GRID uçları VDD’ye bağlar, SEG uçları 30 mA’e kadar toprağa çeker (veri sayfası orta değeri).",
+        "Parlaklık (1/16 … 14/16) ortalama segment akımı olarak uygulanır.",
+        "Tuşlar yalnız K1/K2 bağlıysa taranır; aynı anda basılan iki tuştan biri okunur."
+      ],
+      "validation": {
+        "reference": "Başla/bitir koşulları, onay biti, otomatik adres, parlaklık ve tuş kodları (0xF7 …) denendi.",
+        "tests": [
+          "tests/models/display-drivers.test.ts"
+        ]
+      }
+    },
+    {
+      "modelId": "tm1637-module",
+      "aliases": [
+        "tm1637-4-digit-display"
+      ],
+      "displayName": {
+        "tr": "4 haneli gösterge modülü (TM1637)",
+        "en": "4-digit display module (TM1637)"
+      },
+      "category": "display",
+      "domain": "mixed",
+      "capability": "validated-simplified",
+      "capabilityLabel": "Basitleştirilmiş ve doğrulanmış",
+      "fidelity": "behavioral",
+      "analyses": {
+        "dc": true,
+        "ac": true,
+        "transient": true,
+        "digital": true
+      },
+      "pins": [
+        {
+          "id": "clk",
+          "aliases": [
+            "scl"
+          ],
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "dio",
+          "aliases": [
+            "sda"
+          ],
+          "digital": {
+            "direction": "bidirectional",
+            "drive": "open-drain"
+          }
+        },
+        {
+          "id": "vcc",
+          "aliases": [
+            "vdd"
+          ],
+          "role": "power"
+        },
+        {
+          "id": "gnd",
+          "role": "ground"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "nominalSupply",
+          "type": "number",
+          "unit": "V",
+          "description": "Anma besleme gerilimi.",
+          "default": 5,
+          "min": 0,
+          "exclusiveMin": true
+        },
+        {
+          "name": "minSupply",
+          "type": "number",
+          "unit": "V",
+          "description": "Çalışma için en düşük besleme gerilimi.",
+          "default": 3.3,
+          "min": 0
+        },
+        {
+          "name": "supplyCurrent",
+          "type": "number",
+          "unit": "A",
+          "description": "Anma geriliminde çekilen besleme akımı.",
+          "default": 0.0015,
+          "min": 0
+        },
+        {
+          "name": "vilRatio",
+          "type": "number",
+          "unit": "",
+          "description": "Giriş alçak eşiği / besleme gerilimi.",
+          "default": 0.3,
+          "min": 0,
+          "max": 1
+        },
+        {
+          "name": "vihRatio",
+          "type": "number",
+          "unit": "",
+          "description": "Giriş yüksek eşiği / besleme gerilimi.",
+          "default": 0.7,
+          "min": 0,
+          "max": 1
+        },
+        {
+          "name": "outputResistance",
+          "type": "number",
+          "unit": "Ω",
+          "description": "Çıkış sürücü direnci.",
+          "default": 80,
+          "min": 0,
+          "exclusiveMin": true
+        },
+        {
+          "name": "transitionTime",
+          "type": "number",
+          "unit": "s",
+          "description": "Çıkış yükselme/düşme süresi.",
+          "default": 1e-8,
+          "min": 0,
+          "exclusiveMin": true
+        },
+        {
+          "name": "propagationDelay",
+          "type": "number",
+          "unit": "s",
+          "description": "Girişten çıkışa gecikme.",
+          "default": 5e-8,
+          "min": 0
+        },
+        {
+          "name": "pullUpResistance",
+          "type": "number",
+          "unit": "Ω",
+          "description": "Dahili çekme dirençlerinin değeri.",
+          "default": 10000,
+          "min": 0,
+          "exclusiveMin": true
+        }
+      ],
+      "limitations": [
+        "Tarama tek tek üretilmez: görüntü yazmaçlardan, besleme akımı yanan LED sayısından hesaplanır.",
+        "İkinci hanenin nokta biti (bit 7) saat göstergesindeki iki noktayı yakar."
+      ],
+      "validation": {
+        "reference": "TM1637Display kütüphanesiyle sayı, iki nokta ve parlaklık denendi.",
+        "tests": [
+          "tests/models/display-drivers.test.ts"
+        ]
+      }
+    },
+    {
+      "modelId": "ws2811",
+      "aliases": [],
+      "displayName": {
+        "tr": "Adreslenebilir üç kanallı LED sürücü (WS2811)",
+        "en": "Addressable three-channel LED driver (WS2811)"
+      },
+      "category": "digital-ic",
+      "domain": "mixed",
+      "capability": "validated-simplified",
+      "capabilityLabel": "Basitleştirilmiş ve doğrulanmış",
+      "fidelity": "behavioral",
+      "analyses": {
+        "dc": true,
+        "ac": true,
+        "transient": true,
+        "digital": true
+      },
+      "pins": [
+        {
+          "id": "outr",
+          "aliases": [
+            "r"
+          ],
+          "optional": true
+        },
+        {
+          "id": "outg",
+          "aliases": [
+            "g"
+          ],
+          "optional": true
+        },
+        {
+          "id": "outb",
+          "aliases": [
+            "b"
+          ],
+          "optional": true
+        },
+        {
+          "id": "gnd",
+          "role": "ground"
+        },
+        {
+          "id": "do",
+          "aliases": [
+            "dout"
+          ],
+          "optional": true,
+          "digital": {
+            "direction": "output",
+            "drive": "push-pull"
+          }
+        },
+        {
+          "id": "din",
+          "aliases": [
+            "di"
+          ],
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "set",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "vdd",
+          "aliases": [
+            "vcc"
+          ],
+          "role": "power"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "nominalSupply",
+          "type": "number",
+          "unit": "V",
+          "description": "Anma besleme gerilimi.",
+          "default": 5,
+          "min": 0,
+          "exclusiveMin": true
+        },
+        {
+          "name": "minSupply",
+          "type": "number",
+          "unit": "V",
+          "description": "Çalışma için en düşük besleme gerilimi.",
+          "default": 3.5,
+          "min": 0
+        },
+        {
+          "name": "supplyCurrent",
+          "type": "number",
+          "unit": "A",
+          "description": "Anma geriliminde çekilen besleme akımı.",
+          "default": 0.001,
+          "min": 0
+        },
+        {
+          "name": "vilRatio",
+          "type": "number",
+          "unit": "",
+          "description": "Giriş alçak eşiği / besleme gerilimi.",
+          "default": 0.3,
+          "min": 0,
+          "max": 1
+        },
+        {
+          "name": "vihRatio",
+          "type": "number",
+          "unit": "",
+          "description": "Giriş yüksek eşiği / besleme gerilimi.",
+          "default": 0.7,
+          "min": 0,
+          "max": 1
+        },
+        {
+          "name": "outputResistance",
+          "type": "number",
+          "unit": "Ω",
+          "description": "Çıkış sürücü direnci.",
+          "default": 50,
+          "min": 0,
+          "exclusiveMin": true
+        },
+        {
+          "name": "transitionTime",
+          "type": "number",
+          "unit": "s",
+          "description": "Çıkış yükselme/düşme süresi.",
+          "default": 1e-8,
+          "min": 0,
+          "exclusiveMin": true
+        },
+        {
+          "name": "propagationDelay",
+          "type": "number",
+          "unit": "s",
+          "description": "Girişten çıkışa gecikme.",
+          "default": 5e-8,
+          "min": 0
+        },
+        {
+          "name": "pullUpResistance",
+          "type": "number",
+          "unit": "Ω",
+          "description": "Dahili çekme dirençlerinin değeri.",
+          "default": 35000,
+          "min": 0,
+          "exclusiveMin": true
+        }
+      ],
+      "limitations": [
+        "Her çıkış, 256 kademeli PWM’in ortalaması olan 0–18,5 mA akım çeker; 400 Hz’lik PWM dalgası üretilmez.",
+        "Hızlı ve yavaş kip (SET) aynı eşikle çözülür: 0,56 µs’den uzun darbe 1’dir."
+      ],
+      "validation": {
+        "reference": "Çıkış akımları ve zincirde ikinci yongaya aktarılan bitler denendi.",
+        "tests": [
+          "tests/models/display-drivers.test.ts"
+        ]
+      }
+    },
+    {
+      "modelId": "ws2812b",
+      "aliases": [
+        "ws2812",
+        "neopixel",
+        "sk6812",
+        "ws2812b-strip"
+      ],
+      "displayName": {
+        "tr": "Adreslenebilir RGB LED (WS2812B / SK6812)",
+        "en": "Addressable RGB LED (WS2812B / SK6812)"
+      },
+      "category": "display",
+      "domain": "mixed",
+      "capability": "validated-simplified",
+      "capabilityLabel": "Basitleştirilmiş ve doğrulanmış",
+      "fidelity": "behavioral",
+      "analyses": {
+        "dc": true,
+        "ac": true,
+        "transient": true,
+        "digital": true
+      },
+      "pins": [
+        {
+          "id": "vdd",
+          "aliases": [
+            "5v",
+            "5vdc",
+            "vcc",
+            "vp"
+          ],
+          "role": "power"
+        },
+        {
+          "id": "gnd",
+          "aliases": [
+            "vss",
+            "g",
+            "n"
+          ],
+          "role": "ground"
+        },
+        {
+          "id": "din",
+          "aliases": [
+            "di",
+            "in"
+          ],
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "dout",
+          "aliases": [
+            "do",
+            "out"
+          ],
+          "optional": true,
+          "digital": {
+            "direction": "output",
+            "drive": "push-pull"
+          }
+        }
+      ],
+      "parameters": [
+        {
+          "name": "leds",
+          "type": "number",
+          "unit": "",
+          "description": "Zincirdeki LED sayısı (halka, çubuk ve şeritler için).",
+          "default": 1,
+          "min": 1,
+          "max": 256
+        },
+        {
+          "name": "channelCurrent",
+          "type": "number",
+          "unit": "A",
+          "description": "Bir renk kanalının tam parlaklıktaki akımı.",
+          "default": 0.012,
+          "min": 0,
+          "max": 0.04
+        },
+        {
+          "name": "nominalSupply",
+          "type": "number",
+          "unit": "V",
+          "description": "Anma besleme gerilimi.",
+          "default": 5,
+          "min": 0,
+          "exclusiveMin": true
+        },
+        {
+          "name": "minSupply",
+          "type": "number",
+          "unit": "V",
+          "description": "Çalışma için en düşük besleme gerilimi.",
+          "default": 3.5,
+          "min": 0
+        },
+        {
+          "name": "supplyCurrent",
+          "type": "number",
+          "unit": "A",
+          "description": "Anma geriliminde çekilen besleme akımı.",
+          "default": 0.0006,
+          "min": 0
+        },
+        {
+          "name": "vilRatio",
+          "type": "number",
+          "unit": "",
+          "description": "Giriş alçak eşiği / besleme gerilimi.",
+          "default": 0.14,
+          "min": 0,
+          "max": 1
+        },
+        {
+          "name": "vihRatio",
+          "type": "number",
+          "unit": "",
+          "description": "Giriş yüksek eşiği / besleme gerilimi.",
+          "default": 0.54,
+          "min": 0,
+          "max": 1
+        },
+        {
+          "name": "outputResistance",
+          "type": "number",
+          "unit": "Ω",
+          "description": "Çıkış sürücü direnci.",
+          "default": 50,
+          "min": 0,
+          "exclusiveMin": true
+        },
+        {
+          "name": "transitionTime",
+          "type": "number",
+          "unit": "s",
+          "description": "Çıkış yükselme/düşme süresi.",
+          "default": 1e-8,
+          "min": 0,
+          "exclusiveMin": true
+        },
+        {
+          "name": "propagationDelay",
+          "type": "number",
+          "unit": "s",
+          "description": "Girişten çıkışa gecikme.",
+          "default": 5e-8,
+          "min": 0
+        },
+        {
+          "name": "pullUpResistance",
+          "type": "number",
+          "unit": "Ω",
+          "description": "Dahili çekme dirençlerinin değeri.",
+          "default": 35000,
+          "min": 0,
+          "exclusiveMin": true
+        }
+      ],
+      "limitations": [
+        "Renk kanalları ortalama akımla modellenir: \\( I = N_{LED}\\,(0{,}6\\,\\text{mA}) + \\sum I_{kanal}\\,d/255 \\); PWM dalgası üretilmez.",
+        "Veri sırası yeşil–kırmızı–mavidir. 3,3 V’luk kartla 5 V beslemede çalışır (V_IH = 2,7 V), eski WS2812 sürümleri 3,5 V ister.",
+        "SK6812’nin dört kanallı (RGBW) türü modellenmez."
+      ],
+      "validation": {
+        "reference": "Bit zamanlaması, zincirleme, çekilen akım ve 50 µs sıfırlama aralığı denendi.",
+        "tests": [
+          "tests/models/display-drivers.test.ts"
+        ]
+      }
+    },
+    {
       "modelId": "arduino-uno",
       "aliases": [
         "arduino-uno-r3",
@@ -87331,33 +88652,6 @@
       "parameters": [],
       "limitations": [
         "Uygulanmadı: I²C/SPI ekran denetleyici modeli uygulanmadı. Bileşen simülasyonda açık devre sayılır ve tanılama ile bildirilir."
-      ]
-    },
-    {
-      "modelId": "neopixel",
-      "aliases": [
-        "ws2812",
-        "ws2812b"
-      ],
-      "displayName": {
-        "tr": "Adreslenebilir LED (WS2812)",
-        "en": "Addressable LED (WS2812)"
-      },
-      "category": "output",
-      "domain": "none",
-      "capability": "not-implemented",
-      "capabilityLabel": "Uygulanmadı",
-      "fidelity": "none",
-      "analyses": {
-        "dc": false,
-        "ac": false,
-        "transient": false,
-        "digital": false
-      },
-      "pins": [],
-      "parameters": [],
-      "limitations": [
-        "Uygulanmadı: Tek hat zamanlama protokolü modeli uygulanmadı. Bileşen simülasyonda açık devre sayılır ve tanılama ile bildirilir."
       ]
     },
     {

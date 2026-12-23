@@ -16,11 +16,11 @@ kayıtlardır; elle yazılmış iddia içermez.
 
 ## Özet
 
-- Kayıtlı model: **443**
+- Kayıtlı model: **449**
 - Tam uygulanmış ve doğrulanmış: **23**
-- Basitleştirilmiş ve doğrulanmış: **417**
+- Basitleştirilmiş ve doğrulanmış: **424**
 - Deneysel: **0**
-- Uygulanmadı (yalnızca kayıt arayüzü): **3**
+- Uygulanmadı (yalnızca kayıt arayüzü): **2**
 
 PC 3 bileşen kütüphanesindeki 100 bileşen türünün TAMAMI simülasyona hazır DEĞİLDİR. Bir bileşen tanımı, `simulation.modelId`
 alanıyla (veya tanım kimliği / takma adıyla) aşağıdaki modellerden birine eşlenirse simüle edilir; aksi halde açıkça bildirilir.
@@ -544,6 +544,13 @@ Simülasyon, fiziksel bir devrenin güvenliğini garanti etmez.
 | `mcp23s17` | SPI 16 bit giriş/çıkış genişletici (MCP23S17) | mixed | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | ✓ | `tests/models/port-expanders.test.ts` |
 | `pca9685` | 16 kanallı I²C PWM sürücü (PCA9685) | mixed | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | ✓ | `tests/models/port-expanders.test.ts` |
 | `pca9685-module` | 16 kanallı servo sürücü kartı (PCA9685) | mixed | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | ✓ | `tests/models/port-expanders.test.ts` |
+| `max7219` | 8 haneli LED gösterge sürücüsü (MAX7219) | mixed | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | ✓ | `tests/models/display-drivers.test.ts` |
+| `max7219-digit-module` | 8 haneli 7 segment gösterge modülü (MAX7219) | mixed | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | ✓ | `tests/models/display-drivers.test.ts` |
+| `max7219-matrix-module` | 8×8 LED matris modülü (MAX7219) | mixed | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | ✓ | `tests/models/display-drivers.test.ts` |
+| `tm1637` | 6 haneli LED sürücü ve tuş tarayıcı (TM1637) | mixed | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | ✓ | `tests/models/display-drivers.test.ts` |
+| `tm1637-module` | 4 haneli gösterge modülü (TM1637) | mixed | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | ✓ | `tests/models/display-drivers.test.ts` |
+| `ws2811` | Adreslenebilir üç kanallı LED sürücü (WS2811) | mixed | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | ✓ | `tests/models/display-drivers.test.ts` |
+| `ws2812b` | Adreslenebilir RGB LED (WS2812B / SK6812) | mixed | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | ✓ | `tests/models/display-drivers.test.ts` |
 | `arduino-uno` | Arduino Uno R3 | microcontroller | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | ✓ | `tests/mcu/mcu.test.ts`, `tests/sketch/boards.test.ts` |
 | `arduino-nano` | Arduino Nano (Classic) | microcontroller | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | ✓ | `tests/mcu/mcu.test.ts`, `tests/sketch/boards.test.ts` |
 | `arduino-pro-mini` | Arduino Pro Mini (5 V, 16 MHz) | mixed | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | ✓ | `tests/sketch/boards.test.ts` |
@@ -590,7 +597,6 @@ Simülasyon, fiziksel bir devrenin güvenliğini garanti etmez.
 | `mcu-z80` | Zilog Z80 | mixed | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | ✓ | `tests/sketch/boards.test.ts` |
 | `mcu-65c02` | WDC 65C02 | mixed | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | ✓ | `tests/sketch/boards.test.ts` |
 | `oled-ssd1306` | OLED ekran (SSD1306) | none | Uygulanmadı | — | — | — | — | — | — |
-| `neopixel` | Adreslenebilir LED (WS2812) | none | Uygulanmadı | — | — | — | — | — | — |
 | `rtc-ds3231` | Gerçek zaman saati | none | Uygulanmadı | — | — | — | — | — | — |
 
 ## Model sınırlamaları
@@ -4311,6 +4317,71 @@ Doğrulama: Servo darbe genişliği ve adres köprüsü denendi.
 - Yeni görev oranı bir sonraki PWM çevriminin başında uygulanır; kapatma ve sürekli açık bitleri hemen etkilidir.
 - Yazılım sıfırlaması (genel çağrı adresi 0x00, 0x06) ve harici saat girişi (EXTCLK) desteklenmez.
 - Çıkışlardaki 220 Ω dirençler modele katılıdır; V+ klemensinin ters bağlanma koruması modellenmez.
+
+### `max7219` — 8 haneli LED gösterge sürücüsü (MAX7219)
+
+Takma adlar: `max7221`
+
+Doğrulama: R_SET tablosu, Code B çözümü, tarama sınırı, parlaklık oranı ve DOUT zinciri denendi.
+
+- DIN’den gelen bitler LOAD yükselişinde yazmaca geçer; MAX7221’in CS seçimi ve eğim denetimi modellenmez.
+- Parlaklık (1/32 … 31/32 PWM) ortalama akım olarak uygulanır; 1/32’lik dilimler tek tek üretilmez.
+- Tepe segment akımı ISET direncinden \( 40\,\text{mA}\,(11{,}8\,\text{k}\Omega / R_{SET})^{0{,}8} \) ile bulunur (veri sayfası tablosuna ±%5).
+- Tarama hızı parametredir (varsayılan 100 Hz); akım ortalamaları bundan etkilenmez.
+
+### `max7219-digit-module` — 8 haneli 7 segment gösterge modülü (MAX7219)
+
+Takma adlar: `max7219-8-digit-display`
+
+Doğrulama: LedControl ile sayı ve karakter yazma, zincirleme iki modül denendi.
+
+- DIN’den gelen bitler LOAD yükselişinde yazmaca geçer; MAX7221’in CS seçimi ve eğim denetimi modellenmez.
+- Parlaklık (1/32 … 31/32 PWM) ortalama akım olarak uygulanır; 1/32’lik dilimler tek tek üretilmez.
+- Tarama tek tek üretilmez: görüntü yazmaçlardan, besleme akımı yanan LED sayısından hesaplanır.
+
+### `max7219-matrix-module` — 8×8 LED matris modülü (MAX7219)
+
+Takma adlar: `max7219-dot-matrix-module`
+
+Doğrulama: Satır/sütun yerleşimi ve parlaklık LedControl ile denendi.
+
+- DIN’den gelen bitler LOAD yükselişinde yazmaca geçer; MAX7221’in CS seçimi ve eğim denetimi modellenmez.
+- Parlaklık (1/32 … 31/32 PWM) ortalama akım olarak uygulanır; 1/32’lik dilimler tek tek üretilmez.
+- Tarama tek tek üretilmez: görüntü yazmaçlardan, besleme akımı yanan LED sayısından hesaplanır.
+
+### `tm1637` — 6 haneli LED sürücü ve tuş tarayıcı (TM1637)
+
+Doğrulama: Başla/bitir koşulları, onay biti, otomatik adres, parlaklık ve tuş kodları (0xF7 …) denendi.
+
+- Ortak anotlu göstergeler içindir: GRID uçları VDD’ye bağlar, SEG uçları 30 mA’e kadar toprağa çeker (veri sayfası orta değeri).
+- Parlaklık (1/16 … 14/16) ortalama segment akımı olarak uygulanır.
+- Tuşlar yalnız K1/K2 bağlıysa taranır; aynı anda basılan iki tuştan biri okunur.
+
+### `tm1637-module` — 4 haneli gösterge modülü (TM1637)
+
+Takma adlar: `tm1637-4-digit-display`
+
+Doğrulama: TM1637Display kütüphanesiyle sayı, iki nokta ve parlaklık denendi.
+
+- Tarama tek tek üretilmez: görüntü yazmaçlardan, besleme akımı yanan LED sayısından hesaplanır.
+- İkinci hanenin nokta biti (bit 7) saat göstergesindeki iki noktayı yakar.
+
+### `ws2811` — Adreslenebilir üç kanallı LED sürücü (WS2811)
+
+Doğrulama: Çıkış akımları ve zincirde ikinci yongaya aktarılan bitler denendi.
+
+- Her çıkış, 256 kademeli PWM’in ortalaması olan 0–18,5 mA akım çeker; 400 Hz’lik PWM dalgası üretilmez.
+- Hızlı ve yavaş kip (SET) aynı eşikle çözülür: 0,56 µs’den uzun darbe 1’dir.
+
+### `ws2812b` — Adreslenebilir RGB LED (WS2812B / SK6812)
+
+Takma adlar: `ws2812`, `neopixel`, `sk6812`, `ws2812b-strip`
+
+Doğrulama: Bit zamanlaması, zincirleme, çekilen akım ve 50 µs sıfırlama aralığı denendi.
+
+- Renk kanalları ortalama akımla modellenir: \( I = N_{LED}\,(0{,}6\,\text{mA}) + \sum I_{kanal}\,d/255 \); PWM dalgası üretilmez.
+- Veri sırası yeşil–kırmızı–mavidir. 3,3 V’luk kartla 5 V beslemede çalışır (V_IH = 2,7 V), eski WS2812 sürümleri 3,5 V ister.
+- SK6812’nin dört kanallı (RGBW) türü modellenmez.
 
 ### `arduino-uno` — Arduino Uno R3
 

@@ -449,7 +449,9 @@ export class DigitalOutputBridge implements AnalogElement {
       return true;
     }
     const now = this.factors(time, false);
-    this.alphaFrom = now.alpha;
+    // Tamamen bırakılmış çıkış yeni seviyesine doğrudan bağlanır: eski raydan başlasaydı, önce 0 sürüp
+    // bırakan bir uç 1 sürmeye geçerken hattı birkaç nanosaniye alçağa çekerdi.
+    this.alphaFrom = this.zetaTo === 0 && time >= this.rampEnd ? alphaTo : now.alpha;
     this.zetaFrom = now.zeta;
     this.alphaTo = alphaTo;
     this.zetaTo = zetaTo;

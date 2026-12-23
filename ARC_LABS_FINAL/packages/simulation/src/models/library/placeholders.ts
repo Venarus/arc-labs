@@ -24,7 +24,6 @@ interface Placeholder {
 const PLACEHOLDERS: Placeholder[] = [
   // Karmaşık modüller ve doğrulanmış davranışı henüz kurulmamış parçalar
   { modelId: 'oled-ssd1306', aliases: ['oled', 'oled-128x64'], tr: 'OLED ekran (SSD1306)', en: 'OLED display (SSD1306)', category: 'display', reason: 'I²C/SPI ekran denetleyici modeli uygulanmadı.' },
-  { modelId: 'neopixel', aliases: ['ws2812', 'ws2812b'], tr: 'Adreslenebilir LED (WS2812)', en: 'Addressable LED (WS2812)', category: 'output', reason: 'Tek hat zamanlama protokolü modeli uygulanmadı.' },
   // 'l298n' / 'l293d' yer tutucusu kaldırıldı: gerçek modeller src/models/library/drivers.ts içindedir
   // ('l293d' ve takma adları 'l298n', 'l298hn', 'l298p' olan 'l298'). Genel 'motor-driver' takma adı
   // belirli bir parçayı göstermediği için artık kullanılmaz.
