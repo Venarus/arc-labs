@@ -12,12 +12,12 @@ import { sketchTarget } from '../../sketch/arduino.ts';
 import { SketchBoard } from '../../sketch/board.ts';
 import { BOARD_PROFILES } from '../../sketch/profiles.ts';
 import type { BoardPower, BoardProfile } from '../../sketch/profiles.ts';
-import { Toggle, softplus, toggling } from '../elements/functional.ts';
-import type { Flow } from '../elements/functional.ts';
+import { toggling } from '../elements/functional.ts';
 import type { ComponentSimulationModel, ParameterSpec } from '../types.ts';
 import { booleanParam, live } from './helpers.ts';
 import { chip } from './part.ts';
 import type { PartBuilder } from './part.ts';
+import { Feed, lesser } from './switching.ts';
 
 const TESTS = 'tests/sketch/boards.test.ts';
 
@@ -41,41 +41,6 @@ export const SKETCH_LIMITS = [
     'çoğu) satır numarasıyla bildirilir. Wi-Fi, Bluetooth, dosya sistemi ve FreeRTOS görevleri yoktur.',
   'Bacaklar sabit çıkış direnci ve ideal eşiklerle modellenir; bacak başına akım sınırı ve koruma diyotları yoktur.',
 ];
-
-/** min(a, b) – köşesi yuvarlatılmış. */
-const lesser = (a: number, b: number): number => b - softplus(b - a, 0.02);
-
-/** İki uç arasındaki gerilimi okuyan işlev: eleman yazarken `f.v`, durum denetiminde uç gerilimleri. */
-type Between = (a: number, b: number) => number;
-
-/**
- * Kart üstü besleme kolu. Yalnızca akım verir: çıkış anma geriliminin üstüne çekilirse geri akım almaz.
- * Akım sınırı aşılınca kol "sınırlı" duruma geçer (çoklu sigorta, düzenleyicinin akım sınırı) ve yük
- * hafifleyince kendiliğinden döner. İki durumun her biri tek başına düzgün bir eğri olduğu için çözücü
- * zorlanmaz.
- */
-class Feed {
-  readonly limited: Toggle;
-  private readonly from: number;
-  private readonly out: number;
-  private readonly wanted: (v: Between) => number;
-  private readonly limit: number;
-
-  constructor(from: number, out: number, ground: number, target: (v: Between) => number, ohms: number, limit: number) {
-    this.from = from;
-    this.out = out;
-    this.limit = limit;
-    this.wanted = (v) => softplus((target(v) - v(out, ground)) / ohms, 2e-3 / ohms);
-    const wanted = (volts: Float64Array): number => this.wanted((a, b) => (volts[a] as number) - (volts[b] as number));
-    this.limited = new Toggle({ rise: (volts) => wanted(volts) - limit, fall: (volts) => 0.5 * limit - wanted(volts), seconds: 1e-6 });
-  }
-
-  currents(f: Flow): void {
-    const wanted = this.wanted((a, b) => f.v(a, b));
-    const share = f.level(this.limited.ramp);
-    f.flow(this.from, this.out, share === 0 ? wanted : (1 - share) * wanted + share * this.limit * Math.tanh((2 * wanted) / this.limit));
-  }
-}
 
 /**
  * Kart üstü besleme: USB ya da VIN → 5 V → 3,3 V. Bağlı olmayan uçlar da hesaplanır, çünkü işlemci

@@ -91,6 +91,16 @@ export const DEVICE_INPUTS: Readonly<Record<string, DeviceInput>> = {
   soundLevel: { name: { tr: 'Ses düzeyi', en: 'Sound level' }, unit: 'dB', unitSymbol: 'dB', min: 0, max: 130 },
   soundFrequency: { name: { tr: 'Ses frekansı', en: 'Sound frequency' }, unit: 'Hz', unitSymbol: 'Hz', min: 20, max: 20000, model: 'frequency' },
 
+  /* ---- settings of converters and drivers */
+  outputVoltage: { name: { tr: 'Çıkış gerilimi (trimpot)', en: 'Output voltage (trimmer)' }, unit: 'V', unitSymbol: 'V', min: 0.8, max: 37 },
+  currentLimit: { name: { tr: 'Akım sınırı (trimpot)', en: 'Current limit (trimmer)' }, unit: 'A', unitSymbol: 'A', min: 0.05, max: 2.5, note: 'Sürücünün bir sargıya vereceği en büyük akım.' },
+  chargeCurrent: { name: { tr: 'Şarj akımı (R_PROG)', en: 'Charge current (R_PROG)' }, unit: 'A', unitSymbol: 'A', min: 0.05, max: 1.2 },
+  conversion: {
+    name: { tr: 'Dönüştürücü benzetimi', en: 'Converter simulation' },
+    choices: ['averaged', 'switching'],
+    note: 'averaged: anahtarlama döneminin ortalaması (hızlı). switching: her anahtarlama ayrı ayrı (bobin dalgalanması görünür, yavaş).',
+  },
+
   /* ---- values of a series part */
   wiperStart: { name: { tr: 'Başlangıç konumu', en: 'Start position' }, ...PERCENT, min: 0, max: 100 },
 };

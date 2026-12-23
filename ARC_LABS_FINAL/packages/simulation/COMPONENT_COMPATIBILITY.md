@@ -16,9 +16,9 @@ kayıtlardır; elle yazılmış iddia içermez.
 
 ## Özet
 
-- Kayıtlı model: **390**
+- Kayıtlı model: **420**
 - Tam uygulanmış ve doğrulanmış: **23**
-- Basitleştirilmiş ve doğrulanmış: **363**
+- Basitleştirilmiş ve doğrulanmış: **393**
 - Deneysel: **0**
 - Uygulanmadı (yalnızca kayıt arayüzü): **4**
 
@@ -390,6 +390,36 @@ Simülasyon, fiziksel bir devrenin güvenliğini garanti etmez.
 | `resistor-network-isolated` | Direnç dizisi (yalıtılmış, en çok 8 dirençli) | analog | Tam uygulanmış ve doğrulanmış | ideal | ✓ | ✓ | ✓ | — | `tests/models/families.test.ts` |
 | `l293d` | L293D dörtlü yarım H köprü sürücüsü | analog | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | — | `tests/models/drivers.test.ts` |
 | `l298` | L298 çift tam köprü sürücüsü | analog | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | — | `tests/models/drivers.test.ts` |
+| `drv8833` | Çift H köprüsü (DRV8833) | analog | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | — | `tests/models/motor-drivers.test.ts` |
+| `tb6612fng` | Çift motor sürücü (TB6612FNG) | analog | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | — | `tests/models/motor-drivers.test.ts` |
+| `l9110s` | H köprüsü (L9110S) | analog | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | — | `tests/models/motor-drivers.test.ts` |
+| `l9110s-module` | Çift motor sürücü modülü (L9110S) | analog | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | — | `tests/models/motor-drivers.test.ts` |
+| `l298n-module` | Çift motor sürücü modülü (L298N) | analog | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | — | `tests/models/motor-drivers.test.ts` |
+| `a4988` | Adım motoru sürücüsü (A4988) | analog | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | — | `tests/models/motor-drivers.test.ts` |
+| `drv8825` | Adım motoru sürücüsü (DRV8825) | analog | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | — | `tests/models/motor-drivers.test.ts` |
+| `irf520-module` | MOSFET anahtar modülü (IRF520) | analog | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | — | `tests/models/motor-drivers.test.ts` |
+| `ir2101` | Üst/alt kapı sürücüsü (IR2101) | analog | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | — | `tests/models/gate-drivers.test.ts` |
+| `ir2104` | Yarım köprü sürücüsü (IR2104) | analog | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | — | `tests/models/gate-drivers.test.ts` |
+| `ir2110` | Üst/alt kapı sürücüsü (IR2110) | analog | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | — | `tests/models/gate-drivers.test.ts` |
+| `ir2184` | Yarım köprü sürücüsü (IR2184) | analog | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | — | `tests/models/gate-drivers.test.ts` |
+| `ir2153` | Osilatörlü yarım köprü sürücüsü (IR2153) | analog | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | — | `tests/models/gate-drivers.test.ts` |
+| `tc4420` | Kapı sürücüsü (TC4420, 6 A) | analog | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | — | `tests/models/gate-drivers.test.ts` |
+| `tc4427` | Kapı sürücüsü (TC4427, 2 × 1,5 A) | analog | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | — | `tests/models/gate-drivers.test.ts` |
+| `dc-dc-module` | Ayarlı DC-DC dönüştürücü modülü | analog | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | — | `tests/models/power-converters.test.ts` |
+| `buck-regulator` | Düşürücü anahtarlamalı düzenleyici | analog | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | — | `tests/models/power-converters.test.ts` |
+| `boost-regulator` | Yükseltici anahtarlamalı düzenleyici | analog | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | — | `tests/models/power-converters.test.ts` |
+| `icl7660` | Yük pompalı gerilim çevirici (ICL7660) | analog | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | — | `tests/models/power-converters.test.ts` |
+| `hlk-pm01` | Yalıtımlı AC-DC modülü (HLK-PM01) | analog | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | — | `tests/models/power-converters.test.ts` |
+| `tl494` | PWM denetleyicisi (TL494) | analog | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | — | `tests/models/pwm-controllers.test.ts` |
+| `sg3525a` | PWM denetleyicisi (SG3525A) | analog | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | — | `tests/models/pwm-controllers.test.ts` |
+| `uc3842` | Akım denetimli PWM denetleyicisi (UC3842) | analog | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | — | `tests/models/pwm-controllers.test.ts` |
+| `mc34063a` | Anahtarlamalı düzenleyici denetleyicisi (MC34063A) | analog | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | — | `tests/models/pwm-controllers.test.ts` |
+| `viper22a` | Yüksek gerilimli anahtarlamalı düzenleyici (VIPer22A) | analog | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | — | `tests/models/pwm-controllers.test.ts` |
+| `ltc4054` | Li-ion şarj denetleyicisi (LTC4054) | analog | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | — | `tests/models/chargers.test.ts` |
+| `mcp73831` | Li-ion şarj denetleyicisi (MCP73831) | analog | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | — | `tests/models/chargers.test.ts` |
+| `tp4056` | Li-ion şarj denetleyicisi (TP4056) | analog | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | — | `tests/models/chargers.test.ts` |
+| `tp4056-module` | Korumalı Li-ion şarj modülü (TP4056 + DW01A) | analog | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | — | `tests/models/chargers.test.ts` |
+| `dw01a` | Tek hücreli Li-ion koruma tümdevresi (DW01A) | analog | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | — | `tests/models/chargers.test.ts` |
 | `74hc00` | 74HC00 dörtlü NAND | digital | Basitleştirilmiş ve doğrulanmış | davranışsal | — | — | — | ✓ | `tests/digital/gates.test.ts`, `tests/mixed/mixed.test.ts` |
 | `74hc04` | 74HC04 altılı evirici | digital | Basitleştirilmiş ve doğrulanmış | davranışsal | — | — | — | ✓ | `tests/digital/gates.test.ts`, `tests/mixed/mixed.test.ts` |
 | `74hc08` | 74HC08 dörtlü AND | digital | Basitleştirilmiş ve doğrulanmış | davranışsal | — | — | — | ✓ | `tests/digital/gates.test.ts`, `tests/mixed/mixed.test.ts` |
@@ -2734,6 +2764,253 @@ Doğrulama: İşlev tablosu, 1 A ve 2 A’de V_CEsat(H)/V_CEsat(L), algılama di
 - L298’de kenetleme diyodu YOKTUR: endüktif yük için dışarıdan hızlı diyotlar gerekir (veri sayfası §5.3). Model diyot eklemez.
 - Kapalı durumdaki durgun akımlar için veri sayfası yalnızca en büyük değer verir (I_S ≤ 4 mA, I_SS ≤ 6 mA); model bu sınırları kullanır.
 - Modellenmeyenler: anahtarlama gecikmeleri (yalnızca 0,7 µs geçiş süresi), ısıl koruma ve ısınma, tepe akımı süresi, VSS < 4,5 V altındaki davranış (çıkışlar kapalı sayılır). Bağlı olmayan IN / EN girişi alçak sayılır ve uyarı verilir.
+
+### `drv8833` — Çift H köprüsü (DRV8833)
+
+Doğrulama: TI SLVSAR1 doğruluk tablosu: 00 boşta, 10 ileri, 01 geri, 11 fren; R_DS(on) = 360 mΩ (üst + alt)
+
+- Aşırı akım ve aşırı sıcaklık koruması devreye girmez; sınır aşımı yalnızca parça sınırı olarak bildirilir.
+- AISEN/BISEN direnciyle akım sınırlama (PWM kıyma) modellenmez; direnç seri direnç olarak hesaba girer.
+
+### `tb6612fng` — Çift motor sürücü (TB6612FNG)
+
+Takma adlar: `tb6612`
+
+Doğrulama: Toshiba TB6612FNG doğruluk tablosu (CW, CCW, kısa fren, durma, bekleme); V_IH = 0,7·V_CC, V_IL = 0,3·V_CC
+
+- Aşırı akım ve aşırı sıcaklık koruması devreye girmez; sınır aşımı yalnızca parça sınırı olarak bildirilir.
+
+### `l9110s` — H köprüsü (L9110S)
+
+Doğrulama: L9110S doğruluk tablosu; 750 mA yükte toplam gerilim düşümü yaklaşık 1,2 V
+
+- Aşırı akım ve aşırı sıcaklık koruması devreye girmez; sınır aşımı yalnızca parça sınırı olarak bildirilir.
+- İki giriş aynı seviyedeyken iki çıkış da GND'ye çekilir (fren). Üreticilerin veri sayfaları 11 durumunda ayrışır.
+
+### `l9110s-module` — Çift motor sürücü modülü (L9110S)
+
+Doğrulama: L9110S doğruluk tablosu; 750 mA yükte toplam gerilim düşümü yaklaşık 1,2 V
+
+- Aşırı akım ve aşırı sıcaklık koruması devreye girmez; sınır aşımı yalnızca parça sınırı olarak bildirilir.
+- İki giriş aynı seviyedeyken iki çıkış da GND'ye çekilir (fren). Üreticilerin veri sayfaları 11 durumunda ayrışır.
+
+### `l298n-module` — Çift motor sürücü modülü (L298N)
+
+Doğrulama: ST L298 veri sayfası: 1 A'de V_CEsat(üst) = 1,35 V, V_CEsat(alt) = 1,2 V; ENABLE alçakken çıkışlar boşta
+
+- Aşırı akım ve aşırı sıcaklık koruması devreye girmez; sınır aşımı yalnızca parça sınırı olarak bildirilir.
+- ENA/ENB bağlanmamışsa üzerlerindeki köprü takılı sayılır (kanal hep açık). 78M05 köprüsü takılıdır: +12V beslenince +5V ucu 5 V verir.
+- Çıkış katının doyma gerilimi sabit gerilim + dirençtir (1 A'de toplam yaklaşık 2,5 V).
+
+### `a4988` — Adım motoru sürücüsü (A4988)
+
+Takma adlar: `a4988-module`
+
+Doğrulama: Allegro A4988 Tablo 1–2: MS1–MS3 ile 1, 1/2, 1/4, 1/8, 1/16 adım; HOME 45° (%70,71); STEP yükselen kenarı, DIR yönü
+
+- Akım kıyma (PWM) dalgası gösterilmez: faz akımı ortalama değeriyle sürülür, beslemeden güç dengesine göre akım çekilir.
+- Akım azalırken yavaş sönüm uygulanır; karma/hızlı sönüm ayarı yoktur.
+- Aşırı akım ve aşırı sıcaklık koruması devreye girmez; sınır aşımı yalnızca parça sınırı olarak bildirilir.
+
+### `drv8825` — Adım motoru sürücüsü (DRV8825)
+
+Takma adlar: `drv8825-module`
+
+Doğrulama: TI SLVSA73 Tablo 1–2: MODE0–2 ile 1 … 1/32 adım; HOME 45° (%71); RESET ve SLEEP toprağa çekili
+
+- Akım kıyma (PWM) dalgası gösterilmez: faz akımı ortalama değeriyle sürülür, beslemeden güç dengesine göre akım çekilir.
+- Akım azalırken yavaş sönüm uygulanır; karma/hızlı sönüm ayarı yoktur.
+- Aşırı akım ve aşırı sıcaklık koruması devreye girmez; sınır aşımı yalnızca parça sınırı olarak bildirilir.
+
+### `irf520-module` — MOSFET anahtar modülü (IRF520)
+
+Doğrulama: VIN = V+; V− ucunu SIG toprağa bağlar; 5 V kapı geriliminde akım sınırı
+
+- IRF520 mantık seviyeli değildir: 5 V kapı geriliminde yaklaşık 2,5 A'de doyuma girer, 3,3 V ile neredeyse açılmaz.
+- Modülün VCC ucu kart üzerinde bir yere bağlı değildir.
+
+### `ir2101` — Üst/alt kapı sürücüsü (IR2101)
+
+Doğrulama: IR2101: HIN → HO, LIN → LO; t_on = 160 ns, t_off = 150 ns; 210 mA / 360 mA
+
+- Çıkış katı sabit dirençle modellenir; tepe akımı 15 V beslemede veri sayfası değerine denk gelir.
+- VS ucunun eksi gerilime ve dV/dt'ye dayanımı denetlenmez.
+
+### `ir2104` — Yarım köprü sürücüsü (IR2104)
+
+Doğrulama: IR2104: IN yüksek → HO, alçak → LO; t_on = 680 ns, t_off = 150 ns → 520 ns ölü zaman
+
+- Çıkış katı sabit dirençle modellenir; tepe akımı 15 V beslemede veri sayfası değerine denk gelir.
+- VS ucunun eksi gerilime ve dV/dt'ye dayanımı denetlenmez.
+
+### `ir2110` — Üst/alt kapı sürücüsü (IR2110)
+
+Doğrulama: IR2110: HIN → HO, LIN → LO, SD ikisini kapatır; t_on = 120 ns, t_off = 94 ns; 2 A; giriş eşiği V_DD ile ölçeklenir
+
+- Çıkış katı sabit dirençle modellenir; tepe akımı 15 V beslemede veri sayfası değerine denk gelir.
+- VS ucunun eksi gerilime ve dV/dt'ye dayanımı denetlenmez.
+
+### `ir2184` — Yarım köprü sürücüsü (IR2184)
+
+Doğrulama: IR2184: IN yüksek → HO, alçak → LO; t_on = 680 ns, t_off = 270 ns → 400 ns ölü zaman; 1,9 A / 2,3 A
+
+- Çıkış katı sabit dirençle modellenir; tepe akımı 15 V beslemede veri sayfası değerine denk gelir.
+- VS ucunun eksi gerilime ve dV/dt'ye dayanımı denetlenmez.
+
+### `ir2153` — Osilatörlü yarım köprü sürücüsü (IR2153)
+
+Takma adlar: `ir2153d`, `ir2151`
+
+Doğrulama: IR2153: f = 1/(1,4·(R_T + 75 Ω)·C_T), 1,2 µs ölü zaman, 15,6 V dahili kenetleme, kilit 9/8 V
+
+- Çıkış katı sabit dirençle modellenir; tepe akımı 15 V beslemede veri sayfası değerine denk gelir.
+- VS ucunun eksi gerilime ve dV/dt'ye dayanımı denetlenmez.
+- DC çözümünde osilatör durur (iki çıkış da kapalı).
+
+### `tc4420` — Kapı sürücüsü (TC4420, 6 A)
+
+Takma adlar: `mic4420`
+
+Doğrulama: Microchip TC4420: evirmeyen sürücü, V_IH = 2,4 V, V_IL = 0,8 V, 55 ns gecikme, 2,1/1,5 Ω çıkış
+
+- Çıkış katı sabit dirençle modellenir; tepe akımı 18 V beslemede veri sayfası değerine denk gelir.
+
+### `tc4427` — Kapı sürücüsü (TC4427, 2 × 1,5 A)
+
+Takma adlar: `mic4427`
+
+Doğrulama: Microchip TC4427: iki evirmeyen sürücü, V_IH = 2,4 V, V_IL = 0,8 V, 30 ns gecikme, 7 Ω çıkış
+
+- Çıkış katı sabit dirençle modellenir; tepe akımı 18 V beslemede veri sayfası değerine denk gelir.
+
+### `dc-dc-module` — Ayarlı DC-DC dönüştürücü modülü
+
+Doğrulama: Güç dengesi: V_IN·I_IN = V_OUT·I_OUT/η + V_IN·I_Q; akım sınırında çıkış gerilimi düşer
+
+- Anahtarlama dalgası (ripple) gösterilmez: modül verim ve akım sınırıyla güç dengesine göre çalışır.
+- Verim yükten bağımsız tek bir değerdir. Trimpotun ayarı modülün üretebildiği aralığa kırpılır.
+
+### `buck-regulator` — Düşürücü anahtarlamalı düzenleyici
+
+Doğrulama: V_OUT = V_REF·(1 + R1/R2); ΔI_L = (V_IN − V_OUT)·D/(L·f_SW)
+
+- Ortalama kipte SW ucunda kare dalga görülmez ve serbest geçiş diyodunun akımı GND ucundan alınır; dalgacık için conversion = switching seçin.
+- COMP, SS ve FREQ uçlarındaki elemanlar döngüyü, kalkış süresini ve frekansı değiştirmez; bunlar parametrelerden ayarlanır.
+- Isıl kapanma ve kısa devrede frekans düşürme modellenmez.
+
+### `boost-regulator` — Yükseltici anahtarlamalı düzenleyici
+
+Doğrulama: V_OUT = V_REF·(1 + R1/R2); D = 1 − V_IN/(V_OUT + V_D)
+
+- DC çözümünde anahtar kapalıdır: çıkış V_IN eksi diyot düşümü görünür. Yükseltilmiş çıkış zaman analizinde oluşur.
+- Her anahtarlama periyodu çözüldüğü için uzun ve canlı çalıştırmalar yavaştır.
+- COMP, SS ve FREQ uçlarındaki elemanlar döngüyü, kalkış süresini ve frekansı değiştirmez; bunlar parametrelerden ayarlanır.
+
+### `icl7660` — Yük pompalı gerilim çevirici (ICL7660)
+
+Takma adlar: `max1044`, `tc7660`
+
+Doğrulama: V_OUT = −V+ (yüksüz); R_OUT ≈ 1/(f·C) + 8·R_SW = 20 Ω + 35 Ω = 55 Ω (10 µF, 5 kHz)
+
+- OSC ucuna bağlanan kondansatör frekansı değiştirmez; pumpFrequency parametresi kullanılır. LV ucu yalnızca temsil edilir.
+- DC çözümünde çıkış −V+ gerilimi, 55 Ω iç dirençle gösterilir; dalgacık zaman analizinde oluşur.
+
+### `hlk-pm01` — Yalıtımlı AC-DC modülü (HLK-PM01)
+
+Takma adlar: `ac-dc-module`
+
+Doğrulama: V_DC ≈ √2·V_AC − 2·V_D; P_IN = P_OUT/η; birincil ve ikincil arasında iletken yol yoktur
+
+- Anahtarlama dalgası gösterilmez. Doğrultucu ve depo kondansatörü gerçek yolundan, dönüştürücü katı güç dengesiyle çözülür.
+- DC çözümünde şebeke sıfır sayıldığı için çıkış 0 V'tur; çıkış zaman analizinde ilk yarı periyotta kurulur.
+- Simülasyon yalnızca eğitim amaçlıdır: şebeke gerilimi öldürücüdür.
+
+### `tl494` — PWM denetleyicisi (TL494)
+
+Takma adlar: `ka7500`, `tl494cn`
+
+Doğrulama: TI SLVS074: f = 1,1/(R_T·C_T) (tek uçlu), itme-çekmede yarısı; ölü zaman ofseti 0,12 V, FEEDBACK 0,7 – 3,5 V aralığında %max – 0
+
+- DC çözümünde osilatör durur ve çıkışlar kapalı görünür; çalışma zaman analizinde izlenir.
+- Hata yükselteçlerinin çıkışı FEEDBACK ucuna diyotla bağlıdır; uç en çok 0,7 mA çeker.
+
+### `sg3525a` — PWM denetleyicisi (SG3525A)
+
+Takma adlar: `sg3525`, `uc3525a`
+
+Doğrulama: onsemi SG3525A: f_osc = 1/(C_T·(0,7·R_T + 3·R_D)); çıkışlar f_osc/2'de sırayla iletir; referans 5,1 V
+
+- DC çözümünde osilatör durur ve çıkışlar kapalı görünür; çalışma zaman analizinde izlenir.
+- SYNC girişi modellenmez; birden çok denetleyici birbirine kilitlenemez.
+
+### `uc3842` — Akım denetimli PWM denetleyicisi (UC3842)
+
+Takma adlar: `uc384x`, `ka3842`
+
+Doğrulama: TI SLUS223: f ≈ 1,72/(R_T·C_T); I_SENSE sınırı (V_COMP − 1,4 V)/3, en çok 1 V; kilit 16/10 V
+
+- DC çözümünde osilatör durur ve çıkışlar kapalı görünür; çalışma zaman analizinde izlenir.
+- Görev oranı sınırı UC3842/43 içindir (yaklaşık %100); UC3844/45'in yarıya bölen devresi yoktur.
+
+### `mc34063a` — Anahtarlamalı düzenleyici denetleyicisi (MC34063A)
+
+Takma adlar: `mc34063`, `mc33063a`
+
+Doğrulama: onsemi MC34063A: C_T = 4·10⁻⁵·t_on; C_T 0,75 – 1,25 V arasında 35 µA ile dolar, 220 µA ile boşalır; V_REF = 1,25 V; I_pk = 0,33 V/R_SC
+
+- DC çözümünde osilatör durur ve çıkışlar kapalı görünür; çalışma zaman analizinde izlenir.
+
+### `viper22a` — Yüksek gerilimli anahtarlamalı düzenleyici (VIPer22A)
+
+Takma adlar: `viper22`
+
+Doğrulama: ST VIPer22A: 60 kHz, I_D(lim) = 0,7 A, I_D = G_ID·(1,25 mA − I_FB), VDD başlama 14,5 V, durma 8 V
+
+- DC çözümünde osilatör durur ve çıkışlar kapalı görünür; çalışma zaman analizinde izlenir.
+- Isıl kapanma ve VDD aşırı gerilim koruması (42 V) modellenmez.
+
+### `ltc4054` — Li-ion şarj denetleyicisi (LTC4054)
+
+Takma adlar: `tp4054`, `ltc4054-4.2`
+
+Doğrulama: LTC4054: I_CHG = 1000 V/R_PROG, V_FLOAT = 4,2 V; 2,9 V altında ön şarj (%10); sonlandırma C/10; yeniden şarj 4,05 V
+
+- Şarj sonlandırması zaman analizinde çalışır; DC çözümü sabit akım / sabit gerilim bölgesindeki denge noktasını verir.
+- Isıl akım azaltma ve şarj zamanlayıcısı modellenmez.
+
+### `mcp73831` — Li-ion şarj denetleyicisi (MCP73831)
+
+Takma adlar: `mcp73831t`
+
+Doğrulama: MCP73831-2: I_REG = 1000 V/R_PROG, V_REG = 4,2 V; STAT şarjda alçak, bitince yüksek, beslemesizken yüksek empedans
+
+- Şarj sonlandırması zaman analizinde çalışır; DC çözümü sabit akım / sabit gerilim bölgesindeki denge noktasını verir.
+- Isıl akım azaltma ve şarj zamanlayıcısı modellenmez.
+
+### `tp4056` — Li-ion şarj denetleyicisi (TP4056)
+
+Doğrulama: TP4056: I_BAT = 1200 V/R_PROG (1,2 kΩ → 1 A), 4,2 V; TEMP penceresi V_CC'nin %45 – %80'i; TEMP = GND denetimi kapatır
+
+- Şarj sonlandırması zaman analizinde çalışır; DC çözümü sabit akım / sabit gerilim bölgesindeki denge noktasını verir.
+- Isıl akım azaltma ve şarj zamanlayıcısı modellenmez.
+
+### `tp4056-module` — Korumalı Li-ion şarj modülü (TP4056 + DW01A)
+
+Takma adlar: `tp4056-charger-module`
+
+Doğrulama: Kırmızı LED şarjda, mavi LED dolunca yanar; koruma 2,4 V altında B− ucunu OUT− ucundan ayırır, 3,0 V'ta (şarjla) geri bağlar
+
+- Şarj sonlandırması zaman analizinde çalışır; DC çözümü sabit akım / sabit gerilim bölgesindeki denge noktasını verir.
+- Isıl akım azaltma ve şarj zamanlayıcısı modellenmez.
+- Aşırı akımda (3 A) çıkış 10 ms sonra kesilir ve yük kalkınca geri gelir. Aşırı şarj koruması devreye girmez: şarj zaten 4,2 V'ta durur.
+
+### `dw01a` — Tek hücreli Li-ion koruma tümdevresi (DW01A)
+
+Takma adlar: `dw01`
+
+Doğrulama: DW01A: V_OCP 4,30 V (geri dönüş 4,10 V), V_ODP 2,40 V (geri dönüş 3,0 V), V_OI1 = 150 mV / 10 ms, kısa devre 1,35 V
+
+- Gecikmeler tek değerlidir (gerçekte aşırı şarj için 80 ms, boşalma için 40 ms). Uyku kipindeki akım farkı modellenmez.
 
 ### `74hc00` — 74HC00 dörtlü NAND
 

@@ -3,22 +3,22 @@
   "package": "@notreda/simulation",
   "generatedBy": "scripts/generate-catalog.ts",
   "summary": {
-    "total": 390,
+    "total": 420,
     "byCapability": {
       "validated-full": 23,
-      "validated-simplified": 363,
+      "validated-simplified": 393,
       "not-implemented": 4
     },
     "byDomain": {
       "connectivity": 6,
-      "analog": 163,
+      "analog": 193,
       "mixed": 111,
       "instrument": 4,
       "digital": 100,
       "microcontroller": 2,
       "none": 4
     },
-    "simulationReady": 386
+    "simulationReady": 416
   },
   "models": [
     {
@@ -30367,6 +30367,16 @@
           "live": true
         },
         {
+          "name": "i2cAddress",
+          "type": "enum",
+          "values": [
+            "0x76",
+            "0x77"
+          ],
+          "default": "0x76",
+          "description": "Adres bacağı bağlı değilken geçerli adres (bacak bağlıysa adresi bacak belirler)."
+        },
+        {
           "name": "busPullUp",
           "type": "number",
           "unit": "Ω",
@@ -30561,6 +30571,16 @@
           "min": 30000,
           "max": 110000,
           "live": true
+        },
+        {
+          "name": "i2cAddress",
+          "type": "enum",
+          "values": [
+            "0x76",
+            "0x77"
+          ],
+          "default": "0x76",
+          "description": "Adres bacağı bağlı değilken geçerli adres (bacak bağlıysa adresi bacak belirler)."
         },
         {
           "name": "busPullUp",
@@ -31167,6 +31187,16 @@
           "live": true
         },
         {
+          "name": "i2cAddress",
+          "type": "enum",
+          "values": [
+            "0x68",
+            "0x69"
+          ],
+          "default": "0x68",
+          "description": "Adres bacağı bağlı değilken geçerli adres (bacak bağlıysa adresi bacak belirler)."
+        },
+        {
           "name": "busPullUp",
           "type": "number",
           "unit": "Ω",
@@ -31456,6 +31486,16 @@
           "min": -4900,
           "max": 4900,
           "live": true
+        },
+        {
+          "name": "i2cAddress",
+          "type": "enum",
+          "values": [
+            "0x68",
+            "0x69"
+          ],
+          "default": "0x68",
+          "description": "Adres bacağı bağlı değilken geçerli adres (bacak bağlıysa adresi bacak belirler)."
         },
         {
           "name": "busPullUp",
@@ -39459,6 +39499,3362 @@
         "maxCurrent": 2,
         "maxVoltage": 46,
         "source": "ST DS0218 Rev 5: DC çıkış akımı kanal başına 2 A (Tablo 1); V_S çalışma koşulu en çok 46 V (Tablo 4); V_SS en çok 7 V; algılama gerilimi −1 … 2,3 V"
+      }
+    },
+    {
+      "modelId": "drv8833",
+      "aliases": [],
+      "displayName": {
+        "tr": "Çift H köprüsü (DRV8833)",
+        "en": "Dual H-bridge (DRV8833)"
+      },
+      "category": "drivers",
+      "domain": "analog",
+      "capability": "validated-simplified",
+      "capabilityLabel": "Basitleştirilmiş ve doğrulanmış",
+      "fidelity": "behavioral",
+      "analyses": {
+        "dc": true,
+        "ac": true,
+        "transient": true,
+        "digital": false
+      },
+      "pins": [
+        {
+          "id": "sleep",
+          "aliases": [
+            "nsleep",
+            "slp"
+          ],
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "aout1"
+        },
+        {
+          "id": "aisen",
+          "optional": true
+        },
+        {
+          "id": "aout2"
+        },
+        {
+          "id": "bout2"
+        },
+        {
+          "id": "bisen",
+          "optional": true
+        },
+        {
+          "id": "bout1"
+        },
+        {
+          "id": "fault",
+          "aliases": [
+            "nfault",
+            "flt"
+          ],
+          "optional": true,
+          "digital": {
+            "direction": "output",
+            "drive": "open-drain"
+          }
+        },
+        {
+          "id": "bin1",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "bin2",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "vcp",
+          "optional": true
+        },
+        {
+          "id": "vm",
+          "role": "power"
+        },
+        {
+          "id": "gnd",
+          "role": "ground"
+        },
+        {
+          "id": "vint",
+          "optional": true
+        },
+        {
+          "id": "ain2",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "ain1",
+          "digital": {
+            "direction": "input"
+          }
+        }
+      ],
+      "parameters": [
+        {
+          "name": "onResistance",
+          "type": "number",
+          "unit": "Ω",
+          "description": "Bir anahtarın iletim direnci.",
+          "default": 0.18,
+          "min": 0,
+          "exclusiveMin": true
+        }
+      ],
+      "limitations": [
+        "Aşırı akım ve aşırı sıcaklık koruması devreye girmez; sınır aşımı yalnızca parça sınırı olarak bildirilir.",
+        "AISEN/BISEN direnciyle akım sınırlama (PWM kıyma) modellenmez; direnç seri direnç olarak hesaba girer."
+      ],
+      "validation": {
+        "reference": "TI SLVSAR1 doğruluk tablosu: 00 boşta, 10 ileri, 01 geri, 11 fren; R_DS(on) = 360 mΩ (üst + alt)",
+        "tests": [
+          "tests/models/motor-drivers.test.ts"
+        ]
+      }
+    },
+    {
+      "modelId": "tb6612fng",
+      "aliases": [
+        "tb6612"
+      ],
+      "displayName": {
+        "tr": "Çift motor sürücü (TB6612FNG)",
+        "en": "Dual motor driver (TB6612FNG)"
+      },
+      "category": "drivers",
+      "domain": "analog",
+      "capability": "validated-simplified",
+      "capabilityLabel": "Basitleştirilmiş ve doğrulanmış",
+      "fidelity": "behavioral",
+      "analyses": {
+        "dc": true,
+        "ac": true,
+        "transient": true,
+        "digital": false
+      },
+      "pins": [
+        {
+          "id": "gnd",
+          "role": "ground"
+        },
+        {
+          "id": "vcc",
+          "role": "power"
+        },
+        {
+          "id": "ao1"
+        },
+        {
+          "id": "ao2"
+        },
+        {
+          "id": "bo2"
+        },
+        {
+          "id": "bo1"
+        },
+        {
+          "id": "vm",
+          "aliases": [
+            "vmot"
+          ],
+          "role": "power"
+        },
+        {
+          "id": "pwma",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "ain2",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "ain1",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "stby",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "bin1",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "bin2",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "pwmb",
+          "digital": {
+            "direction": "input"
+          }
+        }
+      ],
+      "parameters": [
+        {
+          "name": "onResistance",
+          "type": "number",
+          "unit": "Ω",
+          "description": "Bir anahtarın iletim direnci (üst + alt toplamı 0,5 Ω).",
+          "default": 0.25,
+          "min": 0,
+          "exclusiveMin": true
+        }
+      ],
+      "limitations": [
+        "Aşırı akım ve aşırı sıcaklık koruması devreye girmez; sınır aşımı yalnızca parça sınırı olarak bildirilir."
+      ],
+      "validation": {
+        "reference": "Toshiba TB6612FNG doğruluk tablosu (CW, CCW, kısa fren, durma, bekleme); V_IH = 0,7·V_CC, V_IL = 0,3·V_CC",
+        "tests": [
+          "tests/models/motor-drivers.test.ts"
+        ]
+      }
+    },
+    {
+      "modelId": "l9110s",
+      "aliases": [],
+      "displayName": {
+        "tr": "H köprüsü (L9110S)",
+        "en": "H-bridge (L9110S)"
+      },
+      "category": "drivers",
+      "domain": "analog",
+      "capability": "validated-simplified",
+      "capabilityLabel": "Basitleştirilmiş ve doğrulanmış",
+      "fidelity": "behavioral",
+      "analyses": {
+        "dc": true,
+        "ac": true,
+        "transient": true,
+        "digital": false
+      },
+      "pins": [
+        {
+          "id": "oa"
+        },
+        {
+          "id": "vcc",
+          "role": "power"
+        },
+        {
+          "id": "ob"
+        },
+        {
+          "id": "gnd",
+          "role": "ground"
+        },
+        {
+          "id": "ia",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "ib",
+          "digital": {
+            "direction": "input"
+          }
+        }
+      ],
+      "parameters": [],
+      "limitations": [
+        "Aşırı akım ve aşırı sıcaklık koruması devreye girmez; sınır aşımı yalnızca parça sınırı olarak bildirilir.",
+        "İki giriş aynı seviyedeyken iki çıkış da GND'ye çekilir (fren). Üreticilerin veri sayfaları 11 durumunda ayrışır."
+      ],
+      "validation": {
+        "reference": "L9110S doğruluk tablosu; 750 mA yükte toplam gerilim düşümü yaklaşık 1,2 V",
+        "tests": [
+          "tests/models/motor-drivers.test.ts"
+        ]
+      }
+    },
+    {
+      "modelId": "l9110s-module",
+      "aliases": [],
+      "displayName": {
+        "tr": "Çift motor sürücü modülü (L9110S)",
+        "en": "Dual motor driver module (L9110S)"
+      },
+      "category": "drivers",
+      "domain": "analog",
+      "capability": "validated-simplified",
+      "capabilityLabel": "Basitleştirilmiş ve doğrulanmış",
+      "fidelity": "behavioral",
+      "analyses": {
+        "dc": true,
+        "ac": true,
+        "transient": true,
+        "digital": false
+      },
+      "pins": [
+        {
+          "id": "bia",
+          "aliases": [
+            "bnia",
+            "b1a"
+          ],
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "bib",
+          "aliases": [
+            "bnib",
+            "b1b"
+          ],
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "gnd",
+          "role": "ground"
+        },
+        {
+          "id": "vcc",
+          "role": "power"
+        },
+        {
+          "id": "aia",
+          "aliases": [
+            "ania",
+            "a1a"
+          ],
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "aib",
+          "aliases": [
+            "anib",
+            "a1b"
+          ],
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "motorb1",
+          "aliases": [
+            "motornb1"
+          ]
+        },
+        {
+          "id": "motorb2",
+          "aliases": [
+            "motornb2"
+          ]
+        },
+        {
+          "id": "motora1",
+          "aliases": [
+            "motorna1"
+          ]
+        },
+        {
+          "id": "motora2",
+          "aliases": [
+            "motorna2"
+          ]
+        }
+      ],
+      "parameters": [],
+      "limitations": [
+        "Aşırı akım ve aşırı sıcaklık koruması devreye girmez; sınır aşımı yalnızca parça sınırı olarak bildirilir.",
+        "İki giriş aynı seviyedeyken iki çıkış da GND'ye çekilir (fren). Üreticilerin veri sayfaları 11 durumunda ayrışır."
+      ],
+      "validation": {
+        "reference": "L9110S doğruluk tablosu; 750 mA yükte toplam gerilim düşümü yaklaşık 1,2 V",
+        "tests": [
+          "tests/models/motor-drivers.test.ts"
+        ]
+      }
+    },
+    {
+      "modelId": "l298n-module",
+      "aliases": [],
+      "displayName": {
+        "tr": "Çift motor sürücü modülü (L298N)",
+        "en": "Dual motor driver module (L298N)"
+      },
+      "category": "drivers",
+      "domain": "analog",
+      "capability": "validated-simplified",
+      "capabilityLabel": "Basitleştirilmiş ve doğrulanmış",
+      "fidelity": "behavioral",
+      "analyses": {
+        "dc": true,
+        "ac": true,
+        "transient": true,
+        "digital": false
+      },
+      "pins": [
+        {
+          "id": "out1"
+        },
+        {
+          "id": "out2"
+        },
+        {
+          "id": "out3"
+        },
+        {
+          "id": "out4"
+        },
+        {
+          "id": "vs",
+          "aliases": [
+            "p12v",
+            "12v",
+            "vm"
+          ],
+          "role": "power"
+        },
+        {
+          "id": "gnd",
+          "role": "ground"
+        },
+        {
+          "id": "v5",
+          "aliases": [
+            "p5v",
+            "5v",
+            "vss"
+          ],
+          "optional": true
+        },
+        {
+          "id": "ena",
+          "optional": true,
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "in1",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "in2",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "in3",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "in4",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "enb",
+          "optional": true,
+          "digital": {
+            "direction": "input"
+          }
+        }
+      ],
+      "parameters": [],
+      "limitations": [
+        "Aşırı akım ve aşırı sıcaklık koruması devreye girmez; sınır aşımı yalnızca parça sınırı olarak bildirilir.",
+        "ENA/ENB bağlanmamışsa üzerlerindeki köprü takılı sayılır (kanal hep açık). 78M05 köprüsü takılıdır: +12V beslenince +5V ucu 5 V verir.",
+        "Çıkış katının doyma gerilimi sabit gerilim + dirençtir (1 A'de toplam yaklaşık 2,5 V)."
+      ],
+      "validation": {
+        "reference": "ST L298 veri sayfası: 1 A'de V_CEsat(üst) = 1,35 V, V_CEsat(alt) = 1,2 V; ENABLE alçakken çıkışlar boşta",
+        "tests": [
+          "tests/models/motor-drivers.test.ts"
+        ]
+      }
+    },
+    {
+      "modelId": "a4988",
+      "aliases": [
+        "a4988-module"
+      ],
+      "displayName": {
+        "tr": "Adım motoru sürücüsü (A4988)",
+        "en": "Stepper motor driver (A4988)"
+      },
+      "category": "drivers",
+      "domain": "analog",
+      "capability": "validated-simplified",
+      "capabilityLabel": "Basitleştirilmiş ve doğrulanmış",
+      "fidelity": "behavioral",
+      "analyses": {
+        "dc": true,
+        "ac": true,
+        "transient": true,
+        "digital": false
+      },
+      "pins": [
+        {
+          "id": "enable",
+          "aliases": [
+            "nenable",
+            "en"
+          ],
+          "optional": true,
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "ms1",
+          "optional": true,
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "ms2",
+          "optional": true,
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "ms3",
+          "optional": true,
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "reset",
+          "aliases": [
+            "nreset",
+            "rst"
+          ],
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "sleep",
+          "aliases": [
+            "nsleep",
+            "slp"
+          ],
+          "optional": true,
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "step",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "dir",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "vmot",
+          "aliases": [
+            "vm",
+            "vbb"
+          ],
+          "role": "power"
+        },
+        {
+          "id": "gnd",
+          "role": "ground"
+        },
+        {
+          "id": "b2",
+          "aliases": [
+            "2b"
+          ]
+        },
+        {
+          "id": "b1",
+          "aliases": [
+            "2a"
+          ]
+        },
+        {
+          "id": "a1",
+          "aliases": [
+            "1a"
+          ]
+        },
+        {
+          "id": "a2",
+          "aliases": [
+            "1b"
+          ]
+        },
+        {
+          "id": "vdd",
+          "aliases": [
+            "vcc"
+          ],
+          "role": "power"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "currentLimit",
+          "type": "number",
+          "unit": "A",
+          "description": "Faz akımı sınırı (kart üzerindeki trimpotla ayarlanan değer).",
+          "default": 1,
+          "min": 0.05,
+          "max": 2.5,
+          "live": true
+        }
+      ],
+      "limitations": [
+        "Akım kıyma (PWM) dalgası gösterilmez: faz akımı ortalama değeriyle sürülür, beslemeden güç dengesine göre akım çekilir.",
+        "Akım azalırken yavaş sönüm uygulanır; karma/hızlı sönüm ayarı yoktur.",
+        "Aşırı akım ve aşırı sıcaklık koruması devreye girmez; sınır aşımı yalnızca parça sınırı olarak bildirilir."
+      ],
+      "validation": {
+        "reference": "Allegro A4988 Tablo 1–2: MS1–MS3 ile 1, 1/2, 1/4, 1/8, 1/16 adım; HOME 45° (%70,71); STEP yükselen kenarı, DIR yönü",
+        "tests": [
+          "tests/models/motor-drivers.test.ts"
+        ]
+      }
+    },
+    {
+      "modelId": "drv8825",
+      "aliases": [
+        "drv8825-module"
+      ],
+      "displayName": {
+        "tr": "Adım motoru sürücüsü (DRV8825)",
+        "en": "Stepper motor driver (DRV8825)"
+      },
+      "category": "drivers",
+      "domain": "analog",
+      "capability": "validated-simplified",
+      "capabilityLabel": "Basitleştirilmiş ve doğrulanmış",
+      "fidelity": "behavioral",
+      "analyses": {
+        "dc": true,
+        "ac": true,
+        "transient": true,
+        "digital": false
+      },
+      "pins": [
+        {
+          "id": "enable",
+          "aliases": [
+            "nenbl",
+            "nenable",
+            "en"
+          ],
+          "optional": true,
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "m0",
+          "aliases": [
+            "mode0"
+          ],
+          "optional": true,
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "m1",
+          "aliases": [
+            "mode1"
+          ],
+          "optional": true,
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "m2",
+          "aliases": [
+            "mode2"
+          ],
+          "optional": true,
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "reset",
+          "aliases": [
+            "nreset",
+            "rst"
+          ],
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "sleep",
+          "aliases": [
+            "nsleep",
+            "slp"
+          ],
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "step",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "dir",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "vmot",
+          "aliases": [
+            "vm"
+          ],
+          "role": "power"
+        },
+        {
+          "id": "gnd",
+          "role": "ground"
+        },
+        {
+          "id": "b2"
+        },
+        {
+          "id": "b1"
+        },
+        {
+          "id": "a1"
+        },
+        {
+          "id": "a2"
+        },
+        {
+          "id": "fault",
+          "aliases": [
+            "nfault",
+            "flt"
+          ],
+          "optional": true,
+          "digital": {
+            "direction": "output",
+            "drive": "open-drain"
+          }
+        }
+      ],
+      "parameters": [
+        {
+          "name": "currentLimit",
+          "type": "number",
+          "unit": "A",
+          "description": "Faz akımı sınırı (kart üzerindeki trimpotla ayarlanan değer).",
+          "default": 1.5,
+          "min": 0.05,
+          "max": 2.5,
+          "live": true
+        }
+      ],
+      "limitations": [
+        "Akım kıyma (PWM) dalgası gösterilmez: faz akımı ortalama değeriyle sürülür, beslemeden güç dengesine göre akım çekilir.",
+        "Akım azalırken yavaş sönüm uygulanır; karma/hızlı sönüm ayarı yoktur.",
+        "Aşırı akım ve aşırı sıcaklık koruması devreye girmez; sınır aşımı yalnızca parça sınırı olarak bildirilir."
+      ],
+      "validation": {
+        "reference": "TI SLVSA73 Tablo 1–2: MODE0–2 ile 1 … 1/32 adım; HOME 45° (%71); RESET ve SLEEP toprağa çekili",
+        "tests": [
+          "tests/models/motor-drivers.test.ts"
+        ]
+      }
+    },
+    {
+      "modelId": "irf520-module",
+      "aliases": [],
+      "displayName": {
+        "tr": "MOSFET anahtar modülü (IRF520)",
+        "en": "MOSFET switch module (IRF520)"
+      },
+      "category": "drivers",
+      "domain": "analog",
+      "capability": "validated-simplified",
+      "capabilityLabel": "Basitleştirilmiş ve doğrulanmış",
+      "fidelity": "behavioral",
+      "analyses": {
+        "dc": true,
+        "ac": true,
+        "transient": true,
+        "digital": false
+      },
+      "pins": [
+        {
+          "id": "sig",
+          "aliases": [
+            "signal"
+          ],
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "vcc",
+          "role": "no-connect",
+          "optional": true
+        },
+        {
+          "id": "gnd",
+          "role": "ground"
+        },
+        {
+          "id": "vp",
+          "aliases": [
+            "vout_p"
+          ]
+        },
+        {
+          "id": "vn",
+          "aliases": [
+            "vout_n"
+          ]
+        },
+        {
+          "id": "vin",
+          "role": "power"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "thresholdVoltage",
+          "type": "number",
+          "unit": "V",
+          "description": "MOSFET eşik gerilimi.",
+          "default": 3.2,
+          "min": 0.5,
+          "max": 5
+        },
+        {
+          "name": "transconductance",
+          "type": "number",
+          "unit": "A/V²",
+          "description": "MOSFET iletkenlik katsayısı.",
+          "default": 1.6,
+          "min": 0,
+          "exclusiveMin": true
+        },
+        {
+          "name": "onResistance",
+          "type": "number",
+          "unit": "Ω",
+          "description": "MOSFET iletim direnci (10 V kapı geriliminde).",
+          "default": 0.2,
+          "min": 0,
+          "exclusiveMin": true
+        }
+      ],
+      "limitations": [
+        "IRF520 mantık seviyeli değildir: 5 V kapı geriliminde yaklaşık 2,5 A'de doyuma girer, 3,3 V ile neredeyse açılmaz.",
+        "Modülün VCC ucu kart üzerinde bir yere bağlı değildir."
+      ],
+      "validation": {
+        "reference": "VIN = V+; V− ucunu SIG toprağa bağlar; 5 V kapı geriliminde akım sınırı",
+        "tests": [
+          "tests/models/motor-drivers.test.ts"
+        ]
+      }
+    },
+    {
+      "modelId": "ir2101",
+      "aliases": [],
+      "displayName": {
+        "tr": "Üst/alt kapı sürücüsü (IR2101)",
+        "en": "High- and low-side gate driver (IR2101)"
+      },
+      "category": "drivers",
+      "domain": "analog",
+      "capability": "validated-simplified",
+      "capabilityLabel": "Basitleştirilmiş ve doğrulanmış",
+      "fidelity": "behavioral",
+      "analyses": {
+        "dc": true,
+        "ac": true,
+        "transient": true,
+        "digital": false
+      },
+      "pins": [
+        {
+          "id": "vcc",
+          "role": "power"
+        },
+        {
+          "id": "hin",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "lin",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "com",
+          "aliases": [
+            "gnd"
+          ],
+          "role": "ground"
+        },
+        {
+          "id": "lo",
+          "optional": true,
+          "digital": {
+            "direction": "output",
+            "drive": "push-pull"
+          }
+        },
+        {
+          "id": "vs"
+        },
+        {
+          "id": "ho",
+          "optional": true,
+          "digital": {
+            "direction": "output",
+            "drive": "push-pull"
+          }
+        },
+        {
+          "id": "vb"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "turnOnDelay",
+          "type": "number",
+          "unit": "s",
+          "description": "Girişten çıkışın yükselmesine gecikme.",
+          "default": 1.6e-7,
+          "min": 0
+        },
+        {
+          "name": "turnOffDelay",
+          "type": "number",
+          "unit": "s",
+          "description": "Girişten çıkışın düşmesine gecikme.",
+          "default": 1.5e-7,
+          "min": 0
+        },
+        {
+          "name": "sourceResistance",
+          "type": "number",
+          "unit": "Ω",
+          "description": "Çıkışın yükseğe sürme direnci.",
+          "default": 60,
+          "min": 0,
+          "exclusiveMin": true
+        },
+        {
+          "name": "sinkResistance",
+          "type": "number",
+          "unit": "Ω",
+          "description": "Çıkışın alçağa sürme direnci.",
+          "default": 35,
+          "min": 0,
+          "exclusiveMin": true
+        },
+        {
+          "name": "undervoltageOn",
+          "type": "number",
+          "unit": "V",
+          "description": "Düşük gerilim kilidinin açıldığı gerilim.",
+          "default": 8.9,
+          "min": 0
+        },
+        {
+          "name": "undervoltageOff",
+          "type": "number",
+          "unit": "V",
+          "description": "Düşük gerilim kilidinin devreye girdiği gerilim.",
+          "default": 8.2,
+          "min": 0
+        }
+      ],
+      "limitations": [
+        "Çıkış katı sabit dirençle modellenir; tepe akımı 15 V beslemede veri sayfası değerine denk gelir.",
+        "VS ucunun eksi gerilime ve dV/dt'ye dayanımı denetlenmez."
+      ],
+      "validation": {
+        "reference": "IR2101: HIN → HO, LIN → LO; t_on = 160 ns, t_off = 150 ns; 210 mA / 360 mA",
+        "tests": [
+          "tests/models/gate-drivers.test.ts"
+        ]
+      }
+    },
+    {
+      "modelId": "ir2104",
+      "aliases": [],
+      "displayName": {
+        "tr": "Yarım köprü sürücüsü (IR2104)",
+        "en": "Half-bridge driver (IR2104)"
+      },
+      "category": "drivers",
+      "domain": "analog",
+      "capability": "validated-simplified",
+      "capabilityLabel": "Basitleştirilmiş ve doğrulanmış",
+      "fidelity": "behavioral",
+      "analyses": {
+        "dc": true,
+        "ac": true,
+        "transient": true,
+        "digital": false
+      },
+      "pins": [
+        {
+          "id": "vcc",
+          "role": "power"
+        },
+        {
+          "id": "in",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "sd",
+          "aliases": [
+            "nsd"
+          ],
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "com",
+          "aliases": [
+            "gnd"
+          ],
+          "role": "ground"
+        },
+        {
+          "id": "lo",
+          "optional": true,
+          "digital": {
+            "direction": "output",
+            "drive": "push-pull"
+          }
+        },
+        {
+          "id": "vs"
+        },
+        {
+          "id": "ho",
+          "optional": true,
+          "digital": {
+            "direction": "output",
+            "drive": "push-pull"
+          }
+        },
+        {
+          "id": "vb"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "turnOnDelay",
+          "type": "number",
+          "unit": "s",
+          "description": "Girişten çıkışın yükselmesine gecikme.",
+          "default": 6.8e-7,
+          "min": 0
+        },
+        {
+          "name": "turnOffDelay",
+          "type": "number",
+          "unit": "s",
+          "description": "Girişten çıkışın düşmesine gecikme.",
+          "default": 1.5e-7,
+          "min": 0
+        },
+        {
+          "name": "sourceResistance",
+          "type": "number",
+          "unit": "Ω",
+          "description": "Çıkışın yükseğe sürme direnci.",
+          "default": 60,
+          "min": 0,
+          "exclusiveMin": true
+        },
+        {
+          "name": "sinkResistance",
+          "type": "number",
+          "unit": "Ω",
+          "description": "Çıkışın alçağa sürme direnci.",
+          "default": 35,
+          "min": 0,
+          "exclusiveMin": true
+        },
+        {
+          "name": "undervoltageOn",
+          "type": "number",
+          "unit": "V",
+          "description": "Düşük gerilim kilidinin açıldığı gerilim.",
+          "default": 8.9,
+          "min": 0
+        },
+        {
+          "name": "undervoltageOff",
+          "type": "number",
+          "unit": "V",
+          "description": "Düşük gerilim kilidinin devreye girdiği gerilim.",
+          "default": 8.2,
+          "min": 0
+        }
+      ],
+      "limitations": [
+        "Çıkış katı sabit dirençle modellenir; tepe akımı 15 V beslemede veri sayfası değerine denk gelir.",
+        "VS ucunun eksi gerilime ve dV/dt'ye dayanımı denetlenmez."
+      ],
+      "validation": {
+        "reference": "IR2104: IN yüksek → HO, alçak → LO; t_on = 680 ns, t_off = 150 ns → 520 ns ölü zaman",
+        "tests": [
+          "tests/models/gate-drivers.test.ts"
+        ]
+      }
+    },
+    {
+      "modelId": "ir2110",
+      "aliases": [],
+      "displayName": {
+        "tr": "Üst/alt kapı sürücüsü (IR2110)",
+        "en": "High- and low-side gate driver (IR2110)"
+      },
+      "category": "drivers",
+      "domain": "analog",
+      "capability": "validated-simplified",
+      "capabilityLabel": "Basitleştirilmiş ve doğrulanmış",
+      "fidelity": "behavioral",
+      "analyses": {
+        "dc": true,
+        "ac": true,
+        "transient": true,
+        "digital": false
+      },
+      "pins": [
+        {
+          "id": "lo",
+          "optional": true,
+          "digital": {
+            "direction": "output",
+            "drive": "push-pull"
+          }
+        },
+        {
+          "id": "com",
+          "role": "ground"
+        },
+        {
+          "id": "vcc",
+          "role": "power"
+        },
+        {
+          "id": "vs"
+        },
+        {
+          "id": "vb"
+        },
+        {
+          "id": "ho",
+          "optional": true,
+          "digital": {
+            "direction": "output",
+            "drive": "push-pull"
+          }
+        },
+        {
+          "id": "vdd",
+          "role": "power"
+        },
+        {
+          "id": "hin",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "sd",
+          "optional": true,
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "lin",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "vss",
+          "aliases": [
+            "gnd"
+          ],
+          "role": "ground"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "turnOnDelay",
+          "type": "number",
+          "unit": "s",
+          "description": "Girişten çıkışın yükselmesine gecikme.",
+          "default": 1.2e-7,
+          "min": 0
+        },
+        {
+          "name": "turnOffDelay",
+          "type": "number",
+          "unit": "s",
+          "description": "Girişten çıkışın düşmesine gecikme.",
+          "default": 9.4e-8,
+          "min": 0
+        },
+        {
+          "name": "sourceResistance",
+          "type": "number",
+          "unit": "Ω",
+          "description": "Çıkışın yükseğe sürme direnci.",
+          "default": 6,
+          "min": 0,
+          "exclusiveMin": true
+        },
+        {
+          "name": "sinkResistance",
+          "type": "number",
+          "unit": "Ω",
+          "description": "Çıkışın alçağa sürme direnci.",
+          "default": 5,
+          "min": 0,
+          "exclusiveMin": true
+        },
+        {
+          "name": "undervoltageOn",
+          "type": "number",
+          "unit": "V",
+          "description": "Düşük gerilim kilidinin açıldığı gerilim.",
+          "default": 8.9,
+          "min": 0
+        },
+        {
+          "name": "undervoltageOff",
+          "type": "number",
+          "unit": "V",
+          "description": "Düşük gerilim kilidinin devreye girdiği gerilim.",
+          "default": 8.2,
+          "min": 0
+        }
+      ],
+      "limitations": [
+        "Çıkış katı sabit dirençle modellenir; tepe akımı 15 V beslemede veri sayfası değerine denk gelir.",
+        "VS ucunun eksi gerilime ve dV/dt'ye dayanımı denetlenmez."
+      ],
+      "validation": {
+        "reference": "IR2110: HIN → HO, LIN → LO, SD ikisini kapatır; t_on = 120 ns, t_off = 94 ns; 2 A; giriş eşiği V_DD ile ölçeklenir",
+        "tests": [
+          "tests/models/gate-drivers.test.ts"
+        ]
+      }
+    },
+    {
+      "modelId": "ir2184",
+      "aliases": [],
+      "displayName": {
+        "tr": "Yarım köprü sürücüsü (IR2184)",
+        "en": "Half-bridge driver (IR2184)"
+      },
+      "category": "drivers",
+      "domain": "analog",
+      "capability": "validated-simplified",
+      "capabilityLabel": "Basitleştirilmiş ve doğrulanmış",
+      "fidelity": "behavioral",
+      "analyses": {
+        "dc": true,
+        "ac": true,
+        "transient": true,
+        "digital": false
+      },
+      "pins": [
+        {
+          "id": "in",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "sd",
+          "aliases": [
+            "nsd"
+          ],
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "com",
+          "aliases": [
+            "gnd"
+          ],
+          "role": "ground"
+        },
+        {
+          "id": "lo",
+          "optional": true,
+          "digital": {
+            "direction": "output",
+            "drive": "push-pull"
+          }
+        },
+        {
+          "id": "vcc",
+          "role": "power"
+        },
+        {
+          "id": "vs"
+        },
+        {
+          "id": "ho",
+          "optional": true,
+          "digital": {
+            "direction": "output",
+            "drive": "push-pull"
+          }
+        },
+        {
+          "id": "vb"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "turnOnDelay",
+          "type": "number",
+          "unit": "s",
+          "description": "Girişten çıkışın yükselmesine gecikme.",
+          "default": 6.8e-7,
+          "min": 0
+        },
+        {
+          "name": "turnOffDelay",
+          "type": "number",
+          "unit": "s",
+          "description": "Girişten çıkışın düşmesine gecikme.",
+          "default": 2.7e-7,
+          "min": 0
+        },
+        {
+          "name": "sourceResistance",
+          "type": "number",
+          "unit": "Ω",
+          "description": "Çıkışın yükseğe sürme direnci.",
+          "default": 7,
+          "min": 0,
+          "exclusiveMin": true
+        },
+        {
+          "name": "sinkResistance",
+          "type": "number",
+          "unit": "Ω",
+          "description": "Çıkışın alçağa sürme direnci.",
+          "default": 5.5,
+          "min": 0,
+          "exclusiveMin": true
+        },
+        {
+          "name": "undervoltageOn",
+          "type": "number",
+          "unit": "V",
+          "description": "Düşük gerilim kilidinin açıldığı gerilim.",
+          "default": 8.9,
+          "min": 0
+        },
+        {
+          "name": "undervoltageOff",
+          "type": "number",
+          "unit": "V",
+          "description": "Düşük gerilim kilidinin devreye girdiği gerilim.",
+          "default": 8.2,
+          "min": 0
+        }
+      ],
+      "limitations": [
+        "Çıkış katı sabit dirençle modellenir; tepe akımı 15 V beslemede veri sayfası değerine denk gelir.",
+        "VS ucunun eksi gerilime ve dV/dt'ye dayanımı denetlenmez."
+      ],
+      "validation": {
+        "reference": "IR2184: IN yüksek → HO, alçak → LO; t_on = 680 ns, t_off = 270 ns → 400 ns ölü zaman; 1,9 A / 2,3 A",
+        "tests": [
+          "tests/models/gate-drivers.test.ts"
+        ]
+      }
+    },
+    {
+      "modelId": "ir2153",
+      "aliases": [
+        "ir2153d",
+        "ir2151"
+      ],
+      "displayName": {
+        "tr": "Osilatörlü yarım köprü sürücüsü (IR2153)",
+        "en": "Self-oscillating half-bridge driver (IR2153)"
+      },
+      "category": "drivers",
+      "domain": "analog",
+      "capability": "validated-simplified",
+      "capabilityLabel": "Basitleştirilmiş ve doğrulanmış",
+      "fidelity": "behavioral",
+      "analyses": {
+        "dc": true,
+        "ac": true,
+        "transient": true,
+        "digital": false
+      },
+      "pins": [
+        {
+          "id": "vcc",
+          "role": "power"
+        },
+        {
+          "id": "rt"
+        },
+        {
+          "id": "ct"
+        },
+        {
+          "id": "com",
+          "aliases": [
+            "gnd"
+          ],
+          "role": "ground"
+        },
+        {
+          "id": "lo",
+          "optional": true,
+          "digital": {
+            "direction": "output",
+            "drive": "push-pull"
+          }
+        },
+        {
+          "id": "vs"
+        },
+        {
+          "id": "ho",
+          "optional": true,
+          "digital": {
+            "direction": "output",
+            "drive": "push-pull"
+          }
+        },
+        {
+          "id": "vb"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "turnOnDelay",
+          "type": "number",
+          "unit": "s",
+          "description": "Girişten çıkışın yükselmesine gecikme.",
+          "default": 0.0000012,
+          "min": 0
+        },
+        {
+          "name": "turnOffDelay",
+          "type": "number",
+          "unit": "s",
+          "description": "Girişten çıkışın düşmesine gecikme.",
+          "default": 1.5e-7,
+          "min": 0
+        },
+        {
+          "name": "sourceResistance",
+          "type": "number",
+          "unit": "Ω",
+          "description": "Çıkışın yükseğe sürme direnci.",
+          "default": 90,
+          "min": 0,
+          "exclusiveMin": true
+        },
+        {
+          "name": "sinkResistance",
+          "type": "number",
+          "unit": "Ω",
+          "description": "Çıkışın alçağa sürme direnci.",
+          "default": 50,
+          "min": 0,
+          "exclusiveMin": true
+        },
+        {
+          "name": "undervoltageOn",
+          "type": "number",
+          "unit": "V",
+          "description": "Düşük gerilim kilidinin açıldığı gerilim.",
+          "default": 9,
+          "min": 0
+        },
+        {
+          "name": "undervoltageOff",
+          "type": "number",
+          "unit": "V",
+          "description": "Düşük gerilim kilidinin devreye girdiği gerilim.",
+          "default": 8,
+          "min": 0
+        }
+      ],
+      "limitations": [
+        "Çıkış katı sabit dirençle modellenir; tepe akımı 15 V beslemede veri sayfası değerine denk gelir.",
+        "VS ucunun eksi gerilime ve dV/dt'ye dayanımı denetlenmez.",
+        "DC çözümünde osilatör durur (iki çıkış da kapalı)."
+      ],
+      "validation": {
+        "reference": "IR2153: f = 1/(1,4·(R_T + 75 Ω)·C_T), 1,2 µs ölü zaman, 15,6 V dahili kenetleme, kilit 9/8 V",
+        "tests": [
+          "tests/models/gate-drivers.test.ts"
+        ]
+      }
+    },
+    {
+      "modelId": "tc4420",
+      "aliases": [
+        "mic4420"
+      ],
+      "displayName": {
+        "tr": "Kapı sürücüsü (TC4420, 6 A)",
+        "en": "Gate driver (TC4420, 6 A)"
+      },
+      "category": "drivers",
+      "domain": "analog",
+      "capability": "validated-simplified",
+      "capabilityLabel": "Basitleştirilmiş ve doğrulanmış",
+      "fidelity": "behavioral",
+      "analyses": {
+        "dc": true,
+        "ac": true,
+        "transient": true,
+        "digital": false
+      },
+      "pins": [
+        {
+          "id": "vdd",
+          "aliases": [
+            "vcc"
+          ],
+          "role": "power"
+        },
+        {
+          "id": "in",
+          "aliases": [
+            "input"
+          ],
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "gnd",
+          "role": "ground"
+        },
+        {
+          "id": "out",
+          "aliases": [
+            "output"
+          ],
+          "optional": true,
+          "digital": {
+            "direction": "output",
+            "drive": "push-pull"
+          }
+        }
+      ],
+      "parameters": [
+        {
+          "name": "sourceResistance",
+          "type": "number",
+          "unit": "Ω",
+          "description": "Çıkışın yükseğe sürme direnci.",
+          "default": 2.1,
+          "min": 0,
+          "exclusiveMin": true
+        },
+        {
+          "name": "sinkResistance",
+          "type": "number",
+          "unit": "Ω",
+          "description": "Çıkışın alçağa sürme direnci.",
+          "default": 1.5,
+          "min": 0,
+          "exclusiveMin": true
+        },
+        {
+          "name": "propagationDelay",
+          "type": "number",
+          "unit": "s",
+          "description": "Girişten çıkışa gecikme.",
+          "default": 5.5e-8,
+          "min": 0
+        }
+      ],
+      "limitations": [
+        "Çıkış katı sabit dirençle modellenir; tepe akımı 18 V beslemede veri sayfası değerine denk gelir."
+      ],
+      "validation": {
+        "reference": "Microchip TC4420: evirmeyen sürücü, V_IH = 2,4 V, V_IL = 0,8 V, 55 ns gecikme, 2,1/1,5 Ω çıkış",
+        "tests": [
+          "tests/models/gate-drivers.test.ts"
+        ]
+      }
+    },
+    {
+      "modelId": "tc4427",
+      "aliases": [
+        "mic4427"
+      ],
+      "displayName": {
+        "tr": "Kapı sürücüsü (TC4427, 2 × 1,5 A)",
+        "en": "Gate driver (TC4427, 2 × 1,5 A)"
+      },
+      "category": "drivers",
+      "domain": "analog",
+      "capability": "validated-simplified",
+      "capabilityLabel": "Basitleştirilmiş ve doğrulanmış",
+      "fidelity": "behavioral",
+      "analyses": {
+        "dc": true,
+        "ac": true,
+        "transient": true,
+        "digital": false
+      },
+      "pins": [
+        {
+          "id": "ina",
+          "aliases": [
+            "in_a"
+          ],
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "gnd",
+          "role": "ground"
+        },
+        {
+          "id": "inb",
+          "aliases": [
+            "in_b"
+          ],
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "outb",
+          "aliases": [
+            "out_b"
+          ],
+          "optional": true,
+          "digital": {
+            "direction": "output",
+            "drive": "push-pull"
+          }
+        },
+        {
+          "id": "vdd",
+          "aliases": [
+            "vcc"
+          ],
+          "role": "power"
+        },
+        {
+          "id": "outa",
+          "aliases": [
+            "out_a"
+          ],
+          "optional": true,
+          "digital": {
+            "direction": "output",
+            "drive": "push-pull"
+          }
+        }
+      ],
+      "parameters": [
+        {
+          "name": "sourceResistance",
+          "type": "number",
+          "unit": "Ω",
+          "description": "Çıkışın yükseğe sürme direnci.",
+          "default": 7,
+          "min": 0,
+          "exclusiveMin": true
+        },
+        {
+          "name": "sinkResistance",
+          "type": "number",
+          "unit": "Ω",
+          "description": "Çıkışın alçağa sürme direnci.",
+          "default": 7,
+          "min": 0,
+          "exclusiveMin": true
+        },
+        {
+          "name": "propagationDelay",
+          "type": "number",
+          "unit": "s",
+          "description": "Girişten çıkışa gecikme.",
+          "default": 3e-8,
+          "min": 0
+        }
+      ],
+      "limitations": [
+        "Çıkış katı sabit dirençle modellenir; tepe akımı 18 V beslemede veri sayfası değerine denk gelir."
+      ],
+      "validation": {
+        "reference": "Microchip TC4427: iki evirmeyen sürücü, V_IH = 2,4 V, V_IL = 0,8 V, 30 ns gecikme, 7 Ω çıkış",
+        "tests": [
+          "tests/models/gate-drivers.test.ts"
+        ]
+      }
+    },
+    {
+      "modelId": "dc-dc-module",
+      "aliases": [],
+      "displayName": {
+        "tr": "Ayarlı DC-DC dönüştürücü modülü",
+        "en": "Adjustable DC-DC converter module"
+      },
+      "category": "power",
+      "domain": "analog",
+      "capability": "validated-simplified",
+      "capabilityLabel": "Basitleştirilmiş ve doğrulanmış",
+      "fidelity": "behavioral",
+      "analyses": {
+        "dc": true,
+        "ac": true,
+        "transient": true,
+        "digital": false
+      },
+      "pins": [
+        {
+          "id": "inp",
+          "role": "power"
+        },
+        {
+          "id": "inn",
+          "role": "ground"
+        },
+        {
+          "id": "outp"
+        },
+        {
+          "id": "outn"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "topology",
+          "type": "enum",
+          "values": [
+            "buck",
+            "boost"
+          ],
+          "default": "buck",
+          "description": "Düşürücü (buck) ya da yükseltici (boost)."
+        },
+        {
+          "name": "outputVoltage",
+          "type": "number",
+          "unit": "V",
+          "description": "Trimpotla ayarlanan çıkış gerilimi.",
+          "default": 5,
+          "min": 0.8,
+          "max": 37,
+          "live": true
+        },
+        {
+          "name": "minimumInput",
+          "type": "number",
+          "unit": "V",
+          "description": "Dönüştürücünün çalışmaya başladığı en düşük giriş gerilimi.",
+          "default": 4.5,
+          "min": 0.5
+        },
+        {
+          "name": "minimumOutput",
+          "type": "number",
+          "unit": "V",
+          "description": "Trimpotla inilebilen en düşük çıkış.",
+          "default": 0.8,
+          "min": 0
+        },
+        {
+          "name": "maximumOutput",
+          "type": "number",
+          "unit": "V",
+          "description": "Trimpotla çıkılabilen en yüksek çıkış.",
+          "default": 37,
+          "min": 1
+        },
+        {
+          "name": "currentLimit",
+          "type": "number",
+          "unit": "A",
+          "description": "Çıkış (buck) ya da giriş bobini (boost) akım sınırı.",
+          "default": 3,
+          "min": 0.05
+        },
+        {
+          "name": "efficiency",
+          "type": "number",
+          "unit": "",
+          "description": "Güç verimi.",
+          "default": 0.9,
+          "min": 0.3,
+          "max": 1
+        },
+        {
+          "name": "dropout",
+          "type": "number",
+          "unit": "V",
+          "description": "Buck modülde girişle çıkış arasında gereken en az fark.",
+          "default": 1.2,
+          "min": 0
+        },
+        {
+          "name": "outputResistance",
+          "type": "number",
+          "unit": "Ω",
+          "description": "Çıkışın yük altındaki iç direnci.",
+          "default": 0.02,
+          "min": 0.0001
+        },
+        {
+          "name": "quiescentCurrent",
+          "type": "number",
+          "unit": "A",
+          "description": "Boştaki besleme akımı.",
+          "default": 0.006,
+          "min": 0
+        }
+      ],
+      "limitations": [
+        "Anahtarlama dalgası (ripple) gösterilmez: modül verim ve akım sınırıyla güç dengesine göre çalışır.",
+        "Verim yükten bağımsız tek bir değerdir. Trimpotun ayarı modülün üretebildiği aralığa kırpılır."
+      ],
+      "validation": {
+        "reference": "Güç dengesi: V_IN·I_IN = V_OUT·I_OUT/η + V_IN·I_Q; akım sınırında çıkış gerilimi düşer",
+        "tests": [
+          "tests/models/power-converters.test.ts"
+        ]
+      }
+    },
+    {
+      "modelId": "buck-regulator",
+      "aliases": [],
+      "displayName": {
+        "tr": "Düşürücü anahtarlamalı düzenleyici",
+        "en": "Step-down switching regulator"
+      },
+      "category": "power",
+      "domain": "analog",
+      "capability": "validated-simplified",
+      "capabilityLabel": "Basitleştirilmiş ve doğrulanmış",
+      "fidelity": "behavioral",
+      "analyses": {
+        "dc": true,
+        "ac": true,
+        "transient": true,
+        "digital": false
+      },
+      "pins": [
+        {
+          "id": "vin",
+          "role": "power"
+        },
+        {
+          "id": "sw"
+        },
+        {
+          "id": "gnd",
+          "role": "ground"
+        },
+        {
+          "id": "fb",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "en",
+          "optional": true,
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "boot",
+          "optional": true
+        },
+        {
+          "id": "comp",
+          "optional": true
+        },
+        {
+          "id": "ss",
+          "optional": true
+        },
+        {
+          "id": "freq",
+          "optional": true
+        }
+      ],
+      "parameters": [
+        {
+          "name": "conversion",
+          "type": "enum",
+          "values": [
+            "averaged",
+            "switching"
+          ],
+          "default": "averaged",
+          "description": "averaged: SW ucuna ortalama akım verilir (hızlı); switching: her anahtarlama periyodu çözülür (dalgacık ve SW dalga şekli görünür, yavaştır).",
+          "live": true
+        },
+        {
+          "name": "synchronous",
+          "type": "boolean",
+          "description": "Alt anahtar tümdevrenin içindedir (dış diyot gerekmez).",
+          "default": false
+        },
+        {
+          "name": "feedbackVoltage",
+          "type": "number",
+          "unit": "V",
+          "description": "Geri besleme (FB) ucunun referans gerilimi.",
+          "default": 1.23,
+          "min": 0.1
+        },
+        {
+          "name": "switchingFrequency",
+          "type": "number",
+          "unit": "Hz",
+          "description": "Anahtarlama frekansı.",
+          "default": 150000,
+          "min": 1000,
+          "max": 5000000
+        },
+        {
+          "name": "peakCurrent",
+          "type": "number",
+          "unit": "A",
+          "description": "Anahtarın tepe akım sınırı.",
+          "default": 4.5,
+          "min": 0.1
+        },
+        {
+          "name": "switchDrop",
+          "type": "number",
+          "unit": "V",
+          "description": "Anahtarın doyma gerilimi (MOSFET'te 0).",
+          "default": 0,
+          "min": 0
+        },
+        {
+          "name": "switchResistance",
+          "type": "number",
+          "unit": "Ω",
+          "description": "Anahtarın iletim direnci.",
+          "default": 0.1,
+          "min": 0.001
+        },
+        {
+          "name": "minimumInput",
+          "type": "number",
+          "unit": "V",
+          "description": "Çalışma için gereken en düşük giriş gerilimi.",
+          "default": 4,
+          "min": 0.5
+        },
+        {
+          "name": "maximumDuty",
+          "type": "number",
+          "unit": "",
+          "description": "En büyük görev oranı.",
+          "default": 0.95,
+          "min": 0.1,
+          "max": 1
+        },
+        {
+          "name": "enableThreshold",
+          "type": "number",
+          "unit": "V",
+          "description": "EN / ON-OFF ucunun eşiği.",
+          "default": 1.3,
+          "min": 0.1
+        },
+        {
+          "name": "enableActiveLow",
+          "type": "boolean",
+          "description": "EN ucu alçakken çalışır (LM259x ON/OFF).",
+          "default": false
+        },
+        {
+          "name": "enableFloatsOn",
+          "type": "boolean",
+          "description": "Boş bırakılan EN ucunda dönüştürücü çalışır.",
+          "default": true
+        },
+        {
+          "name": "softStart",
+          "type": "number",
+          "unit": "s",
+          "description": "Yumuşak kalkış süresi.",
+          "default": 0.001,
+          "min": 0.000001
+        },
+        {
+          "name": "loopGain",
+          "type": "number",
+          "unit": "1/Ω",
+          "description": "Döngünün oransal kazancı (A/V).",
+          "default": 12,
+          "min": 0.1
+        },
+        {
+          "name": "loopZero",
+          "type": "number",
+          "unit": "Hz",
+          "description": "Döngünün sıfır frekansı.",
+          "default": 500,
+          "min": 1
+        },
+        {
+          "name": "quiescentCurrent",
+          "type": "number",
+          "unit": "A",
+          "description": "Besleme akımı.",
+          "default": 0.005,
+          "min": 0
+        }
+      ],
+      "limitations": [
+        "Ortalama kipte SW ucunda kare dalga görülmez ve serbest geçiş diyodunun akımı GND ucundan alınır; dalgacık için conversion = switching seçin.",
+        "COMP, SS ve FREQ uçlarındaki elemanlar döngüyü, kalkış süresini ve frekansı değiştirmez; bunlar parametrelerden ayarlanır.",
+        "Isıl kapanma ve kısa devrede frekans düşürme modellenmez."
+      ],
+      "validation": {
+        "reference": "V_OUT = V_REF·(1 + R1/R2); ΔI_L = (V_IN − V_OUT)·D/(L·f_SW)",
+        "tests": [
+          "tests/models/power-converters.test.ts"
+        ]
+      }
+    },
+    {
+      "modelId": "boost-regulator",
+      "aliases": [],
+      "displayName": {
+        "tr": "Yükseltici anahtarlamalı düzenleyici",
+        "en": "Step-up switching regulator"
+      },
+      "category": "power",
+      "domain": "analog",
+      "capability": "validated-simplified",
+      "capabilityLabel": "Basitleştirilmiş ve doğrulanmış",
+      "fidelity": "behavioral",
+      "analyses": {
+        "dc": true,
+        "ac": true,
+        "transient": true,
+        "digital": false
+      },
+      "pins": [
+        {
+          "id": "vin",
+          "role": "power"
+        },
+        {
+          "id": "sw"
+        },
+        {
+          "id": "gnd",
+          "role": "ground"
+        },
+        {
+          "id": "fb",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "en",
+          "optional": true,
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "comp",
+          "optional": true
+        },
+        {
+          "id": "ss",
+          "optional": true
+        },
+        {
+          "id": "freq",
+          "optional": true
+        }
+      ],
+      "parameters": [
+        {
+          "name": "feedbackVoltage",
+          "type": "number",
+          "unit": "V",
+          "description": "Geri besleme (FB) ucunun referans gerilimi.",
+          "default": 1.23,
+          "min": 0.1
+        },
+        {
+          "name": "switchingFrequency",
+          "type": "number",
+          "unit": "Hz",
+          "description": "Anahtarlama frekansı.",
+          "default": 150000,
+          "min": 1000,
+          "max": 5000000
+        },
+        {
+          "name": "peakCurrent",
+          "type": "number",
+          "unit": "A",
+          "description": "Anahtarın tepe akım sınırı.",
+          "default": 4.5,
+          "min": 0.1
+        },
+        {
+          "name": "switchDrop",
+          "type": "number",
+          "unit": "V",
+          "description": "Anahtarın doyma gerilimi (MOSFET'te 0).",
+          "default": 0,
+          "min": 0
+        },
+        {
+          "name": "switchResistance",
+          "type": "number",
+          "unit": "Ω",
+          "description": "Anahtarın iletim direnci.",
+          "default": 0.1,
+          "min": 0.001
+        },
+        {
+          "name": "minimumInput",
+          "type": "number",
+          "unit": "V",
+          "description": "Çalışma için gereken en düşük giriş gerilimi.",
+          "default": 4,
+          "min": 0.5
+        },
+        {
+          "name": "maximumDuty",
+          "type": "number",
+          "unit": "",
+          "description": "En büyük görev oranı.",
+          "default": 0.95,
+          "min": 0.1,
+          "max": 1
+        },
+        {
+          "name": "enableThreshold",
+          "type": "number",
+          "unit": "V",
+          "description": "EN / ON-OFF ucunun eşiği.",
+          "default": 1.3,
+          "min": 0.1
+        },
+        {
+          "name": "enableActiveLow",
+          "type": "boolean",
+          "description": "EN ucu alçakken çalışır (LM259x ON/OFF).",
+          "default": false
+        },
+        {
+          "name": "enableFloatsOn",
+          "type": "boolean",
+          "description": "Boş bırakılan EN ucunda dönüştürücü çalışır.",
+          "default": true
+        },
+        {
+          "name": "softStart",
+          "type": "number",
+          "unit": "s",
+          "description": "Yumuşak kalkış süresi.",
+          "default": 0.001,
+          "min": 0.000001
+        },
+        {
+          "name": "loopGain",
+          "type": "number",
+          "unit": "1/Ω",
+          "description": "Döngünün oransal kazancı (A/V).",
+          "default": 25,
+          "min": 0.1
+        },
+        {
+          "name": "loopZero",
+          "type": "number",
+          "unit": "Hz",
+          "description": "Döngünün sıfır frekansı.",
+          "default": 150,
+          "min": 1
+        },
+        {
+          "name": "quiescentCurrent",
+          "type": "number",
+          "unit": "A",
+          "description": "Besleme akımı.",
+          "default": 0.005,
+          "min": 0
+        }
+      ],
+      "limitations": [
+        "DC çözümünde anahtar kapalıdır: çıkış V_IN eksi diyot düşümü görünür. Yükseltilmiş çıkış zaman analizinde oluşur.",
+        "Her anahtarlama periyodu çözüldüğü için uzun ve canlı çalıştırmalar yavaştır.",
+        "COMP, SS ve FREQ uçlarındaki elemanlar döngüyü, kalkış süresini ve frekansı değiştirmez; bunlar parametrelerden ayarlanır."
+      ],
+      "validation": {
+        "reference": "V_OUT = V_REF·(1 + R1/R2); D = 1 − V_IN/(V_OUT + V_D)",
+        "tests": [
+          "tests/models/power-converters.test.ts"
+        ]
+      }
+    },
+    {
+      "modelId": "icl7660",
+      "aliases": [
+        "max1044",
+        "tc7660"
+      ],
+      "displayName": {
+        "tr": "Yük pompalı gerilim çevirici (ICL7660)",
+        "en": "Charge-pump voltage converter (ICL7660)"
+      },
+      "category": "power",
+      "domain": "analog",
+      "capability": "validated-simplified",
+      "capabilityLabel": "Basitleştirilmiş ve doğrulanmış",
+      "fidelity": "behavioral",
+      "analyses": {
+        "dc": true,
+        "ac": true,
+        "transient": true,
+        "digital": false
+      },
+      "pins": [
+        {
+          "id": "vp",
+          "aliases": [
+            "vplus"
+          ],
+          "role": "power"
+        },
+        {
+          "id": "capp"
+        },
+        {
+          "id": "gnd",
+          "role": "ground"
+        },
+        {
+          "id": "capn"
+        },
+        {
+          "id": "vout"
+        },
+        {
+          "id": "lv",
+          "optional": true
+        },
+        {
+          "id": "osc",
+          "optional": true
+        }
+      ],
+      "parameters": [
+        {
+          "name": "switchResistance",
+          "type": "number",
+          "unit": "Ω",
+          "description": "Dört anahtarın her birinin iletim direnci.",
+          "default": 4.4,
+          "min": 0.01
+        },
+        {
+          "name": "pumpFrequency",
+          "type": "number",
+          "unit": "Hz",
+          "description": "Kondansatörün aktarma frekansı (osilatörün yarısı).",
+          "default": 5000,
+          "min": 10,
+          "max": 1000000
+        }
+      ],
+      "limitations": [
+        "OSC ucuna bağlanan kondansatör frekansı değiştirmez; pumpFrequency parametresi kullanılır. LV ucu yalnızca temsil edilir.",
+        "DC çözümünde çıkış −V+ gerilimi, 55 Ω iç dirençle gösterilir; dalgacık zaman analizinde oluşur."
+      ],
+      "validation": {
+        "reference": "V_OUT = −V+ (yüksüz); R_OUT ≈ 1/(f·C) + 8·R_SW = 20 Ω + 35 Ω = 55 Ω (10 µF, 5 kHz)",
+        "tests": [
+          "tests/models/power-converters.test.ts"
+        ]
+      }
+    },
+    {
+      "modelId": "hlk-pm01",
+      "aliases": [
+        "ac-dc-module"
+      ],
+      "displayName": {
+        "tr": "Yalıtımlı AC-DC modülü (HLK-PM01)",
+        "en": "Isolated AC-DC module (HLK-PM01)"
+      },
+      "category": "power",
+      "domain": "analog",
+      "capability": "validated-simplified",
+      "capabilityLabel": "Basitleştirilmiş ve doğrulanmış",
+      "fidelity": "behavioral",
+      "analyses": {
+        "dc": true,
+        "ac": true,
+        "transient": true,
+        "digital": false
+      },
+      "pins": [
+        {
+          "id": "ac1"
+        },
+        {
+          "id": "ac2"
+        },
+        {
+          "id": "von",
+          "aliases": [
+            "nvo"
+          ]
+        },
+        {
+          "id": "vop",
+          "aliases": [
+            "pvo"
+          ]
+        }
+      ],
+      "parameters": [
+        {
+          "name": "outputVoltage",
+          "type": "number",
+          "unit": "V",
+          "description": "Düzenlenmiş çıkış gerilimi.",
+          "default": 5,
+          "min": 1,
+          "max": 48
+        },
+        {
+          "name": "ratedCurrent",
+          "type": "number",
+          "unit": "A",
+          "description": "Sürekli çıkış akımı; sınır bunun 1,3 katıdır.",
+          "default": 0.6,
+          "min": 0.05
+        },
+        {
+          "name": "efficiency",
+          "type": "number",
+          "unit": "",
+          "description": "Güç verimi.",
+          "default": 0.72,
+          "min": 0.3,
+          "max": 1
+        },
+        {
+          "name": "minimumInput",
+          "type": "number",
+          "unit": "V",
+          "description": "Çalışmanın başladığı doğrultulmuş gerilim.",
+          "default": 90,
+          "min": 10
+        }
+      ],
+      "limitations": [
+        "Anahtarlama dalgası gösterilmez. Doğrultucu ve depo kondansatörü gerçek yolundan, dönüştürücü katı güç dengesiyle çözülür.",
+        "DC çözümünde şebeke sıfır sayıldığı için çıkış 0 V'tur; çıkış zaman analizinde ilk yarı periyotta kurulur.",
+        "Simülasyon yalnızca eğitim amaçlıdır: şebeke gerilimi öldürücüdür."
+      ],
+      "validation": {
+        "reference": "V_DC ≈ √2·V_AC − 2·V_D; P_IN = P_OUT/η; birincil ve ikincil arasında iletken yol yoktur",
+        "tests": [
+          "tests/models/power-converters.test.ts"
+        ]
+      }
+    },
+    {
+      "modelId": "tl494",
+      "aliases": [
+        "ka7500",
+        "tl494cn"
+      ],
+      "displayName": {
+        "tr": "PWM denetleyicisi (TL494)",
+        "en": "PWM controller (TL494)"
+      },
+      "category": "power",
+      "domain": "analog",
+      "capability": "validated-simplified",
+      "capabilityLabel": "Basitleştirilmiş ve doğrulanmış",
+      "fidelity": "behavioral",
+      "analyses": {
+        "dc": true,
+        "ac": true,
+        "transient": true,
+        "digital": false
+      },
+      "pins": [
+        {
+          "id": "p1",
+          "aliases": [
+            "1inp"
+          ]
+        },
+        {
+          "id": "n1",
+          "aliases": [
+            "1inn"
+          ]
+        },
+        {
+          "id": "feedback"
+        },
+        {
+          "id": "dtc"
+        },
+        {
+          "id": "ct"
+        },
+        {
+          "id": "rt"
+        },
+        {
+          "id": "gnd",
+          "role": "ground"
+        },
+        {
+          "id": "c1"
+        },
+        {
+          "id": "e1"
+        },
+        {
+          "id": "e2"
+        },
+        {
+          "id": "c2"
+        },
+        {
+          "id": "vcc",
+          "role": "power"
+        },
+        {
+          "id": "mode",
+          "aliases": [
+            "output_ctrl"
+          ],
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "ref"
+        },
+        {
+          "id": "n2",
+          "aliases": [
+            "2inn"
+          ]
+        },
+        {
+          "id": "p2",
+          "aliases": [
+            "2inp"
+          ]
+        }
+      ],
+      "parameters": [
+        {
+          "name": "saturationVoltage",
+          "type": "number",
+          "unit": "V",
+          "description": "Çıkış transistörünün küçük akımdaki doyma gerilimi.",
+          "default": 0.7,
+          "min": 0.01
+        },
+        {
+          "name": "saturationResistance",
+          "type": "number",
+          "unit": "Ω",
+          "description": "Doyma gerilimini akımla artıran direnç.",
+          "default": 3,
+          "min": 0.01
+        }
+      ],
+      "limitations": [
+        "DC çözümünde osilatör durur ve çıkışlar kapalı görünür; çalışma zaman analizinde izlenir.",
+        "Hata yükselteçlerinin çıkışı FEEDBACK ucuna diyotla bağlıdır; uç en çok 0,7 mA çeker."
+      ],
+      "validation": {
+        "reference": "TI SLVS074: f = 1,1/(R_T·C_T) (tek uçlu), itme-çekmede yarısı; ölü zaman ofseti 0,12 V, FEEDBACK 0,7 – 3,5 V aralığında %max – 0",
+        "tests": [
+          "tests/models/pwm-controllers.test.ts"
+        ]
+      }
+    },
+    {
+      "modelId": "sg3525a",
+      "aliases": [
+        "sg3525",
+        "uc3525a"
+      ],
+      "displayName": {
+        "tr": "PWM denetleyicisi (SG3525A)",
+        "en": "PWM controller (SG3525A)"
+      },
+      "category": "power",
+      "domain": "analog",
+      "capability": "validated-simplified",
+      "capabilityLabel": "Basitleştirilmiş ve doğrulanmış",
+      "fidelity": "behavioral",
+      "analyses": {
+        "dc": true,
+        "ac": true,
+        "transient": true,
+        "digital": false
+      },
+      "pins": [
+        {
+          "id": "inn",
+          "aliases": [
+            "inv_in"
+          ]
+        },
+        {
+          "id": "inp",
+          "aliases": [
+            "ni_in"
+          ]
+        },
+        {
+          "id": "sync",
+          "optional": true
+        },
+        {
+          "id": "osc_out",
+          "optional": true
+        },
+        {
+          "id": "ct"
+        },
+        {
+          "id": "rt"
+        },
+        {
+          "id": "discharge",
+          "optional": true
+        },
+        {
+          "id": "ss",
+          "aliases": [
+            "soft_start"
+          ],
+          "optional": true
+        },
+        {
+          "id": "comp"
+        },
+        {
+          "id": "shutdown",
+          "optional": true,
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "outa",
+          "aliases": [
+            "output_a"
+          ]
+        },
+        {
+          "id": "gnd",
+          "role": "ground"
+        },
+        {
+          "id": "vc",
+          "role": "power"
+        },
+        {
+          "id": "outb",
+          "aliases": [
+            "output_b"
+          ]
+        },
+        {
+          "id": "vcc",
+          "role": "power"
+        },
+        {
+          "id": "vref"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "sourceResistance",
+          "type": "number",
+          "unit": "Ω",
+          "description": "Çıkışın yüksek seviye direnci.",
+          "default": 6,
+          "min": 0.1
+        },
+        {
+          "name": "sinkResistance",
+          "type": "number",
+          "unit": "Ω",
+          "description": "Çıkışın alçak seviye direnci.",
+          "default": 4,
+          "min": 0.1
+        }
+      ],
+      "limitations": [
+        "DC çözümünde osilatör durur ve çıkışlar kapalı görünür; çalışma zaman analizinde izlenir.",
+        "SYNC girişi modellenmez; birden çok denetleyici birbirine kilitlenemez."
+      ],
+      "validation": {
+        "reference": "onsemi SG3525A: f_osc = 1/(C_T·(0,7·R_T + 3·R_D)); çıkışlar f_osc/2'de sırayla iletir; referans 5,1 V",
+        "tests": [
+          "tests/models/pwm-controllers.test.ts"
+        ]
+      }
+    },
+    {
+      "modelId": "uc3842",
+      "aliases": [
+        "uc384x",
+        "ka3842"
+      ],
+      "displayName": {
+        "tr": "Akım denetimli PWM denetleyicisi (UC3842)",
+        "en": "Current-mode PWM controller (UC3842)"
+      },
+      "category": "power",
+      "domain": "analog",
+      "capability": "validated-simplified",
+      "capabilityLabel": "Basitleştirilmiş ve doğrulanmış",
+      "fidelity": "behavioral",
+      "analyses": {
+        "dc": true,
+        "ac": true,
+        "transient": true,
+        "digital": false
+      },
+      "pins": [
+        {
+          "id": "comp"
+        },
+        {
+          "id": "vfb"
+        },
+        {
+          "id": "isense"
+        },
+        {
+          "id": "rtct",
+          "aliases": [
+            "rt_ct"
+          ]
+        },
+        {
+          "id": "gnd",
+          "role": "ground"
+        },
+        {
+          "id": "output"
+        },
+        {
+          "id": "vcc",
+          "role": "power"
+        },
+        {
+          "id": "vref"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "startThreshold",
+          "type": "number",
+          "unit": "V",
+          "description": "Çalışmanın başladığı besleme (UC3842/44: 16 V, UC3843/45: 8,4 V).",
+          "default": 16,
+          "min": 5
+        },
+        {
+          "name": "stopThreshold",
+          "type": "number",
+          "unit": "V",
+          "description": "Çalışmanın durduğu besleme (UC3842/44: 10 V, UC3843/45: 7,6 V).",
+          "default": 10,
+          "min": 4
+        },
+        {
+          "name": "outputResistance",
+          "type": "number",
+          "unit": "Ω",
+          "description": "Kapı sürücü çıkışının direnci.",
+          "default": 8,
+          "min": 0.1
+        }
+      ],
+      "limitations": [
+        "DC çözümünde osilatör durur ve çıkışlar kapalı görünür; çalışma zaman analizinde izlenir.",
+        "Görev oranı sınırı UC3842/43 içindir (yaklaşık %100); UC3844/45'in yarıya bölen devresi yoktur."
+      ],
+      "validation": {
+        "reference": "TI SLUS223: f ≈ 1,72/(R_T·C_T); I_SENSE sınırı (V_COMP − 1,4 V)/3, en çok 1 V; kilit 16/10 V",
+        "tests": [
+          "tests/models/pwm-controllers.test.ts"
+        ]
+      }
+    },
+    {
+      "modelId": "mc34063a",
+      "aliases": [
+        "mc34063",
+        "mc33063a"
+      ],
+      "displayName": {
+        "tr": "Anahtarlamalı düzenleyici denetleyicisi (MC34063A)",
+        "en": "Switching regulator controller (MC34063A)"
+      },
+      "category": "power",
+      "domain": "analog",
+      "capability": "validated-simplified",
+      "capabilityLabel": "Basitleştirilmiş ve doğrulanmış",
+      "fidelity": "behavioral",
+      "analyses": {
+        "dc": true,
+        "ac": true,
+        "transient": true,
+        "digital": false
+      },
+      "pins": [
+        {
+          "id": "collector",
+          "aliases": [
+            "switch_collector",
+            "swc"
+          ]
+        },
+        {
+          "id": "emitter",
+          "aliases": [
+            "switch_emitter",
+            "swe"
+          ]
+        },
+        {
+          "id": "ct",
+          "aliases": [
+            "timing_cap",
+            "tc"
+          ]
+        },
+        {
+          "id": "gnd",
+          "role": "ground"
+        },
+        {
+          "id": "fb",
+          "aliases": [
+            "comp_inv_in",
+            "cii"
+          ]
+        },
+        {
+          "id": "vcc",
+          "role": "power"
+        },
+        {
+          "id": "ipk",
+          "aliases": [
+            "ipk_sense"
+          ]
+        },
+        {
+          "id": "drive",
+          "aliases": [
+            "driver_collector",
+            "drc"
+          ]
+        }
+      ],
+      "parameters": [
+        {
+          "name": "transistorGain",
+          "type": "number",
+          "unit": "",
+          "description": "Çıkış transistörünün akım kazancı.",
+          "default": 75,
+          "min": 5
+        },
+        {
+          "name": "switchResistance",
+          "type": "number",
+          "unit": "Ω",
+          "description": "Çıkış transistörünün doyma direnci.",
+          "default": 0.35,
+          "min": 0.01
+        }
+      ],
+      "limitations": [
+        "DC çözümünde osilatör durur ve çıkışlar kapalı görünür; çalışma zaman analizinde izlenir."
+      ],
+      "validation": {
+        "reference": "onsemi MC34063A: C_T = 4·10⁻⁵·t_on; C_T 0,75 – 1,25 V arasında 35 µA ile dolar, 220 µA ile boşalır; V_REF = 1,25 V; I_pk = 0,33 V/R_SC",
+        "tests": [
+          "tests/models/pwm-controllers.test.ts"
+        ]
+      }
+    },
+    {
+      "modelId": "viper22a",
+      "aliases": [
+        "viper22"
+      ],
+      "displayName": {
+        "tr": "Yüksek gerilimli anahtarlamalı düzenleyici (VIPer22A)",
+        "en": "Off-line primary switcher (VIPer22A)"
+      },
+      "category": "power",
+      "domain": "analog",
+      "capability": "validated-simplified",
+      "capabilityLabel": "Basitleştirilmiş ve doğrulanmış",
+      "fidelity": "behavioral",
+      "analyses": {
+        "dc": true,
+        "ac": true,
+        "transient": true,
+        "digital": false
+      },
+      "pins": [
+        {
+          "id": "source",
+          "role": "ground"
+        },
+        {
+          "id": "fb"
+        },
+        {
+          "id": "vdd",
+          "role": "power"
+        },
+        {
+          "id": "drain"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "switchingFrequency",
+          "type": "number",
+          "unit": "Hz",
+          "description": "Dahili osilatör frekansı.",
+          "default": 60000,
+          "min": 1000,
+          "max": 1000000
+        },
+        {
+          "name": "currentLimit",
+          "type": "number",
+          "unit": "A",
+          "description": "FB boştayken tepe DRAIN akımı.",
+          "default": 0.7,
+          "min": 0.01
+        },
+        {
+          "name": "feedbackGain",
+          "type": "number",
+          "unit": "",
+          "description": "FB akımından DRAIN akımına kazanç.",
+          "default": 560,
+          "min": 1
+        },
+        {
+          "name": "onResistance",
+          "type": "number",
+          "unit": "Ω",
+          "description": "MOSFET'in iletim direnci.",
+          "default": 15,
+          "min": 0.1
+        }
+      ],
+      "limitations": [
+        "DC çözümünde osilatör durur ve çıkışlar kapalı görünür; çalışma zaman analizinde izlenir.",
+        "Isıl kapanma ve VDD aşırı gerilim koruması (42 V) modellenmez."
+      ],
+      "validation": {
+        "reference": "ST VIPer22A: 60 kHz, I_D(lim) = 0,7 A, I_D = G_ID·(1,25 mA − I_FB), VDD başlama 14,5 V, durma 8 V",
+        "tests": [
+          "tests/models/pwm-controllers.test.ts"
+        ]
+      }
+    },
+    {
+      "modelId": "ltc4054",
+      "aliases": [
+        "tp4054",
+        "ltc4054-4.2"
+      ],
+      "displayName": {
+        "tr": "Li-ion şarj denetleyicisi (LTC4054)",
+        "en": "Li-ion charger (LTC4054)"
+      },
+      "category": "power",
+      "domain": "analog",
+      "capability": "validated-simplified",
+      "capabilityLabel": "Basitleştirilmiş ve doğrulanmış",
+      "fidelity": "behavioral",
+      "analyses": {
+        "dc": true,
+        "ac": true,
+        "transient": true,
+        "digital": false
+      },
+      "pins": [
+        {
+          "id": "chrg",
+          "aliases": [
+            "nchrg"
+          ],
+          "optional": true,
+          "digital": {
+            "direction": "output",
+            "drive": "open-drain"
+          }
+        },
+        {
+          "id": "gnd",
+          "role": "ground"
+        },
+        {
+          "id": "bat"
+        },
+        {
+          "id": "vcc",
+          "role": "power"
+        },
+        {
+          "id": "prog"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "programGain",
+          "type": "number",
+          "unit": "V",
+          "description": "I_CHG = programGain / R_PROG.",
+          "default": 1000,
+          "min": 1
+        }
+      ],
+      "limitations": [
+        "Şarj sonlandırması zaman analizinde çalışır; DC çözümü sabit akım / sabit gerilim bölgesindeki denge noktasını verir.",
+        "Isıl akım azaltma ve şarj zamanlayıcısı modellenmez."
+      ],
+      "validation": {
+        "reference": "LTC4054: I_CHG = 1000 V/R_PROG, V_FLOAT = 4,2 V; 2,9 V altında ön şarj (%10); sonlandırma C/10; yeniden şarj 4,05 V",
+        "tests": [
+          "tests/models/chargers.test.ts"
+        ]
+      }
+    },
+    {
+      "modelId": "mcp73831",
+      "aliases": [
+        "mcp73831t"
+      ],
+      "displayName": {
+        "tr": "Li-ion şarj denetleyicisi (MCP73831)",
+        "en": "Li-ion charger (MCP73831)"
+      },
+      "category": "power",
+      "domain": "analog",
+      "capability": "validated-simplified",
+      "capabilityLabel": "Basitleştirilmiş ve doğrulanmış",
+      "fidelity": "behavioral",
+      "analyses": {
+        "dc": true,
+        "ac": true,
+        "transient": true,
+        "digital": false
+      },
+      "pins": [
+        {
+          "id": "chrg",
+          "aliases": [
+            "stat"
+          ],
+          "optional": true,
+          "digital": {
+            "direction": "output",
+            "drive": "tri-state"
+          }
+        },
+        {
+          "id": "vcc",
+          "aliases": [
+            "vdd"
+          ],
+          "role": "power"
+        },
+        {
+          "id": "gnd",
+          "aliases": [
+            "vss"
+          ],
+          "role": "ground"
+        },
+        {
+          "id": "bat",
+          "aliases": [
+            "vbat"
+          ]
+        },
+        {
+          "id": "prog"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "programGain",
+          "type": "number",
+          "unit": "V",
+          "description": "I_CHG = programGain / R_PROG.",
+          "default": 1000,
+          "min": 1
+        }
+      ],
+      "limitations": [
+        "Şarj sonlandırması zaman analizinde çalışır; DC çözümü sabit akım / sabit gerilim bölgesindeki denge noktasını verir.",
+        "Isıl akım azaltma ve şarj zamanlayıcısı modellenmez."
+      ],
+      "validation": {
+        "reference": "MCP73831-2: I_REG = 1000 V/R_PROG, V_REG = 4,2 V; STAT şarjda alçak, bitince yüksek, beslemesizken yüksek empedans",
+        "tests": [
+          "tests/models/chargers.test.ts"
+        ]
+      }
+    },
+    {
+      "modelId": "tp4056",
+      "aliases": [],
+      "displayName": {
+        "tr": "Li-ion şarj denetleyicisi (TP4056)",
+        "en": "Li-ion charger (TP4056)"
+      },
+      "category": "power",
+      "domain": "analog",
+      "capability": "validated-simplified",
+      "capabilityLabel": "Basitleştirilmiş ve doğrulanmış",
+      "fidelity": "behavioral",
+      "analyses": {
+        "dc": true,
+        "ac": true,
+        "transient": true,
+        "digital": false
+      },
+      "pins": [
+        {
+          "id": "temp"
+        },
+        {
+          "id": "prog"
+        },
+        {
+          "id": "gnd",
+          "role": "ground"
+        },
+        {
+          "id": "vcc",
+          "role": "power"
+        },
+        {
+          "id": "bat"
+        },
+        {
+          "id": "stdby",
+          "aliases": [
+            "nstdby"
+          ],
+          "optional": true,
+          "digital": {
+            "direction": "output",
+            "drive": "open-drain"
+          }
+        },
+        {
+          "id": "chrg",
+          "aliases": [
+            "nchrg"
+          ],
+          "optional": true,
+          "digital": {
+            "direction": "output",
+            "drive": "open-drain"
+          }
+        },
+        {
+          "id": "ce",
+          "optional": true,
+          "digital": {
+            "direction": "input"
+          }
+        }
+      ],
+      "parameters": [
+        {
+          "name": "programGain",
+          "type": "number",
+          "unit": "V",
+          "description": "I_CHG = programGain / R_PROG.",
+          "default": 1200,
+          "min": 1
+        }
+      ],
+      "limitations": [
+        "Şarj sonlandırması zaman analizinde çalışır; DC çözümü sabit akım / sabit gerilim bölgesindeki denge noktasını verir.",
+        "Isıl akım azaltma ve şarj zamanlayıcısı modellenmez."
+      ],
+      "validation": {
+        "reference": "TP4056: I_BAT = 1200 V/R_PROG (1,2 kΩ → 1 A), 4,2 V; TEMP penceresi V_CC'nin %45 – %80'i; TEMP = GND denetimi kapatır",
+        "tests": [
+          "tests/models/chargers.test.ts"
+        ]
+      }
+    },
+    {
+      "modelId": "tp4056-module",
+      "aliases": [
+        "tp4056-charger-module"
+      ],
+      "displayName": {
+        "tr": "Korumalı Li-ion şarj modülü (TP4056 + DW01A)",
+        "en": "Li-ion charger module with protection (TP4056 + DW01A)"
+      },
+      "category": "power",
+      "domain": "analog",
+      "capability": "validated-simplified",
+      "capabilityLabel": "Basitleştirilmiş ve doğrulanmış",
+      "fidelity": "behavioral",
+      "analyses": {
+        "dc": true,
+        "ac": true,
+        "transient": true,
+        "digital": false
+      },
+      "pins": [
+        {
+          "id": "inp",
+          "role": "power"
+        },
+        {
+          "id": "inn",
+          "role": "ground"
+        },
+        {
+          "id": "outp"
+        },
+        {
+          "id": "bp"
+        },
+        {
+          "id": "bn"
+        },
+        {
+          "id": "outn"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "chargeCurrent",
+          "type": "number",
+          "unit": "A",
+          "description": "R_PROG ile seçilen şarj akımı (1,2 kΩ → 1 A).",
+          "default": 1,
+          "min": 0.05,
+          "max": 1.2,
+          "live": true
+        }
+      ],
+      "limitations": [
+        "Şarj sonlandırması zaman analizinde çalışır; DC çözümü sabit akım / sabit gerilim bölgesindeki denge noktasını verir.",
+        "Isıl akım azaltma ve şarj zamanlayıcısı modellenmez.",
+        "Aşırı akımda (3 A) çıkış 10 ms sonra kesilir ve yük kalkınca geri gelir. Aşırı şarj koruması devreye girmez: şarj zaten 4,2 V'ta durur."
+      ],
+      "validation": {
+        "reference": "Kırmızı LED şarjda, mavi LED dolunca yanar; koruma 2,4 V altında B− ucunu OUT− ucundan ayırır, 3,0 V'ta (şarjla) geri bağlar",
+        "tests": [
+          "tests/models/chargers.test.ts"
+        ]
+      }
+    },
+    {
+      "modelId": "dw01a",
+      "aliases": [
+        "dw01"
+      ],
+      "displayName": {
+        "tr": "Tek hücreli Li-ion koruma tümdevresi (DW01A)",
+        "en": "Single-cell Li-ion protection IC (DW01A)"
+      },
+      "category": "power",
+      "domain": "analog",
+      "capability": "validated-simplified",
+      "capabilityLabel": "Basitleştirilmiş ve doğrulanmış",
+      "fidelity": "behavioral",
+      "analyses": {
+        "dc": true,
+        "ac": true,
+        "transient": true,
+        "digital": false
+      },
+      "pins": [
+        {
+          "id": "od",
+          "optional": true,
+          "digital": {
+            "direction": "output",
+            "drive": "push-pull"
+          }
+        },
+        {
+          "id": "cs"
+        },
+        {
+          "id": "oc",
+          "optional": true,
+          "digital": {
+            "direction": "output",
+            "drive": "push-pull"
+          }
+        },
+        {
+          "id": "td",
+          "optional": true
+        },
+        {
+          "id": "vcc",
+          "role": "power"
+        },
+        {
+          "id": "gnd",
+          "role": "ground"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "overcharge",
+          "type": "number",
+          "unit": "V",
+          "description": "Aşırı şarj eşiği.",
+          "default": 4.3,
+          "min": 3,
+          "max": 5
+        },
+        {
+          "name": "overdischarge",
+          "type": "number",
+          "unit": "V",
+          "description": "Aşırı boşalma eşiği.",
+          "default": 2.4,
+          "min": 1.5,
+          "max": 3.5
+        },
+        {
+          "name": "detectionDelay",
+          "type": "number",
+          "unit": "s",
+          "description": "Aşırı şarj ve boşalma gecikmesi.",
+          "default": 0.02,
+          "min": 0
+        }
+      ],
+      "limitations": [
+        "Gecikmeler tek değerlidir (gerçekte aşırı şarj için 80 ms, boşalma için 40 ms). Uyku kipindeki akım farkı modellenmez."
+      ],
+      "validation": {
+        "reference": "DW01A: V_OCP 4,30 V (geri dönüş 4,10 V), V_ODP 2,40 V (geri dönüş 3,0 V), V_OI1 = 150 mV / 10 ms, kısa devre 1,35 V",
+        "tests": [
+          "tests/models/chargers.test.ts"
+        ]
       }
     },
     {

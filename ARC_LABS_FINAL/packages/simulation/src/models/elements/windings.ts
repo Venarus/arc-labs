@@ -16,6 +16,7 @@ import type {
   SetupContext,
   TransientInitContext,
 } from '../../solver/circuit.ts';
+import { RingingGuard } from './ringing.ts';
 import { TerminalStamp } from './stamping.ts';
 
 export interface WindingsParameters {
@@ -29,6 +30,8 @@ export interface WindingsParameters {
 
 /** Bağlaşım 1 olursa endüktans matrisi tekil olur; gerçek çekirdeklerde de her zaman kaçak akı vardır. */
 const MAX_COUPLING = 0.9999;
+/** Bu genliğin altındaki gerilim salınımı sayısal çınlama sayılmaz (V). */
+const VOLTAGE_FLOOR = 1e-3;
 
 export class CoupledWindings implements AnalogElement {
   readonly id: string;
@@ -47,6 +50,7 @@ export class CoupledWindings implements AnalogElement {
   private readonly stamp: TerminalStamp;
   private readonly fluxPrevious: Float64Array;
   private readonly voltagePrevious: Float64Array;
+  private readonly ringing: readonly RingingGuard[];
 
   /** `nodes`: [a1, b1, a2, b2 …]; `a` uçları noktalı (aynı kutuplu) uçlardır. */
   constructor(id: string, componentId: string, nodes: readonly number[], pins: readonly (string | null)[], parameters: WindingsParameters) {
@@ -66,6 +70,7 @@ export class CoupledWindings implements AnalogElement {
     this.stamp = new TerminalStamp(3 * count);
     this.fluxPrevious = new Float64Array(count);
     this.voltagePrevious = new Float64Array(count);
+    this.ringing = inductances.map(() => new RingingGuard(VOLTAGE_FLOOR));
     this.matrix = new Float64Array(count * count);
     const k = Math.min(coupling, MAX_COUPLING);
     for (let row = 0; row < count; row++) {
@@ -135,6 +140,7 @@ export class CoupledWindings implements AnalogElement {
     for (let k = 0; k < this.count; k++) {
       this.fluxPrevious[k] = ctx.useInitialConditions ? 0 : this.flux(k, (j) => ctx.x[this.branchIndex + j] as number);
       this.voltagePrevious[k] = 0;
+      (this.ringing[k] as RingingGuard).reset();
     }
   }
 
@@ -144,6 +150,7 @@ export class CoupledWindings implements AnalogElement {
       const flux = this.flux(k, (j) => ctx.x[this.branchIndex + j] as number);
       this.voltagePrevious[k] = ctx.ag * (flux - (this.fluxPrevious[k] as number)) - ctx.theta * (this.voltagePrevious[k] as number);
       this.fluxPrevious[k] = flux;
+      if ((this.ringing[k] as RingingGuard).observe(this.voltagePrevious[k] as number)) ctx.discontinuity = true;
     }
   }
 

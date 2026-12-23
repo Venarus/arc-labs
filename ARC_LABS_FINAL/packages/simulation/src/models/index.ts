@@ -5,6 +5,7 @@ import { ANALOG_IC_MODELS } from './library/analog-ics.ts';
 import { ANALOG_SPECIAL_MODELS } from './library/analogSpecials.ts';
 import { AUDIO_MODELS } from './library/audio.ts';
 import { BASIC_MODELS } from './library/basic.ts';
+import { CHARGER_MODELS } from './library/chargers.ts';
 import { CONVERTER_MODELS } from './library/converters.ts';
 import { DEVICE_MODELS } from './library/devices.ts';
 import { DIGITAL_MODELS } from './library/digital.ts';
@@ -12,10 +13,14 @@ import { DISCRETE_MODELS } from './library/discretes.ts';
 import { DRIVER_MODELS } from './library/drivers.ts';
 import { EXTENDED_MODELS } from './library/extended.ts';
 import { FAMILY_MODELS } from './library/families.ts';
+import { GATE_DRIVER_MODELS } from './library/gateDrivers.ts';
 import { LOGIC_FAMILY_MODELS } from './library/logic-family.ts';
 import { MODULE_MODELS } from './library/modules.ts';
+import { MOTOR_DRIVER_MODELS } from './library/motorDrivers.ts';
 import { OPTO_MODELS } from './library/opto.ts';
 import { PLACEHOLDER_MODELS } from './library/placeholders.ts';
+import { POWER_CONVERTER_MODELS } from './library/powerConverters.ts';
+import { PWM_CONTROLLER_MODELS } from './library/pwmControllers.ts';
 import { SEMICONDUCTOR_MODELS } from './library/semiconductors.ts';
 import { SERIAL_MODULE_MODELS } from './library/serialModules.ts';
 import { SINGLE_WIRE_MODELS } from './library/singleWire.ts';
@@ -43,6 +48,11 @@ export function builtinModels(): ComponentSimulationModel[] {
     ...WIRELESS_MODELS,
     ...FAMILY_MODELS,
     ...DRIVER_MODELS,
+    ...MOTOR_DRIVER_MODELS,
+    ...GATE_DRIVER_MODELS,
+    ...POWER_CONVERTER_MODELS,
+    ...PWM_CONTROLLER_MODELS,
+    ...CHARGER_MODELS,
     ...DIGITAL_MODELS,
     ...LOGIC_FAMILY_MODELS,
     ...MICROCONTROLLER_MODELS,

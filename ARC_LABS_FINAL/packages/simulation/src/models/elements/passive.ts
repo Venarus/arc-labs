@@ -18,6 +18,11 @@ import type {
   SetupContext,
   TransientInitContext,
 } from '../../solver/circuit.ts';
+import { RingingGuard } from './ringing.ts';
+
+/** Bu genliğin altındaki salınımlar sonuçlarda görünmez; sayısal çınlama sayılmaz. */
+const CURRENT_FLOOR = 1e-6;
+const VOLTAGE_FLOOR = 1e-3;
 
 export class Resistor implements AnalogElement {
   readonly id: string;
@@ -155,6 +160,7 @@ export class Capacitor implements AnalogElement {
   private currentPrevious = 0;
   /** Son kabul edilen adımdaki akım (A). */
   private currentNow = 0;
+  private readonly ringing = new RingingGuard(CURRENT_FLOOR);
 
   constructor(
     id: string,
@@ -215,6 +221,7 @@ export class Capacitor implements AnalogElement {
     this.chargePrevious = this.capacitance * voltage;
     this.currentPrevious = 0;
     this.currentNow = 0;
+    this.ringing.reset();
   }
 
   accept(ctx: AcceptContext): void {
@@ -224,6 +231,7 @@ export class Capacitor implements AnalogElement {
     this.chargePrevious = charge;
     this.currentPrevious = current;
     this.currentNow = current;
+    if (this.ringing.observe(current)) ctx.discontinuity = true;
   }
 
   probe(x: Float64Array): ElementProbe {
@@ -261,6 +269,7 @@ export class Inductor implements AnalogElement {
   private hrr = 0;
   private currentPrevious = 0;
   private inductiveVoltagePrevious = 0;
+  private readonly ringing = new RingingGuard(VOLTAGE_FLOOR);
 
   constructor(
     id: string,
@@ -333,6 +342,7 @@ export class Inductor implements AnalogElement {
   initTransient(ctx: TransientInitContext): void {
     this.currentPrevious = ctx.useInitialConditions ? (this.initialCurrent ?? 0) : (ctx.x[this.ibr] as number);
     this.inductiveVoltagePrevious = 0;
+    this.ringing.reset();
   }
 
   accept(ctx: AcceptContext): void {
@@ -342,6 +352,7 @@ export class Inductor implements AnalogElement {
       ctx.ag * this.inductance * (current - this.currentPrevious) - ctx.theta * this.inductiveVoltagePrevious;
     this.currentPrevious = current;
     this.inductiveVoltagePrevious = inductiveVoltage;
+    if (this.ringing.observe(inductiveVoltage)) ctx.discontinuity = true;
   }
 
   probe(x: Float64Array): ElementProbe {
