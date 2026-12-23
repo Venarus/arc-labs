@@ -16,9 +16,9 @@ kayıtlardır; elle yazılmış iddia içermez.
 
 ## Özet
 
-- Kayıtlı model: **496**
+- Kayıtlı model: **503**
 - Tam uygulanmış ve doğrulanmış: **23**
-- Basitleştirilmiş ve doğrulanmış: **473**
+- Basitleştirilmiş ve doğrulanmış: **480**
 - Deneysel: **0**
 - Uygulanmadı (yalnızca kayıt arayüzü): **0**
 
@@ -575,6 +575,13 @@ Simülasyon, fiziksel bir devrenin güvenliğini garanti etmez.
 | `mcp23s17` | SPI 16 bit giriş/çıkış genişletici (MCP23S17) | mixed | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | ✓ | `tests/models/port-expanders.test.ts` |
 | `pca9685` | 16 kanallı I²C PWM sürücü (PCA9685) | mixed | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | ✓ | `tests/models/port-expanders.test.ts` |
 | `pca9685-module` | 16 kanallı servo sürücü kartı (PCA9685) | mixed | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | ✓ | `tests/models/port-expanders.test.ts` |
+| `82c55a` | Programlanabilir çevre birimi arayüzü (82C55A) | mixed | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | ✓ | `tests/models/peripherals.test.ts` |
+| `82c54` | Programlanabilir sayıcı / zamanlayıcı (82C54) | mixed | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | ✓ | `tests/models/peripherals.test.ts` |
+| `ht12e` | Uzaktan kumanda kodlayıcı (HT12E) | mixed | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | ✓ | `tests/models/remote-codecs.test.ts` |
+| `ht12d` | Uzaktan kumanda kod çözücü (HT12D) | mixed | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | ✓ | `tests/models/remote-codecs.test.ts` |
+| `pt2262` | Uzaktan kumanda kodlayıcı (PT2262) | mixed | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | ✓ | `tests/models/remote-codecs.test.ts` |
+| `pt2272-m4` | Uzaktan kumanda kod çözücü, anlık çıkışlı (PT2272-M4) | mixed | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | ✓ | `tests/models/remote-codecs.test.ts` |
+| `mt8870` | Telefon tuş tonu çözücü (DTMF, MT8870) | mixed | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | ✓ | `tests/models/remote-codecs.test.ts` |
 | `max7219` | 8 haneli LED gösterge sürücüsü (MAX7219) | mixed | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | ✓ | `tests/models/display-drivers.test.ts` |
 | `max7219-digit-module` | 8 haneli 7 segment gösterge modülü (MAX7219) | mixed | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | ✓ | `tests/models/display-drivers.test.ts` |
 | `max7219-matrix-module` | 8×8 LED matris modülü (MAX7219) | mixed | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | ✓ | `tests/models/display-drivers.test.ts` |
@@ -4642,6 +4649,67 @@ Doğrulama: Servo darbe genişliği ve adres köprüsü denendi.
 - Yeni görev oranı bir sonraki PWM çevriminin başında uygulanır; kapatma ve sürekli açık bitleri hemen etkilidir.
 - Yazılım sıfırlaması (genel çağrı adresi 0x00, 0x06) ve harici saat girişi (EXTCLK) desteklenmez.
 - Çıkışlardaki 220 Ω dirençler modele katılıdır; V+ klemensinin ters bağlanma koruması modellenmez.
+
+### `82c55a` — Programlanabilir çevre birimi arayüzü (82C55A)
+
+Takma adlar: `8255`, `8255a`, `82c55`, `i8255`
+
+Doğrulama: Intel 82C55A: kontrol sözcüğü, kip 0/1/2, bit kur/sıfırla, OBF/ACK/STB/IBF/INTR el sıkışması, durum okuma
+
+- Kapı bacaklarındaki tutma (bus-hold) devresi zayıf bir çekme direnci olarak modellenir.
+- Zamanlama tek bir yayılma gecikmesiyle verilir; kurulum ve tutma süreleri denetlenmez.
+
+### `82c54` — Programlanabilir sayıcı / zamanlayıcı (82C54)
+
+Takma adlar: `8254`, `8253`, `i8254`
+
+Doğrulama: Intel 82C54: kip 0–5 dalga biçimleri (N, N+1 saat), tek sayılarda kip 3 bakışımsızlığı, BCD, sayıcı kilitleme ve geri okuma
+
+- Zamanlama tek bir yayılma gecikmesiyle verilir; kurulum ve tutma süreleri denetlenmez.
+- Her saat kenarı çözülür: MHz mertebesindeki saatlerle uzun süreler yavaş ilerler.
+
+### `ht12e` — Uzaktan kumanda kodlayıcı (HT12E)
+
+Doğrulama: Holtek HT12E: sözcük = 12 bitlik düşük pilot + 1/3 bit eşzamanlama + 12 bit; bit 3 osilatör periyodu (0 = 1 düşük 2 yüksek, 1 = 2 düşük 1 yüksek); en az 4 sözcük
+
+- Osilatör frekansı 3·10⁹/R alınır; besleme gerilimiyle küçük kayması modellenmez.
+- Osilatörün dalga biçimi OSC bacaklarında görünmez.
+
+### `ht12d` — Uzaktan kumanda kod çözücü (HT12D)
+
+Doğrulama: Holtek HT12D: adresi tutan art arda 3 sözcükten sonra veri çıkışları güncellenir ve VT yükselir; fOSCD ≈ 50·fOSCE
+
+- Kodlayıcının osilatörü bu entegreninkinin ellide birinden ±%40’tan fazla ayrılırsa sözcükler çözülmez; gerçek tolerans veri sayfasında verilmez.
+- Osilatörün dalga biçimi OSC bacaklarında görünmez.
+
+### `pt2262` — Uzaktan kumanda kodlayıcı (PT2262)
+
+Takma adlar: `sc2262`
+
+Doğrulama: Princeton PT2262: 0 = kısa kısa, 1 = uzun uzun, boşta = kısa uzun; eşzamanlama 4α yüksek 124α düşük; TE düşükken 4 sözcük
+
+- Darbe birimi α = R/5,36·10¹⁰ s alınır (4,7 MΩ ile 88 µs, yani 350 µs’lik kısa darbe); besleme gerilimiyle kayması modellenmez.
+- Osilatörün dalga biçimi OSC bacaklarında görünmez.
+
+### `pt2272-m4` — Uzaktan kumanda kod çözücü, anlık çıkışlı (PT2272-M4)
+
+Takma adlar: `pt2272`, `sc2272`, `sc2272-m4`
+
+Doğrulama: Princeton PT2272: adresi tutan art arda 2 sözcükten sonra VT ve veri çıkışları; M4: sinyal kesilince çıkışlar sıfırlanır
+
+- Kod çözücünün osilatörü kodlayıcınınkinin 2,5 – 8 katı arasında değilse sözcükler çözülmez (veri sayfasının koşulu).
+- Veri hanesinde boşta (F) 0 sayılır.
+- Osilatörün dalga biçimi OSC bacaklarında görünmez.
+
+### `mt8870` — Telefon tuş tonu çözücü (DTMF, MT8870)
+
+Takma adlar: `mt8870d`, `cm8870`, `ht9170`
+
+Doğrulama: Zarlink MT8870D: ton çifti → Q4…Q1; ESt → R·C yönlendirmesi → StD; eşik 0,46·VDD; GT kapasitörü üç durumlu sürer
+
+- 3,579545 MHz kristalin iki OSC bacağına bağlı olması aranır; salınımı çözülmez.
+- Frekans sapması için veri sayfasının kabul (±%1,5) ve ret (±%3,5) sınırları ayrıca denetlenmez: en yakın ton seçilir.
+- Sinyal 8 kHz ile örneklenir; 125 µs’den kısa ayrıntılar görülmez.
 
 ### `max7219` — 8 haneli LED gösterge sürücüsü (MAX7219)
 

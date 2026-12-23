@@ -3,20 +3,20 @@
   "package": "@notreda/simulation",
   "generatedBy": "scripts/generate-catalog.ts",
   "summary": {
-    "total": 496,
+    "total": 503,
     "byCapability": {
       "validated-full": 23,
-      "validated-simplified": 473
+      "validated-simplified": 480
     },
     "byDomain": {
       "connectivity": 6,
       "analog": 208,
-      "mixed": 173,
+      "mixed": 180,
       "instrument": 7,
       "digital": 100,
       "microcontroller": 2
     },
-    "simulationReady": 496
+    "simulationReady": 503
   },
   "models": [
     {
@@ -74912,6 +74912,1771 @@
         "reference": "Servo darbe genişliği ve adres köprüsü denendi.",
         "tests": [
           "tests/models/port-expanders.test.ts"
+        ]
+      }
+    },
+    {
+      "modelId": "82c55a",
+      "aliases": [
+        "8255",
+        "8255a",
+        "82c55",
+        "i8255"
+      ],
+      "displayName": {
+        "tr": "Programlanabilir çevre birimi arayüzü (82C55A)",
+        "en": "Programmable peripheral interface (82C55A)"
+      },
+      "category": "logic",
+      "domain": "mixed",
+      "capability": "validated-simplified",
+      "capabilityLabel": "Basitleştirilmiş ve doğrulanmış",
+      "fidelity": "behavioral",
+      "analyses": {
+        "dc": true,
+        "ac": true,
+        "transient": true,
+        "digital": true
+      },
+      "pins": [
+        {
+          "id": "pa0",
+          "digital": {
+            "direction": "bidirectional",
+            "drive": "tri-state"
+          }
+        },
+        {
+          "id": "pa1",
+          "digital": {
+            "direction": "bidirectional",
+            "drive": "tri-state"
+          }
+        },
+        {
+          "id": "pa2",
+          "digital": {
+            "direction": "bidirectional",
+            "drive": "tri-state"
+          }
+        },
+        {
+          "id": "pa3",
+          "digital": {
+            "direction": "bidirectional",
+            "drive": "tri-state"
+          }
+        },
+        {
+          "id": "pa4",
+          "digital": {
+            "direction": "bidirectional",
+            "drive": "tri-state"
+          }
+        },
+        {
+          "id": "pa5",
+          "digital": {
+            "direction": "bidirectional",
+            "drive": "tri-state"
+          }
+        },
+        {
+          "id": "pa6",
+          "digital": {
+            "direction": "bidirectional",
+            "drive": "tri-state"
+          }
+        },
+        {
+          "id": "pa7",
+          "digital": {
+            "direction": "bidirectional",
+            "drive": "tri-state"
+          }
+        },
+        {
+          "id": "pb0",
+          "digital": {
+            "direction": "bidirectional",
+            "drive": "tri-state"
+          }
+        },
+        {
+          "id": "pb1",
+          "digital": {
+            "direction": "bidirectional",
+            "drive": "tri-state"
+          }
+        },
+        {
+          "id": "pb2",
+          "digital": {
+            "direction": "bidirectional",
+            "drive": "tri-state"
+          }
+        },
+        {
+          "id": "pb3",
+          "digital": {
+            "direction": "bidirectional",
+            "drive": "tri-state"
+          }
+        },
+        {
+          "id": "pb4",
+          "digital": {
+            "direction": "bidirectional",
+            "drive": "tri-state"
+          }
+        },
+        {
+          "id": "pb5",
+          "digital": {
+            "direction": "bidirectional",
+            "drive": "tri-state"
+          }
+        },
+        {
+          "id": "pb6",
+          "digital": {
+            "direction": "bidirectional",
+            "drive": "tri-state"
+          }
+        },
+        {
+          "id": "pb7",
+          "digital": {
+            "direction": "bidirectional",
+            "drive": "tri-state"
+          }
+        },
+        {
+          "id": "pc0",
+          "digital": {
+            "direction": "bidirectional",
+            "drive": "tri-state"
+          }
+        },
+        {
+          "id": "pc1",
+          "digital": {
+            "direction": "bidirectional",
+            "drive": "tri-state"
+          }
+        },
+        {
+          "id": "pc2",
+          "digital": {
+            "direction": "bidirectional",
+            "drive": "tri-state"
+          }
+        },
+        {
+          "id": "pc3",
+          "digital": {
+            "direction": "bidirectional",
+            "drive": "tri-state"
+          }
+        },
+        {
+          "id": "pc4",
+          "digital": {
+            "direction": "bidirectional",
+            "drive": "tri-state"
+          }
+        },
+        {
+          "id": "pc5",
+          "digital": {
+            "direction": "bidirectional",
+            "drive": "tri-state"
+          }
+        },
+        {
+          "id": "pc6",
+          "digital": {
+            "direction": "bidirectional",
+            "drive": "tri-state"
+          }
+        },
+        {
+          "id": "pc7",
+          "digital": {
+            "direction": "bidirectional",
+            "drive": "tri-state"
+          }
+        },
+        {
+          "id": "d0",
+          "digital": {
+            "direction": "bidirectional",
+            "drive": "tri-state"
+          }
+        },
+        {
+          "id": "d1",
+          "digital": {
+            "direction": "bidirectional",
+            "drive": "tri-state"
+          }
+        },
+        {
+          "id": "d2",
+          "digital": {
+            "direction": "bidirectional",
+            "drive": "tri-state"
+          }
+        },
+        {
+          "id": "d3",
+          "digital": {
+            "direction": "bidirectional",
+            "drive": "tri-state"
+          }
+        },
+        {
+          "id": "d4",
+          "digital": {
+            "direction": "bidirectional",
+            "drive": "tri-state"
+          }
+        },
+        {
+          "id": "d5",
+          "digital": {
+            "direction": "bidirectional",
+            "drive": "tri-state"
+          }
+        },
+        {
+          "id": "d6",
+          "digital": {
+            "direction": "bidirectional",
+            "drive": "tri-state"
+          }
+        },
+        {
+          "id": "d7",
+          "digital": {
+            "direction": "bidirectional",
+            "drive": "tri-state"
+          }
+        },
+        {
+          "id": "rd",
+          "aliases": [
+            "nrd"
+          ],
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "wr",
+          "aliases": [
+            "nwr"
+          ],
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "cs",
+          "aliases": [
+            "ncs"
+          ],
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "a0",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "a1",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "reset",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "gnd",
+          "aliases": [
+            "vss"
+          ],
+          "role": "ground"
+        },
+        {
+          "id": "vcc",
+          "aliases": [
+            "vdd"
+          ],
+          "role": "power"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "nominalSupply",
+          "type": "number",
+          "unit": "V",
+          "description": "Anma besleme gerilimi.",
+          "default": 5,
+          "min": 0,
+          "exclusiveMin": true
+        },
+        {
+          "name": "minSupply",
+          "type": "number",
+          "unit": "V",
+          "description": "Çalışma için en düşük besleme gerilimi.",
+          "default": 4.5,
+          "min": 0
+        },
+        {
+          "name": "supplyCurrent",
+          "type": "number",
+          "unit": "A",
+          "description": "Anma geriliminde çekilen besleme akımı.",
+          "default": 0.001,
+          "min": 0
+        },
+        {
+          "name": "vilRatio",
+          "type": "number",
+          "unit": "",
+          "description": "Giriş alçak eşiği / besleme gerilimi.",
+          "default": 0.16,
+          "min": 0,
+          "max": 1
+        },
+        {
+          "name": "vihRatio",
+          "type": "number",
+          "unit": "",
+          "description": "Giriş yüksek eşiği / besleme gerilimi.",
+          "default": 0.4,
+          "min": 0,
+          "max": 1
+        },
+        {
+          "name": "outputResistance",
+          "type": "number",
+          "unit": "Ω",
+          "description": "Çıkış sürücü direnci.",
+          "default": 50,
+          "min": 0,
+          "exclusiveMin": true
+        },
+        {
+          "name": "transitionTime",
+          "type": "number",
+          "unit": "s",
+          "description": "Çıkış yükselme/düşme süresi.",
+          "default": 1e-8,
+          "min": 0,
+          "exclusiveMin": true
+        },
+        {
+          "name": "propagationDelay",
+          "type": "number",
+          "unit": "s",
+          "description": "Girişten çıkışa gecikme.",
+          "default": 1e-7,
+          "min": 0
+        },
+        {
+          "name": "pullUpResistance",
+          "type": "number",
+          "unit": "Ω",
+          "description": "Dahili çekme dirençlerinin değeri.",
+          "default": 200000,
+          "min": 0,
+          "exclusiveMin": true
+        }
+      ],
+      "limitations": [
+        "Kapı bacaklarındaki tutma (bus-hold) devresi zayıf bir çekme direnci olarak modellenir.",
+        "Zamanlama tek bir yayılma gecikmesiyle verilir; kurulum ve tutma süreleri denetlenmez."
+      ],
+      "validation": {
+        "reference": "Intel 82C55A: kontrol sözcüğü, kip 0/1/2, bit kur/sıfırla, OBF/ACK/STB/IBF/INTR el sıkışması, durum okuma",
+        "tests": [
+          "tests/models/peripherals.test.ts"
+        ]
+      }
+    },
+    {
+      "modelId": "82c54",
+      "aliases": [
+        "8254",
+        "8253",
+        "i8254"
+      ],
+      "displayName": {
+        "tr": "Programlanabilir sayıcı / zamanlayıcı (82C54)",
+        "en": "Programmable interval timer (82C54)"
+      },
+      "category": "logic",
+      "domain": "mixed",
+      "capability": "validated-simplified",
+      "capabilityLabel": "Basitleştirilmiş ve doğrulanmış",
+      "fidelity": "behavioral",
+      "analyses": {
+        "dc": true,
+        "ac": true,
+        "transient": true,
+        "digital": true
+      },
+      "pins": [
+        {
+          "id": "d7",
+          "digital": {
+            "direction": "bidirectional",
+            "drive": "tri-state"
+          }
+        },
+        {
+          "id": "d6",
+          "digital": {
+            "direction": "bidirectional",
+            "drive": "tri-state"
+          }
+        },
+        {
+          "id": "d5",
+          "digital": {
+            "direction": "bidirectional",
+            "drive": "tri-state"
+          }
+        },
+        {
+          "id": "d4",
+          "digital": {
+            "direction": "bidirectional",
+            "drive": "tri-state"
+          }
+        },
+        {
+          "id": "d3",
+          "digital": {
+            "direction": "bidirectional",
+            "drive": "tri-state"
+          }
+        },
+        {
+          "id": "d2",
+          "digital": {
+            "direction": "bidirectional",
+            "drive": "tri-state"
+          }
+        },
+        {
+          "id": "d1",
+          "digital": {
+            "direction": "bidirectional",
+            "drive": "tri-state"
+          }
+        },
+        {
+          "id": "d0",
+          "digital": {
+            "direction": "bidirectional",
+            "drive": "tri-state"
+          }
+        },
+        {
+          "id": "clk0",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "out0",
+          "optional": true,
+          "digital": {
+            "direction": "output",
+            "drive": "push-pull"
+          }
+        },
+        {
+          "id": "gate0",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "gnd",
+          "aliases": [
+            "vss"
+          ],
+          "role": "ground"
+        },
+        {
+          "id": "out1",
+          "optional": true,
+          "digital": {
+            "direction": "output",
+            "drive": "push-pull"
+          }
+        },
+        {
+          "id": "gate1",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "clk1",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "gate2",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "out2",
+          "optional": true,
+          "digital": {
+            "direction": "output",
+            "drive": "push-pull"
+          }
+        },
+        {
+          "id": "clk2",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "a0",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "a1",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "cs",
+          "aliases": [
+            "ncs"
+          ],
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "rd",
+          "aliases": [
+            "nrd"
+          ],
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "wr",
+          "aliases": [
+            "nwr"
+          ],
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "vcc",
+          "aliases": [
+            "vdd"
+          ],
+          "role": "power"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "nominalSupply",
+          "type": "number",
+          "unit": "V",
+          "description": "Anma besleme gerilimi.",
+          "default": 5,
+          "min": 0,
+          "exclusiveMin": true
+        },
+        {
+          "name": "minSupply",
+          "type": "number",
+          "unit": "V",
+          "description": "Çalışma için en düşük besleme gerilimi.",
+          "default": 4.5,
+          "min": 0
+        },
+        {
+          "name": "supplyCurrent",
+          "type": "number",
+          "unit": "A",
+          "description": "Anma geriliminde çekilen besleme akımı.",
+          "default": 0.01,
+          "min": 0
+        },
+        {
+          "name": "vilRatio",
+          "type": "number",
+          "unit": "",
+          "description": "Giriş alçak eşiği / besleme gerilimi.",
+          "default": 0.16,
+          "min": 0,
+          "max": 1
+        },
+        {
+          "name": "vihRatio",
+          "type": "number",
+          "unit": "",
+          "description": "Giriş yüksek eşiği / besleme gerilimi.",
+          "default": 0.4,
+          "min": 0,
+          "max": 1
+        },
+        {
+          "name": "outputResistance",
+          "type": "number",
+          "unit": "Ω",
+          "description": "Çıkış sürücü direnci.",
+          "default": 50,
+          "min": 0,
+          "exclusiveMin": true
+        },
+        {
+          "name": "transitionTime",
+          "type": "number",
+          "unit": "s",
+          "description": "Çıkış yükselme/düşme süresi.",
+          "default": 1e-8,
+          "min": 0,
+          "exclusiveMin": true
+        },
+        {
+          "name": "propagationDelay",
+          "type": "number",
+          "unit": "s",
+          "description": "Girişten çıkışa gecikme.",
+          "default": 1e-7,
+          "min": 0
+        },
+        {
+          "name": "pullUpResistance",
+          "type": "number",
+          "unit": "Ω",
+          "description": "Dahili çekme dirençlerinin değeri.",
+          "default": 35000,
+          "min": 0,
+          "exclusiveMin": true
+        }
+      ],
+      "limitations": [
+        "Zamanlama tek bir yayılma gecikmesiyle verilir; kurulum ve tutma süreleri denetlenmez.",
+        "Her saat kenarı çözülür: MHz mertebesindeki saatlerle uzun süreler yavaş ilerler."
+      ],
+      "validation": {
+        "reference": "Intel 82C54: kip 0–5 dalga biçimleri (N, N+1 saat), tek sayılarda kip 3 bakışımsızlığı, BCD, sayıcı kilitleme ve geri okuma",
+        "tests": [
+          "tests/models/peripherals.test.ts"
+        ]
+      }
+    },
+    {
+      "modelId": "ht12e",
+      "aliases": [],
+      "displayName": {
+        "tr": "Uzaktan kumanda kodlayıcı (HT12E)",
+        "en": "Remote control encoder (HT12E)"
+      },
+      "category": "logic",
+      "domain": "mixed",
+      "capability": "validated-simplified",
+      "capabilityLabel": "Basitleştirilmiş ve doğrulanmış",
+      "fidelity": "behavioral",
+      "analyses": {
+        "dc": true,
+        "ac": true,
+        "transient": true,
+        "digital": true
+      },
+      "pins": [
+        {
+          "id": "a0",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "a1",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "a2",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "a3",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "a4",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "a5",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "a6",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "a7",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "vss",
+          "role": "ground"
+        },
+        {
+          "id": "ad8",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "ad9",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "ad10",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "ad11",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "te",
+          "aliases": [
+            "nte"
+          ],
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "osc2"
+        },
+        {
+          "id": "osc1"
+        },
+        {
+          "id": "dout",
+          "optional": true,
+          "digital": {
+            "direction": "output",
+            "drive": "push-pull"
+          }
+        },
+        {
+          "id": "vdd",
+          "role": "power"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "oscillatorConstant",
+          "type": "number",
+          "unit": "",
+          "description": "Osilatör frekansı × direnç (Hz·Ω): 1 MΩ ile yaklaşık 3 kHz.",
+          "default": 3000000000,
+          "min": 0,
+          "exclusiveMin": true
+        },
+        {
+          "name": "nominalSupply",
+          "type": "number",
+          "unit": "V",
+          "description": "Anma besleme gerilimi.",
+          "default": 5,
+          "min": 0,
+          "exclusiveMin": true
+        },
+        {
+          "name": "minSupply",
+          "type": "number",
+          "unit": "V",
+          "description": "Çalışma için en düşük besleme gerilimi.",
+          "default": 2.4,
+          "min": 0
+        },
+        {
+          "name": "supplyCurrent",
+          "type": "number",
+          "unit": "A",
+          "description": "Anma geriliminde çekilen besleme akımı.",
+          "default": 0.0001,
+          "min": 0
+        },
+        {
+          "name": "vilRatio",
+          "type": "number",
+          "unit": "",
+          "description": "Giriş alçak eşiği / besleme gerilimi.",
+          "default": 0.3,
+          "min": 0,
+          "max": 1
+        },
+        {
+          "name": "vihRatio",
+          "type": "number",
+          "unit": "",
+          "description": "Giriş yüksek eşiği / besleme gerilimi.",
+          "default": 0.7,
+          "min": 0,
+          "max": 1
+        },
+        {
+          "name": "outputResistance",
+          "type": "number",
+          "unit": "Ω",
+          "description": "Çıkış sürücü direnci.",
+          "default": 50,
+          "min": 0,
+          "exclusiveMin": true
+        },
+        {
+          "name": "transitionTime",
+          "type": "number",
+          "unit": "s",
+          "description": "Çıkış yükselme/düşme süresi.",
+          "default": 1e-8,
+          "min": 0,
+          "exclusiveMin": true
+        },
+        {
+          "name": "propagationDelay",
+          "type": "number",
+          "unit": "s",
+          "description": "Girişten çıkışa gecikme.",
+          "default": 5e-8,
+          "min": 0
+        },
+        {
+          "name": "pullUpResistance",
+          "type": "number",
+          "unit": "Ω",
+          "description": "Dahili çekme dirençlerinin değeri.",
+          "default": 100000,
+          "min": 0,
+          "exclusiveMin": true
+        }
+      ],
+      "limitations": [
+        "Osilatör frekansı 3·10⁹/R alınır; besleme gerilimiyle küçük kayması modellenmez.",
+        "Osilatörün dalga biçimi OSC bacaklarında görünmez."
+      ],
+      "validation": {
+        "reference": "Holtek HT12E: sözcük = 12 bitlik düşük pilot + 1/3 bit eşzamanlama + 12 bit; bit 3 osilatör periyodu (0 = 1 düşük 2 yüksek, 1 = 2 düşük 1 yüksek); en az 4 sözcük",
+        "tests": [
+          "tests/models/remote-codecs.test.ts"
+        ]
+      }
+    },
+    {
+      "modelId": "ht12d",
+      "aliases": [],
+      "displayName": {
+        "tr": "Uzaktan kumanda kod çözücü (HT12D)",
+        "en": "Remote control decoder (HT12D)"
+      },
+      "category": "logic",
+      "domain": "mixed",
+      "capability": "validated-simplified",
+      "capabilityLabel": "Basitleştirilmiş ve doğrulanmış",
+      "fidelity": "behavioral",
+      "analyses": {
+        "dc": true,
+        "ac": true,
+        "transient": true,
+        "digital": true
+      },
+      "pins": [
+        {
+          "id": "a0",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "a1",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "a2",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "a3",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "a4",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "a5",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "a6",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "a7",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "vss",
+          "role": "ground"
+        },
+        {
+          "id": "d8",
+          "optional": true,
+          "digital": {
+            "direction": "output",
+            "drive": "push-pull"
+          }
+        },
+        {
+          "id": "d9",
+          "optional": true,
+          "digital": {
+            "direction": "output",
+            "drive": "push-pull"
+          }
+        },
+        {
+          "id": "d10",
+          "optional": true,
+          "digital": {
+            "direction": "output",
+            "drive": "push-pull"
+          }
+        },
+        {
+          "id": "d11",
+          "optional": true,
+          "digital": {
+            "direction": "output",
+            "drive": "push-pull"
+          }
+        },
+        {
+          "id": "din",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "osc2"
+        },
+        {
+          "id": "osc1"
+        },
+        {
+          "id": "vt",
+          "optional": true,
+          "digital": {
+            "direction": "output",
+            "drive": "push-pull"
+          }
+        },
+        {
+          "id": "vdd",
+          "role": "power"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "oscillatorConstant",
+          "type": "number",
+          "unit": "",
+          "description": "Osilatör frekansı × direnç (Hz·Ω): 51 kΩ ile yaklaşık 150 kHz.",
+          "default": 7650000000,
+          "min": 0,
+          "exclusiveMin": true
+        },
+        {
+          "name": "nominalSupply",
+          "type": "number",
+          "unit": "V",
+          "description": "Anma besleme gerilimi.",
+          "default": 5,
+          "min": 0,
+          "exclusiveMin": true
+        },
+        {
+          "name": "minSupply",
+          "type": "number",
+          "unit": "V",
+          "description": "Çalışma için en düşük besleme gerilimi.",
+          "default": 2.4,
+          "min": 0
+        },
+        {
+          "name": "supplyCurrent",
+          "type": "number",
+          "unit": "A",
+          "description": "Anma geriliminde çekilen besleme akımı.",
+          "default": 0.0002,
+          "min": 0
+        },
+        {
+          "name": "vilRatio",
+          "type": "number",
+          "unit": "",
+          "description": "Giriş alçak eşiği / besleme gerilimi.",
+          "default": 0.3,
+          "min": 0,
+          "max": 1
+        },
+        {
+          "name": "vihRatio",
+          "type": "number",
+          "unit": "",
+          "description": "Giriş yüksek eşiği / besleme gerilimi.",
+          "default": 0.7,
+          "min": 0,
+          "max": 1
+        },
+        {
+          "name": "outputResistance",
+          "type": "number",
+          "unit": "Ω",
+          "description": "Çıkış sürücü direnci.",
+          "default": 50,
+          "min": 0,
+          "exclusiveMin": true
+        },
+        {
+          "name": "transitionTime",
+          "type": "number",
+          "unit": "s",
+          "description": "Çıkış yükselme/düşme süresi.",
+          "default": 1e-8,
+          "min": 0,
+          "exclusiveMin": true
+        },
+        {
+          "name": "propagationDelay",
+          "type": "number",
+          "unit": "s",
+          "description": "Girişten çıkışa gecikme.",
+          "default": 5e-8,
+          "min": 0
+        },
+        {
+          "name": "pullUpResistance",
+          "type": "number",
+          "unit": "Ω",
+          "description": "Dahili çekme dirençlerinin değeri.",
+          "default": 100000,
+          "min": 0,
+          "exclusiveMin": true
+        }
+      ],
+      "limitations": [
+        "Kodlayıcının osilatörü bu entegreninkinin ellide birinden ±%40’tan fazla ayrılırsa sözcükler çözülmez; gerçek tolerans veri sayfasında verilmez.",
+        "Osilatörün dalga biçimi OSC bacaklarında görünmez."
+      ],
+      "validation": {
+        "reference": "Holtek HT12D: adresi tutan art arda 3 sözcükten sonra veri çıkışları güncellenir ve VT yükselir; fOSCD ≈ 50·fOSCE",
+        "tests": [
+          "tests/models/remote-codecs.test.ts"
+        ]
+      }
+    },
+    {
+      "modelId": "pt2262",
+      "aliases": [
+        "sc2262"
+      ],
+      "displayName": {
+        "tr": "Uzaktan kumanda kodlayıcı (PT2262)",
+        "en": "Remote control encoder (PT2262)"
+      },
+      "category": "logic",
+      "domain": "mixed",
+      "capability": "validated-simplified",
+      "capabilityLabel": "Basitleştirilmiş ve doğrulanmış",
+      "fidelity": "behavioral",
+      "analyses": {
+        "dc": true,
+        "ac": true,
+        "transient": true,
+        "digital": true
+      },
+      "pins": [
+        {
+          "id": "a0"
+        },
+        {
+          "id": "a1"
+        },
+        {
+          "id": "a2"
+        },
+        {
+          "id": "a3"
+        },
+        {
+          "id": "a4"
+        },
+        {
+          "id": "a5"
+        },
+        {
+          "id": "a6"
+        },
+        {
+          "id": "a7"
+        },
+        {
+          "id": "vss",
+          "role": "ground"
+        },
+        {
+          "id": "a8",
+          "aliases": [
+            "a8_d3",
+            "d3"
+          ]
+        },
+        {
+          "id": "a9",
+          "aliases": [
+            "a9_d2",
+            "d2"
+          ]
+        },
+        {
+          "id": "a10",
+          "aliases": [
+            "a10_d1",
+            "d1"
+          ]
+        },
+        {
+          "id": "a11",
+          "aliases": [
+            "a11_d0",
+            "d0"
+          ]
+        },
+        {
+          "id": "te",
+          "aliases": [
+            "nte"
+          ],
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "osc1"
+        },
+        {
+          "id": "osc2"
+        },
+        {
+          "id": "dout",
+          "optional": true,
+          "digital": {
+            "direction": "output",
+            "drive": "push-pull"
+          }
+        },
+        {
+          "id": "vcc",
+          "aliases": [
+            "vdd"
+          ],
+          "role": "power"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "oscillatorConstant",
+          "type": "number",
+          "unit": "",
+          "description": "1/α × direnç (Hz·Ω): 4,7 MΩ ile α ≈ 88 µs.",
+          "default": 53600000000,
+          "min": 0,
+          "exclusiveMin": true
+        },
+        {
+          "name": "nominalSupply",
+          "type": "number",
+          "unit": "V",
+          "description": "Anma besleme gerilimi.",
+          "default": 5,
+          "min": 0,
+          "exclusiveMin": true
+        },
+        {
+          "name": "minSupply",
+          "type": "number",
+          "unit": "V",
+          "description": "Çalışma için en düşük besleme gerilimi.",
+          "default": 4,
+          "min": 0
+        },
+        {
+          "name": "supplyCurrent",
+          "type": "number",
+          "unit": "A",
+          "description": "Anma geriliminde çekilen besleme akımı.",
+          "default": 0.0003,
+          "min": 0
+        },
+        {
+          "name": "vilRatio",
+          "type": "number",
+          "unit": "",
+          "description": "Giriş alçak eşiği / besleme gerilimi.",
+          "default": 0.3,
+          "min": 0,
+          "max": 1
+        },
+        {
+          "name": "vihRatio",
+          "type": "number",
+          "unit": "",
+          "description": "Giriş yüksek eşiği / besleme gerilimi.",
+          "default": 0.7,
+          "min": 0,
+          "max": 1
+        },
+        {
+          "name": "outputResistance",
+          "type": "number",
+          "unit": "Ω",
+          "description": "Çıkış sürücü direnci.",
+          "default": 50,
+          "min": 0,
+          "exclusiveMin": true
+        },
+        {
+          "name": "transitionTime",
+          "type": "number",
+          "unit": "s",
+          "description": "Çıkış yükselme/düşme süresi.",
+          "default": 1e-8,
+          "min": 0,
+          "exclusiveMin": true
+        },
+        {
+          "name": "propagationDelay",
+          "type": "number",
+          "unit": "s",
+          "description": "Girişten çıkışa gecikme.",
+          "default": 5e-8,
+          "min": 0
+        },
+        {
+          "name": "pullUpResistance",
+          "type": "number",
+          "unit": "Ω",
+          "description": "Dahili çekme dirençlerinin değeri.",
+          "default": 100000,
+          "min": 0,
+          "exclusiveMin": true
+        }
+      ],
+      "limitations": [
+        "Darbe birimi α = R/5,36·10¹⁰ s alınır (4,7 MΩ ile 88 µs, yani 350 µs’lik kısa darbe); besleme gerilimiyle kayması modellenmez.",
+        "Osilatörün dalga biçimi OSC bacaklarında görünmez."
+      ],
+      "validation": {
+        "reference": "Princeton PT2262: 0 = kısa kısa, 1 = uzun uzun, boşta = kısa uzun; eşzamanlama 4α yüksek 124α düşük; TE düşükken 4 sözcük",
+        "tests": [
+          "tests/models/remote-codecs.test.ts"
+        ]
+      }
+    },
+    {
+      "modelId": "pt2272-m4",
+      "aliases": [
+        "pt2272",
+        "sc2272",
+        "sc2272-m4"
+      ],
+      "displayName": {
+        "tr": "Uzaktan kumanda kod çözücü, anlık çıkışlı (PT2272-M4)",
+        "en": "Remote control decoder, momentary outputs (PT2272-M4)"
+      },
+      "category": "logic",
+      "domain": "mixed",
+      "capability": "validated-simplified",
+      "capabilityLabel": "Basitleştirilmiş ve doğrulanmış",
+      "fidelity": "behavioral",
+      "analyses": {
+        "dc": true,
+        "ac": true,
+        "transient": true,
+        "digital": true
+      },
+      "pins": [
+        {
+          "id": "a0"
+        },
+        {
+          "id": "a1"
+        },
+        {
+          "id": "a2"
+        },
+        {
+          "id": "a3"
+        },
+        {
+          "id": "a4"
+        },
+        {
+          "id": "a5"
+        },
+        {
+          "id": "a6"
+        },
+        {
+          "id": "a7"
+        },
+        {
+          "id": "vss",
+          "role": "ground"
+        },
+        {
+          "id": "d3",
+          "optional": true,
+          "digital": {
+            "direction": "output",
+            "drive": "push-pull"
+          }
+        },
+        {
+          "id": "d2",
+          "optional": true,
+          "digital": {
+            "direction": "output",
+            "drive": "push-pull"
+          }
+        },
+        {
+          "id": "d1",
+          "optional": true,
+          "digital": {
+            "direction": "output",
+            "drive": "push-pull"
+          }
+        },
+        {
+          "id": "d0",
+          "optional": true,
+          "digital": {
+            "direction": "output",
+            "drive": "push-pull"
+          }
+        },
+        {
+          "id": "din",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "osc1"
+        },
+        {
+          "id": "osc2"
+        },
+        {
+          "id": "vt",
+          "optional": true,
+          "digital": {
+            "direction": "output",
+            "drive": "push-pull"
+          }
+        },
+        {
+          "id": "vcc",
+          "aliases": [
+            "vdd"
+          ],
+          "role": "power"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "oscillatorConstant",
+          "type": "number",
+          "unit": "",
+          "description": "1/α × direnç (Hz·Ω): kod çözücüde 820 kΩ, 4,7 MΩ’luk kodlayıcıyla çalışır.",
+          "default": 53600000000,
+          "min": 0,
+          "exclusiveMin": true
+        },
+        {
+          "name": "nominalSupply",
+          "type": "number",
+          "unit": "V",
+          "description": "Anma besleme gerilimi.",
+          "default": 5,
+          "min": 0,
+          "exclusiveMin": true
+        },
+        {
+          "name": "minSupply",
+          "type": "number",
+          "unit": "V",
+          "description": "Çalışma için en düşük besleme gerilimi.",
+          "default": 4,
+          "min": 0
+        },
+        {
+          "name": "supplyCurrent",
+          "type": "number",
+          "unit": "A",
+          "description": "Anma geriliminde çekilen besleme akımı.",
+          "default": 0.0003,
+          "min": 0
+        },
+        {
+          "name": "vilRatio",
+          "type": "number",
+          "unit": "",
+          "description": "Giriş alçak eşiği / besleme gerilimi.",
+          "default": 0.3,
+          "min": 0,
+          "max": 1
+        },
+        {
+          "name": "vihRatio",
+          "type": "number",
+          "unit": "",
+          "description": "Giriş yüksek eşiği / besleme gerilimi.",
+          "default": 0.7,
+          "min": 0,
+          "max": 1
+        },
+        {
+          "name": "outputResistance",
+          "type": "number",
+          "unit": "Ω",
+          "description": "Çıkış sürücü direnci.",
+          "default": 50,
+          "min": 0,
+          "exclusiveMin": true
+        },
+        {
+          "name": "transitionTime",
+          "type": "number",
+          "unit": "s",
+          "description": "Çıkış yükselme/düşme süresi.",
+          "default": 1e-8,
+          "min": 0,
+          "exclusiveMin": true
+        },
+        {
+          "name": "propagationDelay",
+          "type": "number",
+          "unit": "s",
+          "description": "Girişten çıkışa gecikme.",
+          "default": 5e-8,
+          "min": 0
+        },
+        {
+          "name": "pullUpResistance",
+          "type": "number",
+          "unit": "Ω",
+          "description": "Dahili çekme dirençlerinin değeri.",
+          "default": 35000,
+          "min": 0,
+          "exclusiveMin": true
+        }
+      ],
+      "limitations": [
+        "Kod çözücünün osilatörü kodlayıcınınkinin 2,5 – 8 katı arasında değilse sözcükler çözülmez (veri sayfasının koşulu).",
+        "Veri hanesinde boşta (F) 0 sayılır.",
+        "Osilatörün dalga biçimi OSC bacaklarında görünmez."
+      ],
+      "validation": {
+        "reference": "Princeton PT2272: adresi tutan art arda 2 sözcükten sonra VT ve veri çıkışları; M4: sinyal kesilince çıkışlar sıfırlanır",
+        "tests": [
+          "tests/models/remote-codecs.test.ts"
+        ]
+      }
+    },
+    {
+      "modelId": "mt8870",
+      "aliases": [
+        "mt8870d",
+        "cm8870",
+        "ht9170"
+      ],
+      "displayName": {
+        "tr": "Telefon tuş tonu çözücü (DTMF, MT8870)",
+        "en": "DTMF tone receiver (MT8870)"
+      },
+      "category": "logic",
+      "domain": "mixed",
+      "capability": "validated-simplified",
+      "capabilityLabel": "Basitleştirilmiş ve doğrulanmış",
+      "fidelity": "behavioral",
+      "analyses": {
+        "dc": true,
+        "ac": true,
+        "transient": true,
+        "digital": true
+      },
+      "pins": [
+        {
+          "id": "inp"
+        },
+        {
+          "id": "inn"
+        },
+        {
+          "id": "gs"
+        },
+        {
+          "id": "vref"
+        },
+        {
+          "id": "inh",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "pwdn",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "osc1"
+        },
+        {
+          "id": "osc2"
+        },
+        {
+          "id": "vss",
+          "role": "ground"
+        },
+        {
+          "id": "toe",
+          "digital": {
+            "direction": "input"
+          }
+        },
+        {
+          "id": "q1",
+          "optional": true,
+          "digital": {
+            "direction": "output",
+            "drive": "tri-state"
+          }
+        },
+        {
+          "id": "q2",
+          "optional": true,
+          "digital": {
+            "direction": "output",
+            "drive": "tri-state"
+          }
+        },
+        {
+          "id": "q3",
+          "optional": true,
+          "digital": {
+            "direction": "output",
+            "drive": "tri-state"
+          }
+        },
+        {
+          "id": "q4",
+          "optional": true,
+          "digital": {
+            "direction": "output",
+            "drive": "tri-state"
+          }
+        },
+        {
+          "id": "std",
+          "optional": true,
+          "digital": {
+            "direction": "output",
+            "drive": "push-pull"
+          }
+        },
+        {
+          "id": "est",
+          "optional": true,
+          "digital": {
+            "direction": "output",
+            "drive": "push-pull"
+          }
+        },
+        {
+          "id": "st_gt"
+        },
+        {
+          "id": "vdd",
+          "role": "power"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "nominalSupply",
+          "type": "number",
+          "unit": "V",
+          "description": "Anma besleme gerilimi.",
+          "default": 5,
+          "min": 0,
+          "exclusiveMin": true
+        },
+        {
+          "name": "minSupply",
+          "type": "number",
+          "unit": "V",
+          "description": "Çalışma için en düşük besleme gerilimi.",
+          "default": 4.75,
+          "min": 0
+        },
+        {
+          "name": "supplyCurrent",
+          "type": "number",
+          "unit": "A",
+          "description": "Anma geriliminde çekilen besleme akımı.",
+          "default": 0.003,
+          "min": 0
+        },
+        {
+          "name": "vilRatio",
+          "type": "number",
+          "unit": "",
+          "description": "Giriş alçak eşiği / besleme gerilimi.",
+          "default": 0.3,
+          "min": 0,
+          "max": 1
+        },
+        {
+          "name": "vihRatio",
+          "type": "number",
+          "unit": "",
+          "description": "Giriş yüksek eşiği / besleme gerilimi.",
+          "default": 0.7,
+          "min": 0,
+          "max": 1
+        },
+        {
+          "name": "outputResistance",
+          "type": "number",
+          "unit": "Ω",
+          "description": "Çıkış sürücü direnci.",
+          "default": 50,
+          "min": 0,
+          "exclusiveMin": true
+        },
+        {
+          "name": "transitionTime",
+          "type": "number",
+          "unit": "s",
+          "description": "Çıkış yükselme/düşme süresi.",
+          "default": 1e-8,
+          "min": 0,
+          "exclusiveMin": true
+        },
+        {
+          "name": "propagationDelay",
+          "type": "number",
+          "unit": "s",
+          "description": "Girişten çıkışa gecikme.",
+          "default": 5e-8,
+          "min": 0
+        },
+        {
+          "name": "pullUpResistance",
+          "type": "number",
+          "unit": "Ω",
+          "description": "Dahili çekme dirençlerinin değeri.",
+          "default": 100000,
+          "min": 0,
+          "exclusiveMin": true
+        }
+      ],
+      "limitations": [
+        "3,579545 MHz kristalin iki OSC bacağına bağlı olması aranır; salınımı çözülmez.",
+        "Frekans sapması için veri sayfasının kabul (±%1,5) ve ret (±%3,5) sınırları ayrıca denetlenmez: en yakın ton seçilir.",
+        "Sinyal 8 kHz ile örneklenir; 125 µs’den kısa ayrıntılar görülmez."
+      ],
+      "validation": {
+        "reference": "Zarlink MT8870D: ton çifti → Q4…Q1; ESt → R·C yönlendirmesi → StD; eşik 0,46·VDD; GT kapasitörü üç durumlu sürer",
+        "tests": [
+          "tests/models/remote-codecs.test.ts"
         ]
       }
     },

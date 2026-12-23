@@ -19,6 +19,8 @@ import { CLOCK_MODELS } from './library/clocks.ts';
 import { LINK_MODELS } from './library/links.ts';
 import { TIMER_AND_POT_MODELS } from './library/timersAndPots.ts';
 import { MEMORY_MODELS } from './library/memories.ts';
+import { PERIPHERAL_MODELS } from './library/peripherals.ts';
+import { REMOTE_CODEC_MODELS } from './library/remoteCodecs.ts';
 import { DISPLAY_DRIVER_MODELS } from './library/displayDrivers.ts';
 import { GRAPHIC_DISPLAY_MODELS } from './library/graphicDisplays.ts';
 import { LAB_INSTRUMENT_MODELS } from './library/labInstruments.ts';
@@ -67,6 +69,8 @@ export function builtinModels(): ComponentSimulationModel[] {
     ...LINK_MODELS,
     ...TIMER_AND_POT_MODELS,
     ...PORT_EXPANDER_MODELS,
+    ...PERIPHERAL_MODELS,
+    ...REMOTE_CODEC_MODELS,
     ...DISPLAY_DRIVER_MODELS,
     ...GRAPHIC_DISPLAY_MODELS,
     ...LAB_INSTRUMENT_MODELS,

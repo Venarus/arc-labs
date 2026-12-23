@@ -50,6 +50,14 @@ const TIMERS: readonly (readonly [family: string, models: readonly string[]])[] 
   ['level-shifter', ['txb0104']],
 ];
 
+/** Uzaktan kumanda kodlayıcı/çözücüleri, tuş tonu çözücü ve veri yolu çevre birimleri. */
+const REMOTE_AND_BUS: readonly (readonly [family: string, models: readonly string[]])[] = [
+  ['remote-encoder', ['ht12e', 'pt2262']],
+  ['remote-decoder', ['ht12d', 'pt2272-m4']],
+  ['tone-decoder', ['mt8870']],
+  ['bus-peripheral', ['82c54', '82c55a']],
+];
+
 /** Sayısal entegreler: bellekler, port genişleticiler, saatler, PWM üreteçleri, hat sürücüler. */
 export const DIGITAL_DEVICES: readonly DeviceRow[] = [
   ...MEMORIES.map(([match, model]): DeviceRow => ({ match, family: 'memory', model })),
@@ -57,7 +65,7 @@ export const DIGITAL_DEVICES: readonly DeviceRow[] = [
   ...CLOCKS.map((model): DeviceRow => ({ match: new RegExp(`^${model}$`), family: 'real-time-clock', model, inputs: { clockSet: false } })),
   { match: /^pca9685$/, family: 'pwm-driver', model: 'pca9685' },
   { match: /^pca9685-servo-driver-board$/, family: 'pwm-driver', model: 'pca9685-module' },
-  ...[...LINKS, ...TIMERS].flatMap(([family, models]) =>
+  ...[...LINKS, ...TIMERS, ...REMOTE_AND_BUS].flatMap(([family, models]) =>
     models.map((model): DeviceRow => ({ match: new RegExp(`^${model}$`), family, model })),
   ),
   { match: /^mcp41010$/, family: 'digital-potentiometer', model: 'mcp41010', map: { resistance: 'totalResistance' } },
