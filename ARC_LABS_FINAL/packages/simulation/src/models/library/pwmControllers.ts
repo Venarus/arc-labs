@@ -398,7 +398,7 @@ const viper22 = part({
           f.load(t.vdd, t.source, 60e-6 + 4.4e-3 * run, 1);
           f.resistor(t.vdd, t.source, 10e6);
         },
-        state: () => ({ ready: ready.on, switching: gate.target === 1 }),
+        state: () => ({ ready: ready.on, switching: since > 0 && trial - since < 3 * period }),
       };
     });
   },

@@ -77,7 +77,7 @@ const dcDcModule = part({
           const amps = feed.currents(f);
           delivered = amps;
           const power = softplus(amps * f.v(t.outp, t.outn), 1e-3) / efficiency;
-          f.flow(t.inp, t.inn, power / softplus(input, 0.2));
+          f.flow(t.inp, t.inn, power / Math.max(softplus(input, 0.2), 0.05));
           f.resistor(t.inn, t.outn, 5e-3);
           f.resistor(t.outp, t.outn, 1e6);
           if (boost) f.diode(t.inp, t.outp, 0.35, 0.08);
@@ -482,6 +482,9 @@ const hlkPm01 = part({
   build(p) {
     const efficiency = p.num('efficiency');
     p.c('reservoir', '#hvp', '#hvn', 10e-6);
+    // Doğrultucu diyotlarının eklem sığası: sıfır geçişinde dört diyot da kesimdeyken ortak kipi belirler.
+    p.c('junction.1', 'ac1', '#hvn', 100e-12);
+    p.c('junction.2', 'ac2', '#hvn', 100e-12);
     const names = ['ac1', 'ac2', '#hvp', '#hvn', 'von', 'vop'] as const;
     element(
       p,
@@ -506,7 +509,7 @@ const hlkPm01 = part({
             f.resistor(hvp, hvn, 2.2e6);
             const amps = feed.currents(f);
             const power = softplus(amps * f.v(t.vop, t.von), 1e-3) / efficiency + 0.08 * f.level(running.ramp);
-            f.flow(hvp, hvn, power / softplus(f.v(hvp, hvn), 5));
+            f.flow(hvp, hvn, power / Math.max(softplus(f.v(hvp, hvn), 5), 1));
             f.resistor(t.vop, t.von, 10e3);
           },
           state: (volts) => ({ running: running.on, currentLimited: feed.limited.on, reservoirVoltage: volt(volts, hvp, hvn) }),

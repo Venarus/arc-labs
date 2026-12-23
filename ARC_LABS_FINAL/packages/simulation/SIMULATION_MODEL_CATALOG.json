@@ -40148,7 +40148,7 @@
       ],
       "limitations": [
         "Akım kıyma (PWM) dalgası gösterilmez: faz akımı ortalama değeriyle sürülür, beslemeden güç dengesine göre akım çekilir.",
-        "Akım azalırken yavaş sönüm uygulanır; karma/hızlı sönüm ayarı yoktur.",
+        "Akım azalırken hızlı sönüm uygulanır; yavaş/karma sönüm ayarı ve onun atladığı küçük mikro adımlar modellenmez.",
         "Aşırı akım ve aşırı sıcaklık koruması devreye girmez; sınır aşımı yalnızca parça sınırı olarak bildirilir."
       ],
       "validation": {
@@ -40303,7 +40303,7 @@
       ],
       "limitations": [
         "Akım kıyma (PWM) dalgası gösterilmez: faz akımı ortalama değeriyle sürülür, beslemeden güç dengesine göre akım çekilir.",
-        "Akım azalırken yavaş sönüm uygulanır; karma/hızlı sönüm ayarı yoktur.",
+        "Akım azalırken hızlı sönüm uygulanır; yavaş/karma sönüm ayarı ve onun atladığı küçük mikro adımlar modellenmez.",
         "Aşırı akım ve aşırı sıcaklık koruması devreye girmez; sınır aşımı yalnızca parça sınırı olarak bildirilir."
       ],
       "validation": {
@@ -42723,11 +42723,13 @@
       "pins": [
         {
           "id": "inp",
-          "role": "power"
+          "role": "power",
+          "optional": true
         },
         {
           "id": "inn",
-          "role": "ground"
+          "role": "ground",
+          "optional": true
         },
         {
           "id": "outp"

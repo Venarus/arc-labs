@@ -177,10 +177,13 @@ export class PushPull {
 
   currents(f: Flow): void {
     const { out, low, high, options } = this;
-    // Önce bir anahtar kapanır, sonra öbürü açılır: raylar arasında kısa devre akımı geçmez.
+    // Önce bir anahtar kapanır, sonra öbürü açılır: raylar arasında kısa devre akımı geçmez. Geçiş
+    // sürerken çıkışı ara bir gerilim kaynağı taşır; yoksa yüksüz çıkış tam ortada tanımsız kalır.
     const level = f.level(this.output.ramp);
+    const passing = 1 - Math.abs(2 * level - 1);
     conduct(f, high, out, Math.max(0, 2 * level - 1), options.highOhms, options.highDrop);
     conduct(f, out, low, Math.max(0, 1 - 2 * level), options.lowOhms, options.lowDrop);
+    if (passing > 0) f.drive(out, low, high, f.v(high, low) * level, Math.max(options.highOhms, options.lowOhms) / passing);
     f.diode(low, out, 0.7, 1);
     f.diode(out, high, 0.7, 1);
   }
@@ -203,12 +206,14 @@ export class Feed {
   readonly limited: Toggle;
   private readonly from: number;
   private readonly out: number;
+  private readonly ground: number;
   private readonly wanted: (v: Between) => number;
   private readonly limit: (v: Between) => number;
 
   constructor(from: number, out: number, ground: number, target: (v: Between) => number, ohms: number, limit: number | ((v: Between) => number)) {
     this.from = from;
     this.out = out;
+    this.ground = ground;
     this.limit = typeof limit === 'number' ? () => limit : limit;
     this.wanted = (v) => softplus((target(v) - v(out, ground)) / ohms, 2e-3 / ohms);
     const read = (volts: Float64Array): Between => (a, b) => volt(volts, a, b);
@@ -227,6 +232,8 @@ export class Feed {
     const limit = Math.max(this.limit(read), 1e-9);
     const amps = share === 0 ? wanted : (1 - share) * wanted + share * limit * Math.tanh((2 * wanted) / limit);
     f.flow(this.from, this.out, amps);
+    // Kapalıyken de çıkış düğümünün toprağa bir yolu kalır (geri besleme dirençleri).
+    f.resistor(this.out, this.ground, 1e6);
     return amps;
   }
 }

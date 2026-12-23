@@ -40,13 +40,19 @@ class LinearCharger {
   /** Akım C/10'un altına indi ve pil dolu: sonlandırma. */
   readonly finished: Toggle;
   private readonly t: ChargerTerminals;
-  /** Kullanılan akım komutu (A): sabit akım bölgesinde programlanan akım. */
-  private readonly programmed: (volts: Float64Array | Flow) => number;
+  /** Sabit akım bölgesindeki akım komutu (A). */
+  private readonly programmed: (f: Flow, share: number) => number;
   private readonly dropout: number;
   private amps = 0;
-  private full = 1;
 
-  constructor(t: ChargerTerminals, enabled: Condition, programmed: (source: Float64Array | Flow) => number, dropout = 0.6) {
+  /** `level`: pile akan akımın programlanan akıma oranı; C/10 sonlandırması buna bakar. */
+  constructor(
+    t: ChargerTerminals,
+    enabled: Condition,
+    programmed: (f: Flow, share: number) => number,
+    level: (volts: Float64Array, amps: number) => number,
+    dropout = 0.6,
+  ) {
     this.t = t;
     this.programmed = programmed;
     this.dropout = dropout;
@@ -56,7 +62,7 @@ class LinearCharger {
     this.finished = follow(
       gated(this.supplied, (volts, held) => {
         if (held) return this.low.on ? -1 : 1;
-        return Math.min(volt(volts, t.bat, t.gnd) - 4.1, 0.1 * this.full - this.amps, this.weak.on ? -1 : 1);
+        return Math.min(volt(volts, t.bat, t.gnd) - 4.1, 0.1 - level(volts, this.amps), this.weak.on ? -1 : 1);
       }),
       1e-6,
       2e-3,
@@ -81,17 +87,15 @@ class LinearCharger {
   currents(f: Flow): number {
     const { t } = this;
     const on = f.level(this.supplied.ramp) * (1 - f.level(this.finished.ramp));
-    const full = this.programmed(f);
-    const share = 1 - 0.9 * f.level(this.weak.ramp);
+    const wanted = this.programmed(f, 1 - 0.9 * f.level(this.weak.ramp));
     const battery = f.v(t.bat, t.gnd);
-    const knee = 1e-3 + 0.01 * Math.max(full, 0);
+    const knee = 5e-3;
     const regulated = softplus((4.2 - battery) / 0.05, knee);
     const headroom = softplus(f.v(t.vcc, t.bat) / this.dropout, knee);
-    const amps = on * softplus(lesser(lesser(share * full, regulated, knee), headroom, knee), 1e-6);
+    const amps = on * softplus(lesser(lesser(wanted, regulated, knee), headroom, knee), 1e-6);
     f.flow(t.vcc, t.bat, amps);
     f.resistor(t.bat, t.gnd, 5e6);
     this.amps = amps;
-    this.full = Math.max(full, 1e-3);
     return amps;
   }
 
@@ -100,16 +104,11 @@ class LinearCharger {
   }
 }
 
-const isFlow = (source: Float64Array | Flow): source is Flow => !(source instanceof Float64Array);
-
 /**
- * PROG ucu: pil akımının `gain`'de biri akar ve R_PROG üzerinde 1 V'ta dengelenir. Akım komutu bu uçtaki
- * gerilimden türetilir; direnç değişince akım da değişir.
+ * PROG ucu: pil akımının `gain`'de biri akar ve R_PROG üzerinde 1 V'ta (ön şarjda 0,1 V'ta) dengelenir. Akım
+ * komutu bu uçtaki gerilimden türetilir; direnç değişince akım da değişir.
  */
-const programmedBy = (prog: number, gnd: number) => (source: Float64Array | Flow): number => {
-  const held = isFlow(source) ? source.v(prog, gnd) : volt(source, prog, gnd);
-  return softplus(1000 * (1 - held), 1e-3);
-};
+const programmedBy = (prog: number, gnd: number) => (f: Flow, share: number): number => softplus(1000 * (share - f.v(prog, gnd)), 1e-3);
 
 interface ChargerOptions {
   id: string;
@@ -155,7 +154,7 @@ function charger(options: ChargerOptions): ComponentSimulationModel {
               return Math.min(volt(volts, ce, gnd) - 1.2 + slack, Math.max(inWindow, 0.05 - ratio));
             }
           : () => 1;
-        const core = new LinearCharger({ vcc, bat, gnd }, permitted, programmedBy(prog, gnd));
+        const core = new LinearCharger({ vcc, bat, gnd }, permitted, programmedBy(prog, gnd), (volts) => volt(volts, prog, gnd));
         // Üç durumlu STAT: şarjda alçak, dolunca yüksek, beslemesizken yüksek empedans.
         return {
           ...supervised([...core.toggles], (volts, time, immediate) => core.update(volts, time, immediate), [core.finished.ramp]),
@@ -228,7 +227,7 @@ const tp4056Module = part({
   tr: 'Korumalı Li-ion şarj modülü (TP4056 + DW01A)',
   en: 'Li-ion charger module with protection (TP4056 + DW01A)',
   category: 'power',
-  pins: 'inp:p inn:g outp:a bp:a bn:a outn:a',
+  pins: 'inp:p? inn:g? outp:a bp:a bn:a outn:a',
   params: [live(numberParam('chargeCurrent', 'A', 'R_PROG ile seçilen şarj akımı (1,2 kΩ → 1 A).', { default: 1, min: 0.05, max: 1.2 }))],
   limits: [...CHARGE_LIMITS, 'Aşırı akımda (3 A) çıkış 10 ms sonra kesilir ve yük kalkınca geri gelir. Aşırı şarj koruması devreye girmez: şarj zaten 4,2 V\'ta durur.'],
   check: 'Kırmızı LED şarjda, mavi LED dolunca yanar; koruma 2,4 V altında B− ucunu OUT− ucundan ayırır, 3,0 V\'ta (şarjla) geri bağlar',
@@ -236,7 +235,8 @@ const tp4056Module = part({
   build(p) {
     element(p, 'module', 'li-ion-charger', ['inp', 'inn', 'outp', 'bp', 'bn', 'outn'], (t) => {
       // Şarj devresi OUT− hattına (modülün toprağına) göre ölçer.
-      const core = new LinearCharger({ vcc: t.inp, bat: t.bp, gnd: t.outn }, () => 1, () => p.num('chargeCurrent'));
+      const full = (): number => p.num('chargeCurrent');
+      const core = new LinearCharger({ vcc: t.inp, bat: t.bp, gnd: t.outn }, () => 1, (_f, share) => share * full(), (_volts, amps) => amps / full());
       const empty = follow((volts, held) => {
         const cell = volt(volts, t.bp, t.bn);
         return held ? PROTECTION.recovery - cell : PROTECTION.undervoltage - cell;
@@ -250,6 +250,7 @@ const tp4056Module = part({
         nextBreakpoint: (time) => Math.min(core.finished.nextBreakpoint(time), empty.nextBreakpoint(time), overload.nextBreakpoint(time)),
         currents(f) {
           core.currents(f);
+          f.resistor(t.inp, t.inn, 1e6);
           f.resistor(t.inn, t.outn, 5e-3);
           f.resistor(t.bp, t.outp, 5e-3);
           const closed = (1 - f.level(empty.ramp)) * (1 - f.level(overload.ramp));

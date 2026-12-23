@@ -2809,7 +2809,7 @@ Takma adlar: `a4988-module`
 Doğrulama: Allegro A4988 Tablo 1–2: MS1–MS3 ile 1, 1/2, 1/4, 1/8, 1/16 adım; HOME 45° (%70,71); STEP yükselen kenarı, DIR yönü
 
 - Akım kıyma (PWM) dalgası gösterilmez: faz akımı ortalama değeriyle sürülür, beslemeden güç dengesine göre akım çekilir.
-- Akım azalırken yavaş sönüm uygulanır; karma/hızlı sönüm ayarı yoktur.
+- Akım azalırken hızlı sönüm uygulanır; yavaş/karma sönüm ayarı ve onun atladığı küçük mikro adımlar modellenmez.
 - Aşırı akım ve aşırı sıcaklık koruması devreye girmez; sınır aşımı yalnızca parça sınırı olarak bildirilir.
 
 ### `drv8825` — Adım motoru sürücüsü (DRV8825)
@@ -2819,7 +2819,7 @@ Takma adlar: `drv8825-module`
 Doğrulama: TI SLVSA73 Tablo 1–2: MODE0–2 ile 1 … 1/32 adım; HOME 45° (%71); RESET ve SLEEP toprağa çekili
 
 - Akım kıyma (PWM) dalgası gösterilmez: faz akımı ortalama değeriyle sürülür, beslemeden güç dengesine göre akım çekilir.
-- Akım azalırken yavaş sönüm uygulanır; karma/hızlı sönüm ayarı yoktur.
+- Akım azalırken hızlı sönüm uygulanır; yavaş/karma sönüm ayarı ve onun atladığı küçük mikro adımlar modellenmez.
 - Aşırı akım ve aşırı sıcaklık koruması devreye girmez; sınır aşımı yalnızca parça sınırı olarak bildirilir.
 
 ### `irf520-module` — MOSFET anahtar modülü (IRF520)

@@ -23,6 +23,9 @@ export type BenchPart = [
   state?: ParameterMap,
 ];
 
+/** `tran()` sonucu: `at`, `wave`, `time` ve çıktı. */
+export type BenchRun = TransientSolution;
+
 export interface Bench {
   readonly project: Project;
   dc(options?: SolveOptions): DcSolution;
