@@ -5,7 +5,7 @@ import { applyLayout, BUILT_IN_LAYOUTS, builtInLayout } from '../app/commands';
 import { projectController } from '../app/projectController';
 import { exchange, setViewMode, setWorkspace } from '../app/services';
 import { catalogStore, panelOpen, settingsStore, uiStore, WORKSPACES } from '../app/stores';
-import { GROUP_TITLES, openTool, TOOL_GROUPS, TOOLS } from '../tools/registry';
+import { GROUP_TITLES, openTool, TOOL_GROUPS, toolsHere } from '../tools/registry';
 import { BrandMark } from '../ui/icons';
 import { MenuBar, type MenuDefinition, type MenuEntry } from '../ui/Menu';
 import { startTour } from './Tour';
@@ -132,7 +132,7 @@ function AppMenuBar() {
         label: t('menu.tools'),
         entries: [
           ...TOOL_GROUPS.flatMap((group): MenuEntry[] => {
-            const tools = TOOLS.filter((tool) => tool.group === group);
+            const tools = toolsHere().filter((tool) => tool.group === group);
             const word = (pair: readonly [string, string]): string => (language === 'en' ? pair[1] : pair[0]);
             if (tools.length === 0) return [];
             return [{ kind: 'heading', label: word(GROUP_TITLES[group]) }, ...tools.map((tool) => item(`tool-${tool.id}`, word(tool.title), () => openTool(tool.id), { disabled: !hasDocument }))];

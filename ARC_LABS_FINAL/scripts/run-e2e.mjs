@@ -39,8 +39,9 @@ if (build) {
   // The product build and the test build are made from the same sources, one after the other.
   run('npm run build -w @notreda/desktop', root);
   run('npm run build:e2e -w @notreda/desktop', root);
+  run('npm run build:web', root);
 }
-for (const required of ['dist-e2e/main/main.cjs', 'dist/main/main.cjs']) {
+for (const required of ['dist-e2e/main/main.cjs', 'dist/main/main.cjs', 'dist-web/index.html']) {
   if (!existsSync(path.join(appRoot, required))) {
     console.error(`apps/desktop/${required} is missing. Run "npm run test:e2e" without --no-build.`);
     process.exit(1);

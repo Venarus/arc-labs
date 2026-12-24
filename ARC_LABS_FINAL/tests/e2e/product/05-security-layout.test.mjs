@@ -58,7 +58,7 @@ test('the renderer is sandboxed, isolated and has no Node.js access', async () =
     // "drawing" prints the vector pages of a drawing to a PDF: the pages are checked in the main process and the file is
     // chosen in the native save dialog. "history" keeps the summaries of the simulation runs of a project in the profile,
     // by project identifier. Neither takes a path from the page (see the payload test below).
-    bridge: ['app', 'assistant', 'board', 'circuits', 'drawing', 'history', 'licenses', 'log', 'project', 'recent', 'recovery', 'samples', 'settings', 'window'],
+    bridge: ['app', 'assistant', 'board', 'circuits', 'collab', 'drawing', 'gallery', 'history', 'licenses', 'log', 'project', 'recent', 'recovery', 'samples', 'settings', 'window'],
     origin: 'notreda://app',
     protocol: 'notreda:',
   });

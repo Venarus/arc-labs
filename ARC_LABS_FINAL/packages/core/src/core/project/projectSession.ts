@@ -170,6 +170,21 @@ export class ProjectSession {
     return true;
   }
 
+  /**
+   * Takes over a change that somebody else made to the same project. It is no step of this user, so it goes into
+   * the steps of undo and redo as well: undoing brings back what this user did and leaves the other's work alone.
+   * `now` is what the project itself gets where that is more than the change (own work that comes after it).
+   */
+  merge(change: (document: Project) => Project, now: (document: Project) => Project = change): boolean {
+    if (!this.document) return false;
+    const next = now(this.document);
+    for (const entry of [...this.past, ...this.future]) entry.document = change(entry.document);
+    if (next === this.document) return false;
+    this.document = next;
+    this.publish();
+    return true;
+  }
+
   /** Marks the given document (default: the current one) as the saved state. */
   markSaved(document: Project | null = this.document): void {
     this.savedDocument = document;

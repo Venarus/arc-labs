@@ -1,0 +1,327 @@
+/* Links, the gallery and working together ------------------------------------------- */
+.nl-share {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 22px 28px;
+}
+
+.nl-share > section,
+.nl-share form,
+.nl-collab,
+.nl-collab > section,
+.nl-collab form {
+  display: grid;
+  gap: 9px;
+  align-content: start;
+}
+
+.nl-share h3,
+.nl-collab h3 {
+  margin: 0;
+  color: var(--nl-fg-0);
+  font-size: 13.5px;
+  font-weight: 600;
+}
+
+.nl-share textarea,
+.nl-gallery textarea {
+  height: auto;
+  padding: 9px 10px;
+  line-height: 1.45;
+  resize: vertical;
+}
+
+.nl-share textarea {
+  font-family: var(--nl-font-mono);
+  font-size: 12px;
+}
+
+.nl-share .nl-button,
+.nl-collab .nl-button {
+  justify-self: start;
+}
+
+.nl-share__choice {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  padding: 11px 13px;
+  border: 1px solid var(--nl-line-2);
+  border-radius: 9px;
+  color: var(--nl-fg-2);
+  text-align: left;
+}
+
+.nl-share__choice:hover:not(:disabled) {
+  border-color: var(--nl-accent);
+}
+
+.nl-share__choice > svg {
+  flex: none;
+  color: var(--nl-accent);
+}
+
+.nl-share__choice > span {
+  display: grid;
+  gap: 2px;
+}
+
+.nl-share__choice strong {
+  color: var(--nl-fg-0);
+  font-weight: 500;
+}
+
+.nl-share__choice small {
+  color: var(--nl-fg-3);
+  font-size: 12px;
+  line-height: 1.35;
+}
+
+.nl-gallery {
+  display: grid;
+  gap: 14px;
+}
+
+.nl-gallery__bar {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.nl-gallery__bar .nl-input {
+  flex: 1;
+}
+
+.nl-gallery ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nl-gallery li {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  padding: 11px 0;
+  border-top: 1px solid var(--nl-line-1);
+}
+
+.nl-gallery li > div {
+  display: grid;
+  flex: 1;
+  gap: 3px;
+  min-width: 0;
+}
+
+.nl-gallery li strong {
+  color: var(--nl-fg-0);
+  font-weight: 550;
+}
+
+.nl-gallery li p {
+  display: -webkit-box;
+  margin: 0;
+  overflow: hidden;
+  color: var(--nl-fg-2);
+  line-height: 1.45;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+}
+
+.nl-gallery li small {
+  display: flex;
+  gap: 12px;
+  color: var(--nl-fg-3);
+  font-size: 12px;
+}
+
+.nl-gallery li small span {
+  display: inline-flex;
+  gap: 4px;
+  align-items: center;
+}
+
+.nl-gallery li .nl-button {
+  flex: none;
+}
+
+.nl-gallery__mine {
+  padding: 11px 13px;
+  border: 1px solid var(--nl-line-1);
+  border-radius: 9px;
+}
+
+.nl-gallery__mine summary {
+  color: var(--nl-fg-0);
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.nl-gallery__mine form {
+  display: grid;
+  gap: 10px;
+  justify-items: start;
+  margin: 12px 0 4px;
+}
+
+.nl-gallery__mine label,
+.nl-collab label {
+  display: grid;
+  gap: 4px;
+  width: 100%;
+  color: var(--nl-fg-3);
+  font-size: 12px;
+}
+
+.nl-collab {
+  gap: 18px;
+}
+
+.nl-collab p {
+  margin: 0;
+  color: var(--nl-fg-3);
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.nl-collab form {
+  padding-top: 16px;
+  border-top: 1px solid var(--nl-line-1);
+}
+
+.nl-collab__code {
+  font-family: var(--nl-font-mono);
+  letter-spacing: 0.14em;
+}
+
+.nl-collab dl {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 6px 14px;
+  align-items: baseline;
+  margin: 0;
+  padding: 12px 14px;
+  border: 1px solid var(--nl-line-2);
+  border-radius: 9px;
+}
+
+.nl-collab dt {
+  color: var(--nl-fg-3);
+  font-size: 12px;
+}
+
+.nl-collab dd {
+  margin: 0;
+  color: var(--nl-fg-0);
+  font-family: var(--nl-font-mono);
+  font-size: 16px;
+  user-select: text;
+}
+
+.nl-collab ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nl-collab li {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  min-height: 42px;
+}
+
+.nl-collab li > i {
+  flex: none;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--nl-accent);
+}
+
+.nl-collab li > i[data-person='1'] {
+  background: #6f9fc9;
+}
+
+.nl-collab li > i[data-person='2'] {
+  background: #7fb08a;
+}
+
+.nl-collab li > i[data-person='3'] {
+  background: #b489c2;
+}
+
+.nl-collab li > i[data-person='4'] {
+  background: #c97f7f;
+}
+
+.nl-collab li > i[data-person='5'] {
+  background: #b9b06a;
+}
+
+.nl-collab li > span {
+  display: grid;
+  flex: 1;
+}
+
+.nl-collab li strong {
+  color: var(--nl-fg-0);
+  font-weight: 500;
+}
+
+.nl-collab li em {
+  margin-left: 7px;
+  color: var(--nl-fg-3);
+  font-size: 12px;
+  font-style: normal;
+  font-weight: 400;
+}
+
+.nl-collab li small {
+  color: var(--nl-fg-3);
+  font-size: 12px;
+}
+
+/* On the start page a tool lies over the list of projects. */
+.nl-welcome__tool .nl-card {
+  position: static;
+  width: min(480px, 100%);
+  height: 100%;
+  max-height: none;
+  border-width: 0 1px 0 0;
+  border-radius: 0;
+  background: var(--nl-bg-1);
+  box-shadow: none;
+}
+
+.nl-welcome__share {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 4px;
+  margin-top: 18px;
+  margin-left: -4px;
+  padding-top: 14px;
+  border-top: 1px solid var(--nl-line-1);
+}
+
+.nl-welcome__share svg {
+  width: 16px;
+  height: 16px;
+}
+
+.nl-welcome__tool:empty {
+  display: none;
+}
+
+.nl-welcome__tool {
+  position: absolute;
+  inset: 0 0 0 372px;
+  z-index: 5;
+  background: rgba(16, 17, 19, 0.6);
+}
+
+@media (max-width: 1100px) {
+  .nl-welcome__tool {
+    left: 320px;
+  }
+}

@@ -4,7 +4,7 @@
  * Node.js globals and no channel names reach the page.
  */
 import { contextBridge, ipcRenderer, type IpcRendererEvent } from 'electron';
-import { IPC_CHANNELS, IPC_EVENTS, type BoardWebRequest, type NotredaBridge, type SerialChoice, type Unsubscribe } from '@notreda/core/src/shared/ipc';
+import { IPC_CHANNELS, IPC_EVENTS, type BoardWebRequest, type CollabEvent, type NotredaBridge, type SerialChoice, type Unsubscribe } from '@notreda/core/src/shared/ipc';
 
 const invoke = <T>(channel: string, payload?: unknown): Promise<T> => ipcRenderer.invoke(channel, payload) as Promise<T>;
 
@@ -29,6 +29,8 @@ const bridge: NotredaBridge = {
     answerBoardWeb: (answer) => ipcRenderer.send(IPC_CHANNELS.boardWebAnswer, answer),
     onCloseRequested: (listener) => subscribe<void>(IPC_EVENTS.closeRequested, () => listener()),
     onOpenFileRequested: (listener) => subscribe<string>(IPC_EVENTS.openFileRequested, listener),
+    onSharedCircuit: (listener) => subscribe<string>(IPC_EVENTS.sharedCircuit, listener),
+    openGallerySubmission: (url) => invoke(IPC_CHANNELS.gallerySubmit, url),
   },
   window: {
     setFullScreen: (fullScreen) => invoke(IPC_CHANNELS.windowSetFullScreen, fullScreen),
@@ -43,6 +45,16 @@ const bridge: NotredaBridge = {
     importFile: (extensions) => invoke(IPC_CHANNELS.projectImport, extensions),
     readForCompare: () => invoke(IPC_CHANNELS.projectCompareRead),
     exportFile: (request) => invoke(IPC_CHANNELS.projectExport, request),
+  },
+  gallery: {
+    list: () => invoke(IPC_CHANNELS.galleryList),
+  },
+  collab: {
+    open: () => invoke(IPC_CHANNELS.collabOpen),
+    join: (address, code) => invoke(IPC_CHANNELS.collabJoin, { address, code }),
+    send: (text, to, except) => ipcRenderer.send(IPC_CHANNELS.collabSend, { text, to: to ?? null, except: except ?? null }),
+    leave: () => ipcRenderer.send(IPC_CHANNELS.collabLeave),
+    onEvent: (listener) => subscribe<CollabEvent>(IPC_EVENTS.collab, listener),
   },
   board: {
     tools: () => invoke(IPC_CHANNELS.boardTools),

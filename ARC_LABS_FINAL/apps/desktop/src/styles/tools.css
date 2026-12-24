@@ -79,6 +79,51 @@
   line-height: 1.35;
 }
 
+/* With room for it, all tools are in sight at once: the groups are rows with their name at the left. */
+@media (min-width: 1160px) {
+  .nl-toolsmenu__sheet {
+    gap: 6px;
+    width: min(1060px, calc(100vw - 32px));
+    padding: 10px 14px;
+  }
+
+  .nl-toolsmenu__sheet section {
+    display: grid;
+    grid-template-columns: 128px 1fr;
+    align-items: start;
+  }
+
+  .nl-toolsmenu__sheet section + section {
+    padding-top: 6px;
+    border-top: 1px solid var(--nl-line-1);
+  }
+
+  .nl-toolsmenu__sheet h3 {
+    margin: 11px 8px 0 4px;
+    line-height: 1.35;
+  }
+
+  .nl-toolsmenu__sheet section > div {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+  }
+
+  .nl-toolsmenu__sheet section button {
+    padding: 8px 10px;
+  }
+}
+
+@media (min-width: 1300px) {
+  .nl-toolsmenu__sheet {
+    width: 1240px;
+    max-height: calc(100vh - 104px);
+  }
+
+  .nl-toolsmenu__sheet section > div {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
 /* The bench: the card of a tool stands beside the 3D view, which gives it room; in a narrow place it lies over the view. */
 .nl-bench {
   position: absolute;

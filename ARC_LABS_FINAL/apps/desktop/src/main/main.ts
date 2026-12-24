@@ -3,18 +3,21 @@
  */
 import { app, Menu, protocol, safeStorage, session, type BrowserWindow } from 'electron';
 import { spawn } from 'node:child_process';
-import { existsSync, mkdirSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { createI18n } from '@notreda/core/src/locales/index';
+import { codeIn, SHARE_SCHEME } from '@notreda/core/src/core/project/shareCode';
 import { IPC_EVENTS } from '@notreda/core/src/shared/ipc';
+import { fetchGallery, readGallery } from '../integration/gallery/gallery';
 import { resolveAppPaths } from './appPaths';
-import { registerIpcHandlers, requestOpenFile, type IpcDependencies, type MainState } from './ipc';
+import { registerIpcHandlers, requestOpenFile, requestSharedCircuit, type IpcDependencies, type MainState } from './ipc';
 import { adoptLegacyProfile, type LegacyProfileResult } from './legacyProfile';
 import { handleAppProtocol, registerAppScheme } from './protocol';
 import { APP_ENTRY_URL, buildContentSecurityPolicy, hardenSession, hardenWebContents, parseDevServerUrl, type HardeningOptions } from './security';
 import { ArduinoTools } from './services/arduinoTools';
 import { AssistantService } from './services/assistant';
 import { BOARD_SCHEME, BoardWeb } from './services/boardWeb';
+import { CollabService } from './services/collab';
 import { DocumentHandles } from './services/documentHandles';
 import { FileLogger } from './services/logger';
 import { ProjectFileService } from './services/projectFileService';
@@ -102,6 +105,7 @@ const state: MainState = {
   closeConfirmed: false,
   rendererReady: false,
   pendingOpen: new Map(),
+  pendingShared: null,
   startup: { processStartMs, appReadyMs: null, windowReadyMs: null },
 };
 
@@ -130,6 +134,8 @@ const arduino = actedTools
       ((script: string, args: string[], options: object) => spawn(process.execPath, [script, ...args], { ...options, env: { ...process.env, ELECTRON_RUN_AS_NODE: '1' } })) as typeof spawn,
     )
   : new ArduinoTools(paths.boardBuilds);
+const actedGallery = __NOTREDA_E2E__ ? process.env.NOTREDA_E2E_GALLERY : undefined;
+const collab = new CollabService((event) => mainWindow?.webContents.send(IPC_EVENTS.collab, event), undefined, offscreenTest ? '127.0.0.1' : undefined);
 const serialPorts = new SerialPorts((ports) => mainWindow?.webContents.send(IPC_EVENTS.serialPorts, ports));
 
 const dependencies: IpcDependencies = {
@@ -138,6 +144,8 @@ const dependencies: IpcDependencies = {
   assistant: new AssistantService(paths.assistantFile, safeStorage),
   arduino,
   serialPorts,
+  collab,
+  gallery: async () => (actedGallery ? readGallery(JSON.parse(readFileSync(actedGallery, 'utf8'))) : fetchGallery()),
   paths,
   logger,
   settings: settingsStore,
@@ -165,6 +173,12 @@ function findProjectArgument(argv: readonly string[], workingDirectory: string):
     if (existsSync(candidate)) return candidate;
   }
   return null;
+}
+
+/** The circuit of an `arclabs://` link on a command line: Windows starts the application with it. */
+function findSharedCircuit(argv: readonly string[]): string | null {
+  const link = argv.slice(1).find((argument) => argument.startsWith(`${SHARE_SCHEME}://`));
+  return link ? codeIn(link) : null;
 }
 
 function openMainWindow(): void {
@@ -230,6 +244,8 @@ if (!app.requestSingleInstanceLock()) {
     if (!offscreenTest) mainWindow.focus();
     const file = findProjectArgument(argv, workingDirectory);
     if (file) requestOpenFile(dependencies, file);
+    const code = findSharedCircuit(argv);
+    if (code) requestSharedCircuit(dependencies, code);
   });
 
   app.on('web-contents-created', (_event, contents) => hardenWebContents(contents, hardening));
@@ -238,7 +254,10 @@ if (!app.requestSingleInstanceLock()) {
     if (details.reason !== 'clean-exit') logger.error('main', `Child process gone: ${details.type} ${details.reason}`);
   });
 
-  app.on('window-all-closed', () => app.quit());
+  app.on('window-all-closed', () => {
+    collab.leave();
+    app.quit();
+  });
 
   app.on('will-quit', (event) => {
     if (logsFlushed) return;
@@ -269,6 +288,10 @@ if (!app.requestSingleInstanceLock()) {
     openMainWindow();
     const file = findProjectArgument(process.argv, process.cwd());
     if (file) requestOpenFile(dependencies, file);
+    const code = findSharedCircuit(process.argv);
+    if (code) requestSharedCircuit(dependencies, code);
+    // Links with a circuit open the installed application; a development run leaves the system as it is.
+    if (app.isPackaged) app.setAsDefaultProtocolClient(SHARE_SCHEME);
     // The circuit library is read once, in the background (the welcome screen asks for the same
     // index): the log then says what this installation carries, and a package that lost the
     // library is noticed instead of showing an empty browser without a word.

@@ -20,6 +20,12 @@ export const IPC_CHANNELS = {
   appQuit: 'notreda:app:quit',
   appSearchShop: 'notreda:app:search-shop',
   boardWebAnswer: 'notreda:board-web:answer',
+  galleryList: 'notreda:gallery:list',
+  gallerySubmit: 'notreda:gallery:submit',
+  collabOpen: 'notreda:collab:open',
+  collabJoin: 'notreda:collab:join',
+  collabSend: 'notreda:collab:send',
+  collabLeave: 'notreda:collab:leave',
   boardTools: 'notreda:board:tools',
   boardBuild: 'notreda:board:build',
   boardInstall: 'notreda:board:install',
@@ -115,6 +121,32 @@ export interface BoardWebAnswer {
   location?: string;
 }
 
+/** A circuit somebody shared with everybody (see integration/gallery). */
+export interface GalleryEntry {
+  id: number;
+  title: string;
+  text: string;
+  author: string;
+  /** YYYY-MM-DD */
+  date: string;
+  likes: number;
+  /** The project as a code (core/project/shareCode). */
+  code: string;
+}
+
+/** How others reach this window to work on the same bench. */
+export interface CollabInvitation {
+  code: string;
+  addresses: string[];
+}
+
+/** Guests are numbered from 1, the host is 0. */
+export type CollabEvent = { kind: 'joined' | 'left'; from: number } | { kind: 'message'; from: number; text: string } | { kind: 'closed' };
+
+/** Why working together or the gallery did not come about; `details[0]` of the error. */
+export const SHARING_PROBLEMS = ['busy', 'unreachable', 'code', 'full', 'port', 'address', 'refused'] as const;
+export type SharingProblem = (typeof SHARING_PROBLEMS)[number];
+
 /** The tools of Arduino on this computer (part of the Arduino IDE). */
 export interface BoardTools {
   found: boolean;
@@ -159,6 +191,8 @@ export interface SerialChoice {
 
 /** Events pushed from the main process to the renderer. */
 export const IPC_EVENTS = {
+  sharedCircuit: 'notreda:event:shared-circuit',
+  collab: 'notreda:event:collab',
   boardOutput: 'notreda:event:board-output',
   serialPorts: 'notreda:event:serial-ports',
   closeRequested: 'notreda:event:close-requested',
@@ -323,6 +357,10 @@ export interface NotredaBridge {
     onCloseRequested(listener: () => void): Unsubscribe;
     /** A project file was passed to the application (file association, second instance). */
     onOpenFileRequested(listener: (token: string) => void): Unsubscribe;
+    /** A link with a circuit in it was opened: its code. */
+    onSharedCircuit(listener: (code: string) => void): Unsubscribe;
+    /** Opens the filled form of the gallery in the browser of the user, who sends it himself. */
+    openGallerySubmission(url: string): Promise<Result<boolean>>;
   };
   window: {
     setFullScreen(fullScreen: boolean): Promise<Result<boolean>>;
@@ -340,6 +378,19 @@ export interface NotredaBridge {
     /** Lets the user choose a project file to compare with the open project; returns its text (null: cancelled). */
     readForCompare(): Promise<Result<ImportedFile | null>>;
     exportFile(request: ExportRequest): Promise<Result<ExportedFile | null>>;
+  };
+  /** Circuits of the community; asked for only when the user opens the gallery. */
+  gallery: {
+    list(): Promise<Result<GalleryEntry[]>>;
+  };
+  /** Other windows on the same bench, over the local network. */
+  collab: {
+    open(): Promise<Result<CollabInvitation>>;
+    join(address: string, code: string): Promise<Result<boolean>>;
+    /** To one guest (`to`), or to everybody but one (`except`); a guest reaches the host only. */
+    send(text: string, to?: number, except?: number): void;
+    leave(): void;
+    onEvent(listener: (event: CollabEvent) => void): Unsubscribe;
   };
   /** Real boards at the USB of this computer. */
   board: {

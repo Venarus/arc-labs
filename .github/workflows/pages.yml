@@ -1,0 +1,50 @@
+name: Tarayıcı sürümü
+
+# Uygulamanın tarayıcıda çalışan sürümünü GitHub Pages'e koyar: https://venarus.github.io/arc-labs/
+# Yeni bir sürüm numarası main dalına geldiğinde ya da Actions sekmesinden elle başlatıldığında çalışır.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - ARC_LABS_FINAL/package.json
+      - .github/workflows/pages.yml
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  yayinla:
+    name: Derle ve yayınla
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    environment:
+      name: github-pages
+      url: ${{ steps.pages.outputs.page_url }}
+    defaults:
+      run:
+        working-directory: ARC_LABS_FINAL
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: ARC_LABS_FINAL/package-lock.json
+      - run: npm ci
+        env:
+          ELECTRON_SKIP_BINARY_DOWNLOAD: 1
+      - run: npm run build:packages
+      - run: npm run build:web
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: ARC_LABS_FINAL/apps/desktop/dist-web
+      - id: pages
+        uses: actions/deploy-pages@v4

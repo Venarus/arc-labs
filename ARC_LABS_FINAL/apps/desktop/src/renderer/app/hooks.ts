@@ -3,7 +3,7 @@ import type { SessionState } from '@notreda/core/src/core/project/projectSession
 import type { ModuleRecord } from '@notreda/core/src/integration/moduleTypes';
 import { LOCALE_TAGS, type Language } from '@notreda/core/src/locales/index';
 import { i18n, registry, session } from './services';
-import { settingsStore } from './stores';
+import { appInfoStore, settingsStore } from './stores';
 
 interface Subscribable<State> {
   getState(): State;
@@ -40,6 +40,11 @@ export function useSession<Selected>(selector: (state: SessionState) => Selected
 /** True while the interface shows its simple form. */
 export function useSimpleView(): boolean {
   return useStore(settingsStore, (state) => state.settings.ui.mode === 'simple');
+}
+
+/** True in the browser version, which lacks some of what the desktop application can do (see src/web). */
+export function useBrowser(): boolean {
+  return useStore(appInfoStore, (state) => state.info?.platform === 'web');
 }
 
 export function useModules(): readonly ModuleRecord[] {

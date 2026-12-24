@@ -1098,6 +1098,7 @@ export const tr = {
     COMMAND_INVALID: 'İşlem geçerli olmadığı için uygulanmadı.',
     MODULE_ERROR: 'Modül bir hata bildirdi.',
     ASSISTANT_FAILED: 'Dil modeli yanıt vermedi.',
+    SHARING_FAILED: 'Karşı tarafa ulaşılamadı.',
   },
   validation: {
     schemaIssue: 'Şema ihlali — {detail}',

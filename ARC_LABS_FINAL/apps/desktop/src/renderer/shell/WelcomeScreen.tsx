@@ -7,6 +7,7 @@ import { samplePicture } from '../app/samplePictures';
 import { bridge, loadCircuitLibrary, refreshRecents, refreshSamples } from '../app/services';
 import { appInfoStore, catalogStore } from '../app/stores';
 import { WishLine } from '../tools/assistant/WishLine';
+import { OpenBenchCard, openTool, toolsHere } from '../tools/registry';
 import { CategoryIcon, BrandMark, ICON } from '../ui/icons';
 
 /** Projects listed before the list is unfolded; the examples stay in sight below them. */
@@ -97,6 +98,17 @@ export function WelcomeScreen() {
           </button>
         </div>
 
+        <div className="nl-welcome__share">
+          {toolsHere()
+            .filter((tool) => tool.anytime)
+            .map((tool) => (
+              <button key={tool.id} type="button" className="nl-linkbutton" data-tip={language === 'en' ? tool.text[1] : tool.text[0]} data-testid={`welcome-tool-${tool.id}`} onClick={() => openTool(tool.id)}>
+                {tool.icon}
+                {language === 'en' ? tool.title[1] : tool.title[0]}
+              </button>
+            ))}
+        </div>
+
         <div className="nl-welcome__modules">
           <button type="button" className="nl-welcome__modules-title" data-testid="welcome-modules" onClick={actions.moduleManager}>
             {t('welcome.modules')}
@@ -115,6 +127,10 @@ export function WelcomeScreen() {
           </p>
         </div>
       </section>
+
+      <div className="nl-welcome__tool">
+        <OpenBenchCard bench={false} />
+      </div>
 
       <section className="nl-welcome__content">
         <WishLine />

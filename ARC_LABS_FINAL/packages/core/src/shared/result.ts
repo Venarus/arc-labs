@@ -29,6 +29,8 @@ export const APP_ERROR_CODES = [
   'MODULE_ERROR',
   /** `details[0]` says why (see AssistantProblem in ipc.ts). */
   'ASSISTANT_FAILED',
+  /** `details[0]` says why (see SharingProblem in ipc.ts). */
+  'SHARING_FAILED',
 ] as const;
 export type AppErrorCode = (typeof APP_ERROR_CODES)[number];
 

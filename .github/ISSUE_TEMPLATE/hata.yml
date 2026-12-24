@@ -1,0 +1,20 @@
+name: Hata bildir
+description: Çalışmayan ya da yanlış sonuç veren bir şey.
+labels: ["bug"]
+body:
+  - type: textarea
+    id: olan
+    attributes:
+      label: Ne oldu, ne bekliyordunuz?
+    validations:
+      required: true
+  - type: textarea
+    id: devre
+    attributes:
+      label: Devre
+      description: Araçlar → Bağlantıyla paylaş ile alınan bağlantı ya da .arclabs dosyası.
+  - type: input
+    id: surum
+    attributes:
+      label: Sürüm
+      description: Yardım → Hakkında penceresinde yazar.

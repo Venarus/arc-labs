@@ -4,7 +4,7 @@ import { HEADER_LIBRARIES } from '../../../integration/board/libraries';
 import { KNOWN_CORES, TARGETS, usbName } from '../../../integration/board/targets';
 import type { BoardPart } from '../../../integration/simulation/workbench/boards';
 import { boardsOf } from '../../../integration/simulation/workbench/boards';
-import { useSession, useStore, useT } from '../../app/hooks';
+import { useBrowser, useSession, useStore, useT } from '../../app/hooks';
 import { libraryStore } from '../../app/stores';
 import { Button, Select } from '../../ui/controls';
 import { ICON_SMALL } from '../../ui/icons';
@@ -22,6 +22,8 @@ const TEXT = {
   other: ['Önyükleyici', 'Boot loader'],
   usual: ['Standart', 'Standard'],
   'no-serial': ['Bu bilgisayarda seri bağlantı kullanılamıyor.', 'Serial connections cannot be used on this computer.'],
+  'web-serial': ['Bu tarayıcı USB’deki kartlara bağlanamaz. Chrome ya da Edge ile açın.', 'This browser cannot reach boards at the USB. Use Chrome or Edge.'],
+  'web-tools': ['Arduino kodunu gerçek kart için derlemek kurulu uygulama ister. MicroPython programları ve hazır HEX dosyaları tarayıcıdan da yüklenir.', 'Compiling Arduino code for the real board needs the desktop application. MicroPython programs and ready HEX files are uploaded from the browser as well.'],
   'no-port': ['Önce kartı seçin.', 'Choose the board first.'],
   'no-tools': ['Arduino kodunu gerçek kart için derlemek üzere Arduino IDE gerekir (ücretsiz, arduino.cc). Kurduktan sonra yeniden deneyin. MicroPython programları ve hazır HEX dosyaları onsuz da yüklenir.', 'Arduino code is compiled for the real board with the Arduino IDE (free, arduino.cc). Install it and try again. MicroPython programs and ready HEX files are uploaded without it.'],
   'no-target': ['Bu kart modeli için yükleme desteklenmiyor.', 'Uploading to this kind of board is not supported.'],
@@ -91,6 +93,8 @@ export function BoardRows({ chosen }: { chosen: ChosenBoard }) {
   const say = useTexts(TEXT);
   const { port, choices, busy } = useStore(boardStore, (state) => state);
   const { board, boards, program } = chosen;
+  // A browser shows its own list of ports.
+  const browser = useBrowser();
   if (!board) return null;
   return (
     <div className="nl-board__rows">
@@ -119,7 +123,7 @@ export function BoardRows({ chosen }: { chosen: ChosenBoard }) {
           {say(port ? 'change' : 'choose')}
         </Button>
       </div>
-      {choices && (
+      {choices && !browser && (
         <div className="nl-board__ports" data-testid="board-ports">
           {choices.map((choice) => (
             <button key={choice.id} type="button" onClick={() => choosePort(choice)}>
@@ -142,6 +146,7 @@ export function BoardRows({ chosen }: { chosen: ChosenBoard }) {
 export function BoardProblemView({ onRetry }: { onRetry(): void }) {
   const say = useTexts(TEXT);
   const { problem, result, output, busy } = useStore(boardStore, (state) => state);
+  const browser = useBrowser();
   if (!problem || busy) return null;
   const { code, detail } = problem;
   const library = code === 'header' ? HEADER_LIBRARIES[detail.split('/').at(-1) ?? ''] : undefined;
@@ -153,7 +158,7 @@ export function BoardProblemView({ onRetry }: { onRetry(): void }) {
     <section className="nl-board__problem" role="alert" data-problem={code} data-testid="board-problem">
       <CircleX {...ICON_SMALL} />
       <div>
-        <p>{say(PROBLEM[code], { header: detail, name: core?.coreName ?? detail })}</p>
+        <p>{say(browser && code === 'no-tools' ? 'web-tools' : browser && code === 'no-serial' ? 'web-serial' : PROBLEM[code], { header: detail, name: core?.coreName ?? detail })}</p>
         {code === 'compile' && (
           <ul>
             {result?.errors.slice(0, 6).map((error) => (
@@ -176,7 +181,7 @@ export function BoardProblemView({ onRetry }: { onRetry(): void }) {
               {say('install', { name: core?.coreName ?? detail })}
             </Button>
           )}
-          {code === 'no-tools' && (
+          {code === 'no-tools' && !browser && (
             <Button variant="secondary" icon={<RefreshCw {...ICON_SMALL} />} onClick={() => void refreshTools().then(onRetry)}>
               {say('again')}
             </Button>

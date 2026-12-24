@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from 'react';
 import { useSession, useStore, useT } from '../app/hooks';
 import { uiStore } from '../app/stores';
 import { ICON } from '../ui/icons';
-import { GROUP_TITLES, openTool, TOOL_GROUPS, TOOLS } from './registry';
+import { GROUP_TITLES, openTool, TOOL_GROUPS, toolsHere } from './registry';
 import { useTexts } from './texts';
 
 const TEXT = {
@@ -48,7 +48,7 @@ export function ToolsButton() {
       {open && (
         <div className="nl-toolsmenu__sheet" role="dialog" aria-label={say('button')} data-testid="tools-sheet">
           {TOOL_GROUPS.map((group) => {
-            const tools = TOOLS.filter((tool) => tool.group === group);
+            const tools = toolsHere().filter((tool) => tool.group === group);
             if (tools.length === 0) return null;
             return (
               <section key={group}>
@@ -58,7 +58,7 @@ export function ToolsButton() {
                     <button
                       key={tool.id}
                       type="button"
-                      disabled={!hasProject}
+                      disabled={!hasProject && !tool.anytime}
                       aria-current={current === tool.id ? 'true' : undefined}
                       data-testid={`tool-entry-${tool.id}`}
                       onClick={() => {

@@ -120,6 +120,8 @@ function adopt(opened: OpenedProject, options: { dirty?: boolean; message: strin
   awaitingLibrary = (refresh.project.definitions ?? []).some((definition) => !libraryResolver(definition.id)) ? refresh.project : null;
   fileStore.setState({ ...EMPTY_FILE_STATE, handle: opened.handle, filePath: opened.filePath, fileName: opened.fileName });
   setSelection(null);
+  // A tool that was open on the start page has done its work there.
+  if (uiStore.getState().screen === 'welcome') uiStore.setState({ benchCard: null });
   uiStore.setState({ screen: 'workspace', leftTab: opened.document.components.length > 0 && !libraryStore.getState().available && !isSimpleView() ? 'project' : 'library' });
   markDiagnostics('projectMark');
   reportIssues(opened.issues);
@@ -157,6 +159,13 @@ async function adoptResult(result: Result<OpenedProject | null>, describeMessage
 }
 
 export const projectController = {
+  /** The bench of somebody else, shared with this window: whoever asked for it has been asked about unsaved work. */
+  adoptShared(document: Project): void {
+    const { benchCard } = uiStore.getState();
+    adopt({ handle: null, document, filePath: null, fileName: null, issues: [] }, { dirty: true, message: i18n.t('messages.circuitOpened', { name: document.name }) });
+    uiStore.setState({ benchCard });
+  },
+
   /**
    * Guards operations that would discard the open document. Resolves true
    * when it is safe to continue (saved, deliberately discarded or clean).
@@ -262,7 +271,7 @@ export const projectController = {
     session.close();
     fileStore.setState(EMPTY_FILE_STATE);
     setSelection(null);
-    uiStore.setState({ screen: 'welcome', workspaceFullscreen: false });
+    uiStore.setState({ screen: 'welcome', workspaceFullscreen: false, benchCard: null });
     reportDiagnostic('info', 'project', i18n.t('messages.projectClosed', { name: document.name }));
     return true;
   },
@@ -455,6 +464,11 @@ export function initializeProjectController(): void {
   session.subscribe(syncDocumentState);
   syncDocumentState();
   libraryStore.subscribe(refreshAwaitingDocument);
+
+  // Put away or closed without a word, as a browser does it: what is on the bench is kept at once.
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden && settingsStore.getState().settings.autosave.enabled) void runAutosave();
+  });
 
   // The window is closing: unsaved work must be saved or deliberately discarded first.
   bridge.app.onCloseRequested(() => {

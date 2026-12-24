@@ -6,7 +6,7 @@ import { WIFI_CIRCUITS, wifiPlan, type WifiCircuit } from '../../../integration/
 import { Plot, seriesColor } from '../../../integration/simulation/workbench/Plot';
 import type { NetworkEvent } from '@notreda/simulation';
 import { actions } from '../../app/actions';
-import { useSession, useStore, useT } from '../../app/hooks';
+import { useBrowser, useSession, useStore, useT } from '../../app/hooks';
 import { projectController } from '../../app/projectController';
 import { resolveDefinition } from '../../app/services';
 import { appInfoStore, simulationStore } from '../../app/stores';
@@ -36,6 +36,7 @@ const TEXT = {
   open: ['Aç', 'Open'],
   again: ['Yenile', 'Reload'],
   page: ['Kartın web sayfası', 'Web page of the board'],
+  browser: ['Kartın sayfası kurulu uygulamada açılır; istekler ve iletiler burada da görünür.', 'The page of the board opens in the desktop application; requests and messages are shown here as well.'],
   noServer: ['Program bir web sunucusu başlatmadı (server.begin).', 'The program has started no web server (server.begin).'],
   sent: ['ThingSpeak’e gönderilenler', 'Sent to ThingSpeak'],
   messages: ['MQTT aracısı', 'MQTT broker'],
@@ -169,6 +170,7 @@ function Sites({ answers }: { answers: readonly OwnAnswer[] }) {
 }
 
 export function NetworkCard() {
+  const browser = useBrowser();
   const { language, locale } = useT();
   const say = useTexts(TEXT);
   const { boards, online, answers } = useStore(networkStore, (state) => state);
@@ -223,7 +225,7 @@ export function NetworkCard() {
               {online ? <Globe {...ICON_SMALL} /> : <WifiOff {...ICON_SMALL} />}
               <strong>{nameOf(boardId as string)}</strong> {state}
             </p>
-            {ip && report.ports.length > 0 ? <Browser key={boardId} address={`http://${ip}`} /> : <p className="nl-task__note">{say('noServer')}</p>}
+            {!ip || report.ports.length === 0 ? <p className="nl-task__note">{say('noServer')}</p> : browser ? <p className="nl-task__hint">{say('browser')}</p> : <Browser key={boardId} address={`http://${ip}`} />}
             {courses.length > 0 && (
               <section>
                 <h3>{say('sent')}</h3>

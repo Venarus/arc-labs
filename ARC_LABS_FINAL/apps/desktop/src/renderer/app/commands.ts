@@ -33,7 +33,7 @@ import {
   toggleFavorite,
   updateSettings,
 } from './services';
-import { openTool, TOOLS } from '../tools/registry';
+import { openTool, toolsHere } from '../tools/registry';
 import { isEditorWorkspace, isSimpleView, libraryStore, panelOpen, settingsStore, SIMULATION_PANELS, simulationStore, uiStore, WORKSPACES, type SimulationStatus, type WorkspaceId } from './stores';
 
 export interface AppCommandContext {
@@ -403,9 +403,9 @@ commandCatalogue.register('history', (context) => {
 
 /** The tools (`renderer/tools/registry.tsx`): the same table fills the tools sheet and the menu. */
 commandCatalogue.register('tools', (context) => {
-  if (!inWorkspace(context) || !context.document) return [];
+  const open = inWorkspace(context) && context.document !== null;
   const pick = (pair: readonly [string, string]): string => (i18n.getLanguage() === 'en' ? pair[1] : pair[0]);
-  return TOOLS.map((tool) => ({
+  return toolsHere().filter((tool) => open || tool.anytime).map((tool) => ({
     id: `tools.${tool.id}`,
     category: 'tools' as const,
     title: pick(tool.title),

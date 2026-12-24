@@ -25,6 +25,7 @@
     "assets:sync": "node scripts/sync-assets.mjs",
     "assets:check": "node scripts/sync-assets.mjs --check",
     "build:app": "npm run build -w @notreda/desktop",
+    "build:web": "npm run build -w @notreda/desktop -- --web",
     "build": "npm run build:packages && npm run matrix && npm run expansions && npm run firmware && npm run assets:sync && npm run build:app",
     "typecheck": "npm run typecheck --workspaces --if-present && tsc -p tests/tsconfig.json && tsc -p education/tsconfig.json",
     "test:packages": "npm run test --workspaces --if-present",

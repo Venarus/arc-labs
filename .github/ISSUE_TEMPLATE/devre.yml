@@ -1,0 +1,27 @@
+name: Galeriye devre gönder
+description: Arc Labs ile kurduğunuz devreyi topluluk galerisinde paylaşın.
+title: "[Devre] "
+labels: ["galeri-onerisi"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Bu formu Arc Labs doldurur: **Araçlar → Topluluk galerisi → Bu devreyi paylaş**.
+        Devre incelendikten sonra `galeri` etiketini alır ve uygulamanın galerisinde listelenir.
+        Buraya yazılan her şey herkese açıktır; kodda WiFi parolası ya da anahtar bırakmayın.
+
+        *Arc Labs fills in this form. After a look at the circuit it gets the label `galeri` and is listed in the application. Everything written here is public.*
+  - type: textarea
+    id: aciklama
+    attributes:
+      label: Ne yapıyor, nasıl denenir?
+      description: Bir iki cümle yeter.
+    validations:
+      required: true
+  - type: textarea
+    id: kod
+    attributes:
+      label: Devre kodu
+      description: Uygulama kodu panoya kopyaladıysa buraya yapıştırın (Ctrl+V).
+    validations:
+      required: true

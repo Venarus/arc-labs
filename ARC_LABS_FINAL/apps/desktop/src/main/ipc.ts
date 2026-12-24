@@ -25,6 +25,7 @@ import {
   type AssistantProvider,
   type ExportedDrawing,
   type ExportedFile,
+  type GalleryEntry,
   type ImportedFile,
   type LogLevel,
   type OpenedProject,
@@ -43,6 +44,7 @@ import { isHandle, type DocumentHandles } from './services/documentHandles';
 import type { ArduinoTools } from './services/arduinoTools';
 import { AssistantError, type AssistantService } from './services/assistant';
 import type { BoardWeb } from './services/boardWeb';
+import { CollabError, type CollabService } from './services/collab';
 import type { FileLogger } from './services/logger';
 import { ProjectFileService, readTextFileLimited } from './services/projectFileService';
 import type { RecentProjectsStore } from './services/recentProjects';
@@ -51,6 +53,7 @@ import type { CircuitLibraryStore } from './services/circuitLibraryStore';
 import type { SampleStore } from './services/sampleStore';
 import { shopSearchUrl } from '@notreda/core/src/shared/shops';
 import { sanitizeFileName } from './services/safePath';
+import { GalleryError, isSubmissionUrl } from '../integration/gallery/gallery';
 import type { SerialPorts } from './services/serialPorts';
 import type { SettingsStore } from './services/settingsStore';
 import type { SimulationHistoryStore } from './services/simulationHistoryStore';
@@ -64,6 +67,8 @@ export interface MainState {
   rendererReady: boolean;
   /** Files passed on the command line / by a second instance, waiting for the renderer. */
   pendingOpen: Map<string, string>;
+  /** The circuit of a link that started the application. */
+  pendingShared: string | null;
   startup: { processStartMs: number | null; appReadyMs: number | null; windowReadyMs: number | null };
 }
 
@@ -85,6 +90,8 @@ export interface IpcDependencies {
   assistant: AssistantService;
   arduino: ArduinoTools;
   serialPorts: SerialPorts;
+  collab: CollabService;
+  gallery(): Promise<GalleryEntry[]>;
   state: MainState;
   devServerOrigin?: string;
   e2e: boolean;
@@ -113,6 +120,12 @@ export function requestOpenFile(deps: IpcDependencies, filePath: string): void {
   const token = randomBytes(12).toString('hex');
   deps.state.pendingOpen.set(token, filePath);
   if (deps.state.rendererReady) deps.getWindow()?.webContents.send(IPC_EVENTS.openFileRequested, token);
+}
+
+/** Hands the circuit of a link to the window, or keeps it until the window is there. */
+export function requestSharedCircuit(deps: IpcDependencies, code: string): void {
+  if (deps.state.rendererReady) deps.getWindow()?.webContents.send(IPC_EVENTS.sharedCircuit, code);
+  else deps.state.pendingShared = code;
 }
 
 export function registerIpcHandlers(deps: IpcDependencies): void {
@@ -218,11 +231,15 @@ export function registerIpcHandlers(deps: IpcDependencies): void {
   });
 
   listen(IPC_CHANNELS.appRendererReady, (payload) => {
+    // A window that was loaded anew has forgotten who it worked with.
+    deps.collab.leave();
     const firstRenderMs = Number(asRecord(payload, 'report').firstRenderMs);
     if (!state.rendererReady) {
       state.rendererReady = true;
       logger.info('startup', `Renderer ready (first render at ${Number.isFinite(firstRenderMs) ? Math.round(firstRenderMs) : '?'} ms of page time)`);
       for (const token of state.pendingOpen.keys()) deps.getWindow()?.webContents.send(IPC_EVENTS.openFileRequested, token);
+      if (state.pendingShared) deps.getWindow()?.webContents.send(IPC_EVENTS.sharedCircuit, state.pendingShared);
+      state.pendingShared = null;
     }
   });
 
@@ -243,6 +260,35 @@ export function registerIpcHandlers(deps: IpcDependencies): void {
   });
 
   listen(IPC_CHANNELS.boardWebAnswer, (payload) => deps.boardWeb.answer(payload));
+
+  /* ---------------------------- others ---------------------------- */
+
+  const shared = async <T>(work: Promise<T>): Promise<T> => {
+    try {
+      return await work;
+    } catch (error) {
+      if (error instanceof CollabError || error instanceof GalleryError) throw new AppError('SHARING_FAILED', error.message, [error.code]);
+      throw error;
+    }
+  };
+  handle(IPC_CHANNELS.galleryList, () => shared(deps.gallery()));
+  handle(IPC_CHANNELS.gallerySubmit, async (payload) => {
+    if (!isSubmissionUrl(payload)) throw invalid('Not the form of the gallery');
+    if (!__NOTREDA_E2E__) await shell.openExternal(payload);
+    return true;
+  });
+  handle(IPC_CHANNELS.collabOpen, () => shared(deps.collab.open()));
+  handle(IPC_CHANNELS.collabJoin, async (payload) => {
+    const { address, code } = asRecord(payload, 'invitation');
+    if (typeof address !== 'string' || typeof code !== 'string') throw invalid('Incomplete invitation');
+    await shared(deps.collab.join(address, code));
+    return true;
+  });
+  listen(IPC_CHANNELS.collabSend, (payload) => {
+    const { text, to, except } = asRecord(payload, 'message');
+    if (typeof text === 'string') deps.collab.send(text, typeof to === 'number' ? to : null, typeof except === 'number' ? except : null);
+  });
+  listen(IPC_CHANNELS.collabLeave, () => deps.collab.leave());
 
   /* ---------------------------- real boards ---------------------------- */
 

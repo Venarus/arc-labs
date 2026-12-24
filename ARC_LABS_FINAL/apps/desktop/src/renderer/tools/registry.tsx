@@ -2,12 +2,12 @@
  * The tools of the application: everything that is neither drawing nor running a circuit. The tools button of
  * the toolbar, the menu "Tools" and the command palette all list this table, so a new tool is one entry here.
  */
-import { BatteryMedium, Blocks, BookOpenCheck, Bot, Box, Camera, CircuitBoard, Clapperboard, ClipboardList, Copy, Dices, GraduationCap, Lamp, MessageCircleQuestionMark, PackagePlus, Puzzle, SearchX, ShoppingCart, Sparkles, Stethoscope, Upload, Wifi } from 'lucide-react';
+import { BatteryMedium, Blocks, BookOpenCheck, Bot, Box, Camera, CircuitBoard, Clapperboard, ClipboardList, Copy, Dices, GraduationCap, Lamp, Link, MessageCircleQuestionMark, PackagePlus, Puzzle, SearchX, ShoppingCart, Sparkles, Stethoscope, Upload, Users, UsersRound, Wifi } from 'lucide-react';
 import type { ComponentType, ReactNode } from 'react';
 import { useStore } from '../app/hooks';
 import { projectController } from '../app/projectController';
-import { setWorkspace } from '../app/services';
-import { uiStore } from '../app/stores';
+import { session, setWorkspace } from '../app/services';
+import { appInfoStore, uiStore } from '../app/stores';
 import { AdvisorCard } from './Advisor';
 import { DescribeCard } from './assistant/DescribeCard';
 import { ExplainCard } from './assistant/ExplainCard';
@@ -24,13 +24,16 @@ import { GuideCard } from './make/GuideCard';
 import { ShoppingCard } from './make/ShoppingCard';
 import { VideoCard } from './make/VideoCard';
 import { OwnPartCard } from './ownPart/OwnPartCard';
+import { CollabCard } from './share/CollabCard';
+import { GalleryCard } from './share/GalleryCard';
+import { ShareCard } from './share/ShareCard';
 import { BatteryCard } from './try/BatteryCard';
 import { FaultCard } from './try/FaultCard';
 import { ToleranceCard } from './try/ToleranceCard';
 import { RobotCard } from './world/RobotCard';
 import { WorldCard } from './world/WorldCard';
 
-export const TOOL_GROUPS = ['ai', 'learn', 'try', 'code', 'world', 'make'] as const;
+export const TOOL_GROUPS = ['ai', 'learn', 'try', 'code', 'world', 'make', 'share'] as const;
 export type ToolGroup = (typeof TOOL_GROUPS)[number];
 
 export const GROUP_TITLES: Readonly<Record<ToolGroup, readonly [turkish: string, english: string]>> = {
@@ -40,6 +43,7 @@ export const GROUP_TITLES: Readonly<Record<ToolGroup, readonly [turkish: string,
   code: ['Kod', 'Code'],
   world: ['Sanal dünya', 'Virtual world'],
   make: ['Gerçeğe taşı', 'Make it real'],
+  share: ['Paylaş', 'Share'],
 };
 
 export interface ToolEntry {
@@ -52,6 +56,10 @@ export interface ToolEntry {
   /** Opens over the bench; a tool without a card says itself what it does. */
   card?: ComponentType;
   run?: () => void;
+  /** Works without an open project, on the start page as well. */
+  anytime?: boolean;
+  /** Needs what a browser does not have. */
+  desktopOnly?: boolean;
 }
 
 const ICON = { size: 20, strokeWidth: 1.5 } as const;
@@ -83,6 +91,7 @@ export const TOOLS: readonly ToolEntry[] = [
     text: ['Breadboard fotoğrafını tezgâha aktarmayı dener (dil modeli ister)', 'Tries to read a photo of a breadboard (needs a language model)'],
     keywords: ['yapay zeka', 'ai', 'fotoğraf', 'resim', 'kamera', 'photo', 'image', 'camera'],
     card: PhotoCard,
+    desktopOnly: true,
   },
   {
     id: 'own-part',
@@ -255,22 +264,59 @@ export const TOOLS: readonly ToolEntry[] = [
     keywords: ['video', 'film', 'kayıt', 'paylaş', 'webm', 'record', 'share'],
     card: VideoCard,
   },
+  {
+    id: 'share',
+    group: 'share',
+    icon: <Link {...ICON} />,
+    title: ['Bağlantıyla paylaş', 'Share by link'],
+    text: ['Devreyi tek bağlantıyla gönderin ya da size geleni açın', 'Send the circuit as one link, or open one you were sent'],
+    keywords: ['paylaş', 'bağlantı', 'link', 'gönder', 'arkadaş', 'url', 'kod', 'send'],
+    card: ShareCard,
+    anytime: true,
+  },
+  {
+    id: 'gallery',
+    group: 'share',
+    icon: <Users {...ICON} />,
+    title: ['Topluluk galerisi', 'Community gallery'],
+    text: ['Başkalarının devrelerini açın, kendinizinkini paylaşın', 'Open the circuits of others and share your own'],
+    keywords: ['topluluk', 'galeri', 'paylaş', 'github', 'community'],
+    card: GalleryCard,
+    anytime: true,
+  },
+  {
+    id: 'collab',
+    group: 'share',
+    icon: <UsersRound {...ICON} />,
+    title: ['Birlikte çalış', 'Work together'],
+    text: ['Aynı ağdaki arkadaşınızla aynı tezgâhta canlı devre kurun', 'Build on one bench, live, with somebody on the same network'],
+    keywords: ['birlikte', 'ortak', 'canlı', 'iki kişi', 'ağ', 'collaborate', 'together', 'multiplayer'],
+    card: CollabCard,
+    anytime: true,
+    desktopOnly: true,
+  },
 ];
 
+/** The tools this application has: a browser lacks what some of them need. */
+export function toolsHere(): readonly ToolEntry[] {
+  return appInfoStore.getState().info?.platform === 'web' ? TOOLS.filter((tool) => !tool.desktopOnly) : TOOLS;
+}
+
 export function openTool(id: string): void {
-  const tool = TOOLS.find((entry) => entry.id === id);
+  const tool = toolsHere().find((entry) => entry.id === id);
   if (!tool) return;
   if (tool.card) {
     const { workspace } = uiStore.getState();
-    if (workspace !== 'design3d' && workspace !== 'simulation') setWorkspace('design3d');
+    if (session.getDocument() && workspace !== 'design3d' && workspace !== 'simulation') setWorkspace('design3d');
     uiStore.setState({ benchCard: id });
   }
   tool.run?.();
 }
 
-/** The card of the tool that is open over the bench. */
-export function OpenBenchCard() {
+/** The card of the tool that is open over the bench; without a bench only those that need none. */
+export function OpenBenchCard({ bench = true }: { bench?: boolean }) {
   const id = useStore(uiStore, (state) => state.benchCard);
-  const Card = TOOLS.find((entry) => entry.id === id)?.card;
+  const tool = TOOLS.find((entry) => entry.id === id);
+  const Card = tool && (bench || tool.anytime) ? tool.card : undefined;
   return Card ? <Card /> : null;
 }

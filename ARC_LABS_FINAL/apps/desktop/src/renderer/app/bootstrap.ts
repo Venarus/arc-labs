@@ -5,6 +5,7 @@ import { checkForRecovery, initializeProjectController } from './projectControll
 import { applySettings, bridge, i18n, log, registry } from './services';
 import { appInfoStore, reportDiagnostic, uiStore } from './stores';
 import { startNetwork } from '../tools/code/networkLive';
+import { startSharing } from '../tools/share/shareLive';
 import { startWorld } from '../tools/world/worldLive';
 import { startSound } from './sound';
 
@@ -45,6 +46,7 @@ export async function bootstrap(): Promise<void> {
   startWorld();
   startNetwork();
   startSound();
+  startSharing();
   if (__NOTREDA_E2E__) installE2EHook();
 }
 

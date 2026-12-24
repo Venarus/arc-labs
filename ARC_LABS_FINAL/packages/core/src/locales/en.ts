@@ -1099,6 +1099,7 @@ export const en: MessageShape<Messages> = {
     COMMAND_INVALID: 'The operation was not applied because it is not valid.',
     MODULE_ERROR: 'A module reported an error.',
     ASSISTANT_FAILED: 'The language model gave no answer.',
+    SHARING_FAILED: 'The other side cannot be reached.',
   },
   validation: {
     schemaIssue: 'Schema violation — {detail}',
