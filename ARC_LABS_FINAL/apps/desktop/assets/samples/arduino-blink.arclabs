@@ -1,14 +1,14 @@
 {
   "schemaVersion": "1.0.0",
-  "id": "prj_d91ffb9f-0399-446c-bca1-23d79c1c2fee",
+  "id": "prj_6f73c7e7-75e9-4062-8115-2c68e1e08023",
   "name": "Arduino ile Yanıp Sönen LED",
   "metadata": {
-    "createdAt": "2026-12-10T09:26:29.482Z",
-    "modifiedAt": "2026-12-10T09:26:37.508Z",
+    "createdAt": "2026-12-24T07:03:14.163Z",
+    "modifiedAt": "2026-12-24T07:03:21.825Z",
     "description": "Arduino Uno R3 (ATmega328P, 16 MHz) D13 pinini yarım saniyede bir tersler. Etkileşimli simülasyonu başlatın: LED saniyede bir yanıp söner.",
     "generator": {
       "name": "Arc Labs",
-      "version": "0.11.0"
+      "version": "0.12.0"
     }
   },
   "settings": {
@@ -9630,7 +9630,7 @@
   ],
   "components": [
     {
-      "id": "cmp_d62b9a31-48db-4d4a-bb88-e1ccc2b05b7b",
+      "id": "cmp_eb5d716a-2173-432b-a982-b44117c8a12d",
       "definitionId": "breadboard-half-400",
       "reference": "BB1",
       "transform": {
@@ -9652,7 +9652,7 @@
       "definitionVersion": "1.0.0"
     },
     {
-      "id": "cmp_56028caa-0897-4b21-aa02-927a688b8f91",
+      "id": "cmp_5086da39-dcd5-4449-abc8-9e0e2418cd86",
       "definitionId": "resistor-axial",
       "reference": "R1",
       "transform": {
@@ -9674,7 +9674,7 @@
       "definitionVersion": "1.0.0"
     },
     {
-      "id": "cmp_3d9b91ab-4450-48ca-bb35-16b322f16573",
+      "id": "cmp_45991068-87be-44fc-984e-3be809beb476",
       "definitionId": "led-5mm",
       "reference": "D1",
       "transform": {
@@ -9696,7 +9696,7 @@
       "definitionVersion": "1.0.0"
     },
     {
-      "id": "cmp_cb4a042c-e61e-4f7a-9acb-cf1166e98fe6",
+      "id": "cmp_a23564dc-97d1-42cd-a045-64226f090077",
       "definitionId": "board-arduino-uno-r3",
       "reference": "A1",
       "transform": {
@@ -9721,70 +9721,70 @@
   ],
   "nets": [
     {
-      "id": "net_aa15a681-cf7b-4bf8-a75c-23f8d1210dbb",
+      "id": "net_9639b730-04ac-42d6-b2f8-ce9d8d671cfd",
       "name": "NET1",
       "class": "signal",
       "pins": [
         {
-          "componentId": "cmp_56028caa-0897-4b21-aa02-927a688b8f91",
+          "componentId": "cmp_5086da39-dcd5-4449-abc8-9e0e2418cd86",
           "pinId": "1"
         },
         {
-          "componentId": "cmp_d62b9a31-48db-4d4a-bb88-e1ccc2b05b7b",
+          "componentId": "cmp_eb5d716a-2173-432b-a982-b44117c8a12d",
           "pinId": "d4"
         },
         {
-          "componentId": "cmp_cb4a042c-e61e-4f7a-9acb-cf1166e98fe6",
+          "componentId": "cmp_a23564dc-97d1-42cd-a045-64226f090077",
           "pinId": "d13"
         },
         {
-          "componentId": "cmp_d62b9a31-48db-4d4a-bb88-e1ccc2b05b7b",
+          "componentId": "cmp_eb5d716a-2173-432b-a982-b44117c8a12d",
           "pinId": "a4"
         }
       ]
     },
     {
-      "id": "net_59f0fa3d-a9a6-4ad0-8b35-f355568b194a",
+      "id": "net_473feeea-b359-445d-841a-2bb1253ad784",
       "name": "NET2",
       "class": "signal",
       "pins": [
         {
-          "componentId": "cmp_56028caa-0897-4b21-aa02-927a688b8f91",
+          "componentId": "cmp_5086da39-dcd5-4449-abc8-9e0e2418cd86",
           "pinId": "2"
         },
         {
-          "componentId": "cmp_d62b9a31-48db-4d4a-bb88-e1ccc2b05b7b",
+          "componentId": "cmp_eb5d716a-2173-432b-a982-b44117c8a12d",
           "pinId": "d8"
         },
         {
-          "componentId": "cmp_3d9b91ab-4450-48ca-bb35-16b322f16573",
+          "componentId": "cmp_45991068-87be-44fc-984e-3be809beb476",
           "pinId": "anode"
         },
         {
-          "componentId": "cmp_d62b9a31-48db-4d4a-bb88-e1ccc2b05b7b",
+          "componentId": "cmp_eb5d716a-2173-432b-a982-b44117c8a12d",
           "pinId": "b8"
         }
       ]
     },
     {
-      "id": "net_bb06013c-a49d-4ffa-9205-8db1347b05ee",
+      "id": "net_da14e7cf-5597-4f9c-8bfd-6009787146f7",
       "name": "NET3",
       "class": "signal",
       "pins": [
         {
-          "componentId": "cmp_3d9b91ab-4450-48ca-bb35-16b322f16573",
+          "componentId": "cmp_45991068-87be-44fc-984e-3be809beb476",
           "pinId": "cathode"
         },
         {
-          "componentId": "cmp_d62b9a31-48db-4d4a-bb88-e1ccc2b05b7b",
+          "componentId": "cmp_eb5d716a-2173-432b-a982-b44117c8a12d",
           "pinId": "b9"
         },
         {
-          "componentId": "cmp_cb4a042c-e61e-4f7a-9acb-cf1166e98fe6",
+          "componentId": "cmp_a23564dc-97d1-42cd-a045-64226f090077",
           "pinId": "gnd"
         },
         {
-          "componentId": "cmp_d62b9a31-48db-4d4a-bb88-e1ccc2b05b7b",
+          "componentId": "cmp_eb5d716a-2173-432b-a982-b44117c8a12d",
           "pinId": "e9"
         }
       ]
@@ -9792,91 +9792,91 @@
   ],
   "wires": [
     {
-      "id": "wire_e9ab5a64-2b29-45ab-8fe9-aae528973a7c",
-      "netId": "net_aa15a681-cf7b-4bf8-a75c-23f8d1210dbb",
+      "id": "wire_406e44ed-42ab-4251-b094-89c77fc9cc8f",
+      "netId": "net_9639b730-04ac-42d6-b2f8-ce9d8d671cfd",
       "kind": "contact",
       "from": {
-        "componentId": "cmp_56028caa-0897-4b21-aa02-927a688b8f91",
+        "componentId": "cmp_5086da39-dcd5-4449-abc8-9e0e2418cd86",
         "pinId": "1"
       },
       "to": {
-        "componentId": "cmp_d62b9a31-48db-4d4a-bb88-e1ccc2b05b7b",
+        "componentId": "cmp_eb5d716a-2173-432b-a982-b44117c8a12d",
         "pinId": "d4"
       }
     },
     {
-      "id": "wire_c1d6ca53-5e7a-4ecd-9308-93cd13af62b8",
-      "netId": "net_59f0fa3d-a9a6-4ad0-8b35-f355568b194a",
+      "id": "wire_323df7e3-7aa0-4db7-9395-5c0167aef7c8",
+      "netId": "net_473feeea-b359-445d-841a-2bb1253ad784",
       "kind": "contact",
       "from": {
-        "componentId": "cmp_56028caa-0897-4b21-aa02-927a688b8f91",
+        "componentId": "cmp_5086da39-dcd5-4449-abc8-9e0e2418cd86",
         "pinId": "2"
       },
       "to": {
-        "componentId": "cmp_d62b9a31-48db-4d4a-bb88-e1ccc2b05b7b",
+        "componentId": "cmp_eb5d716a-2173-432b-a982-b44117c8a12d",
         "pinId": "d8"
       }
     },
     {
-      "id": "wire_431fc881-cba7-47c0-8298-25210a57c3de",
-      "netId": "net_59f0fa3d-a9a6-4ad0-8b35-f355568b194a",
+      "id": "wire_52859479-29af-4dd7-ab0d-90cca0448e30",
+      "netId": "net_473feeea-b359-445d-841a-2bb1253ad784",
       "kind": "contact",
       "from": {
-        "componentId": "cmp_3d9b91ab-4450-48ca-bb35-16b322f16573",
+        "componentId": "cmp_45991068-87be-44fc-984e-3be809beb476",
         "pinId": "anode"
       },
       "to": {
-        "componentId": "cmp_d62b9a31-48db-4d4a-bb88-e1ccc2b05b7b",
+        "componentId": "cmp_eb5d716a-2173-432b-a982-b44117c8a12d",
         "pinId": "b8"
       }
     },
     {
-      "id": "wire_b89f9d2a-8212-46a5-a5e4-10bd836663df",
-      "netId": "net_bb06013c-a49d-4ffa-9205-8db1347b05ee",
+      "id": "wire_cfec5f89-df1f-4698-9129-b7fd3d9fc918",
+      "netId": "net_da14e7cf-5597-4f9c-8bfd-6009787146f7",
       "kind": "contact",
       "from": {
-        "componentId": "cmp_3d9b91ab-4450-48ca-bb35-16b322f16573",
+        "componentId": "cmp_45991068-87be-44fc-984e-3be809beb476",
         "pinId": "cathode"
       },
       "to": {
-        "componentId": "cmp_d62b9a31-48db-4d4a-bb88-e1ccc2b05b7b",
+        "componentId": "cmp_eb5d716a-2173-432b-a982-b44117c8a12d",
         "pinId": "b9"
       }
     },
     {
-      "id": "wire_1780cda0-b436-4876-8299-28391a365606",
-      "netId": "net_aa15a681-cf7b-4bf8-a75c-23f8d1210dbb",
+      "id": "wire_6c69989a-ef4d-40ac-a009-14af40ebe69e",
+      "netId": "net_9639b730-04ac-42d6-b2f8-ce9d8d671cfd",
       "kind": "jumper",
       "from": {
-        "componentId": "cmp_cb4a042c-e61e-4f7a-9acb-cf1166e98fe6",
+        "componentId": "cmp_a23564dc-97d1-42cd-a045-64226f090077",
         "pinId": "d13"
       },
       "to": {
-        "componentId": "cmp_d62b9a31-48db-4d4a-bb88-e1ccc2b05b7b",
+        "componentId": "cmp_eb5d716a-2173-432b-a982-b44117c8a12d",
         "pinId": "a4"
       },
       "color": "#2b6fd6"
     },
     {
-      "id": "wire_c7462c46-e9ad-4e06-a23e-879c453d5ba4",
-      "netId": "net_bb06013c-a49d-4ffa-9205-8db1347b05ee",
+      "id": "wire_ed3cf499-e380-4f88-8b0f-131bb1daf576",
+      "netId": "net_da14e7cf-5597-4f9c-8bfd-6009787146f7",
       "kind": "jumper",
       "from": {
-        "componentId": "cmp_cb4a042c-e61e-4f7a-9acb-cf1166e98fe6",
+        "componentId": "cmp_a23564dc-97d1-42cd-a045-64226f090077",
         "pinId": "gnd"
       },
       "to": {
-        "componentId": "cmp_d62b9a31-48db-4d4a-bb88-e1ccc2b05b7b",
+        "componentId": "cmp_eb5d716a-2173-432b-a982-b44117c8a12d",
         "pinId": "e9"
       },
-      "color": "#2b6fd6"
+      "color": "#26272a"
     }
   ],
   "schematic": {
     "schemaVersion": "1.0.0",
     "sheets": [
       {
-        "id": "sheet_3bf50df1-b946-4a81-a173-507614152c3f",
+        "id": "sheet_063ccc15-40fd-47ad-867e-12d9d50bfb31",
         "name": "Sayfa 1",
         "size": {
           "width": 297,
@@ -10035,14 +10035,21 @@
         },
         "logicAnalyzer": {
           "channels": []
+        },
+        "serialMonitor": {
+          "componentId": null,
+          "baud": 9600,
+          "lineEnding": "lf"
         }
       },
       "firmware": {
-        "cmp_cb4a042c-e61e-4f7a-9acb-cf1166e98fe6": {
+        "cmp_a23564dc-97d1-42cd-a045-64226f090077": {
           "name": "blink-1hz.hex",
           "hex": ":1000000000E204B91D9A49E28EE69EEB0197F1F7F2\n:060010004A95D1F7F7CF7D\n:00000001FF\n"
         }
       },
+      "sketches": {},
+      "memories": {},
       "display": {
         "netVoltages": false,
         "pinCurrents": false

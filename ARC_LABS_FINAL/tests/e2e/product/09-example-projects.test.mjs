@@ -72,7 +72,7 @@ test('the welcome screen offers the examples of the examples folder', async () =
   try {
     const listed = await page.locator(`${byId('welcome-sample-list')} li`).allInnerTexts();
     assert.equal(listed.length, index.samples.length);
-    assert.equal(index.samples.length, 4);
+    assert.equal(index.samples.length, 6);
     for (const [position, sample] of index.samples.entries()) {
       assert.ok(listed[position].includes(sample.name.tr), `"${sample.name.tr}" is listed`);
       assert.ok(listed[position].includes(`${sample.componentCount} bileşen`), `"${sample.name.tr}" says how many components it has`);
@@ -115,7 +115,7 @@ test('"Buton ile LED": the LED is dark until the button is pressed, then carries
     await page.waitForFunction(() => window.__NOTREDA_TEST_HOOK__.stores.simulation.getState().outdated === true);
     const closed = await runAnalysis(page);
     const resistance = (await componentOf(page, 'R1')).parameters.resistance;
-    assert.equal(resistance, 330);
+    assert.equal(resistance, 470);
     const expected = diodeLoopCurrent(9, R_BATTERY + R_CONTACT + resistance, RED_LED);
     assert.ok(relative(ledCurrent(closed), expected) < 1e-3, `LED current ${ledCurrent(closed)} A, expected ${expected} A`);
 

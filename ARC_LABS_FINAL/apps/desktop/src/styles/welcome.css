@@ -52,7 +52,13 @@
 }
 
 .nl-welcome__action--primary {
-  border-color: var(--nl-line-3);
+  border-color: rgba(199, 154, 107, 0.45);
+  background: var(--nl-accent-soft);
+}
+
+.nl-welcome__action--primary:hover {
+  border-color: var(--nl-accent);
+  background: rgba(199, 154, 107, 0.2);
 }
 
 .nl-welcome__action--primary svg {
@@ -136,7 +142,7 @@
 }
 
 .nl-welcome__block {
-  max-width: 780px;
+  max-width: 1120px;
   margin-bottom: 36px;
 }
 
@@ -168,6 +174,127 @@
 .nl-welcome__note {
   max-width: 620px;
   font-size: var(--nl-text-small);
+}
+
+/* What a new user does first; gone as soon as there is a project to go on with. */
+.nl-welcome__steps {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 10px 24px;
+  margin-top: 6px;
+}
+
+.nl-welcome__steps li {
+  display: flex;
+  gap: 11px;
+}
+
+.nl-welcome__steps b {
+  display: grid;
+  flex: none;
+  width: 22px;
+  height: 22px;
+  place-items: center;
+  border: 1px solid var(--nl-line-3);
+  border-radius: 50%;
+  color: var(--nl-accent-strong);
+  font-family: var(--nl-font-mono);
+  font-size: var(--nl-text-small);
+  font-weight: 500;
+}
+
+.nl-welcome__steps strong {
+  display: block;
+  color: var(--nl-fg-0);
+  font-weight: 550;
+  line-height: 22px;
+}
+
+.nl-welcome__steps small {
+  color: var(--nl-fg-2);
+  font-size: var(--nl-text-small);
+  line-height: 1.5;
+}
+
+/* The examples: a picture of the finished bench, its name and one sentence. */
+.nl-samples {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(272px, 1fr));
+  gap: 14px;
+  margin-top: 14px;
+}
+
+.nl-samples li {
+  display: flex;
+}
+
+.nl-sample {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--nl-line-2);
+  border-radius: var(--nl-radius-large);
+  background: var(--nl-bg-1);
+  text-align: left;
+  transition: border-color 90ms ease, background-color 90ms ease;
+}
+
+.nl-sample:hover,
+.nl-sample:focus-visible {
+  border-color: var(--nl-accent);
+  background: var(--nl-bg-2);
+}
+
+.nl-sample__picture {
+  display: grid;
+  aspect-ratio: 16 / 10;
+  place-items: center;
+  overflow: hidden;
+  border-bottom: 1px solid var(--nl-line-1);
+  background: #202125;
+  color: var(--nl-fg-3);
+}
+
+.nl-sample__picture img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.nl-sample__text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 4px;
+  padding: 10px 12px 12px;
+}
+
+.nl-sample__title {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.nl-sample__title strong {
+  color: var(--nl-fg-0);
+  font-weight: 550;
+}
+
+.nl-sample__title em {
+  flex: none;
+  color: var(--nl-fg-3);
+  font-size: var(--nl-text-caption);
+  font-style: normal;
+}
+
+.nl-sample__text small {
+  color: var(--nl-fg-2);
+  font-size: var(--nl-text-small);
+  line-height: 1.5;
 }
 
 .nl-welcome__list li {

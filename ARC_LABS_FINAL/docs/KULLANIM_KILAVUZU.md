@@ -59,7 +59,7 @@ kurtarma kopyaları yalnızca bu bilgisayarda tutulur (konumu: Ayarlar › Gizli
 
 | Örnek | İçinde ne var |
 | --- | --- |
-| Buton ile LED | 9 V pil, buton, 330 Ω direnç, kırmızı LED; şeması ve yönlendirilmiş kartı hazır |
+| Buton ile LED | 9 V pil, buton, 470 Ω direnç, kırmızı LED; şeması ve yönlendirilmiş kartı hazır |
 | Gerilim Bölücü | 10 kΩ / 4,7 kΩ; multimetre ve DC taraması için uygun |
 | RC Şarj Devresi | 10 kΩ + 100 µF; geçici durum analizi ve osiloskop ayarlı |
 | Arduino ile Yanıp Sönen LED | Arduino Uno, D13’te LED; canlı simülasyon ve örnek program yüklü |

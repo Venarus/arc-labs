@@ -169,7 +169,7 @@ describe.each(CIRCUITS)('drawings of the library circuit %s', (id) => {
 describe('drawings of projects saved with version 0.10.0', () => {
   const fixtures = path.join(workspaceRoot, 'tests', 'fixtures', 'projects-0.10.0');
 
-  it.each(['led-buton.arclabs', 'gerilim-bolucu.arclabs', 'rc-sarj.arclabs', 'arduino-blink.arclabs'])('%s is drawn as it is, and stays as it is', async (file) => {
+  it.each(['led-buton.arclabs', 'gerilim-bolucu.arclabs', 'rc-sarj.arclabs', 'arduino-blink.arclabs', 'park-sensoru.arclabs', 'akilli-istasyon.arclabs'])('%s is drawn as it is, and stays as it is', async (file) => {
     const project = JSON.parse(readFileSync(path.join(fixtures, file), 'utf8')) as Project;
     const lab = await Lab.create(project.name, { expansions: true });
     lab.session.load(project);

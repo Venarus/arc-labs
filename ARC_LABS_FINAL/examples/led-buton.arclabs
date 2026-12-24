@@ -1,14 +1,14 @@
 {
   "schemaVersion": "1.0.0",
-  "id": "prj_582cbb05-22de-4de5-93c8-6f48ab5c9ffb",
+  "id": "prj_96876391-7070-40fc-bbcf-013dd79014bd",
   "name": "Buton ile LED",
   "metadata": {
-    "createdAt": "2026-12-10T09:26:03.516Z",
-    "modifiedAt": "2026-12-10T09:26:11.831Z",
-    "description": "9 V pil, buton, 330 Ω direnç ve kırmızı LED. Simülasyonda butona basın: LED yaklaşık 21 mA ile yanar.",
+    "createdAt": "2026-12-24T07:02:44.384Z",
+    "modifiedAt": "2026-12-24T07:02:52.149Z",
+    "description": "9 V pil, buton, 470 Ω direnç ve kırmızı LED. Simülasyonda butona basın: LED yaklaşık 15 mA ile yanar.",
     "generator": {
       "name": "Arc Labs",
-      "version": "0.11.0"
+      "version": "0.12.0"
     }
   },
   "settings": {
@@ -9004,7 +9004,7 @@
   ],
   "components": [
     {
-      "id": "cmp_82f01b65-1bc1-4466-aa0b-2f0dd1898179",
+      "id": "cmp_e021fe8e-4032-446d-ad9b-8d819396a481",
       "definitionId": "breadboard-half-400",
       "reference": "BB1",
       "transform": {
@@ -9026,7 +9026,7 @@
       "definitionVersion": "1.0.0"
     },
     {
-      "id": "cmp_7bdcef33-5a52-4d27-8907-437453262868",
+      "id": "cmp_8a50caee-a93a-4765-8e8c-f4980e92c01e",
       "definitionId": "button-tactile-6mm",
       "reference": "SW1",
       "transform": {
@@ -9048,7 +9048,7 @@
       "definitionVersion": "1.0.0"
     },
     {
-      "id": "cmp_23cfccad-e889-442b-9cb2-46fec0967982",
+      "id": "cmp_e85afd72-0460-489f-834b-8389af64f51c",
       "definitionId": "resistor-axial",
       "reference": "R1",
       "transform": {
@@ -9064,13 +9064,13 @@
         }
       },
       "parameters": {
-        "resistance": 330,
+        "resistance": 470,
         "tolerance": 5
       },
       "definitionVersion": "1.0.0"
     },
     {
-      "id": "cmp_d0e609f4-9706-4692-8439-f4d80054d838",
+      "id": "cmp_93d6b746-6c03-4b5a-ad74-dc7387b04321",
       "definitionId": "led-5mm",
       "reference": "D1",
       "transform": {
@@ -9092,7 +9092,7 @@
       "definitionVersion": "1.0.0"
     },
     {
-      "id": "cmp_a8db98e4-814d-4f54-8e93-713fa8b2ff25",
+      "id": "cmp_1e1945bd-7869-4d4f-b0ab-968f28ee137e",
       "definitionId": "battery-9v",
       "reference": "BT1",
       "transform": {
@@ -9124,109 +9124,109 @@
   ],
   "nets": [
     {
-      "id": "net_63284a25-1f89-4cb0-9165-cb6151cf5b80",
+      "id": "net_0bfeb1e3-6d98-4cc5-8ca2-fec58899eb44",
       "name": "NET1",
       "class": "signal",
       "pins": [
         {
-          "componentId": "cmp_7bdcef33-5a52-4d27-8907-437453262868",
+          "componentId": "cmp_8a50caee-a93a-4765-8e8c-f4980e92c01e",
           "pinId": "p1"
         },
         {
-          "componentId": "cmp_82f01b65-1bc1-4466-aa0b-2f0dd1898179",
+          "componentId": "cmp_e021fe8e-4032-446d-ad9b-8d819396a481",
           "pinId": "e2"
         },
         {
-          "componentId": "cmp_7bdcef33-5a52-4d27-8907-437453262868",
+          "componentId": "cmp_8a50caee-a93a-4765-8e8c-f4980e92c01e",
           "pinId": "p2"
         },
         {
-          "componentId": "cmp_82f01b65-1bc1-4466-aa0b-2f0dd1898179",
+          "componentId": "cmp_e021fe8e-4032-446d-ad9b-8d819396a481",
           "pinId": "f2"
         },
         {
-          "componentId": "cmp_a8db98e4-814d-4f54-8e93-713fa8b2ff25",
+          "componentId": "cmp_1e1945bd-7869-4d4f-b0ab-968f28ee137e",
           "pinId": "pos"
         },
         {
-          "componentId": "cmp_82f01b65-1bc1-4466-aa0b-2f0dd1898179",
+          "componentId": "cmp_e021fe8e-4032-446d-ad9b-8d819396a481",
           "pinId": "a2"
         }
       ]
     },
     {
-      "id": "net_ed78193c-34b7-4a0a-bec2-6a2d516dc386",
+      "id": "net_02ab8ea3-f31e-402d-b07f-a94f9cc339d2",
       "name": "NET2",
       "class": "signal",
       "pins": [
         {
-          "componentId": "cmp_7bdcef33-5a52-4d27-8907-437453262868",
+          "componentId": "cmp_8a50caee-a93a-4765-8e8c-f4980e92c01e",
           "pinId": "p3"
         },
         {
-          "componentId": "cmp_82f01b65-1bc1-4466-aa0b-2f0dd1898179",
+          "componentId": "cmp_e021fe8e-4032-446d-ad9b-8d819396a481",
           "pinId": "e4"
         },
         {
-          "componentId": "cmp_7bdcef33-5a52-4d27-8907-437453262868",
+          "componentId": "cmp_8a50caee-a93a-4765-8e8c-f4980e92c01e",
           "pinId": "p4"
         },
         {
-          "componentId": "cmp_82f01b65-1bc1-4466-aa0b-2f0dd1898179",
+          "componentId": "cmp_e021fe8e-4032-446d-ad9b-8d819396a481",
           "pinId": "f4"
         },
         {
-          "componentId": "cmp_23cfccad-e889-442b-9cb2-46fec0967982",
+          "componentId": "cmp_e85afd72-0460-489f-834b-8389af64f51c",
           "pinId": "1"
         },
         {
-          "componentId": "cmp_82f01b65-1bc1-4466-aa0b-2f0dd1898179",
+          "componentId": "cmp_e021fe8e-4032-446d-ad9b-8d819396a481",
           "pinId": "d4"
         }
       ]
     },
     {
-      "id": "net_4dd9d7d1-4283-4b54-b585-f7f02aa98764",
+      "id": "net_938ba7bc-b602-40b5-bdf5-80e9b5300a7f",
       "name": "NET3",
       "class": "signal",
       "pins": [
         {
-          "componentId": "cmp_23cfccad-e889-442b-9cb2-46fec0967982",
+          "componentId": "cmp_e85afd72-0460-489f-834b-8389af64f51c",
           "pinId": "2"
         },
         {
-          "componentId": "cmp_82f01b65-1bc1-4466-aa0b-2f0dd1898179",
+          "componentId": "cmp_e021fe8e-4032-446d-ad9b-8d819396a481",
           "pinId": "d8"
         },
         {
-          "componentId": "cmp_d0e609f4-9706-4692-8439-f4d80054d838",
+          "componentId": "cmp_93d6b746-6c03-4b5a-ad74-dc7387b04321",
           "pinId": "anode"
         },
         {
-          "componentId": "cmp_82f01b65-1bc1-4466-aa0b-2f0dd1898179",
+          "componentId": "cmp_e021fe8e-4032-446d-ad9b-8d819396a481",
           "pinId": "b8"
         }
       ]
     },
     {
-      "id": "net_33b9df13-7192-404f-93a1-e64cdf9d93fb",
+      "id": "net_addae42f-d299-4035-8261-f73239b149c6",
       "name": "NET4",
       "class": "signal",
       "pins": [
         {
-          "componentId": "cmp_d0e609f4-9706-4692-8439-f4d80054d838",
+          "componentId": "cmp_93d6b746-6c03-4b5a-ad74-dc7387b04321",
           "pinId": "cathode"
         },
         {
-          "componentId": "cmp_82f01b65-1bc1-4466-aa0b-2f0dd1898179",
+          "componentId": "cmp_e021fe8e-4032-446d-ad9b-8d819396a481",
           "pinId": "b9"
         },
         {
-          "componentId": "cmp_a8db98e4-814d-4f54-8e93-713fa8b2ff25",
+          "componentId": "cmp_1e1945bd-7869-4d4f-b0ab-968f28ee137e",
           "pinId": "neg"
         },
         {
-          "componentId": "cmp_82f01b65-1bc1-4466-aa0b-2f0dd1898179",
+          "componentId": "cmp_e021fe8e-4032-446d-ad9b-8d819396a481",
           "pinId": "e9"
         }
       ]
@@ -9234,143 +9234,143 @@
   ],
   "wires": [
     {
-      "id": "wire_af55af22-9f28-450f-a38d-9f6c6f970ed7",
-      "netId": "net_63284a25-1f89-4cb0-9165-cb6151cf5b80",
+      "id": "wire_5923e9c6-d51d-455d-a2a4-7ee235e73785",
+      "netId": "net_0bfeb1e3-6d98-4cc5-8ca2-fec58899eb44",
       "kind": "contact",
       "from": {
-        "componentId": "cmp_7bdcef33-5a52-4d27-8907-437453262868",
+        "componentId": "cmp_8a50caee-a93a-4765-8e8c-f4980e92c01e",
         "pinId": "p1"
       },
       "to": {
-        "componentId": "cmp_82f01b65-1bc1-4466-aa0b-2f0dd1898179",
+        "componentId": "cmp_e021fe8e-4032-446d-ad9b-8d819396a481",
         "pinId": "e2"
       }
     },
     {
-      "id": "wire_abf49a15-8fea-4103-b695-56e3738de5ac",
-      "netId": "net_63284a25-1f89-4cb0-9165-cb6151cf5b80",
+      "id": "wire_eb0ca691-fdbd-44c4-8e7e-b9e17b1fd51a",
+      "netId": "net_0bfeb1e3-6d98-4cc5-8ca2-fec58899eb44",
       "kind": "contact",
       "from": {
-        "componentId": "cmp_7bdcef33-5a52-4d27-8907-437453262868",
+        "componentId": "cmp_8a50caee-a93a-4765-8e8c-f4980e92c01e",
         "pinId": "p2"
       },
       "to": {
-        "componentId": "cmp_82f01b65-1bc1-4466-aa0b-2f0dd1898179",
+        "componentId": "cmp_e021fe8e-4032-446d-ad9b-8d819396a481",
         "pinId": "f2"
       }
     },
     {
-      "id": "wire_e7ff0b59-59c2-4e9d-ab00-6502f9b1e979",
-      "netId": "net_ed78193c-34b7-4a0a-bec2-6a2d516dc386",
+      "id": "wire_4be7b829-c092-4a2c-b8bc-8e39f4e8c8d9",
+      "netId": "net_02ab8ea3-f31e-402d-b07f-a94f9cc339d2",
       "kind": "contact",
       "from": {
-        "componentId": "cmp_7bdcef33-5a52-4d27-8907-437453262868",
+        "componentId": "cmp_8a50caee-a93a-4765-8e8c-f4980e92c01e",
         "pinId": "p3"
       },
       "to": {
-        "componentId": "cmp_82f01b65-1bc1-4466-aa0b-2f0dd1898179",
+        "componentId": "cmp_e021fe8e-4032-446d-ad9b-8d819396a481",
         "pinId": "e4"
       }
     },
     {
-      "id": "wire_22020859-0b6c-4a63-b96e-77f65cd19727",
-      "netId": "net_ed78193c-34b7-4a0a-bec2-6a2d516dc386",
+      "id": "wire_bc83a1da-68fa-4443-b5a0-62aa91104949",
+      "netId": "net_02ab8ea3-f31e-402d-b07f-a94f9cc339d2",
       "kind": "contact",
       "from": {
-        "componentId": "cmp_7bdcef33-5a52-4d27-8907-437453262868",
+        "componentId": "cmp_8a50caee-a93a-4765-8e8c-f4980e92c01e",
         "pinId": "p4"
       },
       "to": {
-        "componentId": "cmp_82f01b65-1bc1-4466-aa0b-2f0dd1898179",
+        "componentId": "cmp_e021fe8e-4032-446d-ad9b-8d819396a481",
         "pinId": "f4"
       }
     },
     {
-      "id": "wire_f4e4f5d8-b9f1-44b4-9f7d-3d0b620da912",
-      "netId": "net_ed78193c-34b7-4a0a-bec2-6a2d516dc386",
+      "id": "wire_da5580cd-852c-4283-80b2-74210a541867",
+      "netId": "net_02ab8ea3-f31e-402d-b07f-a94f9cc339d2",
       "kind": "contact",
       "from": {
-        "componentId": "cmp_23cfccad-e889-442b-9cb2-46fec0967982",
+        "componentId": "cmp_e85afd72-0460-489f-834b-8389af64f51c",
         "pinId": "1"
       },
       "to": {
-        "componentId": "cmp_82f01b65-1bc1-4466-aa0b-2f0dd1898179",
+        "componentId": "cmp_e021fe8e-4032-446d-ad9b-8d819396a481",
         "pinId": "d4"
       }
     },
     {
-      "id": "wire_b8ba6015-bd36-408c-b728-a3e365063a4c",
-      "netId": "net_4dd9d7d1-4283-4b54-b585-f7f02aa98764",
+      "id": "wire_a66b4fbe-9cd1-4774-b867-a2a60239db75",
+      "netId": "net_938ba7bc-b602-40b5-bdf5-80e9b5300a7f",
       "kind": "contact",
       "from": {
-        "componentId": "cmp_23cfccad-e889-442b-9cb2-46fec0967982",
+        "componentId": "cmp_e85afd72-0460-489f-834b-8389af64f51c",
         "pinId": "2"
       },
       "to": {
-        "componentId": "cmp_82f01b65-1bc1-4466-aa0b-2f0dd1898179",
+        "componentId": "cmp_e021fe8e-4032-446d-ad9b-8d819396a481",
         "pinId": "d8"
       }
     },
     {
-      "id": "wire_8d3ca5bf-7582-47d6-8152-549f0bf67af4",
-      "netId": "net_4dd9d7d1-4283-4b54-b585-f7f02aa98764",
+      "id": "wire_cb140432-1dda-431b-8d66-729f761aed2c",
+      "netId": "net_938ba7bc-b602-40b5-bdf5-80e9b5300a7f",
       "kind": "contact",
       "from": {
-        "componentId": "cmp_d0e609f4-9706-4692-8439-f4d80054d838",
+        "componentId": "cmp_93d6b746-6c03-4b5a-ad74-dc7387b04321",
         "pinId": "anode"
       },
       "to": {
-        "componentId": "cmp_82f01b65-1bc1-4466-aa0b-2f0dd1898179",
+        "componentId": "cmp_e021fe8e-4032-446d-ad9b-8d819396a481",
         "pinId": "b8"
       }
     },
     {
-      "id": "wire_734186e6-2d37-4f14-b206-05f9b385c3d2",
-      "netId": "net_33b9df13-7192-404f-93a1-e64cdf9d93fb",
+      "id": "wire_359a438c-319e-4c78-85a1-ce007ae1f5c3",
+      "netId": "net_addae42f-d299-4035-8261-f73239b149c6",
       "kind": "contact",
       "from": {
-        "componentId": "cmp_d0e609f4-9706-4692-8439-f4d80054d838",
+        "componentId": "cmp_93d6b746-6c03-4b5a-ad74-dc7387b04321",
         "pinId": "cathode"
       },
       "to": {
-        "componentId": "cmp_82f01b65-1bc1-4466-aa0b-2f0dd1898179",
+        "componentId": "cmp_e021fe8e-4032-446d-ad9b-8d819396a481",
         "pinId": "b9"
       }
     },
     {
-      "id": "wire_17504ec1-9d72-42c5-9a16-6b13dd623d30",
-      "netId": "net_63284a25-1f89-4cb0-9165-cb6151cf5b80",
+      "id": "wire_2ee83711-dea6-4319-a1a8-8b2b6a1f0bd1",
+      "netId": "net_0bfeb1e3-6d98-4cc5-8ca2-fec58899eb44",
       "kind": "jumper",
       "from": {
-        "componentId": "cmp_a8db98e4-814d-4f54-8e93-713fa8b2ff25",
+        "componentId": "cmp_1e1945bd-7869-4d4f-b0ab-968f28ee137e",
         "pinId": "pos"
       },
       "to": {
-        "componentId": "cmp_82f01b65-1bc1-4466-aa0b-2f0dd1898179",
+        "componentId": "cmp_e021fe8e-4032-446d-ad9b-8d819396a481",
         "pinId": "a2"
       },
-      "color": "#2b6fd6"
+      "color": "#d0312d"
     },
     {
-      "id": "wire_dfa8819a-ba93-427f-90c1-c68331c9a191",
-      "netId": "net_33b9df13-7192-404f-93a1-e64cdf9d93fb",
+      "id": "wire_4cd7bca1-77d8-4b73-99fd-7304ce396c77",
+      "netId": "net_addae42f-d299-4035-8261-f73239b149c6",
       "kind": "jumper",
       "from": {
-        "componentId": "cmp_a8db98e4-814d-4f54-8e93-713fa8b2ff25",
+        "componentId": "cmp_1e1945bd-7869-4d4f-b0ab-968f28ee137e",
         "pinId": "neg"
       },
       "to": {
-        "componentId": "cmp_82f01b65-1bc1-4466-aa0b-2f0dd1898179",
+        "componentId": "cmp_e021fe8e-4032-446d-ad9b-8d819396a481",
         "pinId": "e9"
       },
-      "color": "#2b6fd6"
+      "color": "#26272a"
     }
   ],
   "schematic": {
     "schemaVersion": "1.0.0",
     "sheets": [
       {
-        "id": "sheet_a2003245-de46-4288-9c41-8993de8154c0",
+        "id": "sheet_b94d4b65-4606-4628-b0b3-57edf6300465",
         "name": "Sayfa 1",
         "size": {
           "width": 297,
@@ -9451,8 +9451,8 @@
     ],
     "footprints": [
       {
-        "id": "fp_6dbae872-df82-40a4-90b8-4e5a509fad47",
-        "componentId": "cmp_7bdcef33-5a52-4d27-8907-437453262868",
+        "id": "fp_3c7da3e6-fcaf-48aa-99cf-e2bdf6b15bf7",
+        "componentId": "cmp_8a50caee-a93a-4765-8e8c-f4980e92c01e",
         "footprintId": "tact_6x6",
         "position": {
           "x": 7.62,
@@ -9462,8 +9462,8 @@
         "side": "top"
       },
       {
-        "id": "fp_34471f10-2102-4e28-ab01-a2a47efb9428",
-        "componentId": "cmp_23cfccad-e889-442b-9cb2-46fec0967982",
+        "id": "fp_1a83c281-6bb3-4dff-a958-69bb8a49c609",
+        "componentId": "cmp_e85afd72-0460-489f-834b-8389af64f51c",
         "footprintId": "r_axial_p10.16",
         "position": {
           "x": 20.32,
@@ -9473,8 +9473,8 @@
         "side": "top"
       },
       {
-        "id": "fp_02f209ef-a2f1-47c6-8e37-6ce5903cb8ac",
-        "componentId": "cmp_d0e609f4-9706-4692-8439-f4d80054d838",
+        "id": "fp_73a918ec-8cc1-4eb6-bcb2-0c0ffa84c87c",
+        "componentId": "cmp_93d6b746-6c03-4b5a-ad74-dc7387b04321",
         "footprintId": "led_5mm",
         "position": {
           "x": 20.32,
@@ -9484,8 +9484,8 @@
         "side": "top"
       },
       {
-        "id": "fp_f23013c8-434c-497b-ae89-7fc63f02253a",
-        "componentId": "cmp_a8db98e4-814d-4f54-8e93-713fa8b2ff25",
+        "id": "fp_16211f61-42ae-40d7-8824-e04dc4e9b19f",
+        "componentId": "cmp_1e1945bd-7869-4d4f-b0ab-968f28ee137e",
         "footprintId": "screw_terminal_1x02_p5.08",
         "position": {
           "x": 7.62,
@@ -9497,8 +9497,8 @@
     ],
     "traces": [
       {
-        "id": "trk_edf5105f-ae7f-4300-9a99-99c73ebe01fb",
-        "netId": "net_ed78193c-34b7-4a0a-bec2-6a2d516dc386",
+        "id": "trk_680ff504-7a55-4fa5-a312-087f006c8ac8",
+        "netId": "net_02ab8ea3-f31e-402d-b07f-a94f9cc339d2",
         "layerId": "top_copper",
         "width": 0.4,
         "points": [
@@ -9513,8 +9513,8 @@
         ]
       },
       {
-        "id": "trk_5133fd95-e0d2-4989-a6ca-4f492c354ae6",
-        "netId": "net_33b9df13-7192-404f-93a1-e64cdf9d93fb",
+        "id": "trk_d1745947-d013-4e78-a642-e709f8f0c80a",
+        "netId": "net_addae42f-d299-4035-8261-f73239b149c6",
         "layerId": "top_copper",
         "width": 0.4,
         "points": [
@@ -9529,8 +9529,8 @@
         ]
       },
       {
-        "id": "trk_7d08c492-e699-4699-a843-45b00717c855",
-        "netId": "net_63284a25-1f89-4cb0-9165-cb6151cf5b80",
+        "id": "trk_fc655a04-f571-48e6-81ac-d097b6f896b6",
+        "netId": "net_0bfeb1e3-6d98-4cc5-8ca2-fec58899eb44",
         "layerId": "top_copper",
         "width": 0.4,
         "points": [
@@ -9545,9 +9545,9 @@
         ]
       },
       {
-        "id": "trk_c4daedf1-2758-4998-8e60-331cc9e10967",
-        "netId": "net_4dd9d7d1-4283-4b54-b585-f7f02aa98764",
-        "layerId": "bottom_copper",
+        "id": "trk_71e6bec2-84ed-422d-9dbc-fd8a318adc9b",
+        "netId": "net_938ba7bc-b602-40b5-bdf5-80e9b5300a7f",
+        "layerId": "top_copper",
         "width": 0.4,
         "points": [
           {
@@ -9555,36 +9555,20 @@
             "y": 10.922
           },
           {
-            "x": 25.4,
-            "y": 14.224
+            "x": 21.59,
+            "y": 14.732
           }
         ]
       },
       {
-        "id": "trk_c58a0a42-36ae-43af-944b-78a2a4326034",
-        "netId": "net_4dd9d7d1-4283-4b54-b585-f7f02aa98764",
-        "layerId": "bottom_copper",
-        "width": 0.4,
-        "points": [
-          {
-            "x": 25.4,
-            "y": 14.224
-          },
-          {
-            "x": 21.59,
-            "y": 18.034
-          }
-        ]
-      },
-      {
-        "id": "trk_5643d003-35d1-433e-a63d-6c58b2f8d78c",
-        "netId": "net_4dd9d7d1-4283-4b54-b585-f7f02aa98764",
-        "layerId": "bottom_copper",
+        "id": "trk_cbd4c69e-bf3f-4fd7-94f8-59fdffc30a66",
+        "netId": "net_938ba7bc-b602-40b5-bdf5-80e9b5300a7f",
+        "layerId": "top_copper",
         "width": 0.4,
         "points": [
           {
             "x": 21.59,
-            "y": 18.034
+            "y": 14.732
           },
           {
             "x": 21.59,
@@ -9605,7 +9589,7 @@
         "formatVersion": "1.0.0",
         "document": {
           "schemaVersion": "1.0.0",
-          "id": "prj_582cbb05-22de-4de5-93c8-6f48ab5c9ffb_pcb1",
+          "id": "prj_96876391-7070-40fc-bbcf-013dd79014bd_pcb1",
           "board": {
             "outline": [
               {
@@ -9650,8 +9634,8 @@
           },
           "footprints": [
             {
-              "id": "fp_6dbae872-df82-40a4-90b8-4e5a509fad47",
-              "componentId": "cmp_7bdcef33-5a52-4d27-8907-437453262868",
+              "id": "fp_3c7da3e6-fcaf-48aa-99cf-e2bdf6b15bf7",
+              "componentId": "cmp_8a50caee-a93a-4765-8e8c-f4980e92c01e",
               "footprintId": "tact_6x6",
               "x": 7.62,
               "y": 7.62,
@@ -9659,8 +9643,8 @@
               "side": "top"
             },
             {
-              "id": "fp_34471f10-2102-4e28-ab01-a2a47efb9428",
-              "componentId": "cmp_23cfccad-e889-442b-9cb2-46fec0967982",
+              "id": "fp_1a83c281-6bb3-4dff-a958-69bb8a49c609",
+              "componentId": "cmp_e85afd72-0460-489f-834b-8389af64f51c",
               "footprintId": "r_axial_p10.16",
               "x": 20.32,
               "y": 10.16,
@@ -9668,8 +9652,8 @@
               "side": "top"
             },
             {
-              "id": "fp_02f209ef-a2f1-47c6-8e37-6ce5903cb8ac",
-              "componentId": "cmp_d0e609f4-9706-4692-8439-f4d80054d838",
+              "id": "fp_73a918ec-8cc1-4eb6-bcb2-0c0ffa84c87c",
+              "componentId": "cmp_93d6b746-6c03-4b5a-ad74-dc7387b04321",
               "footprintId": "led_5mm",
               "x": 20.32,
               "y": 20.32,
@@ -9677,8 +9661,8 @@
               "side": "top"
             },
             {
-              "id": "fp_f23013c8-434c-497b-ae89-7fc63f02253a",
-              "componentId": "cmp_a8db98e4-814d-4f54-8e93-713fa8b2ff25",
+              "id": "fp_16211f61-42ae-40d7-8824-e04dc4e9b19f",
+              "componentId": "cmp_1e1945bd-7869-4d4f-b0ab-968f28ee137e",
               "footprintId": "screw_terminal_1x02_p5.08",
               "x": 7.62,
               "y": 20.32,
@@ -9688,8 +9672,8 @@
           ],
           "tracks": [
             {
-              "id": "trk_edf5105f-ae7f-4300-9a99-99c73ebe01fb",
-              "netId": "net_ed78193c-34b7-4a0a-bec2-6a2d516dc386",
+              "id": "trk_680ff504-7a55-4fa5-a312-087f006c8ac8",
+              "netId": "net_02ab8ea3-f31e-402d-b07f-a94f9cc339d2",
               "layer": "top_copper",
               "width": 0.4,
               "x1": 10.668,
@@ -9698,8 +9682,8 @@
               "y2": 10.668
             },
             {
-              "id": "trk_5133fd95-e0d2-4989-a6ca-4f492c354ae6",
-              "netId": "net_33b9df13-7192-404f-93a1-e64cdf9d93fb",
+              "id": "trk_d1745947-d013-4e78-a642-e709f8f0c80a",
+              "netId": "net_addae42f-d299-4035-8261-f73239b149c6",
               "layer": "top_copper",
               "width": 0.4,
               "x1": 18.288,
@@ -9708,8 +9692,8 @@
               "y2": 20.32
             },
             {
-              "id": "trk_7d08c492-e699-4699-a843-45b00717c855",
-              "netId": "net_63284a25-1f89-4cb0-9165-cb6151cf5b80",
+              "id": "trk_fc655a04-f571-48e6-81ac-d097b6f896b6",
+              "netId": "net_0bfeb1e3-6d98-4cc5-8ca2-fec58899eb44",
               "layer": "top_copper",
               "width": 0.4,
               "x1": 5.08,
@@ -9718,32 +9702,22 @@
               "y2": 19.05
             },
             {
-              "id": "trk_c4daedf1-2758-4998-8e60-331cc9e10967",
-              "netId": "net_4dd9d7d1-4283-4b54-b585-f7f02aa98764",
-              "layer": "bottom_copper",
+              "id": "trk_71e6bec2-84ed-422d-9dbc-fd8a318adc9b",
+              "netId": "net_938ba7bc-b602-40b5-bdf5-80e9b5300a7f",
+              "layer": "top_copper",
               "width": 0.4,
               "x1": 25.4,
               "y1": 10.922,
-              "x2": 25.4,
-              "y2": 14.224
-            },
-            {
-              "id": "trk_c58a0a42-36ae-43af-944b-78a2a4326034",
-              "netId": "net_4dd9d7d1-4283-4b54-b585-f7f02aa98764",
-              "layer": "bottom_copper",
-              "width": 0.4,
-              "x1": 25.4,
-              "y1": 14.224,
               "x2": 21.59,
-              "y2": 18.034
+              "y2": 14.732
             },
             {
-              "id": "trk_5643d003-35d1-433e-a63d-6c58b2f8d78c",
-              "netId": "net_4dd9d7d1-4283-4b54-b585-f7f02aa98764",
-              "layer": "bottom_copper",
+              "id": "trk_cbd4c69e-bf3f-4fd7-94f8-59fdffc30a66",
+              "netId": "net_938ba7bc-b602-40b5-bdf5-80e9b5300a7f",
+              "layer": "top_copper",
               "width": 0.4,
               "x1": 21.59,
-              "y1": 18.034,
+              "y1": 14.732,
               "x2": 21.59,
               "y2": 19.558
             }
@@ -9754,7 +9728,7 @@
           "texts": [],
           "graphics": [],
           "sync": {
-            "connectivityHash": "{\"components\":[{\"definitionId\":\"resistor-axial\",\"footprintId\":\"r_axial_p10.16\",\"id\":\"cmp_23cfccad-e889-442b-9cb2-46fec0967982\",\"padMap\":null,\"pcbPolicy\":null},{\"definitionId\":\"button-tactile-6mm\",\"footprintId\":\"tact_6x6\",\"id\":\"cmp_7bdcef33-5a52-4d27-8907-437453262868\",\"padMap\":null,\"pcbPolicy\":null},{\"definitionId\":\"breadboard-half-400\",\"footprintId\":null,\"id\":\"cmp_82f01b65-1bc1-4466-aa0b-2f0dd1898179\",\"padMap\":null,\"pcbPolicy\":null},{\"definitionId\":\"battery-9v\",\"footprintId\":\"screw_terminal_1x02_p5.08\",\"id\":\"cmp_a8db98e4-814d-4f54-8e93-713fa8b2ff25\",\"padMap\":null,\"pcbPolicy\":\"include\"},{\"definitionId\":\"led-5mm\",\"footprintId\":\"led_5mm\",\"id\":\"cmp_d0e609f4-9706-4692-8439-f4d80054d838\",\"padMap\":null,\"pcbPolicy\":null}],\"nets\":[{\"id\":\"net_33b9df13-7192-404f-93a1-e64cdf9d93fb\",\"pins\":[\"cmp_a8db98e4-814d-4f54-8e93-713fa8b2ff25\\u001fneg\",\"cmp_d0e609f4-9706-4692-8439-f4d80054d838\\u001fcathode\"]},{\"id\":\"net_4dd9d7d1-4283-4b54-b585-f7f02aa98764\",\"pins\":[\"cmp_23cfccad-e889-442b-9cb2-46fec0967982\\u001f2\",\"cmp_d0e609f4-9706-4692-8439-f4d80054d838\\u001fanode\"]},{\"id\":\"net_63284a25-1f89-4cb0-9165-cb6151cf5b80\",\"pins\":[\"cmp_7bdcef33-5a52-4d27-8907-437453262868\\u001fp1\",\"cmp_a8db98e4-814d-4f54-8e93-713fa8b2ff25\\u001fpos\"]},{\"id\":\"net_ed78193c-34b7-4a0a-bec2-6a2d516dc386\",\"pins\":[\"cmp_23cfccad-e889-442b-9cb2-46fec0967982\\u001f1\",\"cmp_7bdcef33-5a52-4d27-8907-437453262868\\u001fp3\"]}]}"
+            "connectivityHash": "{\"components\":[{\"definitionId\":\"battery-9v\",\"footprintId\":\"screw_terminal_1x02_p5.08\",\"id\":\"cmp_1e1945bd-7869-4d4f-b0ab-968f28ee137e\",\"padMap\":null,\"pcbPolicy\":\"include\"},{\"definitionId\":\"button-tactile-6mm\",\"footprintId\":\"tact_6x6\",\"id\":\"cmp_8a50caee-a93a-4765-8e8c-f4980e92c01e\",\"padMap\":null,\"pcbPolicy\":null},{\"definitionId\":\"led-5mm\",\"footprintId\":\"led_5mm\",\"id\":\"cmp_93d6b746-6c03-4b5a-ad74-dc7387b04321\",\"padMap\":null,\"pcbPolicy\":null},{\"definitionId\":\"breadboard-half-400\",\"footprintId\":null,\"id\":\"cmp_e021fe8e-4032-446d-ad9b-8d819396a481\",\"padMap\":null,\"pcbPolicy\":null},{\"definitionId\":\"resistor-axial\",\"footprintId\":\"r_axial_p10.16\",\"id\":\"cmp_e85afd72-0460-489f-834b-8389af64f51c\",\"padMap\":null,\"pcbPolicy\":null}],\"nets\":[{\"id\":\"net_02ab8ea3-f31e-402d-b07f-a94f9cc339d2\",\"pins\":[\"cmp_8a50caee-a93a-4765-8e8c-f4980e92c01e\\u001fp3\",\"cmp_e85afd72-0460-489f-834b-8389af64f51c\\u001f1\"]},{\"id\":\"net_0bfeb1e3-6d98-4cc5-8ca2-fec58899eb44\",\"pins\":[\"cmp_1e1945bd-7869-4d4f-b0ab-968f28ee137e\\u001fpos\",\"cmp_8a50caee-a93a-4765-8e8c-f4980e92c01e\\u001fp1\"]},{\"id\":\"net_938ba7bc-b602-40b5-bdf5-80e9b5300a7f\",\"pins\":[\"cmp_93d6b746-6c03-4b5a-ad74-dc7387b04321\\u001fanode\",\"cmp_e85afd72-0460-489f-834b-8389af64f51c\\u001f2\"]},{\"id\":\"net_addae42f-d299-4035-8261-f73239b149c6\",\"pins\":[\"cmp_1e1945bd-7869-4d4f-b0ab-968f28ee137e\\u001fneg\",\"cmp_93d6b746-6c03-4b5a-ad74-dc7387b04321\\u001fcathode\"]}]}"
           }
         }
       }

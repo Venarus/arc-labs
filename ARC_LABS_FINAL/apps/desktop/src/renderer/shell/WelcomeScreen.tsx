@@ -1,11 +1,17 @@
 import { CircleHelp, FilePlus2, FileText, FolderOpen, LibraryBig, Settings, X } from 'lucide-react';
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { actions } from '../app/actions';
 import { useModules, useStore, useT } from '../app/hooks';
 import { projectController } from '../app/projectController';
+import { samplePicture } from '../app/samplePictures';
 import { bridge, loadCircuitLibrary, refreshRecents, refreshSamples } from '../app/services';
 import { appInfoStore, catalogStore } from '../app/stores';
 import { CategoryIcon, BrandMark, ICON } from '../ui/icons';
+
+/** Projects listed before the list is unfolded; the examples stay in sight below them. */
+const RECENT_SHOWN = 4;
+
+const FIRST_STEPS = ['place', 'connect', 'run'] as const;
 
 function formatDate(iso: string, locale: string): string {
   const date = new Date(iso);
@@ -19,6 +25,8 @@ export function WelcomeScreen() {
   const circuitCount = useStore(catalogStore, (state) => state.circuits?.circuits.length ?? null);
   const version = useStore(appInfoStore, (state) => state.info?.version ?? __APP_VERSION__);
   const modules = useModules();
+  const [unfolded, setUnfolded] = useState(false);
+  const listed = unfolded ? recents : recents.slice(0, RECENT_SHOWN);
 
   useEffect(() => {
     void refreshRecents();
@@ -118,12 +126,25 @@ export function WelcomeScreen() {
             )}
           </header>
           {recents.length === 0 ? (
-            <p className="nl-welcome__empty" data-testid="welcome-no-recent">
-              {t('welcome.noRecent')}
-            </p>
+            <>
+              <p className="nl-welcome__empty" data-testid="welcome-no-recent">
+                {t('welcome.noRecent')}
+              </p>
+              <ol className="nl-welcome__steps" data-testid="welcome-first-steps">
+                {FIRST_STEPS.map((step, index) => (
+                  <li key={step}>
+                    <b aria-hidden="true">{index + 1}</b>
+                    <span>
+                      <strong>{tx(`welcome.steps.${step}`)}</strong>
+                      <small>{tx(`welcome.steps.${step}Hint`)}</small>
+                    </span>
+                  </li>
+                ))}
+              </ol>
+            </>
           ) : (
             <ul className="nl-welcome__list" data-testid="welcome-recent-list">
-              {recents.map((recent) => (
+              {listed.map((recent) => (
                 <li key={recent.id} className={recent.exists ? '' : 'is-missing'}>
                   <button type="button" className="nl-welcome__row" disabled={!recent.exists} data-tip={recent.filePath} onClick={() => void projectController.openRecent(recent.id)}>
                     <FileText size={16} strokeWidth={1.5} />
@@ -140,6 +161,11 @@ export function WelcomeScreen() {
               ))}
             </ul>
           )}
+          {recents.length > RECENT_SHOWN && (
+            <button type="button" className="nl-linkbutton nl-linkbutton--quiet" data-testid="welcome-recent-more" aria-expanded={unfolded} onClick={() => setUnfolded(!unfolded)}>
+              {unfolded ? t('welcome.recentLess') : t('welcome.recentMore', { count: recents.length - RECENT_SHOWN })}
+            </button>
+          )}
         </div>
 
         <div className="nl-welcome__block">
@@ -149,19 +175,26 @@ export function WelcomeScreen() {
           {samples.length === 0 ? (
             <p className="nl-welcome__empty">{t('welcome.noSamples')}</p>
           ) : (
-            <ul className="nl-welcome__list" data-testid="welcome-sample-list">
-              {samples.map((sample) => (
-                <li key={sample.id}>
-                  <button type="button" className="nl-welcome__row" data-testid={`welcome-sample-${sample.id}`} onClick={() => void projectController.openSample(sample.id)}>
-                    <CategoryIcon category="basic" size={17} />
-                    <span className="nl-welcome__row-main">
-                      <strong>{sample.name[language] ?? sample.name.tr}</strong>
-                      <small>{sample.description[language] ?? sample.description.tr}</small>
-                    </span>
-                    <span className="nl-badge">{t('welcome.components', { count: sample.componentCount })}</span>
-                  </button>
-                </li>
-              ))}
+            <ul className="nl-samples" data-testid="welcome-sample-list">
+              {samples.map((sample) => {
+                const picture = samplePicture(sample.id);
+                return (
+                  <li key={sample.id}>
+                    <button type="button" className="nl-sample" data-testid={`welcome-sample-${sample.id}`} onClick={() => void projectController.openSample(sample.id)}>
+                      <span className="nl-sample__picture">
+                        {picture ? <img src={picture} alt="" width={720} height={450} draggable={false} /> : <CategoryIcon category="basic" size={28} />}
+                      </span>
+                      <span className="nl-sample__text">
+                        <span className="nl-sample__title">
+                          <strong>{sample.name[language] ?? sample.name.tr}</strong>
+                          <em>{t('welcome.components', { count: sample.componentCount })}</em>
+                        </span>
+                        <small>{sample.description[language] ?? sample.description.tr}</small>
+                      </span>
+                    </button>
+                  </li>
+                );
+              })}
             </ul>
           )}
           <p className="nl-welcome__note">{t('welcome.samplesNote')}</p>

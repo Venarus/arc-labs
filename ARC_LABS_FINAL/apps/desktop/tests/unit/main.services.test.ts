@@ -341,7 +341,7 @@ describe('document handles and bundled samples', () => {
     const store = new SampleStore(path.join(projectRoot, 'assets', 'samples'));
     const samples = await store.list();
     // The samples of the application are the example projects of the product (examples/, copied by assets:sync).
-    expect(samples.map((sample) => sample.id)).toEqual(['led-buton', 'gerilim-bolucu', 'rc-sarj', 'arduino-blink']);
+    expect(samples.map((sample) => sample.id)).toEqual(['led-buton', 'gerilim-bolucu', 'rc-sarj', 'arduino-blink', 'park-sensoru', 'akilli-istasyon']);
     for (const sample of samples) {
       const loaded = await store.open(sample.id);
       expect(loaded.report.integrityIssues, sample.id).toEqual([]);
