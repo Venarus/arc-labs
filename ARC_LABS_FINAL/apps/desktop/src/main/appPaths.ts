@@ -14,6 +14,8 @@ export interface AppPaths {
   settingsFile: string;
   recentFile: string;
   assistantFile: string;
+  /** Programs on their way to a real board. */
+  boardBuilds: string;
   windowStateFile: string;
   samplesDir: string;
   /** The educational circuit library (`npm run circuits`, copied by `npm run assets:sync`). */
@@ -62,6 +64,7 @@ export function resolveAppPaths(): AppPaths {
     settingsFile: path.join(userData, 'settings.json'),
     recentFile: path.join(userData, 'recent-projects.json'),
     assistantFile: path.join(userData, 'assistant.json'),
+    boardBuilds: path.join(userData, 'board-builds'),
     windowStateFile: path.join(userData, 'window-state.json'),
     samplesDir: app.isPackaged ? path.join(resources, 'samples') : path.join(projectRoot, 'assets', 'samples'),
     circuitsDir: app.isPackaged ? path.join(resources, 'circuits') : path.join(projectRoot, 'assets', 'circuits'),

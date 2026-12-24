@@ -91,13 +91,13 @@ export interface HardeningOptions {
   onBlocked?(kind: 'request' | 'navigation' | 'window' | 'permission', detail: string): void;
 }
 
-/** Session-wide rules: deny all permissions, block every non-application request, attach the CSP in development. */
+/** Session-wide rules: deny all permissions but the serial ports the user chooses, block every non-application request, attach the CSP in development. */
 export function hardenSession(session: Session, options: HardeningOptions): void {
   session.setPermissionRequestHandler((_contents, permission, callback) => {
     options.onBlocked?.('permission', permission);
     callback(false);
   });
-  session.setPermissionCheckHandler(() => false);
+  session.setPermissionCheckHandler((_contents, permission, origin) => permission === 'serial' && isAllowedAppUrl(origin, options.devServerOrigin));
   session.setSpellCheckerEnabled(false);
 
   session.webRequest.onBeforeRequest((details, callback) => {

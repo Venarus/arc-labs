@@ -2,6 +2,7 @@
  * Arc Labs — Electron main process entry point.
  */
 import { app, Menu, protocol, safeStorage, session, type BrowserWindow } from 'electron';
+import { spawn } from 'node:child_process';
 import { existsSync, mkdirSync } from 'node:fs';
 import path from 'node:path';
 import { createI18n } from '@notreda/core/src/locales/index';
@@ -11,6 +12,7 @@ import { registerIpcHandlers, requestOpenFile, type IpcDependencies, type MainSt
 import { adoptLegacyProfile, type LegacyProfileResult } from './legacyProfile';
 import { handleAppProtocol, registerAppScheme } from './protocol';
 import { APP_ENTRY_URL, buildContentSecurityPolicy, hardenSession, hardenWebContents, parseDevServerUrl, type HardeningOptions } from './security';
+import { ArduinoTools } from './services/arduinoTools';
 import { AssistantService } from './services/assistant';
 import { BOARD_SCHEME, BoardWeb } from './services/boardWeb';
 import { DocumentHandles } from './services/documentHandles';
@@ -20,6 +22,7 @@ import { RecentProjectsStore } from './services/recentProjects';
 import { RecoveryStore } from './services/recoveryStore';
 import { CircuitLibraryStore } from './services/circuitLibraryStore';
 import { SampleStore } from './services/sampleStore';
+import { SerialPorts } from './services/serialPorts';
 import { SettingsStore } from './services/settingsStore';
 import { SimulationHistoryStore } from './services/simulationHistoryStore';
 import { createMainWindow } from './window';
@@ -118,10 +121,23 @@ const boardWeb = new BoardWeb((request) => {
   return true;
 });
 
+// Test builds only: a script in place of the tools of Arduino, which are not on every computer.
+const actedTools = __NOTREDA_E2E__ ? process.env.NOTREDA_E2E_ARDUINO_CLI : undefined;
+const arduino = actedTools
+  ? new ArduinoTools(
+      paths.boardBuilds,
+      () => actedTools,
+      ((script: string, args: string[], options: object) => spawn(process.execPath, [script, ...args], { ...options, env: { ...process.env, ELECTRON_RUN_AS_NODE: '1' } })) as typeof spawn,
+    )
+  : new ArduinoTools(paths.boardBuilds);
+const serialPorts = new SerialPorts((ports) => mainWindow?.webContents.send(IPC_EVENTS.serialPorts, ports));
+
 const dependencies: IpcDependencies = {
   getWindow: () => mainWindow,
   boardWeb,
   assistant: new AssistantService(paths.assistantFile, safeStorage),
+  arduino,
+  serialPorts,
   paths,
   logger,
   settings: settingsStore,
@@ -248,6 +264,7 @@ if (!app.requestSingleInstanceLock()) {
     });
     protocol.handle(BOARD_SCHEME, (request) => boardWeb.handle(request));
     hardenSession(session.defaultSession, hardening);
+    serialPorts.attach(session.defaultSession);
     registerIpcHandlers(dependencies);
     openMainWindow();
     const file = findProjectArgument(process.argv, process.cwd());

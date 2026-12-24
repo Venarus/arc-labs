@@ -4,7 +4,7 @@
  * Node.js globals and no channel names reach the page.
  */
 import { contextBridge, ipcRenderer, type IpcRendererEvent } from 'electron';
-import { IPC_CHANNELS, IPC_EVENTS, type BoardWebRequest, type NotredaBridge, type Unsubscribe } from '@notreda/core/src/shared/ipc';
+import { IPC_CHANNELS, IPC_EVENTS, type BoardWebRequest, type NotredaBridge, type SerialChoice, type Unsubscribe } from '@notreda/core/src/shared/ipc';
 
 const invoke = <T>(channel: string, payload?: unknown): Promise<T> => ipcRenderer.invoke(channel, payload) as Promise<T>;
 
@@ -43,6 +43,15 @@ const bridge: NotredaBridge = {
     importFile: (extensions) => invoke(IPC_CHANNELS.projectImport, extensions),
     readForCompare: () => invoke(IPC_CHANNELS.projectCompareRead),
     exportFile: (request) => invoke(IPC_CHANNELS.projectExport, request),
+  },
+  board: {
+    tools: () => invoke(IPC_CHANNELS.boardTools),
+    build: (request) => invoke(IPC_CHANNELS.boardBuild, request),
+    install: (kind, name) => invoke(IPC_CHANNELS.boardInstall, { kind, name }),
+    stop: () => ipcRenderer.send(IPC_CHANNELS.boardStop),
+    onOutput: (listener) => subscribe<string>(IPC_EVENTS.boardOutput, listener),
+    onPorts: (listener) => subscribe<SerialChoice[]>(IPC_EVENTS.serialPorts, listener),
+    choosePort: (id) => ipcRenderer.send(IPC_CHANNELS.boardChoosePort, id),
   },
   assistant: {
     state: () => invoke(IPC_CHANNELS.assistantState),

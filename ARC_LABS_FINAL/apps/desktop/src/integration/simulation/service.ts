@@ -296,7 +296,7 @@ export class SimulationService {
     const overtaken = (): boolean => this.active !== run || run.generation !== generation;
     try {
       const document = this.context.project.getDocument();
-      const settings = readSimulationSettings(document);
+      const settings = this.settingsOf(document);
       // The analysis chosen in the project decides: the host asks for an operating point when the
       // user chose a DC sweep (see planRun).
       const sound = hostRequest.circuit;
@@ -584,7 +584,7 @@ export class SimulationService {
    */
   private followProject(run: ActiveRun, document: Project): void {
     if (!run.plan || !run.handle) return;
-    const settingsKey = runSettingsKey(readSimulationSettings(document));
+    const settingsKey = runSettingsKey(this.settingsOf(document));
     if (topologySignature(document) !== run.topology || settingsKey !== run.settingsKey) {
       this.restart(run, document);
       return;
@@ -598,10 +598,19 @@ export class SimulationService {
     for (const entry of update.updates) run.handle.setComponentState(entry.componentId, entry.state);
     // Keep the translation in step with the document: the next state is reported for these values.
     const request = this.requestFor(document, run.plan.request);
-    run.plan = planRun(request, readSimulationSettings(document));
+    run.plan = planRun(request, this.settingsOf(document));
     run.parameters = parameterSignature(document);
     run.signature = circuitSignature(document);
     this.store.setState({ plan: run.plan });
+  }
+
+  /** The settings of a project, with the programs a companion brings along. */
+  private settingsOf(document: Project | null): SimulationSettings {
+    const settings = readSimulationSettings(document);
+    const programs = this.companion?.programs;
+    if (!programs) return settings;
+    const without = Object.fromEntries(Object.entries(settings.firmware).filter(([id]) => programs[id] === undefined));
+    return { ...settings, firmware: without, sketches: { ...settings.sketches, ...Object.fromEntries(Object.entries(programs).map(([id, source]) => [id, { name: 'program.ino', source }])) } };
   }
 
   private requestFor(document: Project, previous: SimulationRequest): SimulationRequest {
@@ -652,7 +661,8 @@ export class SimulationService {
 
   private feed(run: ActiveRun, inputs: readonly LiveInput[]): void {
     if (!run.plan || !run.handle) return;
-    for (const { componentId, parameters } of inputs) {
+    for (const { componentId, parameters, serial } of inputs) {
+      if (serial && run.plan.circuit.components.has(componentId)) run.handle.setComponentState(componentId, { serialInput: serial });
       const state = liveInput(run.plan.circuit, componentId, parameters);
       if (state && Object.keys(state).length > 0) run.handle.setComponentState(componentId, state);
     }

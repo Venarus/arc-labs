@@ -20,6 +20,11 @@ export const IPC_CHANNELS = {
   appQuit: 'notreda:app:quit',
   appSearchShop: 'notreda:app:search-shop',
   boardWebAnswer: 'notreda:board-web:answer',
+  boardTools: 'notreda:board:tools',
+  boardBuild: 'notreda:board:build',
+  boardInstall: 'notreda:board:install',
+  boardStop: 'notreda:board:stop',
+  boardChoosePort: 'notreda:board:choose-port',
   assistantState: 'notreda:assistant:state',
   assistantSave: 'notreda:assistant:save',
   assistantModels: 'notreda:assistant:models',
@@ -110,8 +115,52 @@ export interface BoardWebAnswer {
   location?: string;
 }
 
+/** The tools of Arduino on this computer (part of the Arduino IDE). */
+export interface BoardTools {
+  found: boolean;
+  version: string;
+  /** Board packages that are installed: `arduino:avr`. */
+  cores: string[];
+}
+
+export interface BoardBuild {
+  /** Name of the board for the tools; one the application knows. */
+  board: string;
+  source: string;
+  headers: Readonly<Record<string, string>>;
+  /** Lines in front of the program of the user. */
+  offset: number;
+  /** null compiles without uploading. */
+  port: string | null;
+}
+
+export interface BoardBuildResult {
+  ok: boolean;
+  stopped: boolean;
+  output: string;
+  errors: { line: number; message: string }[];
+  bytes?: number;
+  /** Part of the program memory that is used. */
+  share?: number;
+  missingHeader?: string;
+  missingCore?: string;
+  /** The port is taken by another program, or the board does not answer. */
+  trouble?: 'port' | 'silent';
+}
+
+export interface SerialChoice {
+  id: string;
+  /** COM3, /dev/ttyACM0 */
+  name: string;
+  label?: string;
+  vendor?: string;
+  product?: string;
+}
+
 /** Events pushed from the main process to the renderer. */
 export const IPC_EVENTS = {
+  boardOutput: 'notreda:event:board-output',
+  serialPorts: 'notreda:event:serial-ports',
   closeRequested: 'notreda:event:close-requested',
   openFileRequested: 'notreda:event:open-file-requested',
   fullScreenChanged: 'notreda:event:fullscreen-changed',
@@ -291,6 +340,18 @@ export interface NotredaBridge {
     /** Lets the user choose a project file to compare with the open project; returns its text (null: cancelled). */
     readForCompare(): Promise<Result<ImportedFile | null>>;
     exportFile(request: ExportRequest): Promise<Result<ExportedFile | null>>;
+  };
+  /** Real boards at the USB of this computer. */
+  board: {
+    tools(): Promise<Result<BoardTools>>;
+    build(request: BoardBuild): Promise<Result<BoardBuildResult>>;
+    /** Lets arduino-cli fetch something a build missed. */
+    install(kind: 'library' | 'core', name: string): Promise<Result<{ ok: boolean; output: string }>>;
+    stop(): void;
+    onOutput(listener: (text: string) => void): Unsubscribe;
+    /** The page asked for a serial port: the list to choose from. */
+    onPorts(listener: (ports: SerialChoice[]) => void): Unsubscribe;
+    choosePort(id: string | null): void;
   };
   /** Questions to a language model the user has chosen; off until the user switches it on. */
   assistant: {

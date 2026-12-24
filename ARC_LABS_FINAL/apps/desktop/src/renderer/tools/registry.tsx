@@ -2,7 +2,7 @@
  * The tools of the application: everything that is neither drawing nor running a circuit. The tools button of
  * the toolbar, the menu "Tools" and the command palette all list this table, so a new tool is one entry here.
  */
-import { BatteryMedium, Blocks, BookOpenCheck, Bot, Box, Camera, CircuitBoard, Clapperboard, ClipboardList, Dices, GraduationCap, Lamp, MessageCircleQuestionMark, Puzzle, SearchX, ShoppingCart, Sparkles, Stethoscope, Wifi } from 'lucide-react';
+import { BatteryMedium, Blocks, BookOpenCheck, Bot, Box, Camera, CircuitBoard, Clapperboard, ClipboardList, Copy, Dices, GraduationCap, Lamp, MessageCircleQuestionMark, Puzzle, SearchX, ShoppingCart, Sparkles, Stethoscope, Upload, Wifi } from 'lucide-react';
 import type { ComponentType, ReactNode } from 'react';
 import { useStore } from '../app/hooks';
 import { projectController } from '../app/projectController';
@@ -12,6 +12,8 @@ import { AdvisorCard } from './Advisor';
 import { DescribeCard } from './assistant/DescribeCard';
 import { ExplainCard } from './assistant/ExplainCard';
 import { PhotoCard } from './assistant/PhotoCard';
+import { TwinCard } from './board/TwinCard';
+import { UploadCard } from './board/UploadCard';
 import { BlocksCard } from './code/BlocksCard';
 import { NetworkCard } from './code/NetworkCard';
 import { HomeworkCard } from './learn/HomeworkCard';
@@ -179,6 +181,24 @@ export const TOOLS: readonly ToolEntry[] = [
     text: ['İki motorlu aracınızı çizgide ya da labirentte sürün', 'Drive your two-motor car along a line or through a maze'],
     keywords: ['robot', 'çizgi izleyen', 'labirent', 'araba', 'motor', 'line follower', 'maze', 'car'],
     card: RobotCard,
+  },
+  {
+    id: 'upload',
+    group: 'make',
+    icon: <Upload {...ICON} />,
+    title: ['Karta yükle', 'Upload to a board'],
+    text: ['Yazdığınız programı USB ile takılı gerçek karta aktarın', 'Put your program into a real board at the USB port'],
+    keywords: ['usb', 'gerçek', 'arduino', 'esp32', 'pico', 'yükle', 'aktar', 'seri', 'upload', 'flash', 'serial'],
+    card: UploadCard,
+  },
+  {
+    id: 'twin',
+    group: 'make',
+    icon: <Copy {...ICON} />,
+    title: ['Dijital ikiz', 'Digital twin'],
+    text: ['3D model, masadaki gerçek kartı canlı izlesin', 'The 3D model follows the real board on your desk'],
+    keywords: ['usb', 'gerçek', 'canlı', 'ikiz', 'izle', 'twin', 'mirror', 'live'],
+    card: TwinCard,
   },
   {
     id: 'guide',

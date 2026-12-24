@@ -9,9 +9,13 @@ import type { ComponentVisualState } from '@notreda/simulation';
 export interface LiveInput {
   componentId: string;
   parameters: Readonly<Record<string, ParameterValue>>;
+  /** Text for the serial line of a board, one character per byte. */
+  serial?: string;
 }
 
 export interface Companion {
+  /** Programs that boards run in place of their own while it is there. The project keeps what it has. */
+  programs?: Readonly<Record<string, string>>;
   /** How often it wants to hear of the run (ms of the clock on the wall). */
   intervalMs: number;
   /** The run begins at time 0. */

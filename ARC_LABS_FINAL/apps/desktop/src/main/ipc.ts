@@ -40,6 +40,7 @@ import { isTrustedSender } from './security';
 import { writeFileAtomic } from './services/atomicFile';
 import { DrawingPdfRenderer, validatePdfPages, type PdfPage } from './services/drawingPdf';
 import { isHandle, type DocumentHandles } from './services/documentHandles';
+import type { ArduinoTools } from './services/arduinoTools';
 import { AssistantError, type AssistantService } from './services/assistant';
 import type { BoardWeb } from './services/boardWeb';
 import type { FileLogger } from './services/logger';
@@ -50,6 +51,7 @@ import type { CircuitLibraryStore } from './services/circuitLibraryStore';
 import type { SampleStore } from './services/sampleStore';
 import { shopSearchUrl } from '@notreda/core/src/shared/shops';
 import { sanitizeFileName } from './services/safePath';
+import type { SerialPorts } from './services/serialPorts';
 import type { SettingsStore } from './services/settingsStore';
 import type { SimulationHistoryStore } from './services/simulationHistoryStore';
 import type { SimulationRunRecord } from '@notreda/core/src/core/simulation/history';
@@ -81,6 +83,8 @@ export interface IpcDependencies {
   i18n: AppI18n;
   boardWeb: BoardWeb;
   assistant: AssistantService;
+  arduino: ArduinoTools;
+  serialPorts: SerialPorts;
   state: MainState;
   devServerOrigin?: string;
   e2e: boolean;
@@ -239,6 +243,24 @@ export function registerIpcHandlers(deps: IpcDependencies): void {
   });
 
   listen(IPC_CHANNELS.boardWebAnswer, (payload) => deps.boardWeb.answer(payload));
+
+  /* ---------------------------- real boards ---------------------------- */
+
+  const tell = (text: string): void => deps.getWindow()?.webContents.send(IPC_EVENTS.boardOutput, text);
+  handle(IPC_CHANNELS.boardTools, () => deps.arduino.state());
+  handle(IPC_CHANNELS.boardBuild, (payload) => {
+    const { board, source, headers, offset, port } = asRecord(payload, 'build');
+    if (typeof board !== 'string' || typeof source !== 'string' || (port !== null && typeof port !== 'string')) throw invalid('Incomplete build');
+    const files = Object.entries(asRecord(headers, 'headers')).map(([name, text]) => [name, String(text)] as const);
+    return deps.arduino.build({ board, source, port, headers: Object.fromEntries(files), offset: typeof offset === 'number' ? offset : 0 }, tell);
+  });
+  handle(IPC_CHANNELS.boardInstall, (payload) => {
+    const { kind, name } = asRecord(payload, 'package');
+    if ((kind !== 'library' && kind !== 'core') || typeof name !== 'string') throw invalid('Unknown package');
+    return deps.arduino.install(kind, name, tell);
+  });
+  listen(IPC_CHANNELS.boardStop, () => deps.arduino.stop());
+  listen(IPC_CHANNELS.boardChoosePort, (payload) => deps.serialPorts.choose(payload));
 
   /* ---------------------------- assistant ---------------------------- */
 
