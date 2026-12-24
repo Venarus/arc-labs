@@ -20,6 +20,11 @@ export const IPC_CHANNELS = {
   appQuit: 'notreda:app:quit',
   appSearchShop: 'notreda:app:search-shop',
   boardWebAnswer: 'notreda:board-web:answer',
+  assistantState: 'notreda:assistant:state',
+  assistantSave: 'notreda:assistant:save',
+  assistantModels: 'notreda:assistant:models',
+  assistantAsk: 'notreda:assistant:ask',
+  assistantStop: 'notreda:assistant:stop',
   windowSetFullScreen: 'notreda:window:set-fullscreen',
   projectOpen: 'notreda:project:open',
   projectOpenRecent: 'notreda:project:open-recent',
@@ -52,7 +57,40 @@ export const IPC_CHANNELS = {
   licensesGet: 'notreda:licenses:get',
 } as const;
 
-/** Events pushed from the main process to the renderer. */
+/** Where questions to a language model go; `local` is a program on this computer (Ollama, LM Studio). */
+export type AssistantProvider = 'anthropic' | 'openai' | 'local' | 'other';
+
+export interface AssistantState {
+  /** Off unless the user switched it on: nothing leaves the computer before. */
+  enabled: boolean;
+  provider: AssistantProvider;
+  baseUrl: string;
+  model: string;
+  hasKey: boolean;
+  /** The operating system can encrypt the key; otherwise it is kept until the application ends. */
+  keepsKey: boolean;
+}
+
+export interface AssistantSettings {
+  enabled: boolean;
+  provider: AssistantProvider;
+  baseUrl: string;
+  model: string;
+  /** A new key; empty removes the stored one, undefined keeps it. */
+  key?: string;
+}
+
+/** Why a question to a language model has no answer. */
+export const ASSISTANT_PROBLEMS = ['off', 'incomplete', 'address', 'key', 'unreachable', 'refused', 'busy', 'stopped', 'empty'] as const;
+export type AssistantProblem = (typeof ASSISTANT_PROBLEMS)[number];
+
+export interface AssistantQuestion {
+  system: string;
+  text: string;
+  /** Base64 without a prefix. */
+  image?: { type: string; data: string };
+}
+
 /** A request of the web page of a simulated board. Text is one character per byte, as on the wire. */
 export interface BoardWebRequest {
   id: number;
@@ -72,6 +110,7 @@ export interface BoardWebAnswer {
   location?: string;
 }
 
+/** Events pushed from the main process to the renderer. */
 export const IPC_EVENTS = {
   closeRequested: 'notreda:event:close-requested',
   openFileRequested: 'notreda:event:open-file-requested',
@@ -252,6 +291,14 @@ export interface NotredaBridge {
     /** Lets the user choose a project file to compare with the open project; returns its text (null: cancelled). */
     readForCompare(): Promise<Result<ImportedFile | null>>;
     exportFile(request: ExportRequest): Promise<Result<ExportedFile | null>>;
+  };
+  /** Questions to a language model the user has chosen; off until the user switches it on. */
+  assistant: {
+    state(): Promise<Result<AssistantState>>;
+    save(settings: AssistantSettings): Promise<Result<AssistantState>>;
+    models(): Promise<Result<string[]>>;
+    ask(question: AssistantQuestion): Promise<Result<string>>;
+    stop(): void;
   };
   drawing: {
     /** Asks for a destination and writes the pages as one vector PDF. Resolves with null when the user cancels. */

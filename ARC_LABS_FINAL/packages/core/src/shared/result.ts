@@ -27,6 +27,8 @@ export const APP_ERROR_CODES = [
   'SETTINGS_INVALID',
   'COMMAND_INVALID',
   'MODULE_ERROR',
+  /** `details[0]` says why (see AssistantProblem in ipc.ts). */
+  'ASSISTANT_FAILED',
 ] as const;
 export type AppErrorCode = (typeof APP_ERROR_CODES)[number];
 

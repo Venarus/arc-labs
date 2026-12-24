@@ -104,7 +104,7 @@ export const blocksPlan = (language: 'tr' | 'en'): CircuitPlan => ({
     { reference: 'S1', definitionId: 'button-tactile-6mm' },
     { reference: 'RV1', definitionId: 'potentiometer-rotary-9mm' },
   ],
-  nets: { LED: ['A1.d9', 'R1.1'], ANOT: ['R1.2', 'D1.anode'], BUTON: ['A1.d2', 'S1.p1'], POT: ['A1.a0', 'RV1.p2'], '5V': ['A1.5v', 'RV1.p1'], GND: ['A1.gnd', 'D1.cathode', 'S1.p3', 'RV1.p3'] },
+  nets: { LED: ['A1.d9', 'R1.1'], ANOT: ['R1.2', 'D1.anode'], BUTON: ['A1.d2', 'S1.p1'], POT: ['A1.a0', 'RV1.p2'], '5V': ['A1.5v', 'RV1.p3'], GND: ['A1.gnd', 'D1.cathode', 'S1.p3', 'RV1.p1'] },
   rails: { plus: '5V', minus: 'GND' },
   analysis: 'interactive',
 });

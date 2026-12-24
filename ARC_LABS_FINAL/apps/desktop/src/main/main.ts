@@ -1,7 +1,7 @@
 /**
  * Arc Labs — Electron main process entry point.
  */
-import { app, Menu, protocol, session, type BrowserWindow } from 'electron';
+import { app, Menu, protocol, safeStorage, session, type BrowserWindow } from 'electron';
 import { existsSync, mkdirSync } from 'node:fs';
 import path from 'node:path';
 import { createI18n } from '@notreda/core/src/locales/index';
@@ -11,6 +11,7 @@ import { registerIpcHandlers, requestOpenFile, type IpcDependencies, type MainSt
 import { adoptLegacyProfile, type LegacyProfileResult } from './legacyProfile';
 import { handleAppProtocol, registerAppScheme } from './protocol';
 import { APP_ENTRY_URL, buildContentSecurityPolicy, hardenSession, hardenWebContents, parseDevServerUrl, type HardeningOptions } from './security';
+import { AssistantService } from './services/assistant';
 import { BOARD_SCHEME, BoardWeb } from './services/boardWeb';
 import { DocumentHandles } from './services/documentHandles';
 import { FileLogger } from './services/logger';
@@ -120,6 +121,7 @@ const boardWeb = new BoardWeb((request) => {
 const dependencies: IpcDependencies = {
   getWindow: () => mainWindow,
   boardWeb,
+  assistant: new AssistantService(paths.assistantFile, safeStorage),
   paths,
   logger,
   settings: settingsStore,

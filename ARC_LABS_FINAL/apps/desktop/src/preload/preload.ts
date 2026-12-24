@@ -44,6 +44,13 @@ const bridge: NotredaBridge = {
     readForCompare: () => invoke(IPC_CHANNELS.projectCompareRead),
     exportFile: (request) => invoke(IPC_CHANNELS.projectExport, request),
   },
+  assistant: {
+    state: () => invoke(IPC_CHANNELS.assistantState),
+    save: (settings) => invoke(IPC_CHANNELS.assistantSave, settings),
+    models: () => invoke(IPC_CHANNELS.assistantModels),
+    ask: (question) => invoke(IPC_CHANNELS.assistantAsk, question),
+    stop: () => ipcRenderer.send(IPC_CHANNELS.assistantStop),
+  },
   drawing: {
     exportPdf: (request) => invoke(IPC_CHANNELS.drawingExportPdf, request),
   },

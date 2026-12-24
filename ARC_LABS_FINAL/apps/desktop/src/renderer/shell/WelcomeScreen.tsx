@@ -6,6 +6,7 @@ import { projectController } from '../app/projectController';
 import { samplePicture } from '../app/samplePictures';
 import { bridge, loadCircuitLibrary, refreshRecents, refreshSamples } from '../app/services';
 import { appInfoStore, catalogStore } from '../app/stores';
+import { WishLine } from '../tools/assistant/WishLine';
 import { CategoryIcon, BrandMark, ICON } from '../ui/icons';
 
 /** Projects listed before the list is unfolded; the examples stay in sight below them. */
@@ -116,6 +117,7 @@ export function WelcomeScreen() {
       </section>
 
       <section className="nl-welcome__content">
+        <WishLine />
         <div className="nl-welcome__block">
           <header>
             <h2>{t('welcome.recentProjects')}</h2>

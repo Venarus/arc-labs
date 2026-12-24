@@ -2,13 +2,16 @@
  * The tools of the application: everything that is neither drawing nor running a circuit. The tools button of
  * the toolbar, the menu "Tools" and the command palette all list this table, so a new tool is one entry here.
  */
-import { BatteryMedium, Blocks, BookOpenCheck, Bot, Box, CircuitBoard, Clapperboard, ClipboardList, Dices, GraduationCap, Lamp, Puzzle, SearchX, ShoppingCart, Stethoscope, Wifi } from 'lucide-react';
+import { BatteryMedium, Blocks, BookOpenCheck, Bot, Box, Camera, CircuitBoard, Clapperboard, ClipboardList, Dices, GraduationCap, Lamp, MessageCircleQuestionMark, Puzzle, SearchX, ShoppingCart, Sparkles, Stethoscope, Wifi } from 'lucide-react';
 import type { ComponentType, ReactNode } from 'react';
 import { useStore } from '../app/hooks';
 import { projectController } from '../app/projectController';
 import { setWorkspace } from '../app/services';
 import { uiStore } from '../app/stores';
 import { AdvisorCard } from './Advisor';
+import { DescribeCard } from './assistant/DescribeCard';
+import { ExplainCard } from './assistant/ExplainCard';
+import { PhotoCard } from './assistant/PhotoCard';
 import { BlocksCard } from './code/BlocksCard';
 import { NetworkCard } from './code/NetworkCard';
 import { HomeworkCard } from './learn/HomeworkCard';
@@ -24,10 +27,11 @@ import { ToleranceCard } from './try/ToleranceCard';
 import { RobotCard } from './world/RobotCard';
 import { WorldCard } from './world/WorldCard';
 
-export const TOOL_GROUPS = ['learn', 'try', 'code', 'world', 'make'] as const;
+export const TOOL_GROUPS = ['ai', 'learn', 'try', 'code', 'world', 'make'] as const;
 export type ToolGroup = (typeof TOOL_GROUPS)[number];
 
 export const GROUP_TITLES: Readonly<Record<ToolGroup, readonly [turkish: string, english: string]>> = {
+  ai: ['Yardımcı', 'Assistant'],
   learn: ['Öğren', 'Learn'],
   try: ['Devreyi sına', 'Test the circuit'],
   code: ['Kod', 'Code'],
@@ -50,6 +54,33 @@ export interface ToolEntry {
 const ICON = { size: 20, strokeWidth: 1.5 } as const;
 
 export const TOOLS: readonly ToolEntry[] = [
+  {
+    id: 'describe',
+    group: 'ai',
+    icon: <Sparkles {...ICON} />,
+    title: ['Yazıdan devre', 'A circuit from a sentence'],
+    text: ['“Karanlıkta yanan lamba yap” yazın, devre ve kod kurulsun', 'Write “a lamp that comes on in the dark” and get circuit and code'],
+    keywords: ['yapay zeka', 'ai', 'yaz', 'anlat', 'otomatik', 'generate', 'describe', 'prompt'],
+    card: DescribeCard,
+  },
+  {
+    id: 'explain',
+    group: 'ai',
+    icon: <MessageCircleQuestionMark {...ICON} />,
+    title: ['Kod açıklayıcı', 'Code explainer'],
+    text: ['Programı satır satır, seçtiğiniz düzeyde anlatır', 'Explains the program line by line at the level you choose'],
+    keywords: ['yapay zeka', 'ai', 'kod', 'satır', 'anlat', 'açıkla', 'explain', 'code'],
+    card: ExplainCard,
+  },
+  {
+    id: 'photo',
+    group: 'ai',
+    icon: <Camera {...ICON} />,
+    title: ['Fotoğraftan devre', 'A circuit from a photo'],
+    text: ['Breadboard fotoğrafını tezgâha aktarmayı dener (dil modeli ister)', 'Tries to read a photo of a breadboard (needs a language model)'],
+    keywords: ['yapay zeka', 'ai', 'fotoğraf', 'resim', 'kamera', 'photo', 'image', 'camera'],
+    card: PhotoCard,
+  },
   {
     id: 'lessons',
     group: 'learn',

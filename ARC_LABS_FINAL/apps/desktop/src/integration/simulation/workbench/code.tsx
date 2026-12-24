@@ -22,6 +22,7 @@ import {
   FolderOpen,
   Lightbulb,
   LoaderCircle,
+  MessageCircleQuestionMark,
   Monitor,
   Package,
   Play,
@@ -45,6 +46,7 @@ import { actions } from '../../../renderer/app/actions';
 import { useSimpleView, useStore } from '../../../renderer/app/hooks';
 import { session, setWorkspace } from '../../../renderer/app/services';
 import { simulationStore, uiStore } from '../../../renderer/app/stores';
+import { assistantStore } from '../../../renderer/tools/assistant/assistantLive';
 import { Button, EmptyState, IconButton, Select } from '../../../renderer/ui/controls';
 import { ICON } from '../../../renderer/ui/icons';
 import { isMemoryText, MAX_FIRMWARE_CHARACTERS, MAX_SKETCH_CHARACTERS } from '../settings';
@@ -519,6 +521,14 @@ function BoardCode({ board, project, picker }: { board: BoardPart; project: Proj
     runLive(session.getDocument() ?? project);
   };
 
+  const explain = (): void => {
+    editor.current?.flush();
+    const lines = editor.current?.selected() ?? { from: 1, to: 1 };
+    assistantStore.setState({ lines: { board: board.id, ...lines } });
+    uiStore.setState({ benchCard: 'explain' });
+    setWorkspace('design3d');
+  };
+
   const include = (header: string): void => {
     if (!file) return;
     const source = editor.current?.flush() ?? file.source;
@@ -552,6 +562,11 @@ function BoardCode({ board, project, picker }: { board: BoardPart; project: Proj
         <Button icon={<Save {...ICON} />} disabled={!file} onClick={() => void save()} data-testid="sim-code-save">
           {s('codeSave')}
         </Button>
+        {file && !firmware && !showStart && (
+          <Button icon={<MessageCircleQuestionMark {...ICON} />} tip={s('codeExplainTip')} onClick={explain} data-testid="sim-code-explain">
+            {s('codeExplain')}
+          </Button>
+        )}
         <span className="nl-code-toolbar__space" />
         {file && !firmware && !showStart && (
           <span className="nl-code-state" data-testid="sim-code-check" data-state={!current ? 'checking' : problems.length > 0 ? 'error' : 'ok'}>

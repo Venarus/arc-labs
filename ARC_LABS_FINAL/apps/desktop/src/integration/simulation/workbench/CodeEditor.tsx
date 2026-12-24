@@ -30,6 +30,8 @@ export interface CodeEditorHandle {
   /** Scrolls to a line without taking the caret there. */
   reveal(line: number): void;
   focus(): void;
+  /** First and last line of the selection; the line of the caret when nothing is selected. */
+  selected(): { from: number; to: number };
   /** Hands over text that is still waiting to be reported; returns the text shown. */
   flush(): string;
 }
@@ -153,6 +155,13 @@ export function CodeEditor({ value, onChange, onRun, marks = [], breakpoints = [
       },
       reveal: (line) => reveal(line - 1),
       focus: () => area.current?.focus({ preventScroll: true }),
+      selected: () => {
+        const { selectionStart: start, selectionEnd: end } = area.current ?? { selectionStart: 0, selectionEnd: 0 };
+        const from = caretOf(current.current, start).line + 1;
+        // A selection that ends at the very beginning of a line does not reach into it.
+        const last = caretOf(current.current, end);
+        return { from, to: Math.max(from, last.column === 0 && end > start ? last.line : last.line + 1) };
+      },
       flush,
     }),
     [flush, reveal],

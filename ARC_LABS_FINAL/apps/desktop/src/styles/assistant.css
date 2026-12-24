@@ -1,0 +1,395 @@
+/* Assistant: a circuit from a sentence or a photo, the code explainer, the language model ------------- */
+.nl-describe {
+  display: grid;
+  gap: 8px;
+}
+
+.nl-describe > label {
+  color: var(--nl-fg-0);
+  font-weight: 500;
+}
+
+.nl-describe textarea {
+  height: auto;
+  min-height: 58px;
+  padding: 8px 10px;
+  line-height: 1.45;
+  resize: vertical;
+}
+
+.nl-describe__busy {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  margin: 12px 0 0;
+  color: var(--nl-fg-2);
+}
+
+.nl-describe__busy > svg {
+  animation: nl-turn 1.1s linear infinite;
+}
+
+.nl-describe__examples {
+  display: grid;
+  gap: 6px;
+  margin-top: 18px;
+}
+
+.nl-describe__examples h4 {
+  margin: 0 0 2px;
+  color: var(--nl-fg-3);
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.nl-describe__examples button {
+  padding: 9px 11px;
+  border: 1px solid var(--nl-line-2);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--nl-fg-1);
+  text-align: left;
+  cursor: pointer;
+}
+
+.nl-describe__examples button:hover {
+  border-color: var(--nl-accent);
+  color: var(--nl-fg-0);
+}
+
+.nl-describe + .nl-task__hint,
+.nl-describe__busy + .nl-task__hint {
+  margin-top: 12px;
+}
+
+.nl-task__hint > ul {
+  margin: 6px 0 0;
+  padding-left: 17px;
+  color: var(--nl-fg-2);
+  font-size: 12px;
+}
+
+.nl-proposal {
+  display: grid;
+  gap: 10px;
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid var(--nl-line-1);
+}
+
+.nl-proposal__summary {
+  margin: 0;
+  color: var(--nl-fg-0);
+  font-size: 15px;
+  line-height: 1.4;
+}
+
+.nl-proposal__notes {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nl-proposal__notes > li {
+  display: flex;
+  gap: 8px;
+  color: var(--nl-fg-2);
+  font-size: 12.5px;
+}
+
+.nl-proposal__notes svg {
+  flex: none;
+  margin-top: 2px;
+  color: var(--nl-warn);
+}
+
+.nl-proposal__built {
+  display: inline-flex;
+  gap: 7px;
+  align-items: center;
+  margin-right: 6px;
+  color: var(--nl-fg-0);
+}
+
+.nl-proposal__built svg {
+  color: var(--nl-ok);
+}
+
+.nl-proposal summary,
+.nl-model > summary {
+  color: var(--nl-fg-2);
+  cursor: pointer;
+}
+
+.nl-proposal__parts {
+  display: grid;
+  gap: 3px;
+  margin: 7px 0 0;
+  padding: 0;
+  color: var(--nl-fg-1);
+  list-style: none;
+}
+
+.nl-proposal__parts b {
+  display: inline-block;
+  min-width: 24px;
+  color: var(--nl-fg-3);
+  font-weight: 500;
+}
+
+.nl-proposal__code {
+  max-height: 260px;
+  margin: 7px 0 0;
+  padding: 9px 11px;
+  overflow: auto;
+  border-radius: 8px;
+  background: var(--nl-bg-0);
+  font-size: 12px;
+  line-height: 1.55;
+}
+
+.nl-model {
+  margin-top: 20px;
+  padding-top: 11px;
+  border-top: 1px solid var(--nl-line-1);
+}
+
+.nl-model > summary {
+  display: flex;
+  gap: 7px;
+  align-items: center;
+  list-style: none;
+}
+
+.nl-model > summary small {
+  margin-left: auto;
+  overflow: hidden;
+  color: var(--nl-fg-3);
+  font-size: 12px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.nl-model__form,
+.nl-model__form form {
+  display: grid;
+  gap: 10px;
+}
+
+.nl-model__form {
+  margin-top: 10px;
+}
+
+.nl-model__form label:not(.nl-switchrow label) {
+  display: grid;
+  gap: 4px;
+  color: var(--nl-fg-3);
+  font-size: 12px;
+}
+
+.nl-model__form .nl-input {
+  width: 100%;
+}
+
+.nl-model__form [data-tone='error'] {
+  color: var(--nl-err);
+}
+
+.nl-photo {
+  display: grid;
+  gap: 12px;
+}
+
+.nl-photo__drop {
+  display: grid;
+  gap: 7px;
+  justify-items: center;
+  padding: 30px 18px;
+  border: 1px dashed var(--nl-line-3);
+  border-radius: 10px;
+  color: var(--nl-fg-3);
+  text-align: center;
+  cursor: pointer;
+}
+
+.nl-photo__drop:hover,
+.nl-photo__drop:focus-within,
+.nl-photo__drop[data-over='true'] {
+  border-color: var(--nl-accent);
+}
+
+.nl-photo__drop strong {
+  color: var(--nl-fg-0);
+  font-weight: 500;
+}
+
+.nl-photo__drop input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+.nl-photo figure {
+  position: relative;
+  margin: 0;
+}
+
+.nl-photo figure img {
+  display: block;
+  width: 100%;
+  max-height: 300px;
+  border-radius: 8px;
+  background: var(--nl-bg-0);
+  object-fit: contain;
+}
+
+.nl-photo figure button {
+  position: absolute;
+  top: 7px;
+  right: 7px;
+  background: rgba(10, 10, 12, 0.7);
+}
+
+.nl-photo .nl-model {
+  margin-top: 4px;
+}
+
+.nl-explain {
+  display: grid;
+  gap: 10px;
+}
+
+.nl-explain > p {
+  margin: 0;
+}
+
+.nl-explain__pick {
+  display: flex;
+  justify-content: space-between;
+  color: var(--nl-fg-3);
+}
+
+.nl-explain__lines {
+  margin: 0 -13px;
+  padding: 0;
+  border-top: 1px solid var(--nl-line-1);
+  border-bottom: 1px solid var(--nl-line-1);
+  background: var(--nl-bg-0);
+  list-style: none;
+}
+
+.nl-explain__lines > li {
+  padding: 1px 0;
+}
+
+.nl-explain__lines > li > button {
+  display: flex;
+  gap: 10px;
+  width: 100%;
+  padding: 2px 13px 1px 8px;
+  border: 0;
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+}
+
+.nl-explain__lines > li > button:hover {
+  background: var(--nl-bg-2);
+}
+
+.nl-explain__lines i {
+  flex: none;
+  width: 22px;
+  color: var(--nl-fg-3);
+  font: 11.5px/18px var(--nl-font-mono);
+  text-align: right;
+}
+
+.nl-explain__lines .nl-code {
+  display: block;
+  flex: 1;
+  min-width: 0;
+  background: none;
+}
+
+.nl-explain__lines code {
+  overflow-wrap: anywhere;
+  font: 12px/18px var(--nl-font-mono);
+  white-space: pre-wrap;
+}
+
+.nl-explain__lines > li[data-chosen='true'] {
+  background: var(--nl-accent-soft);
+}
+
+.nl-explain__lines > li > p {
+  margin: 0;
+  padding: 0 13px 6px 40px;
+  color: var(--nl-fg-2);
+  font-size: 12.5px;
+  line-height: 1.4;
+}
+
+.nl-explain__lines > li[data-chosen='true'] > p {
+  color: var(--nl-fg-0);
+}
+
+.nl-explain__answer p {
+  margin: 5px 0 0;
+  white-space: pre-wrap;
+}
+
+/* The line on the start page ----------------------------------------------------- */
+.nl-wish {
+  display: grid;
+  gap: 9px;
+  margin-bottom: 30px;
+}
+
+.nl-wish > label {
+  color: var(--nl-fg-0);
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.nl-wish > div {
+  display: flex;
+  gap: 11px;
+  align-items: center;
+  padding: 7px 7px 7px 14px;
+  border: 1px solid var(--nl-line-3);
+  border-radius: 10px;
+  background: var(--nl-bg-1);
+}
+
+.nl-wish > div:focus-within {
+  border-color: var(--nl-accent);
+}
+
+.nl-wish > div > svg {
+  flex: none;
+  color: var(--nl-accent);
+}
+
+.nl-wish input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--nl-fg-0);
+  font: inherit;
+  font-size: 14px;
+}
+
+.nl-wish input::placeholder {
+  color: var(--nl-fg-3);
+}
+
+.nl-wish > p {
+  margin: 0;
+  color: var(--nl-fg-2);
+}

@@ -84,6 +84,34 @@ class Bench {
     this.session.dispatch({ type: 'connectivity/connect', from: this.pin(from), to: this.pin(to), kind, ...(color ? { color } : {}) });
   }
 
+  /**
+   * Pins that stand out of the breadboard on a part that is plugged into it (the four of an LCD interface board at
+   * its end) are not reached by the layout: they get a wire to a free hole of their net.
+   */
+  mend(holes: ReadonlySet<string>): void {
+    const board = this.idOf('BB1');
+    const netOf = (pin: PinReference) => this.project.nets.find((net) => net.pins.some((entry) => entry.componentId === pin.componentId && entry.pinId === pin.pinId));
+    for (const pins of Object.values(this.plan.nets)) {
+      for (const spec of pins) {
+        const own = netOf(this.pin(spec));
+        const others = pins.filter((other) => other !== spec).map((other) => ({ spec: other, net: netOf(this.pin(other)) }));
+        const target = others.find((other) => other.net && other.net !== own);
+        if (!target || (own && others.some((other) => other.net === own))) continue;
+        const taken = new Set(this.project.nets.flatMap((net) => net.pins.filter((pin) => pin.componentId === board).map((pin) => pin.pinId)));
+        const beside = (target.net?.pins ?? [])
+          .filter((pin) => pin.componentId === board)
+          .flatMap(({ pinId }) => {
+            const strip = /^([a-j])(\d+)$/.exec(pinId);
+            if (strip) return [...((strip[1] as string) < 'f' ? 'abcde' : 'fghij')].map((row) => `${row}${strip[2]}`);
+            const rail = /^(\D+)(\d+)$/.exec(pinId);
+            return rail ? Array.from({ length: 63 }, (_, index) => `${rail[1]}${index + 1}`) : [];
+          })
+          .find((hole) => holes.has(hole) && !taken.has(hole));
+        this.connect(spec, beside ? `BB1.${beside}` : target.spec, 'jumper');
+      }
+    }
+  }
+
   finish(): Project {
     const { plan, session } = this;
     for (const [name, pins] of Object.entries(plan.nets)) {
@@ -142,6 +170,7 @@ function onBreadboard(plan: CircuitPlan, context: AssembleContext, footprints: R
   }
   for (const seat of layout.seats) for (const contact of seat.contacts) bench.connect(`${seat.reference}.${contact.pinId}`, `BB1.${contact.hole}`, 'contact');
   for (const jumper of layout.jumpers) bench.connect(`${jumper.from.reference}.${jumper.from.pinId}`, `${jumper.to.reference}.${jumper.to.pinId}`, 'jumper', jumper.color);
+  bench.mend(new Set(boardDefinition.pins.map((pin) => pin.id)));
   return bench.finish();
 }
 

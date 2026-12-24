@@ -1095,6 +1095,7 @@ export const tr = {
     SETTINGS_INVALID: 'Ayarlar kaydedilemedi.',
     COMMAND_INVALID: 'İşlem geçerli olmadığı için uygulanmadı.',
     MODULE_ERROR: 'Modül bir hata bildirdi.',
+    ASSISTANT_FAILED: 'Dil modeli yanıt vermedi.',
   },
   validation: {
     schemaIssue: 'Şema ihlali — {detail}',

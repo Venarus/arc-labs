@@ -22,6 +22,7 @@ import {
   LOG_LEVELS,
   type AppInfo,
   type AppMetrics,
+  type AssistantProvider,
   type ExportedDrawing,
   type ExportedFile,
   type ImportedFile,
@@ -39,6 +40,7 @@ import { isTrustedSender } from './security';
 import { writeFileAtomic } from './services/atomicFile';
 import { DrawingPdfRenderer, validatePdfPages, type PdfPage } from './services/drawingPdf';
 import { isHandle, type DocumentHandles } from './services/documentHandles';
+import { AssistantError, type AssistantService } from './services/assistant';
 import type { BoardWeb } from './services/boardWeb';
 import type { FileLogger } from './services/logger';
 import { ProjectFileService, readTextFileLimited } from './services/projectFileService';
@@ -78,6 +80,7 @@ export interface IpcDependencies {
   handles: DocumentHandles;
   i18n: AppI18n;
   boardWeb: BoardWeb;
+  assistant: AssistantService;
   state: MainState;
   devServerOrigin?: string;
   e2e: boolean;
@@ -236,6 +239,31 @@ export function registerIpcHandlers(deps: IpcDependencies): void {
   });
 
   listen(IPC_CHANNELS.boardWebAnswer, (payload) => deps.boardWeb.answer(payload));
+
+  /* ---------------------------- assistant ---------------------------- */
+
+  const withReason = async <T>(work: Promise<T> | T): Promise<T> => {
+    try {
+      return await work;
+    } catch (error) {
+      if (error instanceof AssistantError) throw new AppError('ASSISTANT_FAILED', error.message, [error.code]);
+      throw error;
+    }
+  };
+  handle(IPC_CHANNELS.assistantState, () => deps.assistant.state());
+  handle(IPC_CHANNELS.assistantSave, (payload) => {
+    const { enabled, provider, baseUrl, model, key } = asRecord(payload, 'settings');
+    if (typeof baseUrl !== 'string' || typeof model !== 'string' || (key !== undefined && typeof key !== 'string')) throw invalid('Incomplete settings');
+    return withReason(deps.assistant.save({ enabled: enabled === true, provider: provider as AssistantProvider, baseUrl, model, ...(key === undefined ? {} : { key }) }));
+  });
+  handle(IPC_CHANNELS.assistantModels, () => withReason(deps.assistant.models()));
+  handle(IPC_CHANNELS.assistantAsk, (payload) => {
+    const { system, text, image } = asRecord(payload, 'question');
+    if (typeof system !== 'string' || typeof text !== 'string') throw invalid('Incomplete question');
+    const picture = image === undefined ? null : asRecord(image, 'image');
+    return withReason(deps.assistant.ask({ system, text, ...(picture ? { image: { type: String(picture.type), data: String(picture.data) } } : {}) }));
+  });
+  listen(IPC_CHANNELS.assistantStop, () => deps.assistant.stop());
 
   handle<boolean>(IPC_CHANNELS.appSearchShop, async (payload) => {
     const request = (payload ?? {}) as { shop?: unknown; query?: unknown };

@@ -1096,6 +1096,7 @@ export const en: MessageShape<Messages> = {
     SETTINGS_INVALID: 'The settings could not be saved.',
     COMMAND_INVALID: 'The operation was not applied because it is not valid.',
     MODULE_ERROR: 'A module reported an error.',
+    ASSISTANT_FAILED: 'The language model gave no answer.',
   },
   validation: {
     schemaIssue: 'Schema violation — {detail}',
