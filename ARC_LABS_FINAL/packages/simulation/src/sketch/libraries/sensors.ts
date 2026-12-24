@@ -34,7 +34,7 @@ function* elapse(board: SketchBoard, us: number): Work<void> {
 /* ------------------------------------------------------------------ */
 
 /** Başlat işaretini verip 40 biti okur: 5 baytlık dizge, yanıt yoksa boş dizge. */
-function* dhtFrame(board: SketchBoard, number: number, startUs: number): Work<string> {
+export function* dhtFrame(board: SketchBoard, number: number, startUs: number): Work<string> {
   const { vm } = board;
   const pin = board.pin(number);
   yield until(vm.time);
@@ -200,7 +200,7 @@ public:
 /* 1-Wire                                                               */
 /* ------------------------------------------------------------------ */
 
-function* oneWireReset(board: SketchBoard, number: number): Work<number> {
+export function* oneWireReset(board: SketchBoard, number: number): Work<number> {
   const pin = board.pin(number);
   yield until(board.vm.time);
   if (!pin.connected) return 0;
@@ -217,7 +217,7 @@ function* oneWireReset(board: SketchBoard, number: number): Work<number> {
   return present;
 }
 
-function* oneWireWrite(board: SketchBoard, number: number, value: number, bits: number, power: boolean): Work<number> {
+export function* oneWireWrite(board: SketchBoard, number: number, value: number, bits: number, power: boolean): Work<number> {
   const pin = board.pin(number);
   yield until(board.vm.time);
   for (let bit = 0; bit < bits; bit++) {
@@ -231,7 +231,7 @@ function* oneWireWrite(board: SketchBoard, number: number, value: number, bits: 
   return 0;
 }
 
-function* oneWireRead(board: SketchBoard, number: number, bits: number): Work<number> {
+export function* oneWireRead(board: SketchBoard, number: number, bits: number): Work<number> {
   const pin = board.pin(number);
   let value = 0;
   yield until(board.vm.time);

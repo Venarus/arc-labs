@@ -9,9 +9,9 @@
  */
 import type { SketchBoardInfo } from '@notreda/simulation';
 
-export type ExampleGroup = 'start' | 'input' | 'sensor' | 'display' | 'motion' | 'sound' | 'network' | 'advanced';
+export type ExampleGroup = 'start' | 'input' | 'sensor' | 'display' | 'motion' | 'sound' | 'network' | 'python' | 'advanced';
 
-export const EXAMPLE_GROUPS: readonly ExampleGroup[] = ['start', 'input', 'sensor', 'display', 'motion', 'sound', 'network', 'advanced'];
+export const EXAMPLE_GROUPS: readonly ExampleGroup[] = ['start', 'input', 'sensor', 'display', 'motion', 'sound', 'network', 'python', 'advanced'];
 
 interface Localized {
   tr: string;
@@ -34,7 +34,7 @@ export interface SketchExample {
   group: ExampleGroup;
   name: Localized;
   /** Buses and ports the example uses; their pins are not given to anything else. */
-  uses?: readonly ('serial' | 'i2c' | 'spi' | 'led' | 'wifi')[];
+  uses?: readonly ('serial' | 'i2c' | 'spi' | 'led' | 'wifi' | 'python')[];
   build(kit: Kit): { wiring: string[]; code: string };
 }
 
@@ -61,6 +61,7 @@ function kitFor(info: SketchBoardInfo, example: SketchExample, locale: 'tr' | 'e
   }
   if (uses.includes('led') && !info.led) throw new NotEnoughPins();
   if (uses.includes('wifi') && !info.headers.includes('WiFi.h')) throw new NotEnoughPins();
+  if (uses.includes('python') && !info.python) throw new NotEnoughPins();
   const esp8266 = info.processor.startsWith('ESP8266');
   const take = (codes: readonly string[]): string => {
     const code = codes.find((candidate) => !used.has(candidate));
@@ -84,7 +85,8 @@ const SUPPLY = { tr: '5V (3,3 V ile çalışan kartlarda 3V3)', en: '5V (3V3 on 
 export function exampleSource(example: SketchExample, info: SketchBoardInfo, locale: 'tr' | 'en'): string | null {
   try {
     const { wiring, code } = example.build(kitFor(info, example, locale));
-    const head = [example.name[locale], ...wiring.map((line) => `  ${line}`)].map((line) => `// ${line}`);
+    const remark = example.group === 'python' ? '#' : '//';
+    const head = [example.name[locale], ...wiring.map((line) => `  ${line}`)].map((line) => `${remark} ${line}`);
     return `${head.join('\n')}\n\n${code.trim()}\n`;
   } catch (error) {
     if (error instanceof NotEnoughPins) return null;
@@ -1509,6 +1511,207 @@ void loop() {
   mqtt.loop();
   delay(10);
 }`,
+      };
+    },
+  },
+  /* MicroPython */
+  {
+    id: 'py-empty',
+    group: 'python',
+    name: { tr: 'Boş MicroPython kodu', en: 'Empty MicroPython code' },
+    uses: ['python'],
+    build: ({ t }) => ({
+      wiring: [],
+      code: `
+from machine import Pin
+import time
+
+# ${t('Buradakiler başlangıçta bir kez çalışır.', 'What stands here runs once at the start.')}
+print("${t('Basladi', 'Started')}")
+
+while True:
+    # ${t('Buradakiler sürekli tekrarlanır.', 'What stands here repeats forever.')}
+    time.sleep(1)`,
+    }),
+  },
+  {
+    id: 'py-blink',
+    group: 'python',
+    name: { tr: 'LED yak-söndür', en: 'Blink an LED' },
+    uses: ['python'],
+    build: ({ digital, t }) => {
+      const led = digital();
+      return {
+        wiring: [t(`${led} → 220 Ω direnç → LED anot (+), LED katot (−) → GND`, `${led} → 220 Ω resistor → LED anode (+), LED cathode (−) → GND`)],
+        code: `
+from machine import Pin
+import time
+
+led = Pin(${led}, Pin.OUT)
+
+while True:
+    led.on()
+    time.sleep(0.5)
+    led.off()
+    time.sleep(0.5)`,
+      };
+    },
+  },
+  {
+    id: 'py-button',
+    group: 'python',
+    name: { tr: 'Buton ve kesme', en: 'Button and interrupt' },
+    uses: ['python'],
+    build: ({ digital, t }) => {
+      const [button, led] = [digital(), digital()];
+      return {
+        wiring: [t(`Buton: bir ucu ${button}, öteki ucu GND`, `Button: one side to ${button}, the other to GND`), t(`${led} → 220 Ω direnç → LED → GND`, `${led} → 220 Ω resistor → LED → GND`)],
+        code: `
+from machine import Pin
+import time
+
+led = Pin(${led}, Pin.OUT)
+button = Pin(${button}, Pin.IN, Pin.PULL_UP)
+last = 0
+
+def pressed(pin):
+    global last
+    # ${t('Titreşen kontak 200 ms içinde bir kez sayılır.', 'A bouncing contact counts once within 200 ms.')}
+    if time.ticks_diff(time.ticks_ms(), last) > 200:
+        last = time.ticks_ms()
+        led.value(not led.value())
+        print("LED:", led.value())
+
+button.irq(trigger=Pin.IRQ_FALLING, handler=pressed)
+
+while True:
+    time.sleep(1)`,
+      };
+    },
+  },
+  {
+    id: 'py-knob',
+    group: 'python',
+    name: { tr: 'Potansiyometre ile parlaklık', en: 'Brightness from a potentiometer' },
+    uses: ['python'],
+    build: ({ analog, pwm, info, t }) => {
+      const esp8266 = info.processor === 'ESP8266';
+      const knob = analog();
+      const led = pwm();
+      const setUp = esp8266 ? 'knob = ADC(0)' : info.processor.startsWith('ESP32') ? `knob = ADC(Pin(${knob}))\nknob.atten(ADC.ATTN_11DB)  # ${t('0–3,3 V ölçer', 'measures 0–3.3 V')}` : `knob = ADC(Pin(${knob}))`;
+      return {
+        wiring: [t(`Potansiyometre: orta uç → ${knob}, dış uçlar → 3V3 ve GND`, `Potentiometer: middle → ${knob}, outer pins → 3V3 and GND`), t(`${led} → 220 Ω direnç → LED → GND`, `${led} → 220 Ω resistor → LED → GND`)],
+        code: `
+from machine import ADC, PWM, Pin
+import time
+
+${setUp}
+led = PWM(Pin(${led}))
+led.freq(1000)
+
+while True:
+    value = knob.read_u16()
+    led.duty_u16(value)
+    print(value)
+    time.sleep(0.1)`,
+      };
+    },
+  },
+  {
+    id: 'py-dht',
+    group: 'python',
+    name: { tr: 'DHT22 sıcaklık ve nem', en: 'DHT22 temperature and humidity' },
+    uses: ['python'],
+    build: ({ digital, t }) => {
+      const pin = digital();
+      return {
+        wiring: [t(`DHT22: VDD → 3V3, DATA → ${pin} (ve 10 kΩ ile 3V3), GND → GND`, `DHT22: VDD → 3V3, DATA → ${pin} (and 10 kΩ to 3V3), GND → GND`)],
+        code: `
+from machine import Pin
+import dht
+import time
+
+sensor = dht.DHT22(Pin(${pin}))
+
+while True:
+    time.sleep(2)
+    try:
+        sensor.measure()
+        print(f"{sensor.temperature():.1f} C  {sensor.humidity():.1f} %")
+    except OSError:
+        print("${t('DHT22 yanit vermedi', 'DHT22 did not answer')}")`,
+      };
+    },
+  },
+  {
+    id: 'py-oled',
+    group: 'python',
+    name: { tr: 'OLED ekrana yaz', en: 'Write on an OLED' },
+    uses: ['python', 'i2c'],
+    build: ({ info, t }) => {
+      const [sda, scl] = [info.i2c?.sda ?? '', info.i2c?.scl ?? ''];
+      const bus = info.processor === 'RP2040' ? `I2C(0, scl=Pin(${scl}), sda=Pin(${sda}))` : `SoftI2C(scl=Pin(${scl}), sda=Pin(${sda}))`;
+      return {
+        wiring: [t(`SSD1306 OLED: VCC → 3V3, GND → GND, SDA → ${sda}, SCL → ${scl}`, `SSD1306 OLED: VCC → 3V3, GND → GND, SDA → ${sda}, SCL → ${scl}`)],
+        code: `
+from machine import Pin, ${bus.slice(0, bus.indexOf('('))}
+import ssd1306
+import time
+
+i2c = ${bus}
+oled = ssd1306.SSD1306_I2C(128, 64, i2c)
+seconds = 0
+
+while True:
+    oled.fill(0)
+    oled.text("${t('Merhaba!', 'Hello!')}", 0, 0)
+    oled.text(str(seconds) + " s", 0, 16)
+    oled.rect(0, 40, 128, 12, 1)
+    oled.fill_rect(2, 42, seconds % 60 * 2, 8, 1)
+    oled.show()
+    seconds += 1
+    time.sleep(1)`,
+      };
+    },
+  },
+  {
+    id: 'py-web',
+    group: 'python',
+    name: { tr: 'Web sunucusu', en: 'Web server' },
+    uses: ['python', 'wifi'],
+    build: ({ digital, t }) => {
+      const led = digital();
+      return {
+        wiring: [t(`${led} → 220 Ω direnç → LED → GND`, `${led} → 220 Ω resistor → LED → GND`), t('Sayfayı Araçlar › Sanal ağ kartında açın.', 'Open the page in Tools › Virtual network.')],
+        code: `
+from machine import Pin
+import network
+import socket
+import time
+
+led = Pin(${led}, Pin.OUT)
+wifi = network.WLAN(network.STA_IF)
+wifi.active(True)
+wifi.connect("ArcLabs", "12345678")
+while not wifi.isconnected():
+    time.sleep(0.2)
+print(wifi.ifconfig()[0])
+
+server = socket.socket()
+server.bind(("0.0.0.0", 80))
+server.listen(1)
+
+while True:
+    client, address = server.accept()
+    request = client.recv(1024).decode()
+    if "GET /on" in request:
+        led.on()
+    if "GET /off" in request:
+        led.off()
+    state = "${t('yaniyor', 'on')}" if led.value() else "${t('sonuk', 'off')}"
+    client.send("HTTP/1.1 200 OK\\r\\nContent-Type: text/html\\r\\n\\r\\n")
+    client.send(f"<h1>LED: {state}</h1><a href='/on'>${t('Yak', 'On')}</a> <a href='/off'>${t('Sondur', 'Off')}</a>")
+    client.close()`,
       };
     },
   },

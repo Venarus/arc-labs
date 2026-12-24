@@ -105,6 +105,7 @@ export type { MemoryUse, SketchMemory } from './sketch/memory.ts';
 export { decodeI2c, decodeSpi, decodeUart, guessBaud } from './instruments/protocols.ts';
 export type { FrameKind, LineTrace, ProtocolFrame, ProtocolTransfer, SpiLines, UartOptions } from './instruments/protocols.ts';
 export type { DebugAction, DebugReport, DebugRequest, DebugValue } from './sketch/debugger.ts';
+export { isPython } from './python/index.ts';
 export type { Airwaves, NetworkEvent, NetworkLine, NetworkReport, WebReply, WebRequest } from './sketch/network.ts';
 export type { SketchBoardInfo, SketchPin, SketchProblem } from './sketch/editor.ts';
 

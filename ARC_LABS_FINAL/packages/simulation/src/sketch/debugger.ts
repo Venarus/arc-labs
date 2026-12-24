@@ -53,7 +53,19 @@ const MAX_VARIABLES = 80;
 const MAX_ITEMS = 12;
 const MAX_TEXT = 60;
 
-function readRequest(text: string): DebugRequest | null {
+/** Kartın hata ayıklayıcıdan beklediği; C++ ve Python programlarının ayrı ayrıdır. */
+export interface ProgramDebugger {
+  readonly halted: boolean;
+  /** Program üzerinde durulan noktayı geçmek üzere (kopya alınırken saklanır). */
+  readonly leaves: boolean;
+  take(text: string): void;
+  run(limitPs: number): void;
+  rewound(left: boolean): void;
+  reset(): void;
+  report(): string | null;
+}
+
+export function readRequest(text: string): DebugRequest | null {
   try {
     const value = JSON.parse(text) as Partial<DebugRequest> | null;
     if (value === null || typeof value !== 'object') return null;
@@ -64,7 +76,7 @@ function readRequest(text: string): DebugRequest | null {
   }
 }
 
-export class SketchDebugger {
+export class SketchDebugger implements ProgramDebugger {
   halted = false;
   private readonly machine: Machine;
   private readonly all: readonly Stop[];

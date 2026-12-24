@@ -6,7 +6,10 @@
  */
 
 import { sketchTarget } from './arduino.ts';
+import { compilePython, isPython, pythonModules, runsPython } from '../python/index.ts';
 import { checkSketch, headersOf } from './compile.ts';
+import { SketchErrors } from './compiler.ts';
+import type { SketchError } from './lexer.ts';
 import { estimateMemory } from './memory.ts';
 import type { SketchMemory } from './memory.ts';
 import { UNO_PROFILE, profileOf } from './profiles.ts';
@@ -52,6 +55,8 @@ export interface SketchBoardInfo {
   readonly free: { readonly digital: readonly string[]; readonly pwm: readonly string[]; readonly analog: readonly string[] };
   /** #include ile eklenebilen kitaplıklar. */
   readonly headers: readonly string[];
+  /** import ile gelen MicroPython modülleri; kart MicroPython çalıştırmıyorsa null. */
+  readonly python: readonly string[] | null;
 }
 
 export interface SketchProblem {
@@ -118,6 +123,7 @@ function describe(profile: BoardProfile, acceptsHex: boolean): SketchBoardInfo {
       analog: inOrder.filter((pin) => pin.analog).map((pin) => pin.code),
     },
     headers: headersOf(sketchTarget(profile)),
+    python: runsPython(profile) ? pythonModules(profile) : null,
   };
 }
 
@@ -138,14 +144,24 @@ export function sketchBoardInfo(modelId: string): SketchBoardInfo | null {
 /** Programın gerçek kartta kaplayacağı yerin tahmini; derlenmeyen kodda ya da belleği bilinmeyen denetleyicide null. */
 export function sketchMemory(modelId: string, source: string): SketchMemory | null {
   const profile = profileFor(modelId);
-  return profile === undefined ? null : estimateMemory(source, profile, sketchTarget(profile));
+  return profile === undefined || isPython(source) ? null : estimateMemory(source, profile, sketchTarget(profile));
+}
+
+function checkPython(source: string, profile: BoardProfile): readonly SketchError[] {
+  try {
+    compilePython(source, profile);
+    return [];
+  } catch (error) {
+    if (error instanceof SketchErrors) return error.errors;
+    throw error;
+  }
 }
 
 /** Kodu kart için derler ve bulunan yanlışları verir; boş liste kodun çalıştırılabildiği anlamına gelir. */
 export function checkBoardSketch(modelId: string, source: string): SketchProblem[] {
   const profile = profileFor(modelId);
   if (profile === undefined) return [{ line: 1, column: 1, message: 'Bu parça Arduino programı çalıştırmaz.' }];
-  return checkSketch(source, sketchTarget(profile)).map((error) => ({
+  return (isPython(source) ? checkPython(source, profile) : checkSketch(source, sketchTarget(profile))).map((error) => ({
     line: error.at.file === '' ? error.at.line : 1,
     column: error.at.file === '' ? error.at.column : 1,
     message: error.at.file === '' ? error.message : `${error.at.file}, satır ${error.at.line}: ${error.message}`,

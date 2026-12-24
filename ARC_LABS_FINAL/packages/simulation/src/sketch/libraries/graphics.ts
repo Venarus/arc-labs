@@ -37,7 +37,7 @@ const GLYPHS = [
 const DEGREE = [0x06, 0x09, 0x09, 0x06, 0x00];
 /** Yazı tipinde olmayan karakter boş kutu olarak görünür. */
 const BOX = [0x7f, 0x41, 0x41, 0x41, 0x7f];
-const glyph = (code: number): readonly number[] =>
+export const glyph = (code: number): readonly number[] =>
   GLYPHS[code - 32] ?? (code === 247 || code === 248 ? DEGREE : code < 32 && code !== 0 ? BOX : code === 0 ? [0, 0, 0, 0, 0] : BOX);
 
 /* ------------------------------------------------------------------ */
@@ -1284,7 +1284,7 @@ const PIXEL_BIT_PS = 1_250_000;
 const PIXEL_LATCH_PS = 300_000_000;
 
 /** Baytları WS2812B zamanlamasıyla gönderir; program gönderim boyunca bekler. */
-function sendPixels(vm: Machine, number: number, bytes: Uint8Array): unknown {
+export function sendPixels(vm: Machine, number: number, bytes: Uint8Array): unknown {
   const board = boardOf(vm);
   const pin = board.pin(number);
   const { io } = board;

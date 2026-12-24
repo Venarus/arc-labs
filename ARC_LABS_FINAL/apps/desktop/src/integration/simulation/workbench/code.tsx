@@ -40,7 +40,7 @@ import {
 } from 'lucide-react';
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import type { Project } from '@notreda/shared';
-import { ATMEGA328P_FLASH_BYTES, checkBoardSketch, parseIntelHex, type SketchBoardInfo, type SketchProblem } from '@notreda/simulation';
+import { ATMEGA328P_FLASH_BYTES, checkBoardSketch, isPython, parseIntelHex, type SketchBoardInfo, type SketchProblem } from '@notreda/simulation';
 import { actions } from '../../../renderer/app/actions';
 import { useSimpleView, useStore } from '../../../renderer/app/hooks';
 import { session, setWorkspace } from '../../../renderer/app/services';
@@ -82,6 +82,7 @@ const GROUP_ICONS: Record<ExampleGroup, ReactNode> = {
   motion: <Cog {...ICON} />,
   sound: <Volume2 {...ICON} />,
   network: <Wifi {...ICON} />,
+  python: <FileCode2 {...ICON} />,
   advanced: <FlaskConical {...ICON} />,
 };
 
@@ -291,7 +292,7 @@ function StartPage({ board, project, onPick, onFile, onClose }: { board: BoardPa
           </span>
           <input
             type="file"
-            accept=".ino,.cpp,.c,.h,.txt"
+            accept=".ino,.py,.cpp,.c,.h,.txt"
             onChange={(event) => {
               const file = event.target.files?.[0];
               event.target.value = '';
@@ -318,7 +319,7 @@ function StartPage({ board, project, onPick, onFile, onClose }: { board: BoardPa
                   data-testid={`sim-code-example-${example.id}`}
                   onClick={() => {
                     const source = exampleSource(example, board.info, locale);
-                    if (source !== null) onPick(`${example.id}.ino`, source);
+                    if (source !== null) onPick(example.group === 'python' ? `${example.id.slice(3)}.py` : `${example.id}.ino`, source);
                   }}
                 >
                   {example.name[locale]}
@@ -350,7 +351,7 @@ function pinRoles(info: SketchBoardInfo, code: string, pwm: boolean): string[] {
   return roles;
 }
 
-function PinList({ board, project, onInclude }: { board: BoardPart; project: Project; onInclude: ((header: string) => void) | null }) {
+function PinList({ board, project, python, onInclude }: { board: BoardPart; project: Project; python: boolean; onInclude: ((header: string) => void) | null }) {
   const { s } = useTexts();
   const { info } = board;
   const wiring = useMemo(() => wiringOf(project, board.id), [project, board.id]);
@@ -388,10 +389,10 @@ function PinList({ board, project, onInclude }: { board: BoardPart; project: Pro
       <h4>
         <Package {...ICON} /> {s('codeLibraries')}
       </h4>
-      <p className="nl-sim-note">{s('codeLibrariesHint')}</p>
+      <p className="nl-sim-note">{s(python ? 'codeModulesHint' : 'codeLibrariesHint')}</p>
       <div className="nl-sim-chips">
-        {info.headers.map((header) =>
-          onInclude ? (
+        {(python ? (info.python ?? []) : info.headers).map((header) =>
+          onInclude && !python ? (
             <button key={header} type="button" className="nl-code-chip" onClick={() => onInclude(header)}>
               {header}
             </button>
@@ -496,7 +497,7 @@ function BoardCode({ board, project, picker }: { board: BoardPart; project: Proj
   const save = async (): Promise<void> => {
     if (!file) return;
     const source = editor.current?.flush() ?? file.source;
-    const outcome = await saveTextFile(file.name.replace(/\.[^.]*$/, '') || project.name, 'ino', s('codeSaveLabel'), source);
+    const outcome = await saveTextFile(file.name.replace(/\.[^.]*$/, '') || project.name, isPython(source) ? 'py' : 'ino', s(isPython(source) ? 'codeSavePython' : 'codeSaveLabel'), source);
     if (outcome) setMessage(outcome.ok ? { text: `${s('saved')}: ${outcome.path}`, tone: 'info' } : { text: `${s('saveFailed')}: ${outcome.message}`, tone: 'error' });
   };
 
@@ -545,7 +546,7 @@ function BoardCode({ board, project, picker }: { board: BoardPart; project: Proj
         <Button icon={<BookOpen {...ICON} />} aria-pressed={choosing} onClick={() => setChoosing((value) => !value)} data-testid="sim-code-examples">
           {s('codeExamples')}
         </Button>
-        <FileButton icon={<FolderOpen {...ICON} />} accept=".ino,.cpp,.c,.h,.txt" testId="sim-code-open" onFile={openFile}>
+        <FileButton icon={<FolderOpen {...ICON} />} accept=".ino,.py,.cpp,.c,.h,.txt" testId="sim-code-open" onFile={openFile}>
           {s('codeOpenShort')}
         </FileButton>
         <Button icon={<Save {...ICON} />} disabled={!file} onClick={() => void save()} data-testid="sim-code-save">
@@ -676,7 +677,7 @@ function BoardCode({ board, project, picker }: { board: BoardPart; project: Proj
           <div className="nl-code-aside__body">
             {shownAside === 'serial' && <SerialPanel boardId={board.id} />}
             {shownAside === 'debug' && <DebugPanel boardId={board.id} live={live} onShowLine={(line) => editor.current?.reveal(line)} />}
-            {shownAside === 'pins' && <PinList board={board} project={project} onInclude={file && !firmware ? include : null} />}
+            {shownAside === 'pins' && <PinList board={board} project={project} python={file !== undefined && isPython(file.source)} onInclude={file && !firmware ? include : null} />}
             {shownAside === 'firmware' && (firmware && !showStart ? <p className="nl-sim-note nl-code-aside__note">{s('firmwareAbove')}</p> : <FirmwareSection board={board} message={firmwareMessage} onMessage={setFirmwareMessage} />)}
           </div>
         </aside>

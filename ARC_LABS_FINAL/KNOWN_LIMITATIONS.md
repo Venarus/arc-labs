@@ -207,6 +207,11 @@ Kaynak: `education/library/index.json`, `education/README.md`, `education/SOURCE
   yerleşik birkaç siteden ya da sizin yazdığınız yanıtlardan karşılanır, MQTT aracısı uygulamanın içindedir. Gerçek ağa hiçbir
   istek çıkmaz; WebSocket, HTTPS sertifika denetimi, UDP ve sayfaların internetten yüklediği betikler desteklenmez.
 - **Bluetooth, FreeRTOS görevleri ve dosya sistemi yoktur.** Bunları kullanan programın ilgili bölümü çıkarılmalıdır.
+- **MicroPython** ESP32, ESP8266, Pico ve Pico W'de uygulamanın kendi Python yorumlayıcısıyla çalışır; `async`/`await`, `_thread`,
+  `rp2` (PIO), dosya sistemi, `eval`/`exec` ve tür parametreleri yoktur. Komut süresi yaklaşıktır (komut başına 60 saat çevrimi).
+  `framebuf` harfleri 8×8 kareye oturtulmuş 5×7 yazı tipiyle çizilir. Kesme ve zamanlayıcı işlevlerindeki beklemeler ana
+  programı durdurmadan yalnız o işlevin zamanını ilerletir. Kullanıcının kartına kopyaladığı kendi modülleri içe aktarılamaz;
+  hazır gelenler `Bacaklar` sekmesinde listelenir.
   - SPI ekran kitaplıkları veriyi ekrana doğrudan iletir: süre hesaplanır ama SCK / MOSI hattında dalga biçimi görünmez.
   - Çalışan bir programı değiştirmek onu yeniden başlatmaz; **Karta yükle** gerekir. Karta hem HEX hem program
     verilmişse HEX çalışır.

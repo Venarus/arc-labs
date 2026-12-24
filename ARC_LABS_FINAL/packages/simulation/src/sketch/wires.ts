@@ -134,9 +134,10 @@ export class WireBus {
     return (sda.connected && sda.seen === 0) || (scl.connected && scl.seen === 0);
   }
 
-  write(address: number, bytes: string, stop: boolean): unknown {
+  /** `room`: Wire kitaplığının tamponu; doğrudan sürücüyü kullanan MicroPython'da sınır yoktur. */
+  write(address: number, bytes: string, stop: boolean, room = this.board.family.wireBuffer): unknown {
     this.ready();
-    if (bytes.length > this.board.family.wireBuffer) return TOO_LONG;
+    if (bytes.length > room) return TOO_LONG;
     return this.transfer((sda, scl, own) => {
       if (this.stuck(sda, scl)) {
         this.board.vm.time += 25_000_000_000;
@@ -160,9 +161,9 @@ export class WireBus {
   }
 
   /** İstenen baytlar; birim yanıt vermezse boş metin. */
-  read(address: number, count: number, stop: boolean): unknown {
+  read(address: number, count: number, stop: boolean, room = this.board.family.wireBuffer): unknown {
     this.ready();
-    const wanted = Math.min(count, this.board.family.wireBuffer);
+    const wanted = Math.min(count, room);
     return this.transfer((sda, scl, own) => {
       if (this.stuck(sda, scl)) return '';
       const targets = own.filter((endpoint) => endpoint.target.matches(address) && endpoint.target.start?.(true, address) !== false);

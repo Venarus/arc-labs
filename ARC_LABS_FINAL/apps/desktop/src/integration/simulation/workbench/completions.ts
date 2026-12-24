@@ -77,25 +77,59 @@ export const ARDUINO_COMPLETIONS: readonly Completion[] = [
   word('#define', 'Sabit tanımlar', 'Defines a constant'),
 ];
 
+export const PYTHON_COMPLETIONS: readonly Completion[] = [
+  word('import', 'Modül ekler', 'Adds a module'),
+  word('from', 'Modülden ad alır', 'Takes names from a module'),
+  word('while', 'Koşul sürdükçe tekrarlar', 'Repeats while a test holds'),
+  word('for', 'Sırayla tekrarlar', 'Repeats over a sequence'),
+  word('def', 'İşlev tanımlar', 'Defines a function'),
+  word('return', 'İşlevden döner', 'Returns from a function'),
+  word('elif', 'Öteki koşul', 'Another test'),
+  word('else', 'Hiçbiri tutmazsa', 'When none holds'),
+  word('try', 'Hatayı yakalar', 'Catches an error'),
+  word('except', 'Hata olursa', 'When an error occurs'),
+  fn('print', 'value', 'Seri porta yazar', 'Writes to the serial port'),
+  fn('range', 'stop', 'Sayı dizisi', 'A sequence of numbers'),
+  fn('Pin', '15, Pin.OUT', 'Bacağı giriş ya da çıkış yapar', 'Makes a pin an input or an output'),
+  fn('ADC', 'Pin(26)', 'Analog giriş', 'Analog input'),
+  fn('PWM', 'Pin(15)', 'PWM çıkışı', 'PWM output'),
+  fn('I2C', '0, scl=Pin(1), sda=Pin(0)', 'I²C yolu', 'I²C bus'),
+  fn('Timer', '', 'Zamanlayıcı', 'Timer'),
+  fn('value', '1', 'Bacağı yazar ya da okur', 'Writes or reads a pin'),
+  fn('toggle', '', 'Çıkışı tersine çevirir', 'Inverts an output'),
+  fn('read_u16', '', 'Analog değer, 0–65535', 'Analog value, 0–65535'),
+  fn('duty_u16', '32768', 'PWM doluluğu, 0–65535', 'PWM duty, 0–65535'),
+  fn('sleep', '1', 'Saniye bekler', 'Waits for seconds'),
+  fn('sleep_ms', '500', 'Milisaniye bekler', 'Waits for milliseconds'),
+  fn('ticks_ms', '', 'Açılıştan beri geçen ms', 'Milliseconds since the start'),
+  word('machine', 'Kartın donanımı', 'Hardware of the board'),
+  word('time', 'Bekleme ve süre', 'Waiting and time'),
+  word('network', 'WiFi', 'WiFi'),
+  word('neopixel', 'Renkli LED şeridi', 'Colour LED strip'),
+  word('ssd1306', 'OLED ekran', 'OLED display'),
+];
+
 const IDENTIFIER = /[A-Za-z_]\w{2,}/g;
 
 /**
  * Suggestions for the word before the caret: the Arduino functions first, then the names the program
  * itself uses. A word that is already complete gets none.
  */
-export function suggestionsFor(prefix: string, source: string, extra: readonly Completion[] = [], limit = 8): Completion[] {
+export function suggestionsFor(prefix: string, source: string, extra: readonly Completion[] = [], limit = 8, python = false): Completion[] {
   if (prefix.length < 2) return [];
   const lower = prefix.toLowerCase();
   const found: Completion[] = [];
   const seen = new Set<string>([prefix]);
   const offer = (completion: Completion): void => {
-    if (seen.has(completion.label) || !completion.label.toLowerCase().startsWith(lower)) return;
+    // In Python `pin` is often a variable next to `Pin`: Enter must not turn the one into the other.
+    if (seen.has(completion.label) || !(python ? completion.label.startsWith(prefix) : completion.label.toLowerCase().startsWith(lower))) return;
     seen.add(completion.label);
     found.push(completion);
   };
-  if (ARDUINO_COMPLETIONS.some((completion) => completion.label === prefix && completion.signature === undefined)) return [];
-  for (const completion of ARDUINO_COMPLETIONS) offer(completion);
-  for (const completion of extra) offer(completion);
+  const known = python ? PYTHON_COMPLETIONS : ARDUINO_COMPLETIONS;
+  if (known.some((completion) => completion.label === prefix && completion.signature === undefined)) return [];
+  for (const completion of known) offer(completion);
+  if (!python) for (const completion of extra) offer(completion);
   for (const name of source.match(IDENTIFIER) ?? []) {
     if (found.length >= limit * 2) break;
     offer({ label: name, detail: { tr: '', en: '' } });

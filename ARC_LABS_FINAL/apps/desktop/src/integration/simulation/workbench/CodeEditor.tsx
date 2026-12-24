@@ -6,6 +6,7 @@
  * elements created at run time, which the usual editor packages depend on.
  */
 import { memo, useCallback, useEffect, useImperativeHandle, useMemo, useRef, useState, type KeyboardEvent, type Ref } from 'react';
+import { isPython } from '@notreda/simulation';
 import { suggestionsFor, type Completion } from './completions';
 import { commentStates, highlightLine, insideTextOrComment } from './highlight';
 
@@ -52,10 +53,10 @@ export interface CodeEditorProps {
   ref?: Ref<CodeEditorHandle>;
 }
 
-const CodeLine = memo(function CodeLine({ text, inComment }: { text: string; inComment: boolean }) {
+const CodeLine = memo(function CodeLine({ text, inComment, python }: { text: string; inComment: boolean; python: boolean }) {
   return (
     <div className="nl-code__line">
-      {text === '' ? '\u200b' : highlightLine(text, inComment).tokens.map((token, index) => (token.kind === 'plain' ? token.text : <span key={index} data-token={token.kind}>{token.text}</span>))}
+      {text === '' ? '\u200b' : highlightLine(text, inComment, python).tokens.map((token, index) => (token.kind === 'plain' ? token.text : <span key={index} data-token={token.kind}>{token.text}</span>))}
     </div>
   );
 });
@@ -158,7 +159,10 @@ export function CodeEditor({ value, onChange, onRun, marks = [], breakpoints = [
   );
 
   const lines = useMemo(() => text.split('\n'), [text]);
-  const comments = useMemo(() => commentStates(lines), [lines]);
+  const python = useMemo(() => isPython(text), [text]);
+  const comments = useMemo(() => commentStates(lines, python), [lines, python]);
+  /** One step of indentation and the mark of a comment. */
+  const [step, remark] = python ? ['    ', '#'] : ['  ', '//'];
   const markedLines = useMemo(() => new Map(marks.map((mark) => [mark.line, mark])), [marks]);
 
   const updateSuggestions = (source: string, position: number): void => {
@@ -166,7 +170,7 @@ export function CodeEditor({ value, onChange, onRun, marks = [], breakpoints = [
     const prefix = wordBefore(source, position);
     const line = source.split('\n', at.line + 1)[at.line] ?? '';
     const follows = /^\w/.test(line.slice(at.column));
-    const items = follows || insideTextOrComment(line, at.column, comments[at.line] ?? false) ? [] : suggestionsFor(prefix, source, completions);
+    const items = follows || insideTextOrComment(line, at.column, comments[at.line] ?? false, python) ? [] : suggestionsFor(prefix, source, completions, undefined, python);
     setPopup(items.length > 0 ? { prefix, items, active: 0, at: { line: at.line, column: at.column - prefix.length } } : null);
   };
 
@@ -234,8 +238,8 @@ export function CodeEditor({ value, onChange, onRun, marks = [], breakpoints = [
       event.stopPropagation();
       editLines(element, (selected) => {
         const written = selected.filter((line) => line.trim() !== '');
-        const off = written.length > 0 && written.every((line) => /^\s*\/\//.test(line));
-        return selected.map((line) => (line.trim() === '' ? line : off ? line.replace(/^(\s*)\/\/ ?/, '$1') : line.replace(/^(\s*)/, '$1// ')));
+        const off = written.length > 0 && written.every((line) => line.trimStart().startsWith(remark));
+        return selected.map((line) => (line.trim() === '' ? line : off ? line.replace(python ? /^(\s*)# ?/ : /^(\s*)\/\/ ?/, '$1') : line.replace(/^(\s*)/, `$1${remark} `)));
       });
       return;
     }
@@ -272,9 +276,9 @@ export function CodeEditor({ value, onChange, onRun, marks = [], breakpoints = [
     if (event.key === 'Tab') {
       event.preventDefault();
       const several = source.slice(from, to).includes('\n');
-      if (event.shiftKey) editLines(element, (selected) => selected.map((line) => line.replace(/^(?: {1,2}|\t)/, '')));
-      else if (several) editLines(element, (selected) => selected.map((line) => (line === '' ? line : `  ${line}`)));
-      else insert(' '.repeat(2 - (caretOf(source, from).column % 2)));
+      if (event.shiftKey) editLines(element, (selected) => selected.map((line) => line.replace(python ? /^(?: {1,4}|\t)/ : /^(?: {1,2}|\t)/, '')));
+      else if (several) editLines(element, (selected) => selected.map((line) => (line === '' ? line : step + line)));
+      else insert(' '.repeat(step.length - (caretOf(source, from).column % step.length)));
       return;
     }
     if (event.key === 'Enter') {
@@ -282,9 +286,9 @@ export function CodeEditor({ value, onChange, onRun, marks = [], breakpoints = [
       const start = source.lastIndexOf('\n', from - 1) + 1;
       const line = source.slice(start, from);
       const indent = /^[ \t]*/.exec(line)?.[0] ?? '';
-      const opens = /[{(]\s*(?:\/\/.*)?$/.test(line);
+      const opens = python ? /[:{([]\s*(?:#.*)?$/.test(line) : /[{(]\s*(?:\/\/.*)?$/.test(line);
       const closes = /^[ \t]*[})]/.test(source.slice(to));
-      insert(`\n${indent}${opens ? '  ' : ''}`);
+      insert(`\n${indent}${opens ? step : ''}`);
       if (opens && closes) {
         const position = element.selectionStart;
         insert(`\n${indent}`);
@@ -385,7 +389,7 @@ export function CodeEditor({ value, onChange, onRun, marks = [], breakpoints = [
         ))}
         <pre className="nl-code__text" aria-hidden="true">
           {lines.map((line, index) => (
-            <CodeLine key={index} text={line} inComment={comments[index] ?? false} />
+            <CodeLine key={index} text={line} inComment={comments[index] ?? false} python={python} />
           ))}
         </pre>
         <textarea

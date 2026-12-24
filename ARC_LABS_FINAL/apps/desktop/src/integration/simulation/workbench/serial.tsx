@@ -82,7 +82,8 @@ export function SerialPanel({ boardId }: { boardId?: string } = {}) {
 
   const live = analysisType === 'interactive' && (status === 'running' || status === 'paused');
   const port = log.port;
-  const verdict = port?.baud ? compareBaud(port.baud, monitor.baud) : null;
+  // A serial line that goes over USB alone (Pico) has no rate: whatever is set, the text arrives.
+  const verdict = port?.baud && board.info.serialPorts[0]?.tx !== null ? compareBaud(port.baud, monitor.baud) : null;
   const number = (value: number, digits: number): string => value.toLocaleString(locale === 'en' ? 'en-US' : 'tr-TR', { minimumFractionDigits: digits, maximumFractionDigits: digits });
   const timeText = (time: number): string => `${number(time, 3)} s`;
   const noteText = (code: string): string => (code === 'restart' ? s('serialNoteRestart') : code.startsWith('lost:') ? `${code.slice(5)} ${s('serialNoteLost')}` : code);

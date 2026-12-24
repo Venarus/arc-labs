@@ -29,6 +29,8 @@ import { Pending, SketchFault } from './runtime.ts';
 import type { Wait } from './runtime.ts';
 import { SerialLine } from './serial.ts';
 import { SketchDebugger } from './debugger.ts';
+import type { ProgramDebugger } from './debugger.ts';
+import { createPython, isPython, PythonDebugger, PythonMachine } from '../python/index.ts';
 import type { VirtualNetwork } from './network.ts';
 import { Machine } from './vm.ts';
 import type { Snapshot } from './vm.ts';
@@ -145,8 +147,8 @@ export class SketchBoard implements ChipBehavior {
   /** Yazılımla kurulan seri kapılar (bacak çifti başına bir tane). */
   private readonly software = new Map<string, SerialLine>();
   readonly queue: EdgeQueue;
-  private readonly machine: Machine | null;
-  private readonly debug: SketchDebugger | null;
+  private readonly machine: Machine | PythonMachine | null;
+  private readonly debug: ProgramDebugger | null;
   /** Kopya alınırken program bir durma noktasını geçmek üzereydi. */
   private baseLeaves = false;
   private readonly error: string | null;
@@ -208,15 +210,18 @@ export class SketchBoard implements ChipBehavior {
     this.maxOps = (io.kernel.limits.maxMcuCycles ?? 2e9) / 4;
 
     const source = io.text('sketch');
-    let machine: Machine | null = null;
+    let machine: Machine | PythonMachine | null = null;
     let error: string | null = null;
     if (source.trim() === '') {
       io.report('MCU_FIRMWARE_MISSING', { componentId: io.componentId });
     } else {
       try {
-        const program = compileSketch(source, target);
-        machine = new Machine(program.compiled, { natives: program.natives, opPs: this.family.opPs, divideOps: this.family.divideOps });
-        machine.host = this;
+        if (isPython(source)) machine = createPython(source, this);
+        else {
+          const program = compileSketch(source, target);
+          machine = new Machine(program.compiled, { natives: program.natives, opPs: this.family.opPs, divideOps: this.family.divideOps });
+          machine.host = this;
+        }
       } catch (problem) {
         if (!(problem instanceof SketchErrors)) throw problem;
         error = problem.errors.map((entry) => entry.text).join('\n');
@@ -224,13 +229,13 @@ export class SketchBoard implements ChipBehavior {
       }
     }
     this.machine = machine;
-    this.debug = machine === null ? null : new SketchDebugger(machine);
+    this.debug = machine === null ? null : machine instanceof PythonMachine ? new PythonDebugger(machine) : new SketchDebugger(machine);
     this.error = error;
   }
 
-  /** Çalışan makine (yalnızca yerli işlevlerden çağrılır). */
+  /** Çalışan makine (yalnızca yerli işlevlerden çağrılır). Python makinesi de saat, bekleme ve kopya için aynı yüzü taşır. */
   get vm(): Machine {
-    return this.machine as Machine;
+    return this.machine as unknown as Machine;
   }
 
   /** Program şu anda çalışıyor (veri yolunda yanıt verebilir). */
@@ -289,6 +294,8 @@ export class SketchBoard implements ChipBehavior {
     this.spi.reset();
     this.machine?.reset(start);
     this.debug?.reset();
+    // MicroPython komut satırı (REPL) seri kapıyı açılışta kendisi açar.
+    if (this.machine instanceof PythonMachine) this.lines[0]?.begin(115_200);
   }
 
   step(): void {

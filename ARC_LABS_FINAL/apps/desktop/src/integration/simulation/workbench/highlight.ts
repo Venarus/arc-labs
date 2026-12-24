@@ -2,6 +2,8 @@
  * Splits Arduino C++ source into coloured pieces for the code editor. A line is coloured on its own;
  * the only thing that crosses a line end is a block comment, so the state between two lines is one bit.
  */
+import { highlightPython, TRIPLE_QUOTE } from './highlightPython';
+
 export type TokenKind = 'plain' | 'comment' | 'string' | 'number' | 'keyword' | 'type' | 'constant' | 'function' | 'directive';
 
 export interface Token {
@@ -37,7 +39,8 @@ export interface HighlightedLine {
 }
 
 /** Colours one line. `openComment` tells whether a block comment runs into it from above. */
-export function highlightLine(line: string, openComment = false): HighlightedLine {
+export function highlightLine(line: string, openComment = false, python = false): HighlightedLine {
+  if (python) return highlightPython(line, openComment);
   const tokens: Token[] = [];
   const push = (kind: TokenKind, text: string): void => {
     if (text === '') return;
@@ -102,24 +105,25 @@ export function highlightLine(line: string, openComment = false): HighlightedLin
 }
 
 /** For every line whether a block comment runs into it: what the editor needs to colour lines one by one. */
-export function commentStates(lines: readonly string[]): boolean[] {
+export function commentStates(lines: readonly string[], python = false): boolean[] {
   const states: boolean[] = [];
   let open = false;
   for (const line of lines) {
     states.push(open);
     // Colouring a line is only needed for the state when the line can change it.
-    if (open ? line.includes('*/') : line.includes('/*')) open = highlightLine(line, open).openComment;
+    if (python ? TRIPLE_QUOTE.test(line) : open ? line.includes('*/') : line.includes('/*')) open = highlightLine(line, open, python).openComment;
   }
   return states;
 }
 
 /** True when the position lies inside a comment or a string: no suggestions are offered there. */
-export function insideTextOrComment(line: string, column: number, openComment: boolean): boolean {
-  const { tokens, openComment: open } = highlightLine(line.slice(0, column), openComment);
+export function insideTextOrComment(line: string, column: number, openComment: boolean, python = false): boolean {
+  const { tokens, openComment: open } = highlightLine(line.slice(0, column), openComment, python);
   const last = tokens[tokens.length - 1];
   if (!last) return open;
-  if (last.kind === 'comment') return open || last.text.startsWith('//');
+  if (last.kind === 'comment') return open || python || last.text.startsWith('//');
   if (last.kind !== 'string') return false;
-  const quote = last.text.charAt(0);
+  if (python && open) return true;
+  const quote = /["'<]/.exec(last.text)?.[0] ?? '';
   return quote === '<' ? !last.text.endsWith('>') : last.text.length === 1 || !last.text.endsWith(quote);
 }

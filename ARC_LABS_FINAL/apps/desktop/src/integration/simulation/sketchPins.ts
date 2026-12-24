@@ -3,7 +3,7 @@
  * written out, named by `#define`, `const` or an ordinary variable, and the pins given to a library object
  * are found; a pin that is only computed at run time is left out rather than guessed.
  */
-import type { SketchBoardInfo } from '@notreda/simulation';
+import { isPython, type SketchBoardInfo } from '@notreda/simulation';
 
 /** Functions whose first argument is a pin, and those with more than one. */
 const PIN_FUNCTIONS: Readonly<Record<string, number>> = {
@@ -52,8 +52,29 @@ function resolvePin(word: string, values: ReadonlyMap<string, string>, info: Ske
   return info.pins.find((pin) => (number === null ? pin.code === current || pin.id.toUpperCase() === current.toUpperCase() : pin.number === number)) ?? null;
 }
 
+/** The pins a MicroPython program names: `Pin(15)`, `ADC(26)`, `Servo(9)`, `HCSR04(trigger_pin=3, echo_pin=2)`. */
+function pinsOfPython(source: string, info: SketchBoardInfo): string[] {
+  const text = source.replace(/#.*$/gm, '');
+  const values = new Map([...text.matchAll(/^[ \t]*(\w+)\s*=\s*(\d+)\s*$/gm)].map((match) => [match[1]!, match[2]!]));
+  const found = new Set<string>();
+  const note = (word: string): void => {
+    const plain = word.trim().replace(/^["']|["']$/g, '').replace(/^GP(?:IO)?(?=\d)/, '');
+    const pin = plain === 'LED' ? info.pins.find((entry) => entry.number === info.led?.number) : resolvePin(plain, values, info);
+    if (pin) found.add(pin.id);
+  };
+  for (const match of text.matchAll(/\b(?:Pin|ADC|Servo)\s*\(\s*(["']?\w+["']?)/g)) {
+    note(match[1]!);
+    // `[Pin(n, Pin.OUT) for n in (2, 3, 4)]`: every pin of the list.
+    const list = new RegExp(`\\bfor\\s+${match[1]!.replace(/\W/g, '')}\\s+in\\s*[([]([\\d,\\s]+)[)\\]]`).exec(text);
+    list?.[1]!.split(',').forEach(note);
+  }
+  for (const match of text.matchAll(/\bHCSR04\s*\(([^()]*)\)/g)) match[1]!.split(',').slice(0, 2).forEach((part) => note(part.slice(part.indexOf('=') + 1)));
+  return [...found];
+}
+
 /** The pins (IDs of the simulation model of the board) a program names. */
 export function pinsOfSketch(source: string, info: SketchBoardInfo): string[] {
+  if (isPython(source)) return pinsOfPython(source, info);
   const text = withoutRemarks(source);
   const values = namedValues(text);
   const found = new Set<string>();
