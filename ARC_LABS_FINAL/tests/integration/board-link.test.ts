@@ -52,10 +52,12 @@ const idOf = (reference: string): string => project.components.find((component) 
 /** Runs the circuit live with a program in the board, and does something at every report. */
 async function live(program: { hex?: string; sketch?: string }, seconds: number, each: (components: any, time: number, set: (reference: string, state: Record<string, any>) => void) => boolean | void): Promise<void> {
   const { request } = buildSimulationRequest(project, (id) => library.resolver(id));
-  const settings = readSimulationSettings(project);
   const board = idOf('A1');
-  if (program.hex) settings.firmware = { [board]: { name: 'twin.hex', hex: program.hex } };
-  if (program.sketch) settings.sketches = { [board]: { name: 'mirror.ino', source: program.sketch } };
+  const settings = {
+    ...readSimulationSettings(project),
+    firmware: program.hex ? { [board]: { name: 'twin.hex', hex: program.hex } } : {},
+    sketches: program.sketch ? { [board]: { name: 'mirror.ino', source: program.sketch } } : {},
+  };
   const plan = planRun(request, settings, 'interactive');
   const engine = createSimulationEngine({ locale: 'tr' }) as any;
   expect((await engine.loadProject(plan.circuit.project)).ok).toBe(true);
