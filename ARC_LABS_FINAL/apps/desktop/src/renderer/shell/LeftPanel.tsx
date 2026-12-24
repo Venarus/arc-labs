@@ -18,6 +18,7 @@ import { isContextMenuKey, openContextMenu } from '../ui/ContextMenu';
 import { EmptyState, IconButton } from '../ui/controls';
 import { CategoryIcon, ICON, ICON_SMALL } from '../ui/icons';
 import { WireColorPalette, wireColorId } from '../ui/WireColorPalette';
+import { AUTOMATIC_WIRE_COLOR } from '../ui/wireColors';
 
 /** The turnable 3D model of the detail card; three.js is loaded when the first card is opened. */
 const ModelPreview = lazy(() => import('./ModelPreview'));
@@ -87,15 +88,16 @@ function WireColorChoice() {
   const wireColor = useStore(uiStore, (state) => state.wireColor);
   const tool = useStore(uiStore, (state) => state.tool);
   const hasDocument = useSession((state) => state.document !== null);
+  const automatic = wireColor === AUTOMATIC_WIRE_COLOR;
   const standard = wireColorId(wireColor);
   return (
     <div className="nl-wirechoice" data-testid="library-wire-color">
       <div className="nl-wirechoice__head">
         {/* A short piece of wire in the chosen colour. */}
-        <span className="nl-wirechoice__preview" style={{ background: wireColor }} data-testid="library-wire-preview" />
+        <span className="nl-wirechoice__preview" data-automatic={automatic} style={automatic ? undefined : { background: wireColor }} data-testid="library-wire-preview" />
         <span className="nl-wirechoice__title">
           <strong>{t('viewport.wireColorNew')}</strong>
-          <small>{standard ? tx(`wireColors.${standard}`) : `${t('viewport.wireColorCustom')} ${wireColor.toUpperCase()}`}</small>
+          <small>{automatic ? t('viewport.wireColorAuto') : standard ? tx(`wireColors.${standard}`) : `${t('viewport.wireColorCustom')} ${wireColor.toUpperCase()}`}</small>
         </span>
         <button
           type="button"
@@ -108,7 +110,7 @@ function WireColorChoice() {
           {t('viewport.toolWire')}
         </button>
       </div>
-      <WireColorPalette value={wireColor} label={t('viewport.wireColorNew')} testId="library-wire-palette" onChange={(color) => uiStore.setState({ wireColor: color })} />
+      <WireColorPalette value={wireColor} label={t('viewport.wireColorNew')} testId="library-wire-palette" automatic onChange={(color) => uiStore.setState({ wireColor: color })} />
       <p className="nl-wirechoice__hint">{t('viewport.wireColorHint')}</p>
     </div>
   );

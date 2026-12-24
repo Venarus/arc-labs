@@ -11,6 +11,7 @@ import type { ComponentCategoryId, ComponentDefinition, Project, SimulationResul
 import type { AppInfo, AppMetrics, RecentProject, RecoveryEntry, SampleInfo } from '@notreda/core/src/shared/ipc';
 import type { ErrorInfo } from '@notreda/core/src/shared/result';
 import { DEFAULT_SETTINGS, type AppSettings } from '@notreda/core/src/shared/settings';
+import { AUTOMATIC_WIRE_COLOR } from '../ui/wireColors';
 
 export const WORKSPACES = ['design3d', 'schematic', 'simulation', 'pcb', 'pcb3d'] as const;
 export type WorkspaceId = (typeof WORKSPACES)[number];
@@ -78,13 +79,10 @@ export interface UiState {
   /** The named view the camera of the bench is in; null once the user turned the view by hand. */
   orientation: ViewOrientation | null;
   gridVisible: boolean;
-  /** Colour ("#rrggbb") of the jumper wires that are drawn next. */
+  /** Colour ("#rrggbb") of the jumper wires that are drawn next, or "auto": by what the wire carries. */
   wireColor: string;
   dialog: DialogState | null;
 }
-
-/** Colour of a jumper wire until the user chooses another one (the default of the 3D engine). */
-export const DEFAULT_WIRE_COLOR = '#2b6fd6';
 
 export const uiStore = createStore<UiState>({
   screen: 'welcome',
@@ -108,7 +106,7 @@ export const uiStore = createStore<UiState>({
   tool: 'select',
   orientation: 'isometric',
   gridVisible: DEFAULT_SETTINGS.viewport.gridVisible,
-  wireColor: DEFAULT_WIRE_COLOR,
+  wireColor: AUTOMATIC_WIRE_COLOR,
   dialog: null,
 });
 

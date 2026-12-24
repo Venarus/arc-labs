@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { useT } from '../app/hooks';
-import { HEX_COLOUR, WIRE_COLORS, wireColorId } from './wireColors';
+import { AUTOMATIC_WIRE_COLOR, HEX_COLOUR, WIRE_COLORS, wireColorId } from './wireColors';
 
 export { WIRE_COLORS, wireColorId } from './wireColors';
 export type { WireColorId } from './wireColors';
@@ -8,17 +8,20 @@ export type { WireColorId } from './wireColors';
 /**
  * Colour choice for jumper wires: the standard colours as swatches and a field for a colour of
  * the user's own. `value` is the colour that is in effect ("#rrggbb"), or null when there is none.
+ * With `automatic` the first swatch leaves the colour of new wires to what they carry ("auto").
  */
 export function WireColorPalette({
   value,
   onChange,
   label,
   testId,
+  automatic = false,
 }: {
   value: string | null | undefined;
   onChange: (color: string) => void;
   label: string;
   testId: string;
+  automatic?: boolean;
 }) {
   const { t, tx } = useT();
   const current = value && HEX_COLOUR.test(value) ? value.toLowerCase() : null;
@@ -41,7 +44,19 @@ export function WireColorPalette({
   }, []);
 
   return (
-    <div className="nl-wirepalette" role="radiogroup" aria-label={label} data-testid={testId} data-value={current ?? ''}>
+    <div className="nl-wirepalette" role="radiogroup" aria-label={label} data-testid={testId} data-value={current ?? (automatic && value === AUTOMATIC_WIRE_COLOR ? AUTOMATIC_WIRE_COLOR : '')}>
+      {automatic && (
+        <button
+          type="button"
+          role="radio"
+          aria-checked={value === AUTOMATIC_WIRE_COLOR}
+          aria-label={t('viewport.wireColorAuto')}
+          data-tip={t('viewport.wireColorAutoHint')}
+          className="nl-wirepalette__swatch nl-wirepalette__swatch--auto"
+          data-testid={`${testId}-auto`}
+          onClick={() => onChange(AUTOMATIC_WIRE_COLOR)}
+        />
+      )}
       {WIRE_COLORS.map((entry) => {
         const name = tx(`wireColors.${entry.id}`);
         return (

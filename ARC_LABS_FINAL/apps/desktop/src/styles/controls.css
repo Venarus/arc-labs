@@ -484,6 +484,12 @@
   box-shadow: 0 0 0 2px var(--nl-accent);
 }
 
+/* Automatic: a red, a black and a blue wire side by side. */
+.nl-wirepalette__swatch--auto,
+.nl-wirechoice__preview[data-automatic='true'] {
+  background: linear-gradient(100deg, #d0312d 0 34%, #26272a 34% 67%, #2b6fd6 67%);
+}
+
 /* The field for a colour of one's own shows a colour wheel until a colour was chosen with it. */
 .nl-wirepalette__custom {
   position: relative;

@@ -5,6 +5,7 @@ import type { Marker } from '../../rendering/MarkerLayer';
 import type { PinReference, Vec3, Wire } from '../../shared/contract';
 import type { ValidationIssue } from '../../shared/errors';
 import { roundLength } from '../../shared/math';
+import { AUTOMATIC_WIRE_COLOR, automaticWireColor } from '../../wires/wireAutoColor';
 import type { PinHit } from '../Picker';
 import type { KeyInfo, Operation, OperationHost, PointerInfo } from '../types';
 
@@ -54,11 +55,17 @@ export class WireDraftOperation implements Operation {
     this.refresh();
   }
 
+  /** The colour the wire has with this end; the automatic colour depends on what the wire joins. */
+  private colorTo(end: PinReference | null): string {
+    const { ctx } = this.host;
+    return this.color === AUTOMATIC_WIRE_COLOR ? automaticWireColor(ctx.getIndex(), ctx.registry.lookup, this.start, end) : this.color;
+  }
+
   private publish(): void {
     this.host.ctx.events.wireDraftChanged({
       start: this.start,
       routePointCount: this.routePoints.length,
-      color: this.color,
+      color: this.colorTo(null),
     });
   }
 
@@ -83,7 +90,7 @@ export class WireDraftOperation implements Operation {
         ? { pin: hover.pin }
         : { pin: null, position: { x: this.cursor.x, y: this.cursor.y, z: this.cursor.z } },
       route: { points: this.routePoints, curvature: ctx.settings.wireCurvature },
-      color: this.color,
+      color: this.colorTo(snapped ? hover.pin : null),
       diameter: ctx.settings.wireDiameter,
     });
 
@@ -223,7 +230,7 @@ export class WireDraftOperation implements Operation {
       start: { pin: { ...this.start } },
       end: { pin: { ...end } },
       netId: null,
-      color: this.color,
+      color: this.colorTo(end),
       route: { points: this.routePoints.map((point) => ({ ...point })), curvature: ctx.settings.wireCurvature },
       diameter: ctx.settings.wireDiameter,
     };

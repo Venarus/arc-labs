@@ -219,6 +219,7 @@ export { SHADING_SEAM_MAX_ANGLE_DEG, refineLibraryGeometry, weldShadingSeams } f
 export type { ShadingSeamOptions } from './assets/shadingRefinement';
 export type { QualityLevel, QualitySettings } from './rendering/quality';
 export type { RenderStats } from './rendering/RenderSystem';
+export { AUTOMATIC_WIRE_COLOR, automaticWireColor } from './wires/wireAutoColor';
 export { DEFAULT_WIRE_COLOR, DEFAULT_WIRE_CURVATURE, DEFAULT_WIRE_DIAMETER, WIRE_COLOR_PALETTE } from './wires/wireStyle';
 export type { WireColorOption } from './wires/wireStyle';
 

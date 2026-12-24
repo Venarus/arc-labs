@@ -15,6 +15,7 @@ import { visualsStore } from '../../integration/simulation/visuals';
 import { Button, EmptyState, IconButton } from '../ui/controls';
 import { ICON } from '../ui/icons';
 import { WireColorPalette } from '../ui/WireColorPalette';
+import { AUTOMATIC_WIRE_COLOR } from '../ui/wireColors';
 import { ComponentDisplays } from './componentDisplays';
 import { ReferenceGrid, type GridMarker } from './ReferenceGrid';
 import { hasCapability } from './Toolbar';
@@ -242,7 +243,8 @@ export function Viewport3D() {
   // selected wire.
   const recolouring = tool !== 'wire' && selectedWire !== null;
   const chooseWireColor = (color: string): void => {
-    uiStore.setState({ wireColor: color });
+    // A single wire of another colour leaves the automatic colours of new wires on.
+    if (!recolouring || wireColor !== AUTOMATIC_WIRE_COLOR) uiStore.setState({ wireColor: color });
     if (recolouring && selectedWire.color?.toLowerCase() !== color.toLowerCase()) {
       dispatchSafely(() => dispatchEdit({ type: 'wire/update', wireId: selectedWire.id, patch: { color: color.toUpperCase() } }));
     }
@@ -370,7 +372,7 @@ export function Viewport3D() {
       {engineAvailable && (tool === 'wire' || selectedWire) && (
         <div className="nl-viewport__wirecolor" data-testid="viewport-wire-color" data-mode={recolouring ? 'selected' : 'new'} data-tip={t('viewport.wireColorHint')}>
           <span>{t(recolouring ? 'viewport.wireColor' : 'viewport.wireColorNew')}</span>
-          <WireColorPalette value={recolouring ? (selectedWire.color ?? null) : wireColor} label={t('viewport.wireColor')} testId="wire-color" onChange={chooseWireColor} />
+          <WireColorPalette value={recolouring ? (selectedWire.color ?? null) : wireColor} label={t('viewport.wireColor')} testId="wire-color" automatic={!recolouring} onChange={chooseWireColor} />
         </div>
       )}
 

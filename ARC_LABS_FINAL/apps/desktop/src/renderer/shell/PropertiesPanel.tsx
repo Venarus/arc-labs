@@ -23,6 +23,7 @@ import { fileStore, libraryStore, uiStore } from '../app/stores';
 import { Button, CommitField, EmptyState, Field, IconButton, Section, Select } from '../ui/controls';
 import { ICON, ICON_SMALL } from '../ui/icons';
 import { WireColorPalette } from '../ui/WireColorPalette';
+import { AUTOMATIC_WIRE_COLOR } from '../ui/wireColors';
 
 const apply = (command: ProjectCommand): boolean => dispatchSafely(() => dispatchEdit(command));
 
@@ -392,8 +393,8 @@ function WireProperties({ document, wire, tr }: { document: Project; wire: Wire;
               testId="prop-wire-palette"
               onChange={(color) => {
                 apply({ type: 'wire/update', wireId: wire.id, patch: { color: color.toUpperCase() } });
-                // The next wire is drawn in the colour that was chosen last.
-                uiStore.setState({ wireColor: color.toLowerCase() });
+                // The next wire is drawn in the colour that was chosen last, unless wires are coloured automatically.
+                if (uiStore.getState().wireColor !== AUTOMATIC_WIRE_COLOR) uiStore.setState({ wireColor: color.toLowerCase() });
               }}
             />
             <span className="nl-colorfield">

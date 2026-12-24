@@ -10,6 +10,7 @@ import type { Marker } from '../rendering/MarkerLayer';
 import type { ComponentInstance, Transform3D, Vec3, Wire, WireEndpoint } from '../shared/contract';
 import type { ValidationIssue } from '../shared/errors';
 import { composeTransform, decomposeTransform, roundLength } from '../shared/math';
+import { AUTOMATIC_WIRE_COLOR } from '../wires/wireAutoColor';
 import { LOOSE_END_HEIGHT } from '../wires/wireStyle';
 import { buildMemberGroup, buildPlacementCommands, isGroupProblem } from './groupCommands';
 import type { MemberGroup } from './groupCommands';
@@ -1210,10 +1211,12 @@ export class InteractionController implements OperationHost {
 
   /**
    * Sets the wire colour ("Kablo Rengi") for new wires, for the wire under construction and -
-   * unless `applyToSelection` is false - for the selected wires.
+   * unless `applyToSelection` is false - for the selected wires. "auto" colours new wires by
+   * what they carry: supply red, ground black, every signal its own colour.
    */
   setWireColor(color: string, applyToSelection = true): boolean {
-    if (!WIRE_COLOR_PATTERN.test(color)) {
+    const automatic = color === AUTOMATIC_WIRE_COLOR;
+    if (!automatic && !WIRE_COLOR_PATTERN.test(color)) {
       this.ctx.notify('error', 'error.WIRE_COLOR_INVALID', { wireId: '-', color: String(color).slice(0, 16) }, 'WIRE_COLOR_INVALID');
       return false;
     }
@@ -1221,7 +1224,8 @@ export class InteractionController implements OperationHost {
     if (this.operation instanceof WireDraftOperation) {
       this.operation.setColor(color);
     }
-    if (!applyToSelection) {
+    // "auto" describes how the next wires are coloured; wires that exist keep their colour.
+    if (!applyToSelection || automatic) {
       return true;
     }
     const index = this.ctx.getIndex();

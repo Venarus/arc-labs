@@ -11,7 +11,7 @@ import { toEngineDefinition } from '@notreda/engine3d/core';
 import { readFile } from 'node:fs/promises';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { WIRE_COLORS, wireColorId } from '../../apps/desktop/src/renderer/ui/wireColors';
+import { AUTOMATIC_WIRE_COLOR, WIRE_COLORS, wireColorId } from '../../apps/desktop/src/renderer/ui/wireColors';
 import { buildReferenceCircuit } from '../support/circuits';
 import { Lab, simulate } from '../support/lab';
 import { assetRoot, loadLibrary } from '../support/library';
@@ -144,6 +144,65 @@ describe('jumper wire colours', () => {
       // An invalid colour is refused and reported.
       expect(engine.setWireColor('sarı', true)).toBe(false);
       expect(wireOf(first)?.color).toBe('#f0c22e');
+    } finally {
+      disconnect();
+      engine.dispose();
+    }
+  });
+
+  it('colours wires by what they carry: supply red, ground black, every signal its own colour', async () => {
+    const library = await loadLibrary();
+    const parts = ['breadboard-half-400', 'battery-9v', 'board-arduino-uno-r3', 'display-oled-ssd1306', 'led-5mm', 'resistor-axial'];
+    const idFactory = createSequentialIdFactory();
+    const engine = new Engine3D({ fetchAsset, idFactory, assetValidation: 'lenient' });
+    expect(engine.registerComponentDefinitions(parts.map((id) => toEngineDefinition(library.get(id)))).rejected).toEqual([]);
+    const host = new LocalProjectHost({ lookup: engine.registry.lookup, project: createEmptyProject({ name: 'Otomatik', idFactory }), idFactory });
+    const disconnect = connectLocalHost(engine, host);
+    engine.setHeadlessViewport(1280, 720);
+    try {
+      const place = (id: string, x: number, z: number): string => {
+        const made = engine.placeComponent(id, { x, y: 0, z }, 0);
+        if (!made) throw new Error(`${id} could not be placed`);
+        return made;
+      };
+      const board = place('breadboard-half-400', 0, 0);
+      const battery = place('battery-9v', 0, 90);
+      const uno = place('board-arduino-uno-r3', -120, 0);
+      const oled = place('display-oled-ssd1306', 0, -90);
+      const led = place('led-5mm', 90, 0);
+      const resistor = place('resistor-axial', 90, 40);
+      const colour = (from: [string, string], to: [string, string]): string | undefined => {
+        const id = engine.connectPins({ componentId: from[0], pinId: from[1] }, { componentId: to[0], pinId: to[1] });
+        const drawn = host.project.wires.find((wire) => wire.id === id)?.color;
+        return WIRE_COLORS.find((entry) => entry.color === drawn)?.id;
+      };
+      expect(engine.setWireColor(AUTOMATIC_WIRE_COLOR, false)).toBe(true);
+
+      // The pins of the board say what they are; so do the rails they feed.
+      expect(colour([uno, '5v'], [board, 'tp1'])).toBe('red');
+      expect(colour([uno, 'gnd'], [board, 'tn1'])).toBe('black');
+      expect(colour([board, 'tp5'], [oled, 'vcc'])).toBe('red');
+      expect(colour([oled, 'gnd'], [board, 'tn5'])).toBe('black');
+      // A row that is joined to the ground rail is ground as well.
+      expect(colour([board, 'tn8'], [board, 'a10'])).toBe('black');
+      expect(colour([board, 'b10'], [led, 'cathode'])).toBe('black');
+
+      // Signals take the free colours in turn; a second wire of the same net keeps the colour of the net.
+      expect(colour([uno, 'a4'], [oled, 'sda'])).toBe('blue');
+      expect(colour([uno, 'a5'], [oled, 'scl'])).toBe('green');
+      expect(colour([uno, 'd13'], [board, 'a20'])).toBe('yellow');
+      expect(colour([board, 'b20'], [resistor, '1'])).toBe('yellow');
+      expect(colour([resistor, '2'], [led, 'anode'])).toBe('orange');
+
+      // A battery has no typed supply pins, only its marks.
+      expect(colour([battery, 'pos'], [board, 'bp1'])).toBe('red');
+      expect(colour([battery, 'neg'], [board, 'bn1'])).toBe('black');
+
+      // The automatic setting describes new wires; a selected wire keeps the colour it has.
+      const last = host.project.wires[host.project.wires.length - 1];
+      engine.setSelection({ components: [], wires: [last?.id as string] });
+      expect(engine.setWireColor(AUTOMATIC_WIRE_COLOR, true)).toBe(true);
+      expect(host.project.wires[host.project.wires.length - 1]).toBe(last);
     } finally {
       disconnect();
       engine.dispose();

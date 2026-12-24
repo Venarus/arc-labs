@@ -17,6 +17,9 @@ export const WIRE_COLORS = [
 
 export type WireColorId = (typeof WIRE_COLORS)[number]['id'];
 
+/** Setting for new wires that leaves the choice to the 3D engine: supply red, ground black, signals in turn. */
+export const AUTOMATIC_WIRE_COLOR = 'auto';
+
 export const HEX_COLOUR = /^#[0-9a-fA-F]{6}$/;
 
 /** The palette entry of a colour, or null for a colour of the user's own. */
