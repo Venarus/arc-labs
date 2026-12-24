@@ -49,6 +49,40 @@ const BUILT_IN_HEADERS = new Set([
 /** Kitaplıkların kendi aralarında kullandığı başlıklar; kullanıcıya gösterilmez. */
 const INTERNAL = 'notreda_';
 
+/** Benzetimde karşılığı olmayan yaygın kitaplıklar için aynı işi gören, kullanılabilir olanlar. */
+const INSTEAD: Readonly<Record<string, string>> = {
+  'u8g2lib.h': 'Adafruit_SSD1306.h ya da Adafruit_SH110X.h',
+  'u8x8lib.h': 'Adafruit_SSD1306.h ya da Adafruit_SH110X.h',
+  'ssd1306wire.h': 'Adafruit_SSD1306.h',
+  'sh1106wire.h': 'Adafruit_SH110X.h',
+  'ssd1306ascii.h': 'Adafruit_SSD1306.h',
+  'tft_espi.h': 'Adafruit_ILI9341.h, Adafruit_ST7735.h ya da Adafruit_ST7789.h',
+  'ucglib.h': 'Adafruit_ILI9341.h ya da Adafruit_ST7735.h',
+  'mcufriend_kbv.h': 'Adafruit_ILI9341.h',
+  'md_max72xx.h': 'LedControl.h',
+  'md_parola.h': 'LedControl.h',
+  'max7219.h': 'LedControl.h',
+  'adafruit_ledbackpack.h': 'TM1637Display.h ya da LedControl.h',
+  'hd44780.h': 'LiquidCrystal_I2C.h',
+  'ds3231.h': 'RTClib.h',
+  'ds1307rtc.h': 'RTClib.h',
+  'timelib.h': 'RTClib.h',
+  'varspeedservo.h': 'Servo.h',
+  'servotimer2.h': 'Servo.h',
+  'afmotor.h': 'L298N.h',
+  'adafruit_motorshield.h': 'L298N.h',
+  'onebutton.h': 'ezButton.h ya da Bounce2.h',
+  'jc_button.h': 'ezButton.h ya da Bounce2.h',
+  'rotaryencoder.h': 'Encoder.h',
+  'mpu6050_6axis_motionapps20.h': 'MPU6050_light.h',
+};
+
+/** Ağ ve radyo kitaplıkları: benzetimde ağ yoktur. */
+const NETWORK = /^(wifi|esp8266wifi|esp8266webserver|esp8266httpclient|webserver|asynctcp|espasyncwebserver|httpclient|wificlient|wifimanager|wifiudp|bluetoothserial|bledevice|nimbledevice|pubsubclient|blynk|ethernet|esp_now|espnow|arduinoota|firebase)/;
+
+/** Bu kadar başlığa kadar liste iletide açıkça yazılır; daha uzunu okunmaz. */
+const LISTED_HEADERS = 12;
+
 const CACHE_LIMIT = 24;
 const cache = new Map<string, SketchProgram | SketchErrors>();
 
@@ -74,6 +108,30 @@ function nearest(name: string, headers: readonly string[]): string | null {
   }) ?? null;
 }
 
+/** Bulunamayan kitaplık için yapılabilecek şey: aynı işi gören, adı benzeyen ya da listenin yeri. */
+function advice(header: string, known: readonly string[]): string {
+  const instead = INSTEAD[header.slice(header.lastIndexOf('/') + 1)];
+  if (instead !== undefined) return `Aynı işi görür: ${instead}.`;
+  if (NETWORK.test(header)) return 'WiFi, Bluetooth ve ağ işlevleri benzetilmez; bu bölümleri çıkarıp devrenin geri kalanını deneyebilirsiniz.';
+  const close = nearest(header, known);
+  if (close !== null) return `Bunu mu demek istediniz: ${close}?`;
+  if (known.length <= LISTED_HEADERS) return `Kullanılabilen kitaplıklar: ${known.join(', ')}.`;
+  return `Kullanılabilen ${known.length} başlık, "#include <" yazınca düzenleyicide listelenir.`;
+}
+
+const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+
+/** Derleme anı: `__DATE__` ("Dec 23 2026", günün boşlukla doldurulmuş hali) ve `__TIME__` ("08:50:00"). */
+function stampNow(): { __DATE__: string; __TIME__: string } {
+  const now = new Date();
+  const two = (value: number): string => String(value).padStart(2, '0');
+  const day = String(now.getDate()).padStart(2, ' ');
+  return {
+    __DATE__: `"${MONTHS[now.getMonth()]} ${day} ${now.getFullYear()}"`,
+    __TIME__: `"${two(now.getHours())}:${two(now.getMinutes())}:${two(now.getSeconds())}"`,
+  };
+}
+
 function build(source: string, target: SketchTarget, everything = false): SketchProgram {
   const byHeader = new Map<string, SketchLibrary>();
   for (const library of target.libraries) for (const header of library.headers) byHeader.set(header.toLowerCase(), library);
@@ -89,14 +147,9 @@ function build(source: string, target: SketchTarget, everything = false): Sketch
       return { file: library.headers[0] as string, source: library.source };
     }
     if (BUILT_IN_HEADERS.has(header)) return null;
-    const known = headersOf(target);
-    const close = nearest(name, known);
-    throw new SketchError(
-      `"${name}" kitaplığı benzetimde yok.${close !== null ? ` Bunu mu demek istediniz: ${close}?` : ''} Kullanılabilen kitaplıklar: ${known.join(', ')}.`,
-      at,
-    );
+    throw new SketchError(`"${name}" kitaplığı benzetimde yok. ${advice(header, headersOf(target))}`, at);
   };
-  const preprocessor = new Preprocessor({ defines: { ...target.defines }, include });
+  const preprocessor = new Preprocessor({ defines: { ...target.defines, ...stampNow() }, include });
   preprocessor.process(CORE_SOURCE, 'Arduino.h');
   if (target.prelude !== '') preprocessor.process(target.prelude, 'Arduino.h');
   preprocessor.process(source, '');
@@ -113,7 +166,9 @@ function build(source: string, target: SketchTarget, everything = false): Sketch
 
 /** Kaynağı derler; yanlış varsa satır numaralı iletilerle `SketchErrors` atar. */
 export function compileSketch(source: string, target: SketchTarget): SketchProgram {
-  const key = `${target.id}\u0000${source}`;
+  // Derleme saatini kullanan bir yazılım her seferinde yeniden derlenir; saat modülü eski ana kurulmasın.
+  const stamped = /__(DATE|TIME)__/.test(source);
+  const key = `${target.id}\u0000${source}${stamped ? `\u0000${Date.now()}` : ''}`;
   const known = cache.get(key);
   if (known instanceof SketchErrors) throw known;
   if (known !== undefined) return known;

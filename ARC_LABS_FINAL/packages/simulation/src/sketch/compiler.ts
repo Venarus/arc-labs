@@ -99,9 +99,11 @@ interface Loop {
 
 interface Context {
   readonly fn: FunctionDecl;
-  readonly scopes: Map<string, Variable>[];
+  scopes: Map<string, Variable>[];
   readonly loops: Loop[];
   readonly self: StructDef | null;
+  /** Üyeleri sınıf adı yazılmadan görünen sınıf. `object` yanlışsa ortada nesne yoktur; yalnız sabitler ve static üyeler görünür. */
+  home: { readonly def: StructDef; readonly object: boolean } | null;
   /** `this` ve gizli dönüş adresinin yerel gözleri; yoksa -1. */
   readonly thisSlot: number;
   readonly returnSlot: number;
@@ -270,7 +272,8 @@ export class Compiler {
     const returnSlot = returnsStruct ? 0 : -1;
     const thisSlot = self === null ? -1 : returnSlot + 1;
     const next = (returnsStruct ? 1 : 0) + (self === null ? 0 : 1);
-    return { fn, scopes: [new Map()], loops: [], self, thisSlot, returnSlot, next, frame: next };
+    const home = self !== null ? { def: self, object: true } : fn.isStatic && fn.owner !== null ? { def: fn.owner, object: false } : null;
+    return { fn, scopes: [new Map()], loops: [], self, home, thisSlot, returnSlot, next, frame: next };
   }
 
   private key(variable: VariableDecl): string {
@@ -511,8 +514,10 @@ export class Compiler {
         const variable = context.scopes[i]?.get(name);
         if (variable !== undefined) return { kind: 'variable', variable };
       }
-      if (context.self !== null) {
-        const inside = this.member(context.self, name, at);
+      const { home } = context;
+      if (home !== null) {
+        const inside = this.member(home.def, name, at);
+        if (inside?.kind === 'field' && !home.object) this.fail(`"${name}" nesneye ait bir alan; burada nesne yok.`, at);
         if (inside !== null) return inside;
       }
     }
@@ -913,7 +918,7 @@ export class Compiler {
         this.fail(`Tanımsız işlev: "${callee.name}()".${hint === null ? '' : ` ${hint}`}`, callee.at);
       }
       if (found.kind === 'functions') {
-        const scope = found.method ? (callee.scope === null ? this.context.self : this.program.structs.get(callee.scope)) ?? null : null;
+        const scope = found.method ? (callee.scope === null ? this.context.home?.def : this.program.structs.get(callee.scope)) ?? null : null;
         const decl = scope === null ? this.choose(found.list, args, callee.name, e.at) : this.chooseMethod(scope, callee.name, args, callee.name, e.at);
         const self: Self = found.method && !decl.isStatic ? { kind: 'this' } : { kind: 'none' };
         if (self.kind === 'this' && this.context.self === null) this.fail(`"${callee.name}" bir nesne üzerinden çağrılmalı.`, e.at);
@@ -1834,9 +1839,13 @@ export class Compiler {
     if (plan.self.kind === 'object') types.push(this.typeOf(plan.self.object));
     else if (plan.self.kind === 'this') types.push(pointer({ kind: 'struct', def: this.context.self as StructDef }));
     decl.params.forEach((param, i) => {
-      const arg = plan.args[i] ?? (param.init as Expr);
-      this.emitArgument(arg, param.type);
-      types.push(arg.kind === 'list' ? plain(param.type) : param.type.kind === 'any' || (param.type.kind === 'ref' && param.type.to.kind === 'any') || param.type.kind === 'ptr' ? this.typeOf(arg) : param.type);
+      const emit = (arg: Expr): void => {
+        this.emitArgument(arg, param.type);
+        types.push(arg.kind === 'list' ? plain(param.type) : param.type.kind === 'any' || (param.type.kind === 'ref' && param.type.to.kind === 'any') || param.type.kind === 'ptr' ? this.typeOf(arg) : param.type);
+      };
+      const given = plan.args[i];
+      if (given !== undefined) emit(given);
+      else this.whereDeclared(decl, () => emit(param.init as Expr));
     });
     for (const arg of plan.args.slice(decl.params.length)) {
       const type = this.typeOf(arg);
@@ -1857,6 +1866,17 @@ export class Compiler {
     }
     this.mark(at);
     this.op('CALL', this.functionIndex(decl));
+  }
+
+  /** Varsayılan değerler işlevin yazıldığı yere aittir: sınıfının adlarını görür, çağıranın yerel adlarını görmez. */
+  private whereDeclared(decl: FunctionDecl, work: () => void): void {
+    const { context } = this;
+    const { scopes, home } = context;
+    context.scopes = [new Map()];
+    context.home = decl.owner === null ? null : { def: decl.owner, object: false };
+    work();
+    context.scopes = scopes;
+    context.home = home;
   }
 
   private emitArgument(arg: Expr, type: Type): void {
@@ -2022,9 +2042,13 @@ export class Compiler {
     self();
     const types: Type[] = [{ kind: 'struct', def: owner }];
     decl.params.forEach((param, i) => {
-      const arg = args[i] ?? (param.init as Expr);
-      this.emitArgument(arg, param.type);
-      types.push(param.type.kind === 'any' || param.type.kind === 'ptr' ? this.typeOf(arg) : param.type);
+      const emit = (arg: Expr): void => {
+        this.emitArgument(arg, param.type);
+        types.push(param.type.kind === 'any' || param.type.kind === 'ptr' ? this.typeOf(arg) : param.type);
+      };
+      const given = args[i];
+      if (given !== undefined) emit(given);
+      else this.whereDeclared(decl, () => emit(param.init as Expr));
     });
     if (decl.body === null) this.native(this.nativeName(decl), types, at);
     else {

@@ -1,4 +1,7 @@
 import { describe, expect, it } from 'vitest';
+import { sketchTarget } from '../../src/sketch/arduino.ts';
+import { checkSketch } from '../../src/sketch/compile.ts';
+import { profileOf } from '../../src/sketch/profiles.ts';
 import { ARM, lines, problems, runLanguage } from './language.ts';
 
 describe('kart kodu: dil çekirdeği', () => {
@@ -136,6 +139,39 @@ describe('kart kodu: dil çekirdeği', () => {
   });
 });
 
+describe('kart kodu: sınıf adları', () => {
+  const MODES = `class Meter {
+public:
+  enum Mode { SLOW = 3, FAST = 7 };
+  static int made;
+  int mode;
+  Meter(int start = SLOW) { mode = start; made++; }
+  int set(int next = FAST) { mode = next; return mode; }
+  static int twice(int value = FAST) { return value * 2 + SLOW; }
+  static int count() { return made + twice(0); }
+};
+int Meter::made = 0;`;
+
+  it('varsayılan değerler sınıfın sabitlerini görür, çağıranın yerel adlarını görmez', () => {
+    expect(lines('int FAST = 99; Meter m; out(m.mode); out(m.set()); out(m.set(FAST)); out(Meter::twice());', MODES)).toEqual(['3', '7', '99', '17']);
+  });
+
+  it('static işlevler sınıfın sabitlerini, static üyelerini ve öteki static işlevlerini adıyla kullanır', () => {
+    expect(lines('Meter a; Meter b; out(Meter::count());', MODES)).toEqual(['5']);
+    expect(problems('class A { public: int field; static int read() { return field; } };\nvoid setup() { A::read(); }\nvoid loop() {}')[0]).toMatch(/"field" nesneye ait bir alan/);
+  });
+
+  it('derleme tarihi ve saati bilgisayarın saatinden gelir', () => {
+    const before = Date.now();
+    const [date = '', time = ''] = lines('out(__DATE__); out(__TIME__);');
+    const after = Date.now();
+    expect(date).toMatch(/^[A-Z][a-z]{2} [ \d]\d \d{4}$/);
+    const stamped = new Date(`${date} ${time}`).getTime();
+    expect(stamped).toBeGreaterThanOrEqual(before - 1000);
+    expect(stamped).toBeLessThanOrEqual(after);
+  });
+});
+
 describe('kart kodu: iletiler', () => {
   it('derleme yanlışları satırıyla ve Türkçe bildirilir', () => {
     expect(problems('void setup() {\n  int a = b;\n  foo(3);\n  String s; s.nope();\n}\nvoid loop() {\n}')).toEqual([
@@ -149,6 +185,16 @@ describe('kart kodu: iletiler', () => {
     const [message] = problems('#include <Yok.h>\nvoid setup() {}\nvoid loop() {}');
     expect(message).toContain('Satır 1');
     expect(message).toContain('Counter.h');
+  });
+
+  it('gerçek kartta bulunamayan kitaplık için yapılacak şeyi söyler', () => {
+    const uno = sketchTarget(profileOf('arduino-uno')!);
+    const told = (header: string): string => checkSketch(`#include <${header}>\nvoid setup() {}\nvoid loop() {}`, uno)[0]?.message ?? '';
+    expect(told('U8g2lib.h')).toBe('"U8g2lib.h" kitaplığı benzetimde yok. Aynı işi görür: Adafruit_SSD1306.h ya da Adafruit_SH110X.h.');
+    expect(told('dht11.h')).toBe('"dht11.h" kitaplığı benzetimde yok. Bunu mu demek istediniz: DHT.h?');
+    expect(told('WiFi.h')).toMatch(/ağ işlevleri benzetilmez/);
+    expect(told('Bilinmeyen.h')).toMatch(/^"Bilinmeyen\.h" kitaplığı benzetimde yok\. Kullanılabilen \d+ başlık/);
+    expect(told('Bilinmeyen.h').length).toBeLessThan(160);
   });
 
   it('çalışma hataları kaynak satırını gösterir', () => {
