@@ -9,6 +9,7 @@
 import {
   ArrowLeft,
   Binary,
+  Blocks,
   BookOpen,
   Bug,
   CircleCheck,
@@ -42,8 +43,8 @@ import type { Project } from '@notreda/shared';
 import { ATMEGA328P_FLASH_BYTES, checkBoardSketch, parseIntelHex, type SketchBoardInfo, type SketchProblem } from '@notreda/simulation';
 import { actions } from '../../../renderer/app/actions';
 import { useSimpleView, useStore } from '../../../renderer/app/hooks';
-import { session } from '../../../renderer/app/services';
-import { simulationStore } from '../../../renderer/app/stores';
+import { session, setWorkspace } from '../../../renderer/app/services';
+import { simulationStore, uiStore } from '../../../renderer/app/stores';
 import { Button, EmptyState, IconButton, Select } from '../../../renderer/ui/controls';
 import { ICON } from '../../../renderer/ui/icons';
 import { isMemoryText, MAX_FIRMWARE_CHARACTERS, MAX_SKETCH_CHARACTERS } from '../settings';
@@ -257,6 +258,22 @@ function StartPage({ board, project, onPick, onFile, onClose }: { board: BoardPa
           <span>
             <strong>{s('codeFromCircuit')}</strong>
             <small>{starter.parts.length > 0 ? `${s('codeFromCircuitParts')}: ${starter.parts.join(', ')}` : s('codeFromCircuitNone')}</small>
+          </span>
+        </button>
+        <button
+          type="button"
+          className="nl-code-card nl-code-card--main"
+          data-testid="sim-code-blocks"
+          onClick={() => {
+            // The card stands beside the bench, where the circuit is seen while it is programmed.
+            uiStore.setState({ benchCard: 'blocks' });
+            setWorkspace('design3d');
+          }}
+        >
+          <Blocks {...ICON} />
+          <span>
+            <strong>{s('codeBlocks')}</strong>
+            <small>{s('codeBlocksText')}</small>
           </span>
         </button>
         <button type="button" className="nl-code-card nl-code-card--main" data-testid="sim-code-empty" onClick={() => onPick('program.ino', emptySketch(locale))}>

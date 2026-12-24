@@ -17,6 +17,7 @@ import { networkPort } from '../integration/network/network';
 import { SimulationService } from '../integration/simulation/service';
 import { observeStrain } from '../integration/simulation/damage';
 import { setFrameDisplay } from '../integration/simulation/recorder';
+import { serialStore } from '../integration/simulation/serialStore';
 import { openSpiceNetlist } from '../integration/simulation/spiceImport';
 import { companionStore } from '../integration/simulation/companion';
 import { visualsStore } from '../integration/simulation/visuals';
@@ -49,7 +50,8 @@ const adapter: NotredaModule<'@notreda/simulation'> = {
     });
     // The screens of the 3D view show the pictures of the run.
     active.store.subscribe(() => {
-      const { visuals, strain, simulatedTime: time, analysisType, status } = active.store.getState();
+      const { visuals, strain, simulatedTime: time, analysisType, status, serial } = active.store.getState();
+      if (serialStore.getState().logs !== serial) serialStore.setState({ logs: serial });
       const shown = visualsStore.getState();
       if (shown.strain !== strain && Object.keys(strain).length > 0) {
         // Parts burn over the time of a live run; the state of an operating point is one that lasts.

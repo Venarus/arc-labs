@@ -2,13 +2,14 @@
  * The tools of the application: everything that is neither drawing nor running a circuit. The tools button of
  * the toolbar, the menu "Tools" and the command palette all list this table, so a new tool is one entry here.
  */
-import { BatteryMedium, BookOpenCheck, Bot, Box, CircuitBoard, Clapperboard, ClipboardList, Dices, GraduationCap, Lamp, Puzzle, SearchX, ShoppingCart, Stethoscope, Wifi } from 'lucide-react';
+import { BatteryMedium, Blocks, BookOpenCheck, Bot, Box, CircuitBoard, Clapperboard, ClipboardList, Dices, GraduationCap, Lamp, Puzzle, SearchX, ShoppingCart, Stethoscope, Wifi } from 'lucide-react';
 import type { ComponentType, ReactNode } from 'react';
 import { useStore } from '../app/hooks';
 import { projectController } from '../app/projectController';
 import { setWorkspace } from '../app/services';
 import { uiStore } from '../app/stores';
 import { AdvisorCard } from './Advisor';
+import { BlocksCard } from './code/BlocksCard';
 import { NetworkCard } from './code/NetworkCard';
 import { HomeworkCard } from './learn/HomeworkCard';
 import { LessonCard } from './learn/LessonCard';
@@ -111,6 +112,15 @@ export const TOOLS: readonly ToolEntry[] = [
     text: ['Gizli bir arızayı ölçerek bulun', 'Find a hidden fault by measuring'],
     keywords: ['arıza', 'kopuk', 'bozuk', 'ölçüm', 'exercise'],
     card: FaultCard,
+  },
+  {
+    id: 'blocks',
+    group: 'code',
+    icon: <Blocks {...ICON} />,
+    title: ['Bloklarla kodlama', 'Coding with blocks'],
+    text: ['Blokları sürükleyin, Arduino kodu yanında yazılsın', 'Drag blocks and see the Arduino code they stand for'],
+    keywords: ['blok', 'scratch', 'sürükle', 'kod', 'program', 'arduino', 'başlangıç', 'block'],
+    card: BlocksCard,
   },
   {
     id: 'network',

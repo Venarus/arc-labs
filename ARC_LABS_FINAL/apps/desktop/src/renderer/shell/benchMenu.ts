@@ -23,6 +23,7 @@ const TEXT = {
   press: ['Bas ve bırak', 'Press and let go'],
   toggle: ['Konumunu değiştir', 'Switch over'],
   code: ['Kodunu aç', 'Open its code'],
+  blocks: ['Bloklarla kodla', 'Code with blocks'],
   color: ['Rengi: {name}', 'Colour: {name}'],
   black: ['siyah', 'black'],
   red: ['kırmızı', 'red'],
@@ -76,6 +77,7 @@ function componentEntries(componentId: string, say: ReturnType<typeof sayIn<type
         setWorkspace('simulation');
       },
     });
+    if (programmablePart(definition)?.kind === 'board') own.push({ id: 'blocks', label: say('blocks'), run: () => openTool('blocks') });
   }
   own.push({ id: 'wire', label: say('connect'), run: () => uiStore.setState({ tool: 'wire' }) });
   // "Select" is no action here: the click has selected the part.
