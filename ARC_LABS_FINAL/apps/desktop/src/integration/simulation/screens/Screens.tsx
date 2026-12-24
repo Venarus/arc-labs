@@ -41,7 +41,7 @@ const docked = (picture: Picture): boolean => picture.kind !== 'content' || pict
  * strip shine can be read without walking the camera up to the part.
  */
 export function ScreenDock({ project, result }: { project: Project | null; result: SimulationResult | null }) {
-  const { t, locale } = useT();
+  const { t, language } = useT();
   const visuals = useStore(visualsStore, (state) => state.visuals);
   const definitions = useStore(libraryStore, (state) => state.byId);
   const selection = useStore(uiStore, (state) => state.selection);
@@ -74,9 +74,9 @@ export function ScreenDock({ project, result }: { project: Project | null; resul
               data-selected={selection?.kind === 'component' && selection.id === component.id}
               onClick={() => setSelection({ kind: 'component', id: component.id })}
             >
-              <ScreenCanvas picture={picture} label={`${component.reference} — ${name[locale] ?? name.tr}`} />
+              <ScreenCanvas picture={picture} label={`${component.reference} — ${name[language] ?? name.tr}`} />
               <span>
-                <b>{component.reference}</b> {name[locale] ?? name.tr}
+                <b>{component.reference}</b> {name[language] ?? name.tr}
               </span>
             </button>
           ))}

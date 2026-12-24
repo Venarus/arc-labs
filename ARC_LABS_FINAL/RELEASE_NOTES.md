@@ -1,8 +1,50 @@
 # RELEASE_NOTES — Sürüm Notları
 
-## Yayımlanmamış — geliştirme (0.12.0 sonrası, 20 Aralık 2026)
+## 0.13.0 — 24 Aralık 2026
 
-Bu bölümdeki değişiklikler kaynakta vardır; **paketlenmemiş ve dağıtılmamıştır**, sürüm numarası 0.12.0’dır.
+Bu sürümde **kütüphanedeki her parça simülasyonda çalışır** ve kartlara programı uygulamanın içinde yazarsınız. 0.12.0’dan sonra
+hazırlanan ve dağıtılmamış olan değişiklikler (aşağıdaki “0.13.0’a giden geliştirme”) de bu sürümle gelir.
+Ayrıntı: [DEVELOPMENT_CHANGELOG.md](DEVELOPMENT_CHANGELOG.md), “Increment 4”.
+
+### Simülasyon
+
+- **Simüle edilmeyen parça kalmadı:** 1.793 bileşenin 1.672’sinin modeli vardır, 121’i yalnızca iletkendir (0.12.0’da 505 parça
+  hesaba katılmıyordu). Yeni modeller: geliştirme kartları ve mikrodenetleyiciler, I²C / SPI / tek hat algılayıcılar, bellekler, veri
+  dönüştürücüler, gerçek zaman saatleri, ekran sürücüleri, adreslenebilir LED’ler, motor ve geçit sürücüleri, anahtarlamalı
+  regülatörler, pil şarj entegreleri, radyo, CAN ve kart okuyucu modülleri, laboratuvar aletleri. Model sayısı 503.
+- **Arduino C++ programı yazıp çalıştırma:** 40’tan çok kart ve mikrodenetleyici; sınıflar, `String`, kesmeler, `millis()`, `tone()`,
+  Wire, SPI, seri port. 100’den çok kitaplık başlığı hazırdır (Servo, LiquidCrystal, Adafruit GFX ve ekranları, NeoPixel, FastLED,
+  DHT, OneWire, IRremote, RTClib, MPU6050, BMP280, MFRC522, L298N …). Uno ve Nano HEX dosyası da çalıştırır.
+- **Ekranlar gerçekten yanar:** OLED, TFT, Nokia 5110, TM1637, MAX7219, 7 parçalı göstergeler, LCD 20×4, WS2812B halka ve
+  matrisler; 3D modelin üzerinde, tezgâhın köşesinde ve yeni **Ekranlar** sekmesinde.
+- Boşta kalan bir bacak artık bütün çalıştırmayı durdurmaz; hangi ucun boşta olduğu söylenir.
+
+### Kullanım
+
+- **Kod sekmesi:** renkli editör, tamamlama, satır numaralı Türkçe hata iletileri, örnekler, `.ino` açma ve kaydetme, yanında seri
+  monitör ve bacak listesi. **Devreme göre kod oluştur**, karta bağlı parçaları okuyup çalışan bir ilk program yazar.
+- **Kontroller sekmesi:** her buton, potansiyometre ve algılayıcı için bir kart; sıcaklık, uzaklık, ışık çalışırken sürgüyle değişir.
+- **Karşılama ekranı:** örnekler resimleriyle, ilk adımlar yazıyla. İki yeni örnek: **Park Sensörü** ve **Akıllı İstasyon**.
+- **Kablolar anlamına göre renklenir:** besleme kırmızı, toprak siyah, her sinyal ayrı renk. İsteyen rengi elle seçer.
+- Simülasyon paneli tezgâhın yanına alınabilir; sekmeler gruplandı; komut paleti (Ctrl+K) panelleri ve araçları da bulur.
+- “Buton ile LED” örneğinin direnci 470 Ω oldu: LED anma akımının altında çalışır, uyarı vermez.
+
+### Düzeltilen hatalar (seçme)
+
+- Tersine çevrilmiş adres bacakları (DS1621, LM75A, PCF8591, ADC0809), LCD’de dördüncü satır, LM386 kazanç ağı.
+- Yüksek empedansa geçen çıkışın hattı çekmesi, akım sınırlı kaynaklarda çözücünün döngüye girmesi, akımla sürülen bobinde salınım.
+- Yanlış yazılmış ya da takma adla verilmiş model bacağının sessizce boşta kalması.
+- Sessizlikten sonra başlayan sesin frekansının ilk anda yanlış ölçülmesi (buzzer, multimetre).
+- Komut paletinin arama yapılmadan yalnızca ilk 60 komutu göstermesi; HEX yüklendi iletisinin kaybolması.
+
+### Sınırlar
+
+Programlar yorumlanır (makine kodu üretilmez); WiFi ve Bluetooth benzetilmez; genişleme paketinin parça değerleri veri sayfasıyla
+karşılaştırılmamıştır; kurulum dosyası imzasızdır. Tamamı: [KNOWN_LIMITATIONS.md](KNOWN_LIMITATIONS.md).
+
+## 0.13.0’a giden geliştirme (0.12.0 sonrası, 20 Aralık 2026)
+
+Bu bölümdeki değişiklikler 0.13.0 ile dağıtılır.
 Ayrıntı, değişen dosyalar ve test sonuçları: [DEVELOPMENT_CHANGELOG.md](DEVELOPMENT_CHANGELOG.md); denetim: [DEVELOPMENT_AUDIT.md](DEVELOPMENT_AUDIT.md).
 
 - **Motor sürücüleri simüle edilir:** L293D (dörtlü yarım H köprü, iç kenetleme diyotlarıyla; TI SLRS008D değerleri) ve

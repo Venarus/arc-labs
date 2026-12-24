@@ -4,6 +4,64 @@ Unreleased development after Arc Labs 0.12.0. Nothing here has been packaged, in
 the version number stays 0.12.0 until a release is approved. Audit and plan: [DEVELOPMENT_AUDIT.md](DEVELOPMENT_AUDIT.md).
 Component status: [inventory/INVENTORY_SUMMARY.md](inventory/INVENTORY_SUMMARY.md).
 
+## Increment 4 — every part simulated, programs in the application, live screens (version 0.13.0, 24 December 2026)
+
+### Simulation engine (`packages/simulation`)
+- **All 1,690 parts of the expansion package are bound** (1,577 to a model, 113 conductors; 433 distinct models), the core library has
+  95 models and 8 conductors. The catalogue grew to 503 models. `PLACEHOLDER_MODELS` is gone: nothing is registered without behaviour.
+- **Chip models** are written with a small DSL (`models/library/part.ts`): pins with their kind, supply, environment, parameters, limits and
+  a program over `ChipIo`. Bus protocols are shared (`digital/protocols`: I²C, SPI, 1-Wire, UART, CAN, addressable LEDs). When both ends
+  of a bus are registered and powered, bytes are handed over directly; the waveform is drawn while it is observed or within a budget.
+- **Sketches** (`src/sketch`): lexer, preprocessor, parser, compiler and a virtual machine for Arduino C++; board profiles
+  (`profiles.ts`), the Arduino core (`core.ts`, `arduino.ts`) and libraries (`libraries/`). Errors carry line and column and are Turkish.
+  Uno and Nano still run HEX files on the emulated ATmega328P.
+- Displays report their picture (`ScreenImage`), digits their segments; `RunSnapshot.visuals` carries them to the application.
+- **Loose pins**: a node without a path to ground gets a weak tie after a singular solve and is reported as `CONN_LOOSE_NODE` with the
+  pin; about 280 parts with an open supply pin used to stop the whole run (`NUMERICAL_METHODS.md`).
+
+### Bugs found and fixed in the engine
+- HD44780 with four rows; gain network of the LM386; Nano without a wire on 5V; reversed address pins (DS1621, LM75A, PCF8591, ADC0809);
+  BMP280 P1 calibration; I²C repeated start; false start/stop conditions of the TM1637; charge termination of LTC4054 / MCP73831 / TP4056.
+- A released output pulled its line low before driving 1; a chip pin did not read back its own output; solver cycling on current-limited
+  sources; trapezoidal ringing on current-driven inductors and capacitors; gate drivers undefined in mid-transition.
+- Pin aliases and misspelt model pins silently opened a floating node (`netlist/builder.ts`).
+- Sketches: names like `any`, `handle`, `word` as variables, `word(h, l)`, base-class overloads hidden by a derived `write`, compound
+  operator overloads, 2-D arrays as `char*`, `analogRead(Ax)` on ATtiny / PIC / MSP430, static members and enum constants inside static
+  functions, **default arguments resolved in the scope of the caller instead of the class**, `__DATE__` / `__TIME__`.
+- **Frequency of a signal that starts after silence**: the crossing level of `SignalWindow` stayed in the noise of the quiet window and
+  counted noise as cycles (a 1 kHz tone read 3 kHz in its first window). The level is taken again when the signal outgrows it.
+- An unknown library named ~100 headers in its error; it now names the library that does the same job, or the nearest name.
+
+### 3D engine (`packages/engine3d`)
+- `surface: 'lamps'` and `assets/pictureProjection.ts`: segments, LED rings, matrices and strips of models without texture coordinates light up
+  lamp by lamp; glass of OLED, TFT and LCD modules shows the picture of the controller.
+- `wires/wireAutoColor.ts`: the wire colour `auto` follows what a wire carries (typed pins, polarity marks, the net it joins).
+
+### Application (`apps/desktop`)
+- Code panel (`workbench/code.tsx`, `CodeEditor.tsx`, `completions.ts`), examples per board (`sketches.ts`), code from the circuit
+  (`starter.ts`, `circuitSketch.ts`), control cards (`controls.tsx`, `sliderScale.ts`), live screens (`screens/`, `workbench/screens.tsx`),
+  side layout of the workbench, grouped tabs, compact serial monitor.
+- Welcome screen with pictures of the examples and first steps. `scripts/build-examples.mjs` writes the pictures and types the sketches of
+  `examples/sketches`; new examples `park-sensoru` and `akilli-istasyon`. `led-buton` uses 470 Ω (was 330 Ω: 21 mA through a 20 mA LED).
+- The command palette showed only the first 60 commands without a search and left out “Simülasyonu başlat”; the message of a loaded HEX file was lost
+  when the panel changed its layout.
+
+### Tests
+- New: `sketch/*` (language, core, buses, libraries), model tests of every new family, `engine/loose-nodes`, `instruments/signal-window`,
+  `assets/pictureProjection`, `unit/starter-sketch` (every rule on every board in both languages), `unit/screens`, `unit/slider-scale`,
+  automatic wire colours with real parts, e2e/28 (write, correct and run a program; change distance and temperature while the circuit runs).
+- Changed on purpose: e2e 06, 08, 09, 12, 17, 23 and 27 (every part is simulated, new tab order, 470 Ω in the example, six examples).
+
+### Limits of this increment (also in KNOWN_LIMITATIONS.md)
+- Sketches are interpreted: instruction times are averages of the processor family, memory limits are not checked, no HEX comes out. No templates,
+  `std::`, `ISR(...)`, WiFi, Bluetooth, FreeRTOS, file systems.
+- Modules are functional models; the values of the expansion parts are those of the package and were not compared with data sheets.
+- Boards other than the Uno were not tried end to end in the running application; the pixel libraries for SPI displays do not draw SCK / MOSI.
+
+### Not done in this increment
+- Stepping through a sketch and watching variables; HEX output through a real compiler; RP2040 emulation; the 14 Arduino circuits of the circuit
+  library still run machine code. Suggested order: `docs/DEVIR_NOTLARI.md` §6.
+
 ## Increment 3 — command system, engineering workspace, drawing export, simulation history (20 December 2026)
 
 Local Git: `increment-2` → `45d7721` (command palette, context menus, layouts) → `61d15fa` (schematic and board drawings) →

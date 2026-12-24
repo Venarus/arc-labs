@@ -18,7 +18,7 @@
 import { spawn, spawnSync } from 'node:child_process';
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const appRoot = path.join(root, 'apps', 'desktop');
@@ -99,20 +99,24 @@ const child = spawn(
   ],
   { cwd: root, stdio: 'inherit', env: environment },
 );
+/** Paths inside the reports are relative to the repository: the folder of the user is nobody's business. */
+const withoutRoot = (text) => text.replaceAll(`${pathToFileURL(root).href}/`, '').replaceAll(`${root}${path.sep}`, '').replaceAll(`${root.replaceAll('\\', '/')}/`, '');
+
 child.on('exit', (code) => {
   // The text report is written with the colours of the terminal; store it as plain text.
   if (existsSync(textReport)) {
-    writeFileSync(textReport, readFileSync(textReport, 'utf8').replace(/\u001b\[[0-9;]*m/g, ''), 'utf8');
+    writeFileSync(textReport, withoutRoot(readFileSync(textReport, 'utf8').replace(/\u001b\[[0-9;]*m/g, '')), 'utf8');
   }
   if (existsSync(junitReport)) {
     // Counts per test file, taken from the JUnit report of this run.
-    const xml = readFileSync(junitReport, 'utf8');
+    const xml = withoutRoot(readFileSync(junitReport, 'utf8'));
+    writeFileSync(junitReport, xml, 'utf8');
     const cases = [...xml.matchAll(/<testcase\b([^>]*?)(\/>|>([\s\S]*?)<\/testcase>)/g)].map((match) => {
       const attributes = match[1] ?? '';
       const body = match[3] ?? '';
       const read = (name) => new RegExp(`${name}="([^"]*)"`).exec(attributes)?.[1] ?? '';
       const status = /<failure\b/.test(body) ? 'failed' : /<skipped\b/.test(body) ? 'skipped' : 'passed';
-      return { name: read('name'), file: read('file').replaceAll('\\', '/').split('/tests/e2e/').pop() ?? '', seconds: Number(read('time')) || 0, status };
+      return { name: read('name'), file: read('file').replaceAll('\\', '/').split('tests/e2e/').pop() ?? '', seconds: Number(read('time')) || 0, status };
     });
     const byFile = {};
     for (const entry of cases) {

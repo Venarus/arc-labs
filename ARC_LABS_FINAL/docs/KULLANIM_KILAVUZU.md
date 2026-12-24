@@ -1,6 +1,6 @@
 # Arc Labs — Kullanım Kılavuzu
 
-Sürüm 0.12.0 (ön sürüm). Bu kılavuz, uygulamayı ilk kez açan birinin bir devreyi tezgâhta kurup
+Sürüm 0.13.0 (ön sürüm). Bu kılavuz, uygulamayı ilk kez açan birinin bir devreyi tezgâhta kurup
 simüle etmesini, şemasını görmesini, kartını çizmesini ve üretim dosyalarını almasını anlatır.
 Buradaki bütün ekran görüntüleri çalışan uygulamadan, otomatik uçtan uca testler sırasında
 alınmıştır.
@@ -26,17 +26,17 @@ alınmıştır.
 13. [Ayarlar](#13-ayarlar)
 14. [Klavye ve fare](#14-klavye-ve-fare)
 15. [Sık karşılaşılan durumlar](#15-sık-karşılaşılan-durumlar)
-16. [Geliştirme sürümündeki eklemeler](#16-geliştirme-sürümündeki-eklemeler) (0.12.0 kurulumunda yoktur)
+16. [Geliştirme sürümündeki eklemeler](#16-geliştirme-sürümündeki-eklemeler) (0.12.0 sonrası; 0.13.0’da vardır)
 
 ## 1. Kurulum ve başlatma
 
 | Yol | Ne yapılır |
 | --- | --- |
-| Kurulum programı | `Arc-Labs-Setup-0.12.0-x64.exe` çalıştırılır. Kurulum kullanıcıya özeldir, yönetici hakkı istemez; Başlat menüsüne kısayol ekler ve `.arclabs` dosyalarını uygulamayla ilişkilendirir. Dosya **imzasız** olduğundan Windows SmartScreen “bilinmeyen yayıncı” uyarısı gösterebilir |
-| Taşınabilir sürüm | `Arc-Labs-0.12.0-x64-portable.zip` bir klasöre açılır, `Arc Labs.exe` çalıştırılır. Kurulum gerekmez |
+| Kurulum programı | `Arc-Labs-Setup-0.13.0-x64.exe` çalıştırılır. Kurulum kullanıcıya özeldir, yönetici hakkı istemez; Başlat menüsüne kısayol ekler ve `.arclabs` dosyalarını uygulamayla ilişkilendirir. Dosya **imzasız** olduğundan Windows SmartScreen “bilinmeyen yayıncı” uyarısı gösterebilir |
+| Taşınabilir sürüm | `Arc-Labs-0.13.0-x64-portable.zip` bir klasöre açılır, `Arc Labs.exe` çalıştırılır. Kurulum gerekmez |
 | Kaynaktan | `npm ci`, `npm run build`, `npm start` (bkz. [GELISTIRICI_KILAVUZU.md](GELISTIRICI_KILAVUZU.md)) |
 
-Gereksinim: Windows 10 ya da 11, 64 bit (0.12.0 Windows 11 üzerinde denenmiştir; 0.11.x Windows 10 22H2’de denenmişti). Node.js, Blender ya da
+Gereksinim: Windows 10 ya da 11, 64 bit (0.13.0 Windows 11 üzerinde denenmiştir; 0.11.x Windows 10 22H2’de denenmişti). Node.js, Blender ya da
 başka bir program gerekmez. Uygulama internete bağlanmaz; telemetri yoktur. Ayarlar, günlükler ve
 kurtarma kopyaları yalnızca bu bilgisayarda tutulur (konumu: Ayarlar › Gizlilik › “Uygulama verileri”).
 
@@ -53,16 +53,18 @@ kurtarma kopyaları yalnızca bu bilgisayarda tutulur (konumu: Ayarlar › Gizli
   basabilirsiniz. Bağlantılar, değerler ve yerleşim değişmez; hangi bileşenlerin yenilendiği
   Mesajlar panelinde yazar ve dosyanız, projeyi kaydedene kadar olduğu gibi kalır. Yenilenemeyen
   bir parça da orada adıyla söylenir: güncel tanımı için parçayı silip kütüphaneden yeniden ekleyin.
-- **Son Projeler**: son açtıklarınız; dosyası taşınmış olanlar işaretlenir.
+- **Son Projeler**: son açtıklarınız; ilk dördü görünür, gerisi **… proje daha göster** ile açılır. Dosyası taşınmış olanlar işaretlenir.
 - **Devre Kütüphanesi** (Ctrl+L): 226 hazır eğitim devresi; aşağıda anlatılır.
-- **Örnek Devreler**: dört hazır proje. Örnekler kopya olarak açılır; kaydettiğinizde kendi dosyanız olur.
+- **Örnek Devreler**: resimleriyle altı hazır proje. Örnekler kopya olarak açılır; kaydettiğinizde kendi dosyanız olur.
 
 | Örnek | İçinde ne var |
 | --- | --- |
 | Buton ile LED | 9 V pil, buton, 470 Ω direnç, kırmızı LED; şeması ve yönlendirilmiş kartı hazır |
 | Gerilim Bölücü | 10 kΩ / 4,7 kΩ; multimetre ve DC taraması için uygun |
 | RC Şarj Devresi | 10 kΩ + 100 µF; geçici durum analizi ve osiloskop ayarlı |
-| Arduino ile Yanıp Sönen LED | Arduino Uno, D13’te LED; canlı simülasyon ve örnek program yüklü |
+| Arduino ile Yanıp Sönen LED | Arduino Uno, D13’te LED; canlı simülasyon ve derlenmiş örnek program yüklü |
+| Park Sensörü | HC-SR04, dört haneli gösterge, üç LED, buzzer ve düzenlenebilir Arduino programı. Çalışırken **Kontroller** sekmesinden engel mesafesini kaydırın |
+| Akıllı İstasyon | DHT22, OLED ekran, 12 LED’li halka, servo, potansiyometre, buton ve buzzer; hepsi tek programda |
 
 ### Devre Kütüphanesi
 
@@ -178,7 +180,9 @@ bağlayabilirsiniz.
 ucunun pin kimlikleriyle saklanır: bileşeni taşıdığınızda kablo onu izler; kabloların ekranda
 kesişmesi elektriksel bağlantı oluşturmaz.
 
-**Kablo rengi.** Kablo Çiz aracı seçiliyken tezgâhın üstünde bir renk paleti belirir: siyah,
+**Kablo rengi.** Varsayılan renk **Otomatik**tir: beslemeye giden kablo kırmızı, toprağa giden siyah,
+her sinyal ayrı bir renkte çizilir; aynı hattın kabloları aynı rengi alır. Kablo Çiz aracı seçiliyken
+tezgâhın üstünde bir renk paleti belirir: otomatik, siyah,
 kırmızı, mavi, yeşil, sarı, turuncu, beyaz, mor, gri, kahverengi ve kendi seçeceğiniz **özel renk**.
 Seçtiğiniz renk, çizeceğiniz kabloların rengidir (aynı palet kütüphanenin **Kablolar**
 kategorisinin başında da durur). Çizilmiş bir kablonun rengini değiştirmek için **Seç** aracıyla
@@ -257,7 +261,7 @@ Her bileşenin dört **yetenek göstergesi** vardır:
 | Gösterge | Anlamı | Çekirdek kütüphane (103) | Genişleme paketi (1.690) |
 | --- | --- | --- | --- |
 | 3D | 3D modeli var | 103 | 1.690 (model üst verisiyle tutarlı; ölçüleri üretici belgesiyle doğrulanmamış) |
-| SİM | Simülasyonda hesaplanır | 80 bileşenin modeli var (79’u doğrulanmış, 1’i deneysel); 8’i yalnızca iletken (breadboard, kablolar); 15’inin modeli yok | 1.088 parça **aile modeliyle** simüle edilir (gösterge turuncu: değerler doğrulanmamış); 112’si yalnızca iletken (bağlantı elemanları); 490’ının modeli yok, devrede hesaba katılmaz |
+| SİM | Simülasyonda hesaplanır | 95 bileşenin modeli var; 8’i yalnızca iletken (breadboard, kablolar) | 1.577 parça türünün modeliyle simüle edilir (gösterge turuncu: parçanın değerleri doğrulanmamış); 113’ü yalnızca iletken (bağlantı elemanları) |
 | ŞEMA | Şemada çizilir | 82 bağlı sembol + 14 blok sembol | 536 genel sembol + 1.142 blok sembol; bacak işlevleri doğrulanmamış |
 | PCB | Ayak izi var | 67 bileşen: 48’i doğrulanmış desenle tam eşleşir, 17’si uyumlu bir desen kullanır, 2’sinin deseni doğrulanmamıştır. 29 parçanın ayak izi yoktur (§10) | 1.678 parça: 909 yerleşik ayak izi, 769 modelden üretilmiş (doğrulanmamış) lehim deseni |
 
@@ -293,7 +297,8 @@ köprüsü, kollu klemensler, lehim istasyonu): şemada ve kartta yer almazlar.
 
 ## 6. Simülasyon
 
-**Simülasyon** sekmesi tezgâhı üstte, analiz ayarlarını ve sonuçları altta gösterir.
+**Simülasyon** sekmesi tezgâhı üstte, çalıştırma düğmelerini ve sekmeleri altta gösterir. Geniş ekranda
+çalıştırma çubuğunun sağındaki **yerleşim düğmesi** paneli tezgâhın yanına alır.
 
 ![DC çalışma noktası: LED yanıyor](screenshots/urun-03-simulasyon-led-yaniyor.png)
 
@@ -325,15 +330,24 @@ kaydırır.
 
 ![AC taraması: kazanç ve faz](screenshots/urun-27-ac-taramasi.png)
 
-**Kontroller** sekmesi devredeki buton, anahtar, potansiyometre ve sensör girdilerini gösterir.
-Canlı analiz çalışırken buradaki değişiklikler anında uygulanır: butona basarsınız, LED yanar.
+**Kontroller** sekmesinde devredeki her buton, anahtar, potansiyometre ve algılayıcının bir kartı vardır:
+sıcaklık, uzaklık, ışık gibi ortam değerleri sürgüyle ya da yazılarak verilir. Canlı analiz çalışırken
+değişiklikler anında uygulanır: butona basarsınız, LED yanar. **Basılı tut** düğmesi yalnızca basarken etkindir.
+Yedi parçadan sonra bir arama kutusu çıkar.
+
+**Ekranlar** sekmesi çalışan devrede bir şey gösteren her parçayı büyük çizer: OLED ve TFT ekranlar, LCD,
+yedi parçalı göstergeler, LED şerit, halka ve matrisler. Altında ışıklar, motorlar, röleler ve sesler
+durumlarıyla sıralanır (servo açısı, motor hızı, buzzer frekansı). Aynı ekranlar 3D görünümün sağ altında küçük
+olarak ve parçanın kendi modelinin üzerinde de ışır; karta tıklayınca parça 3D’de seçilir.
+
+![Akıllı istasyon çalışırken: Ekranlar sekmesi](screenshots/urun-71-akilli-istasyon.png)
 
 ![Canlı simülasyon: butona basıldı](screenshots/urun-32-canli-buton-basili.png)
 
 **3D görünümde sonuçlar.** LED’ler hesaplanan akımla yanar (parlaklık = akım / 20 mA); genişleme
 paketinin LED’leri de böyledir. Çekirdek kütüphanenin DC motoru, servosu ve adım motoru hesaplanan
 hız ve açıyla döner; genişleme paketinin motorları ve servoları simüle edilir ama modelleri dönmez
-(durumları Sonuçlar sekmesinde ve etiketlerde görünür). İki anahtar
+(durumları Ekranlar ve Sonuçlar sekmelerinde görünür). İki anahtar
 ağ gerilimlerini ve pin akımlarını tezgâhın üzerinde etiket olarak gösterir; etiketler birbirini
 örtmez, yakınlaştıkça daha fazlası görünür.
 
@@ -344,7 +358,7 @@ işaretlenir ve 3D görünümden kaldırılır; yeniden çalıştırmanız gerek
 
 **Tanılama iletileri.** Uygulama şu durumları Türkçe olarak bildirir: bağlanmamış bacak, boşta
 düğüm, kısa devre, toprak bulunamadı (bilgi notu: gerilimler hangi düğüme göre verildi),
-simülasyon modeli olmayan bileşen (açık devre sayıldı), bir bileşenin akım sınırının aşılması,
+programdaki yanlış ya da çalışırken durduran hata, bir bileşenin akım sınırının aşılması,
 yakınsama sorunu, girişi olmayan AC taraması ya da kaynağı seçilmemiş DC taraması. Bir çalışma
 başarısız olursa nedeni tezgâhın içinde, sonuçların üstündeki kırmızı şeritte de yazar.
 
@@ -354,10 +368,9 @@ osiloskobun boş kanalı. Toprakla bağı olmayan ama kendi kaynağı olan bir b
 beslenen giriş tarafı, ayrı kaynaklı röle kontak devresi) “yalıtılmış devre” bilgi notuyla
 bildirilir ve kendi kaynağının eksi ucuna göre çözülür.
 
-**Genişleme paketinin parçaları.** 1.088’i türünün genel modeliyle (aile modeli) simüle edilir;
-değerleri paketin doğrulanmamış verisidir (§5). Modeli olmayan bir parça (mikrodenetleyici kartı,
-sensör modülü, seri arayüzlü ekran …) devrede açık devre sayılır ve tanılamada adıyla söylenir:
-böyle bir devrenin sonucu eksiktir.
+**Genişleme paketinin parçaları** türlerinin modeliyle simüle edilir; değerleri paketin doğrulanmamış
+verisidir (§5). Boş bırakılan bir besleme ya da giriş ucu çalıştırmayı durdurmaz: hangi ucun boşta olduğu
+bir notla söylenir.
 
 ![Başarısız çalışmanın nedeni](screenshots/urun-41-simulasyon-basarisiz.png)
 
@@ -410,16 +423,30 @@ Bütün okumalar simüle edilen devre durumundan hesaplanır; hiçbir değer ür
 
 ## 8. Arduino programı çalıştırmak
 
-Emülasyon **Arduino Uno R3** ve **Arduino Nano** (ATmega328P, 16 MHz) için vardır. Diğer geliştirme
-kartları 3D’de, şemada ve kartta kullanılabilir, ancak işlemcileri benzetilmez.
+Kütüphanedeki bütün kartlar ve mikrodenetleyiciler programla çalışır: Arduino Uno, Nano, Mega, Leonardo, Micro, ESP32,
+ESP8266, STM32, Raspberry Pi Pico, ATtiny, PIC, 8051 …
+
+![Kod sekmesi, seri monitör ve çalışan ekranlar](screenshots/urun-72-kod-sekmesi.png)
 
 1. Kartı tezgâha yerleştirip devreyi kurun.
-2. Simülasyon › **Mikrodenetleyici** sekmesinde kart için bir **örnek program** seçin ya da
-   **HEX dosyası yükle…** ile kendi derlediğiniz programı yükleyin. Uygulamada derleyici yoktur:
-   program, Arduino IDE’nin ürettiği Intel HEX dosyası olarak verilir.
-3. Analiz türünü **Canlı** ya da **Geçici durum** yapıp çalıştırın.
+2. Simülasyon › **Kod** sekmesinde programa nasıl başlayacağınızı seçin:
+   - **Devreme göre kod oluştur**: karta bağladığınız parçaları okuyup çalışan bir ilk program yazar,
+   - **Örnekler**: kartın bacaklarına göre hazırlanmış kısa programlar,
+   - **Boş kod**, ya da **Dosyadan aç** ile bilgisayarınızdaki bir `.ino` dosyası.
+3. **Yükle ve çalıştır**’a basın. Yanlış varsa satırıyla ve Türkçe açıklamasıyla editörün altında yazar; satıra tıklayınca
+   imleç oraya gider.
+4. Program çalışırken **Seri Port**, **Bacaklar** ve **Kontroller** ile izleyin ve değiştirin. Programı değiştirdiyseniz
+   **Karta yükle** onu yeniden başlatır.
 
-Hazır örnek programlar (11): yanıp sönen LED (D13, yaklaşık 1 Hz), hızlı kare dalga (D13, yaklaşık
+Dil Arduino C++’tır: sınıflar, `String`, diziler, işaretçiler, kesmeler, `millis()`, `tone()`, `analogWrite()` … Yaygın
+kitaplıklar hazırdır; `#include <` yazınca listelenir. Olmayan bir kitaplık için aynı işi gören varsa adı söylenir. WiFi ve
+Bluetooth benzetilmez. Sınırların tamamı: [KNOWN_LIMITATIONS.md §3](../KNOWN_LIMITATIONS.md#3-simülasyon).
+
+**Derlenmiş program (HEX).** Uno ve Nano, Arduino IDE’nin ürettiği Intel HEX dosyasını da çalıştırır; bunlarda gerçek
+ATmega328P işlemcisi komut komut benzetilir. **Kod › Derlenmiş yazılım (HEX)** bölümünden bir örnek seçin ya da dosyanızı
+yükleyin. Kartta HEX varken yazdığınız program çalışmaz; HEX’i kaldırınca yeniden o kullanılır.
+
+Hazır örnek programlar (14; üçü seri port içindir): yanıp sönen LED (D13, yaklaşık 1 Hz), hızlı kare dalga (D13, yaklaşık
 1 kHz), buton ile LED (D4 girişi, D13 çıkışı), PWM çıkışı (D6, %25 görev oranı), analog eşik
 (A0 > 2,5 V ise D13 yanar), ADC → PWM (A0’daki gerilim D6’nın görev oranını belirler), 4 bit ikili
 sayıcı (D8…D11), yürüyen ışık (D2…D7), trafik ışığı (D8, D9, D10), 440 Hz ton (D6) ve butonla servo
@@ -429,7 +456,7 @@ konusundaki bir devrede kullanılır.
 
 ![Arduino: osiloskopta D13](screenshots/urun-16-osiloskop-arduino.png)
 
-**Sıfırlama düğmesi.** Uno ve Nano’nun kart üzerindeki sıfırlama düğmesine 3D modelde **Seç**
+**Sıfırlama düğmesi.** Kartın üzerindeki sıfırlama düğmesine 3D modelde **Seç**
 aracıyla basabilirsiniz: basılı tuttuğunuz sürece işlemci sıfırlamada kalır (bacakları giriş olur,
 D13’teki LED söner), bıraktığınızda program ilk komutundan yeniden başlar. Canlı simülasyon bu
 sırada çalışmaya devam eder. Shift ile bırakırsanız düğme basılı kalır; yeniden tıklayınca kalkar.
@@ -660,7 +687,10 @@ Aynı liste uygulamada Yardım › Klavye Kısayolları penceresindedir (Genel, 
 | Durum | Açıklama |
 | --- | --- |
 | LED yanmıyor | Simülasyonu çalıştırdınız mı? Buton açıksa akım akmaz (Kontroller sekmesi). Sonuçlar › Tanılama bölümünde “bağlanmamış bacak” uyarısı var mı? LED’in yönü: uzun bacak anottur |
-| “Model yok (açık devre)” | Bileşenin simülasyon modeli yoktur; 3D’de, şemada ve kartta kullanılabilir, ancak hesaba katılmaz. Kütüphanede SİM göstergesine bakın. Çekirdek kütüphanenin 15, genişleme paketinin 490 parçası böyledir (mikrodenetleyici kartları, sensör modülleri, seri arayüzlü ekranlar, anahtarlamalı regülatörler …); simüle etmek istediğiniz devreyi **SİM** süzgecinin bıraktığı parçalarla kurun |
+| Program çalışmıyor | Kod sekmesinde editörün altına bakın: yanlışın satırı ve açıklaması yazar. Programı değiştirdikten sonra **Karta yükle** gerekir; kartta HEX varsa program yerine o çalışır. LED beklediğiniz bacakta mı? **Bacaklar** listesi neyin nereye bağlı olduğunu gösterir |
+| “Kitaplık benzetimde yok” | İleti, aynı işi gören bir kitaplık varsa adını söyler; `#include <` yazınca hazır olanlar listelenir. WiFi ve Bluetooth yoktur: o bölümleri çıkarın |
+| “… ucu boşta” notu | Bacak hiçbir yere bağlı değildir; devrenin gerisi yine de çözülür. Gerekli bir uçsa (besleme, toprak) kablosunu çekin |
+| Algılayıcı hep aynı değeri veriyor | Sıcaklık, uzaklık, ışık gibi değerleri **Kontroller** sekmesinden siz verirsiniz |
 | Nereden başlayacağımı bilmiyorum | **Devre Kütüphanesi**ni açın (Ctrl+L), “Başlangıç” düzeyini seçin ve bir devre açın: kurulu ve çalışır gelir, açıklaması ne ölçeceğinizi söyler |
 | Kart çok büyük kaldı | PCB Tasarımı araç çubuğunda **Kartı Sığdır** (§10) |
 | Parça breadboard’a oturmuyor | Bacak aralığı deliklere uymuyordur (yüzey montaj parça, 1,27 mm aralıklı TO-92, çift sıralı başlık). Parçayı tezgâha serbest bırakıp bacaklarına kablo bağlayın ya da aynı parçanın delikli (DIP) kılıfını seçin |

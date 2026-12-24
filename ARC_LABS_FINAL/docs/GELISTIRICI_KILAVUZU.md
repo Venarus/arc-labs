@@ -34,14 +34,14 @@ npm workspaces; paket kimlikleri korunmuştur.
 | `packages/components` | `@notreda/components` 1.2.0 | PC 3 | Çekirdek kütüphane (103 bileşen): GLB, küçük resim, metadata; modüller arası bağlama tablosu (`src/bindings`). Genişleme paketleri (`expansions/`, 1.690 bileşen) ve içe aktarma betiği (`scripts/import_expansion.py`) |
 | `packages/simulation` | `@notreda/simulation` 0.1.1 | PC 4 | Devre çözücü, modeller, AVR emülasyonu, ölçü aletleri, SPICE alt kümesi, iş parçacığı istemcisi |
 | `packages/pcb-schematic` | `@notreda/pcb-schematic` 0.3.0 | PC 5 | Şematik ve PCB düzenleyicileri, ERC/DRC, yönlendirici, 3D kart, üretim dışa aktarımı |
-| `apps/desktop` | `@notreda/desktop` 0.12.0 | PC 1 kabuğu + entegrasyon | Electron uygulaması: ana süreç, önyükleme, arayüz kabuğu, adaptörler, entegrasyon katmanı |
+| `apps/desktop` | `@notreda/desktop` 0.13.0 | PC 1 kabuğu + entegrasyon | Electron uygulaması: ana süreç, önyükleme, arayüz kabuğu, adaptörler, entegrasyon katmanı |
 
 Diğer klasörler:
 
 | Yol | İçerik |
 | --- | --- |
 | `assets/` | Çalışma zamanı varlıkları (`models`, `thumbnails`, `metadata`, `symbols`, `footprints`, `breadboards`, `catalog`, `firmware`, `expansions`). **Üretilir:** `npm run assets:sync` paketlerden toplar, `npm run expansions` genişleme paketlerinin tanımlarını yazar; elle düzenlenmez |
-| `examples/` | Dört örnek proje, `index.json`, `firmware/` (11 örnek AVR programı: kaynak, HEX, dizin) |
+| `examples/` | Altı örnek proje, `index.json`, `sketches/` (örneklerin Arduino programları), `previews/` (karşılama ekranındaki resimler), `firmware/` (14 örnek AVR programı: kaynak, HEX, dizin) |
 | `education/` | Devre Kütüphanesi: `src/catalog` (konu başına bir dosya, devre tarifleri), `src/builder` (tariften proje kurar), `src/check` (el hesabıyla karşılaştırır), `src/generate.ts` (`npm run circuits`), `src/survey.ts` (çalışma alanları taraması), `library/` (üretilmiş 226 devre: `index.json`, `definitions.json`, `projects/`), `README.md`, `SOURCES.md` |
 | `tests/` | Modüller arası testler: `unit`, `integration`, `accuracy`, `e2e`; ortak yardımcılar `support` |
 | `benchmarks/results/` | Uygulama ölçümlerinin çıktısı; `baseline/` önceki sürümün aynı bilgisayardaki ölçümleri (`baseline.json` nasıl alındığını yazar) |
@@ -90,7 +90,11 @@ uyumsuz bir modül yalıtılır ve uygulamanın geri kalanı çalışmaya devam 
 | `service.ts` | İş parçacığı istemcisi, çalıştırma yaşam döngüsü (başlat, duraklat, durdur, canlı yeniden başlatma), sonucun devre imzasıyla eşlenmesi, multimetre |
 | `settings.ts`, `signature.ts`, `transforms.ts` | Projede saklanan ayarlar (`extensions['@notreda/simulation']`), devre imzaları, değer dönüşümleri |
 | `spiceExport.ts` | Devrenin SPICE3 netlist olarak yazılması (motorun üreteciyle); ilk kullanımda yüklenir |
-| `workbench/` | Simülasyon çalışma alanının arayüzü: analiz ayarları, sonuçlar, grafik, ölçü aletleri |
+| `workbench/` | Simülasyon çalışma alanının arayüzü: `Workbench.tsx` (çalıştırma çubuğu, sekmeler), `code.tsx` + `CodeEditor.tsx` (Kod sekmesi), `controls.tsx` (kontrol kartları), `screens.tsx` (Ekranlar), sonuçlar, grafik, ölçü aletleri. Metinler `strings.ts` |
+| `workbench/starter.ts`, `circuitSketch.ts` | “Devreme göre kod oluştur”: kurallar (saf, sınanabilir) ve devreden karta bağlı parçaların okunması |
+| `workbench/sketches.ts` | Kod sekmesindeki örnek programlar; bacaklar kartın profilinden seçilir |
+| `visuals.ts`, `screens/` | Çalışan devrede görünen her şey: `pictures.ts` (ne gösteriliyor), `painter.ts` (panel çizimi), `face.ts` (3D modeldeki yüz), `Screens.tsx` (tezgâhın köşesindeki küçük ekranlar) |
+| `programmable.ts` | Programlanabilen parçalar (kart, bellek) ve model kaydı |
 
 ### `integration/eda`
 
@@ -263,6 +267,88 @@ npm run expansions:check # assets/expansions güncel mi
 - **Yükleme.** Çekirdek kütüphane modüllerle birlikte, genişleme paketleri arka planda yüklenir
   (`adapters/components.adapter.ts`, `integration/components/expansions.ts`). Kütüphane 1.793
   bileşenle ölçülmüştür (`PERFORMANCE_REPORT.md` §2, §3a, §5); on binlerce bileşenle ölçülmemiştir.
+
+### Simülasyon modeli eklemek
+
+Modeller `packages/simulation/src/models/library/` altındadır; dosya adı konuyu söyler (`busSensors.ts`, `converters.ts`,
+`memories.ts` …). Yonga düzeyindeki parçalar `chip({ … })` ile yazılır. En kısa tam örnekler: `busSensors.ts` içinde
+`lm75a` ve `bh1750` (I²C algılayıcı), `portExpanders.ts` içinde `pcf8574`.
+
+| Alan | Anlamı |
+| --- | --- |
+| `id`, `aliases`, `tr`, `en`, `category` | Kimlik ve adlar |
+| `pins` | `'vcc=vdd\|vin:p gnd:g scl:c sda:c addr:i-'`: ad, takma adlar ve tür (besleme, toprak, açık kolektör, giriş; `+` / `-` boşken çekilen yön) |
+| `supply` | En düşük gerilim, anma gerilimi, çektiği akım |
+| `environment`, `params` | Ortam girdileri (`temperatureC`, `illuminanceLux`, `distanceM`) ve değiştirilebilen değerler |
+| `program(io)` | Davranış: `io.number(ad)`, `io.high(bacak)`, `io.timePs`; veri yolları `digital/protocols/` altındaki hazır işlevlerle (`serveI2c`, `serveOneWire` …) |
+| `limits`, `check`, `tests` | Modelin sınırları (kullanıcıya gösterilir), neyin sınandığı, test dosyası |
+
+Sonra: `models/index.ts` içindeki listeye ekleyin, `packages/simulation/tests` altına **veri sayfasındaki sayıyla** karşılaştıran bir
+test yazın, `npm run build` ile kataloğu yenileyin. Ekranı olan bir model `visual()` içinde `{ screen: … }` döndürür
+(`library/screens.ts`; örnek: `graphicDisplays.ts`); uygulama onu kendiliğinden üç yerde gösterir.
+
+### Genişleme parçasını bir modele bağlamak
+
+Paketteki tek tek parçalar `packages/components/src/expansions/devices/` tablolarındadır (bir satır = bir parça ya da parça
+ailesi):
+
+```ts
+{ match: /^lm75a$/, family: 'temperature-sensor', model: 'lm75a', inputs: { temperature: 25 } },
+```
+
+`match` parçanın kimliğinin son bölümüne bakar; bacaklar adlarından eşlenir, tutmayan ad için `pins: { model: 'paketteki ad' }`
+yazılır. `inputs` Kontroller sekmesindeki kart olur (`inputs.ts` adını, birimini ve aralığını verir). Ekranı 3D modelde ışıyacak
+parçanın yüzü `faces.ts` içindedir. Yanlış bacak ya da değer `npm run build` sırasında hata verir.
+
+### Kart ya da mikrodenetleyici eklemek
+
+`packages/simulation/src/sketch/profiles.ts` içine bir profil ekleyin: bacak numaraları ve adları, analog / PWM / kesme
+yetenekleri, I²C, SPI, seri port bacakları, LED, işlemci hızı. Kod sekmesi, örnekler, tamamlama, bacak listesi ve “Devreme göre kod
+oluştur” profilden beslenir; arayüzde değişiklik gerekmez. `sketch-examples.test.ts` ve `starter-sketch.test.ts` yeni kartı
+kendiliğinden sınar.
+
+### Arduino kitaplığı eklemek
+
+`packages/simulation/src/sketch/libraries/` altında bir `SketchLibrary` yazın ve `index.ts` listesine ekleyin. `source` Arduino
+C++’tır ve kartın üzerinde çalışacakmış gibi yazılır; I²C yongaları için `notreda_registers.h` içindeki `__I2cDevice` tabanı
+hazır okuma / yazma işlevleri verir (örnek: `measurement.ts` içinde `BH1750`).
+
+```ts
+const LAMP: SketchLibrary = {
+  headers: ['Lamp.h'],
+  source: `
+class Lamp {
+public:
+  int pin;
+  Lamp(int number) { pin = number; }
+  void begin() { pinMode(pin, OUTPUT); }
+  void on() { digitalWrite(pin, HIGH); }
+};
+`,
+  natives: {},
+};
+```
+
+`natives`, C++ ile yazılamayan ya da yavaş kalan işlevler içindir (`'Sınıf::işlev'`). Testi kitaplığın **kendi örneğindeki
+kullanımla** ve yonganın gerçek modeline karşı yazın (`tests/sketch/module-libraries.test.ts`). Karşılığı olmayan yaygın kitaplıklar
+için öneri tablosu: `sketch/compile.ts`, `INSTEAD`.
+
+### “Devreme göre kod oluştur”a parça öğretmek
+
+`workbench/starter.ts` içindeki `RULES` tablosuna modelin kimliğiyle bir kural ekleyin (`analog(...)`, `detector(...)`, `lamp(...)`,
+`motorDriver(...)` hazır kalıplardır). `starter-sketch.test.ts` kuralı bütün kartlarda ve iki dilde derler.
+
+### Örnek proje eklemek
+
+`scripts/build-examples.mjs` içindeki `EXAMPLES` dizisine bir giriş ekleyin: `build(page)` devreyi gerçek arayüzle kurar
+(`put`, `wireUp`, `setParameter`, `program`), `show(page)` resim çekilmeden önce simülasyonu başlatır.
+
+```powershell
+npm run build                              # uygulama ve varlıklar
+npm run build:e2e -w @notreda/desktop      # betiğin kullandığı sınama derlemesi
+node scripts/build-examples.mjs <kimlik>   # examples/<kimlik>.arclabs, previews/<kimlik>.jpg, docs/screenshots/ornek-<kimlik>.png
+npm run assets:sync
+```
 
 ### Devre kütüphanesine devre eklemek
 

@@ -161,7 +161,7 @@ describe.skipIf(!CORE_AVAILABLE)('sample projects of the core', () => {
 
   it('exist', () => {
     expect(samples.filter((sample) => sample.kind === 'fixture').length).toBeGreaterThan(0);
-    expect(samples.filter((sample) => sample.kind === 'product')).toHaveLength(4);
+    expect(samples.filter((sample) => sample.kind === 'product')).toHaveLength(6);
   });
 
   it.each(samples)('$kind sample $file is rendered from the project file alone', async ({ kind, file }) => {
@@ -190,7 +190,7 @@ describe.skipIf(!CORE_AVAILABLE)('sample projects of the core', () => {
       const definition = ws.engine.registry.get(component.definitionId);
       if (kind === 'fixture') expect(definition?.definition.asset).toBeUndefined();
       // The product examples name the model of the component library, as a portable relative path.
-      else expect(definition?.definition.asset?.uri).toMatch(/^models\/[a-z0-9-]+\.glb$/);
+      else expect(definition?.definition.asset?.uri).toMatch(/^(expansions\/[a-z0-9.-]+\/)?models\/[a-z0-9._-]+\.glb$/);
       expect(definition?.pins.length).toBeGreaterThan(0);
     }
     const stats = ws.engine.getStats().scene;

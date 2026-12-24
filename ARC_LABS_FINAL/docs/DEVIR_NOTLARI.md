@@ -1,0 +1,97 @@
+# Devir notları — geliştirmeye buradan başlayın
+
+Bu belge, Arc Labs’ı devralan geliştirici içindir. Amacı ilk gün çalışan bir kurulum ve ilk değişiklik; ayrıntılar bağlantı
+verilen belgelerdedir.
+
+## 1. On dakikada kurulum
+
+Gereken: Windows 10/11 (64 bit), [Node.js 22.18 ya da yenisi](https://nodejs.org), Git.
+
+```powershell
+git clone https://github.com/Venarus/arc-labs.git
+cd arc-labs/ARC_LABS_FINAL
+npm ci            # bağımlılıklar (birkaç dakika)
+npm run build     # paketler, varlıklar, uygulama
+npm start         # uygulama açılır
+```
+
+Geliştirirken `npm run dev` kullanın: arayüz değişiklikleri anında görünür. Komut satırı istemiyorsanız `scripts` klasöründeki
+`baslat.cmd`, `gelistirme.cmd` ve `dogrula.cmd` çift tıklamayla çalışır. Üst klasördeki `ARC_LABS_PC01` … `PC05` projenin eski
+parçalarıdır; yalnızca arşivdir, geliştirme `ARC_LABS_FINAL` içinde yapılır.
+
+## 2. Uygulamayı tanımak
+
+Karşılama ekranındaki **Akıllı İstasyon** örneğini açın → **Simülasyon** → **Çalıştır**. **Kontroller** sekmesinde sıcaklığı 30
+derecenin üstüne kaydırın: OLED’deki sayı, LED halkası ve uyarı LED’i değişir. **Kod** sekmesindeki programı değiştirip **Yükle ve
+çalıştır**’a basın. Bu tek örnek 3D motorundan simülasyona, kod yorumlayıcısından ekranlara kadar her katmandan geçer.
+
+## 3. Kod nerede
+
+| Ne değiştireceksiniz | Nerede |
+| --- | --- |
+| Pencere, menü, paneller, karşılama ekranı | `apps/desktop/src/renderer/shell` |
+| Renkler, boşluklar, yazı boyutları | `apps/desktop/src/styles/tokens.css` (bütün arayüz buradaki belirteçleri kullanır) |
+| Simülasyon çalışma alanı: kod editörü, kontroller, ekranlar, ölçü aletleri | `apps/desktop/src/integration/simulation/workbench` |
+| Arayüz metinleri (Türkçe / İngilizce) | `packages/core/src/locales`, simülasyon için `workbench/strings.ts` |
+| Devre çözücü ve parça modelleri | `packages/simulation/src` (`models/library` parçalar, `solver` çözücü) |
+| Arduino programı: dil, kartlar, kitaplıklar | `packages/simulation/src/sketch` |
+| 3D tezgâh, kablolar, kamera | `packages/engine3d/src` |
+| Parça kütüphanesi ve parçaların modellere bağlanması | `packages/components/src` |
+| Şematik ve PCB | `packages/pcb-schematic/src` |
+
+Paketler birbirini doğrudan çağırmaz; aralarındaki her şey `apps/desktop/src/integration` içinden geçer. Devrenin tek sahibi
+`packages/core`’dur: bir şeyi değiştirmek isteyen `session.dispatch(...)` ile komut gönderir.
+
+Adım adım tarifler (model, parça, kart, Arduino kitaplığı, örnek proje, devre ekleme): [GELISTIRICI_KILAVUZU.md §6](GELISTIRICI_KILAVUZU.md#6-bileşen-eklemek-ve-bağlamak).
+
+## 4. Değişiklikten sonra
+
+```powershell
+npm run typecheck                                          # ≈ 10 s
+npx vitest run --root packages/simulation <dosya adı>      # yalnız ilgili testler
+npm run test                                               # paket + modüller arası testler, ≈ 5 dk
+npm run test:e2e                                           # gerçek uygulama, ≈ 11 dk (bilgisayarı kullanmaya devam edebilirsiniz)
+```
+
+- `packages/` altında bir şey değiştiyse uygulamada görmek için `npm run build:packages`, sonra `npm start`.
+- Tek bir uçtan uca test dosyası: `node scripts/run-e2e.mjs --no-build 28-` (önce `npm run build:e2e -w @notreda/desktop`).
+- Beklenen değerler veri sayfasından ya da el hesabından gelir; simülasyon çıktısından kopyalanmaz. Bir test düşerse önce
+  hangisinin yanlış olduğunu bulun.
+- Yeni bir sınır koyduysanız [KNOWN_LIMITATIONS.md](../KNOWN_LIMITATIONS.md)’ye, kullanıcının gördüğü bir değişiklikse
+  [RELEASE_NOTES.md](../RELEASE_NOTES.md)’a yazın.
+
+Bir pull request açıldığında derleme, tip denetimi ve testler GitHub’da kendiliğinden çalışır; **Actions › Doğrula › Run workflow**
+ile elle de başlatılır (`.github/workflows/dogrula.yml`).
+
+## 5. Yeni sürüm çıkarmak
+
+1. Sürüm numarasını yükseltin: `npm version 0.14.0 --no-git-tag-version` ve
+   `npm version 0.14.0 -w @notreda/desktop --no-git-tag-version`.
+2. `npm run dist` → `release/` altında kurulum programı ve taşınabilir arşiv.
+3. `npm run verify:release` → paketleri kurmadan doğrular.
+4. GitHub’da bir Release açıp iki dosyayı ve `SHA256SUMS.txt`’yi ekleyin.
+
+## 6. Sıradaki işler (önem sırasıyla)
+
+1. **Lisans seçin.** Depoda lisans yok (`UNLICENSED`): herkese açık olsa bile başkaları kodu kullanamaz. Üçüncü taraf lisansları
+   `LICENSE_NOTICES.md` içindedir.
+2. **Parça verilerini doğrulayın.** 1.690 genişleme parçasının değerleri paketten gelir ve veri sayfasıyla karşılaştırılmamıştır.
+   En çok kullanılanlardan başlayın; kayıt yeri `inventory/component-reviews.json`, durum `npm run inventory`.
+3. **Kod imzalama sertifikası.** Kurulum dosyası imzasız olduğu için Windows SmartScreen uyarı verir.
+4. **Kod sekmesi:** değişken izleme ve adım adım çalıştırma; HEX üretmek isterseniz `arduino-cli` bağlantısı (kullanıcının
+   bilgisayarındaki kurulumla).
+5. **Pico için gerçek emülasyon:** `rp2040js` (MIT), Uno’daki `avr8js` gibi bağlanabilir.
+6. **Kütüphane devrelerini Kod sekmesine taşıyın:** 14 Arduino devresi hâlâ hazır HEX kullanıyor; düzenlenebilir program daha
+   öğretici olur.
+7. **Performans:** ekranlı ve çok kablolu devrelerde canlı hız `npm run bench` ile ölçülür; en pahalı iş, sık değişen veri
+   hatlarının dalga biçimidir.
+8. **Denenmemiş ortamlar:** Windows 10, düşük donanım, %125–%200 ekran ölçeği.
+
+## 7. Bilinmesi gerekenler
+
+- `assets/`, `apps/desktop/assets/`, `COMPONENT_SUPPORT_MATRIX.json` ve raporlar **üretilir**; elle düzenlenmez.
+- Bir model eklenince ya da çözücü değişince `packages/simulation/SIMULATION_MODEL_CATALOG.json` ve
+  `packages/simulation/tests/examples` testlerinin karşılaştırdığı örnek çıktıları yenilenir
+  (`node packages/simulation/scripts/run-examples.ts`; yalnızca `iterations` değişmelidir).
+- Devre kütüphanesindeki 993 beklenen değer `npm run circuits:check` ile denetlenir; çözücüye dokunan her değişiklikten sonra
+  çalıştırın.

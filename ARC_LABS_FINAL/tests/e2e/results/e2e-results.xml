@@ -1,545 +1,193 @@
 <?xml version="1.0" encoding="utf-8"?>
 <testsuites>
-	<testcase name="the renderer is sandboxed, isolated and has no Node.js access" time="1.061033" classname="test" file="C:\Users\senem\Desktop\Folders\KiCad Projeleri\Untitled project\Arc-Labs-main\ARC_LABS_FINAL\tests\e2e\product\05-security-layout.test.mjs"/>
-	<testcase name="a strict Content Security Policy is delivered and enforced" time="0.185986" classname="test" file="C:\Users\senem\Desktop\Folders\KiCad Projeleri\Untitled project\Arc-Labs-main\ARC_LABS_FINAL\tests\e2e\product\05-security-layout.test.mjs"/>
-	<testcase name="no request can leave the computer and no window can be opened" time="0.105355" classname="test" file="C:\Users\senem\Desktop\Folders\KiCad Projeleri\Untitled project\Arc-Labs-main\ARC_LABS_FINAL\tests\e2e\product\05-security-layout.test.mjs"/>
-	<testcase name="the application protocol serves only files of the application" time="0.146980" classname="test" file="C:\Users\senem\Desktop\Folders\KiCad Projeleri\Untitled project\Arc-Labs-main\ARC_LABS_FINAL\tests\e2e\product\05-security-layout.test.mjs"/>
-	<testcase name="IPC payloads are validated and paths never come from the renderer" time="0.043204" classname="test" file="C:\Users\senem\Desktop\Folders\KiCad Projeleri\Untitled project\Arc-Labs-main\ARC_LABS_FINAL\tests\e2e\product\05-security-layout.test.mjs"/>
-	<testcase name="blocked attempts are written to the local log; user data stays in the chosen folder" time="0.317361" classname="test" file="C:\Users\senem\Desktop\Folders\KiCad Projeleri\Untitled project\Arc-Labs-main\ARC_LABS_FINAL\tests\e2e\product\05-security-layout.test.mjs"/>
-	<testcase name="the layout adapts to common desktop sizes and keeps the workspace dominant" time="2.324203" classname="test" file="C:\Users\senem\Desktop\Folders\KiCad Projeleri\Untitled project\Arc-Labs-main\ARC_LABS_FINAL\tests\e2e\product\05-security-layout.test.mjs"/>
-	<testcase name="the product build starts without the test hook and behaves the same" time="2.504870" classname="test" file="C:\Users\senem\Desktop\Folders\KiCad Projeleri\Untitled project\Arc-Labs-main\ARC_LABS_FINAL\tests\e2e\product\05-security-layout.test.mjs"/>
-	<testcase name="navigation away from the application is blocked" time="1.626239" classname="test" file="C:\Users\senem\Desktop\Folders\KiCad Projeleri\Untitled project\Arc-Labs-main\ARC_LABS_FINAL\tests\e2e\product\05-security-layout.test.mjs"/>
-	<testcase name="starts in Turkish and activates the four modules of the product" time="2.064529" classname="test" file="C:\Users\senem\Desktop\Folders\KiCad Projeleri\Untitled project\Arc-Labs-main\ARC_LABS_FINAL\tests\e2e\product\06-product-shell.test.mjs"/>
-	<testcase name="offers the five workspaces and every one of them is available" time="0.664053" classname="test" file="C:\Users\senem\Desktop\Folders\KiCad Projeleri\Untitled project\Arc-Labs-main\ARC_LABS_FINAL\tests\e2e\product\06-product-shell.test.mjs"/>
-	<testcase name="lists the 1793 real components with search, categories and capability indicators" time="0.095765" classname="test" file="C:\Users\senem\Desktop\Folders\KiCad Projeleri\Untitled project\Arc-Labs-main\ARC_LABS_FINAL\tests\e2e\product\06-product-shell.test.mjs" failure="a component without a simulation model says so&#10;+ actual - expected&#10;&#10;+ 'SİM:full'&#10;- 'SİM:none'&#10;       ^&#10;">
-		<failure type="testCodeFailure" message="a component without a simulation model says so&#10;+ actual - expected&#10;&#10;+ 'SİM:full'&#10;- 'SİM:none'&#10;       ^">
-[Error [ERR_TEST_FAILURE]: a component without a simulation model says so
-+ actual - expected
-
-+ 'SİM:full'
-- 'SİM:none'
-       ^
-] {
+	<testcase name="the renderer is sandboxed, isolated and has no Node.js access" time="1.610895" classname="test" file="tests\e2e\product\05-security-layout.test.mjs"/>
+	<testcase name="a strict Content Security Policy is delivered and enforced" time="0.136780" classname="test" file="tests\e2e\product\05-security-layout.test.mjs"/>
+	<testcase name="no request can leave the computer and no window can be opened" time="0.235021" classname="test" file="tests\e2e\product\05-security-layout.test.mjs"/>
+	<testcase name="the application protocol serves only files of the application" time="0.100847" classname="test" file="tests\e2e\product\05-security-layout.test.mjs"/>
+	<testcase name="IPC payloads are validated and paths never come from the renderer" time="0.202729" classname="test" file="tests\e2e\product\05-security-layout.test.mjs"/>
+	<testcase name="blocked attempts are written to the local log; user data stays in the chosen folder" time="0.308963" classname="test" file="tests\e2e\product\05-security-layout.test.mjs"/>
+	<testcase name="the layout adapts to common desktop sizes and keeps the workspace dominant" time="2.316222" classname="test" file="tests\e2e\product\05-security-layout.test.mjs"/>
+	<testcase name="the product build starts without the test hook and behaves the same" time="2.582497" classname="test" file="tests\e2e\product\05-security-layout.test.mjs"/>
+	<testcase name="navigation away from the application is blocked" time="1.696063" classname="test" file="tests\e2e\product\05-security-layout.test.mjs"/>
+	<testcase name="starts in Turkish and activates the four modules of the product" time="2.030550" classname="test" file="tests\e2e\product\06-product-shell.test.mjs"/>
+	<testcase name="offers the five workspaces and every one of them is available" time="0.810205" classname="test" file="tests\e2e\product\06-product-shell.test.mjs"/>
+	<testcase name="lists the 1793 real components with search, categories and capability indicators" time="2.719537" classname="test" file="tests\e2e\product\06-product-shell.test.mjs"/>
+	<testcase name="files the parts of the expansion package under groups and says that their data is not verified" time="1.298628" classname="test" file="tests\e2e\product\06-product-shell.test.mjs"/>
+	<testcase name="changes graphics quality and language in the settings and keeps them" time="0.841678" classname="test" file="tests\e2e\product\06-product-shell.test.mjs"/>
+	<testcase name="shows the modules with their real versions and the application version" time="1.207843" classname="test" file="tests\e2e\product\06-product-shell.test.mjs"/>
+	<testcase name="1–3: a new project gets real components from the library, placed with the mouse" time="7.677426" classname="test" file="tests\e2e\product\07-reference-workflow.test.mjs"/>
+	<testcase name="4–5: jumper wires drawn with the wire tool complete the circuit; the nets are the expected ones" time="2.767450" classname="test" file="tests\e2e\product\07-reference-workflow.test.mjs"/>
+	<testcase name="6–8: the simulation computes the circuit; the LED follows the computed current" time="2.298236" classname="test" file="tests\e2e\product\07-reference-workflow.test.mjs"/>
+	<testcase name="9–10: the schematic shows the same components, pins and nets, and edits them in the same project" time="0.846059" classname="test" file="tests\e2e\product\07-reference-workflow.test.mjs"/>
+	<testcase name="10: the netlist of the schematic names the parts, values and nets of the project and is written to a file" time="0.274884" classname="test" file="tests\e2e\product\07-reference-workflow.test.mjs"/>
+	<testcase name="10: the export menu writes the circuit as a SPICE netlist, as the simulation engine solves it" time="0.154649" classname="test" file="tests\e2e\product\07-reference-workflow.test.mjs"/>
+	<testcase name="11–12: the parts are transferred to the board; breadboard and wires are not; footprints are assigned" time="1.357413" classname="test" file="tests\e2e\product\07-reference-workflow.test.mjs"/>
+	<testcase name="13–14: the board is routed automatically and passes the design rule check" time="0.621943" classname="test" file="tests\e2e\product\07-reference-workflow.test.mjs"/>
+	<testcase name="15: the 3D view of the board shows the routed board with the models of the component library" time="1.357574" classname="test" file="tests\e2e\product\07-reference-workflow.test.mjs"/>
+	<testcase name="16: manufacturing files are generated, checked and written; open issues are stated" time="0.315539" classname="test" file="tests\e2e\product\07-reference-workflow.test.mjs"/>
+	<testcase name="17–19: the project is saved, the application closed and started again; everything is restored" time="4.435312" classname="test" file="tests\e2e\product\07-reference-workflow.test.mjs"/>
+	<testcase name="an Arduino Uno with an LED on D13 is built on the bench" time="9.089918" classname="test" file="tests\e2e\product\08-instruments-and-sync.test.mjs"/>
+	<testcase name="the board runs an example program and the oscilloscope measures its square wave" time="1.127553" classname="test" file="tests\e2e\product\08-instruments-and-sync.test.mjs"/>
+	<testcase name="the logic analyzer shows the same square wave for a channel on the net of D13" time="0.341417" classname="test" file="tests\e2e\product\08-instruments-and-sync.test.mjs"/>
+	<testcase name="a component added in the schematic exists in the project and waits for its place on the bench" time="1.541506" classname="test" file="tests\e2e\product\08-instruments-and-sync.test.mjs"/>
+	<testcase name="a physical connection cannot be removed from the schematic; the user is told why" time="0.269214" classname="test" file="tests\e2e\product\08-instruments-and-sync.test.mjs"/>
+	<testcase name="the welcome screen offers the examples of the examples folder" time="1.537353" classname="test" file="tests\e2e\product\09-example-projects.test.mjs"/>
+	<testcase name="&quot;Buton ile LED&quot;: the LED is dark until the button is pressed, then carries the analytic current; the board is routed" time="4.389326" classname="test" file="tests\e2e\product\09-example-projects.test.mjs"/>
+	<testcase name="&quot;Gerilim Bölücü&quot;: the tap voltage is the divider ratio of the values in the file" time="3.847397" classname="test" file="tests\e2e\product\09-example-projects.test.mjs"/>
+	<testcase name="&quot;Gerilim Bölücü&quot;: a DC sweep of the battery and an AC sweep with the battery as the input follow the divider ratio" time="3.716766" classname="test" file="tests\e2e\product\09-example-projects.test.mjs"/>
+	<testcase name="&quot;RC Şarj Devresi&quot;: the capacitor voltage follows 9 V · (1 − e^(−t/τ))" time="3.836477" classname="test" file="tests\e2e\product\09-example-projects.test.mjs"/>
+	<testcase name="&quot;Arduino ile Yanıp Sönen LED&quot;: the program switches the LED every half second of simulated time" time="5.832891" classname="test" file="tests\e2e\product\09-example-projects.test.mjs"/>
+	<testcase name="the example is the expected circuit" time="3.909818" classname="test" file="tests\e2e\product\10-bench-editing.test.mjs"/>
+	<testcase name="a part is moved with the mouse: its position changes in the project, its wires stay attached" time="0.962524" classname="test" file="tests\e2e\product\10-bench-editing.test.mjs"/>
+	<testcase name="the R key turns the selected part by a quarter turn" time="0.035908" classname="test" file="tests\e2e\product\10-bench-editing.test.mjs"/>
+	<testcase name="pulling the LED out of the breadboard opens the circuit; undo seats it again" time="0.915456" classname="test" file="tests\e2e\product\10-bench-editing.test.mjs"/>
+	<testcase name="a wire is selected with a click and removed with Delete; undo brings the connection back" time="0.044582" classname="test" file="tests\e2e\product\10-bench-editing.test.mjs"/>
+	<testcase name="a component is dragged out of the library and dropped onto the breadboard: it is seated where it is dropped" time="0.740087" classname="test" file="tests\e2e\product\10-bench-editing.test.mjs"/>
+	<testcase name="the keyboard edits the bench: arrow keys nudge the selected part by a grid step, Ctrl+D duplicates it" time="0.102075" classname="test" file="tests\e2e\product\10-bench-editing.test.mjs"/>
+	<testcase name="an RC low-pass is built on the breadboard, without a source of its own" time="4.562742" classname="test" file="tests\e2e\product\11-generator-ac-sweep.test.mjs"/>
+	<testcase name="the function generator drives an AC sweep; the plot shows the corner frequency of the circuit" time="0.660237" classname="test" file="tests\e2e\product\11-generator-ac-sweep.test.mjs"/>
+	<testcase name="at the corner frequency the oscilloscope shows the sine attenuated to 1/√2" time="0.410836" classname="test" file="tests\e2e\product\11-generator-ac-sweep.test.mjs"/>
+	<testcase name="the adjustable DC supply sets its voltage; a capacitor takes no direct current" time="0.301200" classname="test" file="tests\e2e\product\11-generator-ac-sweep.test.mjs"/>
+	<testcase name="an AC sweep without an input is refused with a note that says what to connect" time="0.060504" classname="test" file="tests\e2e\product\11-generator-ac-sweep.test.mjs"/>
+	<testcase name="a live simulation follows the push button while it runs; it is paused, resumed and stopped" time="5.381488" classname="test" file="tests\e2e\product\12-live-and-instruments.test.mjs"/>
+	<testcase name="computed voltages and currents are shown as labels in the 3D view on request, in Turkish number format" time="4.280786" classname="test" file="tests\e2e\product\12-live-and-instruments.test.mjs"/>
+	<testcase name="the probes of the multimeter are taken from the selection of the 3D view" time="3.608248" classname="test" file="tests\e2e\product\12-live-and-instruments.test.mjs"/>
+	<testcase name="a compiled program is loaded from a HEX file of the user and runs; a file that is no program is refused" time="3.904633" classname="test" file="tests\e2e\product\12-live-and-instruments.test.mjs"/>
+	<testcase name="parts of the expansion package are put on the bench; an IC turns by itself to straddle the channel" time="6.469241" classname="test" file="tests\e2e\product\13-expansion-parts.test.mjs"/>
+	<testcase name="jumper wires connect leads in holes and the leads of the part that stands free" time="4.374540" classname="test" file="tests\e2e\product\13-expansion-parts.test.mjs"/>
+	<testcase name="the simulation takes the parts in with the models of their families and says what the circuit lacks" time="0.446149" classname="test" file="tests\e2e\product\13-expansion-parts.test.mjs"/>
+	<testcase name="the schematic draws the parts with the pin numbers of the parts" time="0.720314" classname="test" file="tests\e2e\product\13-expansion-parts.test.mjs"/>
+	<testcase name="the parts go to the board with their land patterns, are routed and pass the design rule check" time="1.580870" classname="test" file="tests\e2e\product\13-expansion-parts.test.mjs"/>
+	<testcase name="the 3D view of the board shows the models of the package on their pads" time="1.255866" classname="test" file="tests\e2e\product\13-expansion-parts.test.mjs"/>
+	<testcase name="the manufacturing export states that the generated land pattern is not verified" time="0.162187" classname="test" file="tests\e2e\product\13-expansion-parts.test.mjs"/>
+	<testcase name="the project is saved, the application closed and started again; the parts are all there" time="2.442406" classname="test" file="tests\e2e\product\13-expansion-parts.test.mjs"/>
+	<testcase name="the wires of the 9 V battery leave its studs through a snap connector and never run through the cell" time="3.957365" classname="test" file="tests\e2e\product\14-wire-terminals.test.mjs"/>
+	<testcase name="a motor jumper clears the unrelated meter on placement, rotation and removal without changing pins, waypoints, or nets" time="4.227655" classname="test" file="tests\e2e\product\15-wire-obstacles.test.mjs"/>
+	<testcase name="a transistor switch is built on an empty bench from library parts and jumper wires" time="10.691418" classname="test" file="tests\e2e\product\16-scratch-to-board.test.mjs"/>
+	<testcase name="the schematic of the circuit is drawn on its own: six symbols, every net wired" time="0.248496" classname="test" file="tests\e2e\product\16-scratch-to-board.test.mjs"/>
+	<testcase name="one click each: recommended footprint, transfer, automatic placement" time="0.396721" classname="test" file="tests\e2e\product\16-scratch-to-board.test.mjs"/>
+	<testcase name="the board is set to the size its parts need: offered after the placement, one click, one undo step" time="0.290143" classname="test" file="tests\e2e\product\16-scratch-to-board.test.mjs"/>
+	<testcase name="the board routes completely, passes the design rule check and its production files are not blocked" time="0.440775" classname="test" file="tests\e2e\product\16-scratch-to-board.test.mjs"/>
+	<testcase name="the project file brings the circuit and its board back after the application was closed" time="2.698580" classname="test" file="tests\e2e\product\16-scratch-to-board.test.mjs"/>
+	<testcase name="tabs that do not fit are announced by an arrow and brought in by it" time="3.312606" classname="test" file="tests\e2e\product\17-workbench-layout.test.mjs"/>
+	<testcase name="the result tables fit the panel and the analysis settings are not cut off" time="0.464911" classname="test" file="tests\e2e\product\17-workbench-layout.test.mjs"/>
+	<testcase name="the line between the laboratory and the workbench is a handle" time="0.206342" classname="test" file="tests\e2e\product\17-workbench-layout.test.mjs"/>
+	<testcase name="a run that fails says why, in the workbench itself" time="0.226726" classname="test" file="tests\e2e\product\17-workbench-layout.test.mjs"/>
+	<testcase name="an empty bench says where to start, and stops saying it with the first part" time="3.878672" classname="test" file="tests\e2e\product\18-bench-extras.test.mjs"/>
+	<testcase name="a seated resistor is duplicated into the next free holes of the board (Edit menu)" time="0.668670" classname="test" file="tests\e2e\product\18-bench-extras.test.mjs"/>
+	<testcase name="the Edit menu turns the selected part, as the R key does" time="0.605040" classname="test" file="tests\e2e\product\18-bench-extras.test.mjs"/>
+	<testcase name="a view that was turned by hand is not shown as a named view any more" time="1.175226" classname="test" file="tests\e2e\product\18-bench-extras.test.mjs"/>
+	<testcase name="the shortcut list covers the bench and the editors" time="0.413261" classname="test" file="tests\e2e\product\18-bench-extras.test.mjs"/>
+	<testcase name="the wire colour is chosen before drawing and changed afterwards" time="5.581102" classname="test" file="tests\e2e\product\19-interactive-instruments.test.mjs"/>
+	<testcase name="the library offers the wire colours in its wires category" time="0.140874" classname="test" file="tests\e2e\product\19-interactive-instruments.test.mjs"/>
+	<testcase name="the multimeter shows the simulated battery voltage on its own screen" time="0.991741" classname="test" file="tests\e2e\product\19-interactive-instruments.test.mjs"/>
+	<testcase name="the selector of the multimeter is turned on the model and the reading follows" time="0.416865" classname="test" file="tests\e2e\product\19-interactive-instruments.test.mjs"/>
+	<testcase name="a push button on the bench is pressed by holding the mouse on its cap" time="0.508039" classname="test" file="tests\e2e\product\19-interactive-instruments.test.mjs"/>
+	<testcase name="a connection of the schematic is made on the bench with one click, where there is room for a wire" time="0.133540" classname="test" file="tests\e2e\product\19-interactive-instruments.test.mjs"/>
+	<testcase name="a project of version 0.10.0 passed on the command line gets the definitions of today: its button is pressed on the model" time="3.336057" classname="test" file="tests\e2e\product\20-older-projects-and-board-reset.test.mjs"/>
+	<testcase name="the reset button of the Arduino holds the program while it is pressed and starts it again when it is let go" time="6.354760" classname="test" file="tests\e2e\product\20-older-projects-and-board-reset.test.mjs"/>
+	<testcase name="the welcome screen offers the library; the browser lists, searches and filters its circuits" time="1.714740" classname="test" file="tests\e2e\product\21-circuit-library.test.mjs" failure="index.json is the file of education/library">
+		<failure type="testCodeFailure" message="index.json is the file of education/library">
+[Error [ERR_TEST_FAILURE]: index.json is the file of education/library] {
   code: 'ERR_TEST_FAILURE',
   failureType: 'testCodeFailure',
-  cause: AssertionError [ERR_ASSERTION]: a component without a simulation model says so
-  + actual - expected
-  
-  + 'SİM:full'
-  - 'SİM:none'
-         ^
-  
-      at TestContext.&lt;anonymous> (file:///C:/Users/senem/Desktop/Folders/KiCad%20Projeleri/Untitled%20project/Arc-Labs-main/ARC_LABS_FINAL/tests/e2e/product/06-product-shell.test.mjs:94:10)
+  cause: AssertionError [ERR_ASSERTION]: index.json is the file of education/library
+      at TestContext.&lt;anonymous> (tests/e2e/product/21-circuit-library.test.mjs:121:12)
       at async Test.run (node:internal/test_runner/test:1409:7)
-      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
     generatedMessage: false,
     code: 'ERR_ASSERTION',
-    actual: 'SİM:full',
-    expected: 'SİM:none',
-    operator: 'strictEqual',
+    actual: false,
+    expected: true,
+    operator: '==',
     diff: 'simple'
   }
 }
 		</failure>
 	</testcase>
-	<testcase name="files the parts of the expansion package under groups and says that their data is not verified" time="15.012320" classname="test" file="C:\Users\senem\Desktop\Folders\KiCad Projeleri\Untitled project\Arc-Labs-main\ARC_LABS_FINAL\tests\e2e\product\06-product-shell.test.mjs" failure="page.click: Timeout 15000ms exceeded.&#10;Call log:&#10;[2m  - waiting for locator('[data-testid=&quot;category-integrated-circuits&quot;]')[22m&#10;">
-		<failure type="testCodeFailure" message="page.click: Timeout 15000ms exceeded.&#10;Call log:&#10;[2m  - waiting for locator('[data-testid=&quot;category-integrated-circuits&quot;]')[22m">
-[Error [ERR_TEST_FAILURE]: page.click: Timeout 15000ms exceeded.
-Call log:
-[2m  - waiting for locator('[data-testid="category-integrated-circuits"]')[22m
-] {
+	<testcase name="a circuit is opened as an unsaved copy and gives the documented values in the simulation" time="15.858850" classname="test" file="tests\e2e\product\21-circuit-library.test.mjs" failure="page.waitForFunction: Timeout 15000ms exceeded.">
+		<failure type="testCodeFailure" message="page.waitForFunction: Timeout 15000ms exceeded.">
+[Error [ERR_TEST_FAILURE]: page.waitForFunction: Timeout 15000ms exceeded.] {
   code: 'ERR_TEST_FAILURE',
   failureType: 'testCodeFailure',
-  cause: page.click: Timeout 15000ms exceeded.
-  Call log:
-  [2m  - waiting for locator('[data-testid="category-integrated-circuits"]')[22m
-  
-      at TestContext.&lt;anonymous> (C:\Users\senem\Desktop\Folders\KiCad Projeleri\Untitled project\Arc-Labs-main\ARC_LABS_FINAL\tests\e2e\product\06-product-shell.test.mjs:172:14) {
-    name: 'TimeoutError',
-    log: [ `  - waiting for locator('[data-testid="category-integrated-circuits"]')` ]
-  }
-}
-		</failure>
-	</testcase>
-	<testcase name="changes graphics quality and language in the settings and keeps them" time="0.774954" classname="test" file="C:\Users\senem\Desktop\Folders\KiCad Projeleri\Untitled project\Arc-Labs-main\ARC_LABS_FINAL\tests\e2e\product\06-product-shell.test.mjs"/>
-	<testcase name="shows the modules with their real versions and the application version" time="1.209232" classname="test" file="C:\Users\senem\Desktop\Folders\KiCad Projeleri\Untitled project\Arc-Labs-main\ARC_LABS_FINAL\tests\e2e\product\06-product-shell.test.mjs"/>
-	<testcase name="1–3: a new project gets real components from the library, placed with the mouse" time="5.932045" classname="test" file="C:\Users\senem\Desktop\Folders\KiCad Projeleri\Untitled project\Arc-Labs-main\ARC_LABS_FINAL\tests\e2e\product\07-reference-workflow.test.mjs"/>
-	<testcase name="4–5: jumper wires drawn with the wire tool complete the circuit; the nets are the expected ones" time="2.572149" classname="test" file="C:\Users\senem\Desktop\Folders\KiCad Projeleri\Untitled project\Arc-Labs-main\ARC_LABS_FINAL\tests\e2e\product\07-reference-workflow.test.mjs"/>
-	<testcase name="6–8: the simulation computes the circuit; the LED follows the computed current" time="1.930741" classname="test" file="C:\Users\senem\Desktop\Folders\KiCad Projeleri\Untitled project\Arc-Labs-main\ARC_LABS_FINAL\tests\e2e\product\07-reference-workflow.test.mjs"/>
-	<testcase name="9–10: the schematic shows the same components, pins and nets, and edits them in the same project" time="0.689389" classname="test" file="C:\Users\senem\Desktop\Folders\KiCad Projeleri\Untitled project\Arc-Labs-main\ARC_LABS_FINAL\tests\e2e\product\07-reference-workflow.test.mjs"/>
-	<testcase name="10: the netlist of the schematic names the parts, values and nets of the project and is written to a file" time="0.246048" classname="test" file="C:\Users\senem\Desktop\Folders\KiCad Projeleri\Untitled project\Arc-Labs-main\ARC_LABS_FINAL\tests\e2e\product\07-reference-workflow.test.mjs"/>
-	<testcase name="10: the export menu writes the circuit as a SPICE netlist, as the simulation engine solves it" time="0.157741" classname="test" file="C:\Users\senem\Desktop\Folders\KiCad Projeleri\Untitled project\Arc-Labs-main\ARC_LABS_FINAL\tests\e2e\product\07-reference-workflow.test.mjs"/>
-	<testcase name="11–12: the parts are transferred to the board; breadboard and wires are not; footprints are assigned" time="1.159531" classname="test" file="C:\Users\senem\Desktop\Folders\KiCad Projeleri\Untitled project\Arc-Labs-main\ARC_LABS_FINAL\tests\e2e\product\07-reference-workflow.test.mjs"/>
-	<testcase name="13–14: the board is routed automatically and passes the design rule check" time="0.500311" classname="test" file="C:\Users\senem\Desktop\Folders\KiCad Projeleri\Untitled project\Arc-Labs-main\ARC_LABS_FINAL\tests\e2e\product\07-reference-workflow.test.mjs"/>
-	<testcase name="15: the 3D view of the board shows the routed board with the models of the component library" time="1.280917" classname="test" file="C:\Users\senem\Desktop\Folders\KiCad Projeleri\Untitled project\Arc-Labs-main\ARC_LABS_FINAL\tests\e2e\product\07-reference-workflow.test.mjs"/>
-	<testcase name="16: manufacturing files are generated, checked and written; open issues are stated" time="0.328403" classname="test" file="C:\Users\senem\Desktop\Folders\KiCad Projeleri\Untitled project\Arc-Labs-main\ARC_LABS_FINAL\tests\e2e\product\07-reference-workflow.test.mjs"/>
-	<testcase name="17–19: the project is saved, the application closed and started again; everything is restored" time="3.735838" classname="test" file="C:\Users\senem\Desktop\Folders\KiCad Projeleri\Untitled project\Arc-Labs-main\ARC_LABS_FINAL\tests\e2e\product\07-reference-workflow.test.mjs"/>
-	<testcase name="an Arduino Uno with an LED on D13 is built on the bench" time="8.623867" classname="test" file="C:\Users\senem\Desktop\Folders\KiCad Projeleri\Untitled project\Arc-Labs-main\ARC_LABS_FINAL\tests\e2e\product\08-instruments-and-sync.test.mjs"/>
-	<testcase name="the board runs an example program and the oscilloscope measures its square wave" time="15.162576" classname="test" file="C:\Users\senem\Desktop\Folders\KiCad Projeleri\Untitled project\Arc-Labs-main\ARC_LABS_FINAL\tests\e2e\product\08-instruments-and-sync.test.mjs" failure="page.selectOption: Timeout 15000ms exceeded.&#10;Call log:&#10;[2m  - waiting for locator('[data-testid=&quot;sim-mcu-example-A1&quot;]')[22m&#10;">
-		<failure type="testCodeFailure" message="page.selectOption: Timeout 15000ms exceeded.&#10;Call log:&#10;[2m  - waiting for locator('[data-testid=&quot;sim-mcu-example-A1&quot;]')[22m">
-[Error [ERR_TEST_FAILURE]: page.selectOption: Timeout 15000ms exceeded.
-Call log:
-[2m  - waiting for locator('[data-testid="sim-mcu-example-A1"]')[22m
-] {
-  code: 'ERR_TEST_FAILURE',
-  failureType: 'testCodeFailure',
-  cause: page.selectOption: Timeout 15000ms exceeded.
-  Call log:
-  [2m  - waiting for locator('[data-testid="sim-mcu-example-A1"]')[22m
-  
-      at TestContext.&lt;anonymous> (C:\Users\senem\Desktop\Folders\KiCad Projeleri\Untitled project\Arc-Labs-main\ARC_LABS_FINAL\tests\e2e\product\08-instruments-and-sync.test.mjs:97:14) {
-    name: 'TimeoutError',
-    log: [ `  - waiting for locator('[data-testid="sim-mcu-example-A1"]')` ]
-  }
-}
-		</failure>
-	</testcase>
-	<testcase name="the logic analyzer shows the same square wave for a channel on the net of D13" time="30.496770" classname="test" file="C:\Users\senem\Desktop\Folders\KiCad Projeleri\Untitled project\Arc-Labs-main\ARC_LABS_FINAL\tests\e2e\product\08-instruments-and-sync.test.mjs" failure="page.waitForSelector: Timeout 30000ms exceeded.&#10;Call log:&#10;[2m  - waiting for locator('[data-testid=&quot;sim-la-measurements&quot;] tbody tr') to be visible[22m&#10;">
-		<failure type="testCodeFailure" message="page.waitForSelector: Timeout 30000ms exceeded.&#10;Call log:&#10;[2m  - waiting for locator('[data-testid=&quot;sim-la-measurements&quot;] tbody tr') to be visible[22m">
-[Error [ERR_TEST_FAILURE]: page.waitForSelector: Timeout 30000ms exceeded.
-Call log:
-[2m  - waiting for locator('[data-testid="sim-la-measurements"] tbody tr') to be visible[22m
-] {
-  code: 'ERR_TEST_FAILURE',
-  failureType: 'testCodeFailure',
-  cause: page.waitForSelector: Timeout 30000ms exceeded.
-  Call log:
-  [2m  - waiting for locator('[data-testid="sim-la-measurements"] tbody tr') to be visible[22m
-  
-      at TestContext.&lt;anonymous> (C:\Users\senem\Desktop\Folders\KiCad Projeleri\Untitled project\Arc-Labs-main\ARC_LABS_FINAL\tests\e2e\product\08-instruments-and-sync.test.mjs:143:14) {
-    name: 'TimeoutError',
-    log: [ `  - waiting for locator('[data-testid="sim-la-measurements"] tbody tr') to be visible` ]
-  }
-}
-		</failure>
-	</testcase>
-	<testcase name="a component added in the schematic exists in the project and waits for its place on the bench" time="1.656850" classname="test" file="C:\Users\senem\Desktop\Folders\KiCad Projeleri\Untitled project\Arc-Labs-main\ARC_LABS_FINAL\tests\e2e\product\08-instruments-and-sync.test.mjs"/>
-	<testcase name="a physical connection cannot be removed from the schematic; the user is told why" time="0.478774" classname="test" file="C:\Users\senem\Desktop\Folders\KiCad Projeleri\Untitled project\Arc-Labs-main\ARC_LABS_FINAL\tests\e2e\product\08-instruments-and-sync.test.mjs"/>
-	<testcase name="the welcome screen offers the examples of the examples folder" time="2.197780" classname="test" file="C:\Users\senem\Desktop\Folders\KiCad Projeleri\Untitled project\Arc-Labs-main\ARC_LABS_FINAL\tests\e2e\product\09-example-projects.test.mjs"/>
-	<testcase name="&quot;Buton ile LED&quot;: the LED is dark until the button is pressed, then carries the analytic current; the board is routed" time="4.796870" classname="test" file="C:\Users\senem\Desktop\Folders\KiCad Projeleri\Untitled project\Arc-Labs-main\ARC_LABS_FINAL\tests\e2e\product\09-example-projects.test.mjs"/>
-	<testcase name="&quot;Gerilim Bölücü&quot;: the tap voltage is the divider ratio of the values in the file" time="3.775291" classname="test" file="C:\Users\senem\Desktop\Folders\KiCad Projeleri\Untitled project\Arc-Labs-main\ARC_LABS_FINAL\tests\e2e\product\09-example-projects.test.mjs"/>
-	<testcase name="&quot;Gerilim Bölücü&quot;: a DC sweep of the battery and an AC sweep with the battery as the input follow the divider ratio" time="3.576791" classname="test" file="C:\Users\senem\Desktop\Folders\KiCad Projeleri\Untitled project\Arc-Labs-main\ARC_LABS_FINAL\tests\e2e\product\09-example-projects.test.mjs"/>
-	<testcase name="&quot;RC Şarj Devresi&quot;: the capacitor voltage follows 9 V · (1 − e^(−t/τ))" time="3.251072" classname="test" file="C:\Users\senem\Desktop\Folders\KiCad Projeleri\Untitled project\Arc-Labs-main\ARC_LABS_FINAL\tests\e2e\product\09-example-projects.test.mjs"/>
-	<testcase name="&quot;Arduino ile Yanıp Sönen LED&quot;: the program switches the LED every half second of simulated time" time="5.691306" classname="test" file="C:\Users\senem\Desktop\Folders\KiCad Projeleri\Untitled project\Arc-Labs-main\ARC_LABS_FINAL\tests\e2e\product\09-example-projects.test.mjs"/>
-	<testcase name="the example is the expected circuit" time="4.942107" classname="test" file="C:\Users\senem\Desktop\Folders\KiCad Projeleri\Untitled project\Arc-Labs-main\ARC_LABS_FINAL\tests\e2e\product\10-bench-editing.test.mjs"/>
-	<testcase name="a part is moved with the mouse: its position changes in the project, its wires stay attached" time="0.971569" classname="test" file="C:\Users\senem\Desktop\Folders\KiCad Projeleri\Untitled project\Arc-Labs-main\ARC_LABS_FINAL\tests\e2e\product\10-bench-editing.test.mjs"/>
-	<testcase name="the R key turns the selected part by a quarter turn" time="0.050423" classname="test" file="C:\Users\senem\Desktop\Folders\KiCad Projeleri\Untitled project\Arc-Labs-main\ARC_LABS_FINAL\tests\e2e\product\10-bench-editing.test.mjs"/>
-	<testcase name="pulling the LED out of the breadboard opens the circuit; undo seats it again" time="0.912268" classname="test" file="C:\Users\senem\Desktop\Folders\KiCad Projeleri\Untitled project\Arc-Labs-main\ARC_LABS_FINAL\tests\e2e\product\10-bench-editing.test.mjs"/>
-	<testcase name="a wire is selected with a click and removed with Delete; undo brings the connection back" time="0.050315" classname="test" file="C:\Users\senem\Desktop\Folders\KiCad Projeleri\Untitled project\Arc-Labs-main\ARC_LABS_FINAL\tests\e2e\product\10-bench-editing.test.mjs"/>
-	<testcase name="a component is dragged out of the library and dropped onto the breadboard: it is seated where it is dropped" time="0.738042" classname="test" file="C:\Users\senem\Desktop\Folders\KiCad Projeleri\Untitled project\Arc-Labs-main\ARC_LABS_FINAL\tests\e2e\product\10-bench-editing.test.mjs"/>
-	<testcase name="the keyboard edits the bench: arrow keys nudge the selected part by a grid step, Ctrl+D duplicates it" time="0.089305" classname="test" file="C:\Users\senem\Desktop\Folders\KiCad Projeleri\Untitled project\Arc-Labs-main\ARC_LABS_FINAL\tests\e2e\product\10-bench-editing.test.mjs"/>
-	<testcase name="an RC low-pass is built on the breadboard, without a source of its own" time="4.443921" classname="test" file="C:\Users\senem\Desktop\Folders\KiCad Projeleri\Untitled project\Arc-Labs-main\ARC_LABS_FINAL\tests\e2e\product\11-generator-ac-sweep.test.mjs"/>
-	<testcase name="the function generator drives an AC sweep; the plot shows the corner frequency of the circuit" time="0.592816" classname="test" file="C:\Users\senem\Desktop\Folders\KiCad Projeleri\Untitled project\Arc-Labs-main\ARC_LABS_FINAL\tests\e2e\product\11-generator-ac-sweep.test.mjs"/>
-	<testcase name="at the corner frequency the oscilloscope shows the sine attenuated to 1/√2" time="0.372587" classname="test" file="C:\Users\senem\Desktop\Folders\KiCad Projeleri\Untitled project\Arc-Labs-main\ARC_LABS_FINAL\tests\e2e\product\11-generator-ac-sweep.test.mjs"/>
-	<testcase name="the adjustable DC supply sets its voltage; a capacitor takes no direct current" time="0.260712" classname="test" file="C:\Users\senem\Desktop\Folders\KiCad Projeleri\Untitled project\Arc-Labs-main\ARC_LABS_FINAL\tests\e2e\product\11-generator-ac-sweep.test.mjs"/>
-	<testcase name="an AC sweep without an input is refused with a note that says what to connect" time="0.063076" classname="test" file="C:\Users\senem\Desktop\Folders\KiCad Projeleri\Untitled project\Arc-Labs-main\ARC_LABS_FINAL\tests\e2e\product\11-generator-ac-sweep.test.mjs"/>
-	<testcase name="a live simulation follows the push button while it runs; it is paused, resumed and stopped" time="63.479400" classname="test" file="C:\Users\senem\Desktop\Folders\KiCad Projeleri\Untitled project\Arc-Labs-main\ARC_LABS_FINAL\tests\e2e\product\12-live-and-instruments.test.mjs" failure="page.waitForFunction: Timeout 60000ms exceeded.">
-		<failure type="testCodeFailure" message="page.waitForFunction: Timeout 60000ms exceeded.">
-[Error [ERR_TEST_FAILURE]: page.waitForFunction: Timeout 60000ms exceeded.] {
-  code: 'ERR_TEST_FAILURE',
-  failureType: 'testCodeFailure',
-  cause: page.waitForFunction: Timeout 60000ms exceeded.
-      at waitForLed (C:\Users\senem\Desktop\Folders\KiCad Projeleri\Untitled project\Arc-Labs-main\ARC_LABS_FINAL\tests\e2e\product\12-live-and-instruments.test.mjs:82:14)
-      at C:\Users\senem\Desktop\Folders\KiCad Projeleri\Untitled project\Arc-Labs-main\ARC_LABS_FINAL\tests\e2e\product\12-live-and-instruments.test.mjs:107:27
-      at async withExample (C:\Users\senem\Desktop\Folders\KiCad Projeleri\Untitled project\Arc-Labs-main\ARC_LABS_FINAL\tests\e2e\product\12-live-and-instruments.test.mjs:41:5)
-      at async TestContext.&lt;anonymous> (C:\Users\senem\Desktop\Folders\KiCad Projeleri\Untitled project\Arc-Labs-main\ARC_LABS_FINAL\tests\e2e\product\12-live-and-instruments.test.mjs:98:3) {
+  cause: page.waitForFunction: Timeout 15000ms exceeded.
+      at TestContext.&lt;anonymous> (tests\e2e\product\21-circuit-library.test.mjs:168:14) {
     name: 'TimeoutError',
     log: []
   }
 }
 		</failure>
 	</testcase>
-	<testcase name="computed voltages and currents are shown as labels in the 3D view on request, in Turkish number format" time="3.031817" classname="test" file="C:\Users\senem\Desktop\Folders\KiCad Projeleri\Untitled project\Arc-Labs-main\ARC_LABS_FINAL\tests\e2e\product\12-live-and-instruments.test.mjs" failure="[&quot;8,97 V&quot;,&quot;8,97 V&quot;,&quot;1,95 V&quot;,&quot;0 V&quot;]">
-		<failure type="testCodeFailure" message="[&quot;8,97 V&quot;,&quot;8,97 V&quot;,&quot;1,95 V&quot;,&quot;0 V&quot;]">
-[Error [ERR_TEST_FAILURE]: ["8,97 V","8,97 V","1,95 V","0 V"]] {
-  code: 'ERR_TEST_FAILURE',
-  failureType: 'testCodeFailure',
-  cause: AssertionError [ERR_ASSERTION]: ["8,97 V","8,97 V","1,95 V","0 V"]
-      at file:///C:/Users/senem/Desktop/Folders/KiCad%20Projeleri/Untitled%20project/Arc-Labs-main/ARC_LABS_FINAL/tests/e2e/product/12-live-and-instruments.test.mjs:166:12
-      at async withExample (file:///C:/Users/senem/Desktop/Folders/KiCad%20Projeleri/Untitled%20project/Arc-Labs-main/ARC_LABS_FINAL/tests/e2e/product/12-live-and-instruments.test.mjs:41:5)
-      at async TestContext.&lt;anonymous> (file:///C:/Users/senem/Desktop/Folders/KiCad%20Projeleri/Untitled%20project/Arc-Labs-main/ARC_LABS_FINAL/tests/e2e/product/12-live-and-instruments.test.mjs:140:3)
-      at async Test.run (node:internal/test_runner/test:1409:7)
-      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
-    generatedMessage: false,
-    code: 'ERR_ASSERTION',
-    actual: false,
-    expected: true,
-    operator: '==',
-    diff: 'simple'
-  }
-}
-		</failure>
-	</testcase>
-	<testcase name="the probes of the multimeter are taken from the selection of the 3D view" time="3.148500" classname="test" file="C:\Users\senem\Desktop\Folders\KiCad Projeleri\Untitled project\Arc-Labs-main\ARC_LABS_FINAL\tests\e2e\product\12-live-and-instruments.test.mjs" failure="the multimeter reads 7.02422135365697 V across R1, expected 6.95091687909448 V">
-		<failure type="testCodeFailure" message="the multimeter reads 7.02422135365697 V across R1, expected 6.95091687909448 V">
-[Error [ERR_TEST_FAILURE]: the multimeter reads 7.02422135365697 V across R1, expected 6.95091687909448 V] {
-  code: 'ERR_TEST_FAILURE',
-  failureType: 'testCodeFailure',
-  cause: AssertionError [ERR_ASSERTION]: the multimeter reads 7.02422135365697 V across R1, expected 6.95091687909448 V
-      at file:///C:/Users/senem/Desktop/Folders/KiCad%20Projeleri/Untitled%20project/Arc-Labs-main/ARC_LABS_FINAL/tests/e2e/product/12-live-and-instruments.test.mjs:228:12
-      at async withExample (file:///C:/Users/senem/Desktop/Folders/KiCad%20Projeleri/Untitled%20project/Arc-Labs-main/ARC_LABS_FINAL/tests/e2e/product/12-live-and-instruments.test.mjs:41:5)
-      at async TestContext.&lt;anonymous> (file:///C:/Users/senem/Desktop/Folders/KiCad%20Projeleri/Untitled%20project/Arc-Labs-main/ARC_LABS_FINAL/tests/e2e/product/12-live-and-instruments.test.mjs:212:3)
-      at async Test.run (node:internal/test_runner/test:1409:7)
-      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
-    generatedMessage: false,
-    code: 'ERR_ASSERTION',
-    actual: false,
-    expected: true,
-    operator: '==',
-    diff: 'simple'
-  }
-}
-		</failure>
-	</testcase>
-	<testcase name="a compiled program is loaded from a HEX file of the user and runs; a file that is no program is refused" time="2.691072" classname="test" file="C:\Users\senem\Desktop\Folders\KiCad Projeleri\Untitled project\Arc-Labs-main\ARC_LABS_FINAL\tests\e2e\product\12-live-and-instruments.test.mjs" failure="locator.getAttribute: Error: strict mode violation: locator('[data-testid=&quot;sim-mcu&quot;] [data-board=&quot;A1&quot;]') resolved to 2 elements:&#10;    1) &lt;div data-sketch=&quot;&quot; data-board=&quot;A1&quot; data-live=&quot;false&quot; data-emulated=&quot;true&quot; class=&quot;nl-code-board&quot; data-firmware=&quot;blink-1hz.hex&quot;>…&lt;/div> aka getByText('A1Arduino Uno R3ÖrneklerAç…Kaydet…Yükle ve çalıştırDerlenmiş yazılım (HEX)blink')&#10;    2) &lt;div data-sent=&quot;0&quot; data-lost=&quot;0&quot; data-board=&quot;A1&quot; data-verdict=&quot;&quot; data-received=&quot;0&quot; data-live=&quot;false&quot; data-compact=&quot;true&quot; class=&quot;nl-sim-serial&quot; data-testid=&quot;sim-serial&quot;>…&lt;/div> aka getByTestId('sim-serial')&#10;&#10;Call log:&#10;[2m  - waiting for locator('[data-testid=&quot;sim-mcu&quot;] [data-board=&quot;A1&quot;]')[22m&#10;">
-		<failure type="testCodeFailure" message="locator.getAttribute: Error: strict mode violation: locator('[data-testid=&quot;sim-mcu&quot;] [data-board=&quot;A1&quot;]') resolved to 2 elements:&#10;    1) &lt;div data-sketch=&quot;&quot; data-board=&quot;A1&quot; data-live=&quot;false&quot; data-emulated=&quot;true&quot; class=&quot;nl-code-board&quot; data-firmware=&quot;blink-1hz.hex&quot;>…&lt;/div> aka getByText('A1Arduino Uno R3ÖrneklerAç…Kaydet…Yükle ve çalıştırDerlenmiş yazılım (HEX)blink')&#10;    2) &lt;div data-sent=&quot;0&quot; data-lost=&quot;0&quot; data-board=&quot;A1&quot; data-verdict=&quot;&quot; data-received=&quot;0&quot; data-live=&quot;false&quot; data-compact=&quot;true&quot; class=&quot;nl-sim-serial&quot; data-testid=&quot;sim-serial&quot;>…&lt;/div> aka getByTestId('sim-serial')&#10;&#10;Call log:&#10;[2m  - waiting for locator('[data-testid=&quot;sim-mcu&quot;] [data-board=&quot;A1&quot;]')[22m">
-[Error [ERR_TEST_FAILURE]: locator.getAttribute: Error: strict mode violation: locator('[data-testid="sim-mcu"] [data-board="A1"]') resolved to 2 elements:
-    1) &lt;div data-sketch="" data-board="A1" data-live="false" data-emulated="true" class="nl-code-board" data-firmware="blink-1hz.hex">…&lt;/div> aka getByText('A1Arduino Uno R3ÖrneklerAç…Kaydet…Yükle ve çalıştırDerlenmiş yazılım (HEX)blink')
-    2) &lt;div data-sent="0" data-lost="0" data-board="A1" data-verdict="" data-received="0" data-live="false" data-compact="true" class="nl-sim-serial" data-testid="sim-serial">…&lt;/div> aka getByTestId('sim-serial')
-
-Call log:
-[2m  - waiting for locator('[data-testid="sim-mcu"] [data-board="A1"]')[22m
-] {
-  code: 'ERR_TEST_FAILURE',
-  failureType: 'testCodeFailure',
-  cause: locator.getAttribute: Error: strict mode violation: locator('[data-testid="sim-mcu"] [data-board="A1"]') resolved to 2 elements:
-      1) &lt;div data-sketch="" data-board="A1" data-live="false" data-emulated="true" class="nl-code-board" data-firmware="blink-1hz.hex">…&lt;/div> aka getByText('A1Arduino Uno R3ÖrneklerAç…Kaydet…Yükle ve çalıştırDerlenmiş yazılım (HEX)blink')
-      2) &lt;div data-sent="0" data-lost="0" data-board="A1" data-verdict="" data-received="0" data-live="false" data-compact="true" class="nl-sim-serial" data-testid="sim-serial">…&lt;/div> aka getByTestId('sim-serial')
-  
-  Call log:
-  [2m  - waiting for locator('[data-testid="sim-mcu"] [data-board="A1"]')[22m
-  
-      at C:\Users\senem\Desktop\Folders\KiCad Projeleri\Untitled project\Arc-Labs-main\ARC_LABS_FINAL\tests\e2e\product\12-live-and-instruments.test.mjs:245:32
-      at async withExample (C:\Users\senem\Desktop\Folders\KiCad Projeleri\Untitled project\Arc-Labs-main\ARC_LABS_FINAL\tests\e2e\product\12-live-and-instruments.test.mjs:41:5)
-      at async TestContext.&lt;anonymous> (C:\Users\senem\Desktop\Folders\KiCad Projeleri\Untitled project\Arc-Labs-main\ARC_LABS_FINAL\tests\e2e\product\12-live-and-instruments.test.mjs:242:5) {
-    log: [ `  - waiting for locator('[data-testid="sim-mcu"] [data-board="A1"]')` ]
-  }
-}
-		</failure>
-	</testcase>
-	<testcase name="parts of the expansion package are put on the bench; an IC turns by itself to straddle the channel" time="5.939229" classname="test" file="C:\Users\senem\Desktop\Folders\KiCad Projeleri\Untitled project\Arc-Labs-main\ARC_LABS_FINAL\tests\e2e\product\13-expansion-parts.test.mjs"/>
-	<testcase name="jumper wires connect leads in holes and the leads of the part that stands free" time="4.272407" classname="test" file="C:\Users\senem\Desktop\Folders\KiCad Projeleri\Untitled project\Arc-Labs-main\ARC_LABS_FINAL\tests\e2e\product\13-expansion-parts.test.mjs"/>
-	<testcase name="the simulation takes the parts in with the models of their families and says what the circuit lacks" time="0.431652" classname="test" file="C:\Users\senem\Desktop\Folders\KiCad Projeleri\Untitled project\Arc-Labs-main\ARC_LABS_FINAL\tests\e2e\product\13-expansion-parts.test.mjs"/>
-	<testcase name="the schematic draws the parts with the pin numbers of the parts" time="0.699824" classname="test" file="C:\Users\senem\Desktop\Folders\KiCad Projeleri\Untitled project\Arc-Labs-main\ARC_LABS_FINAL\tests\e2e\product\13-expansion-parts.test.mjs"/>
-	<testcase name="the parts go to the board with their land patterns, are routed and pass the design rule check" time="1.578814" classname="test" file="C:\Users\senem\Desktop\Folders\KiCad Projeleri\Untitled project\Arc-Labs-main\ARC_LABS_FINAL\tests\e2e\product\13-expansion-parts.test.mjs"/>
-	<testcase name="the 3D view of the board shows the models of the package on their pads" time="1.262396" classname="test" file="C:\Users\senem\Desktop\Folders\KiCad Projeleri\Untitled project\Arc-Labs-main\ARC_LABS_FINAL\tests\e2e\product\13-expansion-parts.test.mjs"/>
-	<testcase name="the manufacturing export states that the generated land pattern is not verified" time="0.170569" classname="test" file="C:\Users\senem\Desktop\Folders\KiCad Projeleri\Untitled project\Arc-Labs-main\ARC_LABS_FINAL\tests\e2e\product\13-expansion-parts.test.mjs"/>
-	<testcase name="the project is saved, the application closed and started again; the parts are all there" time="2.456886" classname="test" file="C:\Users\senem\Desktop\Folders\KiCad Projeleri\Untitled project\Arc-Labs-main\ARC_LABS_FINAL\tests\e2e\product\13-expansion-parts.test.mjs"/>
-	<testcase name="the wires of the 9 V battery leave its studs through a snap connector and never run through the cell" time="3.726173" classname="test" file="C:\Users\senem\Desktop\Folders\KiCad Projeleri\Untitled project\Arc-Labs-main\ARC_LABS_FINAL\tests\e2e\product\14-wire-terminals.test.mjs"/>
-	<testcase name="a motor jumper clears the unrelated meter on placement, rotation and removal without changing pins, waypoints, or nets" time="4.122426" classname="test" file="C:\Users\senem\Desktop\Folders\KiCad Projeleri\Untitled project\Arc-Labs-main\ARC_LABS_FINAL\tests\e2e\product\15-wire-obstacles.test.mjs"/>
-	<testcase name="a transistor switch is built on an empty bench from library parts and jumper wires" time="10.360993" classname="test" file="C:\Users\senem\Desktop\Folders\KiCad Projeleri\Untitled project\Arc-Labs-main\ARC_LABS_FINAL\tests\e2e\product\16-scratch-to-board.test.mjs"/>
-	<testcase name="the schematic of the circuit is drawn on its own: six symbols, every net wired" time="0.268030" classname="test" file="C:\Users\senem\Desktop\Folders\KiCad Projeleri\Untitled project\Arc-Labs-main\ARC_LABS_FINAL\tests\e2e\product\16-scratch-to-board.test.mjs"/>
-	<testcase name="one click each: recommended footprint, transfer, automatic placement" time="0.430151" classname="test" file="C:\Users\senem\Desktop\Folders\KiCad Projeleri\Untitled project\Arc-Labs-main\ARC_LABS_FINAL\tests\e2e\product\16-scratch-to-board.test.mjs"/>
-	<testcase name="the board is set to the size its parts need: offered after the placement, one click, one undo step" time="0.270202" classname="test" file="C:\Users\senem\Desktop\Folders\KiCad Projeleri\Untitled project\Arc-Labs-main\ARC_LABS_FINAL\tests\e2e\product\16-scratch-to-board.test.mjs"/>
-	<testcase name="the board routes completely, passes the design rule check and its production files are not blocked" time="0.450453" classname="test" file="C:\Users\senem\Desktop\Folders\KiCad Projeleri\Untitled project\Arc-Labs-main\ARC_LABS_FINAL\tests\e2e\product\16-scratch-to-board.test.mjs"/>
-	<testcase name="the project file brings the circuit and its board back after the application was closed" time="2.291334" classname="test" file="C:\Users\senem\Desktop\Folders\KiCad Projeleri\Untitled project\Arc-Labs-main\ARC_LABS_FINAL\tests\e2e\product\16-scratch-to-board.test.mjs"/>
-	<testcase name="tabs that do not fit are announced by an arrow and brought in by it" time="2.180416" classname="test" file="C:\Users\senem\Desktop\Folders\KiCad Projeleri\Untitled project\Arc-Labs-main\ARC_LABS_FINAL\tests\e2e\product\17-workbench-layout.test.mjs" failure="Expected values to be strictly equal:&#10;&#10;true !== false&#10;">
-		<failure type="testCodeFailure" message="Expected values to be strictly equal:&#10;&#10;true !== false">
-[Error [ERR_TEST_FAILURE]: Expected values to be strictly equal:
-
-true !== false
-] {
-  code: 'ERR_TEST_FAILURE',
-  failureType: 'testCodeFailure',
-  cause: AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
-  
-  true !== false
-  
-      at TestContext.&lt;anonymous> (file:///C:/Users/senem/Desktop/Folders/KiCad%20Projeleri/Untitled%20project/Arc-Labs-main/ARC_LABS_FINAL/tests/e2e/product/17-workbench-layout.test.mjs:42:10)
-      at async Test.run (node:internal/test_runner/test:1409:7)
-      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
-    generatedMessage: true,
-    code: 'ERR_ASSERTION',
-    actual: true,
-    expected: false,
-    operator: 'strictEqual',
-    diff: 'simple'
-  }
-}
-		</failure>
-	</testcase>
-	<testcase name="the result tables fit the panel and the analysis settings are not cut off" time="0.362648" classname="test" file="C:\Users\senem\Desktop\Folders\KiCad Projeleri\Untitled project\Arc-Labs-main\ARC_LABS_FINAL\tests\e2e\product\17-workbench-layout.test.mjs" failure="the analysis list has the width of the sidebar (196 px)">
-		<failure type="testCodeFailure" message="the analysis list has the width of the sidebar (196 px)">
-[Error [ERR_TEST_FAILURE]: the analysis list has the width of the sidebar (196 px)] {
-  code: 'ERR_TEST_FAILURE',
-  failureType: 'testCodeFailure',
-  cause: AssertionError [ERR_ASSERTION]: the analysis list has the width of the sidebar (196 px)
-      at TestContext.&lt;anonymous> (file:///C:/Users/senem/Desktop/Folders/KiCad%20Projeleri/Untitled%20project/Arc-Labs-main/ARC_LABS_FINAL/tests/e2e/product/17-workbench-layout.test.mjs:88:10)
-      at async Test.run (node:internal/test_runner/test:1409:7)
-      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
-    generatedMessage: false,
-    code: 'ERR_ASSERTION',
-    actual: false,
-    expected: true,
-    operator: '==',
-    diff: 'simple'
-  }
-}
-		</failure>
-	</testcase>
-	<testcase name="the line between the laboratory and the workbench is a handle" time="0.202368" classname="test" file="C:\Users\senem\Desktop\Folders\KiCad Projeleri\Untitled project\Arc-Labs-main\ARC_LABS_FINAL\tests\e2e\product\17-workbench-layout.test.mjs"/>
-	<testcase name="a run that fails says why, in the workbench itself" time="0.193862" classname="test" file="C:\Users\senem\Desktop\Folders\KiCad Projeleri\Untitled project\Arc-Labs-main\ARC_LABS_FINAL\tests\e2e\product\17-workbench-layout.test.mjs"/>
-	<testcase name="an empty bench says where to start, and stops saying it with the first part" time="3.593669" classname="test" file="C:\Users\senem\Desktop\Folders\KiCad Projeleri\Untitled project\Arc-Labs-main\ARC_LABS_FINAL\tests\e2e\product\18-bench-extras.test.mjs"/>
-	<testcase name="a seated resistor is duplicated into the next free holes of the board (Edit menu)" time="0.673584" classname="test" file="C:\Users\senem\Desktop\Folders\KiCad Projeleri\Untitled project\Arc-Labs-main\ARC_LABS_FINAL\tests\e2e\product\18-bench-extras.test.mjs"/>
-	<testcase name="the Edit menu turns the selected part, as the R key does" time="0.619777" classname="test" file="C:\Users\senem\Desktop\Folders\KiCad Projeleri\Untitled project\Arc-Labs-main\ARC_LABS_FINAL\tests\e2e\product\18-bench-extras.test.mjs"/>
-	<testcase name="a view that was turned by hand is not shown as a named view any more" time="1.189128" classname="test" file="C:\Users\senem\Desktop\Folders\KiCad Projeleri\Untitled project\Arc-Labs-main\ARC_LABS_FINAL\tests\e2e\product\18-bench-extras.test.mjs"/>
-	<testcase name="the shortcut list covers the bench and the editors" time="0.409755" classname="test" file="C:\Users\senem\Desktop\Folders\KiCad Projeleri\Untitled project\Arc-Labs-main\ARC_LABS_FINAL\tests\e2e\product\18-bench-extras.test.mjs"/>
-	<testcase name="the wire colour is chosen before drawing and changed afterwards" time="5.565796" classname="test" file="C:\Users\senem\Desktop\Folders\KiCad Projeleri\Untitled project\Arc-Labs-main\ARC_LABS_FINAL\tests\e2e\product\19-interactive-instruments.test.mjs"/>
-	<testcase name="the library offers the wire colours in its wires category" time="0.144529" classname="test" file="C:\Users\senem\Desktop\Folders\KiCad Projeleri\Untitled project\Arc-Labs-main\ARC_LABS_FINAL\tests\e2e\product\19-interactive-instruments.test.mjs"/>
-	<testcase name="the multimeter shows the simulated battery voltage on its own screen" time="1.013260" classname="test" file="C:\Users\senem\Desktop\Folders\KiCad Projeleri\Untitled project\Arc-Labs-main\ARC_LABS_FINAL\tests\e2e\product\19-interactive-instruments.test.mjs"/>
-	<testcase name="the selector of the multimeter is turned on the model and the reading follows" time="0.420744" classname="test" file="C:\Users\senem\Desktop\Folders\KiCad Projeleri\Untitled project\Arc-Labs-main\ARC_LABS_FINAL\tests\e2e\product\19-interactive-instruments.test.mjs"/>
-	<testcase name="a push button on the bench is pressed by holding the mouse on its cap" time="0.501562" classname="test" file="C:\Users\senem\Desktop\Folders\KiCad Projeleri\Untitled project\Arc-Labs-main\ARC_LABS_FINAL\tests\e2e\product\19-interactive-instruments.test.mjs"/>
-	<testcase name="a connection of the schematic is made on the bench with one click, where there is room for a wire" time="0.132482" classname="test" file="C:\Users\senem\Desktop\Folders\KiCad Projeleri\Untitled project\Arc-Labs-main\ARC_LABS_FINAL\tests\e2e\product\19-interactive-instruments.test.mjs"/>
-	<testcase name="a project of version 0.10.0 passed on the command line gets the definitions of today: its button is pressed on the model" time="3.457212" classname="test" file="C:\Users\senem\Desktop\Folders\KiCad Projeleri\Untitled project\Arc-Labs-main\ARC_LABS_FINAL\tests\e2e\product\20-older-projects-and-board-reset.test.mjs"/>
-	<testcase name="the reset button of the Arduino holds the program while it is pressed and starts it again when it is let go" time="6.373473" classname="test" file="C:\Users\senem\Desktop\Folders\KiCad Projeleri\Untitled project\Arc-Labs-main\ARC_LABS_FINAL\tests\e2e\product\20-older-projects-and-board-reset.test.mjs"/>
-	<testcase name="the welcome screen offers the library; the browser lists, searches and filters its circuits" time="2.514654" classname="test" file="C:\Users\senem\Desktop\Folders\KiCad Projeleri\Untitled project\Arc-Labs-main\ARC_LABS_FINAL\tests\e2e\product\21-circuit-library.test.mjs"/>
-	<testcase name="a circuit is opened as an unsaved copy and gives the documented values in the simulation" time="2.877783" classname="test" file="C:\Users\senem\Desktop\Folders\KiCad Projeleri\Untitled project\Arc-Labs-main\ARC_LABS_FINAL\tests\e2e\product\21-circuit-library.test.mjs"/>
-	<testcase name="the schematic of a library circuit is drawn from its nets and its board is made with the steps of the PCB workspace" time="2.225234" classname="test" file="C:\Users\senem\Desktop\Folders\KiCad Projeleri\Untitled project\Arc-Labs-main\ARC_LABS_FINAL\tests\e2e\product\21-circuit-library.test.mjs"/>
-	<testcase name="unsaved work is not thrown away when a circuit of the library is opened" time="0.437941" classname="test" file="C:\Users\senem\Desktop\Folders\KiCad Projeleri\Untitled project\Arc-Labs-main\ARC_LABS_FINAL\tests\e2e\product\21-circuit-library.test.mjs"/>
-	<testcase name="a circuit that is opened for the interactive simulation is operated on the bench" time="1.659425" classname="test" file="C:\Users\senem\Desktop\Folders\KiCad Projeleri\Untitled project\Arc-Labs-main\ARC_LABS_FINAL\tests\e2e\product\21-circuit-library.test.mjs"/>
-	<testcase name="the serial port shows what the board writes and sends what the user types" time="3.628441" classname="test" file="C:\Users\senem\Desktop\Folders\KiCad Projeleri\Untitled project\Arc-Labs-main\ARC_LABS_FINAL\tests\e2e\product\22-serial-and-export.test.mjs"/>
-	<testcase name="the oscilloscope capture and the plotted series are saved as CSV" time="0.563302" classname="test" file="C:\Users\senem\Desktop\Folders\KiCad Projeleri\Untitled project\Arc-Labs-main\ARC_LABS_FINAL\tests\e2e\product\22-serial-and-export.test.mjs"/>
-	<testcase name="the open project is compared with its saved version" time="2.934961" classname="test" file="C:\Users\senem\Desktop\Folders\KiCad Projeleri\Untitled project\Arc-Labs-main\ARC_LABS_FINAL\tests\e2e\product\23-project-compare.test.mjs" failure="The input did not match the regular expression /^R1: .+: 330 Ω → 1 kΩ$/. Input:&#10;&#10;'R1: Direnç: 470 Ω → 1 kΩ'&#10;">
-		<failure type="testCodeFailure" message="The input did not match the regular expression /^R1: .+: 330 Ω → 1 kΩ$/. Input:&#10;&#10;'R1: Direnç: 470 Ω → 1 kΩ'">
-[Error [ERR_TEST_FAILURE]: The input did not match the regular expression /^R1: .+: 330 Ω → 1 kΩ$/. Input:
-
-'R1: Direnç: 470 Ω → 1 kΩ'
-] {
-  code: 'ERR_TEST_FAILURE',
-  failureType: 'testCodeFailure',
-  cause: AssertionError [ERR_ASSERTION]: The input did not match the regular expression /^R1: .+: 330 Ω → 1 kΩ$/. Input:
-  
-  'R1: Direnç: 470 Ω → 1 kΩ'
-  
-      at TestContext.&lt;anonymous> (file:///C:/Users/senem/Desktop/Folders/KiCad%20Projeleri/Untitled%20project/Arc-Labs-main/ARC_LABS_FINAL/tests/e2e/product/23-project-compare.test.mjs:59:10)
-      at async Test.run (node:internal/test_runner/test:1409:7)
-      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
-    generatedMessage: true,
-    code: 'ERR_ASSERTION',
-    actual: 'R1: Direnç: 470 Ω → 1 kΩ',
-    expected: /^R1: .+: 330 Ω → 1 kΩ$/,
-    operator: 'match',
-    diff: 'simple'
-  }
-}
-		</failure>
-	</testcase>
-	<testcase name="the open project is compared with a project file, which is read and not opened" time="15.026266" classname="test" file="C:\Users\senem\Desktop\Folders\KiCad Projeleri\Untitled project\Arc-Labs-main\ARC_LABS_FINAL\tests\e2e\product\23-project-compare.test.mjs" failure="page.click: Timeout 15000ms exceeded.&#10;Call log:&#10;[2m  - waiting for locator('[data-testid=&quot;menu-file&quot;]')[22m&#10;[2m    - locator resolved to &lt;button type=&quot;button&quot; role=&quot;menuitem&quot; data-menu=&quot;file&quot; aria-haspopup=&quot;menu&quot; aria-expanded=&quot;false&quot; data-testid=&quot;menu-file&quot; class=&quot;nl-menubar__button&quot;>Dosya&lt;/button>[22m&#10;[2m  - attempting click action[22m&#10;[2m    2 × waiting for element to be visible, enabled and stable[22m&#10;[2m      - element is visible, enabled and stable[22m&#10;[2m      - scrolling into view if needed[22m&#10;[2m      - done scrolling[22m&#10;[2m      - &lt;div class=&quot;nl-dialog-backdrop&quot;>…&lt;/div> intercepts pointer events[22m&#10;[2m    - retrying click action[22m&#10;[2m    - waiting 20ms[22m&#10;[2m    2 × waiting for element to be visible, enabled and stable[22m&#10;[2m      - element is visible, enabled and stable[22m&#10;[2m      - scrolling into view if needed[22m&#10;[2m      - done scrolling[22m&#10;[2m      - &lt;div class=&quot;nl-dialog-backdrop&quot;>…&lt;/div> intercepts pointer events[22m&#10;[2m    - retrying click action[22m&#10;[2m      - waiting 100ms[22m&#10;[2m    29 × waiting for element to be visible, enabled and stable[22m&#10;[2m       - element is visible, enabled and stable[22m&#10;[2m       - scrolling into view if needed[22m&#10;[2m       - done scrolling[22m&#10;[2m       - &lt;div class=&quot;nl-dialog-backdrop&quot;>…&lt;/div> intercepts pointer events[22m&#10;[2m     - retrying click action[22m&#10;[2m       - waiting 500ms[22m&#10;">
-		<failure type="testCodeFailure" message="page.click: Timeout 15000ms exceeded.&#10;Call log:&#10;[2m  - waiting for locator('[data-testid=&quot;menu-file&quot;]')[22m&#10;[2m    - locator resolved to &lt;button type=&quot;button&quot; role=&quot;menuitem&quot; data-menu=&quot;file&quot; aria-haspopup=&quot;menu&quot; aria-expanded=&quot;false&quot; data-testid=&quot;menu-file&quot; class=&quot;nl-menubar__button&quot;>Dosya&lt;/button>[22m&#10;[2m  - attempting click action[22m&#10;[2m    2 × waiting for element to be visible, enabled and stable[22m&#10;[2m      - element is visible, enabled and stable[22m&#10;[2m      - scrolling into view if needed[22m&#10;[2m      - done scrolling[22m&#10;[2m      - &lt;div class=&quot;nl-dialog-backdrop&quot;>…&lt;/div> intercepts pointer events[22m&#10;[2m    - retrying click action[22m&#10;[2m    - waiting 20ms[22m&#10;[2m    2 × waiting for element to be visible, enabled and stable[22m&#10;[2m      - element is visible, enabled and stable[22m&#10;[2m      - scrolling into view if needed[22m&#10;[2m      - done scrolling[22m&#10;[2m      - &lt;div class=&quot;nl-dialog-backdrop&quot;>…&lt;/div> intercepts pointer events[22m&#10;[2m    - retrying click action[22m&#10;[2m      - waiting 100ms[22m&#10;[2m    29 × waiting for element to be visible, enabled and stable[22m&#10;[2m       - element is visible, enabled and stable[22m&#10;[2m       - scrolling into view if needed[22m&#10;[2m       - done scrolling[22m&#10;[2m       - &lt;div class=&quot;nl-dialog-backdrop&quot;>…&lt;/div> intercepts pointer events[22m&#10;[2m     - retrying click action[22m&#10;[2m       - waiting 500ms[22m">
-[Error [ERR_TEST_FAILURE]: page.click: Timeout 15000ms exceeded.
-Call log:
-[2m  - waiting for locator('[data-testid="menu-file"]')[22m
-[2m    - locator resolved to &lt;button type="button" role="menuitem" data-menu="file" aria-haspopup="menu" aria-expanded="false" data-testid="menu-file" class="nl-menubar__button">Dosya&lt;/button>[22m
-[2m  - attempting click action[22m
-[2m    2 × waiting for element to be visible, enabled and stable[22m
-[2m      - element is visible, enabled and stable[22m
-[2m      - scrolling into view if needed[22m
-[2m      - done scrolling[22m
-[2m      - &lt;div class="nl-dialog-backdrop">…&lt;/div> intercepts pointer events[22m
-[2m    - retrying click action[22m
-[2m    - waiting 20ms[22m
-[2m    2 × waiting for element to be visible, enabled and stable[22m
-[2m      - element is visible, enabled and stable[22m
-[2m      - scrolling into view if needed[22m
-[2m      - done scrolling[22m
-[2m      - &lt;div class="nl-dialog-backdrop">…&lt;/div> intercepts pointer events[22m
-[2m    - retrying click action[22m
-[2m      - waiting 100ms[22m
-[2m    29 × waiting for element to be visible, enabled and stable[22m
-[2m       - element is visible, enabled and stable[22m
-[2m       - scrolling into view if needed[22m
-[2m       - done scrolling[22m
-[2m       - &lt;div class="nl-dialog-backdrop">…&lt;/div> intercepts pointer events[22m
-[2m     - retrying click action[22m
-[2m       - waiting 500ms[22m
-] {
-  code: 'ERR_TEST_FAILURE',
-  failureType: 'testCodeFailure',
-  cause: page.click: Timeout 15000ms exceeded.
-  Call log:
-  [2m  - waiting for locator('[data-testid="menu-file"]')[22m
-  [2m    - locator resolved to &lt;button type="button" role="menuitem" data-menu="file" aria-haspopup="menu" aria-expanded="false" data-testid="menu-file" class="nl-menubar__button">Dosya&lt;/button>[22m
-  [2m  - attempting click action[22m
-  [2m    2 × waiting for element to be visible, enabled and stable[22m
-  [2m      - element is visible, enabled and stable[22m
-  [2m      - scrolling into view if needed[22m
-  [2m      - done scrolling[22m
-  [2m      - &lt;div class="nl-dialog-backdrop">…&lt;/div> intercepts pointer events[22m
-  [2m    - retrying click action[22m
-  [2m    - waiting 20ms[22m
-  [2m    2 × waiting for element to be visible, enabled and stable[22m
-  [2m      - element is visible, enabled and stable[22m
-  [2m      - scrolling into view if needed[22m
-  [2m      - done scrolling[22m
-  [2m      - &lt;div class="nl-dialog-backdrop">…&lt;/div> intercepts pointer events[22m
-  [2m    - retrying click action[22m
-  [2m      - waiting 100ms[22m
-  [2m    29 × waiting for element to be visible, enabled and stable[22m
-  [2m       - element is visible, enabled and stable[22m
-  [2m       - scrolling into view if needed[22m
-  [2m       - done scrolling[22m
-  [2m       - &lt;div class="nl-dialog-backdrop">…&lt;/div> intercepts pointer events[22m
-  [2m     - retrying click action[22m
-  [2m       - waiting 500ms[22m
-  
-      at chooseMenu (C:\Users\senem\Desktop\Folders\KiCad Projeleri\Untitled project\Arc-Labs-main\ARC_LABS_FINAL\tests\e2e\harness.mjs:187:14)
-      at TestContext.&lt;anonymous> (C:\Users\senem\Desktop\Folders\KiCad Projeleri\Untitled project\Arc-Labs-main\ARC_LABS_FINAL\tests\e2e\product\23-project-compare.test.mjs:75:9) {
-    name: 'TimeoutError',
-    log: [ `  - waiting for locator('[data-testid="menu-file"]')`, '    - locator resolved to &lt;button type="button" role="menuitem" data-menu="file" aria-haspopup="menu" aria-expanded="false" data-testid="menu-file" class="nl-menubar__button">Dosya&lt;/button>', '  - attempting click action', '    2 × waiting for element to be visible, enabled and stable', '      - element is visible, enabled and stable', '      - scrolling into view if needed', '      - done scrolling', '      - &lt;div class="nl-dialog-backdrop">…&lt;/div> intercepts pointer events', '    - retrying click action', '    - waiting 20ms', '    2 × waiting for element to be visible, enabled and stable', '      - element is visible, enabled and stable', '      - scrolling into view if needed', '      - done scrolling', '      - &lt;div class="nl-dialog-backdrop">…&lt;/div> intercepts pointer events', '    - retrying click action', '      - waiting 100ms', '    29 × waiting for element to be visible, enabled and stable', '       - element is visible, enabled and stable', '       - scrolling into view if needed', '       - done scrolling', '       - &lt;div class="nl-dialog-backdrop">…&lt;/div> intercepts pointer events', '     - retrying click action', '       - waiting 500ms' ]
-  }
-}
-		</failure>
-	</testcase>
-	<testcase name="Ctrl+K lists the commands that can run now; the keyboard moves through them and Escape closes" time="2.690057" classname="test" file="C:\Users\senem\Desktop\Folders\KiCad Projeleri\Untitled project\Arc-Labs-main\ARC_LABS_FINAL\tests\e2e\product\24-command-palette.test.mjs" failure="The expression evaluated to a falsy value:&#10;&#10;  assert.ok(all.some((entry) => entry.id === 'simulation.run'))&#10;">
-		<failure type="testCodeFailure" message="The expression evaluated to a falsy value:&#10;&#10;  assert.ok(all.some((entry) => entry.id === 'simulation.run'))">
-[Error [ERR_TEST_FAILURE]: The expression evaluated to a falsy value:
-
-  assert.ok(all.some((entry) => entry.id === 'simulation.run'))
-] {
-  code: 'ERR_TEST_FAILURE',
-  failureType: 'testCodeFailure',
-  cause: AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
-  
-    assert.ok(all.some((entry) => entry.id === 'simulation.run'))
-  
-      at TestContext.&lt;anonymous> (file:///C:/Users/senem/Desktop/Folders/KiCad%20Projeleri/Untitled%20project/Arc-Labs-main/ARC_LABS_FINAL/tests/e2e/product/24-command-palette.test.mjs:109:10)
-      at async Test.run (node:internal/test_runner/test:1409:7)
-      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
-    generatedMessage: true,
-    code: 'ERR_ASSERTION',
-    actual: false,
-    expected: true,
-    operator: '==',
-    diff: 'simple'
-  }
-}
-		</failure>
-	</testcase>
-	<testcase name="a part is found by its reference and selected; the palette then offers the commands for it" time="0.301173" classname="test" file="C:\Users\senem\Desktop\Folders\KiCad Projeleri\Untitled project\Arc-Labs-main\ARC_LABS_FINAL\tests\e2e\product\24-command-palette.test.mjs"/>
-	<testcase name="a deletion from the palette is one project command, and the palette undoes it" time="0.658960" classname="test" file="C:\Users\senem\Desktop\Folders\KiCad Projeleri\Untitled project\Arc-Labs-main\ARC_LABS_FINAL\tests\e2e\product\24-command-palette.test.mjs"/>
-	<testcase name="the analysis type is changed from the palette and Ctrl+Z takes the change back" time="0.498818" classname="test" file="C:\Users\senem\Desktop\Folders\KiCad Projeleri\Untitled project\Arc-Labs-main\ARC_LABS_FINAL\tests\e2e\product\24-command-palette.test.mjs"/>
-	<testcase name="layouts: a preset arranges the workspace, a layout is saved under a name and applied again" time="1.093682" classname="test" file="C:\Users\senem\Desktop\Folders\KiCad Projeleri\Untitled project\Arc-Labs-main\ARC_LABS_FINAL\tests\e2e\product\24-command-palette.test.mjs"/>
-	<testcase name="the context menu of a part in the project explorer runs the commands of the palette" time="0.364861" classname="test" file="C:\Users\senem\Desktop\Folders\KiCad Projeleri\Untitled project\Arc-Labs-main\ARC_LABS_FINAL\tests\e2e\product\24-command-palette.test.mjs"/>
-	<testcase name="recent commands and saved layouts are kept across a restart; without a project only file commands are offered" time="2.887125" classname="test" file="C:\Users\senem\Desktop\Folders\KiCad Projeleri\Untitled project\Arc-Labs-main\ARC_LABS_FINAL\tests\e2e\product\24-command-palette.test.mjs"/>
-	<testcase name="the schematic is exported as an SVG drawing that opens and draws again" time="3.143399" classname="test" file="C:\Users\senem\Desktop\Folders\KiCad Projeleri\Untitled project\Arc-Labs-main\ARC_LABS_FINAL\tests\e2e\product\25-drawing-export.test.mjs"/>
-	<testcase name="the schematic is exported as a black-and-white PDF: one A4 page, embedded fonts, vectors and text" time="0.568109" classname="test" file="C:\Users\senem\Desktop\Folders\KiCad Projeleri\Untitled project\Arc-Labs-main\ARC_LABS_FINAL\tests\e2e\product\25-drawing-export.test.mjs"/>
-	<testcase name="the board is exported 1:1 as a PDF with the chosen layers and the drill table of the board" time="0.697097" classname="test" file="C:\Users\senem\Desktop\Folders\KiCad Projeleri\Untitled project\Arc-Labs-main\ARC_LABS_FINAL\tests\e2e\product\25-drawing-export.test.mjs"/>
-	<testcase name="the board seen from below is exported as a mirrored black-and-white SVG at the true size" time="0.368526" classname="test" file="C:\Users\senem\Desktop\Folders\KiCad Projeleri\Untitled project\Arc-Labs-main\ARC_LABS_FINAL\tests\e2e\product\25-drawing-export.test.mjs"/>
-	<testcase name="the bottom copper is printed on a page of the size of the board, without a title block; a scale that does not fit is said in the dialog" time="0.912219" classname="test" file="C:\Users\senem\Desktop\Folders\KiCad Projeleri\Untitled project\Arc-Labs-main\ARC_LABS_FINAL\tests\e2e\product\25-drawing-export.test.mjs"/>
-	<testcase name="the palette offers the drawings; a drawing without layers is refused with a reason" time="0.860971" classname="test" file="C:\Users\senem\Desktop\Folders\KiCad Projeleri\Untitled project\Arc-Labs-main\ARC_LABS_FINAL\tests\e2e\product\25-drawing-export.test.mjs"/>
-	<testcase name="runs are kept, compared, exported as CSV and there again after a restart" time="5.755870" classname="test" file="C:\Users\senem\Desktop\Folders\KiCad Projeleri\Untitled project\Arc-Labs-main\ARC_LABS_FINAL\tests\e2e\product\26-simulation-history.test.mjs"/>
-	<testcase name="a transient with hundreds of points is kept as a summary of a few kilobytes" time="3.535241" classname="test" file="C:\Users\senem\Desktop\Folders\KiCad Projeleri\Untitled project\Arc-Labs-main\ARC_LABS_FINAL\tests\e2e\product\26-simulation-history.test.mjs"/>
-	<testcase name="Ctrl+F goes to the filter of the project explorer, which finds parts, nets and connections" time="17.495492" classname="test" file="C:\Users\senem\Desktop\Folders\KiCad Projeleri\Untitled project\Arc-Labs-main\ARC_LABS_FINAL\tests\e2e\product\27-workspace-navigation.test.mjs" failure="page.waitForSelector: Timeout 15000ms exceeded.&#10;Call log:&#10;[2m  - waiting for locator('[data-testid=&quot;outline-filter-count&quot;][data-shown=&quot;1&quot;]') to be visible[22m&#10;">
-		<failure type="testCodeFailure" message="page.waitForSelector: Timeout 15000ms exceeded.&#10;Call log:&#10;[2m  - waiting for locator('[data-testid=&quot;outline-filter-count&quot;][data-shown=&quot;1&quot;]') to be visible[22m">
-[Error [ERR_TEST_FAILURE]: page.waitForSelector: Timeout 15000ms exceeded.
-Call log:
-[2m  - waiting for locator('[data-testid="outline-filter-count"][data-shown="1"]') to be visible[22m
-] {
-  code: 'ERR_TEST_FAILURE',
-  failureType: 'testCodeFailure',
-  cause: page.waitForSelector: Timeout 15000ms exceeded.
-  Call log:
-  [2m  - waiting for locator('[data-testid="outline-filter-count"][data-shown="1"]') to be visible[22m
-  
-      at TestContext.&lt;anonymous> (C:\Users\senem\Desktop\Folders\KiCad Projeleri\Untitled project\Arc-Labs-main\ARC_LABS_FINAL\tests\e2e\product\27-workspace-navigation.test.mjs:69:14) {
-    name: 'TimeoutError',
-    log: [ `  - waiting for locator('[data-testid="outline-filter-count"][data-shown="1"]') to be visible` ]
-  }
-}
-		</failure>
-	</testcase>
-	<testcase name="the arrow keys move through the rows of the project explorer" time="0.010699" classname="test" file="C:\Users\senem\Desktop\Folders\KiCad Projeleri\Untitled project\Arc-Labs-main\ARC_LABS_FINAL\tests\e2e\product\27-workspace-navigation.test.mjs" failure="Expected values to be strictly equal:&#10;+ actual - expected&#10;&#10;+ 'outline-filter'&#10;- 'outline-component-BB1'&#10;           ^&#10;">
-		<failure type="testCodeFailure" message="Expected values to be strictly equal:&#10;+ actual - expected&#10;&#10;+ 'outline-filter'&#10;- 'outline-component-BB1'&#10;           ^">
-[Error [ERR_TEST_FAILURE]: Expected values to be strictly equal:
-+ actual - expected
-
-+ 'outline-filter'
-- 'outline-component-BB1'
-           ^
-] {
-  code: 'ERR_TEST_FAILURE',
-  failureType: 'testCodeFailure',
-  cause: AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
-  + actual - expected
-  
-  + 'outline-filter'
-  - 'outline-component-BB1'
-             ^
-  
-      at TestContext.&lt;anonymous> (file:///C:/Users/senem/Desktop/Folders/KiCad%20Projeleri/Untitled%20project/Arc-Labs-main/ARC_LABS_FINAL/tests/e2e/product/27-workspace-navigation.test.mjs:90:10)
-      at async Test.run (node:internal/test_runner/test:1409:7)
-      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
-    generatedMessage: true,
-    code: 'ERR_ASSERTION',
-    actual: 'outline-filter',
-    expected: 'outline-component-BB1',
-    operator: 'strictEqual',
-    diff: 'simple'
-  }
-}
-		</failure>
-	</testcase>
-	<testcase name="Alt+← and Alt+→ go back and forward through the selections and skip what was deleted" time="15.006211" classname="test" file="C:\Users\senem\Desktop\Folders\KiCad Projeleri\Untitled project\Arc-Labs-main\ARC_LABS_FINAL\tests\e2e\product\27-workspace-navigation.test.mjs" failure="page.click: Timeout 15000ms exceeded.&#10;Call log:&#10;[2m  - waiting for locator('[data-testid=&quot;outline-component-R1&quot;]')[22m&#10;">
-		<failure type="testCodeFailure" message="page.click: Timeout 15000ms exceeded.&#10;Call log:&#10;[2m  - waiting for locator('[data-testid=&quot;outline-component-R1&quot;]')[22m">
-[Error [ERR_TEST_FAILURE]: page.click: Timeout 15000ms exceeded.
-Call log:
-[2m  - waiting for locator('[data-testid="outline-component-R1"]')[22m
-] {
-  code: 'ERR_TEST_FAILURE',
-  failureType: 'testCodeFailure',
-  cause: page.click: Timeout 15000ms exceeded.
-  Call log:
-  [2m  - waiting for locator('[data-testid="outline-component-R1"]')[22m
-  
-      at TestContext.&lt;anonymous> (C:\Users\senem\Desktop\Folders\KiCad Projeleri\Untitled project\Arc-Labs-main\ARC_LABS_FINAL\tests\e2e\product\27-workspace-navigation.test.mjs:105:14) {
-    name: 'TimeoutError',
-    log: [ `  - waiting for locator('[data-testid="outline-component-R1"]')` ]
-  }
-}
-		</failure>
-	</testcase>
-	<testcase name="the context menu of a library part places it and keeps it among the favourites" time="1.796774" classname="test" file="C:\Users\senem\Desktop\Folders\KiCad Projeleri\Untitled project\Arc-Labs-main\ARC_LABS_FINAL\tests\e2e\product\27-workspace-navigation.test.mjs"/>
-	<testcase name="starts on the Turkish welcome screen" time="0.775811" classname="test" file="C:\Users\senem\Desktop\Folders\KiCad Projeleri\Untitled project\Arc-Labs-main\ARC_LABS_FINAL\tests\e2e\shell\01-startup-navigation.test.mjs"/>
-	<testcase name="creates a new project and shows the engineering workspace" time="0.362165" classname="test" file="C:\Users\senem\Desktop\Folders\KiCad Projeleri\Untitled project\Arc-Labs-main\ARC_LABS_FINAL\tests\e2e\shell\01-startup-navigation.test.mjs"/>
-	<testcase name="offers the compact Turkish menu bar" time="0.130089" classname="test" file="C:\Users\senem\Desktop\Folders\KiCad Projeleri\Untitled project\Arc-Labs-main\ARC_LABS_FINAL\tests\e2e\shell\01-startup-navigation.test.mjs"/>
-	<testcase name="provides labelled toolbar controls and keeps simulation controls disabled" time="0.025901" classname="test" file="C:\Users\senem\Desktop\Folders\KiCad Projeleri\Untitled project\Arc-Labs-main\ARC_LABS_FINAL\tests\e2e\shell\01-startup-navigation.test.mjs"/>
-	<testcase name="navigates between the five workspaces and marks missing modules honestly" time="0.214755" classname="test" file="C:\Users\senem\Desktop\Folders\KiCad Projeleri\Untitled project\Arc-Labs-main\ARC_LABS_FINAL\tests\e2e\shell\01-startup-navigation.test.mjs"/>
-	<testcase name="shows the organized component library without inventing components" time="0.051408" classname="test" file="C:\Users\senem\Desktop\Folders\KiCad Projeleri\Untitled project\Arc-Labs-main\ARC_LABS_FINAL\tests\e2e\shell\01-startup-navigation.test.mjs"/>
-	<testcase name="collapses and restores every panel; diagnostics stay collapsed by default" time="0.383009" classname="test" file="C:\Users\senem\Desktop\Folders\KiCad Projeleri\Untitled project\Arc-Labs-main\ARC_LABS_FINAL\tests\e2e\shell\01-startup-navigation.test.mjs"/>
-	<testcase name="keeps the 3D workspace dominant and offers camera, selection and fullscreen controls" time="0.359124" classname="test" file="C:\Users\senem\Desktop\Folders\KiCad Projeleri\Untitled project\Arc-Labs-main\ARC_LABS_FINAL\tests\e2e\shell\01-startup-navigation.test.mjs"/>
-	<testcase name="reports real status information only" time="0.012786" classname="test" file="C:\Users\senem\Desktop\Folders\KiCad Projeleri\Untitled project\Arc-Labs-main\ARC_LABS_FINAL\tests\e2e\shell\01-startup-navigation.test.mjs"/>
-	<testcase name="opens settings, switches the interface language and persists the choice" time="0.584735" classname="test" file="C:\Users\senem\Desktop\Folders\KiCad Projeleri\Untitled project\Arc-Labs-main\ARC_LABS_FINAL\tests\e2e\shell\01-startup-navigation.test.mjs"/>
-	<testcase name="shows help, shortcuts, module manager and about with real version data" time="1.215461" classname="test" file="C:\Users\senem\Desktop\Folders\KiCad Projeleri\Untitled project\Arc-Labs-main\ARC_LABS_FINAL\tests\e2e\shell\01-startup-navigation.test.mjs"/>
-	<testcase name="finishes without console errors" time="0.000163" classname="test" file="C:\Users\senem\Desktop\Folders\KiCad Projeleri\Untitled project\Arc-Labs-main\ARC_LABS_FINAL\tests\e2e\shell\01-startup-navigation.test.mjs"/>
-	<testcase name="opens a sample circuit and shows only properties relevant to the selection" time="0.956208" classname="test" file="C:\Users\senem\Desktop\Folders\KiCad Projeleri\Untitled project\Arc-Labs-main\ARC_LABS_FINAL\tests\e2e\shell\02-project-lifecycle.test.mjs"/>
-	<testcase name="edits parameters, position and names as undoable commands" time="0.364080" classname="test" file="C:\Users\senem\Desktop\Folders\KiCad Projeleri\Untitled project\Arc-Labs-main\ARC_LABS_FINAL\tests\e2e\shell\02-project-lifecycle.test.mjs"/>
-	<testcase name="saves with &quot;Farklı Kaydet&quot; atomically and keeps a backup on the next save" time="0.236928" classname="test" file="C:\Users\senem\Desktop\Folders\KiCad Projeleri\Untitled project\Arc-Labs-main\ARC_LABS_FINAL\tests\e2e\shell\02-project-lifecycle.test.mjs"/>
-	<testcase name="lists the saved project under recent projects and reloads it unchanged" time="0.197089" classname="test" file="C:\Users\senem\Desktop\Folders\KiCad Projeleri\Untitled project\Arc-Labs-main\ARC_LABS_FINAL\tests\e2e\shell\02-project-lifecycle.test.mjs"/>
-	<testcase name="refuses corrupted or unsupported files without modifying them" time="0.712612" classname="test" file="C:\Users\senem\Desktop\Folders\KiCad Projeleri\Untitled project\Arc-Labs-main\ARC_LABS_FINAL\tests\e2e\shell\02-project-lifecycle.test.mjs"/>
-	<testcase name="opens files with dangling references and lists every problem in Turkish" time="0.165150" classname="test" file="C:\Users\senem\Desktop\Folders\KiCad Projeleri\Untitled project\Arc-Labs-main\ARC_LABS_FINAL\tests\e2e\shell\02-project-lifecycle.test.mjs"/>
-	<testcase name="asks before discarding unsaved changes - on close and on window close" time="0.228708" classname="test" file="C:\Users\senem\Desktop\Folders\KiCad Projeleri\Untitled project\Arc-Labs-main\ARC_LABS_FINAL\tests\e2e\shell\02-project-lifecycle.test.mjs"/>
-	<testcase name="validates in a background worker, exports and imports" time="0.335601" classname="test" file="C:\Users\senem\Desktop\Folders\KiCad Projeleri\Untitled project\Arc-Labs-main\ARC_LABS_FINAL\tests\e2e\shell\02-project-lifecycle.test.mjs"/>
-	<testcase name="opens a project passed on the command line and hands files over to the running instance" time="1.755920" classname="test" file="C:\Users\senem\Desktop\Folders\KiCad Projeleri\Untitled project\Arc-Labs-main\ARC_LABS_FINAL\tests\e2e\shell\02-project-lifecycle.test.mjs"/>
-	<testcase name="finishes without console errors" time="0.000421" classname="test" file="C:\Users\senem\Desktop\Folders\KiCad Projeleri\Untitled project\Arc-Labs-main\ARC_LABS_FINAL\tests\e2e\shell\02-project-lifecycle.test.mjs"/>
-	<testcase name="the autosave timer writes a recovery snapshot of unsaved work" time="10.625674" classname="test" file="C:\Users\senem\Desktop\Folders\KiCad Projeleri\Untitled project\Arc-Labs-main\ARC_LABS_FINAL\tests\e2e\shell\03-autosave-recovery.test.mjs"/>
-	<testcase name="after an unclean exit the snapshot is offered and restores the work" time="2.574713" classname="test" file="C:\Users\senem\Desktop\Folders\KiCad Projeleri\Untitled project\Arc-Labs-main\ARC_LABS_FINAL\tests\e2e\shell\03-autosave-recovery.test.mjs"/>
-	<testcase name="saving removes the snapshot" time="0.045597" classname="test" file="C:\Users\senem\Desktop\Folders\KiCad Projeleri\Untitled project\Arc-Labs-main\ARC_LABS_FINAL\tests\e2e\shell\03-autosave-recovery.test.mjs"/>
-	<testcase name="autosave can keep the saved project file up to date when enabled" time="0.073329" classname="test" file="C:\Users\senem\Desktop\Folders\KiCad Projeleri\Untitled project\Arc-Labs-main\ARC_LABS_FINAL\tests\e2e\shell\03-autosave-recovery.test.mjs"/>
-	<testcase name="a discarded snapshot is deleted and not offered again" time="3.909846" classname="test" file="C:\Users\senem\Desktop\Folders\KiCad Projeleri\Untitled project\Arc-Labs-main\ARC_LABS_FINAL\tests\e2e\shell\03-autosave-recovery.test.mjs"/>
-	<testcase name="a simulation module registered later enables the simulation controls" time="0.803707" classname="test" file="C:\Users\senem\Desktop\Folders\KiCad Projeleri\Untitled project\Arc-Labs-main\ARC_LABS_FINAL\tests\e2e\shell\04-module-integration.test.mjs"/>
-	<testcase name="the host hands a contract-conformant request to the module and shows only what it reports" time="0.242698" classname="test" file="C:\Users\senem\Desktop\Folders\KiCad Projeleri\Untitled project\Arc-Labs-main\ARC_LABS_FINAL\tests\e2e\shell\04-module-integration.test.mjs"/>
-	<testcase name="a component library is validated against the contract before it reaches the interface" time="0.250457" classname="test" file="C:\Users\senem\Desktop\Folders\KiCad Projeleri\Untitled project\Arc-Labs-main\ARC_LABS_FINAL\tests\e2e\shell\04-module-integration.test.mjs"/>
-	<testcase name="a 3D engine takes over the viewport and receives the host controls" time="1.148988" classname="test" file="C:\Users\senem\Desktop\Folders\KiCad Projeleri\Untitled project\Arc-Labs-main\ARC_LABS_FINAL\tests\e2e\shell\04-module-integration.test.mjs"/>
-	<testcase name="schematic and PCB workspaces follow the declared capabilities" time="0.583328" classname="test" file="C:\Users\senem\Desktop\Folders\KiCad Projeleri\Untitled project\Arc-Labs-main\ARC_LABS_FINAL\tests\e2e\shell\04-module-integration.test.mjs"/>
-	<testcase name="a failing or incompatible module is isolated and reported" time="0.125298" classname="test" file="C:\Users\senem\Desktop\Folders\KiCad Projeleri\Untitled project\Arc-Labs-main\ARC_LABS_FINAL\tests\e2e\shell\04-module-integration.test.mjs"/>
-	<testcase name="deactivating a module withdraws its functions again" time="0.040716" classname="test" file="C:\Users\senem\Desktop\Folders\KiCad Projeleri\Untitled project\Arc-Labs-main\ARC_LABS_FINAL\tests\e2e\shell\04-module-integration.test.mjs"/>
-	<testcase name="finishes without unexpected console errors" time="0.000244" classname="test" file="C:\Users\senem\Desktop\Folders\KiCad Projeleri\Untitled project\Arc-Labs-main\ARC_LABS_FINAL\tests\e2e\shell\04-module-integration.test.mjs"/>
-	<!-- tests 149 -->
+	<testcase name="the schematic of a library circuit is drawn from its nets and its board is made with the steps of the PCB workspace" time="2.288371" classname="test" file="tests\e2e\product\21-circuit-library.test.mjs"/>
+	<testcase name="unsaved work is not thrown away when a circuit of the library is opened" time="0.353817" classname="test" file="tests\e2e\product\21-circuit-library.test.mjs"/>
+	<testcase name="a circuit that is opened for the interactive simulation is operated on the bench" time="1.636951" classname="test" file="tests\e2e\product\21-circuit-library.test.mjs"/>
+	<testcase name="the serial port shows what the board writes and sends what the user types" time="3.308658" classname="test" file="tests\e2e\product\22-serial-and-export.test.mjs"/>
+	<testcase name="the oscilloscope capture and the plotted series are saved as CSV" time="0.516075" classname="test" file="tests\e2e\product\22-serial-and-export.test.mjs"/>
+	<testcase name="the open project is compared with its saved version" time="2.756372" classname="test" file="tests\e2e\product\23-project-compare.test.mjs"/>
+	<testcase name="the open project is compared with a project file, which is read and not opened" time="0.406863" classname="test" file="tests\e2e\product\23-project-compare.test.mjs"/>
+	<testcase name="Ctrl+K lists the commands that can run now; the keyboard moves through them and Escape closes" time="2.740963" classname="test" file="tests\e2e\product\24-command-palette.test.mjs"/>
+	<testcase name="a part is found by its reference and selected; the palette then offers the commands for it" time="0.245073" classname="test" file="tests\e2e\product\24-command-palette.test.mjs"/>
+	<testcase name="a deletion from the palette is one project command, and the palette undoes it" time="0.597440" classname="test" file="tests\e2e\product\24-command-palette.test.mjs"/>
+	<testcase name="the analysis type is changed from the palette and Ctrl+Z takes the change back" time="0.395387" classname="test" file="tests\e2e\product\24-command-palette.test.mjs"/>
+	<testcase name="layouts: a preset arranges the workspace, a layout is saved under a name and applied again" time="1.027512" classname="test" file="tests\e2e\product\24-command-palette.test.mjs"/>
+	<testcase name="the context menu of a part in the project explorer runs the commands of the palette" time="0.310931" classname="test" file="tests\e2e\product\24-command-palette.test.mjs"/>
+	<testcase name="recent commands and saved layouts are kept across a restart; without a project only file commands are offered" time="2.544913" classname="test" file="tests\e2e\product\24-command-palette.test.mjs"/>
+	<testcase name="the schematic is exported as an SVG drawing that opens and draws again" time="2.862975" classname="test" file="tests\e2e\product\25-drawing-export.test.mjs"/>
+	<testcase name="the schematic is exported as a black-and-white PDF: one A4 page, embedded fonts, vectors and text" time="0.414402" classname="test" file="tests\e2e\product\25-drawing-export.test.mjs"/>
+	<testcase name="the board is exported 1:1 as a PDF with the chosen layers and the drill table of the board" time="0.604362" classname="test" file="tests\e2e\product\25-drawing-export.test.mjs"/>
+	<testcase name="the board seen from below is exported as a mirrored black-and-white SVG at the true size" time="0.321887" classname="test" file="tests\e2e\product\25-drawing-export.test.mjs"/>
+	<testcase name="the bottom copper is printed on a page of the size of the board, without a title block; a scale that does not fit is said in the dialog" time="0.839786" classname="test" file="tests\e2e\product\25-drawing-export.test.mjs"/>
+	<testcase name="the palette offers the drawings; a drawing without layers is refused with a reason" time="0.844500" classname="test" file="tests\e2e\product\25-drawing-export.test.mjs"/>
+	<testcase name="runs are kept, compared, exported as CSV and there again after a restart" time="5.348499" classname="test" file="tests\e2e\product\26-simulation-history.test.mjs"/>
+	<testcase name="a transient with hundreds of points is kept as a summary of a few kilobytes" time="3.388019" classname="test" file="tests\e2e\product\26-simulation-history.test.mjs"/>
+	<testcase name="Ctrl+F goes to the filter of the project explorer, which finds parts, nets and connections" time="2.560603" classname="test" file="tests\e2e\product\27-workspace-navigation.test.mjs"/>
+	<testcase name="the arrow keys move through the rows of the project explorer" time="0.048669" classname="test" file="tests\e2e\product\27-workspace-navigation.test.mjs"/>
+	<testcase name="Alt+← and Alt+→ go back and forward through the selections and skip what was deleted" time="0.727150" classname="test" file="tests\e2e\product\27-workspace-navigation.test.mjs"/>
+	<testcase name="the context menu of a library part places it and keeps it among the favourites" time="1.662322" classname="test" file="tests\e2e\product\27-workspace-navigation.test.mjs"/>
+	<testcase name="the parking sensor shows the distance that is set while it runs" time="4.672200" classname="test" file="tests\e2e\product\28-programs-and-screens.test.mjs"/>
+	<testcase name="a mistake in the program is named with its line; the corrected program runs; a program is written from the wiring" time="7.010467" classname="test" file="tests\e2e\product\28-programs-and-screens.test.mjs"/>
+	<testcase name="the smart station: display, ring, servo, warning light and buzzer follow the controls" time="6.173282" classname="test" file="tests\e2e\product\28-programs-and-screens.test.mjs"/>
+	<testcase name="starts on the Turkish welcome screen" time="0.734367" classname="test" file="tests\e2e\shell\01-startup-navigation.test.mjs"/>
+	<testcase name="creates a new project and shows the engineering workspace" time="0.335706" classname="test" file="tests\e2e\shell\01-startup-navigation.test.mjs"/>
+	<testcase name="offers the compact Turkish menu bar" time="0.114697" classname="test" file="tests\e2e\shell\01-startup-navigation.test.mjs"/>
+	<testcase name="provides labelled toolbar controls and keeps simulation controls disabled" time="0.028122" classname="test" file="tests\e2e\shell\01-startup-navigation.test.mjs"/>
+	<testcase name="navigates between the five workspaces and marks missing modules honestly" time="0.206240" classname="test" file="tests\e2e\shell\01-startup-navigation.test.mjs"/>
+	<testcase name="shows the organized component library without inventing components" time="0.047866" classname="test" file="tests\e2e\shell\01-startup-navigation.test.mjs"/>
+	<testcase name="collapses and restores every panel; diagnostics stay collapsed by default" time="0.333636" classname="test" file="tests\e2e\shell\01-startup-navigation.test.mjs"/>
+	<testcase name="keeps the 3D workspace dominant and offers camera, selection and fullscreen controls" time="0.345366" classname="test" file="tests\e2e\shell\01-startup-navigation.test.mjs"/>
+	<testcase name="reports real status information only" time="0.013591" classname="test" file="tests\e2e\shell\01-startup-navigation.test.mjs"/>
+	<testcase name="opens settings, switches the interface language and persists the choice" time="0.569241" classname="test" file="tests\e2e\shell\01-startup-navigation.test.mjs"/>
+	<testcase name="shows help, shortcuts, module manager and about with real version data" time="1.177058" classname="test" file="tests\e2e\shell\01-startup-navigation.test.mjs"/>
+	<testcase name="finishes without console errors" time="0.000186" classname="test" file="tests\e2e\shell\01-startup-navigation.test.mjs"/>
+	<testcase name="opens a sample circuit and shows only properties relevant to the selection" time="0.964577" classname="test" file="tests\e2e\shell\02-project-lifecycle.test.mjs"/>
+	<testcase name="edits parameters, position and names as undoable commands" time="0.359811" classname="test" file="tests\e2e\shell\02-project-lifecycle.test.mjs"/>
+	<testcase name="saves with &quot;Farklı Kaydet&quot; atomically and keeps a backup on the next save" time="0.222699" classname="test" file="tests\e2e\shell\02-project-lifecycle.test.mjs"/>
+	<testcase name="lists the saved project under recent projects and reloads it unchanged" time="0.161393" classname="test" file="tests\e2e\shell\02-project-lifecycle.test.mjs"/>
+	<testcase name="refuses corrupted or unsupported files without modifying them" time="0.657392" classname="test" file="tests\e2e\shell\02-project-lifecycle.test.mjs"/>
+	<testcase name="opens files with dangling references and lists every problem in Turkish" time="0.178585" classname="test" file="tests\e2e\shell\02-project-lifecycle.test.mjs"/>
+	<testcase name="asks before discarding unsaved changes - on close and on window close" time="0.232084" classname="test" file="tests\e2e\shell\02-project-lifecycle.test.mjs"/>
+	<testcase name="validates in a background worker, exports and imports" time="0.319019" classname="test" file="tests\e2e\shell\02-project-lifecycle.test.mjs"/>
+	<testcase name="opens a project passed on the command line and hands files over to the running instance" time="1.753890" classname="test" file="tests\e2e\shell\02-project-lifecycle.test.mjs"/>
+	<testcase name="finishes without console errors" time="0.000385" classname="test" file="tests\e2e\shell\02-project-lifecycle.test.mjs"/>
+	<testcase name="the autosave timer writes a recovery snapshot of unsaved work" time="10.576907" classname="test" file="tests\e2e\shell\03-autosave-recovery.test.mjs"/>
+	<testcase name="after an unclean exit the snapshot is offered and restores the work" time="2.532411" classname="test" file="tests\e2e\shell\03-autosave-recovery.test.mjs"/>
+	<testcase name="saving removes the snapshot" time="0.048745" classname="test" file="tests\e2e\shell\03-autosave-recovery.test.mjs"/>
+	<testcase name="autosave can keep the saved project file up to date when enabled" time="0.071568" classname="test" file="tests\e2e\shell\03-autosave-recovery.test.mjs"/>
+	<testcase name="a discarded snapshot is deleted and not offered again" time="3.774457" classname="test" file="tests\e2e\shell\03-autosave-recovery.test.mjs"/>
+	<testcase name="a simulation module registered later enables the simulation controls" time="0.827388" classname="test" file="tests\e2e\shell\04-module-integration.test.mjs"/>
+	<testcase name="the host hands a contract-conformant request to the module and shows only what it reports" time="0.236735" classname="test" file="tests\e2e\shell\04-module-integration.test.mjs"/>
+	<testcase name="a component library is validated against the contract before it reaches the interface" time="0.314667" classname="test" file="tests\e2e\shell\04-module-integration.test.mjs"/>
+	<testcase name="a 3D engine takes over the viewport and receives the host controls" time="1.145767" classname="test" file="tests\e2e\shell\04-module-integration.test.mjs"/>
+	<testcase name="schematic and PCB workspaces follow the declared capabilities" time="0.563583" classname="test" file="tests\e2e\shell\04-module-integration.test.mjs"/>
+	<testcase name="a failing or incompatible module is isolated and reported" time="0.112711" classname="test" file="tests\e2e\shell\04-module-integration.test.mjs"/>
+	<testcase name="deactivating a module withdraws its functions again" time="0.041056" classname="test" file="tests\e2e\shell\04-module-integration.test.mjs"/>
+	<testcase name="finishes without unexpected console errors" time="0.000204" classname="test" file="tests\e2e\shell\04-module-integration.test.mjs"/>
+	<!-- tests 152 -->
 	<!-- suites 0 -->
-	<!-- pass 133 -->
-	<!-- fail 16 -->
+	<!-- pass 150 -->
+	<!-- fail 2 -->
 	<!-- cancelled 0 -->
 	<!-- skipped 0 -->
 	<!-- todo 0 -->
-	<!-- duration_ms 681303.2957 -->
+	<!-- duration_ms 570846.091 -->
 </testsuites>

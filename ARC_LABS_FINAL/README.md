@@ -6,18 +6,18 @@ sanal ölçü aletleri, **PCB tasarımı**, **3D PCB** görünümü ve **üretim
 tek uygulamada.
 
 Bu klasör, beş bağımsız modülün (`ARC_LABS_PC01` … `PC05`) birleştirildiği bütünleşik
-üründür. Sürüm **0.12.0** (ön sürüm; bkz. [KNOWN_LIMITATIONS.md](KNOWN_LIMITATIONS.md)). Bu sürümde
-**226 çalışan eğitim devresinden oluşan Devre Kütüphanesi** geldi, genişleme paketinin 1.088 parçası
-simüle edilir oldu (simüle edilen bileşen 80 → 1.168), 19 potansiyometre / anahtar / buton daha
-doğrudan 3D model üzerinde kullanılıyor ve kart boyutu tek tıkla parçalara göre ayarlanıyor
-([RELEASE_NOTES.md](RELEASE_NOTES.md)). Kütüphane **1.793** bileşendir.
+üründür. Sürüm **0.13.0** (ön sürüm; bkz. [KNOWN_LIMITATIONS.md](KNOWN_LIMITATIONS.md)). Bu sürümde kütüphanedeki
+**1.793 bileşenin hepsi simülasyonda çalışır**, kartlara **Arduino C++ programı uygulamanın içinde yazılır** ve ekranlar,
+göstergeler, LED’ler çalışan devrede yanar ([RELEASE_NOTES.md](RELEASE_NOTES.md)).
 
-![3D tasarım çalışma alanı](docs/screenshots/urun-02-3d-tasarim.png)
+Geliştirmeyi devralıyorsanız: **[docs/DEVIR_NOTLARI.md](docs/DEVIR_NOTLARI.md)**.
+
+![Akıllı istasyon örneği: kod, seri port ve canlı ekranlar](docs/screenshots/urun-72-kod-sekmesi.png)
 
 | | |
 | --- | --- |
-| ![Simülasyon](docs/screenshots/urun-03-simulasyon-led-yaniyor.png) | ![Şematik](docs/screenshots/urun-05-sematik.png) |
-| ![PCB](docs/screenshots/urun-07-pcb-yonlendirilmis.png) | ![3D PCB](docs/screenshots/urun-09-pcb-3d.png) |
+| ![Karşılama ekranı](docs/screenshots/urun-20-karsilama-ornekler.png) | ![Ekranlar sekmesi](docs/screenshots/urun-71-akilli-istasyon.png) |
+| ![Şematik](docs/screenshots/urun-05-sematik.png) | ![3D PCB](docs/screenshots/urun-09-pcb-3d.png) |
 
 Bütün görüntüler çalışan uygulamadan, uçtan uca testler sırasında alınmıştır (`docs/screenshots`).
 
@@ -29,11 +29,11 @@ Bütün görüntüler çalışan uygulamadan, uçtan uca testler sırasında al�
 2. Proje oluşturun; kütüphanedeki 1.793 bileşenden istediklerinizi 3D tezgâha sürükleyip bırakın
    (çekirdek kütüphanenin 103 bileşeni ve genişleme paketinin 1.690 bileşeni; hangisinin simülasyonda,
    şemada ve kartta kullanılabildiğini satırlardaki 3D / SİM / ŞEMA / PCB göstergeleri söyler:
-   1.168 bileşen simüle edilir, 120’si yalnızca iletkendir, 505’i simüle edilmez).
-3. Bileşenleri breadboard’a oturtun; pinleri ve delikleri 3D kablolarla bağlayın. Kablo rengini
-   **Kablo Çiz** aracının paletinden seçin; sonradan kabloyu seçip değiştirin.
-4. Devreyi çalıştırın: DC, zaman, AC ve tarama analizleri, canlı simülasyon; Arduino Uno / Nano için
-   program yükleme. LED’ler hesaplanan akımla yanar, motor milleri hesaplanan hızla döner.
+   1.672 bileşenin simülasyon modeli vardır, 121’i yalnızca iletkendir).
+3. Bileşenleri breadboard’a oturtun; pinleri ve delikleri 3D kablolarla bağlayın. Kablolar kendiliğinden
+   renklenir (besleme kırmızı, toprak siyah, her sinyal ayrı renk); rengi paletten de seçebilirsiniz.
+4. Devreyi çalıştırın: DC, zaman, AC ve tarama analizleri, canlı simülasyon. Arduino, ESP32, Pico, STM32 … kartlarına
+   **Kod** sekmesinde program yazın ya da devreden oluşturtun; sıcaklığı, uzaklığı, butonları **Kontroller**den değiştirin. LED’ler hesaplanan akımla yanar, motor milleri hesaplanan hızla döner.
    **Multimetre, osiloskop, fonksiyon üreteci ve ayarlı güç kaynağı tezgâha konur**, kablolarla
    bağlanır ve kendi ekranlarında gerçek simülasyon değerini gösterir; butona basmak, anahtarı
    çevirmek, potansiyometreyi ya da ölçü aletinin kadranını ayarlamak için 3D modelin üzerindeki
@@ -52,14 +52,14 @@ Kullanım: [docs/KULLANIM_KILAVUZU.md](docs/KULLANIM_KILAVUZU.md).
 
 ## Kurulu ürün
 
-`npm run dist` komutunun ürettiği dosyalar `release/` klasöründedir:
+Hazır dosyalar GitHub’daki [Releases](https://github.com/Venarus/arc-labs/releases) sayfasındadır. `npm run dist` aynı dosyaları
+`release/` klasöründe üretir (klasör depoda yer almaz):
 
 | Dosya | İçerik |
 | --- | --- |
-| [`release/Arc-Labs-Setup-0.12.0-x64.exe`](release/Arc-Labs-Setup-0.12.0-x64.exe) | Windows kurulum programı (kullanıcıya özel kurulum, yönetici hakkı gerektirmez; **imzasız**) |
-| [`release/Arc-Labs-0.12.0-x64-portable.zip`](release/Arc-Labs-0.12.0-x64-portable.zip) | Taşınabilir sürüm: bir klasöre açıp `Arc Labs.exe` çalıştırılır |
-| `release/win-unpacked/Arc Labs.exe` | Paketlenmiş uygulama (kurmadan çalışır) |
-| [`release/SHA256SUMS.txt`](release/SHA256SUMS.txt) | Dağıtılan iki dosyanın özetleri |
+| `Arc-Labs-Setup-0.13.0-x64.exe` | Windows kurulum programı (kullanıcıya özel kurulum, yönetici hakkı gerektirmez; **imzasız**) |
+| `Arc-Labs-0.13.0-x64-portable.zip` | Taşınabilir sürüm: bir klasöre açıp `Arc Labs.exe` çalıştırılır |
+| `SHA256SUMS.txt` | Dağıtılan iki dosyanın özetleri |
 
 Kurulu uygulama Node.js, Blender ya da başka bir geliştirme aracı gerektirmez ve internete bağlanmaz.
 
@@ -82,7 +82,7 @@ Windows’ta çift tıklanabilir kısayollar: `scripts\baslat.cmd`, `scripts\gel
 ```powershell
 npm run typecheck      # bütün çalışma alanları + tests/
 npm run test           # paket testleri + modüller arası testler
-npm run test:e2e       # gerçek uygulamayla uçtan uca testler (≈ 9 dk, pencereler ekran dışında)
+npm run test:e2e       # gerçek uygulamayla uçtan uca testler (≈ 11 dk, pencereler ekran dışında)
 npm run circuits:check # depodaki devre kütüphanesi tariflerden üretilenle aynı mı, 993 değer tolerans içinde mi
 npm run verify         # hepsi birden
 ```
@@ -122,7 +122,7 @@ Kurallar ve paketin yapısı: [packages/components/EXPANSION_PACKAGES.md](packag
 | `packages/pcb-schematic` | `@notreda/pcb-schematic` — şematik ve PCB |
 | `assets/` | Çalışma zamanı varlıkları: `models`, `thumbnails`, `metadata`, `symbols`, `footprints`, `breadboards`, `catalog`, `firmware`, `expansions` (paketlerden `npm run assets:sync` ile toplanır; 3.911 dosya, 83,7 MB) |
 | `education/` | Devre Kütüphanesi: tarifler (`src/catalog`), kurucu ve doğrulayıcı (`src`), üretilmiş kütüphane (`library`: 226 devre), kaynak ve özgünlük kaydı (`SOURCES.md`) |
-| `examples/` | Dört örnek proje ve 14 örnek aygıt yazılımı (AVR çevirici kaynağı + HEX) |
+| `examples/` | Altı örnek proje, Arduino programları (`sketches`), karşılama ekranı resimleri (`previews`) ve 14 örnek aygıt yazılımı (AVR çevirici kaynağı + HEX) |
 | `tests/` | `unit`, `integration`, `accuracy`, `e2e` |
 | `benchmarks/` | Ölçüm sonuçları |
 | `scripts/` | Derleme, test, ölçüm, paketleme ve rapor betikleri |
@@ -144,9 +144,10 @@ Kurallar ve paketin yapısı: [packages/components/EXPANSION_PACKAGES.md](packag
 | [SECURITY_REPORT.md](SECURITY_REPORT.md) · [LICENSE_NOTICES.md](LICENSE_NOTICES.md) | Güvenlik, gizlilik, lisanslar |
 | [KNOWN_LIMITATIONS.md](KNOWN_LIMITATIONS.md) · [RELEASE_NOTES.md](RELEASE_NOTES.md) | Sınırlamalar, sürüm notları |
 | [SISTEM_IYILESTIRME_RAPORU.md](SISTEM_IYILESTIRME_RAPORU.md) | 0.12.0: sistem geneli iyileştirmenin sonuç raporu (denetim, düzeltmeler, ölçümler, kalan sınırlar) |
-| [DEVELOPMENT_AUDIT.md](DEVELOPMENT_AUDIT.md) · [DEVELOPMENT_CHANGELOG.md](DEVELOPMENT_CHANGELOG.md) | 0.12.0 sonrası mühendislik geliştirme programı: denetim, plan ve yayımlanmamış değişiklikler |
+| [DEVELOPMENT_AUDIT.md](DEVELOPMENT_AUDIT.md) · [DEVELOPMENT_CHANGELOG.md](DEVELOPMENT_CHANGELOG.md) | 0.12.0 sonrası mühendislik geliştirme programı: denetim, plan ve sürüm sürüm değişiklikler |
 | [inventory/](inventory/README.md) | 1.793 bileşenin geliştirme envanteri (`npm run inventory`): kanıta dayalı durum, eksikler, kaynak belgeler, parça incelemeleri |
 | [education/README.md](education/README.md) · [education/SOURCES.md](education/SOURCES.md) | Devre Kütüphanesi: yapı, yeni devre ekleme, doğrulama; kaynaklar ve özgünlük |
+| [docs/DEVIR_NOTLARI.md](docs/DEVIR_NOTLARI.md) | Geliştirmeyi devralan için: on dakikada kurulum, kod nerede, sıradaki işler |
 | [docs/KULLANIM_KILAVUZU.md](docs/KULLANIM_KILAVUZU.md) · [docs/GELISTIRICI_KILAVUZU.md](docs/GELISTIRICI_KILAVUZU.md) | Kullanıcı ve geliştirici kılavuzları |
 
 ## Lisans

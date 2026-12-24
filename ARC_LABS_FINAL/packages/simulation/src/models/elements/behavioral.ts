@@ -97,6 +97,9 @@ export interface SignalStatistics {
   span: number;
 }
 
+/** Genlik, geçiş seviyesinin alındığı genliğin bu kadar katına çıkınca seviye yeniden alınır. */
+const OUTGROWN = 4;
+
 /**
  * Kabul edilen zaman adımlarından pencere istatistikleri üretir (multimetre, osiloskop
  * ölçümleri, pasif buzzer). Örnekler arasında işaret doğrusal sayılır; tümlevler bu
@@ -118,6 +121,8 @@ export class SignalWindow {
   private hysteresis = 0;
   private above = false;
   private levelKnown = false;
+  /** Seviyenin alındığı tepe-tepe genlik. */
+  private levelSwing = 0;
   private crossings = 0;
   private firstCrossing = Number.NaN;
   private lastCrossing = Number.NaN;
@@ -171,10 +176,7 @@ export class SignalWindow {
     if (!this.levelKnown && time - this.startTime >= this.windowSeconds / 4 && this.high > this.low) {
       // İlk pencere: çeyreği dolunca o ana kadarki orta seviye geçiş seviyesi olarak alınır,
       // böylece frekans ilk pencerenin sonunda da ölçülmüş olur.
-      this.level = 0.5 * (this.high + this.low);
-      this.hysteresis = 0.05 * (this.high - this.low);
-      this.levelKnown = true;
-      this.above = previous > this.level;
+      this.takeLevel(previous);
     }
     if (this.levelKnown) {
       if (!this.above && value > this.level + this.hysteresis) {
@@ -207,7 +209,25 @@ export class SignalWindow {
     if (value > this.high) this.high = value;
     this.lastTime = time;
     this.lastValue = value;
+    if (this.levelKnown && this.high - this.low > OUTGROWN * this.levelSwing) {
+      // Sessiz işaret canlandı: eski seviye gürültünün içinde kalmıştır, sayılan geçişler geçersizdir.
+      this.takeLevel(value);
+      this.crossings = 0;
+      this.firstCrossing = Number.NaN;
+      this.previousCrossing = Number.NaN;
+      this.lastPeriod = Number.NaN;
+    }
     if (time - this.startTime >= this.windowSeconds) this.finish(time, value);
+  }
+
+  /** Geçiş seviyesini pencerenin şimdiye kadarki genliğinden alır. */
+  private takeLevel(value: number): void {
+    const swing = this.high - this.low;
+    this.level = 0.5 * (this.high + this.low);
+    this.hysteresis = 0.05 * swing;
+    this.levelSwing = swing;
+    this.levelKnown = swing > 0;
+    this.above = value > this.level;
   }
 
   private finish(time: number, value: number): void {
@@ -236,10 +256,7 @@ export class SignalWindow {
       frequency,
       span,
     };
-    const swing = this.high - this.low;
-    this.level = 0.5 * (this.high + this.low);
-    this.hysteresis = 0.05 * swing;
-    this.levelKnown = swing > 0;
+    this.takeLevel(value);
     this.begin(time, value);
   }
 

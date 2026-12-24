@@ -9,6 +9,7 @@ const TOPICS: { title: TranslationKey; text: TranslationKey }[] = [
   { title: 'help.benchTitle', text: 'help.benchText' },
   { title: 'help.libraryTitle', text: 'help.libraryText' },
   { title: 'help.simulationTitle', text: 'help.simulationText' },
+  { title: 'help.programTitle', text: 'help.programText' },
   { title: 'help.schematicTitle', text: 'help.schematicText' },
   { title: 'help.pcbTitle', text: 'help.pcbText' },
   { title: 'help.workspacesTitle', text: 'help.workspacesText' },

@@ -1,27 +1,27 @@
 # KNOWN_LIMITATIONS — Bilinen Sınırlamalar
 
-Bütünleşik ürünün (Arc Labs 0.12.0) bilinen eksikleri ve sınırları. Buradaki her madde
+Bütünleşik ürünün (Arc Labs 0.13.0) bilinen eksikleri ve sınırları. Buradaki her madde
 bilinçli olarak belgelenmiştir; hiçbiri gizlenmemiş ya da sahte bir işlevle örtülmemiştir.
 Özelliklerin doğrulama durumu: `FEATURE_SUPPORT_MATRIX.md`.
 
 ## 1. Sürüm ve dağıtım
 
-- **Sürüm 0.12.0 bir ön sürümdür.** Temel iş akışı uçtan uca doğrulanmıştır; aşağıdaki sınırlar
+- **Sürüm 0.13.0 bir ön sürümdür.** Temel iş akışı uçtan uca doğrulanmıştır; aşağıdaki sınırlar
   nedeniyle ürün “1.0” olarak adlandırılmamıştır.
 - **Kurulum dosyası imzasızdır.** Kod imzalama sertifikası yoktur; Windows SmartScreen uyarı gösterebilir.
 - **Kurulum programı çalıştırılarak denenmedi.** İçeriği açılmış ve doğrulanmış uygulamayla dosya
   dosya karşılaştırılmıştır; kısayolların, kaldırma kaydının ve `.arclabs` dosya ilişkilendirmesinin
   kurulumdan sonraki davranışı elle doğrulanmalıdır. Taşınabilir arşiv ise açılıp çalıştırılarak denenmiştir.
 - **Ürün lisansı seçilmemiştir** (`UNLICENSED`); karar proje sahibinindir.
-- **Modül paketlerinin sürüm numaraları 0.11.0’dan beri yükseltilmedi.** Uygulama 0.12.0’dır; Modül
+- **Modül paketlerinin sürüm numaraları 0.11.0’dan beri yükseltilmedi.** Uygulama 0.13.0’dır; Modül
   Yöneticisi’nde görünen modül numaraları (`@notreda/core` 0.2.1, `engine3d` 0.4.0, `components`
   1.2.0, `simulation` 0.1.1, `pcb-schematic` 0.3.0) 0.10.0 ile aynıdır, oysa beşi de değişmiştir.
   Numara, şematik/PCB modülünün yüzden fazla kayıtlı örnek çıktısına ve üretim dosyalarının
   başlığına yazılır; hepsinin yeniden üretilmesi gerektiği için dokunulmadı. Bir
   derlemeyi uygulama sürümü ve `release/SHA256SUMS.txt` tanımlar.
-- Yalnızca Windows x64 için paketlenmiştir. 0.12.0’ın bütün testleri (birim, entegrasyon, uçtan uca,
-  paket doğrulaması) **Windows 11 Pro** (derleme 26300) üzerinde çalıştırılmıştır; 0.12.0
-  Windows 10 üzerinde **denenmemiştir** (0.11.x Windows 10 Pro 22H2’de denenmişti).
+- Yalnızca Windows x64 için paketlenmiştir. 0.13.0’ın bütün testleri (birim, entegrasyon, uçtan uca)
+  **Windows 11 Pro** üzerinde çalıştırılmıştır; 0.13.0 Windows 10 üzerinde **denenmemiştir**
+  (0.11.x Windows 10 Pro 22H2’de denenmişti).
 - **Önceki sürümle kaydedilmiş projeler.** Proje dosyası, kullandığı her bileşenin tanımının bir
   kopyasını taşır ve uygulama bu kopyayı kütüphaneye tercih eder. 0.11.0 bir projeyi açarken kopyayı
   kütüphanedeki güncel tanımla yeniler — yalnızca devreyi değiştiremeyeceği durumda: bacaklar ve iç
@@ -54,8 +54,8 @@ maddelerin çoğu **genişleme paketinin bileşenleri** içindir. Sayıların ka
   kullanılmadan önce veri sayfasıyla karşılaştırılmalıdır.** Denetlenen yalnızca geometridir:
   1.690 modelin pin çapaları üst verideki konumlarla 0,02 mm içinde aynıdır.
 - **Simülasyon aile modelleriyle yapılır; parça değerleri doğrulanmamıştır.** Paket simülasyon
-  modeli getirmez. 0.12.0’da 1.088 parça, türüne göre motorun genel modellerinden birine bağlandı
-  (58 aile: direnç, kondansatör, bobin, diyot türleri, LED, BJT, MOSFET, JFET, IGBT, tristör, triyak,
+  modeli getirmez. Paketin 1.577 parçası, türüne göre motorun modellerinden birine bağlıdır (433 farklı
+  model; 0.12.0’da 1.088 parça ve 58 aileydi: direnç, kondansatör, bobin, diyot türleri, LED, BJT, MOSFET, JFET, IGBT, tristör, triyak,
   optokuplör, işlemsel yükselteç, karşılaştırıcı, 555, doğrusal regülatör, gerilim referansı, analog
   anahtar, pil, DC motor, servo, anahtar, buton, 264 lojik entegre …). Bunun anlamı ve sınırı:
   - Model **ailenin** modelidir, parçanın değil: bir işlemsel yükselteç, kazanç-bant genişliği,
@@ -67,33 +67,31 @@ maddelerin çoğu **genişleme paketinin bileşenleri** içindir. Sayıların ka
   - Modele verilen **değerler paketin doğrulanmamış verisidir** (çoğu “tipik” değer; BJT’de paketin
     verdiği en küçük hFE). Üretici belgeleriyle tek tek karşılaştırılmamıştır; ayrıntı kartı ve destek
     matrisi (`partData: unverified`) bunu söyler. Doğrulanan, modelin ve bağlamanın (bacak eşlemesi,
-    parametreler) tutarlılığıdır: 1.088 parçanın her biri ailesinin referans devresinde çözülür
-    (2.122 ölçüm, `ACCURACY_REPORT.md`).
-  - **Geliştirme (0.12.0 sonrası, yayımlanmamış): beş parça veri sayfasına dayalı parçaya özgü
-    modelle simüle edilir** (`DEVELOPMENT_CHANGELOG.md`): L293D (TI SLRS008D), L298N (ST DS0218),
+    parametreler) tutarlılığıdır: 0.12.0’daki 1.088 parçanın her biri ailesinin referans devresinde çözülür
+    (2.122 ölçüm, `ACCURACY_REPORT.md`); 0.13.0’da eklenen 489 parçanın modelleri kendi model testleriyle,
+    bağlamaları `packages/components/tests/devices.test.ts` ve `tests/integration` altındaki testlerle denetlenir.
+  - **Beş parça veri sayfasına dayalı, parçaya özgü modelle simüle edilir** (`DEVELOPMENT_CHANGELOG.md`): L293D (TI SLRS008D), L298N (ST DS0218),
     L79xx (ST DS0428), L79Lxx (ST DocID2511) ve LM337 (TI SLVS047L). Modelin değerleri bu belgelerden
     alınmıştır (paketin verisinden değil); L293D, L298N ve LM337’nin bacak işlevleri belgenin bacak
     tablosuyla karşılaştırılmıştır, L79xx / L79Lxx’in bacak numaraları karşılaştırılamamıştır (belgedeki
     bacak çizimi resimdir; model bacakları işlev adlarıyla eşlenir). Ölçüleri ve sembolleri doğrulanmamıştır.
     Sınırları modellerin `limitations` alanındadır (`packages/simulation/SIMULATION_MODEL_CATALOG.json`):
     ör. L293D’nin doyma gerilimi veri sayfasının tek test noktasından (0,6 A) türetilir, yayılım gecikmeleri
-    ve ısıl koruma modellenmez; L298’de kenetleme diyodu yoktur (dış diyot gerekir); L298N **modülü**
-    (5 V düzenleyicili kart) ve SN754410, DRV8833, L9110S, TB6612FNG gibi diğer sürücüler modelsizdir.
-  - **485 parça simüle edilmez** (0.12.0’da 490; açık devre sayılır ve tanılamada adıyla bildirilir):
-    mikrodenetleyici kartları ve modülleri (92), sensör modülleri (91), bellek / arayüz / veri
-    dönüştürücü entegreleri (85), özel analog entegreler (61), anahtarlamalı regülatörler, motor ve
-    geçit sürücüleri (53; L293D, L298N ve üç negatif regülatör artık modellidir), çoklu kılıflar (çift MOSFET / BJT), özel
-    optokuplörler, adreslenebilir LED’ler (43), seri arayüzlü ekranlar, çok haneli göstergeler, röle
-    modülleri, adım motorları, tuş takımları (40), yalnızca görsel laboratuvar aleti modelleri (18),
-    bir LDR serisi ve bir ortak mod bobini. Bunlardan birini içeren devrenin sonucu **eksiktir**;
-    uygulama bunu sonuçla birlikte bildirir.
-  - 112 parça yalnızca iletkendir (104 bağlantı elemanı, delikli plaketler, kısa devre köprüsü,
-    kollu klemensler).
-  - Paketteki 18 laboratuvar aleti modeli (multimetre, osiloskop, sinyal üreteci, lojik analizör,
-    panel ölçü aleti, programlayıcı, lehim istasyonu) **yalnızca görseldir**: ölçmez, ekranındaki yazı
-    modelin parçasıdır ve değişmez. (Paketin “laboratuvar” grubundaki diğer dört parça delikli
-    plakettir ve iletken olarak simüle edilir.)
-    Çalışan ölçü aletleri çekirdek kütüphanenin “Ölçüm Cihazları” kategorisindeki dört alettir (§3a).
+    ve ısıl koruma modellenmez; L298’de kenetleme diyodu yoktur (dış diyot gerekir).
+  - **Modeli olmayan parça kalmadı, ama modellerin derinliği aynı değildir.** 0.12.0’da simüle edilmeyen
+    505 parça (mikrodenetleyici kartları, sensör modülleri, bellekler, veri dönüştürücüler, sürücüler,
+    anahtarlamalı regülatörler, ekranlar, adreslenebilir LED’ler …) 0.13.0’da bir modele bağlandı. Bunlar
+    **işlevsel modellerdir**: besleme, bacak düzeyleri, veri yolu protokolü (I²C, SPI, tek hat, paralel) ve
+    ölçülen büyüklük çalışır; yonganın iç yazılımı, analog ön ucunun ayrıntıları, gürültüsü, ısınma süresi
+    ve zamanlama toleransları modellenmez. Anahtarlamalı regülatörler ortalama değer modelidir (anahtarlama
+    dalgalılığı görünmez). Her modelin sınırı `packages/simulation/SIMULATION_MODEL_CATALOG.json` içindeki
+    `limitations` alanında ve parçanın ayrıntı kartında yazar.
+  - 113 parça yalnızca iletkendir (bağlantı elemanları, delikli plaketler, kısa devre köprüsü, kollu
+    klemensler, lehim istasyonu).
+  - Paketteki laboratuvar aletleri (el multimetreleri, dört kanallı osiloskoplar, iki kanallı sinyal
+    üreteçleri, panel ölçü aletleri, lojik analizör) devrede ölçer ve üretir; ölçtükleri değerler **Sonuçlar**
+    sekmesinde görünür. Modellerinin **ekranındaki yazı modelin parçasıdır ve değişmez**; değeri kendi
+    ekranında gösteren aletler çekirdek kütüphanenin “Ölçüm Cihazları” kategorisindeki dört alettir (§3a).
 - **Paketin dört tanımı okunurken düzeltilir** (`packages/components/src/expansions/corrections.ts`):
   üç yalıtılmış direnç dizisi (4×0402, 4×0603, DIP-16) ve ortak mod bobini, elemanlarının iki ucunu
   “gövde içinde bağlı” diye bildirir; olduğu gibi alınsa her direnç kısa devre sayılırdı. Bu
@@ -156,9 +154,9 @@ Kaynak: `education/library/index.json`, `education/README.md`, `education/SOURCE
   motor ve ölçü aleti gibi karta lehimlenmeyen parçalar bağlantı elemanıyla temsil edilir (§5).
   Ölçü aletleri (multimetre, osiloskop, fonksiyon üreteci) karta aktarılmaz. Kartlar üretim için
   gözden geçirilmiş tasarımlar değildir.
-- **Arduino devreleri hazır makine koduyla çalışır** (14 örnek program, AVR çevirici kaynağıyla).
-  Uygulamada derleyici yoktur; öğrencinin kendi Arduino taslağı (.ino) derlenip yüklenemez, yalnızca
-  dışarıda derlenmiş bir HEX dosyası yüklenebilir.
+- **Kütüphanedeki Arduino devreleri hazır makine koduyla çalışır** (14 örnek program, AVR çevirici
+  kaynağıyla). Kendi programınızı **Kod** sekmesinde yazabilir ya da derlenmiş bir HEX dosyası
+  yükleyebilirsiniz (§3).
 - Kütüphane hiçbir kurumun öğretim programının resmî karşılığı değildir ve herhangi bir kurum
   tarafından onaylanmamıştır; kapsam için bakılan kaynaklar `education/SOURCES.md` dosyasındadır.
 - Kütüphane uygulamayla birlikte gelir ve salt okunurdur: kullanıcı kendi devresini kütüphaneye
@@ -190,20 +188,36 @@ Kaynak: `education/library/index.json`, `education/README.md`, `education/SOURCE
   değerdir, değişince “devre değişmiş” görünür). Canlı (etkileşimli) simülasyonun geçmişe yazılması aynı kod yolundan
   geçer, ancak arayüzden uçtan uca sınanmadı.
 
-- **Çekirdek kütüphanenin 15 bileşeninin simülasyon modeli yoktur** (genişleme paketinin
-  bileşenleri için §2). Devrede açık devre sayılırlar ve tanılamada adlarıyla bildirilirler: ortak
-  mod bobini, sayısal veri yolu kullanan altı parça (DHT11, DHT22, DS18B20, BMP280, MPU6050, OLED
-  SSD1306: tek hat / I²C iletişimi modellenmez) ve sekiz geliştirme kartı (Arduino Mega 2560,
-  Leonardo, Micro, ESP32 DevKitC, ESP8266 NodeMCU, STM32 Nucleo F401RE, Raspberry Pi Pico ve
-  Pico W: işlemci emülasyonu yalnızca ATmega328P içindir). 0.11.0’da 22 bileşen model kazandı
-  (58 → 80); sekiz parça (breadboard’lar, atlama telleri, pin başlığı, pil yuvası) yalnızca iletkendir.
-- **64 model “basitleştirilmiş”tir:** parçanın temel davranışını verir, veri sayfasındaki bütün
+- **Kod sekmesindeki Arduino programı yorumlanır, derlenmez.** Uygulamanın kendi Arduino C++ yorumlayıcısı
+  programı çalıştırır; makine kodu üretilmez, programdan HEX dosyası çıkmaz. `delay()`, `millis()`, PWM,
+  kesme ve veri yolu zamanları doğrudur; komutların süresi işlemci ailesinin ortalamasıdır, bu yüzden çevrim
+  sayan kod (elle yazılmış bit zamanlaması) gerçek karttakinden farklı süre tutabilir. Program belleği ve SRAM
+  sınırı denetlenmez.
+  - Desteklenmeyen dil özellikleri satır numarasıyla bildirilir: şablon **tanımı**, `std::`, `ISR(...)`
+    vektörleri, gömülü assembler, `goto`, `try/catch`, bit alanları, dış değişken yakalayan lambda, çoklu kalıtım,
+    donanım yazmaçlarının çoğu.
+  - Hazır kitaplıklar uygulamanın içindedir (Wire, SPI, Servo, LiquidCrystal, Adafruit GFX / SSD1306 / NeoPixel,
+    DHT, OneWire, FastLED, IRremote, RTClib, MFRC522 … 100’den çok başlık; `#include <` yazınca listelenir). İnternetten
+    ya da diskten kitaplık yüklenemez. Bulunmayanlar için ileti, varsa aynı işi gören kitaplığı söyler. Kitaplıkların
+    kendileri değil, aynı arayüzü sunan yeniden yazımlarıdır: az kullanılan bazı işlevleri eksik olabilir. SD kart,
+    LoRa, RCSwitch, U8g2, TFT_eSPI ve MD_Parola yoktur.
+  - **WiFi, Bluetooth, FreeRTOS görevleri ve dosya sistemi yoktur.** Bunları kullanan programın ilgili bölümü çıkarılmalıdır.
+  - SPI ekran kitaplıkları veriyi ekrana doğrudan iletir: süre hesaplanır ama SCK / MOSI hattında dalga biçimi görünmez.
+  - Çalışan bir programı değiştirmek onu yeniden başlatmaz; **Karta yükle** gerekir. Karta hem HEX hem program
+    verilmişse HEX çalışır.
+- **Kartların destek düzeyi.** Arduino Uno ve Nano gerçek ATmega328P emülasyonuyla HEX dosyası çalıştırır; Mega,
+  Leonardo, Micro, ESP32, ESP8266, STM32, Raspberry Pi Pico ve tek yonga mikrodenetleyiciler yalnızca Kod sekmesindeki
+  programla çalışır, **derlenmiş dosya yüklenemez**. Raspberry Pi’de program GPIO’ları BCM numarasıyla sürer (Linux ya da
+  Python benzetimi yoktur). 8085, Z80, 65C02, 8051 ve PIC’lerde de program Arduino C++ olarak yazılır; bu, gerçek
+  aygıtın programlanma biçimi değil öğretim amaçlı bir kolaylıktır. Bacaklar sabit çıkış direnciyle modellenir; bacak
+  başına akım sınırı ve koruma diyotları yoktur.
+- **503 modelin 480’i “basitleştirilmiş”tir:** parçanın temel davranışını verir, veri sayfasındaki bütün
   etkileri içermez; her modelin sınırları `packages/simulation/SIMULATION_MODEL_CATALOG.json`
   dosyasında yazılıdır (ör. servo: yük torku yok; tristör/triyak: dv/dt ile tetikleme yok; HC-SR04:
-  yankı süresi ortam parametresinden; LCD 1602: yalnızca yazma arayüzü). LM386 modeli **deneysel**dir.
-- **Mikrodenetleyici emülasyonu yalnızca ATmega328P içindir** (Arduino Uno R3 ve Nano). Derleyici
-  yoktur: program derlenmiş Intel HEX dosyası olarak yüklenir; on bir örnek program kaynak koduyla
-  hazır gelir (`examples/firmware`).
+  yankı süresi ortam parametresinden).
+- **Hiçbir yere bağlı olmayan bacak çalıştırmayı durdurmaz.** Boşta kalan besleme ya da giriş ucu çok büyük bir
+  dirençle toprağa bağlanır ve “uca bağlı düğümün toprağa yolu yok” notuyla adıyla bildirilir; o bacaktaki gerilim
+  bir ölçüm değil, bu varsayımın sonucudur.
 - **Canlı simülasyon hızı bilgisayara bağlıdır.** Bir Arduino devresi ölçüm bilgisayarlarında gerçek
   zamanın yaklaşık 0,8–1,6 katı hızla çözülebilmiştir; daha yavaş bilgisayarlarda devre zamanı
   gerçek zamanın gerisinde kalır (arayüz geçen devre zamanını gösterir). Yüksek frekanslı PWM gibi
@@ -267,38 +281,35 @@ Kaynak: `education/library/index.json`, `education/README.md`, `education/SOURCE
 Kaynak: `COMPONENT_SUPPORT_MATRIX.json` (`interaction` alanı), `tests/integration/interactive-parts.test.ts`,
 `tests/integration/bench-circuits.test.ts`, `tests/e2e/product/19-interactive-instruments.test.mjs`.
 
-- **3D’de kullanılabilen parçalar 35 bileşenle sınırlıdır** (71 kontrol). Çekirdek kütüphaneden 16:
-  buton, üç anahtar türü, DIP anahtar, potansiyometre, trimpot, ayarlı kondansatör, döner kodlayıcı,
-  güç kaynağı, multimetre, osiloskop, fonksiyon üreteci, Arduino Uno ve Nano’nun sıfırlama düğmesi.
-  Genişleme paketinden 19 (0.12.0): iki panel potansiyometresi, yedi trimpot, üç toggle anahtar,
-  rocker anahtar, dört DIP anahtar, iki buton. 20 bileşen yalnızca canlanır: çekirdek kütüphaneden
+- **3D’de elle kullanılabilen parçalar 42 bileşenle sınırlıdır** (82 kontrol). Çekirdek kütüphaneden: buton, üç
+  anahtar türü, DIP anahtar, potansiyometre, trimpot, ayarlı kondansatör, döner kodlayıcı, güç kaynağı, multimetre,
+  osiloskop, fonksiyon üreteci ve on geliştirme kartının düğmeleri. Genişleme paketinden 19: iki panel
+  potansiyometresi, yedi trimpot, üç toggle anahtar, rocker anahtar, dört DIP anahtar, iki buton. Bütün parçaların
+  çalışırken değiştirilebilen değerleri (sıcaklık, uzaklık, ışık, basılı / açık …) ayrıca **Kontroller** sekmesindedir.
+  33 bileşenin ekranı ya da LED’leri 3D modelin üzerinde canlı ışır.
   altısı (LED, RGB LED, 7 parçalı gösterge, DC motor, servo, adım motoru) ve genişleme paketinin 13
-  LED’i ile RGB LED’i (0.12.0: gövdeleri hesaplanan akımla orantılı ışır). Kalan 1.738 bileşen
-  durağan modeldir. Genişleme paketinin simüle edilen **16 DC motoru, 6 servosu, hoparlörleri ve
-  7 parçalı göstergesi durağandır**: paket modelleri tek parçadır (milin ya da bir parçanın tek
-  başına ışıyan bölümünün kendi düğümü yoktur), durumları yalnızca sonuçlarda ve etiketlerde
-  görünür. LED gövdesinin ışık rengi modelin malzeme adından gelir (kırmızı, beyaz); bu LED’lerin
+  LED’i ile RGB LED’i (0.12.0: gövdeleri hesaplanan akımla orantılı ışır). Kalan 1.699 bileşen
+  durağan modeldir. Genişleme paketinin simüle edilen **16 DC motoru, 6 servosu ve hoparlörleri durağandır**: paket modelleri tek parçadır (milin kendi
+  düğümü yoktur), durumları **Ekranlar** ve **Sonuçlar** sekmelerinde görünür. LED gövdesinin ışık rengi modelin malzeme adından gelir (kırmızı, beyaz); bu LED’lerin
   renk parametresi yoktur.
 - **Genişleme parçalarının hareket aralıkları.** Panel potansiyometreleri 300° (paket verisi),
   çok turlu trimpotlar 10 / 12 / 25 tur, Bourns 3386 310° (veri sayfası), toggle kolları modelin
   kendi yatıklığı kadar (18°) döner. RM-065 için 270°, rocker için 10°, B3S butonu için 0,25 mm
   **tipik değerlerdir** (parçanın notunda yazar); üretici belgesiyle doğrulanmamıştır. Hareket
   yalnızca görünüştür: elektriksel davranışı parametre belirler.
-- **Sıfırlama düğmesi yalnızca emülasyonu yapılan iki kartta çalışır** (Arduino Uno R3, Nano):
-  basılı tutulduğu sürece işlemci sıfırlamada kalır, bırakılınca program baştan başlar. Düğme
-  işlemciyi doğrudan tutar: RESET başlık pinine bağlı dış devre düğmeye basıldığını görmez
-  (düğmenin hattı toprağa çekmesi ve karttaki 10 kΩ çekme direnci modellenmez). Diğer **sekiz
-  kartın düğmelerine basılamaz** (Mega, Leonardo, Micro, ESP32, ESP8266, Nucleo, Pico, Pico W:
-  sıfırlama / BOOT / kullanıcı düğmeleri modelde ayrı parçadır ama işlemci emülasyonu olmadığı için
-  arkalarında bir işlev yoktur; basılabilen ama hiçbir şey yapmayan bir düğme süs olurdu).
+- **Sıfırlama düğmesi** basılı tutulduğu sürece işlemciyi sıfırlamada tutar, bırakılınca program baştan başlar.
+  Düğme işlemciyi doğrudan tutar: RESET başlık pinine bağlı dış devre düğmeye basıldığını görmez (düğmenin hattı
+  toprağa çekmesi ve karttaki 10 kΩ çekme direnci modellenmez). BOOT düğmeleri açılış kipini değiştirmez, yalnızca
+  bağlı oldukları GPIO’yu çeker.
   **Röle ve dil kontağının** görünen hareketli parçası yoktur: röle kapalı (opak) gövdelidir, gerçekte
   de armatürü dışarıdan görülmez. Durumları (“Enerjili / Bırakılmış”) sonuçlarda ve simülasyon
   panelinde görünür; modele gerçekte olmayan bir gösterge eklenmedi.
-- **OLED SSD1306 ekranı karanlık kalır**: I²C denetleyicisi modellenmediği için gösterilecek bir
-  içerik yoktur; uydurma bir görüntü çizilmez. **LCD 1602** karakterleri simüle edilen HD44780
-  denetleyicisinden gelir, ancak karakterler nokta matrisi olarak değil düz yazı tipiyle çizilir
-  (programın tanımladığı sekiz özel karakter nokta nokta çizilir); A00 ROM’unun Japonca
-  karakterleri “▒” olarak gösterilir.
+- **Ekranlar, denetleyicilerinin belleğinde ne varsa onu gösterir** (OLED, TFT, Nokia 5110, TM1637, MAX7219, WS2812B,
+  7 parçalı göstergeler, karakter LCD’ler): programın göndermediği bir görüntü çizilmez. SSD1306’nın donanımsal
+  kaydırma komutları kabul edilir ama görüntü kaymaz. LCD karakterleri HD44780 modelinden gelir, ancak nokta matrisi
+  olarak değil düz yazı tipiyle çizilir (programın tanımladığı sekiz özel karakter nokta nokta çizilir); A00 ROM’unun
+  Japonca karakterleri “▒” olarak gösterilir. TM1637 dört haneli göstergenin iki noktası paketin 3D modelinde üçüncü
+  hanenin içinde kalır (modelin hatası).
 - **Multimetre** otomatik kademelidir (dört basamak); kademe seçimi, sayım hatası ve doğruluk sınıfı
   modellenmez, sigorta atmaz (aşırı akım yalnızca uyarıdır), kapasite / sıcaklık / transistör kipleri
   yoktur. DC çalışma noktası analizinde AC ve frekans okuması 0’dır (bunlar zaman analizinde ve

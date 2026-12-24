@@ -9,7 +9,7 @@ import { buildStarter, type Rail, type StarterSketch, type StarterUse } from './
 type BoardPin = SketchBoardInfo['pins'][number];
 
 /** The parts wired to a board, as the rules want them. */
-export function usesAround(project: Project, board: BoardPart): StarterUse[] {
+export function usesAround(project: Project, board: BoardPart, locale: 'tr' | 'en'): StarterUse[] {
   const wiring = wiringOf(project, board.id);
   const found = new Map<string, { modelId: string; pins: Record<string, BoardPin> }>();
   for (const pin of board.info.pins) {
@@ -41,11 +41,11 @@ export function usesAround(project: Project, board: BoardPart): StarterUse[] {
       const rail = wiring.railAt(component.id, pinId);
       if (rail) rails[modelPin] = rail;
     }
-    return [{ reference: component.reference, name: definition?.name.tr ?? component.reference, modelId: entry.modelId, parameters, pins: entry.pins, rails }];
+    return [{ reference: component.reference, name: definition?.name[locale] ?? definition?.name.tr ?? component.reference, modelId: entry.modelId, parameters, pins: entry.pins, rails }];
   });
 }
 
 /** A first program for the circuit a board is wired into. */
 export function sketchFromCircuit(project: Project, board: BoardPart, locale: 'tr' | 'en'): StarterSketch {
-  return buildStarter(usesAround(project, board), board.info, locale, locale === 'en' ? `${project.name}: created from the circuit` : `${project.name}: devreden oluşturuldu`);
+  return buildStarter(usesAround(project, board, locale), board.info, locale, locale === 'en' ? `${project.name}: created from the circuit` : `${project.name}: devreden oluşturuldu`);
 }

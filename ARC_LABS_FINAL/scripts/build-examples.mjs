@@ -409,9 +409,10 @@ const EXAMPLES = [
         ['BB1.a13', 'BB1.bn11'],
         [`${board}.d8`, 'BB1.j8'],
         ['BB1.j10', 'BB1.tn8'],
-        ['BB1.a17', 'BB1.bp14'],
+        // Ground on the left and 5 V on the right: turned clockwise, the value grows.
+        ['BB1.a17', 'BB1.bn14'],
         ['BB1.a18', `${board}.a0`],
-        ['BB1.a19', 'BB1.bn16'],
+        ['BB1.a19', 'BB1.bp16'],
         ['BB1.j23', 'BB1.tp19'],
         ['BB1.j24', `${board}.d2`],
         ['BB1.j26', 'BB1.tn21'],
