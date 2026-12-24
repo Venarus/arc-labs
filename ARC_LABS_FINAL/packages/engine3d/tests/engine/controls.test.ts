@@ -352,6 +352,24 @@ describe('screens the host draws on', () => {
     expect(ws.engine.debug.scene.displayCount).toBe(0);
   });
 
+  it('lets lamps shine through the material of the model, while a glass is covered by the picture', async () => {
+    const glass = await setup({ visualBindings: [SCREEN] });
+    expect(glass.ws.engine.setComponentDisplay(glass.part, picture())).toBe(true);
+    expect(node(glass.ws, glass.part)).toMatchObject({ display: true, lamps: false });
+    glass.ws.dispose();
+
+    const { ws, part } = await setup({ visualBindings: [{ ...SCREEN, surface: 'lamps' }] });
+    expect(node(ws, part)).toMatchObject({ display: false, lamps: false });
+    expect(ws.engine.setComponentDisplay(part, picture())).toBe(true);
+    expect(node(ws, part)).toMatchObject({ display: true, lamps: true, promoted: true });
+    // The lamps stay lamps when the model is rebuilt, and go dark with the picture.
+    ws.engine.registerComponentDefinition(buttonDefinition({ visualBindings: [{ ...SCREEN, surface: 'lamps' }], name: 'Lambalı parça' }));
+    await ws.engine.debug.scene.whenAssetsSettled();
+    expect(node(ws, part)).toMatchObject({ display: true, lamps: true });
+    expect(ws.engine.setComponentDisplay(part, null)).toBe(true);
+    expect(node(ws, part)).toMatchObject({ display: false, lamps: false, promoted: false });
+  });
+
   it('keeps the picture when the model is rebuilt and drops it with the component', async () => {
     const { ws, part } = await setup({ visualBindings: [SCREEN] });
     expect(ws.engine.setComponentDisplay(part, picture())).toBe(true);

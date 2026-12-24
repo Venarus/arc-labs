@@ -117,8 +117,9 @@ export interface SearchOptions {
 export function searchCommands(commands: readonly Command[], query: string, options: SearchOptions = {}): CommandMatch[] {
   const recent = options.recent ?? [];
   const recentRank = new Map(recent.map((id, index) => [id, index]));
-  const limit = options.limit ?? 60;
   const empty = words(query).length === 0;
+  // Without a search the list is the overview of everything that can run now: it is shown whole.
+  const limit = options.limit ?? (empty ? Number.POSITIVE_INFINITY : 60);
   const categoryOrder = new Map(COMMAND_CATEGORIES.map((category, index) => [category, index]));
   const matches: CommandMatch[] = [];
   for (const command of commands) {

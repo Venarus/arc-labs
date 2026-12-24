@@ -9,7 +9,7 @@
  *  - a compiled program is loaded from a file of the user.
  *
  * Expectations come from the circuits of the examples: 9 V battery (1.7 Ω), push button (0.1 Ω),
- * 330 Ω, red LED; and the program "blink-fast" (D13 toggles every 8005 CPU cycles). The loop
+ * 470 Ω, red LED; and the program "blink-fast" (D13 toggles every 8005 CPU cycles). The loop
  * current is estimated for 25 °C, the temperature the model parameters are given for; the
  * examples are simulated at the ambient temperature of a new project, 27 °C, which lowers the
  * current through the LED by 0.06 %. The comparisons allow 0.1 %.
@@ -22,10 +22,13 @@ import { assert, byId, closeApp, commitField, componentOf, createUserDataDir, di
 
 const R_BATTERY = 1.7;
 const R_CONTACT = 0.1;
-const RESISTANCE = 330;
+const RESISTANCE = 470;
+/** Too small for the 20 mA the LED is rated for: with this value the simulation warns. */
+const SMALL_RESISTANCE = 330;
 /** Typical red LED of the simulation engine's colour table: 2.0 V at 20 mA, n = 2, rs = 8 Ω. */
 const RED_LED = { forwardVoltage: 2.0, forwardCurrent: 0.02, n: 2.0, rs: 8 };
 const LED_CURRENT = diodeLoopCurrent(9, R_BATTERY + R_CONTACT + RESISTANCE, RED_LED);
+const HIGH_CURRENT = diodeLoopCurrent(9, R_BATTERY + R_CONTACT + SMALL_RESISTANCE, RED_LED);
 const relative = (actual, expected) => Math.abs(actual - expected) / Math.abs(expected);
 
 /** Starts the application, opens one example and hands it to the test; always closes the application. */
@@ -86,7 +89,8 @@ async function waitForLed(page, lit) {
       const result = state.results[state.results.length - 1];
       const led = hook.session.getDocument().components.find((component) => component.reference === 'D1').id;
       const brightness = result?.componentStates?.find((entry) => entry.componentId === led)?.quantities.brightness;
-      return state.live && typeof brightness === 'number' && (wanted ? brightness > 0.9 : brightness < 0.01);
+      // Full brightness is the 20 mA of the data sheet; the example runs the LED at about 15 mA.
+      return state.live && typeof brightness === 'number' && (wanted ? brightness > 0.7 : brightness < 0.01);
     },
     lit,
     { timeout: 60_000 },
@@ -139,6 +143,10 @@ test('a live simulation follows the push button while it runs; it is paused, res
 test('computed voltages and currents are shown as labels in the 3D view on request, in Turkish number format', async () => {
   await withExample('led-buton', async (page) => {
     const labels = () => page.evaluate(() => [...document.querySelectorAll('[data-notreda-engine3d="overlay"] > *')].map((element) => element.textContent).filter((text) => /^-?[\d,.]+ [a-zµ]?[VA]$/i.test(text ?? '')));
+    // The user takes a resistor that is too small: the LED gets more than its 20 mA.
+    await page.click(byId('left-tab-project'));
+    await page.click(byId('outline-component-R1'));
+    await commitField(page, 'prop-param-resistance', String(SMALL_RESISTANCE));
     await setButton(page, true);
     await page.click(byId('sim-run'));
     await page.waitForFunction(() => window.__NOTREDA_TEST_HOOK__.stores.simulation.getState().status === 'completed', undefined, { timeout: 60_000 });
@@ -163,7 +171,7 @@ test('computed voltages and currents are shown as labels in the 3D view on reque
     assert.equal(voltages.length, 4, JSON.stringify(voltages));
     assert.deepEqual([...voltages].sort(), result.netVoltages.map((entry) => written(entry.values.at(-1), 'V')).sort());
     // The battery terminal under load, with a decimal comma as everywhere in the Turkish interface.
-    assert.ok(voltages.includes(written(9 - LED_CURRENT * R_BATTERY, 'V')), JSON.stringify(voltages));
+    assert.ok(voltages.includes(written(9 - HIGH_CURRENT * R_BATTERY, 'V')), JSON.stringify(voltages));
     assert.ok(voltages.includes('8,96 V') && voltages.includes('0 V'), JSON.stringify(voltages));
 
     await page.click(byId('sim-show-currents'));
@@ -172,7 +180,7 @@ test('computed voltages and currents are shown as labels in the 3D view on reque
     const computed = new Set(result.pinCurrents.map((entry) => written(entry.values.at(-1), 'A')));
     for (const text of currents) assert.ok(computed.has(text), `${text} is a current of the result: ${JSON.stringify([...computed])}`);
     // The loop current enters every part on one lead and leaves it on the other.
-    const loop = written(LED_CURRENT, 'A');
+    const loop = written(HIGH_CURRENT, 'A');
     assert.equal(loop, '21,1 mA');
     assert.ok(currents.includes(loop) && currents.includes(`-${loop}`), JSON.stringify(currents));
     await page.click(byId('view-top'));
@@ -241,7 +249,7 @@ test('a compiled program is loaded from a HEX file of the user and runs; a file 
 
     await withExample('arduino-blink', async (page) => {
       await page.click(byId('sim-tab-mcu'));
-      const board = page.locator(`${byId('sim-mcu')} [data-board="A1"]`);
+      const board = page.locator(`${byId('sim-mcu')} [data-board="A1"][data-emulated]`);
       assert.equal(await board.getAttribute('data-firmware'), 'blink-1hz.hex', 'the example brings its program');
 
       await page.setInputFiles(byId('sim-mcu-file-A1'), program);

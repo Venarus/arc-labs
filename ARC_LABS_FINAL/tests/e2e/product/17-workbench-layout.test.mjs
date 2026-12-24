@@ -1,7 +1,7 @@
 /**
  * End-to-end: the simulation workbench leaves nothing out of reach on an ordinary window.
  *
- * With both side panels of the application open the workbench is narrow. Its ten tabs do not
+ * With both side panels of the application open the workbench is narrow. Its eleven tabs do not
  * fit beside the analysis settings, the result tables are wider than the panel, and the 3D
  * laboratory above it is small. A student must still get at every tab, read every column, give
  * the laboratory more room and be told why a run failed - without knowing where to look.
@@ -38,15 +38,16 @@ const inStrip = (testId) =>
 
 test('tabs that do not fit are announced by an arrow and brought in by it', async () => {
   // The last tabs are outside the strip, and the arrow on that side says so.
+  assert.equal(await inStrip('sim-tab-mcu'), true);
   assert.equal(await inStrip('sim-tab-results'), true);
-  assert.equal(await inStrip('sim-tab-mcu'), false);
+  assert.equal(await inStrip('sim-tab-logic'), false);
   const previous = page.locator(byId('sim-tabs-previous'));
   const next = page.locator(byId('sim-tabs-next'));
   assert.equal(await previous.isDisabled(), true, 'nothing is hidden on the left');
   assert.equal(await next.isDisabled(), false);
   assert.equal(await next.getAttribute('title'), 'Sonraki sekmeler');
   for (let step = 0; step < 4 && !(await next.isDisabled()); step += 1) await next.click();
-  assert.equal(await inStrip('sim-tab-mcu'), true, 'the microcontroller tab came into view');
+  assert.equal(await inStrip('sim-tab-logic'), true, 'the logic analyzer came into view');
   assert.equal(await next.isDisabled(), true, 'the arrow is dim where nothing is hidden');
   assert.equal(await previous.getAttribute('title'), 'Önceki sekmeler');
 
@@ -60,7 +61,7 @@ test('tabs that do not fit are announced by an arrow and brought in by it', asyn
   // ... and after that the strip is the user's again: scrolled back to the first tabs, it stays there.
   for (let step = 0; step < 4 && !(await previous.isDisabled()); step += 1) await previous.click();
   await page.waitForTimeout(150);
-  assert.equal(await inStrip('sim-tab-results'), true);
+  assert.equal(await inStrip('sim-tab-mcu'), true);
   assert.equal(await inStrip('sim-tab-logic'), false, 'the selected tab is not pulled back into view');
   await page.click(byId('sim-tab-results'));
 });

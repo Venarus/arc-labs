@@ -1,158 +1,413 @@
-✔ the renderer is sandboxed, isolated and has no Node.js access (3463.2969ms)
-✔ a strict Content Security Policy is delivered and enforced (143.7789ms)
-✔ no request can leave the computer and no window can be opened (51.7754ms)
-✔ the application protocol serves only files of the application (91.7688ms)
-✔ IPC payloads are validated and paths never come from the renderer (145.636ms)
-✔ blocked attempts are written to the local log; user data stays in the chosen folder (311.1309ms)
-✔ the layout adapts to common desktop sizes and keeps the workspace dominant (2054.6838ms)
-✔ the product build starts without the test hook and behaves the same (2117.0427ms)
-✔ navigation away from the application is blocked (1558.6457ms)
-✔ starts in Turkish and activates the four modules of the product (1683.2163ms)
-✔ offers the five workspaces and every one of them is available (689.4777ms)
-✔ lists the 1793 real components with search, categories and capability indicators (2385.9879ms)
-✔ files the parts of the expansion package under groups and says that their data is not verified (1073.9305ms)
-✔ changes graphics quality and language in the settings and keeps them (741.8853ms)
-✔ shows the modules with their real versions and the application version (1192.6624ms)
-✔ 1–3: a new project gets real components from the library, placed with the mouse (5437.398ms)
-✔ 4–5: jumper wires drawn with the wire tool complete the circuit; the nets are the expected ones (2608.2363ms)
-✔ 6–8: the simulation computes the circuit; the LED follows the computed current (1655.7678ms)
-✔ 9–10: the schematic shows the same components, pins and nets, and edits them in the same project (716.2283ms)
-✔ 10: the netlist of the schematic names the parts, values and nets of the project and is written to a file (223.3343ms)
-✔ 10: the export menu writes the circuit as a SPICE netlist, as the simulation engine solves it (155.5446ms)
-✔ 11–12: the parts are transferred to the board; breadboard and wires are not; footprints are assigned (1164.6946ms)
-✔ 13–14: the board is routed automatically and passes the design rule check (471.7791ms)
-✔ 15: the 3D view of the board shows the routed board with the models of the component library (1254.6587ms)
-✔ 16: manufacturing files are generated, checked and written; open issues are stated (330.8753ms)
-✔ 17–19: the project is saved, the application closed and started again; everything is restored (3584.6918ms)
-✔ an Arduino Uno with an LED on D13 is built on the bench (8261.9322ms)
-✔ the board runs an example program and the oscilloscope measures its square wave (782.9015ms)
-✔ the logic analyzer shows the same square wave for a channel on the net of D13 (273.3528ms)
-✔ a component added in the schematic exists in the project and waits for its place on the bench (1411.5804ms)
-✔ a physical connection cannot be removed from the schematic; the user is told why (271.2951ms)
-✔ the welcome screen offers the examples of the examples folder (1176.7384ms)
-✔ "Buton ile LED": the LED is dark until the button is pressed, then carries the analytic current; the board is routed (3516.7734ms)
-✔ "Gerilim Bölücü": the tap voltage is the divider ratio of the values in the file (2817.9016ms)
-✔ "Gerilim Bölücü": a DC sweep of the battery and an AC sweep with the battery as the input follow the divider ratio (2935.7326ms)
-✔ "RC Şarj Devresi": the capacitor voltage follows 9 V · (1 − e^(−t/τ)) (2696.8792ms)
-✔ "Arduino ile Yanıp Sönen LED": the program switches the LED every half second of simulated time (4878.0717ms)
-✔ the example is the expected circuit (3435.3378ms)
-✔ a part is moved with the mouse: its position changes in the project, its wires stay attached (926.3767ms)
-✔ the R key turns the selected part by a quarter turn (30.0831ms)
-✔ pulling the LED out of the breadboard opens the circuit; undo seats it again (907.2414ms)
-✔ a wire is selected with a click and removed with Delete; undo brings the connection back (47.943ms)
-✔ a component is dragged out of the library and dropped onto the breadboard: it is seated where it is dropped (824.9953ms)
-✔ the keyboard edits the bench: arrow keys nudge the selected part by a grid step, Ctrl+D duplicates it (95.8187ms)
-✔ an RC low-pass is built on the breadboard, without a source of its own (4446.6534ms)
-✔ the function generator drives an AC sweep; the plot shows the corner frequency of the circuit (533.9208ms)
-✔ at the corner frequency the oscilloscope shows the sine attenuated to 1/√2 (422.9073ms)
-✔ the adjustable DC supply sets its voltage; a capacitor takes no direct current (300.1987ms)
-✔ an AC sweep without an input is refused with a note that says what to connect (77.7952ms)
-✔ a live simulation follows the push button while it runs; it is paused, resumed and stopped (5247.5509ms)
-✔ computed voltages and currents are shown as labels in the 3D view on request, in Turkish number format (3930.5797ms)
-✔ the probes of the multimeter are taken from the selection of the 3D view (3038.0752ms)
-✔ a compiled program is loaded from a HEX file of the user and runs; a file that is no program is refused (3262.9371ms)
-✔ parts of the expansion package are put on the bench; an IC turns by itself to straddle the channel (5990.1046ms)
-✔ jumper wires connect leads in holes and the leads of the part that stands free (4282.7442ms)
-✔ the simulation takes the parts in with the models of their families and says what the circuit lacks (273.0765ms)
-✔ the schematic draws the parts with the pin numbers of the parts (705.8946ms)
-✔ the parts go to the board with their land patterns, are routed and pass the design rule check (1508.0788ms)
-✔ the 3D view of the board shows the models of the package on their pads (1249.9454ms)
-✔ the manufacturing export states that the generated land pattern is not verified (147.5801ms)
-✔ the project is saved, the application closed and started again; the parts are all there (2078.7144ms)
-✔ the wires of the 9 V battery leave its studs through a snap connector and never run through the cell (3422.4057ms)
+✔ the renderer is sandboxed, isolated and has no Node.js access (1061.0325ms)
+✔ a strict Content Security Policy is delivered and enforced (185.9861ms)
+✔ no request can leave the computer and no window can be opened (105.3548ms)
+✔ the application protocol serves only files of the application (146.9802ms)
+✔ IPC payloads are validated and paths never come from the renderer (43.2037ms)
+✔ blocked attempts are written to the local log; user data stays in the chosen folder (317.361ms)
+✔ the layout adapts to common desktop sizes and keeps the workspace dominant (2324.2035ms)
+✔ the product build starts without the test hook and behaves the same (2504.8698ms)
+✔ navigation away from the application is blocked (1626.2394ms)
+✔ starts in Turkish and activates the four modules of the product (2064.5286ms)
+✔ offers the five workspaces and every one of them is available (664.0534ms)
+✖ lists the 1793 real components with search, categories and capability indicators (95.7654ms)
+✖ files the parts of the expansion package under groups and says that their data is not verified (15012.3195ms)
+✔ changes graphics quality and language in the settings and keeps them (774.9537ms)
+✔ shows the modules with their real versions and the application version (1209.2324ms)
+✔ 1–3: a new project gets real components from the library, placed with the mouse (5932.0452ms)
+✔ 4–5: jumper wires drawn with the wire tool complete the circuit; the nets are the expected ones (2572.1492ms)
+✔ 6–8: the simulation computes the circuit; the LED follows the computed current (1930.7405ms)
+✔ 9–10: the schematic shows the same components, pins and nets, and edits them in the same project (689.3891ms)
+✔ 10: the netlist of the schematic names the parts, values and nets of the project and is written to a file (246.048ms)
+✔ 10: the export menu writes the circuit as a SPICE netlist, as the simulation engine solves it (157.7405ms)
+✔ 11–12: the parts are transferred to the board; breadboard and wires are not; footprints are assigned (1159.5314ms)
+✔ 13–14: the board is routed automatically and passes the design rule check (500.3107ms)
+✔ 15: the 3D view of the board shows the routed board with the models of the component library (1280.9174ms)
+✔ 16: manufacturing files are generated, checked and written; open issues are stated (328.403ms)
+✔ 17–19: the project is saved, the application closed and started again; everything is restored (3735.8384ms)
+✔ an Arduino Uno with an LED on D13 is built on the bench (8623.8673ms)
+✖ the board runs an example program and the oscilloscope measures its square wave (15162.5761ms)
+✖ the logic analyzer shows the same square wave for a channel on the net of D13 (30496.7697ms)
+✔ a component added in the schematic exists in the project and waits for its place on the bench (1656.8498ms)
+✔ a physical connection cannot be removed from the schematic; the user is told why (478.7737ms)
+✔ the welcome screen offers the examples of the examples folder (2197.7802ms)
+✔ "Buton ile LED": the LED is dark until the button is pressed, then carries the analytic current; the board is routed (4796.8705ms)
+✔ "Gerilim Bölücü": the tap voltage is the divider ratio of the values in the file (3775.2912ms)
+✔ "Gerilim Bölücü": a DC sweep of the battery and an AC sweep with the battery as the input follow the divider ratio (3576.7912ms)
+✔ "RC Şarj Devresi": the capacitor voltage follows 9 V · (1 − e^(−t/τ)) (3251.0723ms)
+✔ "Arduino ile Yanıp Sönen LED": the program switches the LED every half second of simulated time (5691.3059ms)
+✔ the example is the expected circuit (4942.1074ms)
+✔ a part is moved with the mouse: its position changes in the project, its wires stay attached (971.5689ms)
+✔ the R key turns the selected part by a quarter turn (50.4228ms)
+✔ pulling the LED out of the breadboard opens the circuit; undo seats it again (912.2677ms)
+✔ a wire is selected with a click and removed with Delete; undo brings the connection back (50.3145ms)
+✔ a component is dragged out of the library and dropped onto the breadboard: it is seated where it is dropped (738.0423ms)
+✔ the keyboard edits the bench: arrow keys nudge the selected part by a grid step, Ctrl+D duplicates it (89.3054ms)
+✔ an RC low-pass is built on the breadboard, without a source of its own (4443.9206ms)
+✔ the function generator drives an AC sweep; the plot shows the corner frequency of the circuit (592.8158ms)
+✔ at the corner frequency the oscilloscope shows the sine attenuated to 1/√2 (372.5869ms)
+✔ the adjustable DC supply sets its voltage; a capacitor takes no direct current (260.7122ms)
+✔ an AC sweep without an input is refused with a note that says what to connect (63.0762ms)
+✖ a live simulation follows the push button while it runs; it is paused, resumed and stopped (63479.4ms)
+✖ computed voltages and currents are shown as labels in the 3D view on request, in Turkish number format (3031.817ms)
+✖ the probes of the multimeter are taken from the selection of the 3D view (3148.5ms)
+✖ a compiled program is loaded from a HEX file of the user and runs; a file that is no program is refused (2691.0722ms)
+✔ parts of the expansion package are put on the bench; an IC turns by itself to straddle the channel (5939.2285ms)
+✔ jumper wires connect leads in holes and the leads of the part that stands free (4272.4067ms)
+✔ the simulation takes the parts in with the models of their families and says what the circuit lacks (431.6518ms)
+✔ the schematic draws the parts with the pin numbers of the parts (699.8237ms)
+✔ the parts go to the board with their land patterns, are routed and pass the design rule check (1578.814ms)
+✔ the 3D view of the board shows the models of the package on their pads (1262.3955ms)
+✔ the manufacturing export states that the generated land pattern is not verified (170.5687ms)
+✔ the project is saved, the application closed and started again; the parts are all there (2456.8856ms)
+✔ the wires of the 9 V battery leave its studs through a snap connector and never run through the cell (3726.1725ms)
 Motor / DT830B: 0/264 intersecting triangles; minimum insulation clearance 1.116 mm
-✔ a motor jumper clears the unrelated meter on placement, rotation and removal without changing pins, waypoints, or nets (3826.8744ms)
-✔ a transistor switch is built on an empty bench from library parts and jumper wires (9920.8496ms)
-✔ the schematic of the circuit is drawn on its own: six symbols, every net wired (224.1245ms)
-✔ one click each: recommended footprint, transfer, automatic placement (390.5701ms)
-✔ the board is set to the size its parts need: offered after the placement, one click, one undo step (274.6462ms)
-✔ the board routes completely, passes the design rule check and its production files are not blocked (421.7788ms)
-✔ the project file brings the circuit and its board back after the application was closed (2053.1892ms)
-✔ tabs that do not fit are announced by an arrow and brought in by it (2594.0029ms)
-✔ the result tables fit the panel and the analysis settings are not cut off (362.1534ms)
-✔ the line between the laboratory and the workbench is a handle (179.8293ms)
-✔ a run that fails says why, in the workbench itself (225.6483ms)
-✔ an empty bench says where to start, and stops saying it with the first part (3455.7071ms)
-✔ a seated resistor is duplicated into the next free holes of the board (Edit menu) (604.6855ms)
-✔ the Edit menu turns the selected part, as the R key does (578.4746ms)
-✔ a view that was turned by hand is not shown as a named view any more (1184.1346ms)
-✔ the shortcut list covers the bench and the editors (392.1001ms)
-✔ the wire colour is chosen before drawing and changed afterwards (5318.1308ms)
-✔ the library offers the wire colours in its wires category (165.6212ms)
-✔ the multimeter shows the simulated battery voltage on its own screen (936.3594ms)
-✔ the selector of the multimeter is turned on the model and the reading follows (426.3561ms)
-✔ a push button on the bench is pressed by holding the mouse on its cap (498.3827ms)
-✔ a connection of the schematic is made on the bench with one click, where there is room for a wire (131.2177ms)
-✔ a project of version 0.10.0 passed on the command line gets the definitions of today: its button is pressed on the model (3266.2171ms)
-✔ the reset button of the Arduino holds the program while it is pressed and starts it again when it is let go (6108.038ms)
-✔ the welcome screen offers the library; the browser lists, searches and filters its circuits (2158.6942ms)
-✔ a circuit is opened as an unsaved copy and gives the documented values in the simulation (2686.4531ms)
-✔ the schematic of a library circuit is drawn from its nets and its board is made with the steps of the PCB workspace (2047.816ms)
-✔ unsaved work is not thrown away when a circuit of the library is opened (389.7901ms)
-✔ a circuit that is opened for the interactive simulation is operated on the bench (1642.8727ms)
-✔ the serial port shows what the board writes and sends what the user types (3195.4097ms)
-✔ the oscilloscope capture and the plotted series are saved as CSV (496.7295ms)
-✔ the open project is compared with its saved version (2681.1841ms)
-✔ the open project is compared with a project file, which is read and not opened (413.0771ms)
-✔ Ctrl+K lists the commands that can run now; the keyboard moves through them and Escape closes (2741.1401ms)
-✔ a part is found by its reference and selected; the palette then offers the commands for it (233.1025ms)
-✔ a deletion from the palette is one project command, and the palette undoes it (620.0668ms)
-✔ the analysis type is changed from the palette and Ctrl+Z takes the change back (415.3552ms)
-✔ layouts: a preset arranges the workspace, a layout is saved under a name and applied again (967.8977ms)
-✔ the context menu of a part in the project explorer runs the commands of the palette (305.3208ms)
-✔ recent commands and saved layouts are kept across a restart; without a project only file commands are offered (2670.1385ms)
-✔ the schematic is exported as an SVG drawing that opens and draws again (2791.4943ms)
-✔ the schematic is exported as a black-and-white PDF: one A4 page, embedded fonts, vectors and text (425.8752ms)
-✔ the board is exported 1:1 as a PDF with the chosen layers and the drill table of the board (624.4122ms)
-✔ the board seen from below is exported as a mirrored black-and-white SVG at the true size (332.5028ms)
-✔ the bottom copper is printed on a page of the size of the board, without a title block; a scale that does not fit is said in the dialog (859.3209ms)
-✔ the palette offers the drawings; a drawing without layers is refused with a reason (808.0605ms)
-✔ runs are kept, compared, exported as CSV and there again after a restart (4936.0742ms)
-✔ a transient with hundreds of points is kept as a summary of a few kilobytes (3019.9494ms)
-✔ Ctrl+F goes to the filter of the project explorer, which finds parts, nets and connections (2205.2953ms)
-✔ the arrow keys move through the rows of the project explorer (50.7551ms)
-✔ Alt+← and Alt+→ go back and forward through the selections and skip what was deleted (721.3867ms)
-✔ the context menu of a library part places it and keeps it among the favourites (1603.39ms)
-✔ starts on the Turkish welcome screen (679.2381ms)
-✔ creates a new project and shows the engineering workspace (339.3635ms)
-✔ offers the compact Turkish menu bar (130.252ms)
-✔ provides labelled toolbar controls and keeps simulation controls disabled (25.676ms)
-✔ navigates between the five workspaces and marks missing modules honestly (216.6221ms)
-✔ shows the organized component library without inventing components (48.4261ms)
-✔ collapses and restores every panel; diagnostics stay collapsed by default (355.9292ms)
-✔ keeps the 3D workspace dominant and offers camera, selection and fullscreen controls (348.1565ms)
-✔ reports real status information only (14.2542ms)
-✔ opens settings, switches the interface language and persists the choice (565.5121ms)
-✔ shows help, shortcuts, module manager and about with real version data (1181.683ms)
-✔ finishes without console errors (0.2091ms)
-✔ opens a sample circuit and shows only properties relevant to the selection (944.0513ms)
-✔ edits parameters, position and names as undoable commands (360.4369ms)
-✔ saves with "Farklı Kaydet" atomically and keeps a backup on the next save (219.5331ms)
-✔ lists the saved project under recent projects and reloads it unchanged (161.8485ms)
-✔ refuses corrupted or unsupported files without modifying them (717.167ms)
-✔ opens files with dangling references and lists every problem in Turkish (158.342ms)
-✔ asks before discarding unsaved changes - on close and on window close (245.6627ms)
-✔ validates in a background worker, exports and imports (311.6986ms)
-✔ opens a project passed on the command line and hands files over to the running instance (1741.0211ms)
-✔ finishes without console errors (0.2921ms)
-✔ the autosave timer writes a recovery snapshot of unsaved work (10548.876ms)
-✔ after an unclean exit the snapshot is offered and restores the work (2561.103ms)
-✔ saving removes the snapshot (42.2784ms)
-✔ autosave can keep the saved project file up to date when enabled (78.2649ms)
-✔ a discarded snapshot is deleted and not offered again (3843.5832ms)
-✔ a simulation module registered later enables the simulation controls (788.605ms)
-✔ the host hands a contract-conformant request to the module and shows only what it reports (268.5383ms)
-✔ a component library is validated against the contract before it reaches the interface (284.673ms)
-✔ a 3D engine takes over the viewport and receives the host controls (1143.9256ms)
-✔ schematic and PCB workspaces follow the declared capabilities (596.134ms)
-✔ a failing or incompatible module is isolated and reported (124.4106ms)
-✔ deactivating a module withdraws its functions again (40.68ms)
-✔ finishes without unexpected console errors (0.2362ms)
+✔ a motor jumper clears the unrelated meter on placement, rotation and removal without changing pins, waypoints, or nets (4122.4256ms)
+✔ a transistor switch is built on an empty bench from library parts and jumper wires (10360.993ms)
+✔ the schematic of the circuit is drawn on its own: six symbols, every net wired (268.0304ms)
+✔ one click each: recommended footprint, transfer, automatic placement (430.151ms)
+✔ the board is set to the size its parts need: offered after the placement, one click, one undo step (270.2024ms)
+✔ the board routes completely, passes the design rule check and its production files are not blocked (450.4533ms)
+✔ the project file brings the circuit and its board back after the application was closed (2291.3344ms)
+✖ tabs that do not fit are announced by an arrow and brought in by it (2180.4159ms)
+✖ the result tables fit the panel and the analysis settings are not cut off (362.6484ms)
+✔ the line between the laboratory and the workbench is a handle (202.3684ms)
+✔ a run that fails says why, in the workbench itself (193.8624ms)
+✔ an empty bench says where to start, and stops saying it with the first part (3593.6689ms)
+✔ a seated resistor is duplicated into the next free holes of the board (Edit menu) (673.5844ms)
+✔ the Edit menu turns the selected part, as the R key does (619.7772ms)
+✔ a view that was turned by hand is not shown as a named view any more (1189.1278ms)
+✔ the shortcut list covers the bench and the editors (409.7548ms)
+✔ the wire colour is chosen before drawing and changed afterwards (5565.7959ms)
+✔ the library offers the wire colours in its wires category (144.5285ms)
+✔ the multimeter shows the simulated battery voltage on its own screen (1013.2605ms)
+✔ the selector of the multimeter is turned on the model and the reading follows (420.7441ms)
+✔ a push button on the bench is pressed by holding the mouse on its cap (501.562ms)
+✔ a connection of the schematic is made on the bench with one click, where there is room for a wire (132.4824ms)
+✔ a project of version 0.10.0 passed on the command line gets the definitions of today: its button is pressed on the model (3457.2123ms)
+✔ the reset button of the Arduino holds the program while it is pressed and starts it again when it is let go (6373.4728ms)
+✔ the welcome screen offers the library; the browser lists, searches and filters its circuits (2514.654ms)
+✔ a circuit is opened as an unsaved copy and gives the documented values in the simulation (2877.7826ms)
+✔ the schematic of a library circuit is drawn from its nets and its board is made with the steps of the PCB workspace (2225.2342ms)
+✔ unsaved work is not thrown away when a circuit of the library is opened (437.9408ms)
+✔ a circuit that is opened for the interactive simulation is operated on the bench (1659.425ms)
+✔ the serial port shows what the board writes and sends what the user types (3628.4408ms)
+✔ the oscilloscope capture and the plotted series are saved as CSV (563.3023ms)
+✖ the open project is compared with its saved version (2934.9608ms)
+✖ the open project is compared with a project file, which is read and not opened (15026.2664ms)
+✖ Ctrl+K lists the commands that can run now; the keyboard moves through them and Escape closes (2690.0566ms)
+✔ a part is found by its reference and selected; the palette then offers the commands for it (301.1734ms)
+✔ a deletion from the palette is one project command, and the palette undoes it (658.9597ms)
+✔ the analysis type is changed from the palette and Ctrl+Z takes the change back (498.818ms)
+✔ layouts: a preset arranges the workspace, a layout is saved under a name and applied again (1093.6817ms)
+✔ the context menu of a part in the project explorer runs the commands of the palette (364.861ms)
+✔ recent commands and saved layouts are kept across a restart; without a project only file commands are offered (2887.1246ms)
+✔ the schematic is exported as an SVG drawing that opens and draws again (3143.3987ms)
+✔ the schematic is exported as a black-and-white PDF: one A4 page, embedded fonts, vectors and text (568.1093ms)
+✔ the board is exported 1:1 as a PDF with the chosen layers and the drill table of the board (697.0971ms)
+✔ the board seen from below is exported as a mirrored black-and-white SVG at the true size (368.5263ms)
+✔ the bottom copper is printed on a page of the size of the board, without a title block; a scale that does not fit is said in the dialog (912.2192ms)
+✔ the palette offers the drawings; a drawing without layers is refused with a reason (860.9711ms)
+✔ runs are kept, compared, exported as CSV and there again after a restart (5755.87ms)
+✔ a transient with hundreds of points is kept as a summary of a few kilobytes (3535.2409ms)
+✖ Ctrl+F goes to the filter of the project explorer, which finds parts, nets and connections (17495.4916ms)
+✖ the arrow keys move through the rows of the project explorer (10.6989ms)
+✖ Alt+← and Alt+→ go back and forward through the selections and skip what was deleted (15006.2113ms)
+✔ the context menu of a library part places it and keeps it among the favourites (1796.7745ms)
+✔ starts on the Turkish welcome screen (775.8114ms)
+✔ creates a new project and shows the engineering workspace (362.1654ms)
+✔ offers the compact Turkish menu bar (130.0889ms)
+✔ provides labelled toolbar controls and keeps simulation controls disabled (25.9015ms)
+✔ navigates between the five workspaces and marks missing modules honestly (214.7549ms)
+✔ shows the organized component library without inventing components (51.4082ms)
+✔ collapses and restores every panel; diagnostics stay collapsed by default (383.0092ms)
+✔ keeps the 3D workspace dominant and offers camera, selection and fullscreen controls (359.1238ms)
+✔ reports real status information only (12.7857ms)
+✔ opens settings, switches the interface language and persists the choice (584.7354ms)
+✔ shows help, shortcuts, module manager and about with real version data (1215.4613ms)
+✔ finishes without console errors (0.1631ms)
+✔ opens a sample circuit and shows only properties relevant to the selection (956.2076ms)
+✔ edits parameters, position and names as undoable commands (364.08ms)
+✔ saves with "Farklı Kaydet" atomically and keeps a backup on the next save (236.9277ms)
+✔ lists the saved project under recent projects and reloads it unchanged (197.0895ms)
+✔ refuses corrupted or unsupported files without modifying them (712.6121ms)
+✔ opens files with dangling references and lists every problem in Turkish (165.15ms)
+✔ asks before discarding unsaved changes - on close and on window close (228.7085ms)
+✔ validates in a background worker, exports and imports (335.6012ms)
+✔ opens a project passed on the command line and hands files over to the running instance (1755.9195ms)
+✔ finishes without console errors (0.4206ms)
+✔ the autosave timer writes a recovery snapshot of unsaved work (10625.6736ms)
+✔ after an unclean exit the snapshot is offered and restores the work (2574.7127ms)
+✔ saving removes the snapshot (45.597ms)
+✔ autosave can keep the saved project file up to date when enabled (73.3291ms)
+✔ a discarded snapshot is deleted and not offered again (3909.8462ms)
+✔ a simulation module registered later enables the simulation controls (803.7066ms)
+✔ the host hands a contract-conformant request to the module and shows only what it reports (242.6979ms)
+✔ a component library is validated against the contract before it reaches the interface (250.4565ms)
+✔ a 3D engine takes over the viewport and receives the host controls (1148.9883ms)
+✔ schematic and PCB workspaces follow the declared capabilities (583.3284ms)
+✔ a failing or incompatible module is isolated and reported (125.2982ms)
+✔ deactivating a module withdraws its functions again (40.7156ms)
+✔ finishes without unexpected console errors (0.2445ms)
 ℹ tests 149
 ℹ suites 0
-ℹ pass 149
-ℹ fail 0
+ℹ pass 133
+ℹ fail 16
 ℹ cancelled 0
 ℹ skipped 0
 ℹ todo 0
-ℹ duration_ms 508529.9419
+ℹ duration_ms 681303.2957
+
+✖ failing tests:
+
+test at tests\e2e\product\06-product-shell.test.mjs:58:1
+✖ lists the 1793 real components with search, categories and capability indicators (95.7654ms)
+  AssertionError [ERR_ASSERTION]: a component without a simulation model says so
+  + actual - expected
+  
+  + 'SİM:full'
+  - 'SİM:none'
+         ^
+  
+      at TestContext.<anonymous> (file:///C:/Users/senem/Desktop/Folders/KiCad%20Projeleri/Untitled%20project/Arc-Labs-main/ARC_LABS_FINAL/tests/e2e/product/06-product-shell.test.mjs:94:10)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'SİM:full',
+    expected: 'SİM:none',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\e2e\product\06-product-shell.test.mjs:170:1
+✖ files the parts of the expansion package under groups and says that their data is not verified (15012.3195ms)
+  page.click: Timeout 15000ms exceeded.
+  Call log:
+    - waiting for locator('[data-testid="category-integrated-circuits"]')
+  
+      at TestContext.<anonymous> (C:\Users\senem\Desktop\Folders\KiCad Projeleri\Untitled project\Arc-Labs-main\ARC_LABS_FINAL\tests\e2e\product\06-product-shell.test.mjs:172:14) {
+    name: 'TimeoutError',
+    log: [ `  - waiting for locator('[data-testid="category-integrated-circuits"]')` ]
+  }
+
+test at tests\e2e\product\08-instruments-and-sync.test.mjs:91:1
+✖ the board runs an example program and the oscilloscope measures its square wave (15162.5761ms)
+  page.selectOption: Timeout 15000ms exceeded.
+  Call log:
+    - waiting for locator('[data-testid="sim-mcu-example-A1"]')
+  
+      at TestContext.<anonymous> (C:\Users\senem\Desktop\Folders\KiCad Projeleri\Untitled project\Arc-Labs-main\ARC_LABS_FINAL\tests\e2e\product\08-instruments-and-sync.test.mjs:97:14) {
+    name: 'TimeoutError',
+    log: [ `  - waiting for locator('[data-testid="sim-mcu-example-A1"]')` ]
+  }
+
+test at tests\e2e\product\08-instruments-and-sync.test.mjs:129:1
+✖ the logic analyzer shows the same square wave for a channel on the net of D13 (30496.7697ms)
+  page.waitForSelector: Timeout 30000ms exceeded.
+  Call log:
+    - waiting for locator('[data-testid="sim-la-measurements"] tbody tr') to be visible
+  
+      at TestContext.<anonymous> (C:\Users\senem\Desktop\Folders\KiCad Projeleri\Untitled project\Arc-Labs-main\ARC_LABS_FINAL\tests\e2e\product\08-instruments-and-sync.test.mjs:143:14) {
+    name: 'TimeoutError',
+    log: [ `  - waiting for locator('[data-testid="sim-la-measurements"] tbody tr') to be visible` ]
+  }
+
+test at tests\e2e\product\12-live-and-instruments.test.mjs:97:1
+✖ a live simulation follows the push button while it runs; it is paused, resumed and stopped (63479.4ms)
+  page.waitForFunction: Timeout 60000ms exceeded.
+      at waitForLed (C:\Users\senem\Desktop\Folders\KiCad Projeleri\Untitled project\Arc-Labs-main\ARC_LABS_FINAL\tests\e2e\product\12-live-and-instruments.test.mjs:82:14)
+      at C:\Users\senem\Desktop\Folders\KiCad Projeleri\Untitled project\Arc-Labs-main\ARC_LABS_FINAL\tests\e2e\product\12-live-and-instruments.test.mjs:107:27
+      at async withExample (C:\Users\senem\Desktop\Folders\KiCad Projeleri\Untitled project\Arc-Labs-main\ARC_LABS_FINAL\tests\e2e\product\12-live-and-instruments.test.mjs:41:5)
+      at async TestContext.<anonymous> (C:\Users\senem\Desktop\Folders\KiCad Projeleri\Untitled project\Arc-Labs-main\ARC_LABS_FINAL\tests\e2e\product\12-live-and-instruments.test.mjs:98:3) {
+    name: 'TimeoutError',
+    log: []
+  }
+
+test at tests\e2e\product\12-live-and-instruments.test.mjs:139:1
+✖ computed voltages and currents are shown as labels in the 3D view on request, in Turkish number format (3031.817ms)
+  AssertionError [ERR_ASSERTION]: ["8,97 V","8,97 V","1,95 V","0 V"]
+      at file:///C:/Users/senem/Desktop/Folders/KiCad%20Projeleri/Untitled%20project/Arc-Labs-main/ARC_LABS_FINAL/tests/e2e/product/12-live-and-instruments.test.mjs:166:12
+      at async withExample (file:///C:/Users/senem/Desktop/Folders/KiCad%20Projeleri/Untitled%20project/Arc-Labs-main/ARC_LABS_FINAL/tests/e2e/product/12-live-and-instruments.test.mjs:41:5)
+      at async TestContext.<anonymous> (file:///C:/Users/senem/Desktop/Folders/KiCad%20Projeleri/Untitled%20project/Arc-Labs-main/ARC_LABS_FINAL/tests/e2e/product/12-live-and-instruments.test.mjs:140:3)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests\e2e\product\12-live-and-instruments.test.mjs:211:1
+✖ the probes of the multimeter are taken from the selection of the 3D view (3148.5ms)
+  AssertionError [ERR_ASSERTION]: the multimeter reads 7.02422135365697 V across R1, expected 6.95091687909448 V
+      at file:///C:/Users/senem/Desktop/Folders/KiCad%20Projeleri/Untitled%20project/Arc-Labs-main/ARC_LABS_FINAL/tests/e2e/product/12-live-and-instruments.test.mjs:228:12
+      at async withExample (file:///C:/Users/senem/Desktop/Folders/KiCad%20Projeleri/Untitled%20project/Arc-Labs-main/ARC_LABS_FINAL/tests/e2e/product/12-live-and-instruments.test.mjs:41:5)
+      at async TestContext.<anonymous> (file:///C:/Users/senem/Desktop/Folders/KiCad%20Projeleri/Untitled%20project/Arc-Labs-main/ARC_LABS_FINAL/tests/e2e/product/12-live-and-instruments.test.mjs:212:3)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests\e2e\product\12-live-and-instruments.test.mjs:233:1
+✖ a compiled program is loaded from a HEX file of the user and runs; a file that is no program is refused (2691.0722ms)
+  locator.getAttribute: Error: strict mode violation: locator('[data-testid="sim-mcu"] [data-board="A1"]') resolved to 2 elements:
+      1) <div data-sketch="" data-board="A1" data-live="false" data-emulated="true" class="nl-code-board" data-firmware="blink-1hz.hex">…</div> aka getByText('A1Arduino Uno R3ÖrneklerAç…Kaydet…Yükle ve çalıştırDerlenmiş yazılım (HEX)blink')
+      2) <div data-sent="0" data-lost="0" data-board="A1" data-verdict="" data-received="0" data-live="false" data-compact="true" class="nl-sim-serial" data-testid="sim-serial">…</div> aka getByTestId('sim-serial')
+  
+  Call log:
+    - waiting for locator('[data-testid="sim-mcu"] [data-board="A1"]')
+  
+      at C:\Users\senem\Desktop\Folders\KiCad Projeleri\Untitled project\Arc-Labs-main\ARC_LABS_FINAL\tests\e2e\product\12-live-and-instruments.test.mjs:245:32
+      at async withExample (C:\Users\senem\Desktop\Folders\KiCad Projeleri\Untitled project\Arc-Labs-main\ARC_LABS_FINAL\tests\e2e\product\12-live-and-instruments.test.mjs:41:5)
+      at async TestContext.<anonymous> (C:\Users\senem\Desktop\Folders\KiCad Projeleri\Untitled project\Arc-Labs-main\ARC_LABS_FINAL\tests\e2e\product\12-live-and-instruments.test.mjs:242:5) {
+    log: [ `  - waiting for locator('[data-testid="sim-mcu"] [data-board="A1"]')` ]
+  }
+
+test at tests\e2e\product\17-workbench-layout.test.mjs:39:1
+✖ tabs that do not fit are announced by an arrow and brought in by it (2180.4159ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  true !== false
+  
+      at TestContext.<anonymous> (file:///C:/Users/senem/Desktop/Folders/KiCad%20Projeleri/Untitled%20project/Arc-Labs-main/ARC_LABS_FINAL/tests/e2e/product/17-workbench-layout.test.mjs:42:10)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\e2e\product\17-workbench-layout.test.mjs:68:1
+✖ the result tables fit the panel and the analysis settings are not cut off (362.6484ms)
+  AssertionError [ERR_ASSERTION]: the analysis list has the width of the sidebar (196 px)
+      at TestContext.<anonymous> (file:///C:/Users/senem/Desktop/Folders/KiCad%20Projeleri/Untitled%20project/Arc-Labs-main/ARC_LABS_FINAL/tests/e2e/product/17-workbench-layout.test.mjs:88:10)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests\e2e\product\23-project-compare.test.mjs:46:1
+✖ the open project is compared with its saved version (2934.9608ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /^R1: .+: 330 Ω → 1 kΩ$/. Input:
+  
+  'R1: Direnç: 470 Ω → 1 kΩ'
+  
+      at TestContext.<anonymous> (file:///C:/Users/senem/Desktop/Folders/KiCad%20Projeleri/Untitled%20project/Arc-Labs-main/ARC_LABS_FINAL/tests/e2e/product/23-project-compare.test.mjs:59:10)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'R1: Direnç: 470 Ω → 1 kΩ',
+    expected: /^R1: .+: 330 Ω → 1 kΩ$/,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at tests\e2e\product\23-project-compare.test.mjs:72:1
+✖ the open project is compared with a project file, which is read and not opened (15026.2664ms)
+  page.click: Timeout 15000ms exceeded.
+  Call log:
+    - waiting for locator('[data-testid="menu-file"]')
+      - locator resolved to <button type="button" role="menuitem" data-menu="file" aria-haspopup="menu" aria-expanded="false" data-testid="menu-file" class="nl-menubar__button">Dosya</button>
+    - attempting click action
+      2 × waiting for element to be visible, enabled and stable
+        - element is visible, enabled and stable
+        - scrolling into view if needed
+        - done scrolling
+        - <div class="nl-dialog-backdrop">…</div> intercepts pointer events
+      - retrying click action
+      - waiting 20ms
+      2 × waiting for element to be visible, enabled and stable
+        - element is visible, enabled and stable
+        - scrolling into view if needed
+        - done scrolling
+        - <div class="nl-dialog-backdrop">…</div> intercepts pointer events
+      - retrying click action
+        - waiting 100ms
+      29 × waiting for element to be visible, enabled and stable
+         - element is visible, enabled and stable
+         - scrolling into view if needed
+         - done scrolling
+         - <div class="nl-dialog-backdrop">…</div> intercepts pointer events
+       - retrying click action
+         - waiting 500ms
+  
+      at chooseMenu (C:\Users\senem\Desktop\Folders\KiCad Projeleri\Untitled project\Arc-Labs-main\ARC_LABS_FINAL\tests\e2e\harness.mjs:187:14)
+      at TestContext.<anonymous> (C:\Users\senem\Desktop\Folders\KiCad Projeleri\Untitled project\Arc-Labs-main\ARC_LABS_FINAL\tests\e2e\product\23-project-compare.test.mjs:75:9) {
+    name: 'TimeoutError',
+    log: [ `  - waiting for locator('[data-testid="menu-file"]')`, '    - locator resolved to <button type="button" role="menuitem" data-menu="file" aria-haspopup="menu" aria-expanded="false" data-testid="menu-file" class="nl-menubar__button">Dosya</button>', '  - attempting click action', '    2 × waiting for element to be visible, enabled and stable', '      - element is visible, enabled and stable', '      - scrolling into view if needed', '      - done scrolling', '      - <div class="nl-dialog-backdrop">…</div> intercepts pointer events', '    - retrying click action', '    - waiting 20ms', '    2 × waiting for element to be visible, enabled and stable', '      - element is visible, enabled and stable', '      - scrolling into view if needed', '      - done scrolling', '      - <div class="nl-dialog-backdrop">…</div> intercepts pointer events', '    - retrying click action', '      - waiting 100ms', '    29 × waiting for element to be visible, enabled and stable', '       - element is visible, enabled and stable', '       - scrolling into view if needed', '       - done scrolling', '       - <div class="nl-dialog-backdrop">…</div> intercepts pointer events', '     - retrying click action', '       - waiting 500ms' ]
+  }
+
+test at tests\e2e\product\24-command-palette.test.mjs:103:1
+✖ Ctrl+K lists the commands that can run now; the keyboard moves through them and Escape closes (2690.0566ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+  
+    assert.ok(all.some((entry) => entry.id === 'simulation.run'))
+  
+      at TestContext.<anonymous> (file:///C:/Users/senem/Desktop/Folders/KiCad%20Projeleri/Untitled%20project/Arc-Labs-main/ARC_LABS_FINAL/tests/e2e/product/24-command-palette.test.mjs:109:10)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests\e2e\product\27-workspace-navigation.test.mjs:49:1
+✖ Ctrl+F goes to the filter of the project explorer, which finds parts, nets and connections (17495.4916ms)
+  page.waitForSelector: Timeout 15000ms exceeded.
+  Call log:
+    - waiting for locator('[data-testid="outline-filter-count"][data-shown="1"]') to be visible
+  
+      at TestContext.<anonymous> (C:\Users\senem\Desktop\Folders\KiCad Projeleri\Untitled project\Arc-Labs-main\ARC_LABS_FINAL\tests\e2e\product\27-workspace-navigation.test.mjs:69:14) {
+    name: 'TimeoutError',
+    log: [ `  - waiting for locator('[data-testid="outline-filter-count"][data-shown="1"]') to be visible` ]
+  }
+
+test at tests\e2e\product\27-workspace-navigation.test.mjs:87:1
+✖ the arrow keys move through the rows of the project explorer (10.6989ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'outline-filter'
+  - 'outline-component-BB1'
+             ^
+  
+      at TestContext.<anonymous> (file:///C:/Users/senem/Desktop/Folders/KiCad%20Projeleri/Untitled%20project/Arc-Labs-main/ARC_LABS_FINAL/tests/e2e/product/27-workspace-navigation.test.mjs:90:10)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'outline-filter',
+    expected: 'outline-component-BB1',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\e2e\product\27-workspace-navigation.test.mjs:103:1
+✖ Alt+← and Alt+→ go back and forward through the selections and skip what was deleted (15006.2113ms)
+  page.click: Timeout 15000ms exceeded.
+  Call log:
+    - waiting for locator('[data-testid="outline-component-R1"]')
+  
+      at TestContext.<anonymous> (C:\Users\senem\Desktop\Folders\KiCad Projeleri\Untitled project\Arc-Labs-main\ARC_LABS_FINAL\tests\e2e\product\27-workspace-navigation.test.mjs:105:14) {
+    name: 'TimeoutError',
+    log: [ `  - waiting for locator('[data-testid="outline-component-R1"]')` ]
+  }

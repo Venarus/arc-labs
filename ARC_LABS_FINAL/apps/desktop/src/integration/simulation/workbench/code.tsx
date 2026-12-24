@@ -46,12 +46,12 @@ import { Button, EmptyState, IconButton, Select } from '../../../renderer/ui/con
 import { ICON } from '../../../renderer/ui/icons';
 import { isMemoryText, MAX_FIRMWARE_CHARACTERS, MAX_SKETCH_CHARACTERS } from '../settings';
 import { boardsOf, memoriesOf, wiredLabel, wiringOf, type BoardPart, type MemoryPart } from './boards';
+import { sketchFromCircuit } from './circuitSketch';
 import { CodeEditor, type CodeEditorHandle, type CodeMark } from './CodeEditor';
 import type { Completion } from './completions';
 import { saveTextFile, updateSettings, useProject, useRun, useService, useSettings, useTexts } from './environment';
 import { SerialPanel } from './serial';
 import { EXAMPLE_GROUPS, emptySketch, examplesFor, exampleSource, type ExampleGroup } from './sketches';
-import { sketchFromCircuit } from './starter';
 import type { StringKey } from './strings';
 import './code.css';
 
@@ -140,13 +140,13 @@ function checkedFirmware(text: string): { hex: string; size: number } {
   return { hex: text, size: image.size };
 }
 
-function FirmwareSection({ board }: { board: BoardPart }) {
+/** The message belongs to the panel: a loaded program moves this section to another place of it. */
+function FirmwareSection({ board, message, onMessage: setMessage }: { board: BoardPart; message: Message | null; onMessage(message: Message): void }) {
   const { s, locale } = useTexts();
   const service = useService();
   const settings = useSettings();
   const image = settings.firmware[board.id];
   const [examples, setExamples] = useState<ExampleProgram[]>([]);
-  const [message, setMessage] = useState<Message | null>(null);
 
   useEffect(() => {
     let cancelled = false;
@@ -411,6 +411,7 @@ function BoardCode({ board, project, picker }: { board: BoardPart; project: Proj
   const [choosing, setChoosing] = useState(false);
   const [aside, setAside] = useState<AsideTab>(remembered.aside);
   const [message, setMessage] = useState<Message | null>(null);
+  const [firmwareMessage, setFirmwareMessage] = useState<Message | null>(null);
 
   const file = settings.sketches[board.id];
   const firmware = settings.firmware[board.id];
@@ -562,7 +563,7 @@ function BoardCode({ board, project, picker }: { board: BoardPart; project: Proj
             <>
               {firmware && (
                 <div className="nl-code-firmware-banner">
-                  <FirmwareSection board={board} />
+                  <FirmwareSection board={board} message={firmwareMessage} onMessage={setFirmwareMessage} />
                   <p className="nl-sim-note">
                     {file ? s('firmwareWins') : s('firmwareOnly')}{' '}
                     {file ? (
@@ -628,7 +629,7 @@ function BoardCode({ board, project, picker }: { board: BoardPart; project: Proj
           <div className="nl-code-aside__body">
             {shownAside === 'serial' && <SerialPanel boardId={board.id} />}
             {shownAside === 'pins' && <PinList board={board} project={project} onInclude={file && !firmware ? include : null} />}
-            {shownAside === 'firmware' && (firmware && !showStart ? <p className="nl-sim-note nl-code-aside__note">{s('firmwareAbove')}</p> : <FirmwareSection board={board} />)}
+            {shownAside === 'firmware' && (firmware && !showStart ? <p className="nl-sim-note nl-code-aside__note">{s('firmwareAbove')}</p> : <FirmwareSection board={board} message={firmwareMessage} onMessage={setFirmwareMessage} />)}
           </div>
         </aside>
       </div>

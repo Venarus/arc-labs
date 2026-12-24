@@ -357,6 +357,7 @@ commandCatalogue.register('simulation', (context) => {
       command(`simulation.panel:${panel}`, 'simulation', 'showPanel', () => showSimulationPanel(panel), {
         params: { panel: t(`panels.${panel}`) },
         keywords: ['panel', 'sekme', 'tab', panel],
+        searchOnly: true,
       }),
     );
   }

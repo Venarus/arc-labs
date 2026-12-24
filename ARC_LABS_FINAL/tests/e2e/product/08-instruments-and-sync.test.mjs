@@ -94,6 +94,8 @@ test('the board runs an example program and the oscilloscope measures its square
 
   // The program is loaded from the examples that ship with the application.
   await page.click(byId('sim-tab-mcu'));
+  // A board without a program starts with the sketch editor; compiled programs have a section of their own.
+  await page.click(byId('sim-code-aside-firmware'));
   await page.selectOption(byId('sim-mcu-example-A1'), 'blink-fast');
   await page.waitForFunction(() => document.querySelector('[data-testid="sim-mcu"] [data-board="A1"]')?.getAttribute('data-firmware') === 'blink-fast.hex');
   assert.match(await page.locator(byId('sim-mcu-message')).innerText(), /blink-fast\.hex \(16 /);

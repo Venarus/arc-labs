@@ -91,7 +91,11 @@ test('lists the 1793 real components with search, categories and capability indi
   await page.fill(byId('library-search'), 'dht11');
   const sensor = await page.locator(`${byId('library-caps-sensor-dht11')} .nl-cap`).evaluateAll((nodes) => nodes.map((node) => `${node.textContent}:${node.dataset.level}`));
   assert.equal(sensor[0], '3D:full');
-  assert.equal(sensor[1], 'SİM:none', 'a component without a simulation model says so');
+  assert.equal(sensor[1], 'SİM:full');
+  // A breadboard joins what is plugged into it and computes nothing of its own; it says so.
+  await page.fill(byId('library-search'), 'breadboard-half-400');
+  const bench = await page.locator(`${byId('library-caps-breadboard-half-400')} .nl-cap`).evaluateAll((nodes) => nodes.map((node) => `${node.textContent}:${node.dataset.level}`));
+  assert.deepEqual(bench, ['3D:full', 'SİM:partial', 'ŞEMA:none', 'PCB:none']);
 
   // The detail card: the 3D model to turn with the mouse, the description, parameters and capabilities in words.
   await page.fill(byId('library-search'), 'led-5mm');
@@ -143,13 +147,11 @@ test('lists the 1793 real components with search, categories and capability indi
   await page.click(byId('library-details-photoresistor-gl5528'));
   await page.fill(byId('library-search'), '');
 
-  // Filter by use: 1293 components take part in a simulation. Core library: 79 validated models,
-  // 1 experimental, 8 conductors. Expansion package: 1088 parts simulated by the model of their
-  // family, 5 by part-specific models with datasheet values (L293D, L298N, L79xx, L79Lxx, LM337),
-  // 112 conductors (connectors, headers, terminal blocks). 1745 have a footprint: 67 of the
-  // core library, 1678 of the package.
+  // Filter by use: every component takes part in a simulation. Core library: 95 models and 8
+  // conductors. Expansion package: 1577 parts with a model, 113 conductors (connectors, headers,
+  // terminal blocks). 1745 have a footprint: 67 of the core library, 1678 of the package.
   await page.click(byId('library-filter-simulation'));
-  assert.equal(await text(page, 'library-result-count'), '1293 bileşen');
+  assert.equal(await text(page, 'library-result-count'), '1793 bileşen');
   await page.click(byId('library-filter-pcb'));
   assert.equal(await text(page, 'library-result-count'), '1745 bileşen');
   // A long result is shown a page at a time: no category renders more than its first page of rows.
@@ -213,9 +215,9 @@ test('files the parts of the expansion package under groups and says that their 
   assert.ok(found >= 119, `the Turkish group name finds the operational amplifiers (${found})`);
   await page.fill(byId('library-search'), 'stm32');
   assert.ok((await page.locator('[data-testid^="library-item-ntc.mcu.stm32"]').count()) >= 3);
-  // A microcontroller of the package has no family model: it says so, as before.
+  // A microcontroller of the package runs sketches; that its data is not verified is said here too.
   const controller = await page.locator(`${byId('library-caps-ntc.mcu.stm32-black-pill')} .nl-cap`).evaluateAll((nodes) => nodes.map((node) => `${node.textContent}:${node.dataset.level}`));
-  assert.equal(controller[1], 'SİM:none');
+  assert.equal(controller[1], 'SİM:partial');
 
   // A part of the package: a 3D model that matches its metadata, the simulation model of its family
   // fed with values that are not verified, and a symbol and a footprint that are usable but not

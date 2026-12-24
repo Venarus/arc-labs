@@ -8,6 +8,7 @@ import type { ComponentInstance, Net, PinReference, Project } from '@notreda/sha
 import type { SketchBoardInfo } from '@notreda/simulation';
 import { programmablePart } from '../programmable';
 import { definitionOf } from './environment';
+import type { Rail } from './starter';
 
 export interface BoardPart {
   id: string;
@@ -53,8 +54,6 @@ export interface WiredPart {
   pinId: string;
   through: ComponentInstance | null;
 }
-
-export type Rail = 'ground' | 'supply';
 
 export interface PinWiring {
   parts: WiredPart[];

@@ -65,7 +65,7 @@ test('Ctrl+F goes to the filter of the project explorer, which finds parts, nets
   await screenshot(page, 'urun-61-proje-gezgini-suzgec');
 
   // By value, without Turkish letters, with two words.
-  await page.fill(byId('outline-filter'), '330');
+  await page.fill(byId('outline-filter'), '470');
   await page.waitForSelector(`${byId('outline-filter-count')}[data-shown="1"]`);
   assert.deepEqual(await rows('component'), ['outline-component-R1']);
   await page.fill(byId('outline-filter'), 'DIRENC eksenel');

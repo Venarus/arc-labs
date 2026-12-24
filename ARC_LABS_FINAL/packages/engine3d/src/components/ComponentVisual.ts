@@ -66,11 +66,13 @@ function screenMaterial(picture: Texture): Material {
   return material;
 }
 
+const LAMP_MATERIAL = 'notreda-lamps';
+
 /** The material of a lamp, lit by the picture; null for a material that cannot shine. */
 function lampMaterial(own: Material, picture: Texture): Material | null {
   if (!(own as MeshStandardMaterial).isMeshStandardMaterial) return null;
   const material = own.clone() as MeshStandardMaterial;
-  material.name = 'notreda-lamps';
+  material.name = LAMP_MATERIAL;
   material.color.multiplyScalar(DARK_LAMP);
   material.emissive.setScalar(1);
   material.emissiveMap = picture;
@@ -569,6 +571,8 @@ export class ComponentVisual {
     /** Rotation of the node about its binding axis, in degrees (0 for a node that only slides). */
     rotationDeg: number;
     display: boolean;
+    /** The picture shines through the material of the model instead of covering it. */
+    lamps: boolean;
     /** Colour of the per-instance material, when the node is drawn with one. */
     colorHex: string | null;
   } | null {
@@ -587,6 +591,7 @@ export class ComponentVisual {
       offset: { x: scratchAxis.x, y: scratchAxis.y, z: scratchAxis.z },
       rotationDeg: (2 * Math.acos(Math.min(1, Math.abs(scratchQuaternion.w))) * 180) / Math.PI,
       display: state.display !== null,
+      lamps: state.display !== null && state.materials[0]?.name === LAMP_MATERIAL,
       colorHex: material?.color ? `#${material.color.getHexString()}` : null,
     };
   }

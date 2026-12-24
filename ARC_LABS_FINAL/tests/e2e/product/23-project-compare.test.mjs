@@ -56,7 +56,7 @@ test('the open project is compared with its saved version', async () => {
   assert.equal(lines.length, 1, JSON.stringify(lines));
   assert.equal(lines[0][0], 'components');
   assert.equal(lines[0][1], 'changed');
-  assert.match(lines[0][2], /^R1: .+: 330 Ω → 1 kΩ$/);
+  assert.match(lines[0][2], /^R1: .+: 470 Ω → 1 kΩ$/);
   await screenshot(page, 'urun-31-proje-karsilastirma');
 
   const reportFile = path.join(workDir, 'rapor.txt');
@@ -64,7 +64,7 @@ test('the open project is compared with its saved version', async () => {
   await page.click(byId('compare-save'));
   await page.waitForSelector(byId('compare-message'));
   const report = fs.readFileSync(reportFile, 'utf8');
-  assert.match(report, /^Proje Karşılaştırması\nKaydedilen sürüm → Açık proje\n\nElektriksel devre farklı\.\n\nBileşenler\n {2}~ R1: .+: 330 Ω → 1 kΩ\n$/);
+  assert.match(report, /^Proje Karşılaştırması\nKaydedilen sürüm → Açık proje\n\nElektriksel devre farklı\.\n\nBileşenler\n {2}~ R1: .+: 470 Ω → 1 kΩ\n$/);
   await page.click(byId('compare-close'));
   await page.waitForSelector(byId('dialog-compare'), { state: 'detached' });
 });
