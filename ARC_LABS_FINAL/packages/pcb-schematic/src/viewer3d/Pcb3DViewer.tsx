@@ -63,6 +63,7 @@ export const Pcb3DViewer = forwardRef<Pcb3DViewerHandle, Pcb3DViewerProps>(funct
   const buildMsRef = useRef(0);
   const [available, setAvailable] = useState<boolean | null>(null);
   const [projection, setProjection] = useState<Projection>('perspective');
+  const [explode, setExplode] = useState(0);
   const [stats, setStats] = useState({ placeholders: 0, triangles: 0, builds: 0, buildMs: 0, models: 0 });
   /** Counts created views, so the scene is rebuilt for a view that appears after an asynchronous load. */
   const [viewGeneration, setViewGeneration] = useState(0);
@@ -151,6 +152,10 @@ export const Pcb3DViewer = forwardRef<Pcb3DViewerHandle, Pcb3DViewerProps>(funct
     return () => clearTimeout(timer);
   }, [available, viewGeneration, props.project.pcb, props.project.components, props.project.nets, props.footprints, props.symbols, props.quality, props.project]);
 
+  useEffect(() => {
+    viewRef.current?.setExplode(explode);
+  }, [explode, viewGeneration]);
+
   const toggleProjection = (): void => {
     const next: Projection = projection === 'perspective' ? 'orthographic' : 'perspective';
     setProjection(next);
@@ -171,6 +176,11 @@ export const Pcb3DViewer = forwardRef<Pcb3DViewerHandle, Pcb3DViewerProps>(funct
           testId="view-projection"
           onClick={toggleProjection}
         />
+        <ToolSeparator />
+        <label className="nl-explode" title={t('viewer.explodeHint')}>
+          <span>{t('viewer.explode')}</span>
+          <input type="range" min={0} max={1} step={0.01} value={explode} aria-label={t('viewer.explode')} data-testid="view-explode" onChange={(event) => setExplode(Number(event.target.value))} />
+        </label>
       </div>
       <div
         ref={hostRef}

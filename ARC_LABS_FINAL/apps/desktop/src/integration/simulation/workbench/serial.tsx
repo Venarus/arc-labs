@@ -6,7 +6,7 @@
  * simulation runs. The bit rate of the monitor and the line ending are stored in the project;
  * how the log is viewed is remembered while the application runs.
  */
-import { Eraser, Save, Send } from 'lucide-react';
+import { ChartLine, Eraser, Save, Send } from 'lucide-react';
 import { useEffect, useMemo, useRef, useState, type KeyboardEvent } from 'react';
 import { Button, EmptyState, IconButton, Select, Switch } from '../../../renderer/ui/controls';
 import { ICON } from '../../../renderer/ui/icons';
@@ -26,13 +26,14 @@ import type { SimulationSettings } from '../settings';
 import { boardsOf } from './boards';
 import { saveTextFile, updateSettings, useProject, useRun, useService, useSettings, useTexts } from './environment';
 import { Field } from './fields';
+import { SerialPlot } from './SerialPlot';
 import type { StringKey } from './strings';
 
 /** Lines (or hexadecimal rows) drawn at most; the saved log holds everything the run kept. */
 const SHOWN_LIMIT = 1000;
 const HISTORY_LIMIT = 50;
 
-type ViewMode = 'text' | 'hex';
+type ViewMode = 'text' | 'hex' | 'plot';
 /** How the log is viewed: kept while the user visits other tabs, not stored in the project. */
 const remembered: { view: ViewMode; timestamps: boolean; autoscroll: boolean } = { view: 'text', timestamps: false, autoscroll: true };
 /** Lines sent before, for the arrow keys. */
@@ -55,7 +56,8 @@ export function SerialPanel({ boardId }: { boardId?: string } = {}) {
   const serial = useRun((snapshot) => snapshot.serial);
   const compact = boardId !== undefined;
   const [chosenView, setView] = useState<ViewMode>(remembered.view);
-  const view = compact ? 'text' : chosenView;
+  // The short form beside the code has no hexadecimal view.
+  const view = compact && chosenView === 'hex' ? 'text' : chosenView;
   const [timestamps, setTimestamps] = useState(remembered.timestamps);
   const [autoscroll, setAutoscroll] = useState(remembered.autoscroll);
   const [input, setInput] = useState('');
@@ -67,7 +69,7 @@ export function SerialPanel({ boardId }: { boardId?: string } = {}) {
   const monitor = settings.instruments.serialMonitor;
   const board = boards.find((candidate) => candidate.id === monitor.componentId) ?? boards[0];
   const log = (board ? serial[board.id] : undefined) ?? EMPTY_SERIAL_LOG;
-  const lines = useMemo(() => (view === 'text' ? serialLines(log.entries) : []), [log.entries, view]);
+  const lines = useMemo(() => (view !== 'hex' ? serialLines(log.entries) : []), [log.entries, view]);
   const rows = useMemo(() => (view === 'hex' ? serialHexRows(log.entries) : []), [log.entries, view]);
 
   useEffect(() => {
@@ -206,6 +208,7 @@ export function SerialPanel({ boardId }: { boardId?: string } = {}) {
               options={[
                 { value: 'text', label: s('serialViewText') },
                 { value: 'hex', label: s('serialViewHex') },
+                { value: 'plot', label: s('serialViewPlot') },
               ]}
               onChange={(next) => {
                 remember({ view: next });
@@ -238,6 +241,17 @@ export function SerialPanel({ boardId }: { boardId?: string } = {}) {
         )}
         {compact ? (
           <span className="nl-sim-serial__actions">
+            <IconButton
+              label={s('serialViewPlot')}
+              icon={<ChartLine {...ICON} />}
+              active={view === 'plot'}
+              data-testid="sim-serial-plot-toggle"
+              onClick={() => {
+                const next = view === 'plot' ? 'text' : 'plot';
+                remember({ view: next });
+                setView(next);
+              }}
+            />
             <IconButton label={s('serialClear')} icon={<Eraser {...ICON} />} disabled={empty} data-testid="sim-serial-clear" onClick={() => service.clearSerial(board.id)} />
             <IconButton label={s('serialSave')} icon={<Save {...ICON} />} disabled={empty} data-testid="sim-serial-save" onClick={() => void save()} />
           </span>
@@ -253,6 +267,7 @@ export function SerialPanel({ boardId }: { boardId?: string } = {}) {
         )}
       </div>
 
+      {view === 'plot' && <SerialPlot lines={lines} locale={locale} />}
       {compact && matchSpeed && (
         <div className="nl-sim-serial__status">
           {badge}
@@ -298,7 +313,7 @@ export function SerialPanel({ boardId }: { boardId?: string } = {}) {
       <div className="nl-sim-serial__output" ref={output} role="log" aria-live="polite" data-testid="sim-serial-output" data-view={view}>
         {(log.trimmed > 0 || cut) && <div className="nl-sim-serial__note">{log.trimmed > 0 ? s('serialTrimmed') : s('serialShowingLast')}</div>}
         {empty && <p className="nl-sim-dim">{s('serialEmpty')}</p>}
-        {view === 'text'
+        {view !== 'hex'
           ? shownLines.map((line, index) => (
               <div key={index} className="nl-sim-serial__line" data-kind={line.kind}>
                 {timestamps && <span className="nl-sim-serial__time">{timeText(line.time)}</span>}

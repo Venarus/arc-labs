@@ -19,6 +19,10 @@ export type GraphicsQuality = (typeof GRAPHICS_QUALITIES)[number];
 export const VIEW_MODES = ['simple', 'full'] as const;
 export type ViewMode = (typeof VIEW_MODES)[number];
 
+/** What the schematic is drawn on: light paper as printed circuits are, or the dark surface of the application. */
+export const SCHEMATIC_PAPERS = ['light', 'dark'] as const;
+export type SchematicPaper = (typeof SCHEMATIC_PAPERS)[number];
+
 export interface AppSettings {
   settingsVersion: 1;
   language: Language;
@@ -41,6 +45,10 @@ export interface AppSettings {
     mode: ViewMode;
     /** The simple view points at the next step of a new circuit. */
     hints: boolean;
+    schematicPaper: SchematicPaper;
+    /** What the bench shows of a running circuit besides its lights. */
+    showCurrents: boolean;
+    showHeat: boolean;
   };
   viewport: {
     gridVisible: boolean;
@@ -49,6 +57,14 @@ export interface AppSettings {
   };
   performance: {
     hardwareAcceleration: boolean;
+  };
+  /** What the user did in the lessons and puzzles: stars (1..3) by circuit or puzzle, the lesson opened last. */
+  learning: {
+    lessons: Record<string, number>;
+    puzzles: Record<string, number>;
+    lastLesson: string | null;
+    /** The short tour of the first start was shown. */
+    tourSeen: boolean;
   };
   /** Favorite component definition ids. */
   favorites: string[];
@@ -86,6 +102,8 @@ export const SETTINGS_LIMITS = {
   favorites: 2000,
   recentCommands: 12,
   layouts: 8,
+  /** Lessons or puzzles with stars. */
+  learned: 2000,
   layoutName: 40,
 } as const;
 
@@ -104,12 +122,16 @@ export const DEFAULT_SETTINGS: AppSettings = {
     showPerformance: true,
     mode: 'simple',
     hints: true,
+    schematicPaper: 'light',
+    showCurrents: true,
+    showHeat: false,
   },
   viewport: { gridVisible: true, powerPreference: 'default', quality: 'medium' },
   performance: { hardwareAcceleration: true },
   favorites: [],
   recentCommands: [],
   layouts: [],
+  learning: { lessons: {}, puzzles: {}, lastLesson: null, tourSeen: false },
 };
 
 type Loose = Record<string, unknown>;
@@ -121,6 +143,14 @@ const asNumber = (value: unknown, fallback: number, limits: { min: number; max: 
 
 const idExpression = new RegExp(ID_PATTERN, 'u');
 
+/** Stars by id: one to three, nothing else. */
+const asStars = (value: unknown): Record<string, number> =>
+  Object.fromEntries(
+    Object.entries(asRecord(value))
+      .filter((entry): entry is [string, number] => idExpression.test(entry[0]) && (entry[1] === 1 || entry[1] === 2 || entry[1] === 3))
+      .slice(0, SETTINGS_LIMITS.learned),
+  );
+
 /**
  * Converts any value into valid settings. Unknown keys are dropped, wrong
  * types fall back to defaults and numbers are clamped to their limits.
@@ -131,6 +161,7 @@ export function sanitizeSettings(input: unknown): AppSettings {
   const ui = asRecord(source.ui);
   const viewport = asRecord(source.viewport);
   const performance = asRecord(source.performance);
+  const learning = asRecord(source.learning);
   const defaults = DEFAULT_SETTINGS;
   const favorites = Array.isArray(source.favorites)
     ? [...new Set(source.favorites.filter((entry): entry is string => typeof entry === 'string' && idExpression.test(entry)))].slice(
@@ -183,6 +214,9 @@ export function sanitizeSettings(input: unknown): AppSettings {
       showPerformance: asBoolean(ui.showPerformance, defaults.ui.showPerformance),
       mode: VIEW_MODES.find((entry) => entry === ui.mode) ?? defaults.ui.mode,
       hints: asBoolean(ui.hints, defaults.ui.hints),
+      showCurrents: asBoolean(ui.showCurrents, defaults.ui.showCurrents),
+      showHeat: asBoolean(ui.showHeat, defaults.ui.showHeat),
+      schematicPaper: SCHEMATIC_PAPERS.find((entry) => entry === ui.schematicPaper) ?? defaults.ui.schematicPaper,
     },
     viewport: {
       gridVisible: asBoolean(viewport.gridVisible, defaults.viewport.gridVisible),
@@ -193,6 +227,12 @@ export function sanitizeSettings(input: unknown): AppSettings {
       hardwareAcceleration: asBoolean(performance.hardwareAcceleration, defaults.performance.hardwareAcceleration),
     },
     favorites,
+    learning: {
+      lessons: asStars(learning.lessons),
+      puzzles: asStars(learning.puzzles),
+      lastLesson: typeof learning.lastLesson === 'string' && idExpression.test(learning.lastLesson) ? learning.lastLesson : null,
+      tourSeen: learning.tourSeen === true,
+    },
     recentCommands,
     layouts,
   };

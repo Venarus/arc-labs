@@ -17,7 +17,8 @@ export { Pcb3DViewer, type Pcb3DViewerHandle, type Pcb3DViewerProps } from './vi
 // Types only: the Three.js code itself is loaded on demand by Pcb3DViewer.
 export type { ModelPlacement, ModelResolution, ModelSlot, ViewerQuality } from './viewer3d/buildPcbScene';
 
-export { SchematicWorkspace, type SchematicWorkspaceProps } from './ui/workspaces/SchematicWorkspace';
+export { SchematicWorkspace, type SchematicPaper, type SchematicSimulation, type SchematicSimulationState, type SchematicWorkspaceProps } from './ui/workspaces/SchematicWorkspace';
+export type { LiveDisplay, SchematicLive, SchematicProbe } from './schematic/live';
 export { PcbWorkspace, type PcbWorkspaceProps } from './ui/workspaces/PcbWorkspace';
 export { Viewer3DWorkspace, type Viewer3DWorkspaceProps } from './ui/workspaces/Viewer3DWorkspace';
 export { DesignCheckWorkspace, type CheckNavigation, type DesignCheckWorkspaceProps } from './ui/workspaces/DesignCheckWorkspace';

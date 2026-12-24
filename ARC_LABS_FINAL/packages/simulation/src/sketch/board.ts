@@ -28,6 +28,7 @@ import type { BoardProfile, McuFamily } from './profiles.ts';
 import { Pending, SketchFault } from './runtime.ts';
 import type { Wait } from './runtime.ts';
 import { SerialLine } from './serial.ts';
+import { SketchDebugger } from './debugger.ts';
 import { Machine } from './vm.ts';
 import type { Snapshot } from './vm.ts';
 import { SpiBus, WireBus } from './wires.ts';
@@ -142,6 +143,9 @@ export class SketchBoard implements ChipBehavior {
   private readonly software = new Map<string, SerialLine>();
   readonly queue: EdgeQueue;
   private readonly machine: Machine | null;
+  private readonly debug: SketchDebugger | null;
+  /** Kopya alınırken program bir durma noktasını geçmek üzereydi. */
+  private baseLeaves = false;
   private readonly error: string | null;
   private readonly inputs: BoardPin[];
   private readonly aref: (() => number) | null;
@@ -215,6 +219,7 @@ export class SketchBoard implements ChipBehavior {
       }
     }
     this.machine = machine;
+    this.debug = machine === null ? null : new SketchDebugger(machine);
     this.error = error;
   }
 
@@ -277,6 +282,7 @@ export class SketchBoard implements ChipBehavior {
     for (const wire of this.wires) wire.reset();
     this.spi.reset();
     this.machine?.reset(start);
+    this.debug?.reset();
   }
 
   step(): void {
@@ -295,6 +301,9 @@ export class SketchBoard implements ChipBehavior {
       for (const pin of this.inputs) pin.seen = this.levelOf(pin);
     }
     if (held) return;
+    if (this.debug?.halted === true) this.holdClock(now);
+    const debug = this.io.take('debug');
+    if (debug !== '') this.debug?.take(debug);
     this.lines[0]?.type(this.io.take('serialInput'));
     while (this.actions.length > 0 && (this.actions[0] as Action).at <= now) {
       const action = this.actions.shift() as Action;
@@ -330,7 +339,7 @@ export class SketchBoard implements ChipBehavior {
   private arm(now: number): void {
     const vm = this.vm;
     let next = this.actions[0]?.at ?? Number.POSITIVE_INFINITY;
-    if (vm.fault === null && !this.stopped) {
+    if (vm.fault === null && !this.stopped && this.debug?.halted !== true) {
       const wait = vm.waiting;
       if (wait === null) next = Math.min(next, vm.time);
       else if (now < vm.time && wait.pin !== undefined) next = Math.min(next, vm.time);
@@ -370,9 +379,10 @@ export class SketchBoard implements ChipBehavior {
     const vm = this.vm;
     if (this.base === null || vm.time <= at) return;
     vm.restore(this.base);
+    this.debug?.rewound(this.baseLeaves);
     this.base = null;
     this.guessed = false;
-    if (vm.waiting === null && vm.time < at) vm.run(at);
+    if (vm.waiting === null && vm.time < at) this.debug?.run(at);
   }
 
   private readInputs(now: number): void {
@@ -396,6 +406,14 @@ export class SketchBoard implements ChipBehavior {
     }
   }
 
+  /** Duran çekirdeğin sayaçları da durur: millis() devam edince kaldığı yerden sürer. */
+  private holdClock(now: number): void {
+    const { vm } = this;
+    if (vm.time >= now) return;
+    vm.epoch += now - vm.time;
+    vm.time = now;
+  }
+
   private advance(now: number): void {
     const vm = this.vm;
     /** Bekleme şu anda bitti: program devrenin önünde olsa da bir pencere daha çalışır. */
@@ -403,6 +421,10 @@ export class SketchBoard implements ChipBehavior {
     while (!this.stopped) {
       if (vm.fault !== null) {
         this.io.report('MCU_SKETCH_FAULT', { componentId: this.io.componentId, detail: vm.fault.text });
+        return;
+      }
+      if (this.debug?.halted === true) {
+        this.holdClock(now);
         return;
       }
       const wait = vm.waiting;
@@ -422,10 +444,11 @@ export class SketchBoard implements ChipBehavior {
       if (vm.time >= limit) return;
       if (this.needsBase || this.interrupts > 0) {
         this.base = vm.snapshot();
+        this.baseLeaves = this.debug?.leaves ?? false;
         this.guessed = false;
       }
       this.reads = 0;
-      vm.run(limit);
+      this.debug?.run(limit);
       // Aynı anda ikinci bir pencere açılmaz: kopyanın anı devrenin önüne geçer, geri sarılamazdı.
       resumed = false;
       if (this.reads === 0) this.needsBase = false;
@@ -860,6 +883,8 @@ export class SketchBoard implements ChipBehavior {
     if (problem !== null) state.programError = problem;
     if (led !== undefined) state.led = this.profile.ledActiveLow && led.mode === OUTPUT ? 1 - led.level : led.level;
     if (line !== undefined) Object.assign(state, line.describe());
+    const debug = this.debug?.report() ?? null;
+    if (debug !== null) state.debug = debug;
     return state;
   }
 }

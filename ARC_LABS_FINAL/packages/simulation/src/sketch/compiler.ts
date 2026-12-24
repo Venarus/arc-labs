@@ -50,6 +50,24 @@ export interface Compiled {
   readonly arch: Architecture;
   /** Adı verilen işlevin numarası; tanımlı değilse -1. */
   readonly named: ReadonlyMap<string, number>;
+  /** Kullanıcının tanımladığı değişkenler, tanım sırasıyla. */
+  readonly variables: readonly DebugVariable[];
+}
+
+/** Kullanıcı kodundaki bir değişkenin bellekteki yeri; hata ayıklayıcı değerini buradan okur. */
+export interface DebugVariable {
+  readonly name: string;
+  readonly type: Type;
+  /** Yerel: çerçevedeki göz; genel: adres. */
+  readonly at: 'local' | 'global';
+  readonly offset: number;
+  /** Derleyicinin yerine koyduğu sabit; bellekteki göz hiç okunmaz. */
+  readonly constant?: number;
+  /** Değişkenin görüldüğü kod aralığı; genel değişkende bütün program. */
+  readonly from: number;
+  to: number;
+  /** Yalnızca bir işlevin içinde görünen `static` değişken. */
+  readonly kept?: boolean;
 }
 
 export interface CompilerOptions {
@@ -155,6 +173,9 @@ export class Compiler {
   private readonly lines: { pc: number; at: SourcePosition }[] = [];
   private readonly errors: SketchError[] = [];
   private readonly globals = new Map<string, Variable>();
+  private readonly variables: DebugVariable[] = [];
+  /** Bloğun açık yerel değişkenleri; blok kapanınca görünürlükleri biter. */
+  private readonly visible = new WeakMap<Map<string, Variable>, DebugVariable[]>();
   private readonly globalDecls = new Map<string, VariableDecl>();
   private readonly literals = new Map<string, number>();
   private readonly plans = new Map<Expr, Plan>();
@@ -236,7 +257,7 @@ export class Compiler {
     if (this.errors.length > 0) throw new SketchErrors(this.errors);
     return {
       code: this.code, constants: this.constants, image: this.image, images: this.images, functions: this.functions, sites: this.sites, natives: this.nativeNames,
-      switches: this.switches, vtables, lines: this.lines, globalBytes: this.globalBytes, entry, arch: this.arch, named,
+      switches: this.switches, vtables, lines: this.lines, globalBytes: this.globalBytes, entry, arch: this.arch, named, variables: this.variables,
     };
   }
 
@@ -2069,6 +2090,9 @@ export class Compiler {
     if (variable.at.file === '') this.globalBytes += sizeOf(type, this.arch);
     const constant = variable.isConst && known && isNumeric(type) ? (values[0] as number) : undefined;
     this.globals.set(key, { at: 'global', offset: address, type, ...(constant === undefined ? {} : { constant }) });
+    if (variable.owner === null && variable.at.file === '') {
+      this.variables.push({ name: variable.name, type, at: 'global', offset: address, from: 0, to: Number.POSITIVE_INFINITY, ...(constant === undefined ? {} : { constant }) });
+    }
     if (known) return;
     // Genel değişkenlerin kurucuları setup() öncesinde, tanım sırasıyla çalışır.
     const { context } = this;
@@ -2098,7 +2122,9 @@ export class Compiler {
       const offset = this.allocate(1);
       if (type.kind === 'struct') type = { kind: 'ref', to: type, constant: false };
       else if (type.kind === 'ref' && type.constant && type.to.kind !== 'struct') type = type.to;
-      if (param.name !== '') scope.set(param.name, { at: 'local', offset, type });
+      if (param.name === '') continue;
+      scope.set(param.name, { at: 'local', offset, type });
+      this.watch(scope, param.name, { at: 'local', offset, type }, fn.at);
     }
   }
 
@@ -2121,6 +2147,24 @@ export class Compiler {
       this.op('RETV');
     } else this.op('RET');
     compiled.frame = this.context.frame;
+    this.unwatch(this.context.scopes[0] as Map<string, Variable>);
+  }
+
+  /** Kullanıcının yerel değişkenini hata ayıklayıcıya bildirir. */
+  private watch(scope: Map<string, Variable>, name: string, variable: Variable, at: SourcePosition): void {
+    if (at.file !== '') return;
+    const entry: DebugVariable = {
+      name, type: variable.type, at: variable.at, offset: variable.offset, from: this.code.length, to: Number.POSITIVE_INFINITY,
+      ...(variable.constant === undefined ? {} : { constant: variable.constant }), ...(variable.at === 'global' ? { kept: true } : {}),
+    };
+    this.variables.push(entry);
+    const open = this.visible.get(scope);
+    if (open === undefined) this.visible.set(scope, [entry]);
+    else open.push(entry);
+  }
+
+  private unwatch(scope: Map<string, Variable>): void {
+    for (const entry of this.visible.get(scope) ?? []) entry.to = this.code.length;
   }
 
   private constructorPrologue(fn: FunctionDecl, def: StructDef): void {
@@ -2152,7 +2196,7 @@ export class Compiler {
     const { next } = context;
     context.scopes.push(new Map());
     work();
-    context.scopes.pop();
+    this.unwatch(context.scopes.pop() as Map<string, Variable>);
     context.next = next;
   }
 
@@ -2168,6 +2212,7 @@ export class Compiler {
       for (const value of values) this.image.push(value);
       this.globalBytes += sizeOf(type, this.arch);
       scope.set(variable.name, { at: 'global', offset: address, type });
+      this.watch(scope, variable.name, { at: 'global', offset: address, type }, variable.at);
       if (known) return;
       const guard = this.image.length;
       this.image.push(0);
@@ -2182,7 +2227,9 @@ export class Compiler {
     const constant = variable.isConst && variable.init !== null && isNumeric(type) ? this.constantValue(variable.init, type) : undefined;
     const offset = this.allocate(slotsOf(type));
     this.initialise({ base: 'local', offset, slot: 0 }, type, variable.init, variable.args, variable.at);
-    scope.set(variable.name, { at: 'local', offset, type, ...(typeof constant === 'number' ? { constant } : {}) });
+    const made: Variable = { at: 'local', offset, type, ...(typeof constant === 'number' ? { constant } : {}) };
+    scope.set(variable.name, made);
+    this.watch(scope, variable.name, made, variable.at);
   }
 
   private statement(s: Stmt): void {
@@ -2326,14 +2373,18 @@ export class Compiler {
       const element = named.kind === 'auto' ? type.of : named;
       const scope = this.context.scopes[this.context.scopes.length - 1] as Map<string, Variable>;
       if (byReference || type.of.kind === 'struct') {
-        scope.set(s.variable.name, { at: 'local', offset: pointerSlot, type: { kind: 'ref', to: type.of, constant: false } });
+        const made: Variable = { at: 'local', offset: pointerSlot, type: { kind: 'ref', to: type.of, constant: false } };
+        scope.set(s.variable.name, made);
+        this.watch(scope, s.variable.name, made, s.at);
       } else {
         const offset = this.allocate(1);
         this.op('LDL', pointerSlot);
         this.op('LD');
         this.convert(type.of, decay(element), s.at, false);
         this.op('STL', offset);
-        scope.set(s.variable.name, { at: 'local', offset, type: decay(element) });
+        const made: Variable = { at: 'local', offset, type: decay(element) };
+        scope.set(s.variable.name, made);
+        this.watch(scope, s.variable.name, made, s.at);
       }
       const loop = this.loop(() => this.statement(s.body));
       this.land(...(loop.continues ?? []));

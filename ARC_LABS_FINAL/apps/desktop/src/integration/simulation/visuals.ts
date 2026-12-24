@@ -8,4 +8,5 @@
 import { createStore } from '@notreda/core/src/core/store/createStore';
 import type { RunSnapshot } from './service';
 
-export const visualsStore = createStore<{ visuals: RunSnapshot['visuals'] }>({ visuals: {} });
+/** `time` is the simulated time of the run in seconds, null without one. */
+export const visualsStore = createStore<{ visuals: RunSnapshot['visuals']; strain: RunSnapshot['strain']; time: number | null }>({ visuals: {}, strain: {}, time: null });

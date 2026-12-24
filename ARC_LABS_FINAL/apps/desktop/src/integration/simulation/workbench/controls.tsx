@@ -5,6 +5,7 @@ import type { ComponentInstance, LocalizedText, ParameterDefinition, ParameterVa
 import { session, setSelection } from '../../../renderer/app/services';
 import { Button, CommitField, EmptyState, IconButton, Select, Switch } from '../../../renderer/ui/controls';
 import { ICON } from '../../../renderer/ui/icons';
+import { PRESSED } from '../operable';
 import { takesOverLive } from '../runPlan';
 import { definitionOf, parseValue, useProject, useTexts, type Texts } from './environment';
 import { sliderScale } from './sliderScale';
@@ -33,9 +34,6 @@ const nameIn = (name: LocalizedText, locale: 'tr' | 'en'): string => name[locale
 
 /** From this many parts on the panel offers a search field. */
 const SEARCH_FROM = 7;
-
-/** A boolean that stands for something that is pressed: it also gets a key that works only while it is held. */
-const PRESSED = /pressed$|^touched$/i;
 
 /** Units that are shown with an SI prefix (10 mm, 4,7 kΩ); the others stay as they are (25 °C, 400 ppm). */
 const PREFIXED_UNITS = new Set(['V', 'A', 'Ω', 'F', 'H', 'Hz', 'W', 's', 'm', 'Pa', 'lx']);

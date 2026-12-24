@@ -14,6 +14,7 @@ import type {
   CoreEngine3DViewport,
   CoreModuleContext,
   CorePinReference,
+  CoreBenchEffects,
   CoreSimulationDisplayOptions,
   CoreSimulationResult,
   CoreViewOrientation,
@@ -275,6 +276,10 @@ class HostedViewport implements CoreEngine3DViewport {
       stats.fps = Math.round(10000 / render.frameTimeMs) / 10;
     }
     return stats;
+  }
+
+  setEffects(effects: CoreBenchEffects | null): void {
+    this.engine.setEffects(effects, effects?.labels ?? []);
   }
 
   applySimulationResult(result: CoreSimulationResult | null, options?: CoreSimulationDisplayOptions): boolean {

@@ -15,10 +15,11 @@ import { CONTRACT_VERSION } from '@notreda/shared';
 import { expansionFootprint } from '../integration/components/libraryCatalog';
 import { createEdaId } from '../integration/eda/ids';
 import { EdaService } from '../integration/eda/service';
-import type { EdaSurfaceHost, EdaSurfaceKind } from '../integration/eda/surface';
+import { createLiveSchematic } from '../integration/eda/liveSchematic';
+import type { EdaSurfaceHost, EdaSurfaceKind, EdaView } from '../integration/eda/surface';
 import { actions } from '../renderer/app/actions';
 import { installEdaProbe } from '../renderer/app/e2eEdaProbe';
-import { bridge, i18n, resolveDefinition, session, setSelection, setWorkspace, showError, showNotice } from '../renderer/app/services';
+import { bridge, i18n, resolveDefinition, session, setSelection, setWorkspace, showError, showNotice, updateSettings } from '../renderer/app/services';
 import { libraryStore, reportDiagnostic, settingsStore, uiStore } from '../renderer/app/stores';
 
 let service: EdaService | null = null;
@@ -33,7 +34,20 @@ function fileParts(name: string): { stem: string; extension: string } {
   return { stem: name.slice(0, dot), extension: name.slice(dot + 1).toLowerCase().replace(/[^a-z0-9]/g, '') || 'txt' };
 }
 
+let shownView: EdaView = { simple: true, paper: 'light' };
+/** The part of the settings the editors follow, as one object that changes only with them. */
+function currentView(): EdaView {
+  const { mode, schematicPaper } = settingsStore.getState().settings.ui;
+  const simple = mode === 'simple';
+  if (shownView.simple !== simple || shownView.paper !== schematicPaper) shownView = { simple, paper: schematicPaper };
+  return shownView;
+}
+
 const surfaceHost: EdaSurfaceHost = {
+  view: currentView,
+  subscribeView: (listener) => settingsStore.subscribe(listener),
+  setPaper: (schematicPaper) => void updateSettings({ ui: { schematicPaper } }),
+  simulation: createLiveSchematic(),
   locale: language,
   subscribeLocale: (listener) => i18n.subscribe(listener),
   async save(target) {

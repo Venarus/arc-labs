@@ -22,6 +22,8 @@ export * from './core/project/serialization';
 export * from './core/project/exchange';
 export * from './core/project/compare';
 export * from './core/simulation/buildRequest';
+export * from './core/simulation/benchCurrents';
+export * from './core/simulation/wireCurrents';
 export * from './core/units/si';
 export * from './integration/moduleApis';
 export * from './integration/moduleTypes';

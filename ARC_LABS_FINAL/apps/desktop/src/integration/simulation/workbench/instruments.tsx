@@ -17,6 +17,7 @@ import { scopeCsv } from '../waveformExport';
 import { pinLabel, samePin, saveTextFile, updateSettings, useProject, useRun, useService, useSettings, useTexts, type SaveOutcome } from './environment';
 import { Field, NumberField, PinPicker } from './fields';
 import { LogicPlot, Plot, seriesColor, type LogicLane, type PlotSeries } from './Plot';
+import { ProtocolPanel } from './ProtocolPanel';
 
 type Instruments = SimulationSettings['instruments'];
 
@@ -515,6 +516,7 @@ export function LogicPanel() {
                 ))}
               </tbody>
             </table>
+            <ProtocolPanel lanes={lanes} formatTime={(value) => format(value, 's', 4)} />
           </>
         ) : (
           <EmptyState title={s('logicNoData')} text={s('logicHint')} />

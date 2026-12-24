@@ -10,7 +10,7 @@
  * This module is pure (no services, no DOM), so search and ranking are tested in Node.
  */
 
-export const COMMAND_CATEGORIES = ['file', 'edit', 'view', 'workspace', 'component', 'simulation', 'schematic', 'pcb', 'help'] as const;
+export const COMMAND_CATEGORIES = ['file', 'edit', 'view', 'workspace', 'component', 'simulation', 'schematic', 'pcb', 'tools', 'help'] as const;
 export type CommandCategory = (typeof COMMAND_CATEGORIES)[number];
 
 /** Identifier of a command: lower-case words separated by ".", an optional argument after ":". */

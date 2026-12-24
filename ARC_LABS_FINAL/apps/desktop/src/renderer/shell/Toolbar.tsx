@@ -7,6 +7,7 @@ import { simulationStore, uiStore, WORKSPACES, type WorkspaceId } from '../app/s
 import { CAPABILITIES } from '@notreda/core/src/integration/capabilities';
 import type { ModuleRecord } from '@notreda/core/src/integration/moduleTypes';
 import { ICON } from '../ui/icons';
+import { ToolsButton } from '../tools/ToolsButton';
 import { useNextStep } from './StartGuide';
 
 const WORKSPACE_ICONS: Record<WorkspaceId, ReactNode> = {
@@ -125,6 +126,8 @@ export function Toolbar() {
       </div>
 
       <div className="nl-toolbar__group nl-toolbar__group--end" role="group" aria-label={t('toolbar.simulationControls')} data-testid="simulation-controls">
+        <ToolsButton />
+        <span className="nl-toolbar__divider" />
         {/* The simple view shows only the commands that can be given now; the detailed view keeps all three in place. */}
         {(!simple || !running) && (
           <ToolButton

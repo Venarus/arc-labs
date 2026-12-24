@@ -103,7 +103,18 @@ export interface SimulationSettings {
   /** Contents per component ID of a memory chip. */
   memories: Record<string, MemoryImage>;
   display: { netVoltages: boolean; pinCurrents: boolean };
+  /** Readings placed on the schematic: the voltage at a pin or the current into it. */
+  probes: ProbeSetting[];
 }
+
+export interface ProbeSetting {
+  id: string;
+  kind: 'voltage' | 'current';
+  pin: PinReference;
+}
+
+/** Probes one project may hold. */
+export const PROBE_LIMIT = 64;
 
 export const SCOPE_CHANNEL_COUNT = 4;
 export const LOGIC_CHANNEL_LIMIT = 16;
@@ -133,6 +144,7 @@ export function defaultSimulationSettings(): SimulationSettings {
     sketches: {},
     memories: {},
     display: { netVoltages: false, pinCurrents: false },
+    probes: [],
   };
 }
 
@@ -308,6 +320,11 @@ export function sanitizeSimulationSettings(raw: unknown): SimulationSettings {
     sketches,
     memories,
     display: { netVoltages: bool(display.netVoltages, false), pinCurrents: bool(display.pinCurrents, false) },
+    probes: (Array.isArray(raw.probes) ? raw.probes : []).slice(0, PROBE_LIMIT).flatMap((entry: unknown): ProbeSetting[] => {
+      if (!isRecord(entry)) return [];
+      const pin = pinOrNull(entry.pin);
+      return pin && isId(entry.id) ? [{ id: entry.id, kind: oneOf(entry.kind, ['voltage', 'current'] as const, 'voltage'), pin }] : [];
+    }),
   };
 }
 

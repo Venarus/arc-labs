@@ -1,0 +1,125 @@
+/**
+ * The tools of the application: everything that is neither drawing nor running a circuit. The tools button of
+ * the toolbar, the menu "Tools" and the command palette all list this table, so a new tool is one entry here.
+ */
+import { BatteryMedium, ClipboardList, Dices, GraduationCap, Puzzle, SearchX, Stethoscope } from 'lucide-react';
+import type { ComponentType, ReactNode } from 'react';
+import { useStore } from '../app/hooks';
+import { setWorkspace } from '../app/services';
+import { uiStore } from '../app/stores';
+import { AdvisorCard } from './Advisor';
+import { HomeworkCard } from './learn/HomeworkCard';
+import { LessonCard } from './learn/LessonCard';
+import { PuzzleCard } from './learn/PuzzleCard';
+import { BatteryCard } from './try/BatteryCard';
+import { FaultCard } from './try/FaultCard';
+import { ToleranceCard } from './try/ToleranceCard';
+
+export const TOOL_GROUPS = ['learn', 'try', 'code', 'world', 'make'] as const;
+export type ToolGroup = (typeof TOOL_GROUPS)[number];
+
+export const GROUP_TITLES: Readonly<Record<ToolGroup, readonly [turkish: string, english: string]>> = {
+  learn: ['Öğren', 'Learn'],
+  try: ['Devreyi sına', 'Test the circuit'],
+  code: ['Kod', 'Code'],
+  world: ['Sanal dünya', 'Virtual world'],
+  make: ['Gerçeğe taşı', 'Make it real'],
+};
+
+export interface ToolEntry {
+  id: string;
+  group: ToolGroup;
+  icon: ReactNode;
+  title: readonly [turkish: string, english: string];
+  text: readonly [turkish: string, english: string];
+  keywords?: readonly string[];
+  /** Opens over the bench; a tool without a card says itself what it does. */
+  card?: ComponentType;
+  run?: () => void;
+}
+
+const ICON = { size: 20, strokeWidth: 1.5 } as const;
+
+export const TOOLS: readonly ToolEntry[] = [
+  {
+    id: 'lessons',
+    group: 'learn',
+    icon: <GraduationCap {...ICON} />,
+    title: ['Dersler', 'Lessons'],
+    text: ['226 hazır devreyle sıralı dersler ve görevler', 'Lessons and tasks with 226 ready circuits'],
+    keywords: ['ders', 'öğren', 'görev', 'learn', 'course'],
+    card: LessonCard,
+  },
+  {
+    id: 'puzzles',
+    group: 'learn',
+    icon: <Puzzle {...ICON} />,
+    title: ['Bulmacalar', 'Puzzles'],
+    text: ['Eksik devreyi en az parçayla tamamlayın', 'Complete a circuit with as few parts as possible'],
+    keywords: ['bulmaca', 'oyun', 'yıldız', 'game'],
+    card: PuzzleCard,
+  },
+  {
+    id: 'homework',
+    group: 'learn',
+    icon: <ClipboardList {...ICON} />,
+    title: ['Ödev', 'Homework'],
+    text: ['Ödev hazırlayın, yapın ve kendiliğinden puanlayın', 'Set, do and grade homework automatically'],
+    keywords: ['öğretmen', 'öğrenci', 'not', 'puan', 'teacher', 'grade', 'class'],
+    card: HomeworkCard,
+  },
+  {
+    id: 'advisor',
+    group: 'try',
+    icon: <Stethoscope {...ICON} />,
+    title: ['Devremde ne yanlış?', 'What is wrong with my circuit?'],
+    text: ['Sık yapılan hataları bulur, 3D’de gösterir, düzeltir', 'Finds common mistakes, shows and corrects them'],
+    keywords: ['hata', 'yardım', 'sorun', 'kontrol', 'problem', 'check', 'help'],
+    card: AdvisorCard,
+  },
+  {
+    id: 'tolerance',
+    group: 'try',
+    icon: <Dices {...ICON} />,
+    title: ['Tolerans denemesi', 'Tolerance test'],
+    text: ['Devre gerçek parça değerleriyle de çalışır mı?', 'Does it still work with the values real parts have?'],
+    keywords: ['monte carlo', 'güvenilir', 'sapma', 'reliable'],
+    card: ToleranceCard,
+  },
+  {
+    id: 'battery',
+    group: 'try',
+    icon: <BatteryMedium {...ICON} />,
+    title: ['Pil ömrü', 'Battery life'],
+    text: ['Bu devre pille kaç saat çalışır?', 'How long does the circuit run on its battery?'],
+    keywords: ['pil', 'saat', 'kapasite', 'mah', 'runtime'],
+    card: BatteryCard,
+  },
+  {
+    id: 'faults',
+    group: 'try',
+    icon: <SearchX {...ICON} />,
+    title: ['Arıza bulma', 'Fault finding'],
+    text: ['Gizli bir arızayı ölçerek bulun', 'Find a hidden fault by measuring'],
+    keywords: ['arıza', 'kopuk', 'bozuk', 'ölçüm', 'exercise'],
+    card: FaultCard,
+  },
+];
+
+export function openTool(id: string): void {
+  const tool = TOOLS.find((entry) => entry.id === id);
+  if (!tool) return;
+  if (tool.card) {
+    const { workspace } = uiStore.getState();
+    if (workspace !== 'design3d' && workspace !== 'simulation') setWorkspace('design3d');
+    uiStore.setState({ benchCard: id });
+  }
+  tool.run?.();
+}
+
+/** The card of the tool that is open over the bench. */
+export function OpenBenchCard() {
+  const id = useStore(uiStore, (state) => state.benchCard);
+  const Card = TOOLS.find((entry) => entry.id === id)?.card;
+  return Card ? <Card /> : null;
+}

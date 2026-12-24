@@ -2,10 +2,12 @@ import { forwardRef, useEffect, useImperativeHandle, useRef } from 'react';
 import type { EditCommand } from '../shared/commands';
 import type { IdGenerator } from '../shared/ids';
 import { DARK_THEME, type EdaTheme } from '../shared/theme';
-import type { Id, Project, SelectionItem, Vec2 } from '../shared/types';
+import type { ViewTransform } from '../geometry/transform';
+import type { Id, PinReference, Project, SelectionItem, Vec2 } from '../shared/types';
 import type { SymbolLibrary } from '../symbols/registry';
 import { CanvasStage, type CanvasStageHandle } from '../ui/CanvasStage';
 import { SchematicController, type SchematicTool } from './controller';
+import { DEFAULT_LIVE_DISPLAY, type LiveDisplay, type ProbeKind, type SchematicLive, type SchematicProbe } from './live';
 import type { SchematicMarker } from './render';
 
 export interface SchematicEditorProps {
@@ -34,6 +36,16 @@ export interface SchematicEditorProps {
   onStatus?(text: string): void;
   /** Default text for new labels / power symbols / annotations. */
   defaultText?(kind: 'label' | 'text' | 'power'): string;
+  /** What a running simulation shows on the drawing (live.ts). */
+  live?: SchematicLive | null;
+  liveDisplay?: LiveDisplay;
+  probes?: readonly SchematicProbe[];
+  locale?: string;
+  onOperate?(componentId: Id, down: boolean): void;
+  onProbeAdd?(kind: ProbeKind, pin: PinReference): void;
+  onProbeRemove?(probeId: Id): void;
+  /** The user moved or zoomed the view. */
+  onViewChange?(view: ViewTransform): void;
 }
 
 export interface SchematicEditorHandle {
@@ -69,6 +81,19 @@ export const SchematicEditor = forwardRef<SchematicEditorHandle, SchematicEditor
     controllerRef.current?.setTool(props.tool, props.placingDefinitionId ?? undefined);
   }, [props.tool, props.placingDefinitionId]);
 
+  // Live values lie on the overlay; the arrows of the currents move while the simulation runs.
+  const moving = props.live?.running === true && props.liveDisplay?.currentFlow !== false;
+  useEffect(() => {
+    stageRef.current?.invalidate('overlay');
+  }, [props.live, props.liveDisplay, props.probes, props.locale]);
+  useEffect(() => {
+    if (!moving) {
+      return undefined;
+    }
+    const timer = setInterval(() => stageRef.current?.invalidate('overlay'), 50);
+    return () => clearInterval(timer);
+  }, [moving]);
+
   // Another project or sheet: bring its content into view.
   useEffect(() => {
     controllerRef.current?.zoomToFit();
@@ -81,7 +106,13 @@ export const SchematicEditor = forwardRef<SchematicEditorHandle, SchematicEditor
       className={props.className}
       createController={(host) => {
         const controller = new SchematicController({
-          requestRender: host.requestRender,
+          requestRender: (layer) => {
+            host.requestRender(layer);
+            const current = controllerRef.current;
+            if (layer === 'view' && current) {
+              propsRef.current.onViewChange?.(current.view);
+            }
+          },
           getProject: () => propsRef.current.project,
           getSheetId: () => propsRef.current.sheetId,
           getLibrary: () => propsRef.current.library,
@@ -98,6 +129,13 @@ export const SchematicEditor = forwardRef<SchematicEditorHandle, SchematicEditor
           promptText: (kind, initial) => propsRef.current.defaultText?.(kind) ?? initial,
           activate: (item) => propsRef.current.onActivate?.(item),
           status: (text) => propsRef.current.onStatus?.(text),
+          getLive: () => propsRef.current.live ?? null,
+          getLiveDisplay: () => propsRef.current.liveDisplay ?? DEFAULT_LIVE_DISPLAY,
+          getProbes: () => propsRef.current.probes ?? [],
+          getLocale: () => propsRef.current.locale ?? 'tr',
+          operate: (componentId, down) => propsRef.current.onOperate?.(componentId, down),
+          addProbe: (kind, pin) => propsRef.current.onProbeAdd?.(kind, pin),
+          removeProbe: (probeId) => propsRef.current.onProbeRemove?.(probeId),
         });
         controller.setTool(propsRef.current.tool, propsRef.current.placingDefinitionId ?? undefined);
         controllerRef.current = controller;

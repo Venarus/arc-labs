@@ -222,6 +222,7 @@ export function Workspace() {
     <div className="nl-workspace" data-testid="workspace" data-fullscreen="false">
       <Toolbar />
       <div className="nl-workspace__main">
+        {/* The editors bring the panels they need; in the simple view the folded ones of the shell leave no rail beside them. */}
         {leftOpen ? (
           <aside className="nl-panel nl-panel--left" style={{ width: leftWidth }} data-testid="left-panel">
             <ErrorBoundary onError={reportRegionError('left-panel')} fallback={(error) => <RegionFallback message={error.message} />}>
@@ -229,7 +230,7 @@ export function Workspace() {
             </ErrorBoundary>
             <ResizeHandle target="left" />
           </aside>
-        ) : (
+        ) : simple && !showsLaboratory ? null : (
           <div className="nl-rail nl-rail--left" data-testid="left-rail">
             <IconButton label={t('menu.componentPanel')} hint="Ctrl+B" icon={<PanelLeft {...ICON} />} onClick={() => togglePanel('left')} data-testid="left-expand" />
           </div>
@@ -253,7 +254,7 @@ export function Workspace() {
               <PropertiesPanel />
             </ErrorBoundary>
           </aside>
-        ) : (
+        ) : simple ? null : (
           <div className="nl-rail nl-rail--right" data-testid="right-rail">
             <IconButton label={t('menu.propertiesPanel')} hint="Ctrl+Alt+B" icon={<PanelRight {...ICON} />} onClick={() => togglePanel('right')} data-testid="right-expand" />
           </div>

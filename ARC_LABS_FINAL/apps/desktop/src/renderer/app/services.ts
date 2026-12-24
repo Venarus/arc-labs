@@ -2,6 +2,7 @@
  * Renderer composition root: the long-lived service objects of the
  * application and the glue between them. Nothing here renders UI.
  */
+import { setTurkishLibrary } from '../../integration/circuitTexts';
 import { embeddedDefinitionResolver, type DefinitionResolver } from '@notreda/core/src/core/project/definitions';
 import { createDefaultExchangeRegistry } from '@notreda/core/src/core/project/exchange';
 import type { ProjectCommand } from '@notreda/core/src/core/project/commands';
@@ -258,7 +259,10 @@ let circuitsRequest: Promise<void> | null = null;
 export function loadCircuitLibrary(): Promise<void> {
   circuitsRequest ??= (async () => {
     const result = await bridge.circuits.index();
-    if (result.ok) catalogStore.setState({ circuits: result.value });
+    if (result.ok) {
+      setTurkishLibrary(result.value.circuits);
+      catalogStore.setState({ circuits: result.value });
+    }
     else circuitsRequest = null;
   })();
   return circuitsRequest;

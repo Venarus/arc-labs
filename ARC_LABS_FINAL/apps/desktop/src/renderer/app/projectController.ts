@@ -202,10 +202,24 @@ export const projectController = {
     await adoptResult(await bridge.samples.open(sampleId), (name) => i18n.t('messages.sampleOpened', { name }));
   },
 
-  /** Opens a circuit of the educational library as an unsaved copy. Resolves true when it was opened. */
-  async openCircuit(circuitId: string): Promise<boolean> {
+  /**
+   * Opens a circuit of the educational library as an unsaved copy. Resolves true when it was opened.
+   * `ask: false` leaves the open document without a question (the copy of the last lesson); `prepare`
+   * changes the circuit before it is shown (a puzzle takes parts out).
+   */
+  async openCircuit(circuitId: string, { ask = true, prepare }: { ask?: boolean; prepare?: (project: Project) => Project } = {}): Promise<boolean> {
+    if (ask && !(await projectController.confirmDiscardChanges())) return false;
+    const opened = await bridge.circuits.open(circuitId);
+    if (!opened.ok || !prepare) return adoptResult(opened, (name) => i18n.t('messages.circuitOpened', { name }));
+    adopt({ ...opened.value, document: prepare(opened.value.document) }, { message: i18n.t('messages.circuitOpened', { name: opened.value.document.name }) });
+    return true;
+  },
+
+  /** Opens a document that came with something else (homework), as an unsaved copy. */
+  async openDocument(document: Project): Promise<boolean> {
     if (!(await projectController.confirmDiscardChanges())) return false;
-    return adoptResult(await bridge.circuits.open(circuitId), (name) => i18n.t('messages.circuitOpened', { name }));
+    adopt({ handle: null, document, filePath: null, fileName: null, issues: [] }, { dirty: true, message: i18n.t('messages.circuitOpened', { name: document.name }) });
+    return true;
   },
 
   /** Saves the document. Resolves true only when the file was actually written. */

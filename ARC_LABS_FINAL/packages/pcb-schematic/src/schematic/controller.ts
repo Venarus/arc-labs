@@ -9,11 +9,12 @@ import type { EditCommand } from '../shared/commands';
 import type { IdGenerator } from '../shared/ids';
 import { UI_FONT, type Canvas2D, type EdaTheme } from '../shared/theme';
 import { snapToGrid } from '../shared/units';
-import type { Id, Project, Rotation90, SchematicSheet, SelectionItem, Vec2 } from '../shared/types';
+import type { Id, PinReference, Project, Rotation90, SchematicSheet, SelectionItem, Vec2 } from '../shared/types';
 import { placedBounds, unitBounds, type SymbolLibrary } from '../symbols/registry';
 import type { StageController, StageDocumentView, StageHost, StageKeyEvent, StagePointerEvent, StageViewShift, StageWheelEvent } from '../ui/stage';
+import { DEFAULT_LIVE_DISPLAY, probeAt, renderLive, sheetFlow, type LiveDisplay, type ProbeKind, type SchematicLive, type SchematicProbe } from './live';
 import { findPinAt, hitTestSheet, itemsInRect, labelBounds, portBounds, snapForWire, textBounds, type Rect, type SnapResult } from './hitTest';
-import { indexSheet, orthogonalBends, SCHEMATIC_GRID, sheetContentBounds, wirePolyline, type SheetIndex } from './model';
+import { indexSheet, orthogonalBends, resolveWireEnd, SCHEMATIC_GRID, sheetContentBounds, wirePolyline, type SheetIndex } from './model';
 import {
   addWire,
   copyItems,
@@ -33,7 +34,7 @@ import {
 } from './operations';
 import { renderSheet, type SchematicMarker } from './render';
 
-export type SchematicTool = 'select' | 'wire' | 'junction' | 'label' | 'power_ground' | 'power_supply' | 'text' | 'no_connect' | 'place';
+export type SchematicTool = 'select' | 'wire' | 'junction' | 'label' | 'power_ground' | 'power_supply' | 'text' | 'no_connect' | 'place' | 'probe_voltage' | 'probe_current';
 
 export interface SchematicControllerHost extends StageHost {
   getProject(): Project;
@@ -54,6 +55,15 @@ export interface SchematicControllerHost extends StageHost {
   /** The user double-clicked an object (open its properties). */
   activate(item: SelectionItem): void;
   status(text: string): void;
+  /** State of a running simulation, or null; and what of it is shown. */
+  getLive?(): SchematicLive | null;
+  getLiveDisplay?(): LiveDisplay;
+  getProbes?(): readonly SchematicProbe[];
+  getLocale?(): string;
+  /** A part was pressed (true) or released (false) while the simulation runs. */
+  operate?(componentId: Id, down: boolean): void;
+  addProbe?(kind: ProbeKind, pin: PinReference): void;
+  removeProbe?(probeId: Id): void;
 }
 
 interface DragState {
@@ -83,6 +93,9 @@ export class SchematicController implements StageController {
   private snap: SnapResult | null = null;
   private wirePoints: Vec2[] = [];
   private spaceDown = false;
+  /** Part that is held down with the mouse while the simulation runs. */
+  private operating: Id | null = null;
+  private hovered: Id | null = null;
 
   constructor(host: SchematicControllerHost) {
     this.host = host;
@@ -180,7 +193,7 @@ export class SchematicController implements StageController {
     if (this.drag?.kind === 'pan' || this.spaceDown) {
       return 'grabbing';
     }
-    return this.tool === 'select' ? 'default' : 'crosshair';
+    return this.tool === 'select' ? (this.hovered ? 'pointer' : 'default') : 'crosshair';
   }
 
   // -- pointer -------------------------------------------------------------------
@@ -202,6 +215,13 @@ export class SchematicController implements StageController {
       case 'select': {
         const hit = hitTestSheet(index, this.host.getLibrary(), doc, tolerance);
         const selection = [...this.host.getSelection()];
+        // While the circuit runs a button on the drawing is a button: it is pressed, not selected. Ctrl still selects it.
+        const pressed = event.ctrlKey ? null : this.operableAt(index, doc);
+        if (pressed) {
+          this.operating = pressed;
+          this.host.operate?.(pressed, true);
+          break;
+        }
         if (hit) {
           const already = selection.some((item) => item.kind === hit.kind && item.id === hit.id);
           if (event.shiftKey) {
@@ -278,6 +298,17 @@ export class SchematicController implements StageController {
         }
         break;
       }
+      case 'probe_voltage':
+      case 'probe_current': {
+        const known = probeAt(this.host.getProject(), sheet, this.host.getLibrary(), this.host.getProbes?.() ?? [], doc);
+        if (known) {
+          this.host.removeProbe?.(known.id);
+          break;
+        }
+        const pin = this.pinForProbe(index, sheet, doc, tolerance);
+        if (pin) this.host.addProbe?.(this.tool === 'probe_voltage' ? 'voltage' : 'current', pin);
+        break;
+      }
       case 'place': {
         if (this.placing) {
           const at = this.snapped(doc);
@@ -324,6 +355,7 @@ export class SchematicController implements StageController {
       }
     }
     const index = this.index();
+    this.hovered = index && this.tool === 'select' ? this.operableAt(index, doc) : null;
     if (index && (this.tool === 'wire' || this.tool === 'junction' || this.tool === 'label' || this.tool === 'power_ground' || this.tool === 'power_supply')) {
       this.snap = snapForWire(index, doc, (HIT_PX * 1.5) / this.view.scale, this.grid() || SCHEMATIC_GRID);
     } else {
@@ -333,6 +365,10 @@ export class SchematicController implements StageController {
   }
 
   pointerUp(event: StagePointerEvent): void {
+    if (this.operating) {
+      this.host.operate?.(this.operating, false);
+      this.operating = null;
+    }
     const drag = this.drag;
     this.drag = null;
     if (!drag) {
@@ -386,6 +422,41 @@ export class SchematicController implements StageController {
     const factor = Math.exp(-event.deltaY * 0.0015);
     this.view = zoomAt(this.view, { x: event.x, y: event.y }, factor, 0.4, 60);
     this.host.requestRender('view');
+  }
+
+  /** The part at a point that can be operated in the running circuit. */
+  private operableAt(index: SheetIndex, point: Vec2): Id | null {
+    const live = this.host.getLive?.();
+    if (!live?.running || live.operable.size === 0) {
+      return null;
+    }
+    const hit = hitTestSheet(index, this.host.getLibrary(), point, HIT_PX / this.view.scale);
+    const componentId = hit?.kind === 'symbol' ? index.symbols.get(hit.id)?.componentId : undefined;
+    return componentId && live.operable.has(componentId) ? componentId : null;
+  }
+
+  /** The pin a probe is put on: the one under the pointer, else the nearer end of the wire that was clicked. */
+  private pinForProbe(index: SheetIndex, sheet: SchematicSheet, point: Vec2, tolerance: number): PinReference | null {
+    const pin = findPinAt(index, point, tolerance * 2);
+    if (pin) {
+      return { componentId: pin.componentId, pinId: pin.pinId };
+    }
+    const hit = hitTestSheet(index, this.host.getLibrary(), point, tolerance * 1.5);
+    const wire = hit?.kind === 'wire' ? index.wires.get(hit.id) : undefined;
+    if (!wire) {
+      return null;
+    }
+    const net = sheetFlow(this.host.getProject(), sheet).wireNets.get(wire.id);
+    const pins = this.host.getProject().nets.find((candidate) => candidate.id === net)?.pins ?? [];
+    let best: { pin: PinReference; distance: number } | null = null;
+    for (const candidate of pins) {
+      const at = resolveWireEnd(index, { kind: 'pin', componentId: candidate.componentId, pinId: candidate.pinId });
+      const distance = at ? Math.hypot(at.x - point.x, at.y - point.y) : Infinity;
+      if (distance < (best?.distance ?? Infinity)) {
+        best = { pin: { componentId: candidate.componentId, pinId: candidate.pinId }, distance };
+      }
+    }
+    return best?.pin ?? null;
   }
 
   private finishWire(): void {
@@ -609,6 +680,20 @@ export class SchematicController implements StageController {
     const pixel = 1 / view.scale;
     const index = this.index();
     const sheet = this.sheet();
+    const live = this.host.getLive?.() ?? null;
+    const probes = this.host.getProbes?.() ?? [];
+    if (sheet && (live || probes.length > 0)) {
+      renderLive(ctx, this.host.getProject(), sheet, this.host.getLibrary(), {
+        live,
+        display: this.host.getLiveDisplay?.() ?? DEFAULT_LIVE_DISPLAY,
+        probes,
+        hovered: this.hovered,
+        theme,
+        locale: this.host.getLocale?.() ?? 'tr',
+        time: performance.now(),
+        pixel,
+      });
+    }
     // Wire in progress.
     if (this.tool === 'wire' && this.wirePoints.length > 0) {
       const target = this.snap?.point ?? this.cursorDoc;

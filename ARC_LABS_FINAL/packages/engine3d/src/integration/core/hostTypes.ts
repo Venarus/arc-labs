@@ -12,6 +12,7 @@
  * Only what the engine uses is declared. The host offers more (exchange formats, the module
  * registry, further commands); the engine does not touch it.
  */
+import type { BenchEffects } from '../../rendering/EffectsLayer';
 import type {
   ComponentDefinition as CoreComponentDefinition,
   ComponentInstance as CoreComponentInstance,
@@ -159,6 +160,11 @@ export interface CoreSimulationDisplayOptions {
   sampleIndex?: number;
 }
 
+/** What a running circuit does to the bench (see `rendering/EffectsLayer.ts`). */
+export interface CoreBenchEffects extends BenchEffects {
+  labels?: readonly { componentId: string; text: string; tone: 'info' | 'warning' | 'error' }[];
+}
+
 /** Figures measured by the view. Fields that were not measured are left out. */
 export interface CoreViewStats {
   fps?: number;
@@ -200,6 +206,8 @@ export interface CoreEngine3DViewport {
    * @returns true when the result is being displayed (only completed simulations are).
    */
   applySimulationResult(result: CoreSimulationResult | null, options?: CoreSimulationDisplayOptions): boolean;
+  /** Arrows on the wires, warm and destroyed parts; null removes them. */
+  setEffects(effects: CoreBenchEffects | null): void;
   /**
    * Shows a canvas of the host on the screen of a component (the display of a multimeter, the
    * trace of an oscilloscope); null removes it. The host owns and repaints the canvas and calls

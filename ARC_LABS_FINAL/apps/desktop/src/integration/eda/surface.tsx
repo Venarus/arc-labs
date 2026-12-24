@@ -33,6 +33,8 @@ import {
   type ModelResolution,
   type ModelSlot,
   type SaveTarget,
+  type SchematicPaper,
+  type SchematicSimulation,
   type ViewerQuality,
 } from '@notreda/pcb-schematic/react';
 import edaStylesUrl from '@notreda/pcb-schematic/style.css?url';
@@ -67,6 +69,18 @@ export interface EdaSurfaceHost {
   quality(): ViewerQuality;
   /** Shows another workspace of the application. */
   showWorkspace(kind: EdaSurfaceKind): void;
+  /** The interface shows its simple form; the paper the schematic is drawn on. */
+  view(): EdaView;
+  subscribeView(listener: () => void): () => void;
+  setPaper(paper: SchematicPaper): void;
+  /** The running circuit on the drawing. */
+  simulation: SchematicSimulation;
+}
+
+/** The same object as long as neither of the two changed. */
+export interface EdaView {
+  simple: boolean;
+  paper: SchematicPaper;
 }
 
 /** The size of the board is offered after a placement when the parts need less than this share of its area. */
@@ -156,18 +170,21 @@ const TEXT = {
   },
 } as const;
 
+const useView = (host: EdaSurfaceHost): EdaView => useSyncExternalStore(host.subscribeView, host.view);
+
 function useLocale(host: EdaSurfaceHost): 'tr' | 'en' {
   return useSyncExternalStore(host.subscribeLocale, host.locale);
 }
 
-function Notices({ service, locale, kind }: { service: EdaService; locale: 'tr' | 'en'; kind: 'schematic' | 'pcb' }): ReactNode {
+function Notices({ service, locale, kind, simple }: { service: EdaService; locale: 'tr' | 'en'; kind: 'schematic' | 'pcb'; simple: boolean }): ReactNode {
   const state = useSyncExternalStore(service.subscribeState, service.getState);
   const text = TEXT[locale];
   const lines: { tone: 'info' | 'warn'; text: string }[] = [];
   if (kind === 'schematic') {
     // What was completed in the drawing concerns the schematic only.
     const completed = state.reconcile ? text.completed(state.reconcile.addedSymbols, state.reconcile.addedWires, state.reconcile.removedWires) : '';
-    if (completed) lines.push({ tone: 'info', text: `${completed}. ${text.completedHint}` });
+    // The simple view does not explain what was drawn on its own: the drawing shows it.
+    if (completed && !simple) lines.push({ tone: 'info', text: `${completed}. ${text.completedHint}` });
     const hidden = state.notes.filter((note) => note.code === 'PIN_NOT_DRAWN');
     if (hidden.length > 0) lines.push({ tone: 'warn', text: text.pinNotDrawn(hidden.map((note) => `${note.reference}.${note.pinId ?? ''}`).join(', ')) });
   }
@@ -384,6 +401,7 @@ let rememberedPcbTab: PcbTab = 'editor';
 
 function Surface({ kind, service, host }: { kind: EdaSurfaceKind; service: EdaService; host: EdaSurfaceHost }): ReactNode {
   const locale = useLocale(host);
+  const view = useView(host);
   const state = useSyncExternalStore(service.subscribeState, service.getState);
   const [tab, setTab] = useState<PcbTab>(kind === 'pcb' && pendingFocus.pcb ? 'editor' : rememberedPcbTab);
   const [focus, setFocus] = useState<FocusRequest | null>(() => {
@@ -403,9 +421,9 @@ function Surface({ kind, service, host }: { kind: EdaSurfaceKind; service: EdaSe
   if (kind === 'schematic') {
     return (
       <>
-        <Notices service={service} locale={locale} kind="schematic" />
+        <Notices service={service} locale={locale} kind="schematic" simple={view.simple} />
         <div className="nl-eda-body">
-          <SchematicWorkspace module={module} locale={locale} focus={focus} onSave={onSave} />
+          <SchematicWorkspace module={module} locale={locale} focus={focus} onSave={onSave} simple={view.simple} simulation={host.simulation} paper={view.paper} onPaperChange={host.setPaper} />
         </div>
       </>
     );
@@ -433,7 +451,7 @@ function Surface({ kind, service, host }: { kind: EdaSurfaceKind; service: EdaSe
     };
     return (
       <div className="nl-eda-body">
-        <Viewer3DWorkspace module={module} locale={locale} resolveModelUrl={resolveModelUrl} initialQuality={host.quality()} />
+        <Viewer3DWorkspace module={module} locale={locale} resolveModelUrl={resolveModelUrl} initialQuality={host.quality()} simple={view.simple} />
       </div>
     );
   }
@@ -465,10 +483,10 @@ function Surface({ kind, service, host }: { kind: EdaSurfaceKind; service: EdaSe
           </button>
         ))}
       </div>
-      <Notices service={service} locale={locale} kind="pcb" />
+      <Notices service={service} locale={locale} kind="pcb" simple={view.simple} />
       {tab === 'editor' && <TransferNotice service={service} locale={locale} />}
       <div className="nl-eda-body">
-        {tab === 'editor' && <PcbWorkspace module={module} locale={locale} focus={focus} />}
+        {tab === 'editor' && <PcbWorkspace module={module} locale={locale} focus={focus} simple={view.simple} onShow3D={() => host.showWorkspace('pcb3d')} />}
         {tab === 'check' && <DesignCheckWorkspace module={module} locale={locale} autoRun onNavigate={navigate} />}
         {tab === 'manufacturing' && <ManufacturingWorkspace module={module} locale={locale} onSave={onSave} />}
       </div>

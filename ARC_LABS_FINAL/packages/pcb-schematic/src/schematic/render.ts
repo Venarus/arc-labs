@@ -145,7 +145,10 @@ function drawGraphic(ctx: Canvas2D, graphic: SymbolGraphic, theme: EdaTheme, str
   }
 }
 
-function drawText(
+/** Size a text is set in before it is scaled to millimetres. */
+const FONT_PIXELS = 40;
+
+export function drawText(
   ctx: Canvas2D,
   text: string,
   x: number,
@@ -157,18 +160,19 @@ function drawText(
   baseline: CanvasTextBaseline = 'middle',
 ): void {
   ctx.fillStyle = color;
-  ctx.font = `${size}px ${UI_FONT}`;
+  // Sizes are millimetres of the sheet. A font of 1.8 px would get its letter widths rounded before the view
+  // is scaled ("5 m m"), so the text is set in a large font and scaled down.
+  ctx.font = `${FONT_PIXELS}px ${UI_FONT}`;
   ctx.textAlign = align;
   ctx.textBaseline = baseline;
+  ctx.save();
+  ctx.translate(x, y);
   if (vertical) {
-    ctx.save();
-    ctx.translate(x, y);
     ctx.rotate(-Math.PI / 2);
-    ctx.fillText(text, 0, 0);
-    ctx.restore();
-  } else {
-    ctx.fillText(text, x, y);
   }
+  ctx.scale(size / FONT_PIXELS, size / FONT_PIXELS);
+  ctx.fillText(text, 0, 0);
+  ctx.restore();
 }
 
 function drawSymbol(

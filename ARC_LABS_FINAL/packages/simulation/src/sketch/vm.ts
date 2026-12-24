@@ -58,7 +58,16 @@ interface Fiber {
   pending: Pending | null;
 }
 
-type Outcome = 'time' | 'wait' | 'halted' | 'returned';
+type Outcome = 'time' | 'wait' | 'halted' | 'returned' | 'break';
+
+/** Hata ayıklayıcının durma noktası: asıl komutun yerine yazılır, derleyici üretmez. */
+const BREAK = 255;
+
+/** Çağrı zincirindeki bir halka: yürütülen konum ve yerel değişkenlerin başladığı göz. */
+export interface Frame {
+  readonly pc: number;
+  readonly fp: number;
+}
 
 export interface MachineOptions {
   readonly natives: Readonly<Record<string, Native>>;
@@ -114,11 +123,15 @@ export class Machine {
   private readonly main: Fiber;
   private readonly side: Fiber;
   private textAt = 0;
+  /** Ana programın yürüttüğü kod; durma noktası varken programın kopyasıdır. */
+  private code: number[];
+  private stops: ReadonlySet<number> = new Set();
   private readonly free = new Map<number, number[]>();
   private readonly blocks = new Map<number, number>();
 
   constructor(program: Compiled, options: MachineOptions) {
     this.program = program;
+    this.code = program.code;
     this.options = options;
     this.table = program.natives.map((name) => {
       const native = options.natives[name];
@@ -241,11 +254,41 @@ export class Machine {
     else fiber.stack[fiber.sp++] = (value ?? 0) as number;
   }
 
-  /** Ana programı `limitPs` anına ya da bir beklemeye kadar yürütür. */
-  run(limitPs: number): Outcome {
+  /**
+   * Ana programı `limitPs` anına, bir beklemeye ya da bir durma noktasına kadar yürütür. `leave`:
+   * üzerinde durulan nokta bir kez geçilir.
+   */
+  run(limitPs: number, leave = false): Outcome {
     if (this.fault !== null) return 'halted';
-    if (this.main.pending !== null) return 'wait';
-    return this.execute(this.main, limitPs);
+    const { main } = this;
+    if (main.pending !== null) return 'wait';
+    if (leave && this.stops.has(main.pc)) {
+      const at = main.pc;
+      this.code[at] = this.program.code[at] as number;
+      const outcome = this.execute(main, this.time + this.options.opPs);
+      this.code[at] = BREAK;
+      if (outcome !== 'time' || this.time >= limitPs) return outcome;
+    }
+    return this.execute(main, limitPs);
+  }
+
+  /** Ana programın durduğu kod konumları; kesme işlevleri ve geri çağrılar durmaz. */
+  setStops(stops: ReadonlySet<number>): void {
+    this.stops = stops;
+    if (stops.size === 0) {
+      this.code = this.program.code;
+      return;
+    }
+    this.code = this.program.code.slice();
+    for (const pc of stops) this.code[pc] = BREAK;
+  }
+
+  /** Ana programın çağrı zinciri, içteki işlevden dışarıya. */
+  frames(): Frame[] {
+    const { main } = this;
+    const frames: Frame[] = [{ pc: main.pc, fp: main.fp }];
+    for (let at = main.cp - 2; at >= 0; at -= 2) frames.push({ pc: main.calls[at] as number, fp: main.calls[at + 1] as number });
+    return frames;
   }
 
   /**
@@ -426,7 +469,8 @@ export class Machine {
 
   private execute(fiber: Fiber, limit: number): Outcome {
     const { mem, program, table } = this;
-    const { code, sites, constants, images, switches, vtables } = program;
+    const code = fiber === this.main ? this.code : program.code;
+    const { sites, constants, images, switches, vtables } = program;
     const { opPs, divideOps } = this.options;
     const { stack, calls } = fiber;
     let { pc, sp, fp } = fiber;
@@ -772,6 +816,14 @@ export class Machine {
           case 68: // FREE
             this.release(stack[--sp] as number);
             break;
+          case BREAK:
+            // Komut yürütülmedi: geri verilir ve konum onun üzerinde kalır.
+            left++;
+            this.time += (budget - left) * opPs;
+            this.executed += budget - left;
+            fiber.pc = pc - 1;
+            fiber.sp = sp;
+            return 'break';
           default:
             throw new Error(`Bilinmeyen komut: ${code[pc - 1]}`);
         }

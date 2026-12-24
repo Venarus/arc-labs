@@ -7,6 +7,8 @@
 
 import { sketchTarget } from './arduino.ts';
 import { checkSketch, headersOf } from './compile.ts';
+import { estimateMemory } from './memory.ts';
+import type { SketchMemory } from './memory.ts';
 import { UNO_PROFILE, profileOf } from './profiles.ts';
 import type { BoardProfile } from './profiles.ts';
 
@@ -131,6 +133,12 @@ export function sketchBoardInfo(modelId: string): SketchBoardInfo | null {
     infos.set(key, info);
   }
   return info;
+}
+
+/** Programın gerçek kartta kaplayacağı yerin tahmini; derlenmeyen kodda ya da belleği bilinmeyen denetleyicide null. */
+export function sketchMemory(modelId: string, source: string): SketchMemory | null {
+  const profile = profileFor(modelId);
+  return profile === undefined ? null : estimateMemory(source, profile, sketchTarget(profile));
 }
 
 /** Kodu kart için derler ve bulunan yanlışları verir; boş liste kodun çalıştırılabildiği anlamına gelir. */

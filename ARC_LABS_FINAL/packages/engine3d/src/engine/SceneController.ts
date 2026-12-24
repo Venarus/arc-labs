@@ -12,6 +12,7 @@ import type { ResolvedDefinition } from '../components/resolvedDefinition';
 import { GhostMaterials, GhostVisual } from '../rendering/GhostVisual';
 import { InstancingManager } from '../rendering/InstancedPartPool';
 import { LAB_COLORS, LabEnvironment } from '../rendering/LabEnvironment';
+import { EffectsLayer, type BenchEffects } from '../rendering/EffectsLayer';
 import { MarkerLayer } from '../rendering/MarkerLayer';
 import type { QualitySettings } from '../rendering/quality';
 import { BracketOverlay } from '../rendering/SelectionOverlay';
@@ -106,6 +107,7 @@ export class SceneController {
   readonly poses = new InstancePoseStore();
   readonly wires: WireSceneManager;
   readonly markers: MarkerLayer;
+  readonly effects: EffectsLayer;
   readonly environment: LabEnvironment;
   readonly ghostMaterials = new GhostMaterials();
 
@@ -184,6 +186,15 @@ export class SceneController {
       (definitionId, pinId) => this.assets.get(definitionId)?.pinConnectors.get(pinId) ?? null,
     );
     this.markers = new MarkerLayer(this.overlayRoot);
+    this.effects = new EffectsLayer(this.overlayRoot, {
+      polyline: (wireId) => this.wires.getPolyline(wireId),
+      vent: (componentId) => {
+        const bounds = this.poses.worldBounds(componentId, this.scratchBox);
+        if (!bounds) return null;
+        const size = bounds.getSize(new Vector3());
+        return { position: new Vector3((bounds.min.x + bounds.max.x) / 2, bounds.max.y, (bounds.min.z + bounds.max.z) / 2), size: Math.min(size.x, size.z) * 0.6 };
+      },
+    });
     this.selectionBrackets = new BracketOverlay(this.overlayRoot, LAB_COLORS.accent, 0.95);
     this.hoverBrackets = new BracketOverlay(this.overlayRoot, LAB_COLORS.neutral, 0.6);
 
@@ -427,7 +438,19 @@ export class SceneController {
     this.highlightsDirty = true;
     this.wires.setStates(state.selectedWires, state.hoveredWire);
 
-    const nextTints = new Map<string, Color>();
+    this.applyTints();
+  }
+
+  /** Arrows on the wires, temperatures and destroyed parts of a running circuit; null removes them. */
+  setEffects(effects: BenchEffects | null): void {
+    this.effects.set(effects);
+    this.applyTints();
+  }
+
+  /** The colour of a component: what the circuit did to it, over that the selection and a collision. */
+  private applyTints(): void {
+    const state = this.highlight;
+    const nextTints = new Map<string, Color>(this.effects.componentTints);
     for (const id of state.selectedComponents) {
       nextTints.set(id, SELECTION_TINT);
     }

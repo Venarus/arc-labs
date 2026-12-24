@@ -6,6 +6,11 @@ import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { createTranslator, type Translator } from '../locales';
 
 const ICON_PATHS: Record<string, string> = {
+  probeVoltage: 'M4 20l6-6M8.5 12.5l3 3M10 11l7-7 3 3-7 7zM4 4l2.5 6L9 4',
+  probeCurrent: 'M4 20l6-6M8.5 12.5l3 3M10 11l7-7 3 3-7 7zM3.5 10L6 4l2.5 6M4.4 8h3.2',
+  pause: 'M8 5v14M16 5v14',
+  sun: 'M12 8a4 4 0 100 8 4 4 0 000-8zM12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2',
+  moon: 'M20 14.5A8.5 8.5 0 119.5 4a7 7 0 0010.5 10.5z',
   select: 'M5 3l13 7.5-5.6 1.4L9.6 18z',
   wire: 'M3 17h6V7h12',
   junction: 'M3 12h18M12 3v18M12 9.6a2.4 2.4 0 100 4.8 2.4 2.4 0 000-4.8z',

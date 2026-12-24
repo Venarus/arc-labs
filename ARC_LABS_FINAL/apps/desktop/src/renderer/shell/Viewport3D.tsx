@@ -18,6 +18,9 @@ import { WireColorPalette } from '../ui/WireColorPalette';
 import { AUTOMATIC_WIRE_COLOR } from '../ui/wireColors';
 import { ComponentDisplays } from './componentDisplays';
 import { ReferenceGrid, type GridMarker } from './ReferenceGrid';
+import { OpenBenchCard } from '../tools/registry';
+import { Timeline } from '../tools/Timeline';
+import { BurntNotice, LiveLayers, useBenchEffects } from './BenchLive';
 import { NextStepHint, StartCard } from './StartGuide';
 import { hasCapability } from './Toolbar';
 import { useMountedView } from './useMountedView';
@@ -230,6 +233,8 @@ export function Viewport3D() {
     return () => cancelAnimationFrame(frame);
   }, [view, computed, display.netVoltages, display.pinCurrents]);
 
+  useBenchEffects(view);
+
   // The screens of instruments and display modules show what the simulation reported for them:
   // the reading of a multimeter, the traces of an oscilloscope, the characters of an LCD, the
   // pixels of an OLED.
@@ -355,6 +360,8 @@ export function Viewport3D() {
   const views = simple ? VIEW_BUTTONS.filter((entry) => SIMPLE_VIEWS.includes(entry.id) || entry.id === orientation) : VIEW_BUTTONS;
 
   return (
+    <div className="nl-bench">
+      <OpenBenchCard />
     <div className={`nl-viewport${simple ? ' nl-viewport--simple' : ''}`} data-testid="viewport" data-engine={engineAvailable ? mounted.status : 'unavailable'} data-orientation={orientation ?? 'free'}>
       <div className="nl-viewport__surface" onPointerDownCapture={onPointerDownCapture} onPointerMoveCapture={onPointerMoveCapture} onPointerUpCapture={onPointerUpCapture} onPointerCancelCapture={onPointerUpCapture}>
         <div className="nl-viewport__engine" ref={mounted.containerRef} />
@@ -446,6 +453,9 @@ export function Viewport3D() {
       {/* An empty bench says how a circuit is started; the note goes with the first part. */}
       {simple && engineAvailable && mounted.status === 'ready' && components?.length === 0 && <StartCard />}
       {engineAvailable && mounted.status === 'ready' && <NextStepHint />}
+      {engineAvailable && mounted.status === 'ready' && <LiveLayers />}
+      {engineAvailable && mounted.status === 'ready' && <Timeline />}
+      {engineAvailable && mounted.status === 'ready' && <BurntNotice />}
       {!simple && engineAvailable && mounted.status === 'ready' && components !== null && components.length === 0 && (
         <div className="nl-viewport__notice nl-viewport__notice--start" data-testid="bench-empty-hint" role="note">
           <strong>{t('viewport.emptyTitle')}</strong>
@@ -472,6 +482,7 @@ export function Viewport3D() {
           />
         </div>
       )}
+    </div>
     </div>
   );
 }

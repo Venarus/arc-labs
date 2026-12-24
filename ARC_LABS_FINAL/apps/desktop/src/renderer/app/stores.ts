@@ -86,6 +86,8 @@ export interface UiState {
   /** Colour ("#rrggbb") of the jumper wires that are drawn next, or "auto": by what the wire carries. */
   wireColor: string;
   dialog: DialogState | null;
+  /** The tool that is open over the bench, by its id (`renderer/tools/registry.tsx`). */
+  benchCard: string | null;
 }
 
 export const uiStore = createStore<UiState>({
@@ -114,6 +116,7 @@ export const uiStore = createStore<UiState>({
   gridVisible: DEFAULT_SETTINGS.viewport.gridVisible,
   wireColor: AUTOMATIC_WIRE_COLOR,
   dialog: null,
+  benchCard: null,
 });
 
 /** Workspaces filled by the schematic and PCB editors, which bring their own side panels. */

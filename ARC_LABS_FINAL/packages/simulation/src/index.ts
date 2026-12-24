@@ -100,7 +100,11 @@ export * from './spice/index.ts';
 export * from './microcontrollers/index.ts';
 
 /* Arduino programı (kod düzenleyici için) */
-export { checkBoardSketch, sketchBoardInfo } from './sketch/editor.ts';
+export { checkBoardSketch, sketchBoardInfo, sketchMemory } from './sketch/editor.ts';
+export type { MemoryUse, SketchMemory } from './sketch/memory.ts';
+export { decodeI2c, decodeSpi, decodeUart, guessBaud } from './instruments/protocols.ts';
+export type { FrameKind, LineTrace, ProtocolFrame, ProtocolTransfer, SpiLines, UartOptions } from './instruments/protocols.ts';
+export type { DebugAction, DebugReport, DebugRequest, DebugValue } from './sketch/debugger.ts';
 export type { SketchBoardInfo, SketchPin, SketchProblem } from './sketch/editor.ts';
 
 /* Entegrasyon yardımcıları */

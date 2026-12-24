@@ -10,6 +10,7 @@ import {
   ArrowLeft,
   Binary,
   BookOpen,
+  Bug,
   CircleCheck,
   CircleX,
   Cog,
@@ -45,11 +46,14 @@ import { simulationStore } from '../../../renderer/app/stores';
 import { Button, EmptyState, IconButton, Select } from '../../../renderer/ui/controls';
 import { ICON } from '../../../renderer/ui/icons';
 import { isMemoryText, MAX_FIRMWARE_CHARACTERS, MAX_SKETCH_CHARACTERS } from '../settings';
+import { debugOf, debugStore, EMPTY_DEBUG, shiftBreakpoints, updateDebug } from '../debugging';
 import { boardsOf, memoriesOf, wiredLabel, wiringOf, type BoardPart, type MemoryPart } from './boards';
 import { sketchFromCircuit } from './circuitSketch';
 import { CodeEditor, type CodeEditorHandle, type CodeMark } from './CodeEditor';
 import type { Completion } from './completions';
 import { saveTextFile, updateSettings, useProject, useRun, useService, useSettings, useTexts } from './environment';
+import { DebugPanel, toggleBreakpoint } from './DebugPanel';
+import { MemoryGauge } from './MemoryGauge';
 import { SerialPanel } from './serial';
 import { EXAMPLE_GROUPS, emptySketch, examplesFor, exampleSource, type ExampleGroup } from './sketches';
 import type { StringKey } from './strings';
@@ -58,7 +62,7 @@ import './code.css';
 /** The check waits until the typing pauses. */
 const CHECK_DELAY_MS = 350;
 
-type AsideTab = 'serial' | 'pins' | 'firmware';
+type AsideTab = 'debug' | 'serial' | 'pins' | 'firmware';
 
 /** Kept while the user visits other tabs or workspaces. */
 const remembered: { part: string | null; aside: AsideTab } = { part: null, aside: 'serial' };
@@ -430,6 +434,12 @@ function BoardCode({ board, project, picker }: { board: BoardPart; project: Proj
   const changed = live && !firmware && file !== undefined && loaded !== file.source;
   const faultLine = fault !== null && loaded === file?.source ? lineOf(fault) : null;
 
+  const debug = useStore(debugStore, (state) => state.boards[board.id] ?? EMPTY_DEBUG);
+  const haltedAt = live && debug.report?.halted ? debug.report.line : null;
+  useEffect(() => {
+    if (haltedAt) editor.current?.reveal(haltedAt - 1);
+  }, [haltedAt]);
+
   const marks = useMemo<CodeMark[]>(() => {
     const list = problems.map((problem): CodeMark => ({ ...problem, tone: 'error' }));
     if (fault !== null && faultLine !== null) list.push({ line: faultLine, column: 1, message: fault, tone: 'warning' });
@@ -501,6 +511,7 @@ function BoardCode({ board, project, picker }: { board: BoardPart; project: Proj
   const showStart = choosing || (file === undefined && firmware === undefined);
   const asideTabs: { id: AsideTab; label: string; icon: ReactNode }[] = [
     { id: 'serial', label: s('tab.serial'), icon: <SquareTerminal {...ICON} /> },
+    ...(file && !firmware ? [{ id: 'debug' as const, label: s('codeDebug'), icon: <Bug {...ICON} /> }] : []),
     { id: 'pins', label: s('codePins'), icon: <Plug {...ICON} /> },
     ...(board.info.acceptsHex ? [{ id: 'firmware' as const, label: s('codeHex'), icon: <Binary {...ICON} /> }] : []),
   ];
@@ -586,15 +597,26 @@ function BoardCode({ board, project, picker }: { board: BoardPart; project: Proj
                 <CodeEditor
                   ref={editor}
                   value={file.source}
-                  onChange={(source) => storeSketch(board.id, file.name, source)}
+                  onChange={(source) => {
+                    updateDebug(board.id, { breakpoints: shiftBreakpoints(debugOf(board.id).breakpoints, file.source, source) });
+                    storeSketch(board.id, file.name, source);
+                  }}
                   onRun={run}
                   marks={marks}
+                  breakpoints={debug.breakpoints}
+                  activeLine={live && debug.report?.halted ? debug.report.line : null}
+                  breakpointLabel={s('codeBreakpoint')}
+                  onToggleBreakpoint={(line) => {
+                    toggleBreakpoint(board.id, line, (id) => void service.debug(id));
+                    selectAside('debug');
+                  }}
                   completions={completions}
                   locale={locale}
                   ariaLabel={`${board.reference} — ${s('tab.mcu')}`}
                   testId="sim-code-editor"
                 />
               )}
+              {file && !firmware && problems.length === 0 && <MemoryGauge modelId={board.modelId} source={file.source} />}
               {(problems.length > 0 || fault !== null) && file && (
                 <ul className="nl-code-problems" data-testid="sim-code-problems">
                   {fault !== null && (
@@ -632,6 +654,7 @@ function BoardCode({ board, project, picker }: { board: BoardPart; project: Proj
           </div>
           <div className="nl-code-aside__body">
             {shownAside === 'serial' && <SerialPanel boardId={board.id} />}
+            {shownAside === 'debug' && <DebugPanel boardId={board.id} live={live} onShowLine={(line) => editor.current?.reveal(line)} />}
             {shownAside === 'pins' && <PinList board={board} project={project} onInclude={file && !firmware ? include : null} />}
             {shownAside === 'firmware' && (firmware && !showStart ? <p className="nl-sim-note nl-code-aside__note">{s('firmwareAbove')}</p> : <FirmwareSection board={board} message={firmwareMessage} onMessage={setFirmwareMessage} />)}
           </div>

@@ -15,7 +15,7 @@ import type { Id, SelectionItem } from '../../shared/types';
 import type { EngineJob } from '../../workers/client';
 import { useModuleHistory, useModuleProject, useModuleSelection, useStatusMessage, type FocusRequest } from '../hooks';
 import { formatDecimal } from '../format';
-import { Badge, CheckField, Field, Panel, SelectField, ToolButton, ToolSeparator, useTranslator } from '../kit';
+import { Badge, CheckField, Field, Icon, Panel, SelectField, ToolButton, ToolSeparator, useTranslator } from '../kit';
 import { LayerPanel } from '../panels/LayerPanel';
 import { PcbProperties } from '../panels/PcbProperties';
 import { SyncPanel } from '../panels/SyncPanel';
@@ -27,6 +27,10 @@ export interface PcbWorkspaceProps {
   locale?: string;
   className?: string;
   focus?: FocusRequest | null;
+  /** The board with a strip of tools and the steps from the circuit to a checked board; the rest appears when it is needed. */
+  simple?: boolean;
+  /** Shows the board in 3D: the last step of the simple layout. */
+  onShow3D?(): void;
 }
 
 const TOOLS: Array<{ tool: PcbTool; icon: string; key: string; shortcut?: string }> = [
@@ -40,6 +44,19 @@ const TOOLS: Array<{ tool: PcbTool; icon: string; key: string; shortcut?: string
   { tool: 'hole', icon: 'hole', key: 'ui.tool.hole' },
   { tool: 'text', icon: 'text', key: 'ui.tool.silkText' },
   { tool: 'measure', icon: 'measure', key: 'ui.tool.measure', shortcut: 'M' },
+];
+
+const STRIP: ReadonlyArray<ReadonlyArray<{ tool: PcbTool; icon: string; key: string; hint: string; shortcut?: string }>> = [
+  [
+    { tool: 'select', icon: 'select', key: 'ui.strip.select', hint: 'ui.hint.pcb.select', shortcut: 'S' },
+    { tool: 'route', icon: 'route', key: 'ui.strip.route', hint: 'ui.hint.route', shortcut: 'X' },
+  ],
+  [
+    { tool: 'outline_rect', icon: 'outline', key: 'ui.strip.outline', hint: 'ui.hint.pcb.outline_rect' },
+    { tool: 'hole', icon: 'hole', key: 'ui.strip.hole', hint: 'ui.hint.pcb.hole' },
+    { tool: 'text', icon: 'text', key: 'ui.strip.text', hint: 'ui.hint.pcb.text' },
+  ],
+  [{ tool: 'measure', icon: 'measure', key: 'ui.strip.measure', hint: 'ui.hint.pcb.measure', shortcut: 'M' }],
 ];
 
 const GRIDS = [0, 0.1, 0.254, 0.5, 1.27, 2.54];
@@ -81,6 +98,8 @@ export function PcbWorkspace(props: PcbWorkspaceProps): ReactNode {
   const cursorReadout = useRef<HTMLSpanElement | null>(null);
   /** Which unrouted connection the "next" button of the status bar shows next. */
   const unroutedCursor = useRef(0);
+  /** The card of the simple layout that is open while nothing is selected. */
+  const [card, setCard] = useState<'board' | 'check' | null>(null);
 
   useEffect(() => {
     alive.current = true;
@@ -321,6 +340,13 @@ export function PcbWorkspace(props: PcbWorkspaceProps): ReactNode {
     );
   };
 
+  const commitTrackWidth = (value: string): void => {
+    const width = Number(value.replace(',', '.'));
+    if (Number.isFinite(width) && width > 0 && width <= 10) {
+      setTrackWidth(width);
+    }
+  };
+
   const navigate = (violation: AnyViolation): void => {
     if (violation.location) {
       editorRef.current?.focusOn({ x: violation.location.x, y: violation.location.y });
@@ -358,6 +384,198 @@ export function PcbWorkspace(props: PcbWorkspaceProps): ReactNode {
     const net = project.nets.find((candidate) => candidate.id === line.netId)?.name ?? line.netId;
     showStatus(t('ui.pcb.unroutedShown', { net, length: formatDecimal(Math.hypot(line.x2 - line.x1, line.y2 - line.y1), locale) }));
   };
+
+  const editor = (
+    <PcbEditor
+      ref={editorRef}
+      project={project}
+      symbols={module.symbols}
+      footprints={module.footprints}
+      idGenerator={module.idGenerator}
+      selection={items}
+      tool={tool}
+      layers={layers}
+      grid={grid}
+      trackWidth={trackWidth}
+      routeMode={routeMode}
+      activeNetId={activeNetId === '' ? null : activeNetId}
+      showRatsnest={showRatsnest}
+      flipped={flipped}
+      markers={markers}
+      ariaLabel={t('ui.pcb.canvas')}
+      onCommand={dispatch}
+      onSelectionChange={setItems}
+      onToolChange={setTool}
+      onActiveLayerChange={(layer) => setLayers((current) => ({ ...current, active: layer, visible: { ...current.visible, [layer]: true } }))}
+      onUndo={() => module.undo()}
+      onRedo={() => module.redo()}
+      onStatus={translateStatus}
+      onCursor={(point) => {
+        const readout = cursorReadout.current;
+        if (readout) {
+          readout.textContent = point ? t('ui.pcb.cursor', { x: formatDecimal(point.x, locale, 3), y: formatDecimal(point.y, locale, 3) }) : '';
+        }
+      }}
+      defaultText={() => silkText}
+    />
+  );
+
+  if (props.simple) {
+    const placed = project.pcb.footprints.length > 0;
+    const routed = placed && ratsnest.length === 0 && project.pcb.tracks.length > 0;
+    const checked = drc !== null && !drcStale;
+    let pending = 0;
+    try {
+      pending = module.computeSyncPlan().changes.filter((change) => change.type !== 'add_footprint').length;
+    } catch {
+      pending = 0;
+    }
+    const steps: Array<{ id: string; label: string; hint: string; done: boolean; busy?: string; disabled?: boolean; run(): void }> = [
+      { id: 'autoplace-start', label: t('ui.step.place'), hint: t('ui.autoplace.title'), done: placed && module.footprintsOffBoard().length === 0, disabled: !placed, run: autoPlace },
+      {
+        id: routing ? 'autoroute-cancel' : 'autoroute-start',
+        label: t('ui.step.route'),
+        hint: t('ui.step.routeHint'),
+        done: routed,
+        disabled: !placed,
+        ...(routing ? { busy: `${routing.done}/${routing.total}` } : {}),
+        run: routing ? () => module.cancelAutoRoute() : startAutoroute,
+      },
+      {
+        id: 'drc-run',
+        label: t('ui.step.check'),
+        hint: t('ui.step.checkHint'),
+        done: checked && drc.errorCount === 0,
+        disabled: !placed || checking !== null,
+        run: () => {
+          setCard('check');
+          setItems([]);
+          runDrc();
+        },
+      },
+      { id: 'show-3d', label: t('ui.step.view'), hint: t('ui.step.viewHint'), done: false, disabled: !placed, run: () => props.onShow3D?.() },
+    ];
+    const shown = items.length > 0 ? 'selection' : pending > 0 && card === null ? 'sync' : card;
+    return (
+      <div className={`nl-workspace nl-workspace--pcb nl-workspace--drawing ${props.className ?? ''}`} data-testid="pcb-workspace" data-layout="simple">
+        <div className="nl-steps" role="toolbar" aria-label={t('ui.workspace.pcb')}>
+          {steps.map((step, position) => (
+            <button key={step.id} type="button" className="nl-steps__step" data-done={step.done} disabled={step.disabled} title={step.hint} data-testid={step.id} onClick={step.run}>
+              <i>{step.done ? <Icon name="check" size={13} /> : position + 1}</i>
+              {step.label}
+              {step.busy ? <small>{step.busy}</small> : null}
+            </button>
+          ))}
+          <span className="nl-toolbar__spacer" />
+          <div className="nl-segments" role="group" aria-label={t('ui.pcb.layer')}>
+            {copperLayers
+              .filter((layer) => layer === 'top_copper' || layer === 'bottom_copper')
+              .map((layer) => (
+                <button key={layer} type="button" aria-pressed={layers.active === layer} title={t('ui.pcb.layerHint')} data-testid={`pcb-layer-${layer}`} onClick={() => setLayers((current) => ({ ...current, active: layer, visible: { ...current.visible, [layer]: true } }))}>
+                  <i style={{ background: layers.colors[layer] }} aria-hidden="true" />
+                  {t(layer === 'top_copper' ? 'ui.strip.top' : 'ui.strip.bottom')}
+                </button>
+              ))}
+          </div>
+        </div>
+        <div className="nl-workspace__body">
+          <nav className="nl-strip" role="toolbar" aria-orientation="vertical" aria-label={t('ui.workspace.pcb')}>
+            {STRIP.map((group, position) => (
+              <div key={position} className="nl-strip__group">
+                {group.map((entry) => (
+                  <button key={entry.tool} type="button" aria-pressed={tool === entry.tool} title={`${t(entry.hint)}${entry.shortcut ? ` (${entry.shortcut})` : ''}`} data-testid={`pcb-tool-${entry.tool}`} onClick={() => setTool(entry.tool)}>
+                    <Icon name={entry.icon} />
+                    <span>{t(entry.key)}</span>
+                  </button>
+                ))}
+              </div>
+            ))}
+            <div className="nl-strip__group">
+              <button type="button" title={t('ui.fitboard.title')} data-testid="board-fit" onClick={fitBoard}>
+                <Icon name="board" />
+                <span>{t('ui.strip.fitBoard')}</span>
+              </button>
+            </div>
+            <span className="nl-strip__space" />
+            <ToolButton
+              icon="layers"
+              title={t('ui.strip.boardSettings')}
+              active={card === 'board'}
+              testId="pcb-board-card"
+              onClick={() => {
+                setItems([]);
+                setCard(card === 'board' ? null : 'board');
+              }}
+            />
+            <ToolButton icon="fit" title={t('ui.action.fit')} testId="pcb-fit" onClick={() => editorRef.current?.zoomToFit()} />
+          </nav>
+          <main className="nl-workspace__main">
+            <div className="nl-drawing">
+              {editor}
+              {tool === 'route' ? (
+                <div className="nl-float nl-float--options">
+                  <Field label={t('ui.term.trackWidth')} value={trackWidth} type="number" step={0.05} suffix="mm" testId="pcb-track-width" onCommit={commitTrackWidth} />
+                </div>
+              ) : null}
+              {tool === 'text' ? (
+                <div className="nl-float nl-float--options">
+                  <Field label={t('ui.props.text')} value={silkText} testId="pcb-silk-text" onCommit={(value) => setSilkText(value.trim() || 'ARC LABS')} />
+                </div>
+              ) : null}
+              {shown === null ? null : (
+                <aside className={`nl-float nl-float--card${shown === 'check' ? ' nl-float--wide' : ''}`} data-testid="pcb-card" data-card={shown}>
+                  {shown === 'selection' ? (
+                    <div className="nl-float__actions" role="toolbar" aria-label={t('ui.props.title')}>
+                      <ToolButton icon="rotate" title={t('ui.action.rotate')} shortcut="R" disabled={footprintIds.length === 0} testId="pcb-rotate" onClick={() => dispatch(rotateFootprints(project, module.pcbContext(), { ids: footprintIds, delta: 90 }).command)} />
+                      <ToolButton icon="flip" title={t('ui.action.flipSide')} shortcut="F" disabled={footprintIds.length === 0} testId="pcb-flip" onClick={() => dispatch(flipFootprints(project, module.pcbContext(), { ids: footprintIds }).command)} />
+                      <ToolButton
+                        icon="delete"
+                        title={t('ui.action.delete')}
+                        shortcut="Del"
+                        testId="pcb-delete"
+                        onClick={() => {
+                          dispatch(deletePcbItems(project, module.pcbContext(), { items }).command);
+                          setItems([]);
+                        }}
+                      />
+                    </div>
+                  ) : shown !== 'sync' ? (
+                    <div className="nl-float__actions nl-float__actions--end">
+                      <ToolButton icon="noConnect" title={t('ui.picker.close')} testId="pcb-card-close" onClick={() => setCard(null)} />
+                    </div>
+                  ) : null}
+                  {shown === 'selection' || shown === 'board' ? <PcbProperties module={module} project={project} items={items} locale={locale} onError={showStatus} /> : null}
+                  {shown === 'board' ? <LayerPanel stackup={project.pcb.stackup} layers={layers} locale={locale} onChange={setLayers} /> : null}
+                  {shown === 'board' || shown === 'sync' ? <SyncPanel module={module} project={project} locale={locale} onError={showStatus} onApplied={() => showStatus(t('ui.sync.applied'))} /> : null}
+                  {shown === 'check' ? (
+                    drc ? (
+                      <div className="nl-panel__body" data-testid="pcb-drc-panel">
+                        <Badge tone={drc.errorCount > 0 ? 'error' : drc.warningCount > 0 ? 'warn' : 'ok'}>{t('ui.check.counts', { errors: drc.errorCount, warnings: drc.warningCount })}</Badge>
+                        {drcStale ? <p className="nl-hint nl-hint--warn">{t('ui.check.stale')}</p> : null}
+                        <ViolationList violations={drc.violations} locale={locale} emptyText={t('ui.check.drcClean')} testId="pcb-drc-list" onNavigate={navigate} />
+                        <p className="nl-hint">{drc.disclaimer}</p>
+                      </div>
+                    ) : (
+                      <p className="nl-hint">{t('ui.busy')}</p>
+                    )
+                  ) : null}
+                </aside>
+              )}
+            </div>
+          </main>
+        </div>
+        <footer className="nl-statusbar nl-statusbar--drawing" data-testid="pcb-status">
+          <span className="nl-statusbar__message">{status !== '' ? status : t(hint)}</span>
+          <span className="nl-statusbar__cursor" ref={cursorReadout} data-testid="pcb-cursor" />
+          {ratsnest.length > 0 ? (
+            <button type="button" className="nl-statusbar__check" title={t('ui.pcb.nextUnroutedHint')} data-testid="unrouted-next" onClick={showNextUnrouted}>
+              <Badge tone="warn">{t('ui.pcb.unrouted', { count: ratsnest.length })}</Badge>
+            </button>
+          ) : null}
+        </footer>
+      </div>
+    );
+  }
 
   return (
     <div className={`nl-workspace nl-workspace--pcb ${props.className ?? ''}`} data-testid="pcb-workspace">
@@ -431,12 +649,7 @@ export function PcbWorkspace(props: PcbWorkspaceProps): ReactNode {
           step={0.05}
           suffix="mm"
           testId="pcb-track-width"
-          onCommit={(value) => {
-            const width = Number(value.replace(',', '.'));
-            if (Number.isFinite(width) && width > 0 && width <= 10) {
-              setTrackWidth(width);
-            }
-          }}
+          onCommit={commitTrackWidth}
         />
         <SelectField
           label={t('ui.pcb.routeMode')}
@@ -477,38 +690,7 @@ export function PcbWorkspace(props: PcbWorkspaceProps): ReactNode {
       </div>
       <div className="nl-workspace__body">
         <main className="nl-workspace__main">
-          <PcbEditor
-            ref={editorRef}
-            project={project}
-            symbols={module.symbols}
-            footprints={module.footprints}
-            idGenerator={module.idGenerator}
-            selection={items}
-            tool={tool}
-            layers={layers}
-            grid={grid}
-            trackWidth={trackWidth}
-            routeMode={routeMode}
-            activeNetId={activeNetId === '' ? null : activeNetId}
-            showRatsnest={showRatsnest}
-            flipped={flipped}
-            markers={markers}
-            ariaLabel={t('ui.pcb.canvas')}
-            onCommand={dispatch}
-            onSelectionChange={setItems}
-            onToolChange={setTool}
-            onActiveLayerChange={(layer) => setLayers((current) => ({ ...current, active: layer, visible: { ...current.visible, [layer]: true } }))}
-            onUndo={() => module.undo()}
-            onRedo={() => module.redo()}
-            onStatus={translateStatus}
-            onCursor={(point) => {
-              const readout = cursorReadout.current;
-              if (readout) {
-                readout.textContent = point ? t('ui.pcb.cursor', { x: formatDecimal(point.x, locale, 3), y: formatDecimal(point.y, locale, 3) }) : '';
-              }
-            }}
-            defaultText={() => silkText}
-          />
+          {editor}
           <footer className="nl-statusbar" data-testid="pcb-status">
             <span className="nl-statusbar__message">{status !== '' ? status : t(hint)}</span>
             <span className="nl-statusbar__cursor" ref={cursorReadout} data-testid="pcb-cursor" />

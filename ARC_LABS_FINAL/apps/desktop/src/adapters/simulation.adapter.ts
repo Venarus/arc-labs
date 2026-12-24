@@ -14,6 +14,8 @@ import type { NotredaModule } from '@notreda/core/src/integration/moduleTypes';
 import { CONTRACT_VERSION, type SimulationAnalysisType } from '@notreda/shared';
 import simulationPackage from '@notreda/simulation/package.json';
 import { SimulationService } from '../integration/simulation/service';
+import { observeStrain } from '../integration/simulation/damage';
+import { setFrameDisplay } from '../integration/simulation/recorder';
 import { visualsStore } from '../integration/simulation/visuals';
 import { browserWorkers } from '../integration/simulation/workers';
 import { reportDiagnostic } from '../renderer/app/stores';
@@ -33,10 +35,18 @@ const adapter: NotredaModule<'@notreda/simulation'> = {
   activate(context) {
     const active = new SimulationService(context, browserWorkers);
     service = active;
+    setFrameDisplay((frame) => active.display(frame));
     // The screens of the 3D view show the pictures of the run.
     active.store.subscribe(() => {
-      const { visuals } = active.store.getState();
-      if (visualsStore.getState().visuals !== visuals) visualsStore.setState({ visuals });
+      const { visuals, strain, simulatedTime: time, analysisType, status } = active.store.getState();
+      const shown = visualsStore.getState();
+      if (shown.strain !== strain && Object.keys(strain).length > 0) {
+        // Parts burn over the time of a live run; the state of an operating point is one that lasts.
+        if (analysisType === 'interactive') {
+          if (status === 'running') observeStrain(strain, time);
+        } else if (analysisType === 'dc-operating-point') observeStrain(strain, null);
+      }
+      if (shown.visuals !== visuals || shown.strain !== strain || shown.time !== time) visualsStore.setState({ visuals, strain, time });
     });
     // File > Export: the circuit as the engine solves it, as a SPICE3 netlist. The generator of
     // the engine is loaded when the format is first used.
@@ -65,7 +75,8 @@ const adapter: NotredaModule<'@notreda/simulation'> = {
   deactivate() {
     service?.dispose();
     service = null;
-    visualsStore.setState({ visuals: {} });
+    setFrameDisplay(null);
+    visualsStore.setState({ visuals: {}, strain: {}, time: null });
   },
 };
 

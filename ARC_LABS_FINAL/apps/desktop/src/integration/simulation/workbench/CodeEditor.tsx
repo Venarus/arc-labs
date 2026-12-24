@@ -26,6 +26,8 @@ export interface CodeMark {
 
 export interface CodeEditorHandle {
   goTo(line: number, column?: number): void;
+  /** Scrolls to a line without taking the caret there. */
+  reveal(line: number): void;
   focus(): void;
   /** Hands over text that is still waiting to be reported; returns the text shown. */
   flush(): string;
@@ -37,6 +39,12 @@ export interface CodeEditorProps {
   /** Ctrl+Enter: the user wants to run what is written. */
   onRun?(): void;
   marks?: readonly CodeMark[];
+  /** Lines the program shall stop at; clicking a line number sets or removes one. */
+  breakpoints?: readonly number[];
+  onToggleBreakpoint?(line: number): void;
+  /** Line the program stands at. */
+  activeLine?: number | null;
+  breakpointLabel?: string;
   completions?: readonly Completion[];
   locale: 'tr' | 'en';
   ariaLabel: string;
@@ -86,7 +94,7 @@ function insert(text: string): void {
   document.execCommand(text === '' ? 'delete' : 'insertText', false, text);
 }
 
-export function CodeEditor({ value, onChange, onRun, marks = [], completions = [], locale, ariaLabel, testId, ref }: CodeEditorProps) {
+export function CodeEditor({ value, onChange, onRun, marks = [], breakpoints = [], onToggleBreakpoint, activeLine = null, breakpointLabel, completions = [], locale, ariaLabel, testId, ref }: CodeEditorProps) {
   const [text, setText] = useState(value);
   const [caret, setCaret] = useState<Caret>({ line: 0, column: 0 });
   const [focused, setFocused] = useState(false);
@@ -142,6 +150,7 @@ export function CodeEditor({ value, onChange, onRun, marks = [], completions = [
         setCaret(caretOf(current.current, position));
         reveal(line - 1);
       },
+      reveal: (line) => reveal(line - 1),
       focus: () => area.current?.focus({ preventScroll: true }),
       flush,
     }),
@@ -346,7 +355,23 @@ export function CodeEditor({ value, onChange, onRun, marks = [], completions = [
         {lines.map((_, index) => {
           const mark = markedLines.get(index + 1);
           return (
-            <div key={index} className="nl-code__number" data-mark={mark?.tone} data-current={focused && caret.line === index ? 'true' : undefined} title={mark?.message}>
+            <div
+              key={index}
+              className="nl-code__number"
+              data-mark={mark?.tone}
+              data-current={focused && caret.line === index ? 'true' : undefined}
+              data-breakpoint={breakpoints.includes(index + 1) ? 'true' : undefined}
+              data-active={activeLine === index + 1 ? 'true' : undefined}
+              data-line={index + 1}
+              title={mark?.message ?? breakpointLabel}
+              onMouseDown={
+                onToggleBreakpoint &&
+                ((event) => {
+                  event.preventDefault();
+                  onToggleBreakpoint(index + 1);
+                })
+              }
+            >
               {index + 1}
             </div>
           );
@@ -354,6 +379,7 @@ export function CodeEditor({ value, onChange, onRun, marks = [], completions = [
       </div>
       <div className="nl-code__body">
         {focused && <i className="nl-code__current" style={{ top: TOP_PADDING + caret.line * LINE_HEIGHT }} />}
+        {activeLine !== null && activeLine > 0 && <i className="nl-code__active" style={{ top: TOP_PADDING + (activeLine - 1) * LINE_HEIGHT }} />}
         {marks.map((mark) => (
           <i key={`${mark.line}:${mark.column}:${mark.message}`} className="nl-code__mark" data-tone={mark.tone} style={{ top: TOP_PADDING + (mark.line - 1) * LINE_HEIGHT }} />
         ))}

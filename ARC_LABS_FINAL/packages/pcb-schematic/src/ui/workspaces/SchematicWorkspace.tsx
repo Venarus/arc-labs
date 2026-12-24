@@ -1,20 +1,50 @@
-import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+import { useEffect, useMemo, useRef, useState, useSyncExternalStore, type ReactNode } from 'react';
 import type { ErcResult } from '../../erc/erc';
 import type { PcbSchematicModule } from '../../integration/module';
 import type { SchematicTool } from '../../schematic/controller';
 import { addSheet, deleteItems, duplicateItems, removeSheet, transformItems, type TransformKind } from '../../schematic/operations';
+import { DEFAULT_LIVE_DISPLAY, type LiveDisplay, type ProbeKind, type SchematicLive, type SchematicProbe } from '../../schematic/live';
 import type { SchematicMarker } from '../../schematic/render';
 import { SchematicEditor, type SchematicEditorHandle } from '../../schematic/SchematicEditor';
+import type { ViewTransform } from '../../geometry/transform';
 import type { EditCommand } from '../../shared/commands';
-import type { Id, SelectionItem } from '../../shared/types';
+import { DARK_THEME, PAPER_THEME } from '../../shared/theme';
+import type { Id, PinReference, Project, SelectionItem } from '../../shared/types';
 import { useModuleHistory, useModuleProject, useModuleSelection, useStatusMessage, type FocusRequest } from '../hooks';
 import { Badge, Field, Icon, Panel, ToolButton, ToolSeparator, useTranslator } from '../kit';
 import type { SaveTarget } from '../panels/ExportPanel';
 import { NetlistPanel } from '../panels/NetlistPanel';
+import { PartPicker } from '../panels/PartPicker';
 import { SchematicProperties } from '../panels/SchematicProperties';
 import { SymbolLibraryPanel } from '../panels/SymbolLibraryPanel';
 import { ViolationList, type AnyViolation } from '../panels/ViolationList';
+import { SheetOverview, SymbolPreview } from '../previews';
 import { schematicItemsOf, selectionFromSchematic } from '../selection';
+
+/** What the workspace needs to show and to operate a running simulation of the circuit. The host owns it. */
+export interface SchematicSimulation {
+  subscribe(listener: () => void): () => void;
+  /** The same object as long as nothing changed. */
+  getState(): SchematicSimulationState;
+  run(): void;
+  pause(): void;
+  stop(): void;
+  operate(componentId: Id, down: boolean): void;
+  addProbe(kind: ProbeKind, pin: PinReference): void;
+  removeProbe(probeId: Id): void;
+}
+
+export interface SchematicSimulationState {
+  status: 'unavailable' | 'ready' | 'running' | 'paused' | 'failed';
+  /** Simulated time in seconds. */
+  time: number | null;
+  live: SchematicLive | null;
+  probes: readonly SchematicProbe[];
+  /** Why the last run failed. */
+  message: string | null;
+}
+
+export type SchematicPaper = 'light' | 'dark';
 
 export interface SchematicWorkspaceProps {
   module: PcbSchematicModule;
@@ -23,6 +53,14 @@ export interface SchematicWorkspaceProps {
   /** Bring a location into view (for example from the design check workspace). */
   focus?: FocusRequest | null;
   onSave?(target: SaveTarget): void | Promise<void>;
+  /**
+   * The drawing with a strip of tools, the overview of the sheet, the parts of the circuit and the controls
+   * of the simulation around it. Without it every panel of the editor is laid out side by side.
+   */
+  simple?: boolean;
+  simulation?: SchematicSimulation;
+  paper?: SchematicPaper;
+  onPaperChange?(paper: SchematicPaper): void;
 }
 
 const TOOLS: Array<{ tool: SchematicTool; icon: string; key: string; shortcut: string }> = [
@@ -35,6 +73,27 @@ const TOOLS: Array<{ tool: SchematicTool; icon: string; key: string; shortcut: s
   { tool: 'text', icon: 'text', key: 'ui.tool.text', shortcut: 'T' },
   { tool: 'no_connect', icon: 'noConnect', key: 'ui.tool.noConnect', shortcut: 'N' },
 ];
+
+/** The strip of the simple layout, in groups. The remaining tools keep their letters on the keyboard. */
+const STRIP: ReadonlyArray<ReadonlyArray<{ tool: SchematicTool; icon: string; key: string; shortcut?: string }>> = [
+  [
+    { tool: 'select', icon: 'select', key: 'ui.strip.select', shortcut: 'V' },
+    { tool: 'wire', icon: 'wire', key: 'ui.strip.wire', shortcut: 'W' },
+    { tool: 'label', icon: 'label', key: 'ui.strip.label', shortcut: 'L' },
+  ],
+  [
+    { tool: 'power_ground', icon: 'ground', key: 'ui.strip.ground', shortcut: 'G' },
+    { tool: 'power_supply', icon: 'supply', key: 'ui.strip.supply', shortcut: 'P' },
+  ],
+  [
+    { tool: 'probe_voltage', icon: 'probeVoltage', key: 'ui.strip.probeVoltage' },
+    { tool: 'probe_current', icon: 'probeCurrent', key: 'ui.strip.probeCurrent' },
+  ],
+  [{ tool: 'text', icon: 'text', key: 'ui.strip.text', shortcut: 'T' }],
+];
+
+const NO_SIMULATION: SchematicSimulationState = { status: 'unavailable', time: null, live: null, probes: [], message: null };
+const noSubscription = (): (() => void) => () => undefined;
 
 /** Complete schematic workspace ("Şematik Tasarım"): library, editor, properties, live ERC and netlist. */
 export function SchematicWorkspace(props: SchematicWorkspaceProps): ReactNode {
@@ -62,6 +121,15 @@ export function SchematicWorkspace(props: SchematicWorkspaceProps): ReactNode {
   const [noteText, setNoteText] = useState('Not');
   const [status, showStatus] = useStatusMessage();
   const [erc, setErc] = useState<ErcResult | null>(null);
+  const { simulation } = props;
+  const running = useSyncExternalStore(simulation?.subscribe ?? noSubscription, () => simulation?.getState() ?? NO_SIMULATION);
+  const [display, setDisplay] = useState<LiveDisplay>(DEFAULT_LIVE_DISPLAY);
+  const paper = props.paper ?? 'dark';
+  const theme = paper === 'light' ? PAPER_THEME : DARK_THEME;
+  const [picking, setPicking] = useState(false);
+  const [checkOpen, setCheckOpen] = useState(false);
+  const [view, setView] = useState<ViewTransform | null>(null);
+  const stage = useRef<HTMLDivElement | null>(null);
 
   const sheet = project.schematic.sheets.find((entry) => entry.id === sheetId) ?? project.schematic.sheets[0];
   const activeSheetId = sheet?.id ?? '';
@@ -153,6 +221,209 @@ export function SchematicWorkspace(props: SchematicWorkspaceProps): ReactNode {
   };
   const hasSelection = items.length > 0;
   const toolHint = tool === 'place' ? 'ui.hint.place' : `ui.hint.${tool}`;
+  const pick = (definitionId: string): void => {
+    setPicking(false);
+    setPlacing(definitionId);
+    setTool('place');
+    // The picker is still in the document while this runs; the drawing gets the keys once it is gone.
+    setTimeout(() => editorRef.current?.getStage()?.focus(), 0);
+  };
+  const duplicate = (): void => {
+    const result = duplicateItems(project, module.schematicContext(), { sheetId: activeSheetId, items });
+    dispatch(result.command);
+    if (result.created.length > 0) {
+      setItems(result.created);
+    }
+  };
+  const remove = (): void => {
+    dispatch(deleteItems(project, module.schematicContext(), { sheetId: activeSheetId, items }).command);
+    setItems([]);
+  };
+  const simple = props.simple === true;
+  const editor = (
+    <SchematicEditor
+      ref={editorRef}
+      project={project}
+      sheetId={activeSheetId}
+      library={module.symbols}
+      idGenerator={module.idGenerator}
+      selection={items}
+      tool={tool}
+      placingDefinitionId={placing}
+      markers={markers}
+      theme={theme}
+      ariaLabel={t('ui.schematic.canvas')}
+      onCommand={dispatch}
+      onSelectionChange={setItems}
+      onToolChange={chooseTool}
+      onUndo={() => module.undo()}
+      onRedo={() => module.redo()}
+      onStatus={showStatus}
+      defaultText={(kind) => (kind === 'label' ? labelName : kind === 'power' ? supplyName : noteText)}
+      live={running.live}
+      liveDisplay={display}
+      probes={running.probes}
+      locale={locale}
+      onOperate={(componentId, down) => simulation?.operate(componentId, down)}
+      onProbeAdd={(kind, pin) => simulation?.addProbe(kind, pin)}
+      onProbeRemove={(probeId) => simulation?.removeProbe(probeId)}
+      {...(simple ? { onViewChange: (next: ViewTransform) => setView({ ...next }) } : {})}
+    />
+  );
+  const options = (
+    <>
+      {tool === 'label' ? <Field label={t('ui.props.netName')} value={labelName} testId="option-label" onCommit={(value) => value.trim() !== '' && setLabelName(value.trim())} /> : null}
+      {tool === 'power_supply' ? <Field label={t('ui.props.netName')} value={supplyName} testId="option-supply" onCommit={(value) => setSupplyName(value.trim() || '+5V')} /> : null}
+      {tool === 'text' ? <Field label={t('ui.props.text')} value={noteText} testId="option-text" onCommit={(value) => setNoteText(value || 'Not')} /> : null}
+    </>
+  );
+  const transport = simulation ? <SimulationControls simulation={simulation} state={running} locale={locale} /> : null;
+  const paperSwitch = props.onPaperChange ? (
+    <ToolButton icon={paper === 'light' ? 'moon' : 'sun'} title={t(paper === 'light' ? 'ui.paper.dark' : 'ui.paper.light')} testId="paper-switch" onClick={() => props.onPaperChange?.(paper === 'light' ? 'dark' : 'light')} />
+  ) : null;
+  const ercBadge = erc ? <Badge tone={erc.errorCount > 0 ? 'error' : erc.warningCount > 0 ? 'warn' : 'ok'}>{t('ui.check.counts', { errors: erc.errorCount, warnings: erc.warningCount })}</Badge> : null;
+  const violations = <ViolationList violations={erc?.violations ?? []} locale={locale} emptyText={t('ui.check.ercClean')} testId="erc-list" onNavigate={navigate} />;
+  const picker = picking ? <PartPicker library={module.symbols} footprints={module.footprints} locale={locale} theme={theme} onPick={pick} onClose={() => setPicking(false)} /> : null;
+
+  if (simple) {
+    // A breadboard has no symbol: it carries the circuit on the bench and is no part of the drawing.
+    const parts = partsOf(project).filter((part) => module.symbols.symbolForDefinition(part.definitionId));
+    const placed = tool === 'place' ? placing : null;
+    const box = stage.current?.getBoundingClientRect();
+    return (
+      <div
+        className={`nl-workspace nl-workspace--schematic nl-workspace--drawing ${props.className ?? ''}`}
+        data-testid="schematic-workspace"
+        data-layout="simple"
+        onKeyDownCapture={(event) => {
+          // "P" opens the parts, as the button with that letter says; the supply port keeps its tool in the strip.
+          if (event.key.toLowerCase() === 'p' && !event.ctrlKey && !event.altKey && !picking && !(event.target instanceof HTMLInputElement)) {
+            event.preventDefault();
+            event.stopPropagation();
+            setPicking(true);
+          }
+        }}
+      >
+        <div className="nl-workspace__body">
+          <nav className="nl-strip" role="toolbar" aria-orientation="vertical" aria-label={t('ui.workspace.schematic')}>
+            {STRIP.map((group, position) => (
+              <div key={position} className="nl-strip__group">
+                {group.map((entry) => (
+                  <button key={entry.tool} type="button" aria-pressed={tool === entry.tool} title={`${t(`ui.hint.${entry.tool}`)}${entry.shortcut && entry.shortcut !== 'P' ? ` (${entry.shortcut})` : ''}`} data-testid={`tool-${entry.tool}`} onClick={() => chooseTool(entry.tool)}>
+                    <Icon name={entry.icon} />
+                    <span>{t(entry.key)}</span>
+                  </button>
+                ))}
+              </div>
+            ))}
+            <span className="nl-strip__space" />
+            {paperSwitch}
+            <ToolButton icon="fit" title={t('ui.action.fit')} shortcut="F" testId="action-fit" onClick={() => editorRef.current?.zoomToFit()} />
+          </nav>
+          <aside className="nl-selector" aria-label={t('ui.parts.title')}>
+            {placed ? (
+              <SymbolPreview library={module.symbols} definitionId={placed} theme={theme} className="nl-overview" label={t('ui.picker.symbol')} />
+            ) : (
+              <SheetOverview
+                project={project}
+                sheetId={activeSheetId}
+                library={module.symbols}
+                theme={theme}
+                view={view}
+                viewport={{ width: box?.width ?? 0, height: box?.height ?? 0 }}
+                label={t('ui.overview')}
+                onFocus={(point) => editorRef.current?.focusOn(point, view?.scale ?? 4)}
+              />
+            )}
+            <header>
+              <button type="button" className="nl-selector__pick" title={`${t('ui.picker.title')} (P)`} data-testid="parts-pick" onClick={() => setPicking(true)}>
+                <kbd>P</kbd>
+                {t('ui.picker.title')}
+              </button>
+            </header>
+            <h3>{t('ui.parts.title')}</h3>
+            <ul data-testid="parts-list">
+              {parts.map((part) => (
+                <li key={part.definitionId}>
+                  <button type="button" aria-pressed={placed === part.definitionId} title={t('ui.parts.again')} data-testid={`part-${part.definitionId}`} onClick={() => pick(part.definitionId)}>
+                    <span>{module.symbols.symbolForDefinition(part.definitionId)?.name[locale === 'en' ? 'en' : 'tr'] ?? part.definitionId}</span>
+                    <small>{part.count}</small>
+                  </button>
+                </li>
+              ))}
+              {parts.length === 0 ? <li className="nl-list__empty">{t('ui.parts.empty')}</li> : null}
+            </ul>
+            {running.probes.length > 0 ? (
+              <>
+                <h3>{t('ui.probes.title')}</h3>
+                <ul data-testid="probe-list">
+                  {running.probes.map((probe) => (
+                    <li key={probe.id} className="nl-selector__probe" data-kind={probe.kind}>
+                      <span>
+                        <Icon name={probe.kind === 'voltage' ? 'probeVoltage' : 'probeCurrent'} size={14} /> {project.components.find((component) => component.id === probe.pin.componentId)?.reference ?? '?'}.{probe.pin.pinId}
+                      </span>
+                      <ToolButton icon="noConnect" title={t('ui.probes.remove')} onClick={() => simulation?.removeProbe(probe.id)} />
+                    </li>
+                  ))}
+                </ul>
+              </>
+            ) : null}
+          </aside>
+          <main className="nl-workspace__main">
+            {project.schematic.sheets.length > 1 ? (
+              <div className="nl-sheettabs" role="tablist" aria-label={t('ui.sheets.title')}>
+                {project.schematic.sheets.map((entry) => (
+                  <button key={entry.id} type="button" role="tab" aria-selected={entry.id === activeSheetId} onClick={() => setSheetId(entry.id)}>
+                    {entry.name}
+                  </button>
+                ))}
+              </div>
+            ) : null}
+            <div className="nl-drawing" ref={stage}>
+              {editor}
+              {['label', 'power_supply', 'text'].includes(tool) ? <div className="nl-float nl-float--options">{options}</div> : null}
+              {hasSelection && !running.live?.running ? (
+                <aside className="nl-float nl-float--card" data-testid="selection-card">
+                  <div className="nl-float__actions" role="toolbar" aria-label={t('ui.props.title')}>
+                    <ToolButton icon="rotate" title={t('ui.action.rotate')} shortcut="R" testId="action-rotate" onClick={() => transform('rotate_ccw')} />
+                    <ToolButton icon="mirror" title={t('ui.action.mirror')} shortcut="X" testId="action-mirror" onClick={() => transform('mirror_x')} />
+                    <ToolButton icon="duplicate" title={t('ui.action.duplicate')} shortcut="Ctrl+D" testId="action-duplicate" onClick={duplicate} />
+                    <ToolButton icon="delete" title={t('ui.action.delete')} shortcut="Del" testId="action-delete" onClick={remove} />
+                  </div>
+                  <SchematicProperties module={module} project={project} sheetId={activeSheetId} items={items} locale={locale} />
+                </aside>
+              ) : null}
+              {checkOpen ? (
+                <aside className="nl-float nl-float--check" data-testid="erc-panel">
+                  {violations}
+                  <p className="nl-hint">{erc?.disclaimer ?? ''}</p>
+                </aside>
+              ) : null}
+            </div>
+          </main>
+        </div>
+        <footer className="nl-statusbar nl-statusbar--drawing" data-testid="schematic-status">
+          {transport}
+          <span className="nl-statusbar__message">{status !== '' ? status : (running.message ?? t(running.live?.running && tool === 'select' ? 'ui.sim.operateHint' : toolHint))}</span>
+          {running.live ? (
+            <span className="nl-livetoggles">
+              {(['levels', 'voltageColors', 'currentFlow'] as const).map((key) => (
+                <button key={key} type="button" aria-pressed={display[key]} title={t(`ui.live.${key}Hint`)} data-testid={`live-${key}`} onClick={() => setDisplay({ ...display, [key]: !display[key] })}>
+                  {t(`ui.live.${key}`)}
+                </button>
+              ))}
+            </span>
+          ) : null}
+          {ercBadge ? (
+            <button type="button" className="nl-statusbar__check" aria-expanded={checkOpen} title={t('ui.term.erc')} data-testid="erc-summary" onClick={() => setCheckOpen(!checkOpen)}>
+              {ercBadge}
+            </button>
+          ) : null}
+        </footer>
+        {picker}
+      </div>
+    );
+  }
 
   return (
     <div className={`nl-workspace nl-workspace--schematic ${props.className ?? ''}`} data-testid="schematic-workspace">
@@ -169,13 +440,7 @@ export function SchematicWorkspace(props: SchematicWorkspaceProps): ReactNode {
           shortcut="Ctrl+D"
           disabled={!hasSelection}
           testId="action-duplicate"
-          onClick={() => {
-            const result = duplicateItems(project, module.schematicContext(), { sheetId: activeSheetId, items });
-            dispatch(result.command);
-            if (result.created.length > 0) {
-              setItems(result.created);
-            }
-          }}
+          onClick={duplicate}
         />
         <ToolButton
           icon="delete"
@@ -183,10 +448,7 @@ export function SchematicWorkspace(props: SchematicWorkspaceProps): ReactNode {
           shortcut="Del"
           disabled={!hasSelection}
           testId="action-delete"
-          onClick={() => {
-            dispatch(deleteItems(project, module.schematicContext(), { sheetId: activeSheetId, items }).command);
-            setItems([]);
-          }}
+          onClick={remove}
         />
         <ToolSeparator />
         <ToolButton icon="undo" title={t('ui.action.undo')} shortcut="Ctrl+Z" disabled={!history.canUndo} testId="action-undo" onClick={() => module.undo()} />
@@ -194,9 +456,8 @@ export function SchematicWorkspace(props: SchematicWorkspaceProps): ReactNode {
         <ToolSeparator />
         <ToolButton icon="fit" title={t('ui.action.fit')} shortcut="F" testId="action-fit" onClick={() => editorRef.current?.zoomToFit()} />
         <span className="nl-toolbar__spacer" />
-        {tool === 'label' ? <Field label={t('ui.props.netName')} value={labelName} testId="option-label" onCommit={(value) => value.trim() !== '' && setLabelName(value.trim())} /> : null}
-        {tool === 'power_supply' ? <Field label={t('ui.props.netName')} value={supplyName} testId="option-supply" onCommit={(value) => setSupplyName(value.trim() || '+5V')} /> : null}
-        {tool === 'text' ? <Field label={t('ui.props.text')} value={noteText} testId="option-text" onCommit={(value) => setNoteText(value || 'Not')} /> : null}
+        {options}
+        {paperSwitch}
       </div>
       <div className="nl-workspace__body">
         <aside className="nl-sidebar nl-sidebar--left" aria-label={t('ui.library.title')}>
@@ -244,46 +505,61 @@ export function SchematicWorkspace(props: SchematicWorkspaceProps): ReactNode {
           </Panel>
         </aside>
         <main className="nl-workspace__main">
-          <SchematicEditor
-            ref={editorRef}
-            project={project}
-            sheetId={activeSheetId}
-            library={module.symbols}
-            idGenerator={module.idGenerator}
-            selection={items}
-            tool={tool}
-            placingDefinitionId={placing}
-            markers={markers}
-            ariaLabel={t('ui.schematic.canvas')}
-            onCommand={dispatch}
-            onSelectionChange={setItems}
-            onToolChange={chooseTool}
-            onUndo={() => module.undo()}
-            onRedo={() => module.redo()}
-            onStatus={showStatus}
-            defaultText={(kind) => (kind === 'label' ? labelName : kind === 'power' ? supplyName : noteText)}
-          />
+          {editor}
           <footer className="nl-statusbar" data-testid="schematic-status">
+            {transport}
             <span className="nl-statusbar__message">{status !== '' ? status : t(toolHint)}</span>
             <span>{t('ui.status.nets', { count: project.nets.length })}</span>
             <span>{t('ui.status.components', { count: project.components.length })}</span>
-            {erc ? (
-              <span data-testid="erc-summary">
-                <Badge tone={erc.errorCount > 0 ? 'error' : erc.warningCount > 0 ? 'warn' : 'ok'}>{t('ui.check.counts', { errors: erc.errorCount, warnings: erc.warningCount })}</Badge>
-              </span>
-            ) : null}
+            {ercBadge ? <span data-testid="erc-summary">{ercBadge}</span> : null}
           </footer>
         </main>
         <aside className="nl-sidebar nl-sidebar--right" aria-label={t('ui.props.title')}>
           <SchematicProperties module={module} project={project} sheetId={activeSheetId} items={items} locale={locale} />
           <Panel title={t('ui.term.erc')} defaultOpen testId="erc-panel">
-            <ViolationList violations={erc?.violations ?? []} locale={locale} emptyText={t('ui.check.ercClean')} testId="erc-list" onNavigate={navigate} />
+            {violations}
             <p className="nl-hint">{erc?.disclaimer ?? ''}</p>
           </Panel>
           <NetlistPanelLazy module={module} locale={locale} onSave={props.onSave} />
         </aside>
       </div>
     </div>
+  );
+}
+
+/** Which parts the circuit is made of and how many of each, in the order they were first used. */
+function partsOf(project: Project): Array<{ definitionId: string; count: number }> {
+  const counts = new Map<string, number>();
+  for (const component of project.components) {
+    counts.set(component.definitionId, (counts.get(component.definitionId) ?? 0) + 1);
+  }
+  return [...counts].map(([definitionId, count]) => ({ definitionId, count }));
+}
+
+/** Run, pause and stop at the foot of the drawing, with the state and the simulated time. */
+function SimulationControls(props: { simulation: SchematicSimulation; state: SchematicSimulationState; locale: string }): ReactNode {
+  const { simulation, state } = props;
+  const t = useTranslator(props.locale);
+  const { status } = state;
+  const busy = status === 'running' || status === 'paused';
+  const time = state.time === null ? '' : `${new Intl.NumberFormat(props.locale === 'en' ? 'en-US' : 'tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(state.time)} s`;
+  return (
+    <span className="nl-transport" data-testid="schematic-transport" data-status={status}>
+      <button type="button" className="nl-transport__run" disabled={status === 'unavailable' || status === 'running'} title={t('ui.sim.run')} aria-label={t('ui.sim.run')} data-testid="schematic-run" onClick={() => simulation.run()}>
+        <Icon name="play" />
+      </button>
+      <button type="button" disabled={status !== 'running'} title={t('ui.sim.pause')} aria-label={t('ui.sim.pause')} data-testid="schematic-pause" onClick={() => simulation.pause()}>
+        <Icon name="pause" />
+      </button>
+      <button type="button" disabled={!busy} title={t('ui.sim.stop')} aria-label={t('ui.sim.stop')} data-testid="schematic-stop" onClick={() => simulation.stop()}>
+        <Icon name="stop" />
+      </button>
+      {busy ? (
+        <span className="nl-transport__time">
+          {t(status === 'running' ? 'ui.sim.running' : 'ui.sim.paused')} {time}
+        </span>
+      ) : null}
+    </span>
   );
 }
 

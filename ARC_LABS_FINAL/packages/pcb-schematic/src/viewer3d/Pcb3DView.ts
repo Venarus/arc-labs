@@ -38,6 +38,16 @@ export function isWebglAvailable(): boolean {
   }
 }
 
+/** Layers of the exploded view, in steps from the board. */
+const EXPLODE_LIFT: Readonly<Record<string, number>> = {
+  'copper-top': 1,
+  'pads-top': 1,
+  'silk-top': 2,
+  'copper-bottom': -1,
+  'pads-bottom': -1,
+  'silk-bottom': -2,
+};
+
 export class Pcb3DView {
   readonly renderer: THREE.WebGLRenderer;
   readonly scene = new THREE.Scene();
@@ -50,6 +60,7 @@ export class Pcb3DView {
   private readonly options: Pcb3DViewOptions;
   private environment: THREE.Texture | null = null;
   private frame = 0;
+  private explode = 0;
   private disposed = false;
   private readonly modelCache = new Map<string, Promise<THREE.Object3D>>();
   private readonly loaded: THREE.Object3D[] = [];
@@ -125,6 +136,7 @@ export class Pcb3DView {
     this.loaded.length = 0;
     this.content = content;
     this.scene.add(content.group);
+    this.applyExplode();
     if (first || !keepCamera) {
       this.setView('isometric');
     }
@@ -171,6 +183,62 @@ export class Pcb3DView {
     return replaced;
   }
 
+  /** How far the layers of the board are apart: 0 = assembled, 1 = fully exploded. */
+  setExplode(amount: number): void {
+    const before = this.explode;
+    this.explode = Math.min(1, Math.max(0, amount));
+    this.applyExplode();
+    this.followExplode(before);
+    this.requestRender();
+  }
+
+  /** The camera backs off and looks higher as the layers part, by as much as it comes back when they close. */
+  private followExplode(before: number): void {
+    const step = this.explodeStep();
+    const rise = (this.explode - before) * step * 2.2;
+    const factor = this.viewFactor(this.explode) / this.viewFactor(before);
+    const { target } = this.controls;
+    for (const camera of [this.perspective, this.orthographic]) camera.position.sub(target).multiplyScalar(factor).add(target).setY(camera.position.y + rise);
+    target.y += rise;
+    this.orthographicSpan *= factor;
+    this.resize();
+    this.controls.update();
+  }
+
+  /** How much further away the parted board is looked at. */
+  private viewFactor(explode: number): number {
+    const bounds = this.content?.bounds;
+    if (!bounds) return 1;
+    const size = bounds.getSize(new THREE.Vector3());
+    return 1 + (explode * this.explodeStep() * 5) / Math.max(size.x, size.z, 20);
+  }
+
+  /** Way of a layer with lift 1 when the board is fully parted (mm). */
+  private explodeStep(): number {
+    const size = this.content?.bounds.getSize(new THREE.Vector3());
+    return size ? Math.min(22, Math.max(6, Math.max(size.x, size.z) * 0.14)) : 0;
+  }
+
+  /**
+   * Moves every layer along the normal of the board: the parts up, the silkscreen, the pads and the copper
+   * of the top above the board, those of the bottom below it. The plated barrels belong to the board.
+   */
+  private applyExplode(): void {
+    const content = this.content;
+    if (!content) {
+      return;
+    }
+    const step = this.explodeStep() * this.explode;
+    for (const object of content.group.children) {
+      const lift = EXPLODE_LIFT[object.name] ?? (object.name.startsWith('footprint:') ? 4 : 0);
+      const home = (object.userData.homeY as number | undefined) ?? object.position.y;
+      object.userData.homeY = home;
+      // A part on the bottom side leaves downwards.
+      const direction = object.name.startsWith('footprint:') && home <= content.bounds.min.y + 0.01 ? -1 : 1;
+      object.position.y = home + lift * step * direction;
+    }
+  }
+
   setProjection(projection: Projection): void {
     const next = projection === 'perspective' ? this.perspective : this.orthographic;
     if (next === this.camera) {
@@ -198,7 +266,9 @@ export class Pcb3DView {
     const centre = bounds.getCenter(new THREE.Vector3());
     const size = bounds.getSize(new THREE.Vector3());
     const radius = Math.max(size.x, size.z, 20) * 0.5;
-    const distance = (radius / Math.tan((this.perspective.fov * Math.PI) / 360)) * 1.35;
+    centre.y += this.explode * this.explodeStep() * 2.2;
+    const factor = this.viewFactor(this.explode);
+    const distance = (radius / Math.tan((this.perspective.fov * Math.PI) / 360)) * 1.35 * factor;
     const direction = new THREE.Vector3();
     switch (preset) {
       case 'top':
@@ -220,7 +290,7 @@ export class Pcb3DView {
       // Looking straight down: keep pcb -Y (world -Z) at the top of the screen, like the 2D editor.
       camera.up.set(0, preset === 'top' || preset === 'bottom' ? 0 : 1, preset === 'top' ? -1 : preset === 'bottom' ? 1 : 0);
     }
-    this.orthographicSpan = radius * 2.6;
+    this.orthographicSpan = radius * 2.6 * factor;
     this.controls.target.copy(centre);
     this.resize();
     this.controls.update();

@@ -19,7 +19,7 @@ import { createStore } from '@notreda/core/src/core/store/createStore';
 import type { SimulationObserver, SimulationSession, SimulationSessionState } from '@notreda/core/src/integration/moduleApis';
 import type { ModuleContext } from '@notreda/core/src/integration/moduleTypes';
 import type { PinReference, Project, SimulationAnalysis, SimulationAnalysisType, SimulationRequest, SimulationResult } from '@notreda/shared';
-import type { ComponentVisualState, MultimeterConfig, RemoteSimulationHandle, SimulationProgress, SimulationResult as EngineResult, SimulationWorkerClient } from '@notreda/simulation';
+import type { ComponentResult, ComponentVisualState, DebugAction, MultimeterConfig, RemoteSimulationHandle, SimulationProgress, SimulationResult as EngineResult, SimulationWorkerClient } from '@notreda/simulation';
 import { isBlocked, type TranslatedCircuit } from './circuitTranslator';
 import type { MeasuredReading, MeasureRequest, MeasureResponse } from './instrument.worker';
 import { createDiagnosticTranslator, failedResult, toContractResult, toLiveResult } from './resultTranslator';
@@ -27,6 +27,11 @@ import { liveUpdateFor, planRun, type RunPlan } from './runPlan';
 import { absorbSerial, clearSerialLog, EMPTY_SERIAL_LOG, markRestart, readSerialPort, recordSent, type SerialLog } from './serialLog';
 import { readSimulationSettings, type MultimeterModeSetting, type SimulationSettings } from './settings';
 import { circuitSignature, parameterSignature, topologySignature } from './signature';
+import { currentFaults, damageStore, repair } from './damage';
+import { absorbDebugStates, clearDebugReports, debugOf, debugRequest, debugStore, updateDebug } from './debugging';
+import { clearFrames, recordFrame, recorderStore, type Frame } from './recorder';
+import { applyFaults } from './faults';
+import { strainOf, type Strain } from './strain';
 
 export type RunStatus = 'idle' | 'starting' | 'running' | 'paused' | 'completed' | 'failed' | 'stopped';
 
@@ -56,6 +61,8 @@ export interface RunSnapshot {
    * keeps its identity as long as nothing visible changed.
    */
   visuals: Readonly<Record<string, ComponentVisualState>>;
+  /** How hard every part works at this moment (heat, share of its limits), by component ID. */
+  strain: Readonly<Record<string, Strain>>;
   /** Arduino source the engine was given at the last (re)start, by component ID. */
   sketches: Readonly<Record<string, string>>;
 }
@@ -87,7 +94,7 @@ export interface SimulationServiceOptions {
 const DEFAULT_LOAD_TIMEOUT_MS = 20_000;
 const DEFAULT_STOP_TIMEOUT_MS = 4_000;
 
-const IDLE: RunSnapshot = { status: 'idle', analysisType: null, fraction: null, simulatedTime: null, plan: null, native: null, result: null, live: false, outdated: false, serial: {}, visuals: {}, sketches: {} };
+const IDLE: RunSnapshot = { status: 'idle', analysisType: null, fraction: null, simulatedTime: null, plan: null, native: null, result: null, live: false, outdated: false, serial: {}, visuals: {}, strain: {}, sketches: {} };
 
 interface ActiveRun {
   observer: SimulationObserver;
@@ -135,6 +142,17 @@ function looksTheSame(a: ComponentVisualState, b: ComponentVisualState): boolean
   return lampsOf(a) === lampsOf(b);
 }
 
+/** How hard every part of the circuit works, from what the engine computed for it. */
+export function strainsOf(components: Readonly<Record<string, ComponentResult>> | undefined, plan: RunPlan): Readonly<Record<string, Strain>> {
+  const strains: Record<string, Strain> = {};
+  for (const [componentId, result] of Object.entries(components ?? {})) {
+    const component = plan.circuit.components.get(componentId);
+    const strain = component && result.modelId !== null ? strainOf(component, result) : null;
+    if (strain) strains[componentId] = strain;
+  }
+  return strains;
+}
+
 export class SimulationService {
   readonly store = createStore<RunSnapshot>(IDLE);
   private client: SimulationWorkerClient | null = null;
@@ -144,6 +162,7 @@ export class SimulationService {
   private active: ActiveRun | null = null;
   private resultSignature = '';
   private readonly unsubscribeProject: () => void;
+  private readonly unsubscribeFaults: () => void;
   private disposed = false;
 
   private readonly loadTimeoutMs: number;
@@ -157,6 +176,14 @@ export class SimulationService {
     this.loadTimeoutMs = options.loadTimeoutMs ?? DEFAULT_LOAD_TIMEOUT_MS;
     this.stopTimeoutMs = options.stopTimeoutMs ?? DEFAULT_STOP_TIMEOUT_MS;
     this.unsubscribeProject = context.project.subscribe((document) => this.onProjectChanged(document));
+    // A part burnt, or a hidden fault was put in: the running circuit goes on without it.
+    let faults = currentFaults();
+    this.unsubscribeFaults = damageStore.subscribe(() => {
+      const next = currentFaults();
+      if (next === faults) return;
+      faults = next;
+      this.reload();
+    });
   }
 
   /** URL of a file in the application's asset folder (example firmware). */
@@ -219,6 +246,10 @@ export class SimulationService {
 
   start(request: SimulationRequest, observer: SimulationObserver): SimulationSession {
     this.abandonActive();
+    // A new run is made with new parts.
+    repair();
+    clearDebugReports();
+    clearFrames();
     const run: ActiveRun = {
       observer,
       analysis: request.analysis,
@@ -259,11 +290,14 @@ export class SimulationService {
       const settings = readSimulationSettings(document);
       // The analysis chosen in the project decides: the host asks for an operating point when the
       // user chose a DC sweep (see planRun).
-      const plan = planRun(hostRequest, settings, document?.settings.simulation.analysis);
+      const sound = hostRequest.circuit;
+      const circuit = document ? applyFaults(sound, currentFaults(), document, (definitionId) => this.context.definitions.resolve(definitionId)) : sound;
+      const plan = planRun(circuit === sound ? hostRequest : { ...hostRequest, circuit }, settings, document?.settings.simulation.analysis);
       run.plan = plan;
-      run.topology = topologySignature(plan.request.circuit);
-      run.parameters = parameterSignature(plan.request.circuit);
-      run.signature = circuitSignature(plan.request.circuit);
+      // Changes of the project are told from the circuit as it is drawn, not from the one with its faults.
+      run.topology = topologySignature(sound);
+      run.parameters = parameterSignature(sound);
+      run.signature = circuitSignature(sound);
       run.settingsKey = runSettingsKey(settings);
       this.store.setState({ plan, analysisType: plan.request.analysis.type, sketches: plan.sketches });
 
@@ -294,6 +328,12 @@ export class SimulationService {
       run.state = 'running';
       this.store.setState({ status: 'running' });
       run.observer.onStateChange?.('running');
+      if (run.interactive) {
+        for (const componentId of plan.circuit.components.keys()) {
+          const board = debugOf(componentId);
+          if (board.watching) handle.setComponentState(componentId, { debug: debugRequest(board) });
+        }
+      }
       handle.onProgress((progress) => {
         if (run.handle !== handle || this.active !== run) return;
         try {
@@ -333,6 +373,11 @@ export class SimulationService {
     }
     const simulatedTime = Number.isFinite(progress.simulationTime) ? progress.simulationTime : 0;
     run.observer.onProgress?.(run.interactive ? { simulatedTime } : { fraction: Math.min(1, Math.max(0, progress.fraction)), simulatedTime });
+    // The user looks at an earlier moment of the paused run: it stays on display until the run goes on.
+    if (state === 'paused' && recorderStore.getState().cursor !== null) {
+      this.store.setState({ status: state });
+      return;
+    }
     const patch: Partial<RunSnapshot> = { status: state, fraction: run.interactive ? null : progress.fraction, simulatedTime };
     if (run.interactive) {
       // The state of the circuit at this moment, for the 3D view and the readings.
@@ -348,7 +393,10 @@ export class SimulationService {
     const serial = this.absorbSerialStates(progress.components, plan, simulatedTime);
     if (serial) patch.serial = serial;
     patch.visuals = this.visualsOf(progress.components, plan);
+    patch.strain = strainsOf(progress.components, plan);
+    if (run.interactive) absorbDebugStates(progress.components, simulatedTime);
     this.store.setState(patch);
+    if (patch.result) recordFrame({ time: simulatedTime, result: patch.result, visuals: patch.visuals, strain: patch.strain, debug: debugStore.getState().boards });
   }
 
   /** What the parts of the circuit look like; unchanged parts keep the object they had. */
@@ -429,6 +477,7 @@ export class SimulationService {
       simulatedTime: native && Number.isFinite(native.simulationTime) ? native.simulationTime : this.store.getState().simulatedTime,
       ...(serial ? { serial } : {}),
       visuals: native && run.plan ? this.visualsOf(native.components, run.plan) : {},
+      strain: native && run.plan ? strainsOf(native.components, run.plan) : {},
     });
     run.observer.onResult(result);
     run.observer.onStateChange?.(state);
@@ -440,7 +489,7 @@ export class SimulationService {
     run.handle = null;
     run.state = 'failed';
     this.context.logger.error('Simulation failed', describe(error));
-    this.store.setState({ status: 'failed', live: false, visuals: {} });
+    this.store.setState({ status: 'failed', live: false, visuals: {}, strain: {} });
     // The worker may be unusable after an error of its own; the next run gets a new one.
     this.dropClient();
     run.observer.onError({ code: error instanceof Error ? error.name : 'SIMULATION_ERROR', message: describe(error) });
@@ -582,6 +631,25 @@ export class SimulationService {
     return true;
   }
 
+  /**
+   * Hands breakpoints and commands to the debugger of a board. Returns false when no live run has the board;
+   * the breakpoints are then handed over when the next one starts.
+   */
+  debug(componentId: string, action?: DebugAction): boolean {
+    const board = action ? updateDebug(componentId, { serial: debugOf(componentId).serial + 1 }) : debugOf(componentId);
+    const run = this.active;
+    if (!run?.interactive || !run.handle || !run.plan?.circuit.components.has(componentId)) return false;
+    run.handle.setComponentState(componentId, { debug: debugRequest(board, action) });
+    return true;
+  }
+
+  /** Shows a recorded moment in place of the newest one. */
+  display(frame: Frame): void {
+    this.store.setState({ result: frame.result, visuals: frame.visuals, strain: frame.strain, simulatedTime: frame.time });
+    const { boards } = debugStore.getState();
+    debugStore.setState({ boards: Object.fromEntries(Object.entries(boards).map(([id, board]) => [id, { ...board, report: frame.debug[id]?.report ?? null }])) });
+  }
+
   /** Empties the serial log of a board (what it sent before does not come back). */
   clearSerial(componentId: string): void {
     const snapshot = this.store.getState();
@@ -684,6 +752,7 @@ export class SimulationService {
   dispose(): void {
     this.disposed = true;
     this.unsubscribeProject();
+    this.unsubscribeFaults();
     this.abandonActive();
     for (const pending of this.pendingMeasurements.values()) pending.reject(new Error('Simulation module was deactivated'));
     this.pendingMeasurements.clear();

@@ -12,6 +12,8 @@ export interface Viewer3DWorkspaceProps {
   /** GLB URL for a footprint instance (assets of @notreda/components); null keeps the placeholder body. */
   resolveModelUrl?: (slot: ModelSlot) => ModelResolution;
   initialQuality?: ViewerQuality;
+  /** Without the bar of quality settings. */
+  simple?: boolean;
 }
 
 /** 3D view of the actual PCB document ("3D PCB Görünümü"). */
@@ -23,6 +25,7 @@ export function Viewer3DWorkspace(props: Viewer3DWorkspaceProps): ReactNode {
   const [quality, setQuality] = useState<ViewerQuality>(props.initialQuality ?? 'medium');
   return (
     <div className={`nl-workspace nl-workspace--viewer ${props.className ?? ''}`} data-testid="viewer-workspace">
+      {props.simple ? null : (
       <div className="nl-optionbar">
         <SelectField
           label={t('ui.viewer.quality')}
@@ -37,6 +40,7 @@ export function Viewer3DWorkspace(props: Viewer3DWorkspaceProps): ReactNode {
         />
         <span className="nl-hint">{t('ui.viewer.hint')}</span>
       </div>
+      )}
       <div className="nl-workspace__body">
         <main className="nl-workspace__main">
           <Pcb3DViewer

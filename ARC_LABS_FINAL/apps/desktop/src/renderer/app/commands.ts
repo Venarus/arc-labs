@@ -33,6 +33,7 @@ import {
   toggleFavorite,
   updateSettings,
 } from './services';
+import { openTool, TOOLS } from '../tools/registry';
 import { isEditorWorkspace, isSimpleView, libraryStore, panelOpen, settingsStore, SIMULATION_PANELS, simulationStore, uiStore, WORKSPACES, type SimulationStatus, type WorkspaceId } from './stores';
 
 export interface AppCommandContext {
@@ -400,6 +401,20 @@ commandCatalogue.register('history', (context) => {
   return list;
 });
 
+/** The tools (`renderer/tools/registry.tsx`): the same table fills the tools sheet and the menu. */
+commandCatalogue.register('tools', (context) => {
+  if (!inWorkspace(context) || !context.document) return [];
+  const pick = (pair: readonly [string, string]): string => (i18n.getLanguage() === 'en' ? pair[1] : pair[0]);
+  return TOOLS.map((tool) => ({
+    id: `tools.${tool.id}`,
+    category: 'tools' as const,
+    title: pick(tool.title),
+    description: pick(tool.text),
+    keywords: tool.keywords ?? [],
+    run: () => openTool(tool.id),
+  }));
+});
+
 commandCatalogue.register('help', () => [
   command('help.contents', 'help', 'help', actions.help, { shortcut: 'F1' }),
   command('help.shortcuts', 'help', 'shortcuts', actions.shortcuts, { keywords: ['klavye', 'keyboard', 'kısayol'] }),
@@ -424,6 +439,7 @@ export function categoryLabels(): Record<CommandCategory, string> {
     simulation: t('category.simulation'),
     schematic: t('category.schematic'),
     pcb: t('category.pcb'),
+  tools: t('category.tools'),
     help: t('category.help'),
   };
 }

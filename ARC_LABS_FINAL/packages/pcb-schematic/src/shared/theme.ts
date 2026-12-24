@@ -74,6 +74,37 @@ export const DARK_THEME: EdaTheme = {
   measure: '#f0e6a0',
 };
 
+/**
+ * The schematic on light paper: dark red symbols with a pale yellow body and green wires, as drawings of
+ * circuits are printed and as many schematic programs show them. The board keeps the dark theme.
+ */
+export const PAPER_THEME: EdaTheme = {
+  ...DARK_THEME,
+  background: '#d3d0c6',
+  surface: '#f6f3e8',
+  gridMinor: '#ebe6d6',
+  gridMajor: '#dad4bf',
+  sheetBorder: '#40609c',
+  text: '#26282c',
+  textMuted: '#6c695f',
+  accent: '#b8651b',
+  selection: '#d21f3c',
+  hover: '#c98a4b',
+  error: '#c8261d',
+  warning: '#b97a08',
+  symbolStroke: '#8a2622',
+  symbolFill: '#fbf0c0',
+  pin: '#8a2622',
+  pinText: '#5b594f',
+  wire: '#1f7040',
+  junction: '#1f7040',
+  label: '#23428f',
+  power: '#8a2622',
+  reference: '#1f2c4a',
+  value: '#5e5b50',
+  noConnect: '#2b5aa8',
+};
+
 /** Minimal 2D context surface used by the renderers (real canvas or a test double). */
 export type Canvas2D = Pick<
   CanvasRenderingContext2D,

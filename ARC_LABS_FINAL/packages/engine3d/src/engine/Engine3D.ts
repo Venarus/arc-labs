@@ -40,6 +40,7 @@ import type {
 } from '../interaction/types';
 import { I18n } from '../locales/I18n';
 import type { MessageKey } from '../locales/I18n';
+import type { BenchEffects } from '../rendering/EffectsLayer';
 import type { Marker } from '../rendering/MarkerLayer';
 import { OverlayLayer } from '../rendering/OverlayLayer';
 import type { LabelTone, OverlayLabel } from '../rendering/OverlayLayer';
@@ -279,10 +280,11 @@ export class Engine3D {
       }
       this.report('info', 'message.contextRestored');
     };
-    this.render.addFrameHook(() => {
+    this.render.addFrameHook((timeMs) => {
       if (this.scene.prepareFrame(this.camera)) {
         this.render.flagShadows();
       }
+      return this.scene.effects.update(timeMs);
     });
     this.render.addPostFrameHook(() => this.overlay?.update(this.camera));
 
@@ -1287,6 +1289,19 @@ export class Engine3D {
   /** Displays a `SimulationResult` entity of the shared contract. */
   applySimulationResult(result: SimulationResult, source: string): void {
     this.applySimulationState(frameFromSimulationResult(result, source));
+  }
+
+  /** Shows what a running circuit does to the bench (currents, heat, destroyed parts), or removes it with null. */
+  setEffects(effects: BenchEffects | null, labels: readonly { componentId: string; text: string; tone: LabelTone }[] = []): void {
+    this.scene.setEffects(effects);
+    this.overlay?.setLabels(
+      'effects',
+      labels.flatMap((label) => {
+        const position = this.anchorOf({ componentId: label.componentId });
+        return position ? [{ id: `effect-${label.componentId}`, text: label.text, position, tone: label.tone, offsetPx: 14 }] : [];
+      }),
+    );
+    this.invalidate();
   }
 
   /** Removes every simulation-driven appearance. The workspace reports "simulation unavailable". */

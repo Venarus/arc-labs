@@ -72,6 +72,20 @@ export interface SimulationDisplayOptions {
   sampleIndex?: number;
 }
 
+/** What a running circuit does to the bench besides lighting it. The host works it out; the view draws it. */
+export interface BenchEffects {
+  /** Amperes by wire id, positive from the start to the end of the wire: arrows move along the wires. */
+  wireCurrents?: ReadonlyMap<Id, number>;
+  /** Degrees Celsius by component id: warm parts change colour. */
+  temperatures?: ReadonlyMap<Id, number>;
+  /** Destroyed components: black, with smoke at first. */
+  burnt?: ReadonlySet<Id>;
+  /** False while the circuit stands still. */
+  moving?: boolean;
+  /** Short texts above components. */
+  labels?: readonly { componentId: Id; text: string; tone: 'info' | 'warning' | 'error' }[];
+}
+
 export interface Engine3DViewport extends MountedView {
   setView(orientation: ViewOrientation): void;
   zoom(direction: 'in' | 'out'): void;
@@ -101,6 +115,7 @@ export interface Engine3DViewport extends MountedView {
    * the result is not displayed (failed or cancelled runs are never shown).
    */
   applySimulationResult?(result: SimulationResult | null, options?: SimulationDisplayOptions): boolean;
+  setEffects?(effects: BenchEffects | null): void;
   /**
    * Shows a canvas of the host on the screen of a component - the reading of a multimeter, the
    * trace of an oscilloscope, the characters of an LCD - or removes it with `null`. The host
