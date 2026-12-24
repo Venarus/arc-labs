@@ -476,6 +476,8 @@ export interface ContextMenuEntry {
   id: string;
   label: string;
   shortcut?: string;
+  /** A dot of this colour before the text. */
+  swatch?: string;
   run(): void;
 }
 

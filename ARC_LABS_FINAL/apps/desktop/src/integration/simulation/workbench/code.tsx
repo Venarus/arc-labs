@@ -94,6 +94,8 @@ function storeSketch(boardId: string, name: string, source: string): void {
 
 /** Puts a new program on the board. It is what the board runs from now on, so compiled firmware makes room. */
 function replaceSketch(boardId: string, name: string, source: string): void {
+  // An operating point is one moment: the program would never be seen to run. Every run button starts it from now on.
+  if (session.getDocument()?.settings.simulation.analysis === 'dc-operating-point') session.dispatch({ type: 'project/update-settings', simulation: { analysis: 'interactive' } });
   updateSettings((current) => {
     const { [boardId]: _firmware, ...firmware } = current.firmware;
     return { ...current, firmware, sketches: { ...current.sketches, [boardId]: { name, source } } };

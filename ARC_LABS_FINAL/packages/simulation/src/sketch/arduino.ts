@@ -49,6 +49,7 @@ void analogWriteFrequency(int pin, unsigned long hz);
 unsigned long millis();
 unsigned long micros();
 void delay(unsigned long ms);
+void __restart();
 void delayMicroseconds(unsigned int us);
 void _delay_ms(double ms);
 void _delay_us(double us);
@@ -275,6 +276,8 @@ bool ledcAttach(int pin, unsigned long hz, int bits);
 bool ledcAttachChannel(int pin, unsigned long hz, int bits, int channel);
 void ledcDetach(int pin);
 void ledcWrite(int channel, unsigned long duty);
+unsigned long ledcRead(int channel);
+double ledcReadFreq(int channel);
 double ledcWriteTone(int channel, double hz);
 void dacWrite(int pin, int value);
 unsigned long analogReadMilliVolts(int pin);
@@ -284,6 +287,32 @@ int64_t esp_timer_get_time() { return micros(); }
 void vTaskDelay(unsigned long ms) { delay(ms); }
 #define portTICK_PERIOD_MS 1
 #define pdMS_TO_TICKS(ms) (ms)
+class EspClass {
+public:
+  uint32_t getCpuFreqMHz() { return F_CPU / 1000000; }
+  uint32_t getFreeHeap() { return 280000; }
+  uint32_t getHeapSize() { return 320000; }
+  uint32_t getFlashChipSize() { return 4194304; }
+  uint32_t getChipRevision() { return 3; }
+  uint64_t getEfuseMac() { return 0x0000A1C2D3E4F5ULL; }
+  uint32_t getCycleCount() { return micros() * (F_CPU / 1000000); }
+  const char* getChipModel() { return "ESP32-D0WDQ6"; }
+  void restart() { __restart(); }
+};
+EspClass ESP;
+`;
+
+const ESP8266_PRELUDE = `
+class EspClass {
+public:
+  uint8_t getCpuFreqMHz() { return F_CPU / 1000000; }
+  uint32_t getFreeHeap() { return 45000; }
+  uint32_t getChipId() { return 0x00D3E4F5; }
+  uint32_t getFlashChipSize() { return 4194304; }
+  void restart() { __restart(); }
+  void wdtFeed() {}
+};
+EspClass ESP;
 `;
 
 /** Pico C/C++ SDK'sının temel bacak işlevleri. */
@@ -299,6 +328,16 @@ void gpio_pull_down(int pin) { pinMode(pin, INPUT_PULLDOWN); }
 void sleep_ms(uint32_t ms) { delay(ms); }
 void sleep_us(uint64_t us) { delayMicroseconds(us); }
 void stdio_init_all() {}
+class RP2040 {
+public:
+  int f_cpu() { return F_CPU; }
+  int getFreeHeap() { return 190000; }
+  int getTotalHeap() { return 200000; }
+  uint32_t getCycleCount() { return micros() * (F_CPU / 1000000); }
+  void reboot() { __restart(); }
+  void restart() { __restart(); }
+};
+RP2040 rp2040;
 `;
 
 /** Kartın adlandırılmış bacakları ve seri kapıları. */
@@ -318,7 +357,7 @@ function namesOf(profile: BoardProfile): string {
 
 function preludeOf(profile: BoardProfile): string {
   const { defines } = profile.family;
-  const extra = defines.ESP32 !== undefined ? ESP32_PRELUDE : defines.ARDUINO_ARCH_RP2040 !== undefined ? PICO_PRELUDE : '';
+  const extra = defines.ESP32 !== undefined ? ESP32_PRELUDE : defines.ESP8266 !== undefined ? ESP8266_PRELUDE : defines.ARDUINO_ARCH_RP2040 !== undefined ? PICO_PRELUDE : '';
   const ports = profile.uarts.map((uart, index) => `HardwareSerial ${uart.name}(${index});`);
   return [namesOf(profile), PRELUDE, extra, ...ports].join('\n');
 }
@@ -543,6 +582,14 @@ const NATIVES: Readonly<Record<string, Native>> = {
     entry.duty = duty;
     return ledcApply(boardOf(vm), entry);
   }),
+  ledcRead: (vm, [channel]) => ledcTarget(boardOf(vm), channel).duty,
+  ledcReadFreq: (vm, [channel]) => ledcTarget(boardOf(vm), channel).hz,
+  // Kart kendini sıfırlar: program o an durur, kısa bir süre sonra baştan başlar.
+  __restart: (vm) => {
+    const board = boardOf(vm);
+    board.later(vm.time + 5e9, () => board.reset());
+    return new Pending({ until: Number.POSITIVE_INFINITY }, () => 0);
+  },
   ledcWriteTone: (vm, [channel, hz]) => boardOf(vm).commit(() => {
     const entry = ledcTarget(boardOf(vm), channel);
     if (hz > 0) entry.hz = hz;

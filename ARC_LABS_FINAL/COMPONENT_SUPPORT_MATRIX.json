@@ -45233,7 +45233,8 @@
         "model3d": "validated",
         "simulation": "validated-simplified",
         "schematic": "none",
-        "pcb": "compatible"
+        "pcb": "compatible",
+        "simulationData": "datasheet"
       },
       "model3d": {
         "status": "validated",
@@ -45249,10 +45250,10 @@
         "environmentInputs": [],
         "origin": "family",
         "family": "dc-motor",
-        "partData": "unverified",
+        "partData": "datasheet",
         "note": {
-          "tr": "Aile modeli: parça, ailesinin genel modeliyle benzetilir. Genişleme paketinin teknik verileri henüz doğrulanmamıştır; değerler paketin verdiği tipik büyüklüklerdir. Redüktörlü motor, genel küçük fırçalı DC motor parametreleriyle modellenir; paket armatür direncini ve tork sabitini vermez (dişli oranı modellenmez).",
-          "en": "Family model: the part is simulated with the generic model of its family. The technical data of the expansion package is not yet verified; values are the typical figures the package gives."
+          "tr": "Parçaya özgü model: modelin değerleri üretici veri sayfasındandır (Adafruit 3777, DC Gearbox Motor \"TT Motor\"). Bacak işlevleri bu belgenin bacak tablosuyla karşılaştırılmıştır. Genişleme paketinin diğer verileri (ölçüler) doğrulanmamıştır. Sargı direnci, tork sabiti ve sürtünme; boşta devir (250 d/dk), boşta akım (160 mA) ve durdurulmuş mil akımından (1.5 A, 6 V) hesaplanır; rotorun eylemsizliği tahmindir. Hız, dişliden önceki motorun hızıdır (oran 1:48).",
+          "en": "Part-specific model: the model's values come from the manufacturer's datasheet (Adafruit 3777, DC Gearbox Motor \"TT Motor\"). Pin functions were compared with the pin table of that document. The other data of the expansion package (dimensions) is not verified."
         }
       },
       "schematic": {

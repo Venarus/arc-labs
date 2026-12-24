@@ -13,10 +13,11 @@ import { CAPABILITIES } from '@notreda/core/src/integration/capabilities';
 import type { SimulationObserver, SimulationSession } from '@notreda/core/src/integration/moduleApis';
 import { schemaFor } from '@notreda/shared';
 import type { SimulationResult } from '@notreda/shared';
+import { isOperated } from '../../integration/simulation/operable';
 import { createSignatureTracker } from '../../integration/simulation/signature';
-import { i18n, libraryResolver, log, registry, session } from './services';
+import { i18n, libraryResolver, log, registry, resolveDefinition, session } from './services';
 import { recordRun } from './simulationHistory';
-import { markDiagnostics, reportDiagnostic, simulationStore, uiStore, type SimulationStatus } from './stores';
+import { isSimpleView, markDiagnostics, reportDiagnostic, simulationStore, uiStore, type SimulationStatus } from './stores';
 
 const MAX_RESULTS = 20;
 /** Diagnostics of one run are reported once, however often a live simulation repeats them. */
@@ -97,7 +98,7 @@ export const simulationController = {
   isAvailable: (): boolean => registry.hasCapability(CAPABILITIES.simulationRun),
 
   start(): void {
-    const document = session.getDocument();
+    let document = session.getDocument();
     if (!document || !simulationController.isAvailable()) return;
     const status = simulationStore.getState().status;
     if (status === 'paused') {
@@ -107,6 +108,13 @@ export const simulationController = {
     // "Running" without a session is a state left behind by a run that ended while it was being
     // started; it must never lock the simulation until the application is restarted.
     if (status === 'running' && active !== null) return;
+
+    // An operating point is a single moment: a button pressed afterwards would light nothing. The simple view,
+    // where no analysis is chosen by hand, runs a circuit with something to operate live.
+    if (isSimpleView() && document.settings.simulation.analysis === 'dc-operating-point' && isOperated(document, resolveDefinition)) {
+      session.dispatch({ type: 'project/update-settings', simulation: { analysis: 'interactive' } }, { derived: true });
+      document = session.getDocument() ?? document;
+    }
 
     markDiagnostics('runMark');
     const { request, unresolvedDefinitionIds } = buildSimulationRequest(document, libraryResolver);

@@ -7,6 +7,7 @@ import { DialogHost } from '../dialogs/DialogHost';
 import { ContextMenuHost } from '../ui/ContextMenu';
 import { TooltipLayer } from '../ui/Tooltip';
 import { TitleBar } from './TitleBar';
+import { Tour } from './Tour';
 import { WelcomeScreen } from './WelcomeScreen';
 import { Workspace } from './Workspace';
 
@@ -33,6 +34,7 @@ export function App() {
     <div className="nl-app" data-screen={screen}>
       <TitleBar />
       {screen === 'welcome' ? <WelcomeScreen /> : <Workspace />}
+      <Tour />
       <DialogHost />
       <ContextMenuHost />
       <TooltipLayer />

@@ -120,7 +120,7 @@ function adopt(opened: OpenedProject, options: { dirty?: boolean; message: strin
   awaitingLibrary = (refresh.project.definitions ?? []).some((definition) => !libraryResolver(definition.id)) ? refresh.project : null;
   fileStore.setState({ ...EMPTY_FILE_STATE, handle: opened.handle, filePath: opened.filePath, fileName: opened.fileName });
   setSelection(null);
-  uiStore.setState({ screen: 'workspace', leftTab: opened.document.components.length > 0 && !libraryStore.getState().available ? 'project' : 'library' });
+  uiStore.setState({ screen: 'workspace', leftTab: opened.document.components.length > 0 && !libraryStore.getState().available && !isSimpleView() ? 'project' : 'library' });
   markDiagnostics('projectMark');
   reportIssues(opened.issues);
   reportDiagnostic('info', 'project', options.message);

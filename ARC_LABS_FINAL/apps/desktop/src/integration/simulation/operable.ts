@@ -31,6 +31,16 @@ export function operablePart(component: ComponentInstance, definition: Component
   };
 }
 
+/** Whether anything of the circuit can be operated while it runs: a button, a knob, the surroundings of a sensor, a program. */
+export function isOperated(project: Pick<Project, 'components'>, definitionOf: (definitionId: string) => ComponentDefinition | undefined): boolean {
+  return project.components.some((component) => {
+    const definition = definitionOf(component.definitionId);
+    const simulation = definition ? readSimulationExtension(definition) : null;
+    if (!definition || simulation?.kind !== 'model') return false;
+    return (readLibraryExtension(definition)?.movableParts ?? []).length > 0 || Object.keys(simulation.environment ?? {}).length > 0 || programmablePart(definition) !== null;
+  });
+}
+
 export function operableParts(project: Project, definitionOf: (definitionId: string) => ComponentDefinition | undefined): OperablePart[] {
   return project.components.flatMap((component) => operablePart(component, definitionOf(component.definitionId)) ?? []);
 }

@@ -109,6 +109,7 @@ export const en: MessageShape<Messages> = {
     openLogFolder: 'Open Log Folder',
     helpContents: 'Help',
     shortcuts: 'Keyboard Shortcuts',
+    tour: 'Short Tour',
     licenses: 'License Notices',
     about: 'About Arc Labs',
   },

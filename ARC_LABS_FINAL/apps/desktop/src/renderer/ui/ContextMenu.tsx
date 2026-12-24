@@ -110,7 +110,10 @@ export function ContextMenuHost() {
           onPointerMove={() => setActive(index)}
           onClick={() => choose(entry)}
         >
-          <span>{entry.label}</span>
+          <span>
+            {entry.swatch && <i className="nl-context-menu__swatch" style={{ background: entry.swatch }} />}
+            {entry.label}
+          </span>
           {entry.shortcut && <kbd className="nl-kbd">{entry.shortcut}</kbd>}
         </button>
       ))}

@@ -138,8 +138,9 @@
   cursor: pointer;
 }
 
+/* The panel below the bench is low: a picture is never higher than what is left of it, and the name stands above. */
 .nl-screencard .nl-screen {
-  max-height: 260px;
+  max-height: clamp(96px, 24vh, 260px);
 }
 
 .nl-screencard__name {
@@ -149,8 +150,15 @@
   white-space: nowrap;
 }
 
+.nl-screens__activities {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  align-items: center;
+}
+
 .nl-screens__activities h3 {
-  margin: 0 0 8px;
+  margin: 0;
   color: var(--nl-fg-2);
   font-size: var(--nl-text-small);
   font-weight: 550;

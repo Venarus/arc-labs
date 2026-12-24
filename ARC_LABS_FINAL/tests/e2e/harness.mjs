@@ -59,9 +59,10 @@ export function removeDir(directory) {
  * only). The tests of the shell and of the module contract use it: they check what the
  * application does while a module is missing, and they register test doubles themselves.
  */
-export async function launchApp({ userDataDir, build = 'dist-e2e', size, env = {}, args = [], screen = 'welcome', shellOnly = false, view = 'full' }) {
+export async function launchApp({ userDataDir, build = 'dist-e2e', size, env = {}, args = [], screen = 'welcome', shellOnly = false, view = 'full', tour = false }) {
   const settingsFile = path.join(userDataDir, 'settings.json');
-  if (view === 'full' && !existsSync(settingsFile)) writeFileSync(settingsFile, JSON.stringify({ settingsVersion: 1, ui: { mode: 'full' } }));
+  // The tour of the first start would lie over what the tests click on.
+  if (!existsSync(settingsFile)) writeFileSync(settingsFile, JSON.stringify({ settingsVersion: 1, ...(view === 'full' ? { ui: { mode: 'full' } } : {}), learning: { tourSeen: !tour } }));
   const environment = { ...process.env, NOTREDA_USER_DATA_DIR: userDataDir, NOTREDA_E2E_OFFSCREEN: '1', ...(shellOnly ? SHELL_ONLY_ENVIRONMENT : {}), ...env };
   if (!shellOnly) for (const name of Object.keys(SHELL_ONLY_ENVIRONMENT)) delete environment[name];
   delete environment.ELECTRON_RUN_AS_NODE;

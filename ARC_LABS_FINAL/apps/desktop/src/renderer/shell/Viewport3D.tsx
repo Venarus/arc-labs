@@ -21,6 +21,7 @@ import { ReferenceGrid, type GridMarker } from './ReferenceGrid';
 import { OpenBenchCard } from '../tools/registry';
 import { Timeline } from '../tools/Timeline';
 import { benchView } from '../app/benchView';
+import { openBenchMenu } from './benchMenu';
 import { BurntNotice, LiveLayers, useBenchEffects, useSurroundings } from './BenchLive';
 import { NextStepHint, StartCard } from './StartGuide';
 import { hasCapability } from './Toolbar';
@@ -238,6 +239,15 @@ export function Viewport3D() {
     benchView.setState({ view });
     return () => benchView.setState({ view: null });
   }, [view]);
+
+  useEffect(
+    () =>
+      view?.onMenuRequest?.((request) => {
+        const box = mounted.containerRef.current?.getBoundingClientRect();
+        if (box) openBenchMenu(request, box);
+      }),
+    [view, mounted.containerRef],
+  );
 
   useBenchEffects(view);
   useSurroundings(view);

@@ -8,6 +8,7 @@ import { catalogStore, panelOpen, settingsStore, uiStore, WORKSPACES } from '../
 import { GROUP_TITLES, openTool, TOOL_GROUPS, TOOLS } from '../tools/registry';
 import { BrandMark } from '../ui/icons';
 import { MenuBar, type MenuDefinition, type MenuEntry } from '../ui/Menu';
+import { startTour } from './Tour';
 
 const separator: MenuEntry = { kind: 'separator' };
 
@@ -149,6 +150,7 @@ function AppMenuBar() {
         entries: [
           item('help', t('menu.helpContents'), actions.help, { shortcut: 'F1' }),
           item('shortcuts', t('menu.shortcuts'), actions.shortcuts),
+          item('tour', t('menu.tour'), startTour, { disabled: !hasDocument }),
           separator,
           item('licenses', t('menu.licenses'), actions.licenses),
           item('about', t('menu.about'), actions.about),

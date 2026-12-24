@@ -49,10 +49,10 @@ function ScreenCard({ part }: { part: PartPicture }) {
   const name = part.name[locale] ?? part.name.tr;
   return (
     <button type="button" className="nl-screencard" data-kind={part.picture.kind} data-selected={selected} data-testid={`sim-screen-${part.component.reference}`} data-tip={s('showIn3d')} onClick={select}>
-      <ScreenCanvas picture={part.picture} label={`${part.component.reference} — ${name}`} />
       <span className="nl-screencard__name">
         <b>{part.component.reference}</b> {name}
       </span>
+      <ScreenCanvas picture={part.picture} label={`${part.component.reference} — ${name}`} />
     </button>
   );
 }
@@ -83,7 +83,7 @@ function ActivityChip({ part }: { part: PartActivity }) {
   );
 }
 
-/** Every screen of the circuit large enough to read, and under them the lights, motors, relays and buzzers. */
+/** What the lights, motors, relays and buzzers do, in one line, and under it every screen large enough to read. */
 export function ScreensPanel() {
   const texts = useTexts();
   const { s } = texts;
@@ -116,13 +116,6 @@ export function ScreensPanel() {
   }
   return (
     <div className="nl-screens" data-testid="sim-screens">
-      {shown.pictures.length > 0 && (
-        <div className="nl-screens__grid">
-          {shown.pictures.map((part) => (
-            <ScreenCard key={part.component.id} part={part} />
-          ))}
-        </div>
-      )}
       {shown.activities.length > 0 && (
         <section className="nl-screens__activities">
           <h3>{s('activityTitle')}</h3>
@@ -132,6 +125,13 @@ export function ScreensPanel() {
             ))}
           </div>
         </section>
+      )}
+      {shown.pictures.length > 0 && (
+        <div className="nl-screens__grid">
+          {shown.pictures.map((part) => (
+            <ScreenCard key={part.component.id} part={part} />
+          ))}
+        </div>
       )}
     </div>
   );

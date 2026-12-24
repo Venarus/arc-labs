@@ -160,8 +160,8 @@ describe('simulation of the expansion packages', () => {
         expect(binding.note?.tr, definition.id).toMatch(/^Aile modeli: /);
       }
     }
-    // L293D, L298N, L79xx, L79Lxx, LM337.
-    expect(fromDatasheet).toBe(5);
+    // L293D, L298N, L79xx, L79Lxx, LM337, TT gear motor.
+    expect(fromDatasheet).toBe(6);
   });
 
   /** A divider of two 1 kΩ resistors on a 5 V supply at 25 °C: the circuit the next tests put a part into. */

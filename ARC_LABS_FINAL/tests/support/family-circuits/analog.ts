@@ -523,10 +523,13 @@ const dcMotor: FamilyRecipe = {
     const torque = bench.number('torqueConstant');
     const emf = (bench.value('backEmfConstant') as number | undefined) ?? torque;
     const friction = bench.number('viscousFriction');
-    // At constant speed the motor looks like R + k_t·k_e/B to the source.
-    const current = supply / (series + bench.number('resistance') + (torque * emf) / friction);
-    recorder.check({ circuit: this.circuit, quantity: 'Akım', unit: 'A', reference: 'V/(R_seri + R + k_t·k_e/B)', part: part.id, expected: current, actual: run.voltageBetween(`${sense}.1`, `${sense}.2`) / series, tolerance: 1e-6 });
-    recorder.check({ circuit: this.circuit, quantity: 'Açısal hız', unit: 'rad/s', reference: 'k_t·I/B', part: part.id, expected: (torque * current) / friction, actual: Number(run.quantities('DUT').motorSpeed), tolerance: 1e-6 });
+    const held = bench.number('frictionTorque');
+    // At constant speed the torque of the current carries the friction: k_t·I = B·ω + T_s, V = R·I + k_e·ω.
+    const resistance = series + bench.number('resistance');
+    const speed = ((torque * supply) / resistance - held) / ((torque * emf) / resistance + friction);
+    const current = (supply - emf * speed) / resistance;
+    recorder.check({ circuit: this.circuit, quantity: 'Akım', unit: 'A', reference: '(V − k_e·ω)/(R_seri + R)', part: part.id, expected: current, actual: run.voltageBetween(`${sense}.1`, `${sense}.2`) / series, tolerance: 1e-6 });
+    recorder.check({ circuit: this.circuit, quantity: 'Açısal hız', unit: 'rad/s', reference: '(k_t·V/R − T_s)/(k_t·k_e/R + B)', part: part.id, expected: speed, actual: Number(run.quantities('DUT').motorSpeed), tolerance: 1e-6 });
   },
 };
 

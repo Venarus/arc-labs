@@ -108,6 +108,7 @@ export const tr = {
     openLogFolder: 'Günlük Klasörünü Aç',
     helpContents: 'Yardım',
     shortcuts: 'Klavye Kısayolları',
+    tour: 'Kısa Tanıtım',
     licenses: 'Lisans Bildirimleri',
     about: 'Arc Labs Hakkında',
   },
