@@ -203,7 +203,10 @@ Kaynak: `education/library/index.json`, `education/README.md`, `education/SOURCE
     ya da diskten kitaplık yüklenemez. Bulunmayanlar için ileti, varsa aynı işi gören kitaplığı söyler. Kitaplıkların
     kendileri değil, aynı arayüzü sunan yeniden yazımlarıdır: az kullanılan bazı işlevleri eksik olabilir. SD kart,
     LoRa, RCSwitch, U8g2, TFT_eSPI ve MD_Parola yoktur.
-  - **WiFi, Bluetooth, FreeRTOS görevleri ve dosya sistemi yoktur.** Bunları kullanan programın ilgili bölümü çıkarılmalıdır.
+  - **WiFi yalnızca sanal ağda çalışır** (ESP32, ESP8266, Pico W): kartın web sayfası uygulamanın içinde açılır, HTTP istekleri
+  yerleşik birkaç siteden ya da sizin yazdığınız yanıtlardan karşılanır, MQTT aracısı uygulamanın içindedir. Gerçek ağa hiçbir
+  istek çıkmaz; WebSocket, HTTPS sertifika denetimi, UDP ve sayfaların internetten yüklediği betikler desteklenmez.
+- **Bluetooth, FreeRTOS görevleri ve dosya sistemi yoktur.** Bunları kullanan programın ilgili bölümü çıkarılmalıdır.
   - SPI ekran kitaplıkları veriyi ekrana doğrudan iletir: süre hesaplanır ama SCK / MOSI hattında dalga biçimi görünmez.
   - Çalışan bir programı değiştirmek onu yeniden başlatmaz; **Karta yükle** gerekir. Karta hem HEX hem program
     verilmişse HEX çalışır.

@@ -192,7 +192,7 @@ describe('kart kodu: iletiler', () => {
     const told = (header: string): string => checkSketch(`#include <${header}>\nvoid setup() {}\nvoid loop() {}`, uno)[0]?.message ?? '';
     expect(told('U8g2lib.h')).toBe('"U8g2lib.h" kitaplığı benzetimde yok. Aynı işi görür: Adafruit_SSD1306.h ya da Adafruit_SH110X.h.');
     expect(told('dht11.h')).toBe('"dht11.h" kitaplığı benzetimde yok. Bunu mu demek istediniz: DHT.h?');
-    expect(told('WiFi.h')).toMatch(/ağ işlevleri benzetilmez/);
+    expect(told('WiFi.h')).toMatch(/Bu kartta WiFi yoktur\. Sanal WiFi için ESP32/);
     expect(told('Bilinmeyen.h')).toMatch(/^"Bilinmeyen\.h" kitaplığı benzetimde yok\. Kullanılabilen \d+ başlık/);
     expect(told('Bilinmeyen.h').length).toBeLessThan(160);
   });

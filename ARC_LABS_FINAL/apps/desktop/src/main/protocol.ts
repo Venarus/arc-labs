@@ -5,6 +5,7 @@ import path from 'node:path';
 import { Readable } from 'node:stream';
 import { resolveExistingInside } from './services/safePath';
 import { APP_SCHEME } from './security';
+import { BOARD_SCHEME } from './services/boardWeb';
 import { PRINT_SCHEME } from './services/printDocument';
 
 const MIME_TYPES: Record<string, string> = {
@@ -42,6 +43,8 @@ export function registerAppScheme(): void {
     },
     // Drawings printed to PDF are served from memory under this scheme, in their own session only.
     { scheme: PRINT_SCHEME, privileges: { standard: true, secure: true } },
+    // The pages of simulated boards, answered by the simulation (see services/boardWeb.ts).
+    { scheme: BOARD_SCHEME, privileges: { standard: true, secure: true, supportFetchAPI: true } },
   ]);
 }
 

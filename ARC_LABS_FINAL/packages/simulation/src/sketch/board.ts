@@ -29,6 +29,7 @@ import { Pending, SketchFault } from './runtime.ts';
 import type { Wait } from './runtime.ts';
 import { SerialLine } from './serial.ts';
 import { SketchDebugger } from './debugger.ts';
+import type { VirtualNetwork } from './network.ts';
 import { Machine } from './vm.ts';
 import type { Snapshot } from './vm.ts';
 import { SpiBus, WireBus } from './wires.ts';
@@ -139,6 +140,8 @@ export class SketchBoard implements ChipBehavior {
   readonly budget = new WaveformBudget();
   /** Kitaplıkların kart başına tuttuğu nesneler (karta sıfırlama gelince silinir). */
   readonly extras = new Map<string, unknown>();
+  /** Uygulamanın son bildirdiği ağ koşulları; kart sıfırlanınca da geçerlidir (bkz. network.ts). */
+  air = '';
   /** Yazılımla kurulan seri kapılar (bacak çifti başına bir tane). */
   private readonly software = new Map<string, SerialLine>();
   readonly queue: EdgeQueue;
@@ -308,6 +311,9 @@ export class SketchBoard implements ChipBehavior {
     const debug = this.io.take('debug');
     if (debug !== '') this.debug?.take(debug);
     this.lines[0]?.type(this.io.take('serialInput'));
+    const air = this.io.take('airwaves');
+    if (air !== '') this.air = air;
+    (this.extras.get('network') as VirtualNetwork | undefined)?.take(this.io.take('webRequest'), air);
     while (this.actions.length > 0 && (this.actions[0] as Action).at <= now) {
       const action = this.actions.shift() as Action;
       action.run(action.at);
@@ -895,6 +901,8 @@ export class SketchBoard implements ChipBehavior {
     if (line !== undefined) Object.assign(state, line.describe());
     const debug = this.debug?.report() ?? null;
     if (debug !== null) state.debug = debug;
+    const network = this.extras.get('network') as VirtualNetwork | undefined;
+    if (network !== undefined) state.network = network.report();
     return state;
   }
 }

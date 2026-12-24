@@ -29,6 +29,7 @@ import { absorbSerial, clearSerialLog, EMPTY_SERIAL_LOG, markRestart, readSerial
 import { readSimulationSettings, type MultimeterModeSetting, type SimulationSettings } from './settings';
 import { circuitSignature, parameterSignature, topologySignature } from './signature';
 import { currentFaults, damageStore, repair } from './damage';
+import { absorbNetworks, airwavesOf, clearNetworks, networkStore } from '../network/network';
 import { absorbDebugStates, clearDebugReports, debugOf, debugRequest, debugStore, updateDebug } from './debugging';
 import { clearFrames, recordFrame, recorderStore, type Frame } from './recorder';
 import { applyFaults } from './faults';
@@ -255,6 +256,7 @@ export class SimulationService {
     // A new run is made with new parts.
     repair();
     clearDebugReports();
+    clearNetworks();
     clearFrames();
     const run: ActiveRun = {
       observer,
@@ -341,6 +343,8 @@ export class SimulationService {
           const board = debugOf(componentId);
           if (board.watching) handle.setComponentState(componentId, { debug: debugRequest(board) });
         }
+        const { online, answers } = networkStore.getState();
+        if (!online || answers.length > 0) for (const componentId of Object.keys(plan.sketches)) handle.setComponentState(componentId, { airwaves: airwavesOf({ online, answers }) });
         if (companion) this.feed(run, companion.begin());
       }
       handle.onProgress((progress) => {
@@ -410,7 +414,10 @@ export class SimulationService {
     if (serial) patch.serial = serial;
     patch.visuals = this.visualsOf(progress.components, plan);
     patch.strain = strainsOf(progress.components, plan);
-    if (run.interactive) absorbDebugStates(progress.components, simulatedTime);
+    if (run.interactive) {
+      absorbDebugStates(progress.components, simulatedTime);
+      absorbNetworks(progress.components);
+    }
     this.store.setState(patch);
     if (patch.result) recordFrame({ time: simulatedTime, result: patch.result, visuals: patch.visuals, strain: patch.strain, debug: debugStore.getState().boards });
   }
@@ -620,6 +627,7 @@ export class SimulationService {
     const handle = run.handle;
     run.handle = null;
     handle?.cancel();
+    clearNetworks();
     const snapshot = this.store.getState();
     if (Object.keys(snapshot.serial).length > 0) {
       const time = snapshot.simulatedTime ?? 0;
@@ -678,6 +686,14 @@ export class SimulationService {
     const run = this.active;
     if (!run?.interactive || !run.handle || !run.plan?.circuit.components.has(componentId)) return false;
     run.handle.setComponentState(componentId, { debug: debugRequest(board, action) });
+    return true;
+  }
+
+  /** Hands something to the virtual network of a board: a request of its web page, or changed conditions. */
+  transmit(componentId: string, state: { webRequest: string } | { airwaves: string }): boolean {
+    const run = this.active;
+    if (!run?.interactive || !run.handle || !run.plan?.circuit.components.has(componentId)) return false;
+    run.handle.setComponentState(componentId, state);
     return true;
   }
 

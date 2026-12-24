@@ -526,7 +526,7 @@ export const BOARD_PROFILES: readonly BoardProfile[] = [
     reset: null,
     power: '5v:p 3v3:p gnd:g',
     board: { rail: '3v3', five: '5v', three: '3v3', threeAmps: 0.7 },
-    notes: ['Kartta programın kullanabileceği bir LED yoktur (LED_BUILTIN tanımsızdır). Wi-Fi ve Bluetooth benzetilmez.'],
+    notes: ['Kartta programın kullanabileceği bir LED yoktur (LED_BUILTIN tanımsızdır). Wi-Fi sanal ağda çalışır (gerçek ağa çıkmaz); Bluetooth benzetilmez.'],
   }),
   profile('esp32', {
     aliases: ['esp32-devkit', 'esp32-devkit-v1', 'esp32-wroom'],
@@ -547,7 +547,7 @@ export const BOARD_PROFILES: readonly BoardProfile[] = [
     reset: 'en',
     power: '3v3=3_3v:p 5v=p5v:p vin:p gnd:g gpio6..11:n',
     board: { rail: '3v3', vin: 'vin', five: '5v', three: '3v3', threeAmps: 0.6 },
-    notes: ['GPIO6–GPIO11 modülün flash belleğine bağlıdır ve kullanılamaz. Wi-Fi, Bluetooth, dokunmatik uçlar ve FreeRTOS görevleri benzetilmez.'],
+    notes: ['GPIO6–GPIO11 modülün flash belleğine bağlıdır ve kullanılamaz. Wi-Fi sanal ağda çalışır (gerçek ağa çıkmaz); Bluetooth, dokunmatik uçlar ve FreeRTOS görevleri benzetilmez.'],
   }),
   profile('esp8266', {
     aliases: ['nodemcu', 'esp8266-nodemcu', 'wemos-d1-mini'],
@@ -566,7 +566,7 @@ export const BOARD_PROFILES: readonly BoardProfile[] = [
     reset: 'rst',
     power: '3v3=3v|3_3v|vcc:p 5v=vu:p vin:p gnd=g:g en:a? rsv:n sd0..1=s0..1:n cmd=sc:n clk=sk|sclk:n',
     board: { rail: '3v3', vin: 'vin', five: '5v', three: '3v3', threeAmps: 0.5 },
-    notes: ['Wi-Fi benzetilmez. A0 girişi kartlarda 0–3,3 V aralığındadır.'],
+    notes: ['Wi-Fi sanal ağda çalışır (gerçek ağa çıkmaz). A0 girişi kartlarda 0–3,3 V aralığındadır.'],
   }),
   profile('esp-12f', {
     tr: 'ESP-12F (ESP8266 modülü)',
@@ -581,7 +581,7 @@ export const BOARD_PROFILES: readonly BoardProfile[] = [
     uarts: 'Serial:3,1',
     reset: 'rst',
     power: 'vcc=3v3:p gnd:g en:i- cs0:n miso:n mosi:n sclk:n',
-    notes: ['Modülün ADC girişi 0–1 V aralığındadır. EN ucu yüksek olmadan modül çalışmaz. Wi-Fi benzetilmez.'],
+    notes: ['Modülün ADC girişi 0–1 V aralığındadır. EN ucu yüksek olmadan modül çalışmaz. Wi-Fi sanal ağda çalışır (gerçek ağa çıkmaz).'],
   }),
   profile('raspberry-pi-pico', {
     aliases: ['pico', 'raspberry-pi-pico-2', 'rp2040'],
@@ -613,7 +613,7 @@ export const BOARD_PROFILES: readonly BoardProfile[] = [
     reset: 'run',
     power: '3v3=3v3_out|3v3out|3_3v:p vsys:p vbus:p gnd:g agnd:g? adc_vref:a? 3v3_en:a?',
     board: { rail: '3v3', vin: 'vsys', five: 'vbus', three: '3v3', threeAmps: 0.3 },
-    notes: ['Wi-Fi / Bluetooth ve MicroPython benzetilmez; kart LED\'i (LED_BUILTIN) kablosuz yongaya bağlıdır ve yalnızca durum olarak gösterilir.'],
+    notes: ['Wi-Fi sanal ağda çalışır (gerçek ağa çıkmaz); Bluetooth benzetilmez; kart LED\'i (LED_BUILTIN) kablosuz yongaya bağlıdır ve yalnızca durum olarak gösterilir.'],
   }),
   profile('mcu-rp2040', {
     tr: 'RP2040 (QFN-56)',

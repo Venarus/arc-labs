@@ -241,10 +241,14 @@ export class ChipDevice implements DigitalDevice, ChipIo {
     this.building = false;
     ctx.add(this);
     ctx.onStateChange((state) => {
+      // Yazılan metin, web isteği ve ağ iletisi olaydır, kalıcı durum değildir: birleştirilmiş durumda kalırlarsa
+      // sonraki her değişiklikte yeniden gönderilirlerdi. Henüz alınmamış olanın arkasına eklenir.
+      for (const name of ['serialInput', 'webRequest'] as const) {
+        const text = state[name];
+        if (typeof text === 'string') state[name] = `${typeof this.live[name] === 'string' ? this.live[name] : ''}${text}`;
+      }
       Object.assign(this.live, state);
-      // Yazılan metin bir olaydır, kalıcı durum değildir: birleştirilmiş durumda kalırsa sonraki her
-      // değişiklikte yeniden gönderilirdi.
-      delete state.serialInput;
+      for (const name of ['serialInput', 'webRequest', 'airwaves']) delete state[name];
       this.touch();
     });
   }

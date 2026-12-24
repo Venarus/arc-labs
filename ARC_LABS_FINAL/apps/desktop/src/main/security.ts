@@ -4,6 +4,7 @@
  * verification.
  */
 import type { IpcMainEvent, IpcMainInvokeEvent, Session, WebContents } from 'electron';
+import { BOARD_HOST, BOARD_SCHEME } from './services/boardWeb';
 
 export const APP_SCHEME = 'notreda';
 export const APP_ORIGIN = `${APP_SCHEME}://app`;
@@ -28,7 +29,8 @@ export function buildContentSecurityPolicy(devServerOrigin?: string): string {
     'worker-src': ["'self'", 'blob:'],
     'media-src': ["'self'", 'blob:'],
     'object-src': ["'none'"],
-    'frame-src': ["'none'"],
+    // The only frame of the application is the page of a simulated board.
+    'frame-src': [`${BOARD_SCHEME}:`],
     'base-uri': ["'none'"],
     'form-action': ["'none'"],
     'frame-ancestors': ["'none'"],
@@ -72,6 +74,7 @@ export function isRequestAllowed(value: string, devServerOrigin?: string): boole
     const url = new URL(value);
     if (['data:', 'blob:', 'devtools:', 'chrome-devtools:'].includes(url.protocol)) return true;
     if (url.protocol === `${APP_SCHEME}:`) return url.host === 'app';
+    if (url.protocol === `${BOARD_SCHEME}:`) return url.host === BOARD_HOST;
     if (devServerOrigin) {
       const dev = new URL(devServerOrigin);
       const sameHost = url.hostname === dev.hostname && url.port === dev.port;

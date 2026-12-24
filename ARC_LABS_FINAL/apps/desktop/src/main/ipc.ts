@@ -39,6 +39,7 @@ import { isTrustedSender } from './security';
 import { writeFileAtomic } from './services/atomicFile';
 import { DrawingPdfRenderer, validatePdfPages, type PdfPage } from './services/drawingPdf';
 import { isHandle, type DocumentHandles } from './services/documentHandles';
+import type { BoardWeb } from './services/boardWeb';
 import type { FileLogger } from './services/logger';
 import { ProjectFileService, readTextFileLimited } from './services/projectFileService';
 import type { RecentProjectsStore } from './services/recentProjects';
@@ -76,6 +77,7 @@ export interface IpcDependencies {
   projectFiles: ProjectFileService;
   handles: DocumentHandles;
   i18n: AppI18n;
+  boardWeb: BoardWeb;
   state: MainState;
   devServerOrigin?: string;
   e2e: boolean;
@@ -232,6 +234,8 @@ export function registerIpcHandlers(deps: IpcDependencies): void {
   listen(IPC_CHANNELS.appQuit, () => {
     deps.getWindow()?.close();
   });
+
+  listen(IPC_CHANNELS.boardWebAnswer, (payload) => deps.boardWeb.answer(payload));
 
   handle<boolean>(IPC_CHANNELS.appSearchShop, async (payload) => {
     const request = (payload ?? {}) as { shop?: unknown; query?: unknown };

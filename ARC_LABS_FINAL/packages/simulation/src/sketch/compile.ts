@@ -77,7 +77,7 @@ const INSTEAD: Readonly<Record<string, string>> = {
   'mpu6050_6axis_motionapps20.h': 'MPU6050_light.h',
 };
 
-/** Ağ ve radyo kitaplıkları: benzetimde ağ yoktur. */
+/** Ağ ve radyo kitaplıkları: yalnızca WiFi olan kartlarda ve sanal ağda çalışanlar vardır (libraries/network.ts). */
 const NETWORK = /^(wifi|esp8266wifi|esp8266webserver|esp8266httpclient|webserver|asynctcp|espasyncwebserver|httpclient|wificlient|wifimanager|wifiudp|bluetoothserial|bledevice|nimbledevice|pubsubclient|blynk|ethernet|esp_now|espnow|arduinoota|firebase)/;
 
 /** Bu kadar başlığa kadar liste iletide açıkça yazılır; daha uzunu okunmaz. */
@@ -112,7 +112,11 @@ function nearest(name: string, headers: readonly string[]): string | null {
 function advice(header: string, known: readonly string[]): string {
   const instead = INSTEAD[header.slice(header.lastIndexOf('/') + 1)];
   if (instead !== undefined) return `Aynı işi görür: ${instead}.`;
-  if (NETWORK.test(header)) return 'WiFi, Bluetooth ve ağ işlevleri benzetilmez; bu bölümleri çıkarıp devrenin geri kalanını deneyebilirsiniz.';
+  if (NETWORK.test(header)) {
+    return known.includes('WiFi.h')
+      ? 'Sanal WiFi şu kitaplıkları tanır: WiFi.h, WebServer.h, ESPAsyncWebServer.h, HTTPClient.h, PubSubClient.h. Bluetooth ve bu kitaplık benzetilmez.'
+      : 'Bu kartta WiFi yoktur. Sanal WiFi için ESP32, ESP8266 ya da Pico W kullanın; Bluetooth benzetilmez.';
+  }
   const close = nearest(header, known);
   if (close !== null) return `Bunu mu demek istediniz: ${close}?`;
   if (known.length <= LISTED_HEADERS) return `Kullanılabilen kitaplıklar: ${known.join(', ')}.`;

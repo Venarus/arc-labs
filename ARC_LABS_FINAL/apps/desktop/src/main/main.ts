@@ -1,7 +1,7 @@
 /**
  * Arc Labs — Electron main process entry point.
  */
-import { app, Menu, session, type BrowserWindow } from 'electron';
+import { app, Menu, protocol, session, type BrowserWindow } from 'electron';
 import { existsSync, mkdirSync } from 'node:fs';
 import path from 'node:path';
 import { createI18n } from '@notreda/core/src/locales/index';
@@ -11,6 +11,7 @@ import { registerIpcHandlers, requestOpenFile, type IpcDependencies, type MainSt
 import { adoptLegacyProfile, type LegacyProfileResult } from './legacyProfile';
 import { handleAppProtocol, registerAppScheme } from './protocol';
 import { APP_ENTRY_URL, buildContentSecurityPolicy, hardenSession, hardenWebContents, parseDevServerUrl, type HardeningOptions } from './security';
+import { BOARD_SCHEME, BoardWeb } from './services/boardWeb';
 import { DocumentHandles } from './services/documentHandles';
 import { FileLogger } from './services/logger';
 import { ProjectFileService } from './services/projectFileService';
@@ -109,8 +110,16 @@ const hardening: HardeningOptions = {
   onBlocked: (kind, detail) => logger.warn('security', `Blocked ${kind}: ${detail}`),
 };
 
+/** The frame with the page of a simulated board asks the window, which runs the simulation. */
+const boardWeb = new BoardWeb((request) => {
+  if (!mainWindow || !state.rendererReady) return false;
+  mainWindow.webContents.send(IPC_EVENTS.boardWebRequest, request);
+  return true;
+});
+
 const dependencies: IpcDependencies = {
   getWindow: () => mainWindow,
+  boardWeb,
   paths,
   logger,
   settings: settingsStore,
@@ -235,6 +244,7 @@ if (!app.requestSingleInstanceLock()) {
       contentSecurityPolicy: buildContentSecurityPolicy(),
       onRejected: (url, status) => logger.warn('protocol', `Rejected ${url} (${status})`),
     });
+    protocol.handle(BOARD_SCHEME, (request) => boardWeb.handle(request));
     hardenSession(session.defaultSession, hardening);
     registerIpcHandlers(dependencies);
     openMainWindow();

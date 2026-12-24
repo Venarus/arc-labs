@@ -81374,7 +81374,7 @@
       "limitations": [
         "HEX çalıştırırken ATmega328P çekirdeği ve çevre birimleri avr8js ile emüle edilir: AVR komut kümesi, kesmeler, G/Ç (D0–D13, A0–A5), zamanlayıcı 0/1/2 (PWM), USART0 (bayt düzeyinde) ve ADC. EEPROM, SPI, I²C, gözetim zamanlayıcısı, uyku kipleri ve önyükleyici emüle EDİLMEZ; bunları kullanan programları defter olarak çalıştırın.",
         "Program, uygulamanın kendi Arduino C++ yorumlayıcısında çalışır; gerçek makine kodu üretilmez. Komut süreleri işlemci ailesinin ortalamasıdır: delay(), millis(), PWM, kesme ve veri yolu zamanları doğrudur, çevrim sayan kod değildir.",
-        "Desteklenmeyen dil özellikleri (şablon tanımı, std::, gömülü assembler, ISR(...) vektörleri, donanım yazmaçlarının çoğu) satır numarasıyla bildirilir. Wi-Fi, Bluetooth, dosya sistemi ve FreeRTOS görevleri yoktur.",
+        "Desteklenmeyen dil özellikleri (şablon tanımı, std::, gömülü assembler, ISR(...) vektörleri, donanım yazmaçlarının çoğu) satır numarasıyla bildirilir. Wi-Fi yalnız ESP32, ESP8266 ve Pico W'de ve sanal ağda çalışır; Bluetooth, dosya sistemi ve FreeRTOS görevleri yoktur.",
         "Bacaklar sabit çıkış direnci ve ideal eşiklerle modellenir; bacak başına akım sınırı ve koruma diyotları yoktur.",
         "USART bayt düzeyindedir: gönderilen son 4096 bayt bileşen durumunda (serialOutput), gönderilen baytların toplamı serialBytes ile raporlanır; D1 (TX) bacağında bit düzeyinde dalga biçimi üretilmez. Bayt süresi yazılımın kurduğu bit hızından hesaplanır. Alınan baytlar \"serialInput\" durum alanıyla verilir (en çok 4096 bayt kuyrukta bekler).",
         "Giriş bacakları ve ADC, eşzamanlama aralığında (varsayılan 20 µs) örneklenir; çıkış kenarları çevrim hassasiyetindedir.",
@@ -81783,7 +81783,7 @@
       "limitations": [
         "HEX çalıştırırken ATmega328P çekirdeği ve çevre birimleri avr8js ile emüle edilir: AVR komut kümesi, kesmeler, G/Ç (D0–D13, A0–A5), zamanlayıcı 0/1/2 (PWM), USART0 (bayt düzeyinde) ve ADC. EEPROM, SPI, I²C, gözetim zamanlayıcısı, uyku kipleri ve önyükleyici emüle EDİLMEZ; bunları kullanan programları defter olarak çalıştırın.",
         "Program, uygulamanın kendi Arduino C++ yorumlayıcısında çalışır; gerçek makine kodu üretilmez. Komut süreleri işlemci ailesinin ortalamasıdır: delay(), millis(), PWM, kesme ve veri yolu zamanları doğrudur, çevrim sayan kod değildir.",
-        "Desteklenmeyen dil özellikleri (şablon tanımı, std::, gömülü assembler, ISR(...) vektörleri, donanım yazmaçlarının çoğu) satır numarasıyla bildirilir. Wi-Fi, Bluetooth, dosya sistemi ve FreeRTOS görevleri yoktur.",
+        "Desteklenmeyen dil özellikleri (şablon tanımı, std::, gömülü assembler, ISR(...) vektörleri, donanım yazmaçlarının çoğu) satır numarasıyla bildirilir. Wi-Fi yalnız ESP32, ESP8266 ve Pico W'de ve sanal ağda çalışır; Bluetooth, dosya sistemi ve FreeRTOS görevleri yoktur.",
         "Bacaklar sabit çıkış direnci ve ideal eşiklerle modellenir; bacak başına akım sınırı ve koruma diyotları yoktur.",
         "USART bayt düzeyindedir: gönderilen son 4096 bayt bileşen durumunda (serialOutput), gönderilen baytların toplamı serialBytes ile raporlanır; D1 (TX) bacağında bit düzeyinde dalga biçimi üretilmez. Bayt süresi yazılımın kurduğu bit hızından hesaplanır. Alınan baytlar \"serialInput\" durum alanıyla verilir (en çok 4096 bayt kuyrukta bekler).",
         "Giriş bacakları ve ADC, eşzamanlama aralığında (varsayılan 20 µs) örneklenir; çıkış kenarları çevrim hassasiyetindedir.",
@@ -82137,7 +82137,7 @@
       "limitations": [
         "USB girişi yoktur; \"USB'den besleniyor\" ayarı programlama kablosunun 5 V vermesi demektir.",
         "Program, uygulamanın kendi Arduino C++ yorumlayıcısında çalışır; gerçek makine kodu üretilmez. Komut süreleri işlemci ailesinin ortalamasıdır: delay(), millis(), PWM, kesme ve veri yolu zamanları doğrudur, çevrim sayan kod değildir.",
-        "Desteklenmeyen dil özellikleri (şablon tanımı, std::, gömülü assembler, ISR(...) vektörleri, donanım yazmaçlarının çoğu) satır numarasıyla bildirilir. Wi-Fi, Bluetooth, dosya sistemi ve FreeRTOS görevleri yoktur.",
+        "Desteklenmeyen dil özellikleri (şablon tanımı, std::, gömülü assembler, ISR(...) vektörleri, donanım yazmaçlarının çoğu) satır numarasıyla bildirilir. Wi-Fi yalnız ESP32, ESP8266 ve Pico W'de ve sanal ağda çalışır; Bluetooth, dosya sistemi ve FreeRTOS görevleri yoktur.",
         "Bacaklar sabit çıkış direnci ve ideal eşiklerle modellenir; bacak başına akım sınırı ve koruma diyotları yoktur."
       ],
       "validation": {
@@ -82877,7 +82877,7 @@
       ],
       "limitations": [
         "Program, uygulamanın kendi Arduino C++ yorumlayıcısında çalışır; gerçek makine kodu üretilmez. Komut süreleri işlemci ailesinin ortalamasıdır: delay(), millis(), PWM, kesme ve veri yolu zamanları doğrudur, çevrim sayan kod değildir.",
-        "Desteklenmeyen dil özellikleri (şablon tanımı, std::, gömülü assembler, ISR(...) vektörleri, donanım yazmaçlarının çoğu) satır numarasıyla bildirilir. Wi-Fi, Bluetooth, dosya sistemi ve FreeRTOS görevleri yoktur.",
+        "Desteklenmeyen dil özellikleri (şablon tanımı, std::, gömülü assembler, ISR(...) vektörleri, donanım yazmaçlarının çoğu) satır numarasıyla bildirilir. Wi-Fi yalnız ESP32, ESP8266 ve Pico W'de ve sanal ağda çalışır; Bluetooth, dosya sistemi ve FreeRTOS görevleri yoktur.",
         "Bacaklar sabit çıkış direnci ve ideal eşiklerle modellenir; bacak başına akım sınırı ve koruma diyotları yoktur."
       ],
       "validation": {
@@ -83247,7 +83247,7 @@
       ],
       "limitations": [
         "Program, uygulamanın kendi Arduino C++ yorumlayıcısında çalışır; gerçek makine kodu üretilmez. Komut süreleri işlemci ailesinin ortalamasıdır: delay(), millis(), PWM, kesme ve veri yolu zamanları doğrudur, çevrim sayan kod değildir.",
-        "Desteklenmeyen dil özellikleri (şablon tanımı, std::, gömülü assembler, ISR(...) vektörleri, donanım yazmaçlarının çoğu) satır numarasıyla bildirilir. Wi-Fi, Bluetooth, dosya sistemi ve FreeRTOS görevleri yoktur.",
+        "Desteklenmeyen dil özellikleri (şablon tanımı, std::, gömülü assembler, ISR(...) vektörleri, donanım yazmaçlarının çoğu) satır numarasıyla bildirilir. Wi-Fi yalnız ESP32, ESP8266 ve Pico W'de ve sanal ağda çalışır; Bluetooth, dosya sistemi ve FreeRTOS görevleri yoktur.",
         "Bacaklar sabit çıkış direnci ve ideal eşiklerle modellenir; bacak başına akım sınırı ve koruma diyotları yoktur."
       ],
       "validation": {
@@ -83624,7 +83624,7 @@
       ],
       "limitations": [
         "Program, uygulamanın kendi Arduino C++ yorumlayıcısında çalışır; gerçek makine kodu üretilmez. Komut süreleri işlemci ailesinin ortalamasıdır: delay(), millis(), PWM, kesme ve veri yolu zamanları doğrudur, çevrim sayan kod değildir.",
-        "Desteklenmeyen dil özellikleri (şablon tanımı, std::, gömülü assembler, ISR(...) vektörleri, donanım yazmaçlarının çoğu) satır numarasıyla bildirilir. Wi-Fi, Bluetooth, dosya sistemi ve FreeRTOS görevleri yoktur.",
+        "Desteklenmeyen dil özellikleri (şablon tanımı, std::, gömülü assembler, ISR(...) vektörleri, donanım yazmaçlarının çoğu) satır numarasıyla bildirilir. Wi-Fi yalnız ESP32, ESP8266 ve Pico W'de ve sanal ağda çalışır; Bluetooth, dosya sistemi ve FreeRTOS görevleri yoktur.",
         "Bacaklar sabit çıkış direnci ve ideal eşiklerle modellenir; bacak başına akım sınırı ve koruma diyotları yoktur."
       ],
       "validation": {
@@ -83940,7 +83940,7 @@
       ],
       "limitations": [
         "Program, uygulamanın kendi Arduino C++ yorumlayıcısında çalışır; gerçek makine kodu üretilmez. Komut süreleri işlemci ailesinin ortalamasıdır: delay(), millis(), PWM, kesme ve veri yolu zamanları doğrudur, çevrim sayan kod değildir.",
-        "Desteklenmeyen dil özellikleri (şablon tanımı, std::, gömülü assembler, ISR(...) vektörleri, donanım yazmaçlarının çoğu) satır numarasıyla bildirilir. Wi-Fi, Bluetooth, dosya sistemi ve FreeRTOS görevleri yoktur.",
+        "Desteklenmeyen dil özellikleri (şablon tanımı, std::, gömülü assembler, ISR(...) vektörleri, donanım yazmaçlarının çoğu) satır numarasıyla bildirilir. Wi-Fi yalnız ESP32, ESP8266 ve Pico W'de ve sanal ağda çalışır; Bluetooth, dosya sistemi ve FreeRTOS görevleri yoktur.",
         "Bacaklar sabit çıkış direnci ve ideal eşiklerle modellenir; bacak başına akım sınırı ve koruma diyotları yoktur."
       ],
       "validation": {
@@ -84694,7 +84694,7 @@
       "limitations": [
         "SPI hattı yalnızca ICSP başlığındadır (kütüphane parçasında bu başlık yoktur).",
         "Program, uygulamanın kendi Arduino C++ yorumlayıcısında çalışır; gerçek makine kodu üretilmez. Komut süreleri işlemci ailesinin ortalamasıdır: delay(), millis(), PWM, kesme ve veri yolu zamanları doğrudur, çevrim sayan kod değildir.",
-        "Desteklenmeyen dil özellikleri (şablon tanımı, std::, gömülü assembler, ISR(...) vektörleri, donanım yazmaçlarının çoğu) satır numarasıyla bildirilir. Wi-Fi, Bluetooth, dosya sistemi ve FreeRTOS görevleri yoktur.",
+        "Desteklenmeyen dil özellikleri (şablon tanımı, std::, gömülü assembler, ISR(...) vektörleri, donanım yazmaçlarının çoğu) satır numarasıyla bildirilir. Wi-Fi yalnız ESP32, ESP8266 ve Pico W'de ve sanal ağda çalışır; Bluetooth, dosya sistemi ve FreeRTOS görevleri yoktur.",
         "Bacaklar sabit çıkış direnci ve ideal eşiklerle modellenir; bacak başına akım sınırı ve koruma diyotları yoktur."
       ],
       "validation": {
@@ -85039,7 +85039,7 @@
       ],
       "limitations": [
         "Program, uygulamanın kendi Arduino C++ yorumlayıcısında çalışır; gerçek makine kodu üretilmez. Komut süreleri işlemci ailesinin ortalamasıdır: delay(), millis(), PWM, kesme ve veri yolu zamanları doğrudur, çevrim sayan kod değildir.",
-        "Desteklenmeyen dil özellikleri (şablon tanımı, std::, gömülü assembler, ISR(...) vektörleri, donanım yazmaçlarının çoğu) satır numarasıyla bildirilir. Wi-Fi, Bluetooth, dosya sistemi ve FreeRTOS görevleri yoktur.",
+        "Desteklenmeyen dil özellikleri (şablon tanımı, std::, gömülü assembler, ISR(...) vektörleri, donanım yazmaçlarının çoğu) satır numarasıyla bildirilir. Wi-Fi yalnız ESP32, ESP8266 ve Pico W'de ve sanal ağda çalışır; Bluetooth, dosya sistemi ve FreeRTOS görevleri yoktur.",
         "Bacaklar sabit çıkış direnci ve ideal eşiklerle modellenir; bacak başına akım sınırı ve koruma diyotları yoktur."
       ],
       "validation": {
@@ -85389,7 +85389,7 @@
       "limitations": [
         "Wi-Fi, Bluetooth ve kart üzerindeki algılayıcılar benzetilmez.",
         "Program, uygulamanın kendi Arduino C++ yorumlayıcısında çalışır; gerçek makine kodu üretilmez. Komut süreleri işlemci ailesinin ortalamasıdır: delay(), millis(), PWM, kesme ve veri yolu zamanları doğrudur, çevrim sayan kod değildir.",
-        "Desteklenmeyen dil özellikleri (şablon tanımı, std::, gömülü assembler, ISR(...) vektörleri, donanım yazmaçlarının çoğu) satır numarasıyla bildirilir. Wi-Fi, Bluetooth, dosya sistemi ve FreeRTOS görevleri yoktur.",
+        "Desteklenmeyen dil özellikleri (şablon tanımı, std::, gömülü assembler, ISR(...) vektörleri, donanım yazmaçlarının çoğu) satır numarasıyla bildirilir. Wi-Fi yalnız ESP32, ESP8266 ve Pico W'de ve sanal ağda çalışır; Bluetooth, dosya sistemi ve FreeRTOS görevleri yoktur.",
         "Bacaklar sabit çıkış direnci ve ideal eşiklerle modellenir; bacak başına akım sınırı ve koruma diyotları yoktur."
       ],
       "validation": {
@@ -85657,7 +85657,7 @@
       ],
       "limitations": [
         "Program, uygulamanın kendi Arduino C++ yorumlayıcısında çalışır; gerçek makine kodu üretilmez. Komut süreleri işlemci ailesinin ortalamasıdır: delay(), millis(), PWM, kesme ve veri yolu zamanları doğrudur, çevrim sayan kod değildir.",
-        "Desteklenmeyen dil özellikleri (şablon tanımı, std::, gömülü assembler, ISR(...) vektörleri, donanım yazmaçlarının çoğu) satır numarasıyla bildirilir. Wi-Fi, Bluetooth, dosya sistemi ve FreeRTOS görevleri yoktur.",
+        "Desteklenmeyen dil özellikleri (şablon tanımı, std::, gömülü assembler, ISR(...) vektörleri, donanım yazmaçlarının çoğu) satır numarasıyla bildirilir. Wi-Fi yalnız ESP32, ESP8266 ve Pico W'de ve sanal ağda çalışır; Bluetooth, dosya sistemi ve FreeRTOS görevleri yoktur.",
         "Bacaklar sabit çıkış direnci ve ideal eşiklerle modellenir; bacak başına akım sınırı ve koruma diyotları yoktur."
       ],
       "validation": {
@@ -85904,7 +85904,7 @@
       ],
       "limitations": [
         "Program, uygulamanın kendi Arduino C++ yorumlayıcısında çalışır; gerçek makine kodu üretilmez. Komut süreleri işlemci ailesinin ortalamasıdır: delay(), millis(), PWM, kesme ve veri yolu zamanları doğrudur, çevrim sayan kod değildir.",
-        "Desteklenmeyen dil özellikleri (şablon tanımı, std::, gömülü assembler, ISR(...) vektörleri, donanım yazmaçlarının çoğu) satır numarasıyla bildirilir. Wi-Fi, Bluetooth, dosya sistemi ve FreeRTOS görevleri yoktur.",
+        "Desteklenmeyen dil özellikleri (şablon tanımı, std::, gömülü assembler, ISR(...) vektörleri, donanım yazmaçlarının çoğu) satır numarasıyla bildirilir. Wi-Fi yalnız ESP32, ESP8266 ve Pico W'de ve sanal ağda çalışır; Bluetooth, dosya sistemi ve FreeRTOS görevleri yoktur.",
         "Bacaklar sabit çıkış direnci ve ideal eşiklerle modellenir; bacak başına akım sınırı ve koruma diyotları yoktur."
       ],
       "validation": {
@@ -86150,9 +86150,9 @@
         }
       ],
       "limitations": [
-        "Kartta programın kullanabileceği bir LED yoktur (LED_BUILTIN tanımsızdır). Wi-Fi ve Bluetooth benzetilmez.",
+        "Kartta programın kullanabileceği bir LED yoktur (LED_BUILTIN tanımsızdır). Wi-Fi sanal ağda çalışır (gerçek ağa çıkmaz); Bluetooth benzetilmez.",
         "Program, uygulamanın kendi Arduino C++ yorumlayıcısında çalışır; gerçek makine kodu üretilmez. Komut süreleri işlemci ailesinin ortalamasıdır: delay(), millis(), PWM, kesme ve veri yolu zamanları doğrudur, çevrim sayan kod değildir.",
-        "Desteklenmeyen dil özellikleri (şablon tanımı, std::, gömülü assembler, ISR(...) vektörleri, donanım yazmaçlarının çoğu) satır numarasıyla bildirilir. Wi-Fi, Bluetooth, dosya sistemi ve FreeRTOS görevleri yoktur.",
+        "Desteklenmeyen dil özellikleri (şablon tanımı, std::, gömülü assembler, ISR(...) vektörleri, donanım yazmaçlarının çoğu) satır numarasıyla bildirilir. Wi-Fi yalnız ESP32, ESP8266 ve Pico W'de ve sanal ağda çalışır; Bluetooth, dosya sistemi ve FreeRTOS görevleri yoktur.",
         "Bacaklar sabit çıkış direnci ve ideal eşiklerle modellenir; bacak başına akım sınırı ve koruma diyotları yoktur."
       ],
       "validation": {
@@ -86666,9 +86666,9 @@
         }
       ],
       "limitations": [
-        "GPIO6–GPIO11 modülün flash belleğine bağlıdır ve kullanılamaz. Wi-Fi, Bluetooth, dokunmatik uçlar ve FreeRTOS görevleri benzetilmez.",
+        "GPIO6–GPIO11 modülün flash belleğine bağlıdır ve kullanılamaz. Wi-Fi sanal ağda çalışır (gerçek ağa çıkmaz); Bluetooth, dokunmatik uçlar ve FreeRTOS görevleri benzetilmez.",
         "Program, uygulamanın kendi Arduino C++ yorumlayıcısında çalışır; gerçek makine kodu üretilmez. Komut süreleri işlemci ailesinin ortalamasıdır: delay(), millis(), PWM, kesme ve veri yolu zamanları doğrudur, çevrim sayan kod değildir.",
-        "Desteklenmeyen dil özellikleri (şablon tanımı, std::, gömülü assembler, ISR(...) vektörleri, donanım yazmaçlarının çoğu) satır numarasıyla bildirilir. Wi-Fi, Bluetooth, dosya sistemi ve FreeRTOS görevleri yoktur.",
+        "Desteklenmeyen dil özellikleri (şablon tanımı, std::, gömülü assembler, ISR(...) vektörleri, donanım yazmaçlarının çoğu) satır numarasıyla bildirilir. Wi-Fi yalnız ESP32, ESP8266 ve Pico W'de ve sanal ağda çalışır; Bluetooth, dosya sistemi ve FreeRTOS görevleri yoktur.",
         "Bacaklar sabit çıkış direnci ve ideal eşiklerle modellenir; bacak başına akım sınırı ve koruma diyotları yoktur."
       ],
       "validation": {
@@ -87042,9 +87042,9 @@
         }
       ],
       "limitations": [
-        "Wi-Fi benzetilmez. A0 girişi kartlarda 0–3,3 V aralığındadır.",
+        "Wi-Fi sanal ağda çalışır (gerçek ağa çıkmaz). A0 girişi kartlarda 0–3,3 V aralığındadır.",
         "Program, uygulamanın kendi Arduino C++ yorumlayıcısında çalışır; gerçek makine kodu üretilmez. Komut süreleri işlemci ailesinin ortalamasıdır: delay(), millis(), PWM, kesme ve veri yolu zamanları doğrudur, çevrim sayan kod değildir.",
-        "Desteklenmeyen dil özellikleri (şablon tanımı, std::, gömülü assembler, ISR(...) vektörleri, donanım yazmaçlarının çoğu) satır numarasıyla bildirilir. Wi-Fi, Bluetooth, dosya sistemi ve FreeRTOS görevleri yoktur.",
+        "Desteklenmeyen dil özellikleri (şablon tanımı, std::, gömülü assembler, ISR(...) vektörleri, donanım yazmaçlarının çoğu) satır numarasıyla bildirilir. Wi-Fi yalnız ESP32, ESP8266 ve Pico W'de ve sanal ağda çalışır; Bluetooth, dosya sistemi ve FreeRTOS görevleri yoktur.",
         "Bacaklar sabit çıkış direnci ve ideal eşiklerle modellenir; bacak başına akım sınırı ve koruma diyotları yoktur."
       ],
       "validation": {
@@ -87333,9 +87333,9 @@
         }
       ],
       "limitations": [
-        "Modülün ADC girişi 0–1 V aralığındadır. EN ucu yüksek olmadan modül çalışmaz. Wi-Fi benzetilmez.",
+        "Modülün ADC girişi 0–1 V aralığındadır. EN ucu yüksek olmadan modül çalışmaz. Wi-Fi sanal ağda çalışır (gerçek ağa çıkmaz).",
         "Program, uygulamanın kendi Arduino C++ yorumlayıcısında çalışır; gerçek makine kodu üretilmez. Komut süreleri işlemci ailesinin ortalamasıdır: delay(), millis(), PWM, kesme ve veri yolu zamanları doğrudur, çevrim sayan kod değildir.",
-        "Desteklenmeyen dil özellikleri (şablon tanımı, std::, gömülü assembler, ISR(...) vektörleri, donanım yazmaçlarının çoğu) satır numarasıyla bildirilir. Wi-Fi, Bluetooth, dosya sistemi ve FreeRTOS görevleri yoktur.",
+        "Desteklenmeyen dil özellikleri (şablon tanımı, std::, gömülü assembler, ISR(...) vektörleri, donanım yazmaçlarının çoğu) satır numarasıyla bildirilir. Wi-Fi yalnız ESP32, ESP8266 ve Pico W'de ve sanal ağda çalışır; Bluetooth, dosya sistemi ve FreeRTOS görevleri yoktur.",
         "Bacaklar sabit çıkış direnci ve ideal eşiklerle modellenir; bacak başına akım sınırı ve koruma diyotları yoktur."
       ],
       "validation": {
@@ -87806,7 +87806,7 @@
       "limitations": [
         "MicroPython, PIO, ikinci çekirdek ve USB aygıt işlevleri benzetilmez; program Arduino diliyle yazılır.",
         "Program, uygulamanın kendi Arduino C++ yorumlayıcısında çalışır; gerçek makine kodu üretilmez. Komut süreleri işlemci ailesinin ortalamasıdır: delay(), millis(), PWM, kesme ve veri yolu zamanları doğrudur, çevrim sayan kod değildir.",
-        "Desteklenmeyen dil özellikleri (şablon tanımı, std::, gömülü assembler, ISR(...) vektörleri, donanım yazmaçlarının çoğu) satır numarasıyla bildirilir. Wi-Fi, Bluetooth, dosya sistemi ve FreeRTOS görevleri yoktur.",
+        "Desteklenmeyen dil özellikleri (şablon tanımı, std::, gömülü assembler, ISR(...) vektörleri, donanım yazmaçlarının çoğu) satır numarasıyla bildirilir. Wi-Fi yalnız ESP32, ESP8266 ve Pico W'de ve sanal ağda çalışır; Bluetooth, dosya sistemi ve FreeRTOS görevleri yoktur.",
         "Bacaklar sabit çıkış direnci ve ideal eşiklerle modellenir; bacak başına akım sınırı ve koruma diyotları yoktur."
       ],
       "validation": {
@@ -88269,9 +88269,9 @@
         }
       ],
       "limitations": [
-        "Wi-Fi / Bluetooth ve MicroPython benzetilmez; kart LED'i (LED_BUILTIN) kablosuz yongaya bağlıdır ve yalnızca durum olarak gösterilir.",
+        "Wi-Fi sanal ağda çalışır (gerçek ağa çıkmaz); Bluetooth benzetilmez; kart LED'i (LED_BUILTIN) kablosuz yongaya bağlıdır ve yalnızca durum olarak gösterilir.",
         "Program, uygulamanın kendi Arduino C++ yorumlayıcısında çalışır; gerçek makine kodu üretilmez. Komut süreleri işlemci ailesinin ortalamasıdır: delay(), millis(), PWM, kesme ve veri yolu zamanları doğrudur, çevrim sayan kod değildir.",
-        "Desteklenmeyen dil özellikleri (şablon tanımı, std::, gömülü assembler, ISR(...) vektörleri, donanım yazmaçlarının çoğu) satır numarasıyla bildirilir. Wi-Fi, Bluetooth, dosya sistemi ve FreeRTOS görevleri yoktur.",
+        "Desteklenmeyen dil özellikleri (şablon tanımı, std::, gömülü assembler, ISR(...) vektörleri, donanım yazmaçlarının çoğu) satır numarasıyla bildirilir. Wi-Fi yalnız ESP32, ESP8266 ve Pico W'de ve sanal ağda çalışır; Bluetooth, dosya sistemi ve FreeRTOS görevleri yoktur.",
         "Bacaklar sabit çıkış direnci ve ideal eşiklerle modellenir; bacak başına akım sınırı ve koruma diyotları yoktur."
       ],
       "validation": {
@@ -88818,7 +88818,7 @@
       "limitations": [
         "Çekirdek düzenleyicisi, flash belleği ve kristal bağlantıları denetlenmez; program doğrudan yongaya yüklenmiş sayılır.",
         "Program, uygulamanın kendi Arduino C++ yorumlayıcısında çalışır; gerçek makine kodu üretilmez. Komut süreleri işlemci ailesinin ortalamasıdır: delay(), millis(), PWM, kesme ve veri yolu zamanları doğrudur, çevrim sayan kod değildir.",
-        "Desteklenmeyen dil özellikleri (şablon tanımı, std::, gömülü assembler, ISR(...) vektörleri, donanım yazmaçlarının çoğu) satır numarasıyla bildirilir. Wi-Fi, Bluetooth, dosya sistemi ve FreeRTOS görevleri yoktur.",
+        "Desteklenmeyen dil özellikleri (şablon tanımı, std::, gömülü assembler, ISR(...) vektörleri, donanım yazmaçlarının çoğu) satır numarasıyla bildirilir. Wi-Fi yalnız ESP32, ESP8266 ve Pico W'de ve sanal ağda çalışır; Bluetooth, dosya sistemi ve FreeRTOS görevleri yoktur.",
         "Bacaklar sabit çıkış direnci ve ideal eşiklerle modellenir; bacak başına akım sınırı ve koruma diyotları yoktur."
       ],
       "validation": {
@@ -89281,7 +89281,7 @@
       ],
       "limitations": [
         "Program, uygulamanın kendi Arduino C++ yorumlayıcısında çalışır; gerçek makine kodu üretilmez. Komut süreleri işlemci ailesinin ortalamasıdır: delay(), millis(), PWM, kesme ve veri yolu zamanları doğrudur, çevrim sayan kod değildir.",
-        "Desteklenmeyen dil özellikleri (şablon tanımı, std::, gömülü assembler, ISR(...) vektörleri, donanım yazmaçlarının çoğu) satır numarasıyla bildirilir. Wi-Fi, Bluetooth, dosya sistemi ve FreeRTOS görevleri yoktur.",
+        "Desteklenmeyen dil özellikleri (şablon tanımı, std::, gömülü assembler, ISR(...) vektörleri, donanım yazmaçlarının çoğu) satır numarasıyla bildirilir. Wi-Fi yalnız ESP32, ESP8266 ve Pico W'de ve sanal ağda çalışır; Bluetooth, dosya sistemi ve FreeRTOS görevleri yoktur.",
         "Bacaklar sabit çıkış direnci ve ideal eşiklerle modellenir; bacak başına akım sınırı ve koruma diyotları yoktur."
       ],
       "validation": {
@@ -89743,7 +89743,7 @@
       ],
       "limitations": [
         "Program, uygulamanın kendi Arduino C++ yorumlayıcısında çalışır; gerçek makine kodu üretilmez. Komut süreleri işlemci ailesinin ortalamasıdır: delay(), millis(), PWM, kesme ve veri yolu zamanları doğrudur, çevrim sayan kod değildir.",
-        "Desteklenmeyen dil özellikleri (şablon tanımı, std::, gömülü assembler, ISR(...) vektörleri, donanım yazmaçlarının çoğu) satır numarasıyla bildirilir. Wi-Fi, Bluetooth, dosya sistemi ve FreeRTOS görevleri yoktur.",
+        "Desteklenmeyen dil özellikleri (şablon tanımı, std::, gömülü assembler, ISR(...) vektörleri, donanım yazmaçlarının çoğu) satır numarasıyla bildirilir. Wi-Fi yalnız ESP32, ESP8266 ve Pico W'de ve sanal ağda çalışır; Bluetooth, dosya sistemi ve FreeRTOS görevleri yoktur.",
         "Bacaklar sabit çıkış direnci ve ideal eşiklerle modellenir; bacak başına akım sınırı ve koruma diyotları yoktur."
       ],
       "validation": {
@@ -90255,7 +90255,7 @@
       ],
       "limitations": [
         "Program, uygulamanın kendi Arduino C++ yorumlayıcısında çalışır; gerçek makine kodu üretilmez. Komut süreleri işlemci ailesinin ortalamasıdır: delay(), millis(), PWM, kesme ve veri yolu zamanları doğrudur, çevrim sayan kod değildir.",
-        "Desteklenmeyen dil özellikleri (şablon tanımı, std::, gömülü assembler, ISR(...) vektörleri, donanım yazmaçlarının çoğu) satır numarasıyla bildirilir. Wi-Fi, Bluetooth, dosya sistemi ve FreeRTOS görevleri yoktur.",
+        "Desteklenmeyen dil özellikleri (şablon tanımı, std::, gömülü assembler, ISR(...) vektörleri, donanım yazmaçlarının çoğu) satır numarasıyla bildirilir. Wi-Fi yalnız ESP32, ESP8266 ve Pico W'de ve sanal ağda çalışır; Bluetooth, dosya sistemi ve FreeRTOS görevleri yoktur.",
         "Bacaklar sabit çıkış direnci ve ideal eşiklerle modellenir; bacak başına akım sınırı ve koruma diyotları yoktur."
       ],
       "validation": {
@@ -90859,7 +90859,7 @@
       ],
       "limitations": [
         "Program, uygulamanın kendi Arduino C++ yorumlayıcısında çalışır; gerçek makine kodu üretilmez. Komut süreleri işlemci ailesinin ortalamasıdır: delay(), millis(), PWM, kesme ve veri yolu zamanları doğrudur, çevrim sayan kod değildir.",
-        "Desteklenmeyen dil özellikleri (şablon tanımı, std::, gömülü assembler, ISR(...) vektörleri, donanım yazmaçlarının çoğu) satır numarasıyla bildirilir. Wi-Fi, Bluetooth, dosya sistemi ve FreeRTOS görevleri yoktur.",
+        "Desteklenmeyen dil özellikleri (şablon tanımı, std::, gömülü assembler, ISR(...) vektörleri, donanım yazmaçlarının çoğu) satır numarasıyla bildirilir. Wi-Fi yalnız ESP32, ESP8266 ve Pico W'de ve sanal ağda çalışır; Bluetooth, dosya sistemi ve FreeRTOS görevleri yoktur.",
         "Bacaklar sabit çıkış direnci ve ideal eşiklerle modellenir; bacak başına akım sınırı ve koruma diyotları yoktur."
       ],
       "validation": {
@@ -91134,7 +91134,7 @@
       ],
       "limitations": [
         "Program, uygulamanın kendi Arduino C++ yorumlayıcısında çalışır; gerçek makine kodu üretilmez. Komut süreleri işlemci ailesinin ortalamasıdır: delay(), millis(), PWM, kesme ve veri yolu zamanları doğrudur, çevrim sayan kod değildir.",
-        "Desteklenmeyen dil özellikleri (şablon tanımı, std::, gömülü assembler, ISR(...) vektörleri, donanım yazmaçlarının çoğu) satır numarasıyla bildirilir. Wi-Fi, Bluetooth, dosya sistemi ve FreeRTOS görevleri yoktur.",
+        "Desteklenmeyen dil özellikleri (şablon tanımı, std::, gömülü assembler, ISR(...) vektörleri, donanım yazmaçlarının çoğu) satır numarasıyla bildirilir. Wi-Fi yalnız ESP32, ESP8266 ve Pico W'de ve sanal ağda çalışır; Bluetooth, dosya sistemi ve FreeRTOS görevleri yoktur.",
         "Bacaklar sabit çıkış direnci ve ideal eşiklerle modellenir; bacak başına akım sınırı ve koruma diyotları yoktur."
       ],
       "validation": {
@@ -91591,7 +91591,7 @@
       "limitations": [
         "Linux ve Python çalıştırılmaz: GPIO bacakları, BCM numarasıyla, Arduino diliyle yazılmış programla sürülür. Analog giriş yoktur.",
         "Program, uygulamanın kendi Arduino C++ yorumlayıcısında çalışır; gerçek makine kodu üretilmez. Komut süreleri işlemci ailesinin ortalamasıdır: delay(), millis(), PWM, kesme ve veri yolu zamanları doğrudur, çevrim sayan kod değildir.",
-        "Desteklenmeyen dil özellikleri (şablon tanımı, std::, gömülü assembler, ISR(...) vektörleri, donanım yazmaçlarının çoğu) satır numarasıyla bildirilir. Wi-Fi, Bluetooth, dosya sistemi ve FreeRTOS görevleri yoktur.",
+        "Desteklenmeyen dil özellikleri (şablon tanımı, std::, gömülü assembler, ISR(...) vektörleri, donanım yazmaçlarının çoğu) satır numarasıyla bildirilir. Wi-Fi yalnız ESP32, ESP8266 ve Pico W'de ve sanal ağda çalışır; Bluetooth, dosya sistemi ve FreeRTOS görevleri yoktur.",
         "Bacaklar sabit çıkış direnci ve ideal eşiklerle modellenir; bacak başına akım sınırı ve koruma diyotları yoktur."
       ],
       "validation": {
@@ -91936,7 +91936,7 @@
       "limitations": [
         "Bacak numaraları Arduino Uno ile aynıdır: PD0–PD7 = 0–7, PB0–PB5 = 8–13, PC0–PC5 = A0–A5, PB6/PB7 = 20/21.",
         "Program, uygulamanın kendi Arduino C++ yorumlayıcısında çalışır; gerçek makine kodu üretilmez. Komut süreleri işlemci ailesinin ortalamasıdır: delay(), millis(), PWM, kesme ve veri yolu zamanları doğrudur, çevrim sayan kod değildir.",
-        "Desteklenmeyen dil özellikleri (şablon tanımı, std::, gömülü assembler, ISR(...) vektörleri, donanım yazmaçlarının çoğu) satır numarasıyla bildirilir. Wi-Fi, Bluetooth, dosya sistemi ve FreeRTOS görevleri yoktur.",
+        "Desteklenmeyen dil özellikleri (şablon tanımı, std::, gömülü assembler, ISR(...) vektörleri, donanım yazmaçlarının çoğu) satır numarasıyla bildirilir. Wi-Fi yalnız ESP32, ESP8266 ve Pico W'de ve sanal ağda çalışır; Bluetooth, dosya sistemi ve FreeRTOS görevleri yoktur.",
         "Bacaklar sabit çıkış direnci ve ideal eşiklerle modellenir; bacak başına akım sınırı ve koruma diyotları yoktur."
       ],
       "validation": {
@@ -92277,7 +92277,7 @@
       "limitations": [
         "Bacak numaraları Arduino Uno ile aynıdır; donanım PWM çıkışları 9, 10 ve 11 numaralardadır.",
         "Program, uygulamanın kendi Arduino C++ yorumlayıcısında çalışır; gerçek makine kodu üretilmez. Komut süreleri işlemci ailesinin ortalamasıdır: delay(), millis(), PWM, kesme ve veri yolu zamanları doğrudur, çevrim sayan kod değildir.",
-        "Desteklenmeyen dil özellikleri (şablon tanımı, std::, gömülü assembler, ISR(...) vektörleri, donanım yazmaçlarının çoğu) satır numarasıyla bildirilir. Wi-Fi, Bluetooth, dosya sistemi ve FreeRTOS görevleri yoktur.",
+        "Desteklenmeyen dil özellikleri (şablon tanımı, std::, gömülü assembler, ISR(...) vektörleri, donanım yazmaçlarının çoğu) satır numarasıyla bildirilir. Wi-Fi yalnız ESP32, ESP8266 ve Pico W'de ve sanal ağda çalışır; Bluetooth, dosya sistemi ve FreeRTOS görevleri yoktur.",
         "Bacaklar sabit çıkış direnci ve ideal eşiklerle modellenir; bacak başına akım sınırı ve koruma diyotları yoktur."
       ],
       "validation": {
@@ -92666,7 +92666,7 @@
       "limitations": [
         "Bacak numaraları Arduino Leonardo ile aynıdır. USB aygıt işlevleri (klavye, fare) benzetilmez; Serial, USB seri bağlantı noktasıdır.",
         "Program, uygulamanın kendi Arduino C++ yorumlayıcısında çalışır; gerçek makine kodu üretilmez. Komut süreleri işlemci ailesinin ortalamasıdır: delay(), millis(), PWM, kesme ve veri yolu zamanları doğrudur, çevrim sayan kod değildir.",
-        "Desteklenmeyen dil özellikleri (şablon tanımı, std::, gömülü assembler, ISR(...) vektörleri, donanım yazmaçlarının çoğu) satır numarasıyla bildirilir. Wi-Fi, Bluetooth, dosya sistemi ve FreeRTOS görevleri yoktur.",
+        "Desteklenmeyen dil özellikleri (şablon tanımı, std::, gömülü assembler, ISR(...) vektörleri, donanım yazmaçlarının çoğu) satır numarasıyla bildirilir. Wi-Fi yalnız ESP32, ESP8266 ve Pico W'de ve sanal ağda çalışır; Bluetooth, dosya sistemi ve FreeRTOS görevleri yoktur.",
         "Bacaklar sabit çıkış direnci ve ideal eşiklerle modellenir; bacak başına akım sınırı ve koruma diyotları yoktur."
       ],
       "validation": {
@@ -93081,7 +93081,7 @@
       "limitations": [
         "Bacak numaraları: PB0–PB7 = 0–7, PD0–PD7 = 8–15, PC0–PC7 = 16–23, PA0–PA7 = 24–31 (A0–A7).",
         "Program, uygulamanın kendi Arduino C++ yorumlayıcısında çalışır; gerçek makine kodu üretilmez. Komut süreleri işlemci ailesinin ortalamasıdır: delay(), millis(), PWM, kesme ve veri yolu zamanları doğrudur, çevrim sayan kod değildir.",
-        "Desteklenmeyen dil özellikleri (şablon tanımı, std::, gömülü assembler, ISR(...) vektörleri, donanım yazmaçlarının çoğu) satır numarasıyla bildirilir. Wi-Fi, Bluetooth, dosya sistemi ve FreeRTOS görevleri yoktur.",
+        "Desteklenmeyen dil özellikleri (şablon tanımı, std::, gömülü assembler, ISR(...) vektörleri, donanım yazmaçlarının çoğu) satır numarasıyla bildirilir. Wi-Fi yalnız ESP32, ESP8266 ve Pico W'de ve sanal ağda çalışır; Bluetooth, dosya sistemi ve FreeRTOS görevleri yoktur.",
         "Bacaklar sabit çıkış direnci ve ideal eşiklerle modellenir; bacak başına akım sınırı ve koruma diyotları yoktur."
       ],
       "validation": {
@@ -93496,7 +93496,7 @@
       "limitations": [
         "Bacak numaraları: PB0–PB7 = 0–7, PD0–PD7 = 8–15, PC0–PC7 = 16–23, PA0–PA7 = 24–31 (A0–A7).",
         "Program, uygulamanın kendi Arduino C++ yorumlayıcısında çalışır; gerçek makine kodu üretilmez. Komut süreleri işlemci ailesinin ortalamasıdır: delay(), millis(), PWM, kesme ve veri yolu zamanları doğrudur, çevrim sayan kod değildir.",
-        "Desteklenmeyen dil özellikleri (şablon tanımı, std::, gömülü assembler, ISR(...) vektörleri, donanım yazmaçlarının çoğu) satır numarasıyla bildirilir. Wi-Fi, Bluetooth, dosya sistemi ve FreeRTOS görevleri yoktur.",
+        "Desteklenmeyen dil özellikleri (şablon tanımı, std::, gömülü assembler, ISR(...) vektörleri, donanım yazmaçlarının çoğu) satır numarasıyla bildirilir. Wi-Fi yalnız ESP32, ESP8266 ve Pico W'de ve sanal ağda çalışır; Bluetooth, dosya sistemi ve FreeRTOS görevleri yoktur.",
         "Bacaklar sabit çıkış direnci ve ideal eşiklerle modellenir; bacak başına akım sınırı ve koruma diyotları yoktur."
       ],
       "validation": {
@@ -93680,7 +93680,7 @@
       "limitations": [
         "Bacak numaraları: PB0–PB4 = 0–4; A1 = PB2, A2 = PB4, A3 = PB3. Serial yazılımla üretilir (RX = PB1, TX = PB0).",
         "Program, uygulamanın kendi Arduino C++ yorumlayıcısında çalışır; gerçek makine kodu üretilmez. Komut süreleri işlemci ailesinin ortalamasıdır: delay(), millis(), PWM, kesme ve veri yolu zamanları doğrudur, çevrim sayan kod değildir.",
-        "Desteklenmeyen dil özellikleri (şablon tanımı, std::, gömülü assembler, ISR(...) vektörleri, donanım yazmaçlarının çoğu) satır numarasıyla bildirilir. Wi-Fi, Bluetooth, dosya sistemi ve FreeRTOS görevleri yoktur.",
+        "Desteklenmeyen dil özellikleri (şablon tanımı, std::, gömülü assembler, ISR(...) vektörleri, donanım yazmaçlarının çoğu) satır numarasıyla bildirilir. Wi-Fi yalnız ESP32, ESP8266 ve Pico W'de ve sanal ağda çalışır; Bluetooth, dosya sistemi ve FreeRTOS görevleri yoktur.",
         "Bacaklar sabit çıkış direnci ve ideal eşiklerle modellenir; bacak başına akım sınırı ve koruma diyotları yoktur."
       ],
       "validation": {
@@ -93861,7 +93861,7 @@
       "limitations": [
         "Bacak numaraları: PB0–PB4 = 0–4; A1 = PB2, A2 = PB4, A3 = PB3. Seri kapısı ve I²C birimi yoktur.",
         "Program, uygulamanın kendi Arduino C++ yorumlayıcısında çalışır; gerçek makine kodu üretilmez. Komut süreleri işlemci ailesinin ortalamasıdır: delay(), millis(), PWM, kesme ve veri yolu zamanları doğrudur, çevrim sayan kod değildir.",
-        "Desteklenmeyen dil özellikleri (şablon tanımı, std::, gömülü assembler, ISR(...) vektörleri, donanım yazmaçlarının çoğu) satır numarasıyla bildirilir. Wi-Fi, Bluetooth, dosya sistemi ve FreeRTOS görevleri yoktur.",
+        "Desteklenmeyen dil özellikleri (şablon tanımı, std::, gömülü assembler, ISR(...) vektörleri, donanım yazmaçlarının çoğu) satır numarasıyla bildirilir. Wi-Fi yalnız ESP32, ESP8266 ve Pico W'de ve sanal ağda çalışır; Bluetooth, dosya sistemi ve FreeRTOS görevleri yoktur.",
         "Bacaklar sabit çıkış direnci ve ideal eşiklerle modellenir; bacak başına akım sınırı ve koruma diyotları yoktur."
       ],
       "validation": {
@@ -94093,7 +94093,7 @@
       "limitations": [
         "Bacak numaraları: PA0–PA7 = 0–7 (A0–A7), PB2 = 8, PB1 = 9, PB0 = 10.",
         "Program, uygulamanın kendi Arduino C++ yorumlayıcısında çalışır; gerçek makine kodu üretilmez. Komut süreleri işlemci ailesinin ortalamasıdır: delay(), millis(), PWM, kesme ve veri yolu zamanları doğrudur, çevrim sayan kod değildir.",
-        "Desteklenmeyen dil özellikleri (şablon tanımı, std::, gömülü assembler, ISR(...) vektörleri, donanım yazmaçlarının çoğu) satır numarasıyla bildirilir. Wi-Fi, Bluetooth, dosya sistemi ve FreeRTOS görevleri yoktur.",
+        "Desteklenmeyen dil özellikleri (şablon tanımı, std::, gömülü assembler, ISR(...) vektörleri, donanım yazmaçlarının çoğu) satır numarasıyla bildirilir. Wi-Fi yalnız ESP32, ESP8266 ve Pico W'de ve sanal ağda çalışır; Bluetooth, dosya sistemi ve FreeRTOS görevleri yoktur.",
         "Bacaklar sabit çıkış direnci ve ideal eşiklerle modellenir; bacak başına akım sınırı ve koruma diyotları yoktur."
       ],
       "validation": {
@@ -94370,7 +94370,7 @@
       "limitations": [
         "Bacak numaraları: PD0 = 0, PD1 = 1, PD2–PD6 = 4–8, PB0–PB7 = 9–16. ADC yoktur.",
         "Program, uygulamanın kendi Arduino C++ yorumlayıcısında çalışır; gerçek makine kodu üretilmez. Komut süreleri işlemci ailesinin ortalamasıdır: delay(), millis(), PWM, kesme ve veri yolu zamanları doğrudur, çevrim sayan kod değildir.",
-        "Desteklenmeyen dil özellikleri (şablon tanımı, std::, gömülü assembler, ISR(...) vektörleri, donanım yazmaçlarının çoğu) satır numarasıyla bildirilir. Wi-Fi, Bluetooth, dosya sistemi ve FreeRTOS görevleri yoktur.",
+        "Desteklenmeyen dil özellikleri (şablon tanımı, std::, gömülü assembler, ISR(...) vektörleri, donanım yazmaçlarının çoğu) satır numarasıyla bildirilir. Wi-Fi yalnız ESP32, ESP8266 ve Pico W'de ve sanal ağda çalışır; Bluetooth, dosya sistemi ve FreeRTOS görevleri yoktur.",
         "Bacaklar sabit çıkış direnci ve ideal eşiklerle modellenir; bacak başına akım sınırı ve koruma diyotları yoktur."
       ],
       "validation": {
@@ -94796,7 +94796,7 @@
       "limitations": [
         "Makine kodu (HEX) çalıştırılmaz: bacaklar Arduino diliyle yazılmış programla sürülür. Bacak adları P1_0 biçimindedir (P0 = 0–7, P1 = 8–15, P2 = 16–23, P3 = 24–31). Açılışta kapı çıkışları yüksek empedanstadır.",
         "Program, uygulamanın kendi Arduino C++ yorumlayıcısında çalışır; gerçek makine kodu üretilmez. Komut süreleri işlemci ailesinin ortalamasıdır: delay(), millis(), PWM, kesme ve veri yolu zamanları doğrudur, çevrim sayan kod değildir.",
-        "Desteklenmeyen dil özellikleri (şablon tanımı, std::, gömülü assembler, ISR(...) vektörleri, donanım yazmaçlarının çoğu) satır numarasıyla bildirilir. Wi-Fi, Bluetooth, dosya sistemi ve FreeRTOS görevleri yoktur.",
+        "Desteklenmeyen dil özellikleri (şablon tanımı, std::, gömülü assembler, ISR(...) vektörleri, donanım yazmaçlarının çoğu) satır numarasıyla bildirilir. Wi-Fi yalnız ESP32, ESP8266 ve Pico W'de ve sanal ağda çalışır; Bluetooth, dosya sistemi ve FreeRTOS görevleri yoktur.",
         "Bacaklar sabit çıkış direnci ve ideal eşiklerle modellenir; bacak başına akım sınırı ve koruma diyotları yoktur."
       ],
       "validation": {
@@ -95065,7 +95065,7 @@
       "limitations": [
         "Makine kodu (HEX) çalıştırılmaz: bacaklar Arduino diliyle yazılmış programla, P1_0 / P3_0 adlarıyla sürülür.",
         "Program, uygulamanın kendi Arduino C++ yorumlayıcısında çalışır; gerçek makine kodu üretilmez. Komut süreleri işlemci ailesinin ortalamasıdır: delay(), millis(), PWM, kesme ve veri yolu zamanları doğrudur, çevrim sayan kod değildir.",
-        "Desteklenmeyen dil özellikleri (şablon tanımı, std::, gömülü assembler, ISR(...) vektörleri, donanım yazmaçlarının çoğu) satır numarasıyla bildirilir. Wi-Fi, Bluetooth, dosya sistemi ve FreeRTOS görevleri yoktur.",
+        "Desteklenmeyen dil özellikleri (şablon tanımı, std::, gömülü assembler, ISR(...) vektörleri, donanım yazmaçlarının çoğu) satır numarasıyla bildirilir. Wi-Fi yalnız ESP32, ESP8266 ve Pico W'de ve sanal ağda çalışır; Bluetooth, dosya sistemi ve FreeRTOS görevleri yoktur.",
         "Bacaklar sabit çıkış direnci ve ideal eşiklerle modellenir; bacak başına akım sınırı ve koruma diyotları yoktur."
       ],
       "validation": {
@@ -95254,7 +95254,7 @@
       "limitations": [
         "Makine kodu (HEX) çalıştırılmaz: bacaklar Arduino diliyle yazılmış programla, GP0–GP5 adlarıyla sürülür.",
         "Program, uygulamanın kendi Arduino C++ yorumlayıcısında çalışır; gerçek makine kodu üretilmez. Komut süreleri işlemci ailesinin ortalamasıdır: delay(), millis(), PWM, kesme ve veri yolu zamanları doğrudur, çevrim sayan kod değildir.",
-        "Desteklenmeyen dil özellikleri (şablon tanımı, std::, gömülü assembler, ISR(...) vektörleri, donanım yazmaçlarının çoğu) satır numarasıyla bildirilir. Wi-Fi, Bluetooth, dosya sistemi ve FreeRTOS görevleri yoktur.",
+        "Desteklenmeyen dil özellikleri (şablon tanımı, std::, gömülü assembler, ISR(...) vektörleri, donanım yazmaçlarının çoğu) satır numarasıyla bildirilir. Wi-Fi yalnız ESP32, ESP8266 ve Pico W'de ve sanal ağda çalışır; Bluetooth, dosya sistemi ve FreeRTOS görevleri yoktur.",
         "Bacaklar sabit çıkış direnci ve ideal eşiklerle modellenir; bacak başına akım sınırı ve koruma diyotları yoktur."
       ],
       "validation": {
@@ -95537,7 +95537,7 @@
       "limitations": [
         "Makine kodu (HEX) çalıştırılmaz: bacaklar Arduino diliyle yazılmış programla, RA0–RA7, RB0–RB7 adlarıyla sürülür.",
         "Program, uygulamanın kendi Arduino C++ yorumlayıcısında çalışır; gerçek makine kodu üretilmez. Komut süreleri işlemci ailesinin ortalamasıdır: delay(), millis(), PWM, kesme ve veri yolu zamanları doğrudur, çevrim sayan kod değildir.",
-        "Desteklenmeyen dil özellikleri (şablon tanımı, std::, gömülü assembler, ISR(...) vektörleri, donanım yazmaçlarının çoğu) satır numarasıyla bildirilir. Wi-Fi, Bluetooth, dosya sistemi ve FreeRTOS görevleri yoktur.",
+        "Desteklenmeyen dil özellikleri (şablon tanımı, std::, gömülü assembler, ISR(...) vektörleri, donanım yazmaçlarının çoğu) satır numarasıyla bildirilir. Wi-Fi yalnız ESP32, ESP8266 ve Pico W'de ve sanal ağda çalışır; Bluetooth, dosya sistemi ve FreeRTOS görevleri yoktur.",
         "Bacaklar sabit çıkış direnci ve ideal eşiklerle modellenir; bacak başına akım sınırı ve koruma diyotları yoktur."
       ],
       "validation": {
@@ -95820,7 +95820,7 @@
       "limitations": [
         "Makine kodu (HEX) çalıştırılmaz: bacaklar Arduino diliyle yazılmış programla, RA0–RA5, RB4–RB7, RC0–RC7 adlarıyla sürülür.",
         "Program, uygulamanın kendi Arduino C++ yorumlayıcısında çalışır; gerçek makine kodu üretilmez. Komut süreleri işlemci ailesinin ortalamasıdır: delay(), millis(), PWM, kesme ve veri yolu zamanları doğrudur, çevrim sayan kod değildir.",
-        "Desteklenmeyen dil özellikleri (şablon tanımı, std::, gömülü assembler, ISR(...) vektörleri, donanım yazmaçlarının çoğu) satır numarasıyla bildirilir. Wi-Fi, Bluetooth, dosya sistemi ve FreeRTOS görevleri yoktur.",
+        "Desteklenmeyen dil özellikleri (şablon tanımı, std::, gömülü assembler, ISR(...) vektörleri, donanım yazmaçlarının çoğu) satır numarasıyla bildirilir. Wi-Fi yalnız ESP32, ESP8266 ve Pico W'de ve sanal ağda çalışır; Bluetooth, dosya sistemi ve FreeRTOS görevleri yoktur.",
         "Bacaklar sabit çıkış direnci ve ideal eşiklerle modellenir; bacak başına akım sınırı ve koruma diyotları yoktur."
       ],
       "validation": {
@@ -96183,7 +96183,7 @@
       "limitations": [
         "Makine kodu (HEX) çalıştırılmaz: bacaklar Arduino diliyle yazılmış programla, RA0–RA7, RB0–RB7, RC0–RC7 adlarıyla sürülür.",
         "Program, uygulamanın kendi Arduino C++ yorumlayıcısında çalışır; gerçek makine kodu üretilmez. Komut süreleri işlemci ailesinin ortalamasıdır: delay(), millis(), PWM, kesme ve veri yolu zamanları doğrudur, çevrim sayan kod değildir.",
-        "Desteklenmeyen dil özellikleri (şablon tanımı, std::, gömülü assembler, ISR(...) vektörleri, donanım yazmaçlarının çoğu) satır numarasıyla bildirilir. Wi-Fi, Bluetooth, dosya sistemi ve FreeRTOS görevleri yoktur.",
+        "Desteklenmeyen dil özellikleri (şablon tanımı, std::, gömülü assembler, ISR(...) vektörleri, donanım yazmaçlarının çoğu) satır numarasıyla bildirilir. Wi-Fi yalnız ESP32, ESP8266 ve Pico W'de ve sanal ağda çalışır; Bluetooth, dosya sistemi ve FreeRTOS görevleri yoktur.",
         "Bacaklar sabit çıkış direnci ve ideal eşiklerle modellenir; bacak başına akım sınırı ve koruma diyotları yoktur."
       ],
       "validation": {
@@ -96635,7 +96635,7 @@
       "limitations": [
         "Makine kodu (HEX) çalıştırılmaz: bacaklar Arduino diliyle yazılmış programla, RA0–RE2 adlarıyla sürülür.",
         "Program, uygulamanın kendi Arduino C++ yorumlayıcısında çalışır; gerçek makine kodu üretilmez. Komut süreleri işlemci ailesinin ortalamasıdır: delay(), millis(), PWM, kesme ve veri yolu zamanları doğrudur, çevrim sayan kod değildir.",
-        "Desteklenmeyen dil özellikleri (şablon tanımı, std::, gömülü assembler, ISR(...) vektörleri, donanım yazmaçlarının çoğu) satır numarasıyla bildirilir. Wi-Fi, Bluetooth, dosya sistemi ve FreeRTOS görevleri yoktur.",
+        "Desteklenmeyen dil özellikleri (şablon tanımı, std::, gömülü assembler, ISR(...) vektörleri, donanım yazmaçlarının çoğu) satır numarasıyla bildirilir. Wi-Fi yalnız ESP32, ESP8266 ve Pico W'de ve sanal ağda çalışır; Bluetooth, dosya sistemi ve FreeRTOS görevleri yoktur.",
         "Bacaklar sabit çıkış direnci ve ideal eşiklerle modellenir; bacak başına akım sınırı ve koruma diyotları yoktur."
       ],
       "validation": {
@@ -96914,7 +96914,7 @@
       "limitations": [
         "Makine kodu çalıştırılmaz; program Energia (Arduino) diliyle, P1_0 biçimindeki bacak adlarıyla yazılır.",
         "Program, uygulamanın kendi Arduino C++ yorumlayıcısında çalışır; gerçek makine kodu üretilmez. Komut süreleri işlemci ailesinin ortalamasıdır: delay(), millis(), PWM, kesme ve veri yolu zamanları doğrudur, çevrim sayan kod değildir.",
-        "Desteklenmeyen dil özellikleri (şablon tanımı, std::, gömülü assembler, ISR(...) vektörleri, donanım yazmaçlarının çoğu) satır numarasıyla bildirilir. Wi-Fi, Bluetooth, dosya sistemi ve FreeRTOS görevleri yoktur.",
+        "Desteklenmeyen dil özellikleri (şablon tanımı, std::, gömülü assembler, ISR(...) vektörleri, donanım yazmaçlarının çoğu) satır numarasıyla bildirilir. Wi-Fi yalnız ESP32, ESP8266 ve Pico W'de ve sanal ağda çalışır; Bluetooth, dosya sistemi ve FreeRTOS görevleri yoktur.",
         "Bacaklar sabit çıkış direnci ve ideal eşiklerle modellenir; bacak başına akım sınırı ve koruma diyotları yoktur."
       ],
       "validation": {
@@ -97349,7 +97349,7 @@
       "limitations": [
         "Makine kodu çalıştırılmaz: işlemcinin yerine bacaklar Arduino diliyle yazılmış sürücü programla (AD0–AD7, ADR8–ADR15, ALE, RD, WR) sürülür; bellek ve çevre birimi devreleri böyle denenir. Komut çevrimi zamanlaması üretilmez.",
         "Program, uygulamanın kendi Arduino C++ yorumlayıcısında çalışır; gerçek makine kodu üretilmez. Komut süreleri işlemci ailesinin ortalamasıdır: delay(), millis(), PWM, kesme ve veri yolu zamanları doğrudur, çevrim sayan kod değildir.",
-        "Desteklenmeyen dil özellikleri (şablon tanımı, std::, gömülü assembler, ISR(...) vektörleri, donanım yazmaçlarının çoğu) satır numarasıyla bildirilir. Wi-Fi, Bluetooth, dosya sistemi ve FreeRTOS görevleri yoktur.",
+        "Desteklenmeyen dil özellikleri (şablon tanımı, std::, gömülü assembler, ISR(...) vektörleri, donanım yazmaçlarının çoğu) satır numarasıyla bildirilir. Wi-Fi yalnız ESP32, ESP8266 ve Pico W'de ve sanal ağda çalışır; Bluetooth, dosya sistemi ve FreeRTOS görevleri yoktur.",
         "Bacaklar sabit çıkış direnci ve ideal eşiklerle modellenir; bacak başına akım sınırı ve koruma diyotları yoktur."
       ],
       "validation": {
@@ -97789,7 +97789,7 @@
       "limitations": [
         "Makine kodu çalıştırılmaz: işlemcinin yerine bacaklar Arduino diliyle yazılmış sürücü programla (ADR0–ADR15, D0–D7, MREQ, RD, WR) sürülür; bellek ve çevre birimi devreleri böyle denenir. Komut çevrimi zamanlaması üretilmez.",
         "Program, uygulamanın kendi Arduino C++ yorumlayıcısında çalışır; gerçek makine kodu üretilmez. Komut süreleri işlemci ailesinin ortalamasıdır: delay(), millis(), PWM, kesme ve veri yolu zamanları doğrudur, çevrim sayan kod değildir.",
-        "Desteklenmeyen dil özellikleri (şablon tanımı, std::, gömülü assembler, ISR(...) vektörleri, donanım yazmaçlarının çoğu) satır numarasıyla bildirilir. Wi-Fi, Bluetooth, dosya sistemi ve FreeRTOS görevleri yoktur.",
+        "Desteklenmeyen dil özellikleri (şablon tanımı, std::, gömülü assembler, ISR(...) vektörleri, donanım yazmaçlarının çoğu) satır numarasıyla bildirilir. Wi-Fi yalnız ESP32, ESP8266 ve Pico W'de ve sanal ağda çalışır; Bluetooth, dosya sistemi ve FreeRTOS görevleri yoktur.",
         "Bacaklar sabit çıkış direnci ve ideal eşiklerle modellenir; bacak başına akım sınırı ve koruma diyotları yoktur."
       ],
       "validation": {
@@ -98224,7 +98224,7 @@
       "limitations": [
         "Makine kodu çalıştırılmaz: işlemcinin yerine bacaklar Arduino diliyle yazılmış sürücü programla (ADR0–ADR15, D0–D7, RWB, PHI2) sürülür; bellek ve çevre birimi devreleri böyle denenir. Komut çevrimi zamanlaması üretilmez.",
         "Program, uygulamanın kendi Arduino C++ yorumlayıcısında çalışır; gerçek makine kodu üretilmez. Komut süreleri işlemci ailesinin ortalamasıdır: delay(), millis(), PWM, kesme ve veri yolu zamanları doğrudur, çevrim sayan kod değildir.",
-        "Desteklenmeyen dil özellikleri (şablon tanımı, std::, gömülü assembler, ISR(...) vektörleri, donanım yazmaçlarının çoğu) satır numarasıyla bildirilir. Wi-Fi, Bluetooth, dosya sistemi ve FreeRTOS görevleri yoktur.",
+        "Desteklenmeyen dil özellikleri (şablon tanımı, std::, gömülü assembler, ISR(...) vektörleri, donanım yazmaçlarının çoğu) satır numarasıyla bildirilir. Wi-Fi yalnız ESP32, ESP8266 ve Pico W'de ve sanal ağda çalışır; Bluetooth, dosya sistemi ve FreeRTOS görevleri yoktur.",
         "Bacaklar sabit çıkış direnci ve ideal eşiklerle modellenir; bacak başına akım sınırı ve koruma diyotları yoktur."
       ],
       "validation": {

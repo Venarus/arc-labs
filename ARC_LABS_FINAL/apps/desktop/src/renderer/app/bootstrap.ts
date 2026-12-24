@@ -4,6 +4,7 @@ import { installE2EHook } from './e2eHook';
 import { checkForRecovery, initializeProjectController } from './projectController';
 import { applySettings, bridge, i18n, log, registry } from './services';
 import { appInfoStore, reportDiagnostic, uiStore } from './stores';
+import { startNetwork } from '../tools/code/networkLive';
 import { startWorld } from '../tools/world/worldLive';
 import { startSound } from './sound';
 
@@ -42,6 +43,7 @@ export async function bootstrap(): Promise<void> {
   document.documentElement.lang = i18n.getLanguage();
   initializeProjectController();
   startWorld();
+  startNetwork();
   startSound();
   if (__NOTREDA_E2E__) installE2EHook();
 }

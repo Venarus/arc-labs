@@ -4953,7 +4953,7 @@ Doğrulama: Özgün AVR aygıt yazılımlarının ve defterlerin yürütülmesi:
 
 - HEX çalıştırırken ATmega328P çekirdeği ve çevre birimleri avr8js ile emüle edilir: AVR komut kümesi, kesmeler, G/Ç (D0–D13, A0–A5), zamanlayıcı 0/1/2 (PWM), USART0 (bayt düzeyinde) ve ADC. EEPROM, SPI, I²C, gözetim zamanlayıcısı, uyku kipleri ve önyükleyici emüle EDİLMEZ; bunları kullanan programları defter olarak çalıştırın.
 - Program, uygulamanın kendi Arduino C++ yorumlayıcısında çalışır; gerçek makine kodu üretilmez. Komut süreleri işlemci ailesinin ortalamasıdır: delay(), millis(), PWM, kesme ve veri yolu zamanları doğrudur, çevrim sayan kod değildir.
-- Desteklenmeyen dil özellikleri (şablon tanımı, std::, gömülü assembler, ISR(...) vektörleri, donanım yazmaçlarının çoğu) satır numarasıyla bildirilir. Wi-Fi, Bluetooth, dosya sistemi ve FreeRTOS görevleri yoktur.
+- Desteklenmeyen dil özellikleri (şablon tanımı, std::, gömülü assembler, ISR(...) vektörleri, donanım yazmaçlarının çoğu) satır numarasıyla bildirilir. Wi-Fi yalnız ESP32, ESP8266 ve Pico W'de ve sanal ağda çalışır; Bluetooth, dosya sistemi ve FreeRTOS görevleri yoktur.
 - Bacaklar sabit çıkış direnci ve ideal eşiklerle modellenir; bacak başına akım sınırı ve koruma diyotları yoktur.
 - USART bayt düzeyindedir: gönderilen son 4096 bayt bileşen durumunda (serialOutput), gönderilen baytların toplamı serialBytes ile raporlanır; D1 (TX) bacağında bit düzeyinde dalga biçimi üretilmez. Bayt süresi yazılımın kurduğu bit hızından hesaplanır. Alınan baytlar "serialInput" durum alanıyla verilir (en çok 4096 bayt kuyrukta bekler).
 - Giriş bacakları ve ADC, eşzamanlama aralığında (varsayılan 20 µs) örneklenir; çıkış kenarları çevrim hassasiyetindedir.
@@ -4969,7 +4969,7 @@ Doğrulama: Özgün AVR aygıt yazılımlarının ve defterlerin yürütülmesi:
 
 - HEX çalıştırırken ATmega328P çekirdeği ve çevre birimleri avr8js ile emüle edilir: AVR komut kümesi, kesmeler, G/Ç (D0–D13, A0–A5), zamanlayıcı 0/1/2 (PWM), USART0 (bayt düzeyinde) ve ADC. EEPROM, SPI, I²C, gözetim zamanlayıcısı, uyku kipleri ve önyükleyici emüle EDİLMEZ; bunları kullanan programları defter olarak çalıştırın.
 - Program, uygulamanın kendi Arduino C++ yorumlayıcısında çalışır; gerçek makine kodu üretilmez. Komut süreleri işlemci ailesinin ortalamasıdır: delay(), millis(), PWM, kesme ve veri yolu zamanları doğrudur, çevrim sayan kod değildir.
-- Desteklenmeyen dil özellikleri (şablon tanımı, std::, gömülü assembler, ISR(...) vektörleri, donanım yazmaçlarının çoğu) satır numarasıyla bildirilir. Wi-Fi, Bluetooth, dosya sistemi ve FreeRTOS görevleri yoktur.
+- Desteklenmeyen dil özellikleri (şablon tanımı, std::, gömülü assembler, ISR(...) vektörleri, donanım yazmaçlarının çoğu) satır numarasıyla bildirilir. Wi-Fi yalnız ESP32, ESP8266 ve Pico W'de ve sanal ağda çalışır; Bluetooth, dosya sistemi ve FreeRTOS görevleri yoktur.
 - Bacaklar sabit çıkış direnci ve ideal eşiklerle modellenir; bacak başına akım sınırı ve koruma diyotları yoktur.
 - USART bayt düzeyindedir: gönderilen son 4096 bayt bileşen durumunda (serialOutput), gönderilen baytların toplamı serialBytes ile raporlanır; D1 (TX) bacağında bit düzeyinde dalga biçimi üretilmez. Bayt süresi yazılımın kurduğu bit hızından hesaplanır. Alınan baytlar "serialInput" durum alanıyla verilir (en çok 4096 bayt kuyrukta bekler).
 - Giriş bacakları ve ADC, eşzamanlama aralığında (varsayılan 20 µs) örneklenir; çıkış kenarları çevrim hassasiyetindedir.
@@ -4985,7 +4985,7 @@ Doğrulama: Defter programlarının devre üzerinde yürütülmesi: G/Ç, PWM, A
 
 - USB girişi yoktur; "USB'den besleniyor" ayarı programlama kablosunun 5 V vermesi demektir.
 - Program, uygulamanın kendi Arduino C++ yorumlayıcısında çalışır; gerçek makine kodu üretilmez. Komut süreleri işlemci ailesinin ortalamasıdır: delay(), millis(), PWM, kesme ve veri yolu zamanları doğrudur, çevrim sayan kod değildir.
-- Desteklenmeyen dil özellikleri (şablon tanımı, std::, gömülü assembler, ISR(...) vektörleri, donanım yazmaçlarının çoğu) satır numarasıyla bildirilir. Wi-Fi, Bluetooth, dosya sistemi ve FreeRTOS görevleri yoktur.
+- Desteklenmeyen dil özellikleri (şablon tanımı, std::, gömülü assembler, ISR(...) vektörleri, donanım yazmaçlarının çoğu) satır numarasıyla bildirilir. Wi-Fi yalnız ESP32, ESP8266 ve Pico W'de ve sanal ağda çalışır; Bluetooth, dosya sistemi ve FreeRTOS görevleri yoktur.
 - Bacaklar sabit çıkış direnci ve ideal eşiklerle modellenir; bacak başına akım sınırı ve koruma diyotları yoktur.
 
 ### `arduino-mega-2560` — Arduino Mega 2560
@@ -4995,7 +4995,7 @@ Takma adlar: `arduino-mega`, `mega2560`
 Doğrulama: Defter programlarının devre üzerinde yürütülmesi: G/Ç, PWM, ADC, kesme, seri kapı, I²C ve SPI zamanlaması
 
 - Program, uygulamanın kendi Arduino C++ yorumlayıcısında çalışır; gerçek makine kodu üretilmez. Komut süreleri işlemci ailesinin ortalamasıdır: delay(), millis(), PWM, kesme ve veri yolu zamanları doğrudur, çevrim sayan kod değildir.
-- Desteklenmeyen dil özellikleri (şablon tanımı, std::, gömülü assembler, ISR(...) vektörleri, donanım yazmaçlarının çoğu) satır numarasıyla bildirilir. Wi-Fi, Bluetooth, dosya sistemi ve FreeRTOS görevleri yoktur.
+- Desteklenmeyen dil özellikleri (şablon tanımı, std::, gömülü assembler, ISR(...) vektörleri, donanım yazmaçlarının çoğu) satır numarasıyla bildirilir. Wi-Fi yalnız ESP32, ESP8266 ve Pico W'de ve sanal ağda çalışır; Bluetooth, dosya sistemi ve FreeRTOS görevleri yoktur.
 - Bacaklar sabit çıkış direnci ve ideal eşiklerle modellenir; bacak başına akım sınırı ve koruma diyotları yoktur.
 
 ### `arduino-leonardo` — Arduino Leonardo
@@ -5003,7 +5003,7 @@ Doğrulama: Defter programlarının devre üzerinde yürütülmesi: G/Ç, PWM, A
 Doğrulama: Defter programlarının devre üzerinde yürütülmesi: G/Ç, PWM, ADC, kesme, seri kapı, I²C ve SPI zamanlaması
 
 - Program, uygulamanın kendi Arduino C++ yorumlayıcısında çalışır; gerçek makine kodu üretilmez. Komut süreleri işlemci ailesinin ortalamasıdır: delay(), millis(), PWM, kesme ve veri yolu zamanları doğrudur, çevrim sayan kod değildir.
-- Desteklenmeyen dil özellikleri (şablon tanımı, std::, gömülü assembler, ISR(...) vektörleri, donanım yazmaçlarının çoğu) satır numarasıyla bildirilir. Wi-Fi, Bluetooth, dosya sistemi ve FreeRTOS görevleri yoktur.
+- Desteklenmeyen dil özellikleri (şablon tanımı, std::, gömülü assembler, ISR(...) vektörleri, donanım yazmaçlarının çoğu) satır numarasıyla bildirilir. Wi-Fi yalnız ESP32, ESP8266 ve Pico W'de ve sanal ağda çalışır; Bluetooth, dosya sistemi ve FreeRTOS görevleri yoktur.
 - Bacaklar sabit çıkış direnci ve ideal eşiklerle modellenir; bacak başına akım sınırı ve koruma diyotları yoktur.
 
 ### `arduino-micro` — Arduino Micro
@@ -5011,7 +5011,7 @@ Doğrulama: Defter programlarının devre üzerinde yürütülmesi: G/Ç, PWM, A
 Doğrulama: Defter programlarının devre üzerinde yürütülmesi: G/Ç, PWM, ADC, kesme, seri kapı, I²C ve SPI zamanlaması
 
 - Program, uygulamanın kendi Arduino C++ yorumlayıcısında çalışır; gerçek makine kodu üretilmez. Komut süreleri işlemci ailesinin ortalamasıdır: delay(), millis(), PWM, kesme ve veri yolu zamanları doğrudur, çevrim sayan kod değildir.
-- Desteklenmeyen dil özellikleri (şablon tanımı, std::, gömülü assembler, ISR(...) vektörleri, donanım yazmaçlarının çoğu) satır numarasıyla bildirilir. Wi-Fi, Bluetooth, dosya sistemi ve FreeRTOS görevleri yoktur.
+- Desteklenmeyen dil özellikleri (şablon tanımı, std::, gömülü assembler, ISR(...) vektörleri, donanım yazmaçlarının çoğu) satır numarasıyla bildirilir. Wi-Fi yalnız ESP32, ESP8266 ve Pico W'de ve sanal ağda çalışır; Bluetooth, dosya sistemi ve FreeRTOS görevleri yoktur.
 - Bacaklar sabit çıkış direnci ve ideal eşiklerle modellenir; bacak başına akım sınırı ve koruma diyotları yoktur.
 
 ### `pro-micro` — SparkFun Pro Micro (ATmega32U4)
@@ -5019,7 +5019,7 @@ Doğrulama: Defter programlarının devre üzerinde yürütülmesi: G/Ç, PWM, A
 Doğrulama: Defter programlarının devre üzerinde yürütülmesi: G/Ç, PWM, ADC, kesme, seri kapı, I²C ve SPI zamanlaması
 
 - Program, uygulamanın kendi Arduino C++ yorumlayıcısında çalışır; gerçek makine kodu üretilmez. Komut süreleri işlemci ailesinin ortalamasıdır: delay(), millis(), PWM, kesme ve veri yolu zamanları doğrudur, çevrim sayan kod değildir.
-- Desteklenmeyen dil özellikleri (şablon tanımı, std::, gömülü assembler, ISR(...) vektörleri, donanım yazmaçlarının çoğu) satır numarasıyla bildirilir. Wi-Fi, Bluetooth, dosya sistemi ve FreeRTOS görevleri yoktur.
+- Desteklenmeyen dil özellikleri (şablon tanımı, std::, gömülü assembler, ISR(...) vektörleri, donanım yazmaçlarının çoğu) satır numarasıyla bildirilir. Wi-Fi yalnız ESP32, ESP8266 ve Pico W'de ve sanal ağda çalışır; Bluetooth, dosya sistemi ve FreeRTOS görevleri yoktur.
 - Bacaklar sabit çıkış direnci ve ideal eşiklerle modellenir; bacak başına akım sınırı ve koruma diyotları yoktur.
 
 ### `arduino-due` — Arduino Due (SAM3X8E)
@@ -5028,7 +5028,7 @@ Doğrulama: Defter programlarının devre üzerinde yürütülmesi: G/Ç, PWM, A
 
 - SPI hattı yalnızca ICSP başlığındadır (kütüphane parçasında bu başlık yoktur).
 - Program, uygulamanın kendi Arduino C++ yorumlayıcısında çalışır; gerçek makine kodu üretilmez. Komut süreleri işlemci ailesinin ortalamasıdır: delay(), millis(), PWM, kesme ve veri yolu zamanları doğrudur, çevrim sayan kod değildir.
-- Desteklenmeyen dil özellikleri (şablon tanımı, std::, gömülü assembler, ISR(...) vektörleri, donanım yazmaçlarının çoğu) satır numarasıyla bildirilir. Wi-Fi, Bluetooth, dosya sistemi ve FreeRTOS görevleri yoktur.
+- Desteklenmeyen dil özellikleri (şablon tanımı, std::, gömülü assembler, ISR(...) vektörleri, donanım yazmaçlarının çoğu) satır numarasıyla bildirilir. Wi-Fi yalnız ESP32, ESP8266 ve Pico W'de ve sanal ağda çalışır; Bluetooth, dosya sistemi ve FreeRTOS görevleri yoktur.
 - Bacaklar sabit çıkış direnci ve ideal eşiklerle modellenir; bacak başına akım sınırı ve koruma diyotları yoktur.
 
 ### `arduino-nano-every` — Arduino Nano Every (ATmega4809)
@@ -5036,7 +5036,7 @@ Doğrulama: Defter programlarının devre üzerinde yürütülmesi: G/Ç, PWM, A
 Doğrulama: Defter programlarının devre üzerinde yürütülmesi: G/Ç, PWM, ADC, kesme, seri kapı, I²C ve SPI zamanlaması
 
 - Program, uygulamanın kendi Arduino C++ yorumlayıcısında çalışır; gerçek makine kodu üretilmez. Komut süreleri işlemci ailesinin ortalamasıdır: delay(), millis(), PWM, kesme ve veri yolu zamanları doğrudur, çevrim sayan kod değildir.
-- Desteklenmeyen dil özellikleri (şablon tanımı, std::, gömülü assembler, ISR(...) vektörleri, donanım yazmaçlarının çoğu) satır numarasıyla bildirilir. Wi-Fi, Bluetooth, dosya sistemi ve FreeRTOS görevleri yoktur.
+- Desteklenmeyen dil özellikleri (şablon tanımı, std::, gömülü assembler, ISR(...) vektörleri, donanım yazmaçlarının çoğu) satır numarasıyla bildirilir. Wi-Fi yalnız ESP32, ESP8266 ve Pico W'de ve sanal ağda çalışır; Bluetooth, dosya sistemi ve FreeRTOS görevleri yoktur.
 - Bacaklar sabit çıkış direnci ve ideal eşiklerle modellenir; bacak başına akım sınırı ve koruma diyotları yoktur.
 
 ### `arduino-nano-33` — Arduino Nano 33 ailesi (3,3 V)
@@ -5047,7 +5047,7 @@ Doğrulama: Defter programlarının devre üzerinde yürütülmesi: G/Ç, PWM, A
 
 - Wi-Fi, Bluetooth ve kart üzerindeki algılayıcılar benzetilmez.
 - Program, uygulamanın kendi Arduino C++ yorumlayıcısında çalışır; gerçek makine kodu üretilmez. Komut süreleri işlemci ailesinin ortalamasıdır: delay(), millis(), PWM, kesme ve veri yolu zamanları doğrudur, çevrim sayan kod değildir.
-- Desteklenmeyen dil özellikleri (şablon tanımı, std::, gömülü assembler, ISR(...) vektörleri, donanım yazmaçlarının çoğu) satır numarasıyla bildirilir. Wi-Fi, Bluetooth, dosya sistemi ve FreeRTOS görevleri yoktur.
+- Desteklenmeyen dil özellikleri (şablon tanımı, std::, gömülü assembler, ISR(...) vektörleri, donanım yazmaçlarının çoğu) satır numarasıyla bildirilir. Wi-Fi yalnız ESP32, ESP8266 ve Pico W'de ve sanal ağda çalışır; Bluetooth, dosya sistemi ve FreeRTOS görevleri yoktur.
 - Bacaklar sabit çıkış direnci ve ideal eşiklerle modellenir; bacak başına akım sınırı ve koruma diyotları yoktur.
 
 ### `xiao-samd21` — Seeed XIAO SAMD21
@@ -5055,7 +5055,7 @@ Doğrulama: Defter programlarının devre üzerinde yürütülmesi: G/Ç, PWM, A
 Doğrulama: Defter programlarının devre üzerinde yürütülmesi: G/Ç, PWM, ADC, kesme, seri kapı, I²C ve SPI zamanlaması
 
 - Program, uygulamanın kendi Arduino C++ yorumlayıcısında çalışır; gerçek makine kodu üretilmez. Komut süreleri işlemci ailesinin ortalamasıdır: delay(), millis(), PWM, kesme ve veri yolu zamanları doğrudur, çevrim sayan kod değildir.
-- Desteklenmeyen dil özellikleri (şablon tanımı, std::, gömülü assembler, ISR(...) vektörleri, donanım yazmaçlarının çoğu) satır numarasıyla bildirilir. Wi-Fi, Bluetooth, dosya sistemi ve FreeRTOS görevleri yoktur.
+- Desteklenmeyen dil özellikleri (şablon tanımı, std::, gömülü assembler, ISR(...) vektörleri, donanım yazmaçlarının çoğu) satır numarasıyla bildirilir. Wi-Fi yalnız ESP32, ESP8266 ve Pico W'de ve sanal ağda çalışır; Bluetooth, dosya sistemi ve FreeRTOS görevleri yoktur.
 - Bacaklar sabit çıkış direnci ve ideal eşiklerle modellenir; bacak başına akım sınırı ve koruma diyotları yoktur.
 
 ### `xiao-rp2040` — Seeed XIAO RP2040
@@ -5063,16 +5063,16 @@ Doğrulama: Defter programlarının devre üzerinde yürütülmesi: G/Ç, PWM, A
 Doğrulama: Defter programlarının devre üzerinde yürütülmesi: G/Ç, PWM, ADC, kesme, seri kapı, I²C ve SPI zamanlaması
 
 - Program, uygulamanın kendi Arduino C++ yorumlayıcısında çalışır; gerçek makine kodu üretilmez. Komut süreleri işlemci ailesinin ortalamasıdır: delay(), millis(), PWM, kesme ve veri yolu zamanları doğrudur, çevrim sayan kod değildir.
-- Desteklenmeyen dil özellikleri (şablon tanımı, std::, gömülü assembler, ISR(...) vektörleri, donanım yazmaçlarının çoğu) satır numarasıyla bildirilir. Wi-Fi, Bluetooth, dosya sistemi ve FreeRTOS görevleri yoktur.
+- Desteklenmeyen dil özellikleri (şablon tanımı, std::, gömülü assembler, ISR(...) vektörleri, donanım yazmaçlarının çoğu) satır numarasıyla bildirilir. Wi-Fi yalnız ESP32, ESP8266 ve Pico W'de ve sanal ağda çalışır; Bluetooth, dosya sistemi ve FreeRTOS görevleri yoktur.
 - Bacaklar sabit çıkış direnci ve ideal eşiklerle modellenir; bacak başına akım sınırı ve koruma diyotları yoktur.
 
 ### `xiao-esp32c3` — Seeed XIAO ESP32-C3
 
 Doğrulama: Defter programlarının devre üzerinde yürütülmesi: G/Ç, PWM, ADC, kesme, seri kapı, I²C ve SPI zamanlaması
 
-- Kartta programın kullanabileceği bir LED yoktur (LED_BUILTIN tanımsızdır). Wi-Fi ve Bluetooth benzetilmez.
+- Kartta programın kullanabileceği bir LED yoktur (LED_BUILTIN tanımsızdır). Wi-Fi sanal ağda çalışır (gerçek ağa çıkmaz); Bluetooth benzetilmez.
 - Program, uygulamanın kendi Arduino C++ yorumlayıcısında çalışır; gerçek makine kodu üretilmez. Komut süreleri işlemci ailesinin ortalamasıdır: delay(), millis(), PWM, kesme ve veri yolu zamanları doğrudur, çevrim sayan kod değildir.
-- Desteklenmeyen dil özellikleri (şablon tanımı, std::, gömülü assembler, ISR(...) vektörleri, donanım yazmaçlarının çoğu) satır numarasıyla bildirilir. Wi-Fi, Bluetooth, dosya sistemi ve FreeRTOS görevleri yoktur.
+- Desteklenmeyen dil özellikleri (şablon tanımı, std::, gömülü assembler, ISR(...) vektörleri, donanım yazmaçlarının çoğu) satır numarasıyla bildirilir. Wi-Fi yalnız ESP32, ESP8266 ve Pico W'de ve sanal ağda çalışır; Bluetooth, dosya sistemi ve FreeRTOS görevleri yoktur.
 - Bacaklar sabit çıkış direnci ve ideal eşiklerle modellenir; bacak başına akım sınırı ve koruma diyotları yoktur.
 
 ### `esp32` — ESP32 geliştirme kartı
@@ -5081,9 +5081,9 @@ Takma adlar: `esp32-devkit`, `esp32-devkit-v1`, `esp32-wroom`
 
 Doğrulama: Defter programlarının devre üzerinde yürütülmesi: G/Ç, PWM, ADC, kesme, seri kapı, I²C ve SPI zamanlaması
 
-- GPIO6–GPIO11 modülün flash belleğine bağlıdır ve kullanılamaz. Wi-Fi, Bluetooth, dokunmatik uçlar ve FreeRTOS görevleri benzetilmez.
+- GPIO6–GPIO11 modülün flash belleğine bağlıdır ve kullanılamaz. Wi-Fi sanal ağda çalışır (gerçek ağa çıkmaz); Bluetooth, dokunmatik uçlar ve FreeRTOS görevleri benzetilmez.
 - Program, uygulamanın kendi Arduino C++ yorumlayıcısında çalışır; gerçek makine kodu üretilmez. Komut süreleri işlemci ailesinin ortalamasıdır: delay(), millis(), PWM, kesme ve veri yolu zamanları doğrudur, çevrim sayan kod değildir.
-- Desteklenmeyen dil özellikleri (şablon tanımı, std::, gömülü assembler, ISR(...) vektörleri, donanım yazmaçlarının çoğu) satır numarasıyla bildirilir. Wi-Fi, Bluetooth, dosya sistemi ve FreeRTOS görevleri yoktur.
+- Desteklenmeyen dil özellikleri (şablon tanımı, std::, gömülü assembler, ISR(...) vektörleri, donanım yazmaçlarının çoğu) satır numarasıyla bildirilir. Wi-Fi yalnız ESP32, ESP8266 ve Pico W'de ve sanal ağda çalışır; Bluetooth, dosya sistemi ve FreeRTOS görevleri yoktur.
 - Bacaklar sabit çıkış direnci ve ideal eşiklerle modellenir; bacak başına akım sınırı ve koruma diyotları yoktur.
 
 ### `esp8266` — ESP8266 (NodeMCU, D1 mini)
@@ -5092,18 +5092,18 @@ Takma adlar: `nodemcu`, `esp8266-nodemcu`, `wemos-d1-mini`
 
 Doğrulama: Defter programlarının devre üzerinde yürütülmesi: G/Ç, PWM, ADC, kesme, seri kapı, I²C ve SPI zamanlaması
 
-- Wi-Fi benzetilmez. A0 girişi kartlarda 0–3,3 V aralığındadır.
+- Wi-Fi sanal ağda çalışır (gerçek ağa çıkmaz). A0 girişi kartlarda 0–3,3 V aralığındadır.
 - Program, uygulamanın kendi Arduino C++ yorumlayıcısında çalışır; gerçek makine kodu üretilmez. Komut süreleri işlemci ailesinin ortalamasıdır: delay(), millis(), PWM, kesme ve veri yolu zamanları doğrudur, çevrim sayan kod değildir.
-- Desteklenmeyen dil özellikleri (şablon tanımı, std::, gömülü assembler, ISR(...) vektörleri, donanım yazmaçlarının çoğu) satır numarasıyla bildirilir. Wi-Fi, Bluetooth, dosya sistemi ve FreeRTOS görevleri yoktur.
+- Desteklenmeyen dil özellikleri (şablon tanımı, std::, gömülü assembler, ISR(...) vektörleri, donanım yazmaçlarının çoğu) satır numarasıyla bildirilir. Wi-Fi yalnız ESP32, ESP8266 ve Pico W'de ve sanal ağda çalışır; Bluetooth, dosya sistemi ve FreeRTOS görevleri yoktur.
 - Bacaklar sabit çıkış direnci ve ideal eşiklerle modellenir; bacak başına akım sınırı ve koruma diyotları yoktur.
 
 ### `esp-12f` — ESP-12F (ESP8266 modülü)
 
 Doğrulama: Defter programlarının devre üzerinde yürütülmesi: G/Ç, PWM, ADC, kesme, seri kapı, I²C ve SPI zamanlaması
 
-- Modülün ADC girişi 0–1 V aralığındadır. EN ucu yüksek olmadan modül çalışmaz. Wi-Fi benzetilmez.
+- Modülün ADC girişi 0–1 V aralığındadır. EN ucu yüksek olmadan modül çalışmaz. Wi-Fi sanal ağda çalışır (gerçek ağa çıkmaz).
 - Program, uygulamanın kendi Arduino C++ yorumlayıcısında çalışır; gerçek makine kodu üretilmez. Komut süreleri işlemci ailesinin ortalamasıdır: delay(), millis(), PWM, kesme ve veri yolu zamanları doğrudur, çevrim sayan kod değildir.
-- Desteklenmeyen dil özellikleri (şablon tanımı, std::, gömülü assembler, ISR(...) vektörleri, donanım yazmaçlarının çoğu) satır numarasıyla bildirilir. Wi-Fi, Bluetooth, dosya sistemi ve FreeRTOS görevleri yoktur.
+- Desteklenmeyen dil özellikleri (şablon tanımı, std::, gömülü assembler, ISR(...) vektörleri, donanım yazmaçlarının çoğu) satır numarasıyla bildirilir. Wi-Fi yalnız ESP32, ESP8266 ve Pico W'de ve sanal ağda çalışır; Bluetooth, dosya sistemi ve FreeRTOS görevleri yoktur.
 - Bacaklar sabit çıkış direnci ve ideal eşiklerle modellenir; bacak başına akım sınırı ve koruma diyotları yoktur.
 
 ### `raspberry-pi-pico` — Raspberry Pi Pico (RP2040 / RP2350)
@@ -5114,7 +5114,7 @@ Doğrulama: Defter programlarının devre üzerinde yürütülmesi: G/Ç, PWM, A
 
 - MicroPython, PIO, ikinci çekirdek ve USB aygıt işlevleri benzetilmez; program Arduino diliyle yazılır.
 - Program, uygulamanın kendi Arduino C++ yorumlayıcısında çalışır; gerçek makine kodu üretilmez. Komut süreleri işlemci ailesinin ortalamasıdır: delay(), millis(), PWM, kesme ve veri yolu zamanları doğrudur, çevrim sayan kod değildir.
-- Desteklenmeyen dil özellikleri (şablon tanımı, std::, gömülü assembler, ISR(...) vektörleri, donanım yazmaçlarının çoğu) satır numarasıyla bildirilir. Wi-Fi, Bluetooth, dosya sistemi ve FreeRTOS görevleri yoktur.
+- Desteklenmeyen dil özellikleri (şablon tanımı, std::, gömülü assembler, ISR(...) vektörleri, donanım yazmaçlarının çoğu) satır numarasıyla bildirilir. Wi-Fi yalnız ESP32, ESP8266 ve Pico W'de ve sanal ağda çalışır; Bluetooth, dosya sistemi ve FreeRTOS görevleri yoktur.
 - Bacaklar sabit çıkış direnci ve ideal eşiklerle modellenir; bacak başına akım sınırı ve koruma diyotları yoktur.
 
 ### `raspberry-pi-pico-w` — Raspberry Pi Pico W
@@ -5123,9 +5123,9 @@ Takma adlar: `pico-w`
 
 Doğrulama: Defter programlarının devre üzerinde yürütülmesi: G/Ç, PWM, ADC, kesme, seri kapı, I²C ve SPI zamanlaması
 
-- Wi-Fi / Bluetooth ve MicroPython benzetilmez; kart LED'i (LED_BUILTIN) kablosuz yongaya bağlıdır ve yalnızca durum olarak gösterilir.
+- Wi-Fi sanal ağda çalışır (gerçek ağa çıkmaz); Bluetooth benzetilmez; kart LED'i (LED_BUILTIN) kablosuz yongaya bağlıdır ve yalnızca durum olarak gösterilir.
 - Program, uygulamanın kendi Arduino C++ yorumlayıcısında çalışır; gerçek makine kodu üretilmez. Komut süreleri işlemci ailesinin ortalamasıdır: delay(), millis(), PWM, kesme ve veri yolu zamanları doğrudur, çevrim sayan kod değildir.
-- Desteklenmeyen dil özellikleri (şablon tanımı, std::, gömülü assembler, ISR(...) vektörleri, donanım yazmaçlarının çoğu) satır numarasıyla bildirilir. Wi-Fi, Bluetooth, dosya sistemi ve FreeRTOS görevleri yoktur.
+- Desteklenmeyen dil özellikleri (şablon tanımı, std::, gömülü assembler, ISR(...) vektörleri, donanım yazmaçlarının çoğu) satır numarasıyla bildirilir. Wi-Fi yalnız ESP32, ESP8266 ve Pico W'de ve sanal ağda çalışır; Bluetooth, dosya sistemi ve FreeRTOS görevleri yoktur.
 - Bacaklar sabit çıkış direnci ve ideal eşiklerle modellenir; bacak başına akım sınırı ve koruma diyotları yoktur.
 
 ### `mcu-rp2040` — RP2040 (QFN-56)
@@ -5134,7 +5134,7 @@ Doğrulama: Defter programlarının devre üzerinde yürütülmesi: G/Ç, PWM, A
 
 - Çekirdek düzenleyicisi, flash belleği ve kristal bağlantıları denetlenmez; program doğrudan yongaya yüklenmiş sayılır.
 - Program, uygulamanın kendi Arduino C++ yorumlayıcısında çalışır; gerçek makine kodu üretilmez. Komut süreleri işlemci ailesinin ortalamasıdır: delay(), millis(), PWM, kesme ve veri yolu zamanları doğrudur, çevrim sayan kod değildir.
-- Desteklenmeyen dil özellikleri (şablon tanımı, std::, gömülü assembler, ISR(...) vektörleri, donanım yazmaçlarının çoğu) satır numarasıyla bildirilir. Wi-Fi, Bluetooth, dosya sistemi ve FreeRTOS görevleri yoktur.
+- Desteklenmeyen dil özellikleri (şablon tanımı, std::, gömülü assembler, ISR(...) vektörleri, donanım yazmaçlarının çoğu) satır numarasıyla bildirilir. Wi-Fi yalnız ESP32, ESP8266 ve Pico W'de ve sanal ağda çalışır; Bluetooth, dosya sistemi ve FreeRTOS görevleri yoktur.
 - Bacaklar sabit çıkış direnci ve ideal eşiklerle modellenir; bacak başına akım sınırı ve koruma diyotları yoktur.
 
 ### `stm32-blue-pill` — STM32F103C8T6
@@ -5144,7 +5144,7 @@ Takma adlar: `stm32`, `stm32f103`, `mcu-stm32f103`
 Doğrulama: Defter programlarının devre üzerinde yürütülmesi: G/Ç, PWM, ADC, kesme, seri kapı, I²C ve SPI zamanlaması
 
 - Program, uygulamanın kendi Arduino C++ yorumlayıcısında çalışır; gerçek makine kodu üretilmez. Komut süreleri işlemci ailesinin ortalamasıdır: delay(), millis(), PWM, kesme ve veri yolu zamanları doğrudur, çevrim sayan kod değildir.
-- Desteklenmeyen dil özellikleri (şablon tanımı, std::, gömülü assembler, ISR(...) vektörleri, donanım yazmaçlarının çoğu) satır numarasıyla bildirilir. Wi-Fi, Bluetooth, dosya sistemi ve FreeRTOS görevleri yoktur.
+- Desteklenmeyen dil özellikleri (şablon tanımı, std::, gömülü assembler, ISR(...) vektörleri, donanım yazmaçlarının çoğu) satır numarasıyla bildirilir. Wi-Fi yalnız ESP32, ESP8266 ve Pico W'de ve sanal ağda çalışır; Bluetooth, dosya sistemi ve FreeRTOS görevleri yoktur.
 - Bacaklar sabit çıkış direnci ve ideal eşiklerle modellenir; bacak başına akım sınırı ve koruma diyotları yoktur.
 
 ### `mcu-stm32f4` — STM32F401 / F411 (48 bacak)
@@ -5154,7 +5154,7 @@ Takma adlar: `mcu-stm32f401`, `mcu-stm32f411`
 Doğrulama: Defter programlarının devre üzerinde yürütülmesi: G/Ç, PWM, ADC, kesme, seri kapı, I²C ve SPI zamanlaması
 
 - Program, uygulamanın kendi Arduino C++ yorumlayıcısında çalışır; gerçek makine kodu üretilmez. Komut süreleri işlemci ailesinin ortalamasıdır: delay(), millis(), PWM, kesme ve veri yolu zamanları doğrudur, çevrim sayan kod değildir.
-- Desteklenmeyen dil özellikleri (şablon tanımı, std::, gömülü assembler, ISR(...) vektörleri, donanım yazmaçlarının çoğu) satır numarasıyla bildirilir. Wi-Fi, Bluetooth, dosya sistemi ve FreeRTOS görevleri yoktur.
+- Desteklenmeyen dil özellikleri (şablon tanımı, std::, gömülü assembler, ISR(...) vektörleri, donanım yazmaçlarının çoğu) satır numarasıyla bildirilir. Wi-Fi yalnız ESP32, ESP8266 ve Pico W'de ve sanal ağda çalışır; Bluetooth, dosya sistemi ve FreeRTOS görevleri yoktur.
 - Bacaklar sabit çıkış direnci ve ideal eşiklerle modellenir; bacak başına akım sınırı ve koruma diyotları yoktur.
 
 ### `stm32-black-pill` — STM32F411 Black Pill
@@ -5162,7 +5162,7 @@ Doğrulama: Defter programlarının devre üzerinde yürütülmesi: G/Ç, PWM, A
 Doğrulama: Defter programlarının devre üzerinde yürütülmesi: G/Ç, PWM, ADC, kesme, seri kapı, I²C ve SPI zamanlaması
 
 - Program, uygulamanın kendi Arduino C++ yorumlayıcısında çalışır; gerçek makine kodu üretilmez. Komut süreleri işlemci ailesinin ortalamasıdır: delay(), millis(), PWM, kesme ve veri yolu zamanları doğrudur, çevrim sayan kod değildir.
-- Desteklenmeyen dil özellikleri (şablon tanımı, std::, gömülü assembler, ISR(...) vektörleri, donanım yazmaçlarının çoğu) satır numarasıyla bildirilir. Wi-Fi, Bluetooth, dosya sistemi ve FreeRTOS görevleri yoktur.
+- Desteklenmeyen dil özellikleri (şablon tanımı, std::, gömülü assembler, ISR(...) vektörleri, donanım yazmaçlarının çoğu) satır numarasıyla bildirilir. Wi-Fi yalnız ESP32, ESP8266 ve Pico W'de ve sanal ağda çalışır; Bluetooth, dosya sistemi ve FreeRTOS görevleri yoktur.
 - Bacaklar sabit çıkış direnci ve ideal eşiklerle modellenir; bacak başına akım sınırı ve koruma diyotları yoktur.
 
 ### `stm32-nucleo-f401re` — STM32 Nucleo-F401RE
@@ -5170,7 +5170,7 @@ Doğrulama: Defter programlarının devre üzerinde yürütülmesi: G/Ç, PWM, A
 Doğrulama: Defter programlarının devre üzerinde yürütülmesi: G/Ç, PWM, ADC, kesme, seri kapı, I²C ve SPI zamanlaması
 
 - Program, uygulamanın kendi Arduino C++ yorumlayıcısında çalışır; gerçek makine kodu üretilmez. Komut süreleri işlemci ailesinin ortalamasıdır: delay(), millis(), PWM, kesme ve veri yolu zamanları doğrudur, çevrim sayan kod değildir.
-- Desteklenmeyen dil özellikleri (şablon tanımı, std::, gömülü assembler, ISR(...) vektörleri, donanım yazmaçlarının çoğu) satır numarasıyla bildirilir. Wi-Fi, Bluetooth, dosya sistemi ve FreeRTOS görevleri yoktur.
+- Desteklenmeyen dil özellikleri (şablon tanımı, std::, gömülü assembler, ISR(...) vektörleri, donanım yazmaçlarının çoğu) satır numarasıyla bildirilir. Wi-Fi yalnız ESP32, ESP8266 ve Pico W'de ve sanal ağda çalışır; Bluetooth, dosya sistemi ve FreeRTOS görevleri yoktur.
 - Bacaklar sabit çıkış direnci ve ideal eşiklerle modellenir; bacak başına akım sınırı ve koruma diyotları yoktur.
 
 ### `mcu-stm32f030` — STM32F030F4P6
@@ -5178,7 +5178,7 @@ Doğrulama: Defter programlarının devre üzerinde yürütülmesi: G/Ç, PWM, A
 Doğrulama: Defter programlarının devre üzerinde yürütülmesi: G/Ç, PWM, ADC, kesme, seri kapı, I²C ve SPI zamanlaması
 
 - Program, uygulamanın kendi Arduino C++ yorumlayıcısında çalışır; gerçek makine kodu üretilmez. Komut süreleri işlemci ailesinin ortalamasıdır: delay(), millis(), PWM, kesme ve veri yolu zamanları doğrudur, çevrim sayan kod değildir.
-- Desteklenmeyen dil özellikleri (şablon tanımı, std::, gömülü assembler, ISR(...) vektörleri, donanım yazmaçlarının çoğu) satır numarasıyla bildirilir. Wi-Fi, Bluetooth, dosya sistemi ve FreeRTOS görevleri yoktur.
+- Desteklenmeyen dil özellikleri (şablon tanımı, std::, gömülü assembler, ISR(...) vektörleri, donanım yazmaçlarının çoğu) satır numarasıyla bildirilir. Wi-Fi yalnız ESP32, ESP8266 ve Pico W'de ve sanal ağda çalışır; Bluetooth, dosya sistemi ve FreeRTOS görevleri yoktur.
 - Bacaklar sabit çıkış direnci ve ideal eşiklerle modellenir; bacak başına akım sınırı ve koruma diyotları yoktur.
 
 ### `raspberry-pi` — Raspberry Pi (40 uçlu başlık)
@@ -5189,7 +5189,7 @@ Doğrulama: Defter programlarının devre üzerinde yürütülmesi: G/Ç, PWM, A
 
 - Linux ve Python çalıştırılmaz: GPIO bacakları, BCM numarasıyla, Arduino diliyle yazılmış programla sürülür. Analog giriş yoktur.
 - Program, uygulamanın kendi Arduino C++ yorumlayıcısında çalışır; gerçek makine kodu üretilmez. Komut süreleri işlemci ailesinin ortalamasıdır: delay(), millis(), PWM, kesme ve veri yolu zamanları doğrudur, çevrim sayan kod değildir.
-- Desteklenmeyen dil özellikleri (şablon tanımı, std::, gömülü assembler, ISR(...) vektörleri, donanım yazmaçlarının çoğu) satır numarasıyla bildirilir. Wi-Fi, Bluetooth, dosya sistemi ve FreeRTOS görevleri yoktur.
+- Desteklenmeyen dil özellikleri (şablon tanımı, std::, gömülü assembler, ISR(...) vektörleri, donanım yazmaçlarının çoğu) satır numarasıyla bildirilir. Wi-Fi yalnız ESP32, ESP8266 ve Pico W'de ve sanal ağda çalışır; Bluetooth, dosya sistemi ve FreeRTOS görevleri yoktur.
 - Bacaklar sabit çıkış direnci ve ideal eşiklerle modellenir; bacak başına akım sınırı ve koruma diyotları yoktur.
 
 ### `mcu-atmega328` — ATmega48/88/168/328
@@ -5198,7 +5198,7 @@ Doğrulama: Defter programlarının devre üzerinde yürütülmesi: G/Ç, PWM, A
 
 - Bacak numaraları Arduino Uno ile aynıdır: PD0–PD7 = 0–7, PB0–PB5 = 8–13, PC0–PC5 = A0–A5, PB6/PB7 = 20/21.
 - Program, uygulamanın kendi Arduino C++ yorumlayıcısında çalışır; gerçek makine kodu üretilmez. Komut süreleri işlemci ailesinin ortalamasıdır: delay(), millis(), PWM, kesme ve veri yolu zamanları doğrudur, çevrim sayan kod değildir.
-- Desteklenmeyen dil özellikleri (şablon tanımı, std::, gömülü assembler, ISR(...) vektörleri, donanım yazmaçlarının çoğu) satır numarasıyla bildirilir. Wi-Fi, Bluetooth, dosya sistemi ve FreeRTOS görevleri yoktur.
+- Desteklenmeyen dil özellikleri (şablon tanımı, std::, gömülü assembler, ISR(...) vektörleri, donanım yazmaçlarının çoğu) satır numarasıyla bildirilir. Wi-Fi yalnız ESP32, ESP8266 ve Pico W'de ve sanal ağda çalışır; Bluetooth, dosya sistemi ve FreeRTOS görevleri yoktur.
 - Bacaklar sabit çıkış direnci ve ideal eşiklerle modellenir; bacak başına akım sınırı ve koruma diyotları yoktur.
 
 ### `mcu-atmega8` — ATmega8A
@@ -5207,7 +5207,7 @@ Doğrulama: Defter programlarının devre üzerinde yürütülmesi: G/Ç, PWM, A
 
 - Bacak numaraları Arduino Uno ile aynıdır; donanım PWM çıkışları 9, 10 ve 11 numaralardadır.
 - Program, uygulamanın kendi Arduino C++ yorumlayıcısında çalışır; gerçek makine kodu üretilmez. Komut süreleri işlemci ailesinin ortalamasıdır: delay(), millis(), PWM, kesme ve veri yolu zamanları doğrudur, çevrim sayan kod değildir.
-- Desteklenmeyen dil özellikleri (şablon tanımı, std::, gömülü assembler, ISR(...) vektörleri, donanım yazmaçlarının çoğu) satır numarasıyla bildirilir. Wi-Fi, Bluetooth, dosya sistemi ve FreeRTOS görevleri yoktur.
+- Desteklenmeyen dil özellikleri (şablon tanımı, std::, gömülü assembler, ISR(...) vektörleri, donanım yazmaçlarının çoğu) satır numarasıyla bildirilir. Wi-Fi yalnız ESP32, ESP8266 ve Pico W'de ve sanal ağda çalışır; Bluetooth, dosya sistemi ve FreeRTOS görevleri yoktur.
 - Bacaklar sabit çıkış direnci ve ideal eşiklerle modellenir; bacak başına akım sınırı ve koruma diyotları yoktur.
 
 ### `mcu-atmega32u4` — ATmega32U4
@@ -5216,7 +5216,7 @@ Doğrulama: Defter programlarının devre üzerinde yürütülmesi: G/Ç, PWM, A
 
 - Bacak numaraları Arduino Leonardo ile aynıdır. USB aygıt işlevleri (klavye, fare) benzetilmez; Serial, USB seri bağlantı noktasıdır.
 - Program, uygulamanın kendi Arduino C++ yorumlayıcısında çalışır; gerçek makine kodu üretilmez. Komut süreleri işlemci ailesinin ortalamasıdır: delay(), millis(), PWM, kesme ve veri yolu zamanları doğrudur, çevrim sayan kod değildir.
-- Desteklenmeyen dil özellikleri (şablon tanımı, std::, gömülü assembler, ISR(...) vektörleri, donanım yazmaçlarının çoğu) satır numarasıyla bildirilir. Wi-Fi, Bluetooth, dosya sistemi ve FreeRTOS görevleri yoktur.
+- Desteklenmeyen dil özellikleri (şablon tanımı, std::, gömülü assembler, ISR(...) vektörleri, donanım yazmaçlarının çoğu) satır numarasıyla bildirilir. Wi-Fi yalnız ESP32, ESP8266 ve Pico W'de ve sanal ağda çalışır; Bluetooth, dosya sistemi ve FreeRTOS görevleri yoktur.
 - Bacaklar sabit çıkış direnci ve ideal eşiklerle modellenir; bacak başına akım sınırı ve koruma diyotları yoktur.
 
 ### `mcu-atmega1284` — ATmega644P / ATmega1284P
@@ -5227,7 +5227,7 @@ Doğrulama: Defter programlarının devre üzerinde yürütülmesi: G/Ç, PWM, A
 
 - Bacak numaraları: PB0–PB7 = 0–7, PD0–PD7 = 8–15, PC0–PC7 = 16–23, PA0–PA7 = 24–31 (A0–A7).
 - Program, uygulamanın kendi Arduino C++ yorumlayıcısında çalışır; gerçek makine kodu üretilmez. Komut süreleri işlemci ailesinin ortalamasıdır: delay(), millis(), PWM, kesme ve veri yolu zamanları doğrudur, çevrim sayan kod değildir.
-- Desteklenmeyen dil özellikleri (şablon tanımı, std::, gömülü assembler, ISR(...) vektörleri, donanım yazmaçlarının çoğu) satır numarasıyla bildirilir. Wi-Fi, Bluetooth, dosya sistemi ve FreeRTOS görevleri yoktur.
+- Desteklenmeyen dil özellikleri (şablon tanımı, std::, gömülü assembler, ISR(...) vektörleri, donanım yazmaçlarının çoğu) satır numarasıyla bildirilir. Wi-Fi yalnız ESP32, ESP8266 ve Pico W'de ve sanal ağda çalışır; Bluetooth, dosya sistemi ve FreeRTOS görevleri yoktur.
 - Bacaklar sabit çıkış direnci ve ideal eşiklerle modellenir; bacak başına akım sınırı ve koruma diyotları yoktur.
 
 ### `mcu-atmega32` — ATmega16A / ATmega32A
@@ -5238,7 +5238,7 @@ Doğrulama: Defter programlarının devre üzerinde yürütülmesi: G/Ç, PWM, A
 
 - Bacak numaraları: PB0–PB7 = 0–7, PD0–PD7 = 8–15, PC0–PC7 = 16–23, PA0–PA7 = 24–31 (A0–A7).
 - Program, uygulamanın kendi Arduino C++ yorumlayıcısında çalışır; gerçek makine kodu üretilmez. Komut süreleri işlemci ailesinin ortalamasıdır: delay(), millis(), PWM, kesme ve veri yolu zamanları doğrudur, çevrim sayan kod değildir.
-- Desteklenmeyen dil özellikleri (şablon tanımı, std::, gömülü assembler, ISR(...) vektörleri, donanım yazmaçlarının çoğu) satır numarasıyla bildirilir. Wi-Fi, Bluetooth, dosya sistemi ve FreeRTOS görevleri yoktur.
+- Desteklenmeyen dil özellikleri (şablon tanımı, std::, gömülü assembler, ISR(...) vektörleri, donanım yazmaçlarının çoğu) satır numarasıyla bildirilir. Wi-Fi yalnız ESP32, ESP8266 ve Pico W'de ve sanal ağda çalışır; Bluetooth, dosya sistemi ve FreeRTOS görevleri yoktur.
 - Bacaklar sabit çıkış direnci ve ideal eşiklerle modellenir; bacak başına akım sınırı ve koruma diyotları yoktur.
 
 ### `mcu-attiny85` — ATtiny25/45/85
@@ -5249,7 +5249,7 @@ Doğrulama: Defter programlarının devre üzerinde yürütülmesi: G/Ç, PWM, A
 
 - Bacak numaraları: PB0–PB4 = 0–4; A1 = PB2, A2 = PB4, A3 = PB3. Serial yazılımla üretilir (RX = PB1, TX = PB0).
 - Program, uygulamanın kendi Arduino C++ yorumlayıcısında çalışır; gerçek makine kodu üretilmez. Komut süreleri işlemci ailesinin ortalamasıdır: delay(), millis(), PWM, kesme ve veri yolu zamanları doğrudur, çevrim sayan kod değildir.
-- Desteklenmeyen dil özellikleri (şablon tanımı, std::, gömülü assembler, ISR(...) vektörleri, donanım yazmaçlarının çoğu) satır numarasıyla bildirilir. Wi-Fi, Bluetooth, dosya sistemi ve FreeRTOS görevleri yoktur.
+- Desteklenmeyen dil özellikleri (şablon tanımı, std::, gömülü assembler, ISR(...) vektörleri, donanım yazmaçlarının çoğu) satır numarasıyla bildirilir. Wi-Fi yalnız ESP32, ESP8266 ve Pico W'de ve sanal ağda çalışır; Bluetooth, dosya sistemi ve FreeRTOS görevleri yoktur.
 - Bacaklar sabit çıkış direnci ve ideal eşiklerle modellenir; bacak başına akım sınırı ve koruma diyotları yoktur.
 
 ### `mcu-attiny13` — ATtiny13A
@@ -5258,7 +5258,7 @@ Doğrulama: Defter programlarının devre üzerinde yürütülmesi: G/Ç, PWM, A
 
 - Bacak numaraları: PB0–PB4 = 0–4; A1 = PB2, A2 = PB4, A3 = PB3. Seri kapısı ve I²C birimi yoktur.
 - Program, uygulamanın kendi Arduino C++ yorumlayıcısında çalışır; gerçek makine kodu üretilmez. Komut süreleri işlemci ailesinin ortalamasıdır: delay(), millis(), PWM, kesme ve veri yolu zamanları doğrudur, çevrim sayan kod değildir.
-- Desteklenmeyen dil özellikleri (şablon tanımı, std::, gömülü assembler, ISR(...) vektörleri, donanım yazmaçlarının çoğu) satır numarasıyla bildirilir. Wi-Fi, Bluetooth, dosya sistemi ve FreeRTOS görevleri yoktur.
+- Desteklenmeyen dil özellikleri (şablon tanımı, std::, gömülü assembler, ISR(...) vektörleri, donanım yazmaçlarının çoğu) satır numarasıyla bildirilir. Wi-Fi yalnız ESP32, ESP8266 ve Pico W'de ve sanal ağda çalışır; Bluetooth, dosya sistemi ve FreeRTOS görevleri yoktur.
 - Bacaklar sabit çıkış direnci ve ideal eşiklerle modellenir; bacak başına akım sınırı ve koruma diyotları yoktur.
 
 ### `mcu-attiny84` — ATtiny24/44/84
@@ -5269,7 +5269,7 @@ Doğrulama: Defter programlarının devre üzerinde yürütülmesi: G/Ç, PWM, A
 
 - Bacak numaraları: PA0–PA7 = 0–7 (A0–A7), PB2 = 8, PB1 = 9, PB0 = 10.
 - Program, uygulamanın kendi Arduino C++ yorumlayıcısında çalışır; gerçek makine kodu üretilmez. Komut süreleri işlemci ailesinin ortalamasıdır: delay(), millis(), PWM, kesme ve veri yolu zamanları doğrudur, çevrim sayan kod değildir.
-- Desteklenmeyen dil özellikleri (şablon tanımı, std::, gömülü assembler, ISR(...) vektörleri, donanım yazmaçlarının çoğu) satır numarasıyla bildirilir. Wi-Fi, Bluetooth, dosya sistemi ve FreeRTOS görevleri yoktur.
+- Desteklenmeyen dil özellikleri (şablon tanımı, std::, gömülü assembler, ISR(...) vektörleri, donanım yazmaçlarının çoğu) satır numarasıyla bildirilir. Wi-Fi yalnız ESP32, ESP8266 ve Pico W'de ve sanal ağda çalışır; Bluetooth, dosya sistemi ve FreeRTOS görevleri yoktur.
 - Bacaklar sabit çıkış direnci ve ideal eşiklerle modellenir; bacak başına akım sınırı ve koruma diyotları yoktur.
 
 ### `mcu-attiny2313` — ATtiny2313A
@@ -5278,7 +5278,7 @@ Doğrulama: Defter programlarının devre üzerinde yürütülmesi: G/Ç, PWM, A
 
 - Bacak numaraları: PD0 = 0, PD1 = 1, PD2–PD6 = 4–8, PB0–PB7 = 9–16. ADC yoktur.
 - Program, uygulamanın kendi Arduino C++ yorumlayıcısında çalışır; gerçek makine kodu üretilmez. Komut süreleri işlemci ailesinin ortalamasıdır: delay(), millis(), PWM, kesme ve veri yolu zamanları doğrudur, çevrim sayan kod değildir.
-- Desteklenmeyen dil özellikleri (şablon tanımı, std::, gömülü assembler, ISR(...) vektörleri, donanım yazmaçlarının çoğu) satır numarasıyla bildirilir. Wi-Fi, Bluetooth, dosya sistemi ve FreeRTOS görevleri yoktur.
+- Desteklenmeyen dil özellikleri (şablon tanımı, std::, gömülü assembler, ISR(...) vektörleri, donanım yazmaçlarının çoğu) satır numarasıyla bildirilir. Wi-Fi yalnız ESP32, ESP8266 ve Pico W'de ve sanal ağda çalışır; Bluetooth, dosya sistemi ve FreeRTOS görevleri yoktur.
 - Bacaklar sabit çıkış direnci ve ideal eşiklerle modellenir; bacak başına akım sınırı ve koruma diyotları yoktur.
 
 ### `mcu-8051` — AT89C51 / AT89S52 (8051)
@@ -5289,7 +5289,7 @@ Doğrulama: Defter programlarının devre üzerinde yürütülmesi: G/Ç, PWM, A
 
 - Makine kodu (HEX) çalıştırılmaz: bacaklar Arduino diliyle yazılmış programla sürülür. Bacak adları P1_0 biçimindedir (P0 = 0–7, P1 = 8–15, P2 = 16–23, P3 = 24–31). Açılışta kapı çıkışları yüksek empedanstadır.
 - Program, uygulamanın kendi Arduino C++ yorumlayıcısında çalışır; gerçek makine kodu üretilmez. Komut süreleri işlemci ailesinin ortalamasıdır: delay(), millis(), PWM, kesme ve veri yolu zamanları doğrudur, çevrim sayan kod değildir.
-- Desteklenmeyen dil özellikleri (şablon tanımı, std::, gömülü assembler, ISR(...) vektörleri, donanım yazmaçlarının çoğu) satır numarasıyla bildirilir. Wi-Fi, Bluetooth, dosya sistemi ve FreeRTOS görevleri yoktur.
+- Desteklenmeyen dil özellikleri (şablon tanımı, std::, gömülü assembler, ISR(...) vektörleri, donanım yazmaçlarının çoğu) satır numarasıyla bildirilir. Wi-Fi yalnız ESP32, ESP8266 ve Pico W'de ve sanal ağda çalışır; Bluetooth, dosya sistemi ve FreeRTOS görevleri yoktur.
 - Bacaklar sabit çıkış direnci ve ideal eşiklerle modellenir; bacak başına akım sınırı ve koruma diyotları yoktur.
 
 ### `mcu-at89c2051` — AT89C2051
@@ -5298,7 +5298,7 @@ Doğrulama: Defter programlarının devre üzerinde yürütülmesi: G/Ç, PWM, A
 
 - Makine kodu (HEX) çalıştırılmaz: bacaklar Arduino diliyle yazılmış programla, P1_0 / P3_0 adlarıyla sürülür.
 - Program, uygulamanın kendi Arduino C++ yorumlayıcısında çalışır; gerçek makine kodu üretilmez. Komut süreleri işlemci ailesinin ortalamasıdır: delay(), millis(), PWM, kesme ve veri yolu zamanları doğrudur, çevrim sayan kod değildir.
-- Desteklenmeyen dil özellikleri (şablon tanımı, std::, gömülü assembler, ISR(...) vektörleri, donanım yazmaçlarının çoğu) satır numarasıyla bildirilir. Wi-Fi, Bluetooth, dosya sistemi ve FreeRTOS görevleri yoktur.
+- Desteklenmeyen dil özellikleri (şablon tanımı, std::, gömülü assembler, ISR(...) vektörleri, donanım yazmaçlarının çoğu) satır numarasıyla bildirilir. Wi-Fi yalnız ESP32, ESP8266 ve Pico W'de ve sanal ağda çalışır; Bluetooth, dosya sistemi ve FreeRTOS görevleri yoktur.
 - Bacaklar sabit çıkış direnci ve ideal eşiklerle modellenir; bacak başına akım sınırı ve koruma diyotları yoktur.
 
 ### `mcu-pic12` — PIC12F629 / 675 / 683
@@ -5309,7 +5309,7 @@ Doğrulama: Defter programlarının devre üzerinde yürütülmesi: G/Ç, PWM, A
 
 - Makine kodu (HEX) çalıştırılmaz: bacaklar Arduino diliyle yazılmış programla, GP0–GP5 adlarıyla sürülür.
 - Program, uygulamanın kendi Arduino C++ yorumlayıcısında çalışır; gerçek makine kodu üretilmez. Komut süreleri işlemci ailesinin ortalamasıdır: delay(), millis(), PWM, kesme ve veri yolu zamanları doğrudur, çevrim sayan kod değildir.
-- Desteklenmeyen dil özellikleri (şablon tanımı, std::, gömülü assembler, ISR(...) vektörleri, donanım yazmaçlarının çoğu) satır numarasıyla bildirilir. Wi-Fi, Bluetooth, dosya sistemi ve FreeRTOS görevleri yoktur.
+- Desteklenmeyen dil özellikleri (şablon tanımı, std::, gömülü assembler, ISR(...) vektörleri, donanım yazmaçlarının çoğu) satır numarasıyla bildirilir. Wi-Fi yalnız ESP32, ESP8266 ve Pico W'de ve sanal ağda çalışır; Bluetooth, dosya sistemi ve FreeRTOS görevleri yoktur.
 - Bacaklar sabit çıkış direnci ve ideal eşiklerle modellenir; bacak başına akım sınırı ve koruma diyotları yoktur.
 
 ### `mcu-pic16f628` — PIC16F628A / PIC16F84A
@@ -5320,7 +5320,7 @@ Doğrulama: Defter programlarının devre üzerinde yürütülmesi: G/Ç, PWM, A
 
 - Makine kodu (HEX) çalıştırılmaz: bacaklar Arduino diliyle yazılmış programla, RA0–RA7, RB0–RB7 adlarıyla sürülür.
 - Program, uygulamanın kendi Arduino C++ yorumlayıcısında çalışır; gerçek makine kodu üretilmez. Komut süreleri işlemci ailesinin ortalamasıdır: delay(), millis(), PWM, kesme ve veri yolu zamanları doğrudur, çevrim sayan kod değildir.
-- Desteklenmeyen dil özellikleri (şablon tanımı, std::, gömülü assembler, ISR(...) vektörleri, donanım yazmaçlarının çoğu) satır numarasıyla bildirilir. Wi-Fi, Bluetooth, dosya sistemi ve FreeRTOS görevleri yoktur.
+- Desteklenmeyen dil özellikleri (şablon tanımı, std::, gömülü assembler, ISR(...) vektörleri, donanım yazmaçlarının çoğu) satır numarasıyla bildirilir. Wi-Fi yalnız ESP32, ESP8266 ve Pico W'de ve sanal ağda çalışır; Bluetooth, dosya sistemi ve FreeRTOS görevleri yoktur.
 - Bacaklar sabit çıkış direnci ve ideal eşiklerle modellenir; bacak başına akım sınırı ve koruma diyotları yoktur.
 
 ### `mcu-pic16f690` — PIC16F690
@@ -5329,7 +5329,7 @@ Doğrulama: Defter programlarının devre üzerinde yürütülmesi: G/Ç, PWM, A
 
 - Makine kodu (HEX) çalıştırılmaz: bacaklar Arduino diliyle yazılmış programla, RA0–RA5, RB4–RB7, RC0–RC7 adlarıyla sürülür.
 - Program, uygulamanın kendi Arduino C++ yorumlayıcısında çalışır; gerçek makine kodu üretilmez. Komut süreleri işlemci ailesinin ortalamasıdır: delay(), millis(), PWM, kesme ve veri yolu zamanları doğrudur, çevrim sayan kod değildir.
-- Desteklenmeyen dil özellikleri (şablon tanımı, std::, gömülü assembler, ISR(...) vektörleri, donanım yazmaçlarının çoğu) satır numarasıyla bildirilir. Wi-Fi, Bluetooth, dosya sistemi ve FreeRTOS görevleri yoktur.
+- Desteklenmeyen dil özellikleri (şablon tanımı, std::, gömülü assembler, ISR(...) vektörleri, donanım yazmaçlarının çoğu) satır numarasıyla bildirilir. Wi-Fi yalnız ESP32, ESP8266 ve Pico W'de ve sanal ağda çalışır; Bluetooth, dosya sistemi ve FreeRTOS görevleri yoktur.
 - Bacaklar sabit çıkış direnci ve ideal eşiklerle modellenir; bacak başına akım sınırı ve koruma diyotları yoktur.
 
 ### `mcu-pic-28` — PIC16F876A / 886, PIC18F2550
@@ -5340,7 +5340,7 @@ Doğrulama: Defter programlarının devre üzerinde yürütülmesi: G/Ç, PWM, A
 
 - Makine kodu (HEX) çalıştırılmaz: bacaklar Arduino diliyle yazılmış programla, RA0–RA7, RB0–RB7, RC0–RC7 adlarıyla sürülür.
 - Program, uygulamanın kendi Arduino C++ yorumlayıcısında çalışır; gerçek makine kodu üretilmez. Komut süreleri işlemci ailesinin ortalamasıdır: delay(), millis(), PWM, kesme ve veri yolu zamanları doğrudur, çevrim sayan kod değildir.
-- Desteklenmeyen dil özellikleri (şablon tanımı, std::, gömülü assembler, ISR(...) vektörleri, donanım yazmaçlarının çoğu) satır numarasıyla bildirilir. Wi-Fi, Bluetooth, dosya sistemi ve FreeRTOS görevleri yoktur.
+- Desteklenmeyen dil özellikleri (şablon tanımı, std::, gömülü assembler, ISR(...) vektörleri, donanım yazmaçlarının çoğu) satır numarasıyla bildirilir. Wi-Fi yalnız ESP32, ESP8266 ve Pico W'de ve sanal ağda çalışır; Bluetooth, dosya sistemi ve FreeRTOS görevleri yoktur.
 - Bacaklar sabit çıkış direnci ve ideal eşiklerle modellenir; bacak başına akım sınırı ve koruma diyotları yoktur.
 
 ### `mcu-pic-40` — PIC16F877A / 887, PIC18F452 / 4520 / 4550
@@ -5351,7 +5351,7 @@ Doğrulama: Defter programlarının devre üzerinde yürütülmesi: G/Ç, PWM, A
 
 - Makine kodu (HEX) çalıştırılmaz: bacaklar Arduino diliyle yazılmış programla, RA0–RE2 adlarıyla sürülür.
 - Program, uygulamanın kendi Arduino C++ yorumlayıcısında çalışır; gerçek makine kodu üretilmez. Komut süreleri işlemci ailesinin ortalamasıdır: delay(), millis(), PWM, kesme ve veri yolu zamanları doğrudur, çevrim sayan kod değildir.
-- Desteklenmeyen dil özellikleri (şablon tanımı, std::, gömülü assembler, ISR(...) vektörleri, donanım yazmaçlarının çoğu) satır numarasıyla bildirilir. Wi-Fi, Bluetooth, dosya sistemi ve FreeRTOS görevleri yoktur.
+- Desteklenmeyen dil özellikleri (şablon tanımı, std::, gömülü assembler, ISR(...) vektörleri, donanım yazmaçlarının çoğu) satır numarasıyla bildirilir. Wi-Fi yalnız ESP32, ESP8266 ve Pico W'de ve sanal ağda çalışır; Bluetooth, dosya sistemi ve FreeRTOS görevleri yoktur.
 - Bacaklar sabit çıkış direnci ve ideal eşiklerle modellenir; bacak başına akım sınırı ve koruma diyotları yoktur.
 
 ### `mcu-msp430g2` — MSP430G2452 / G2553
@@ -5360,7 +5360,7 @@ Doğrulama: Defter programlarının devre üzerinde yürütülmesi: G/Ç, PWM, A
 
 - Makine kodu çalıştırılmaz; program Energia (Arduino) diliyle, P1_0 biçimindeki bacak adlarıyla yazılır.
 - Program, uygulamanın kendi Arduino C++ yorumlayıcısında çalışır; gerçek makine kodu üretilmez. Komut süreleri işlemci ailesinin ortalamasıdır: delay(), millis(), PWM, kesme ve veri yolu zamanları doğrudur, çevrim sayan kod değildir.
-- Desteklenmeyen dil özellikleri (şablon tanımı, std::, gömülü assembler, ISR(...) vektörleri, donanım yazmaçlarının çoğu) satır numarasıyla bildirilir. Wi-Fi, Bluetooth, dosya sistemi ve FreeRTOS görevleri yoktur.
+- Desteklenmeyen dil özellikleri (şablon tanımı, std::, gömülü assembler, ISR(...) vektörleri, donanım yazmaçlarının çoğu) satır numarasıyla bildirilir. Wi-Fi yalnız ESP32, ESP8266 ve Pico W'de ve sanal ağda çalışır; Bluetooth, dosya sistemi ve FreeRTOS görevleri yoktur.
 - Bacaklar sabit çıkış direnci ve ideal eşiklerle modellenir; bacak başına akım sınırı ve koruma diyotları yoktur.
 
 ### `mcu-8085` — Intel 8085
@@ -5369,7 +5369,7 @@ Doğrulama: Defter programlarının devre üzerinde yürütülmesi: G/Ç, PWM, A
 
 - Makine kodu çalıştırılmaz: işlemcinin yerine bacaklar Arduino diliyle yazılmış sürücü programla (AD0–AD7, ADR8–ADR15, ALE, RD, WR) sürülür; bellek ve çevre birimi devreleri böyle denenir. Komut çevrimi zamanlaması üretilmez.
 - Program, uygulamanın kendi Arduino C++ yorumlayıcısında çalışır; gerçek makine kodu üretilmez. Komut süreleri işlemci ailesinin ortalamasıdır: delay(), millis(), PWM, kesme ve veri yolu zamanları doğrudur, çevrim sayan kod değildir.
-- Desteklenmeyen dil özellikleri (şablon tanımı, std::, gömülü assembler, ISR(...) vektörleri, donanım yazmaçlarının çoğu) satır numarasıyla bildirilir. Wi-Fi, Bluetooth, dosya sistemi ve FreeRTOS görevleri yoktur.
+- Desteklenmeyen dil özellikleri (şablon tanımı, std::, gömülü assembler, ISR(...) vektörleri, donanım yazmaçlarının çoğu) satır numarasıyla bildirilir. Wi-Fi yalnız ESP32, ESP8266 ve Pico W'de ve sanal ağda çalışır; Bluetooth, dosya sistemi ve FreeRTOS görevleri yoktur.
 - Bacaklar sabit çıkış direnci ve ideal eşiklerle modellenir; bacak başına akım sınırı ve koruma diyotları yoktur.
 
 ### `mcu-z80` — Zilog Z80
@@ -5378,7 +5378,7 @@ Doğrulama: Defter programlarının devre üzerinde yürütülmesi: G/Ç, PWM, A
 
 - Makine kodu çalıştırılmaz: işlemcinin yerine bacaklar Arduino diliyle yazılmış sürücü programla (ADR0–ADR15, D0–D7, MREQ, RD, WR) sürülür; bellek ve çevre birimi devreleri böyle denenir. Komut çevrimi zamanlaması üretilmez.
 - Program, uygulamanın kendi Arduino C++ yorumlayıcısında çalışır; gerçek makine kodu üretilmez. Komut süreleri işlemci ailesinin ortalamasıdır: delay(), millis(), PWM, kesme ve veri yolu zamanları doğrudur, çevrim sayan kod değildir.
-- Desteklenmeyen dil özellikleri (şablon tanımı, std::, gömülü assembler, ISR(...) vektörleri, donanım yazmaçlarının çoğu) satır numarasıyla bildirilir. Wi-Fi, Bluetooth, dosya sistemi ve FreeRTOS görevleri yoktur.
+- Desteklenmeyen dil özellikleri (şablon tanımı, std::, gömülü assembler, ISR(...) vektörleri, donanım yazmaçlarının çoğu) satır numarasıyla bildirilir. Wi-Fi yalnız ESP32, ESP8266 ve Pico W'de ve sanal ağda çalışır; Bluetooth, dosya sistemi ve FreeRTOS görevleri yoktur.
 - Bacaklar sabit çıkış direnci ve ideal eşiklerle modellenir; bacak başına akım sınırı ve koruma diyotları yoktur.
 
 ### `mcu-65c02` — WDC 65C02
@@ -5387,6 +5387,6 @@ Doğrulama: Defter programlarının devre üzerinde yürütülmesi: G/Ç, PWM, A
 
 - Makine kodu çalıştırılmaz: işlemcinin yerine bacaklar Arduino diliyle yazılmış sürücü programla (ADR0–ADR15, D0–D7, RWB, PHI2) sürülür; bellek ve çevre birimi devreleri böyle denenir. Komut çevrimi zamanlaması üretilmez.
 - Program, uygulamanın kendi Arduino C++ yorumlayıcısında çalışır; gerçek makine kodu üretilmez. Komut süreleri işlemci ailesinin ortalamasıdır: delay(), millis(), PWM, kesme ve veri yolu zamanları doğrudur, çevrim sayan kod değildir.
-- Desteklenmeyen dil özellikleri (şablon tanımı, std::, gömülü assembler, ISR(...) vektörleri, donanım yazmaçlarının çoğu) satır numarasıyla bildirilir. Wi-Fi, Bluetooth, dosya sistemi ve FreeRTOS görevleri yoktur.
+- Desteklenmeyen dil özellikleri (şablon tanımı, std::, gömülü assembler, ISR(...) vektörleri, donanım yazmaçlarının çoğu) satır numarasıyla bildirilir. Wi-Fi yalnız ESP32, ESP8266 ve Pico W'de ve sanal ağda çalışır; Bluetooth, dosya sistemi ve FreeRTOS görevleri yoktur.
 - Bacaklar sabit çıkış direnci ve ideal eşiklerle modellenir; bacak başına akım sınırı ve koruma diyotları yoktur.
 

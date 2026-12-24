@@ -85,6 +85,24 @@ uint8_t shiftIn(int data, int clock, int order) {
   return value;
 }
 
+class IPAddress {
+public:
+  uint8_t __part[4];
+  IPAddress() { for (int i = 0; i < 4; i++) __part[i] = 0; }
+  IPAddress(int a, int b, int c, int d) { __part[0] = a; __part[1] = b; __part[2] = c; __part[3] = d; }
+  uint8_t operator[](int index) { return __part[index]; }
+  String toString() const { return String(__part[0]) + "." + String(__part[1]) + "." + String(__part[2]) + "." + String(__part[3]); }
+  void __parse(const String& text) {
+    int part = 0;
+    int value = 0;
+    for (unsigned int i = 0; i <= text.length(); i++) {
+      char c = i < text.length() ? text[i] : '.';
+      if (c == '.') { if (part < 4) __part[part++] = value; value = 0; }
+      else value = value * 10 + c - '0';
+    }
+  }
+};
+
 class Print {
 public:
   virtual size_t write(uint8_t value) { return 0; }
@@ -106,6 +124,8 @@ public:
   size_t print(const char* text) { return __put(String(text)); }
   size_t print(char value) { return __put(String(value)); }
   size_t print(double value, int digits = 2) { return __put(__text(value, digits)); }
+  size_t print(const IPAddress& address) { return __put(address.toString()); }
+  size_t println(const IPAddress& address) { return __put(address.toString() + "\\r\\n"); }
   size_t println() { return __put("\\r\\n"); }
   size_t println(const String& text) { return __put(text + "\\r\\n"); }
   size_t println(const char* text) { return __put(String(text) + "\\r\\n"); }

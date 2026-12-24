@@ -4,7 +4,7 @@
  * Node.js globals and no channel names reach the page.
  */
 import { contextBridge, ipcRenderer, type IpcRendererEvent } from 'electron';
-import { IPC_CHANNELS, IPC_EVENTS, type NotredaBridge, type Unsubscribe } from '@notreda/core/src/shared/ipc';
+import { IPC_CHANNELS, IPC_EVENTS, type BoardWebRequest, type NotredaBridge, type Unsubscribe } from '@notreda/core/src/shared/ipc';
 
 const invoke = <T>(channel: string, payload?: unknown): Promise<T> => ipcRenderer.invoke(channel, payload) as Promise<T>;
 
@@ -25,6 +25,8 @@ const bridge: NotredaBridge = {
     confirmClose: () => ipcRenderer.send(IPC_CHANNELS.appConfirmClose),
     quit: () => ipcRenderer.send(IPC_CHANNELS.appQuit),
     searchShop: (shop, query) => invoke(IPC_CHANNELS.appSearchShop, { shop, query }),
+    onBoardWebRequest: (listener) => subscribe<BoardWebRequest>(IPC_EVENTS.boardWebRequest, listener),
+    answerBoardWeb: (answer) => ipcRenderer.send(IPC_CHANNELS.boardWebAnswer, answer),
     onCloseRequested: (listener) => subscribe<void>(IPC_EVENTS.closeRequested, () => listener()),
     onOpenFileRequested: (listener) => subscribe<string>(IPC_EVENTS.openFileRequested, listener),
   },

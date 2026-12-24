@@ -19,6 +19,8 @@ describe('content security policy', () => {
     expect(directives['base-uri']).toEqual(["'none'"]);
     expect(directives['frame-ancestors']).toEqual(["'none'"]);
     expect(directives['connect-src']).toEqual(["'self'", 'blob:', 'data:']);
+    // The page of a simulated board; it is answered inside of the application.
+    expect(directives['frame-src']).toEqual(['arcweb:']);
     expect(policy).not.toContain("'unsafe-inline'");
     expect(policy).not.toContain("'unsafe-eval'");
     expect(policy).not.toMatch(/https?:|\*/);
@@ -42,13 +44,15 @@ describe('navigation and network guards', () => {
     expect(isAllowedAppUrl('http://127.0.0.1:5317/', 'http://127.0.0.1:5317')).toBe(true);
     expect(isAllowedAppUrl('http://127.0.0.1:9999/', 'http://127.0.0.1:5317')).toBe(false);
     expect(isAllowedAppUrl('not a url')).toBe(false);
+    // The page of a board is a frame, never the application itself.
+    expect(isAllowedAppUrl('arcweb://board/')).toBe(false);
   });
 
   it('blocks every request that would leave the computer', () => {
-    for (const url of ['https://example.com/a.js', 'http://192.168.1.1/', 'wss://telemetry.example/', 'ftp://x/y', 'file:///C:/secret.txt', 'notreda://other/x']) {
+    for (const url of ['https://example.com/a.js', 'http://192.168.1.1/', 'wss://telemetry.example/', 'ftp://x/y', 'file:///C:/secret.txt', 'notreda://other/x', 'arcweb://elsewhere/']) {
       expect(isRequestAllowed(url), url).toBe(false);
     }
-    for (const url of ['notreda://app/assets/index.js', 'data:image/png;base64,AAAA', 'blob:notreda://app/123', 'devtools://devtools/bundled/x.js']) {
+    for (const url of ['notreda://app/assets/index.js', 'data:image/png;base64,AAAA', 'blob:notreda://app/123', 'devtools://devtools/bundled/x.js', 'arcweb://board/led?on=1']) {
       expect(isRequestAllowed(url), url).toBe(true);
     }
     expect(isRequestAllowed('http://127.0.0.1:5317/src/main.tsx', 'http://127.0.0.1:5317')).toBe(true);

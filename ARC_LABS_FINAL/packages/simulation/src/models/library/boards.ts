@@ -39,7 +39,7 @@ export const SKETCH_LIMITS = [
   'Program, uygulamanın kendi Arduino C++ yorumlayıcısında çalışır; gerçek makine kodu üretilmez. Komut süreleri ' +
     'işlemci ailesinin ortalamasıdır: delay(), millis(), PWM, kesme ve veri yolu zamanları doğrudur, çevrim sayan kod değildir.',
   'Desteklenmeyen dil özellikleri (şablon tanımı, std::, gömülü assembler, ISR(...) vektörleri, donanım yazmaçlarının ' +
-    'çoğu) satır numarasıyla bildirilir. Wi-Fi, Bluetooth, dosya sistemi ve FreeRTOS görevleri yoktur.',
+    'çoğu) satır numarasıyla bildirilir. Wi-Fi yalnız ESP32, ESP8266 ve Pico W\'de ve sanal ağda çalışır; Bluetooth, dosya sistemi ve FreeRTOS görevleri yoktur.',
   'Bacaklar sabit çıkış direnci ve ideal eşiklerle modellenir; bacak başına akım sınırı ve koruma diyotları yoktur.',
 ];
 

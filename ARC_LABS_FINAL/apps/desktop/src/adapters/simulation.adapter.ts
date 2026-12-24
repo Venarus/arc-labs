@@ -13,6 +13,7 @@
 import type { NotredaModule } from '@notreda/core/src/integration/moduleTypes';
 import { CONTRACT_VERSION, type SimulationAnalysisType } from '@notreda/shared';
 import simulationPackage from '@notreda/simulation/package.json';
+import { networkPort } from '../integration/network/network';
 import { SimulationService } from '../integration/simulation/service';
 import { observeStrain } from '../integration/simulation/damage';
 import { setFrameDisplay } from '../integration/simulation/recorder';
@@ -38,6 +39,7 @@ const adapter: NotredaModule<'@notreda/simulation'> = {
     const active = new SimulationService(context, browserWorkers);
     service = active;
     setFrameDisplay((frame) => active.display(frame));
+    networkPort.transmit = (componentId, state) => active.transmit(componentId, state);
     let restarts = companionStore.getState().run;
     companionStore.subscribe(() => {
       const { companion, run } = companionStore.getState();

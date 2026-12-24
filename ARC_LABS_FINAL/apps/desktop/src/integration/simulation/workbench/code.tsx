@@ -34,6 +34,7 @@ import {
   TriangleAlert,
   Upload,
   Volume2,
+  Wifi,
   WandSparkles,
 } from 'lucide-react';
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
@@ -79,6 +80,7 @@ const GROUP_ICONS: Record<ExampleGroup, ReactNode> = {
   display: <Monitor {...ICON} />,
   motion: <Cog {...ICON} />,
   sound: <Volume2 {...ICON} />,
+  network: <Wifi {...ICON} />,
   advanced: <FlaskConical {...ICON} />,
 };
 

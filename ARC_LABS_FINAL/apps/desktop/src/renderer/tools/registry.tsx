@@ -2,13 +2,14 @@
  * The tools of the application: everything that is neither drawing nor running a circuit. The tools button of
  * the toolbar, the menu "Tools" and the command palette all list this table, so a new tool is one entry here.
  */
-import { BatteryMedium, BookOpenCheck, Bot, Box, CircuitBoard, Clapperboard, ClipboardList, Dices, GraduationCap, Lamp, Puzzle, SearchX, ShoppingCart, Stethoscope } from 'lucide-react';
+import { BatteryMedium, BookOpenCheck, Bot, Box, CircuitBoard, Clapperboard, ClipboardList, Dices, GraduationCap, Lamp, Puzzle, SearchX, ShoppingCart, Stethoscope, Wifi } from 'lucide-react';
 import type { ComponentType, ReactNode } from 'react';
 import { useStore } from '../app/hooks';
 import { projectController } from '../app/projectController';
 import { setWorkspace } from '../app/services';
 import { uiStore } from '../app/stores';
 import { AdvisorCard } from './Advisor';
+import { NetworkCard } from './code/NetworkCard';
 import { HomeworkCard } from './learn/HomeworkCard';
 import { LessonCard } from './learn/LessonCard';
 import { PuzzleCard } from './learn/PuzzleCard';
@@ -110,6 +111,15 @@ export const TOOLS: readonly ToolEntry[] = [
     text: ['Gizli bir arızayı ölçerek bulun', 'Find a hidden fault by measuring'],
     keywords: ['arıza', 'kopuk', 'bozuk', 'ölçüm', 'exercise'],
     card: FaultCard,
+  },
+  {
+    id: 'network',
+    group: 'code',
+    icon: <Wifi {...ICON} />,
+    title: ['Sanal ağ', 'Virtual network'],
+    text: ['ESP32’nin web sayfasını açın, gönderdiği verileri görün', 'Open the web page of an ESP32 and see the data it sends'],
+    keywords: ['wifi', 'esp32', 'esp8266', 'web', 'internet', 'mqtt', 'thingspeak', 'http', 'iot', 'nesnelerin interneti'],
+    card: NetworkCard,
   },
   {
     id: 'world',

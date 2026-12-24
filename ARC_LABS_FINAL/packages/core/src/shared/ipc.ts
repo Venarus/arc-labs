@@ -19,6 +19,7 @@ export const IPC_CHANNELS = {
   appConfirmClose: 'notreda:app:confirm-close',
   appQuit: 'notreda:app:quit',
   appSearchShop: 'notreda:app:search-shop',
+  boardWebAnswer: 'notreda:board-web:answer',
   windowSetFullScreen: 'notreda:window:set-fullscreen',
   projectOpen: 'notreda:project:open',
   projectOpenRecent: 'notreda:project:open-recent',
@@ -52,10 +53,30 @@ export const IPC_CHANNELS = {
 } as const;
 
 /** Events pushed from the main process to the renderer. */
+/** A request of the web page of a simulated board. Text is one character per byte, as on the wire. */
+export interface BoardWebRequest {
+  id: number;
+  method: string;
+  /** Path and query: `/led?on=1`. */
+  path: string;
+  body?: string;
+  type?: string;
+}
+
+/** Status 0: the board could not be reached; the body then says why. */
+export interface BoardWebAnswer {
+  id: number;
+  status: number;
+  type: string;
+  body: string;
+  location?: string;
+}
+
 export const IPC_EVENTS = {
   closeRequested: 'notreda:event:close-requested',
   openFileRequested: 'notreda:event:open-file-requested',
   fullScreenChanged: 'notreda:event:fullscreen-changed',
+  boardWebRequest: 'notreda:event:board-web-request',
 } as const;
 
 export interface AppInfo {
@@ -208,6 +229,9 @@ export interface NotredaBridge {
     quit(): void;
     /** Opens the search page of a known shop in the browser of the user, who asked for it with a click. */
     searchShop(shop: ShopId, query: string): Promise<Result<boolean>>;
+    /** The page of a simulated board (frame under `arcweb://board/`) asks for something. */
+    onBoardWebRequest(listener: (request: BoardWebRequest) => void): Unsubscribe;
+    answerBoardWeb(answer: BoardWebAnswer): void;
     onCloseRequested(listener: () => void): Unsubscribe;
     /** A project file was passed to the application (file association, second instance). */
     onOpenFileRequested(listener: (token: string) => void): Unsubscribe;

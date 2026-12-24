@@ -9,9 +9,9 @@
  */
 import type { SketchBoardInfo } from '@notreda/simulation';
 
-export type ExampleGroup = 'start' | 'input' | 'sensor' | 'display' | 'motion' | 'sound' | 'advanced';
+export type ExampleGroup = 'start' | 'input' | 'sensor' | 'display' | 'motion' | 'sound' | 'network' | 'advanced';
 
-export const EXAMPLE_GROUPS: readonly ExampleGroup[] = ['start', 'input', 'sensor', 'display', 'motion', 'sound', 'advanced'];
+export const EXAMPLE_GROUPS: readonly ExampleGroup[] = ['start', 'input', 'sensor', 'display', 'motion', 'sound', 'network', 'advanced'];
 
 interface Localized {
   tr: string;
@@ -24,6 +24,8 @@ interface Kit {
   analog(): string;
   /** Picks the text of the interface language. */
   t(tr: string, en: string): string;
+  /** Names of the libraries of this board: the ESP8266 calls them differently. */
+  wifi: { header: string; server: string; client: string };
   info: SketchBoardInfo;
 }
 
@@ -32,7 +34,7 @@ export interface SketchExample {
   group: ExampleGroup;
   name: Localized;
   /** Buses and ports the example uses; their pins are not given to anything else. */
-  uses?: readonly ('serial' | 'i2c' | 'spi' | 'led')[];
+  uses?: readonly ('serial' | 'i2c' | 'spi' | 'led' | 'wifi')[];
   build(kit: Kit): { wiring: string[]; code: string };
 }
 
@@ -58,6 +60,8 @@ function kitFor(info: SketchBoardInfo, example: SketchExample, locale: 'tr' | 'e
     reserve(info.spi.ss, info.spi.mosi, info.spi.miso, info.spi.sck);
   }
   if (uses.includes('led') && !info.led) throw new NotEnoughPins();
+  if (uses.includes('wifi') && !info.headers.includes('WiFi.h')) throw new NotEnoughPins();
+  const esp8266 = info.processor.startsWith('ESP8266');
   const take = (codes: readonly string[]): string => {
     const code = codes.find((candidate) => !used.has(candidate));
     if (code === undefined) throw new NotEnoughPins();
@@ -69,6 +73,7 @@ function kitFor(info: SketchBoardInfo, example: SketchExample, locale: 'tr' | 'e
     pwm: () => take(info.free.pwm),
     analog: () => take(info.free.analog),
     t: (tr, en) => (locale === 'en' ? en : tr),
+    wifi: esp8266 ? { header: 'ESP8266WiFi.h', server: 'ESP8266WebServer', client: 'ESP8266HTTPClient.h' } : { header: 'WiFi.h', server: 'WebServer', client: 'HTTPClient.h' },
     info,
   };
 }
@@ -1369,6 +1374,140 @@ void loop() {
     shown = pulses;
     Serial.println(shown);
   }
+}`,
+      };
+    },
+  },
+  /* Network: boards with WiFi, on the virtual network */
+  {
+    id: 'web-server',
+    group: 'network',
+    name: { tr: 'Web sayfasından LED', en: 'LED from a web page' },
+    uses: ['serial', 'wifi'],
+    build: ({ digital, t, wifi }) => {
+      const led = digital();
+      return {
+        wiring: [
+          t(`${led} → 220 Ω direnç → LED anot (+), LED katot (−) → GND`, `${led} → 220 Ω resistor → LED anode (+), LED cathode (−) → GND`),
+          t('Sayfayı Araçlar › Sanal ağ kartında açın.', 'Open the page in Tools › Virtual network.'),
+        ],
+        code: `
+#include <${wifi.header}>
+#include <${wifi.server}.h>
+
+const int LED = ${led};
+${wifi.server} server(80);
+
+void page() {
+  bool on = digitalRead(LED);
+  String html = "<meta charset='utf-8'><body style='font:20px system-ui;text-align:center'>";
+  html += on ? "<h1>${t('LED yanıyor', 'The LED is on')}</h1>" : "<h1>${t('LED sönük', 'The LED is off')}</h1>";
+  html += on ? "<a href='/off'>${t('Söndür', 'Switch off')}</a>" : "<a href='/on'>${t('Yak', 'Switch on')}</a>";
+  server.send(200, "text/html", html);
+}
+
+void switchOn() {
+  digitalWrite(LED, HIGH);
+  page();
+}
+
+void switchOff() {
+  digitalWrite(LED, LOW);
+  page();
+}
+
+void setup() {
+  pinMode(LED, OUTPUT);
+  Serial.begin(115200);
+  WiFi.begin("ArcLabs", "12345678");
+  while (WiFi.status() != WL_CONNECTED) delay(200);
+  Serial.println(WiFi.localIP());
+  server.on("/", page);
+  server.on("/on", switchOn);
+  server.on("/off", switchOff);
+  server.begin();
+}
+
+void loop() {
+  server.handleClient();
+  delay(2);
+}`,
+      };
+    },
+  },
+  {
+    id: 'http-client',
+    group: 'network',
+    name: { tr: 'Ölçümü internete gönder', en: 'Send a measurement to the internet' },
+    uses: ['serial', 'wifi'],
+    build: ({ analog, t, wifi }) => {
+      const sensor = analog();
+      return {
+        wiring: [t(`Potansiyometre: orta uç → ${sensor}, dış uçlar → 3V3 ve GND`, `Potentiometer: middle → ${sensor}, outer pins → 3V3 and GND`), t('Gönderilenler Araçlar › Sanal ağ kartında çizilir.', 'What is sent is drawn in Tools › Virtual network.')],
+        code: `
+#include <${wifi.header}>
+#include <${wifi.client}>
+
+const int SENSOR = ${sensor};
+
+void setup() {
+  Serial.begin(115200);
+  WiFi.begin("ArcLabs", "12345678");
+  while (WiFi.status() != WL_CONNECTED) delay(200);
+}
+
+void loop() {
+  int value = analogRead(SENSOR);
+  WiFiClient client;
+  HTTPClient http;
+  // ${t('Gerçek ThingSpeak en sık 15 saniyede bir veri kabul eder.', 'The real ThingSpeak takes data every 15 seconds at most.')}
+  http.begin(client, "http://api.thingspeak.com/update?api_key=KEY&field1=" + String(value));
+  int code = http.GET();
+  Serial.print(value);
+  Serial.print(" -> ");
+  Serial.println(code);
+  http.end();
+  delay(2000);
+}`,
+      };
+    },
+  },
+  {
+    id: 'mqtt',
+    group: 'network',
+    name: { tr: 'MQTT ile haberleşme', en: 'Messages over MQTT' },
+    uses: ['serial', 'wifi'],
+    build: ({ digital, t, wifi }) => {
+      const led = digital();
+      return {
+        wiring: [t(`${led} → 220 Ω direnç → LED anot (+), LED katot (−) → GND`, `${led} → 220 Ω resistor → LED anode (+), LED cathode (−) → GND`), t('İletiyi Araçlar › Sanal ağ kartından yayımlayın: 1 yakar, 0 söndürür.', 'Publish the message in Tools › Virtual network: 1 switches on, 0 off.')],
+        code: `
+#include <${wifi.header}>
+#include <PubSubClient.h>
+
+const int LED = ${led};
+WiFiClient network;
+PubSubClient mqtt(network);
+
+void received(char* topic, byte* data, unsigned int length) {
+  bool on = length > 0 && data[0] == '1';
+  digitalWrite(LED, on);
+  mqtt.publish("${t('ev/durum', 'home/state')}", on ? "1" : "0");
+}
+
+void setup() {
+  pinMode(LED, OUTPUT);
+  Serial.begin(115200);
+  WiFi.begin("ArcLabs", "12345678");
+  while (WiFi.status() != WL_CONNECTED) delay(200);
+  mqtt.setServer("broker.hivemq.com", 1883);
+  mqtt.setCallback(received);
+}
+
+void loop() {
+  if (!mqtt.connected() && mqtt.connect("board")) mqtt.subscribe("${t('ev/lamba', 'home/lamp')}");
+  mqtt.loop();
+  delay(10);
 }`,
       };
     },

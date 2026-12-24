@@ -18,6 +18,7 @@ import { GRAPHICS_LIBRARIES } from './graphics.ts';
 import { MEASUREMENT_LIBRARIES } from './measurement.ts';
 import { MODULE_LIBRARIES } from './modules.ts';
 import { MOTION_LIBRARIES } from './motion.ts';
+import { networkLibraries } from './network.ts';
 import { REGISTER_LIBRARIES } from './registers.ts';
 import { SENSOR_LIBRARIES } from './sensors.ts';
 
@@ -34,5 +35,6 @@ export function librariesFor(profile: BoardProfile): SketchLibrary[] {
     ...MEASUREMENT_LIBRARIES,
     ...CLOCK_LIBRARIES,
     ...MODULE_LIBRARIES,
+    ...networkLibraries(profile),
   ];
 }

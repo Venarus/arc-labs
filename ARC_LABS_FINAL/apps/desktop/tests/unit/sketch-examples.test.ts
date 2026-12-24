@@ -16,7 +16,10 @@ const boards = createDefaultRegistry()
 describe('example programs', () => {
   it('knows the boards of the engine', () => {
     expect(boards.length).toBeGreaterThan(20);
-    expect(examplesFor(boards.find((board) => board.modelId === 'arduino-uno')!.info)).toHaveLength(EXAMPLES.length);
+    const fitting = (modelId: string) => examplesFor(boards.find((board) => board.modelId === modelId)!.info).map((example) => example.id);
+    // An Uno has pins for all of them, but no WiFi.
+    expect(fitting('arduino-uno')).toEqual(EXAMPLES.filter((example) => example.group !== 'network').map((example) => example.id));
+    for (const modelId of ['esp32', 'esp8266', 'raspberry-pi-pico-w']) expect(fitting(modelId)).toEqual(expect.arrayContaining(['web-server', 'http-client', 'mqtt']));
   });
 
   for (const { modelId, info } of boards) {
