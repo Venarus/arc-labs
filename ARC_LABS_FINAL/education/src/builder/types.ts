@@ -122,6 +122,8 @@ export interface CircuitRecipe {
   instruments?: InstrumentChoice;
   /** Board reference -> identifier of an example program (examples/firmware). */
   firmware?: Record<string, string>;
+  /** Board reference -> Arduino source; the learner can change it in the code tab. */
+  sketch?: Record<string, string>;
   /** Ambient temperature in degrees Celsius (default 25). */
   temperature?: number;
   checks: Check[];

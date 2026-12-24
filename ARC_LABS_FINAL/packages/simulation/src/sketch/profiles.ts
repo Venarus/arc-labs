@@ -114,7 +114,8 @@ const AVR: McuFamily = {
   readBits: 10,
   adcReference: 'supply',
   references: { INTERNAL: 1.1, INTERNAL1V1: 1.1, INTERNAL2V56: 2.56 },
-  pwmHz: 490,
+  // 16 MHz / 64 / 510.
+  pwmHz: 490.196,
   serialBuffer: 64,
   wireBuffer: 32,
   eepromBytes: 1024,

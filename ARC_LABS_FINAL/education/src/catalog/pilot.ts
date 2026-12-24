@@ -1,3 +1,4 @@
+import { SKETCHES } from './sketches';
 import type { CircuitRecipe } from '../builder/types';
 import { amp, level, par, volt, when } from './helpers';
 import { battery9, button, c, cPolar, generator, hc08, led, ne555, npn, pot, r, R_BATTERY_9V, supply, toggle, uno } from './parts';
@@ -239,17 +240,17 @@ export const PILOT: CircuitRecipe[] = [
     topics: ['arduino', 'uno', 'blink', 'dijital çıkış', 'mikrodenetleyici'],
     summary: 'Arduino Uno, D13 pinine bağlı LED’i yarım saniyede bir yakıp söndürür.',
     explanation: [
-      'Mikrodenetleyici, belleğindeki programı adım adım yürütür. Örnek program D13 pinini çıkış yapar ve her 0,5 saniyede bir tersler; pine bağlı LED saniyede bir kez yanıp söner.',
+      'Mikrodenetleyici, belleğindeki programı adım adım yürütür. Örnek program setup() içinde D13 pinini çıkış yapar, loop() içinde pini yükseltip yarım saniye bekler, alçaltıp yarım saniye daha bekler; pine bağlı LED saniyede bir kez yanıp söner.',
       'Pinin 5 V’luk çıkışı 220 Ω ön direnç üzerinden LED’i sürer: I ≈ (5 − 2) / 220 ≈ 14 mA.',
     ],
-    tryIt: ['Etkileşimli simülasyonu başlatın: hem karttaki L LED’i hem breadboard’daki LED yanıp söner.', 'Kartın sıfırlama düğmesine basılı tutun: program durur, bırakınca baştan başlar.'],
+    tryIt: ['Etkileşimli simülasyonu başlatın: hem karttaki L LED’i hem breadboard’daki LED yanıp söner.', 'Kartın sıfırlama düğmesine basılı tutun: program durur, bırakınca baştan başlar.', 'Kod sekmesinde delay(500) değerlerini 100 yapıp yeniden çalıştırın: LED beş kat hızlı yanıp söner.'],
     parts: { A1: uno(), R1: r(220), D1: led('red') },
     nets: { D13: ['A1.d13', 'R1.1'], LED: ['R1.2', 'D1.anode'], GND: ['D1.cathode', 'A1.gnd'] },
     ground: 'A1.gnd',
     analysis: { type: 'interactive' },
-    firmware: { A1: 'blink-1hz' },
+    sketch: { A1: SKETCHES.blink },
     checks: [
-      { kind: 'frequency', label: 'D13 yanıp sönme frekansı', plus: 'A1.d13', expected: 16_000_000 / (2 * 7_995_170), formula: 'f = 16 MHz / (2 · 7 995 170 çevrim) ≈ 1 Hz', tolerance: 0.002, analysis: { type: 'transient', stopTime: 3.6, timeStep: 0.005 } },
+      { kind: 'frequency', label: 'D13 yanıp sönme frekansı', plus: 'A1.d13', expected: 1, formula: 'f = 1 / (0,5 s + 0,5 s) = 1 Hz', tolerance: 0.002, analysis: { type: 'transient', stopTime: 3.6, timeStep: 0.005 } },
     ],
   },
 ];

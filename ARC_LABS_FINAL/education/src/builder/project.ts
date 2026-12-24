@@ -289,6 +289,9 @@ export async function buildCircuit(recipe: CircuitRecipe): Promise<BuiltCircuit>
     const hex = readFileSync(path.join(workspaceRoot, 'examples', 'firmware', `${programId}.hex`), 'utf8');
     settings.firmware[componentId(boardReferenceOfProgram)] = { name: `${programId}.hex`, hex };
   }
+  for (const [boardReferenceOfSketch, source] of Object.entries(recipe.sketch ?? {})) {
+    settings.sketches[componentId(boardReferenceOfSketch)] = { name: `${recipe.id}.ino`, source };
+  }
   const analysisType = ANALYSIS_TYPE[recipe.analysis.type];
   lab.session.dispatch({ type: 'project/update-settings', simulation: { analysis: analysisType, temperature: (recipe.temperature ?? DEFAULT_CELSIUS) + 273.15 } });
   lab.session.dispatch({ type: 'extensions/set', key: SIMULATION_EXTENSION_KEY, value: JSON.parse(JSON.stringify(settings)) as unknown });

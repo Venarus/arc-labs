@@ -767,7 +767,8 @@ export class SketchBoard implements ChipBehavior {
     if (!this.profile.pwm.has(pin.number)) return this.drive(pin, OUTPUT, code > full / 2);
     if (code === 0) return this.drive(pin, OUTPUT, false);
     if (code === full) return this.drive(pin, OUTPUT, true);
-    const fast = this.family.avr && (number === 5 || number === 6) && this.pwmHz === 490 ? 2 : 1;
+    // 5 ve 6. bacaklar Timer0'ın hızlı PWM'idir (256 basamak), ötekiler faz doğru PWM (510 basamak): 976,6 ve 490,2 Hz.
+    const fast = this.family.avr && (number === 5 || number === 6) && this.pwmHz === this.family.pwmHz ? 510 / 256 : 1;
     const period = Math.round(1e12 / (hz ?? this.pinPwmHz.get(number) ?? this.pwmHz * fast));
     return this.wave(pin, period, Math.round((period * code) / (full + 1)));
   }

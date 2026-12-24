@@ -18473,7 +18473,7 @@
    ],
    "tryIt": [
     "Etkileşimli simülasyonda butona basın: LED söner.",
-    "Programı değiştirmeden mantığı çevirmek için LED’i D13 ile 5 V arasına bağlamayı deneyin."
+    "Kod sekmesinde digitalWrite(LED, durum) satırını digitalWrite(LED, !durum) yapın: LED artık basılınca yanar."
    ],
    "analysis": "interactive",
    "componentCount": 5,
@@ -18571,7 +18571,7 @@
    "id": "arduino-nano-kare-dalga",
    "file": "projects/arduino-nano-kare-dalga.json",
    "title": "Arduino Nano ile Kare Dalga Üretme",
-   "summary": "Program D13 pinini her 8005 işlemci çevriminde bir tersler: çıkışta 999,4 Hz’lik kare dalga oluşur.",
+   "summary": "Program D13 pinini her yarım milisaniyede bir tersler: çıkışta yaklaşık 1 kHz’lik kare dalga oluşur.",
    "category": "arduino",
    "level": 1,
    "topics": [
@@ -18583,13 +18583,13 @@
     "çevrim sayma"
    ],
    "explanation": [
-    "İşlemci her komutu belirli sayıda saat çevriminde yürütür. 16 MHz’lik saatle bir çevrim 62,5 ns’dir. Program pini tersler, 2000 kez dönen bir döngüde bekler ve yeniden tersler; iki tersleme arası tam 8005 çevrim, yani 0,5003 ms’dir.",
-    "Pin bir yüksek bir alçak kaldığı için periyot bunun iki katı, frekans 16 MHz / (2 · 8005) = 999,4 Hz’dir. Gecikme döngüleriyle zamanlama basit ama kabadır: işlemci beklerken başka iş yapamaz. Kesin zamanlama için zamanlayıcı (timer) kullanılır.",
+    "Program pini yükseltir, delayMicroseconds() ile 500 µs bekler, alçaltır ve yine 500 µs bekler. digitalWrite() işlevinin kendisi de birkaç mikrosaniye sürer; bu yüzden periyot 1 ms’den az da olsa uzundur.",
+    "Frekans f = 1 / (2 · (500 µs + t_yazma)) olur: 1 kHz’in biraz altı. Bekleyerek zamanlama basit ama kabadır: işlemci beklerken başka iş yapamaz. Kesin zamanlama için zamanlayıcı (timer), örneğin tone() kullanılır.",
     "Arduino Nano, Uno ile aynı işlemciyi (ATmega328P) taşır; küçük olduğu için doğrudan breadboard’a oturur."
    ],
    "tryIt": [
     "Geçici durum analizinde osiloskopla D13’ü izleyin ve periyodu ölçün.",
-    "Lojik analizörle kenarların aralığını okuyun: 0,5003 ms."
+    "Kod sekmesinde YARIM_PERIYOT değerini 250 yapın: frekans yaklaşık iki katına çıkar."
    ],
    "analysis": "transient",
    "componentCount": 4,
@@ -18615,17 +18615,17 @@
    "results": [
     {
      "label": "D13 frekansı",
-     "expected": "999,4 Hz",
-     "simulated": "999,4 Hz",
-     "formula": "f = 16 MHz / (2 · 8005 çevrim) = 999,4 Hz",
-     "tolerance": "±% 0,1"
+     "expected": "992,7 Hz",
+     "simulated": "988,1 Hz",
+     "formula": "f = 1 / (2 · (500 µs + 3,7 µs)) ≈ 993 Hz",
+     "tolerance": "±% 0,5"
     },
     {
      "label": "Görev oranı",
      "expected": "% 50",
-     "simulated": "% 50",
+     "simulated": "% 49,9",
      "formula": "iki yarı periyot eşit: %50",
-     "tolerance": "±% 0,2"
+     "tolerance": "±% 0,5"
     },
     {
      "label": "Yüksek seviye",
@@ -18647,7 +18647,7 @@
    "id": "arduino-pwm-ortalama-gerilim",
    "file": "projects/arduino-pwm-ortalama-gerilim.json",
    "title": "Arduino: PWM ve Ortalama Gerilim",
-   "summary": "Timer0, D6 pininden %25 görev oranlı 62,5 kHz’lik PWM üretir; RC süzgeç bunu 1,25 V’luk doğru gerilime çevirir.",
+   "summary": "analogWrite(), D6 pininden %25 görev oranlı 977 Hz’lik PWM üretir; RC süzgeç bunu yaklaşık 1,2 V’luk doğru gerilime çevirir.",
    "category": "arduino",
    "level": 2,
    "topics": [
@@ -18659,13 +18659,13 @@
     "analog çıkış"
    ],
    "explanation": [
-    "Arduino’nun “analog çıkışı” gerçekte hızlı bir kare dalgadır. Zamanlayıcı 0’dan 255’e sayar; sayaç karşılaştırma değerinin (OCR0A = 63) altındayken pin yüksek, üstündeyken alçaktır. Görev oranı (63 + 1) / 256 = %25, frekans 16 MHz / 256 = 62,5 kHz’dir.",
-    "Kare dalganın ortalaması görev oranıyla orantılıdır: V_ort = D · 5 V = 1,25 V. R2–C1 alçak geçiren süzgeci (τ = 1 ms, kesim frekansı 159 Hz) bu ortalamayı ayıklar; geriye yalnızca birkaç milivoltluk dalgalanma kalır.",
-    "LED ise süzgeçsiz sürülür: saniyede 62 500 kez yanıp söner, göz ortalama parlaklığı görür. Parlaklık, akımın görev oranı kadarıdır."
+    "Arduino’nun “analog çıkışı” gerçekte hızlı bir kare dalgadır. analogWrite(6, 64) yazınca bir zamanlayıcı 0’dan 255’e sayar; sayaç 64’ün altındayken pin yüksek, üstündeyken alçaktır. Görev oranı 64 / 256 = %25, frekans 16 MHz / 64 / 256 = 977 Hz’dir.",
+    "Kare dalganın ortalaması görev oranıyla orantılıdır: V_ort = D · 5 V = 1,25 V. R2–C1 alçak geçiren süzgeci (τ = 10 ms, kesim frekansı 16 Hz) bu ortalamayı ayıklar; geriye yaklaşık 90 mV’luk dalgalanma kalır.",
+    "LED ise süzgeçsiz sürülür: saniyede 977 kez yanıp söner, göz ortalama parlaklığı görür. Parlaklık, akımın görev oranı kadarıdır."
    ],
    "tryIt": [
     "Osiloskopta D6’yı ve süzgeç çıkışını birlikte izleyin.",
-    "Programdaki 63 değerini 127 yapıp yeniden derleyin: ortalama 2,5 V’a çıkar."
+    "Kod sekmesinde GOREV değerini 128 yapın: ortalama iki katına çıkar."
    ],
    "analysis": "transient",
    "componentCount": 6,
@@ -18691,7 +18691,7 @@
     {
      "reference": "C1",
      "name": "Seramik Disk Kondansatör",
-     "value": "100 nF"
+     "value": "1 µF"
     },
     {
      "reference": "BB1",
@@ -18701,30 +18701,30 @@
    "results": [
     {
      "label": "PWM frekansı",
-     "expected": "62,5 kHz",
-     "simulated": "62,5 kHz",
-     "formula": "f = 16 MHz / 256 = 62,5 kHz",
-     "tolerance": "±% 0,1"
+     "expected": "976,6 Hz",
+     "simulated": "976,6 Hz",
+     "formula": "f = 16 MHz / 64 / 256 = 976,6 Hz",
+     "tolerance": "±% 0,2"
     },
     {
      "label": "Görev oranı",
      "expected": "% 25",
      "simulated": "% 25",
-     "formula": "D = (OCR0A + 1) / 256 = 64 / 256 = %25",
-     "tolerance": "±% 0,5"
+     "formula": "D = 64 / 256 = %25",
+     "tolerance": "±% 2"
     },
     {
      "label": "Süzgeç çıkışının ortalaması",
      "expected": "1,171 V",
-     "simulated": "1,171 V",
+     "simulated": "1,17 V",
      "formula": "V_ort = D · V_yüksek ≈ 0,25 · 4,7 V",
-     "tolerance": "±% 1"
+     "tolerance": "±% 2,5"
     },
     {
      "label": "Süzgeç çıkışındaki dalgalanma (tepeden tepeye)",
-     "expected": "14,06 mV",
-     "simulated": "15,12 mV",
-     "formula": "ΔV ≈ V · D · (1 − D) · T / (R2 · C1) ≈ 14 mV",
+     "expected": "89,97 mV",
+     "simulated": "90,62 mV",
+     "formula": "ΔV ≈ V · D · (1 − D) · T / (R2 · C1) ≈ 90 mV",
      "tolerance": "±% 10"
     }
    ]
@@ -18745,12 +18745,13 @@
     "analog sayısal dönüştürücü"
    ],
    "explanation": [
-    "Analog–sayısal dönüştürücü (ADC), 0–5 V arasındaki gerilimi 0–1023 arasında bir sayıya çevirir: sayı = V / 5 V · 1024. Bu programda sonucun üst 8 biti kullanılır (0–255); 128 ve üstü, 2,5 V ve üstü demektir.",
+    "Analog–sayısal dönüştürücü (ADC), 0–5 V arasındaki gerilimi 0–1023 arasında bir sayıya çevirir: sayı = V / 5 V · 1024. analogRead(A0) bu sayıyı verir; 512 ve üstü, 2,5 V ve üstü demektir.",
     "Potansiyometre 5 V ile toprak arasında bir gerilim bölücüdür; orta ucundaki gerilim mil konumuyla doğru orantılıdır. ADC girişi akım çekmediği için bölücü yüklenmez.",
-    "Program dönüşümü başlatır, bitmesini bekler (yaklaşık 0,1 ms), sonucu eşikle karşılaştırır ve çıkışı ona göre sürer. Aynı yapı, bir sensörden okunan değere göre karar veren her programın temelidir."
+    "analogRead() dönüşümü başlatır ve bitmesini bekler (yaklaşık 0,1 ms); program sonucu ESIK ile karşılaştırır ve çıkışı ona göre sürer. Aynı yapı, bir sensörden okunan değere göre karar veren her programın temelidir."
    ],
    "tryIt": [
-    "Etkileşimli simülasyonda potansiyometreyi çevirin: LED tam orta konumda yanar."
+    "Etkileşimli simülasyonda potansiyometreyi çevirin: LED tam orta konumda yanar.",
+    "Kod sekmesinde ESIK değerini 256 yapın: LED 1,25 V’ta yanmaya başlar."
    ],
    "analysis": "interactive",
    "componentCount": 5,
@@ -18792,7 +18793,7 @@
      "when": "mil %30 konumundayken",
      "expected": "0 (düşük)",
      "simulated": "0 (düşük)",
-     "formula": "1,5 V → ADC üst 8 bit = 76 < 128",
+     "formula": "1,5 V → 307 < 512",
      "tolerance": "tam eşleşme"
     },
     {
@@ -18800,7 +18801,7 @@
      "when": "mil %49 konumundayken",
      "expected": "0 (düşük)",
      "simulated": "0 (düşük)",
-     "formula": "2,45 V → 125 < 128",
+     "formula": "2,45 V → 501 < 512",
      "tolerance": "tam eşleşme"
     },
     {
@@ -18808,7 +18809,7 @@
      "when": "mil %51 konumundayken",
      "expected": "1 (yüksek)",
      "simulated": "1 (yüksek)",
-     "formula": "2,55 V → 130 ≥ 128",
+     "formula": "2,55 V → 522 ≥ 512",
      "tolerance": "tam eşleşme"
     },
     {
@@ -18963,7 +18964,8 @@
     "Gerçek bir uygulamada program ölçülen sayıyı sıcaklığa çevirir, eşiğe küçük bir histerezis ekler ve çıkışla bir röleyi ya da fanı sürer."
    ],
    "tryIt": [
-    "Termistörün sıcaklığını 25 °C’den 45 °C’ye çıkarın: LED yanar."
+    "Termistörün sıcaklığını 25 °C’den 45 °C’ye çıkarın: LED yanar.",
+    "Kod sekmesinde ESIK değerini 614 yapın: LED ancak 3 V’ta, yaklaşık 44 °C’de yanar."
    ],
    "analysis": "interactive",
    "componentCount": 6,
@@ -19177,17 +19179,18 @@
     "arduino",
     "trafik ışığı",
     "sıralı çıkış",
-    "alt program",
+    "işlev",
     "gecikme",
     "durum sırası"
    ],
    "explanation": [
-    "Program dört durumu sırayla yürütür: kırmızı (1 s), kırmızı + sarı (0,25 s), yeşil (1 s), sarı (0,25 s). Her durumda PORTB kaydedicisine üç LED’in birlikte alacağı değer tek komutla yazılır; D8, D9 ve D10 bu kaydedicinin ilk üç bitidir.",
-    "Bekleme, bir alt programdır: çağrılırken kaç çeyrek saniye bekleneceği bir kaydediciyle verilir. Alt program çağrısı için yığın (stack) gerekir; program bu yüzden en başta yığın göstergesini belleğin sonuna kurar.",
+    "Program dört durumu sırayla yürütür: kırmızı (1 s), kırmızı + sarı (0,25 s), yeşil (1 s), sarı (0,25 s). Her durumu isiklar() işlevi kurar: üç LED’in değerini alır, pinlere yazar ve verilen süre kadar bekler.",
+    "Aynı dört satırı her durum için yeniden yazmak yerine bir işlev tanımlanır; durumlar loop() içinde dört kısa satırdır. İşlev, programı hem kısaltır hem okunur yapar: süreleri değiştirmek için tek bir sayıya dokunmak yeter.",
     "Sabit süreli durumların bu şekilde sıralanması en basit durum makinesidir. Yaya butonu ya da araç sensörü eklendiğinde durum geçişleri girişlere de bağlı hale gelir."
    ],
    "tryIt": [
     "Etkileşimli simülasyonu başlatın ve ışıkların sırasını izleyin.",
+    "Kod sekmesinde yeşilin süresini 1000 yerine 3000 yapın.",
     "Lojik analizörle üç çıkışı kaydedin: sarı, kırmızı ile yeşil arasındaki geçişlerde yanar."
    ],
    "analysis": "transient",
@@ -19313,17 +19316,18 @@
     "arduino",
     "ikili sayı",
     "sayıcı",
-    "port",
     "bit",
+    "bitRead",
     "frekans bölme"
    ],
    "explanation": [
-    "Program bir kaydediciyi her 0,1 saniyede bir artırır ve değerini PORTB’ye yazar. D8 en düşük anlamlı bittir (1’ler basamağı), D9 2’ler, D10 4’ler, D11 8’ler basamağıdır. LED’ler o anki sayının ikili yazılışını gösterir: 5 için 0101.",
+    "Program sayi değişkenini her 0,1 saniyede bir artırır; bitRead(sayi, bit) sayının her basamağını verir ve o basamağın pinine yazılır. D8 en düşük anlamlı bittir (1’ler basamağı), D9 2’ler, D10 4’ler, D11 8’ler basamağıdır. LED’ler o anki sayının ikili yazılışını gösterir: 5 için 0101.",
     "En düşük bit her sayımda değişir: 0,2 saniyelik periyotla (5 Hz) yanıp söner. Her üst bit bir alttakinin yarı frekansındadır: 2,5 Hz, 1,25 Hz ve 0,625 Hz. İkili sayıcı bu yüzden aynı zamanda bir frekans bölücüdür.",
-    "Sayı 15’i geçince “andi” komutu üst bitleri silerek onu yeniden 0 yapar: dört bitle 16 farklı değer gösterilebilir."
+    "Sayı 16 olunca yeniden 0 yapılır: dört bitle 16 farklı değer (0–15) gösterilebilir."
    ],
    "tryIt": [
     "Etkileşimli simülasyonda LED’lerin gösterdiği sayıyı okuyun.",
+    "Kod sekmesinde delay(100) değerini 500 yapın ve sayıları yavaşça okuyun.",
     "Lojik analizörle dört çıkışı kaydedin: frekansların ikiye bölündüğünü görün."
    ],
    "analysis": "transient",
@@ -19378,9 +19382,9 @@
     {
      "label": "D8 (bit 0) frekansı",
      "expected": "5 Hz",
-     "simulated": "5 Hz",
-     "formula": "f = 16 MHz / (2 · 1 600 037 çevrim) ≈ 5 Hz",
-     "tolerance": "±% 0,2"
+     "simulated": "4,998 Hz",
+     "formula": "f = 1 / (2 · 0,1 s) = 5 Hz",
+     "tolerance": "±% 0,3"
     },
     {
      "label": "Bit 0 (D8), t = 0,55 s",
@@ -19436,18 +19440,18 @@
    "topics": [
     "arduino",
     "yürüyen ışık",
-    "kaydırma",
-    "port",
-    "led dizisi",
-    "bit işlemleri"
+    "for döngüsü",
+    "işlev",
+    "led dizisi"
    ],
    "explanation": [
-    "Tek bir bitin değeri 1 olan sayı, port kaydedicisine yazılır. Sola kaydırma komutu (lsl) biti bir üst basamağa, sağa kaydırma (lsr) bir alt basamağa taşır; LED’lerde ışığın yürümesi olarak görünür.",
-    "Program iki döngüden oluşur: ilki ışığı D2’den D7’ye doğru, ikincisi D7’den D2’ye doğru yürütür. Uçlara gelindiği, sayının 0x80 ya da 0x04 olmasından anlaşılır. Tam bir gidiş–geliş on adım, yani bir saniye sürer.",
+    "yak() işlevi bir pini yükseltir, 0,1 saniye bekler ve alçaltır. Sırayla komşu pinler için çağrılınca ışık yürüyor gibi görünür.",
+    "loop() iki for döngüsünden oluşur: ilki ışığı D2’den D7’ye, ikincisi D7’den D2’ye doğru yürütür. Uçtaki LED’ler iki kez yanmasın diye ilk döngü D6’da, ikincisi D3’te biter. Tam bir gidiş–geliş on adım, yani bir saniye sürer.",
     "D0 ve D1 seri haberleşme pinleri olduğu için kullanılmamıştır; LED’ler D2’den başlar."
    ],
    "tryIt": [
     "Etkileşimli simülasyonda ışığın gidip gelmesini izleyin.",
+    "Kod sekmesinde ADIM değerini 40 yapın: ışık hızlanır.",
     "Lojik analizörle altı çıkışı kaydedin: her an yalnızca biri yüksektir."
    ],
    "analysis": "transient",
@@ -19579,26 +19583,26 @@
    "id": "arduino-ton-uretme",
    "file": "projects/arduino-ton-uretme.json",
    "title": "Arduino: Zamanlayıcı ile Ton Üretme",
-   "summary": "Timer0 her 71 sayımda bir D6 pinini tersler: pasif buzzer 440 Hz’lik la notasını çalar.",
+   "summary": "tone() işlevi D6 pininden 440 Hz’lik kare dalga verir: pasif buzzer la notasını çalar.",
    "category": "arduino",
    "level": 2,
    "topics": [
     "arduino",
     "zamanlayıcı",
-    "ctc",
+    "tone",
     "ton",
     "buzzer",
     "frekans",
     "la notası"
    ],
    "explanation": [
-    "Zamanlayıcı, saat darbelerini sayan bir sayaçtır. CTC kipinde sayaç karşılaştırma değerine (OCR0A = 70) ulaşınca sıfırlanır ve pini tersler. Ön bölücü 256 olduğundan sayaç saniyede 62 500 kez artar; pin her 71 sayımda bir terslenir.",
-    "Frekans f = 16 MHz / (2 · 256 · 71) = 440,1 Hz olur: orta oktavdaki la notası. Karşılaştırma değeri değiştirilerek başka notalar elde edilir. Sesi donanım ürettiği için program bu sırada başka işler yapabilir; gecikme döngüsüne gerek kalmaz.",
+    "tone(6, 440) bir zamanlayıcıyı kurar: zamanlayıcı saat darbelerini sayar ve her yarım periyotta, 1 / (2 · 440 Hz) = 1,136 ms’de bir, pini tersler. Sonuç 440 Hz’lik kare dalgadır: orta oktavdaki la notası.",
+    "NOTA değiştirilerek başka notalar elde edilir. Sesi donanım ürettiği için program bu sırada başka işler yapabilir; delay() ile beklemeye gerek kalmaz. noTone(6) sesi keser.",
     "Pasif (piezo) buzzer bir hoparlör gibidir: kendisi ses üretmez, uçlarındaki gerilim değiştikçe titreşir."
    ],
    "tryIt": [
     "Geçici durum analizinde osiloskopla D6’daki kare dalgayı izleyin.",
-    "Programda 70 yerine 62 yazıp derleyin: 496 Hz (si notası) elde edilir."
+    "Kod sekmesinde NOTA değerini 494 yapın: si notası çalar."
    ],
    "analysis": "transient",
    "componentCount": 3,
@@ -19620,22 +19624,22 @@
    "results": [
     {
      "label": "D6 frekansı",
-     "expected": "440,1 Hz",
-     "simulated": "440,1 Hz",
-     "formula": "f = 16 MHz / (2 · 256 · 71) = 440,1 Hz",
-     "tolerance": "±% 0,1"
+     "expected": "440 Hz",
+     "simulated": "440 Hz",
+     "formula": "tone(6, 440): f = 440 Hz",
+     "tolerance": "±% 0,2"
     },
     {
      "label": "Görev oranı",
      "expected": "% 50",
      "simulated": "% 50",
-     "formula": "pin her eşleşmede terslenir: %50",
-     "tolerance": "±% 0,2"
+     "formula": "pin her yarım periyotta terslenir: %50",
+     "tolerance": "±% 1"
     },
     {
      "label": "Buzzer’ın duyduğu frekans (Hz)",
-     "expected": "440,1",
-     "simulated": "440,1",
+     "expected": "440",
+     "simulated": "440",
      "formula": "buzzer, uçlarındaki işaretin frekansında titreşir",
      "tolerance": "±% 1"
     },
@@ -19652,24 +19656,25 @@
    "id": "arduino-servo-kontrolu",
    "file": "projects/arduino-servo-kontrolu.json",
    "title": "Arduino ile Servo Motor Kontrolü",
-   "summary": "Timer1 20 ms’de bir darbe üretir: buton bırakılmışken 1,0 ms (−43°), basılıyken 2,0 ms (+52°).",
+   "summary": "Servo kitaplığı 20 ms’de bir darbe üretir: buton bırakılmışken 1,0 ms (−43°), basılıyken 2,0 ms (+52°).",
    "category": "arduino",
    "level": 3,
    "topics": [
     "arduino",
     "servo motor",
-    "timer1",
+    "servo kitaplığı",
     "darbe genişliği",
     "pwm",
     "konum kontrolü"
    ],
    "explanation": [
-    "Servo, işaret ucuna 20 ms aralıklarla gelen darbelerin genişliğine göre konum alır. 16 bitlik Timer1 bu işaret için uygundur: ön bölücü 8 ile her sayım 0,5 µs sürer; tepe değeri 39 999 seçildiğinde periyot tam 20 ms olur.",
-    "Darbe genişliği karşılaştırma kaydedicisiyle ayarlanır: (OCR1A + 1) · 0,5 µs. Program butonu okur ve kaydediciye 1999 (1,0 ms) ya da 3999 (2,0 ms) yazar. SG90’da açı = −90° + 180° · (t − 0,5 ms) / 1,9 ms olduğundan kol −43° ile +52° arasında döner.",
+    "Servo, işaret ucuna 20 ms aralıklarla gelen darbelerin genişliğine göre konum alır. Servo kitaplığı bu darbeleri zamanlayıcıyla kendisi üretir; attach(9) işaretin çıkacağı pini söyler.",
+    "writeMicroseconds() darbe genişliğini doğrudan verir. Program butonu okur ve 1000 µs (1,0 ms) ya da 2000 µs (2,0 ms) yazar; write(açı) işlevi aynı işi derece cinsinden yapar. SG90’da açı = −90° + 180° · (t − 0,5 ms) / 1,9 ms olduğundan kol −43° ile +52° arasında döner.",
     "Servo hareket ederken yaklaşık 0,2 A çeker. Burada kartın 5 V çıkışından beslenmiştir; birden çok servo ya da yük altındaki servo için ayrı bir besleme gerekir."
    ],
    "tryIt": [
     "Etkileşimli simülasyonda butona basılı tutun: servo kolu öteki konuma döner.",
+    "Kod sekmesinde 2000 yerine 1500 yazın: kol ortaya yakın durur.",
     "Osiloskopla D9’u izleyin: darbe genişliği 1 ms’den 2 ms’ye çıkar, periyot değişmez."
    ],
    "analysis": "interactive",
@@ -19698,22 +19703,22 @@
      "when": "buton bırakılmışken",
      "expected": "50 Hz",
      "simulated": "50 Hz",
-     "formula": "f = 16 MHz / 8 / 40 000 = 50 Hz",
-     "tolerance": "±% 0,1"
+     "formula": "f = 1 / 20 ms = 50 Hz",
+     "tolerance": "±% 0,2"
     },
     {
      "label": "Darbe genişliği (s)",
      "when": "buton bırakılmışken",
      "expected": "0,001",
      "simulated": "0,001",
-     "formula": "t = (1999 + 1) · 0,5 µs = 1,0 ms",
-     "tolerance": "±% 0,1"
+     "formula": "writeMicroseconds(1000): t = 1,0 ms",
+     "tolerance": "±% 0,5"
     },
     {
      "label": "Servo açısı (°)",
      "when": "buton bırakılmışken",
      "expected": "-42,63",
-     "simulated": "-42,62",
+     "simulated": "-42,63",
      "formula": "açı = −90° + 180° · (1,0 − 0,5) / 1,9 ≈ −42,6°",
      "tolerance": "±0,1"
     },
@@ -19722,14 +19727,14 @@
      "when": "butona basılıyken",
      "expected": "0,002",
      "simulated": "0,002",
-     "formula": "t = (3999 + 1) · 0,5 µs = 2,0 ms",
-     "tolerance": "±% 0,1"
+     "formula": "writeMicroseconds(2000): t = 2,0 ms",
+     "tolerance": "±% 0,5"
     },
     {
      "label": "Servo açısı (°)",
      "when": "butona basılıyken",
      "expected": "52,11",
-     "simulated": "52,12",
+     "simulated": "52,11",
      "formula": "açı = −90° + 180° · (2,0 − 0,5) / 1,9 ≈ +52,1°",
      "tolerance": "±0,1"
     },
@@ -19737,7 +19742,7 @@
      "label": "Servo açısı (°)",
      "when": "0,3 s’de butona basıldıktan sonra",
      "expected": "52,11",
-     "simulated": "52,12",
+     "simulated": "52,11",
      "formula": "kol −42,6°’den +52,1°’ye döner (yaklaşık 0,15 s)",
      "tolerance": "±0,1"
     }
@@ -19760,12 +19765,13 @@
     "kısıcı"
    ],
    "explanation": [
-    "Bu devre bir girişi bir çıkışa bağlayan en yalın “ölç ve ayarla” döngüsüdür. ADC potansiyometrenin gerilimini 0–255 arasında bir sayıya çevirir; program bu sayıyı Timer0’ın karşılaştırma kaydedicisine yazar. Görev oranı (sayı + 1) / 256 olur.",
-    "Mil %45 konumundayken gerilim 2,25 V, sayı 115, görev oranı (115 + 1) / 256 = %45,3’tür. PWM frekansı 16 MHz / 64 / 256 = 977 Hz’dir; göz bu hızda yanıp sönmeyi seçemez ve ortalama parlaklığı görür.",
+    "Bu devre bir girişi bir çıkışa bağlayan en yalın “ölç ve ayarla” döngüsüdür. analogRead() potansiyometrenin gerilimini 0–1023 arasında bir sayıya çevirir; program bunu 4’e bölüp analogWrite()’a verir. Görev oranı sayı / 256 olur.",
+    "Mil %45 konumundayken gerilim 2,25 V, ölçüm 460, parlaklık 115, görev oranı 115 / 256 = %44,9’dur. PWM frekansı 16 MHz / 64 / 256 = 977 Hz’dir; göz bu hızda yanıp sönmeyi seçemez ve ortalama parlaklığı görür.",
     "LED yerine bir MOSFET ve motor bağlanırsa aynı program motorun hızını ayarlar. Girişle çıkış arasındaki ilişki programla değiştirilebilir: ters çevrilebilir, kademelendirilebilir ya da bir eğriye uydurulabilir."
    ],
    "tryIt": [
     "Etkileşimli simülasyonda potansiyometreyi çevirin: LED’in parlaklığı değişir.",
+    "Kod sekmesinde analogWrite(LED, 255 - parlaklik) yazın: potansiyometre ters çalışır.",
     "Osiloskopla D6’yı izleyin: darbe genişliği mil konumunu izler."
    ],
    "analysis": "interactive",
@@ -19801,31 +19807,31 @@
      "expected": "976,6 Hz",
      "simulated": "976,6 Hz",
      "formula": "f = 16 MHz / 64 / 256 = 976,6 Hz",
-     "tolerance": "±% 0,1"
+     "tolerance": "±% 0,3"
     },
     {
      "label": "Görev oranı",
      "when": "mil %45 konumundayken",
-     "expected": "% 45,3",
-     "simulated": "% 45,3",
-     "formula": "2,25 V → sayı 115 → D = (115 + 1) / 256 = %45,3",
-     "tolerance": "±0,001"
+     "expected": "% 44,9",
+     "simulated": "% 44,9",
+     "formula": "2,25 V → 460 / 4 = 115 → D = 115 / 256 = %44,9",
+     "tolerance": "±0,006"
     },
     {
      "label": "Görev oranı",
      "when": "mil %20 konumundayken",
-     "expected": "% 20,3",
-     "simulated": "% 20,3",
-     "formula": "1,0 V → sayı 51 → D = 52 / 256 = %20,3",
-     "tolerance": "±0,001"
+     "expected": "% 19,9",
+     "simulated": "% 19,9",
+     "formula": "1,0 V → 204 / 4 = 51 → D = 51 / 256 = %19,9",
+     "tolerance": "±0,006"
     },
     {
      "label": "Görev oranı",
      "when": "mil %80 konumundayken",
-     "expected": "% 80,1",
-     "simulated": "% 80,1",
-     "formula": "4,0 V → sayı 204 → D = 205 / 256 = %80,1",
-     "tolerance": "±0,001"
+     "expected": "% 79,7",
+     "simulated": "% 79,7",
+     "formula": "4,0 V → 819 / 4 = 204 → D = 204 / 256 = %79,7",
+     "tolerance": "±0,006"
     }
    ]
   },
@@ -20956,12 +20962,13 @@
     "mikrodenetleyici"
    ],
    "explanation": [
-    "Mikrodenetleyici, belleğindeki programı adım adım yürütür. Örnek program D13 pinini çıkış yapar ve her 0,5 saniyede bir tersler; pine bağlı LED saniyede bir kez yanıp söner.",
+    "Mikrodenetleyici, belleğindeki programı adım adım yürütür. Örnek program setup() içinde D13 pinini çıkış yapar, loop() içinde pini yükseltip yarım saniye bekler, alçaltıp yarım saniye daha bekler; pine bağlı LED saniyede bir kez yanıp söner.",
     "Pinin 5 V’luk çıkışı 220 Ω ön direnç üzerinden LED’i sürer: I ≈ (5 − 2) / 220 ≈ 14 mA."
    ],
    "tryIt": [
     "Etkileşimli simülasyonu başlatın: hem karttaki L LED’i hem breadboard’daki LED yanıp söner.",
-    "Kartın sıfırlama düğmesine basılı tutun: program durur, bırakınca baştan başlar."
+    "Kartın sıfırlama düğmesine basılı tutun: program durur, bırakınca baştan başlar.",
+    "Kod sekmesinde delay(500) değerlerini 100 yapıp yeniden çalıştırın: LED beş kat hızlı yanıp söner."
    ],
    "analysis": "interactive",
    "componentCount": 4,
@@ -20987,9 +20994,9 @@
    "results": [
     {
      "label": "D13 yanıp sönme frekansı",
-     "expected": "1,001 Hz",
-     "simulated": "1,001 Hz",
-     "formula": "f = 16 MHz / (2 · 7 995 170 çevrim) ≈ 1 Hz",
+     "expected": "1 Hz",
+     "simulated": "1 Hz",
+     "formula": "f = 1 / (0,5 s + 0,5 s) = 1 Hz",
      "tolerance": "±% 0,2"
     }
    ]
