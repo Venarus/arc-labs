@@ -86,7 +86,11 @@ function testReport() {
   lines.push(
     `- Birim/entegrasyon/doğruluk testleri: ${when(unit?.recordedAt)} (Node ${unit?.node ?? '—'}, vitest).`,
     `- Uçtan uca testler: ${when(e2e?.recordedAt)}${e2e && !e2e.complete ? ' — **eksik çalıştırma** (yalnızca seçilen dosyalar)' : ''}; çıkış kodu ${e2e?.exitCode ?? '—'}.`,
-    '- Hiçbir test atlanmamış veya “bekleniyor” olarak işaretlenmemiştir; başarısız test yoktur' + (grand.failed > 0 ? ' — **YANLIŞ: aşağıda başarısız testler var.**' : '.'),
+    `- ${grand.failed > 0 ? `**${tr(grand.failed)} test başarısızdır** (aşağıda)` : 'Başarısız test yoktur'}; ${
+      grand.skipped > 0
+        ? `${tr(grand.skipped)} test koşulmamıştır: sınadığı özellik o kartta yoktur (analog girişi ya da PWM çıkışı olmayan mikrodenetleyiciler, \`packages/simulation/tests/sketch/every-board.test.ts\`) ya da karşılaştırma programı kurulu değildir.`
+        : 'atlanan ya da “bekleniyor” diye işaretlenen test de yoktur.'
+    }`,
     '',
   );
   if (grand.failed > 0) {

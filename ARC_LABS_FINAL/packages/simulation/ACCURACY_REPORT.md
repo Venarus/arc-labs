@@ -3,8 +3,8 @@
 Bu dosya `npm run reports` (scripts/generate-reports.ts) tarafından, otomatik testlerin çalışma sırasında kaydettiği
 GERÇEK ölçümlerden (`reports/accuracy/*.json`) üretilir. Değerler elle yazılmamıştır.
 
-- Ölçüm sayısı: **489** (geçen: 489, kalan: 0)
-- Kaynak test koşusu: 2026-12-02T11:56:55.581Z — 575/575 test geçti
+- Ölçüm sayısı: **844** (geçen: 844, kalan: 0)
+- Kaynak test koşusu: 2026-12-24T07:41:46.220Z — 1424/1437 test geçti
 
 ## Yöntem
 
@@ -23,19 +23,27 @@ GERÇEK ölçümlerden (`reports/accuracy/*.json`) üretilir. Değerler elle yaz
 |---|---:|---:|---:|---:|
 | Doğrusal cebir (yoğun ve seyrek LU, karmaşık sayılar) | 22 | 22 | 2,89e-16 | 8,12e-15 |
 | DC — doğrusal devreler | 73 | 73 | 1,47e-15 | 8,88e-15 |
-| DC — doğrusal olmayan aygıtlar | 79 | 79 | 3,33e-7 | 1,23e-13 |
+| DC — doğrusal olmayan aygıtlar | 79 | 79 | 3,33e-7 | 1,60e-10 |
 | AC — küçük sinyal frekans analizi | 39 | 39 | 7,90e-7 | 4,56e-2 |
 | Geçici durum analizi | 31 | 31 | 8,39e-4 | 3,48e-2 |
-| Sayısal mantık (zamanlama) | 12 | 12 | — | 2,22e-16 |
-| Karma sinyal | 21 | 21 | 1,96e-4 | 2,50e-8 |
-| Tümdevre modelleri (işlemsel yükselteçler, karşılaştırıcı, NE555) | 22 | 22 | 8,63e-3 | 1,16e-3 |
+| Sayısal mantık (zamanlama) | 13 | 13 | — | 2,22e-16 |
+| Karma sinyal | 26 | 26 | 4,30e-4 | 2,50e-8 |
+| Tümdevre modelleri (işlemsel yükselteçler, karşılaştırıcı, NE555) | 33 | 33 | 8,63e-3 | 1,16e-3 |
 | Sensör modelleri | 17 | 17 | 6,38e-14 | — |
-| Çıkış bileşenleri (motor, röle, gösterge, sürücü) | 17 | 17 | 5,57e-4 | 8,00e-7 |
+| Çıkış bileşenleri (motor, röle, gösterge, sürücü) | 45 | 45 | 5,57e-4 | 8,00e-7 |
 | Sanal laboratuvar cihazları | 30 | 30 | 1,33e-4 | 1,06e-8 |
 | SPICE içe aktarma / üretme | 14 | 14 | 5,83e-4 | 2,98e-9 |
 | Bağımsız benzetici karşılaştırması (ngspice 45.2, WebAssembly) | 27 | 27 | 3,34e-7 | 1,94e-5 |
-| Mikrodenetleyici emülasyonu (ATmega328P) | 14 | 14 | 1,69e-11 | 1,04e-5 |
+| Mikrodenetleyici emülasyonu (ATmega328P) | 34 | 34 | 4,20e-3 | 1,04e-5 |
 | Örnek devreler (19 zorunlu örnek) | 71 | 71 | 1,15e-2 | 5,64e-2 |
+| bench-instruments | 29 | 29 | 6,67e-4 | 4,67e-1 |
+| digital-logic-family | 96 | 96 | — | 0 |
+| links | 2 | 2 | — | 8,33e-2 |
+| models-drivers | 25 | 25 | 9,08e-5 | — |
+| models-extended | 60 | 60 | 7,78e-3 | 4,70e-2 |
+| models-families | 59 | 59 | 8,91e-3 | 2,25e-9 |
+| models-negative-regulators | 9 | 9 | 1,24e-8 | — |
+| timers | 10 | 10 | 2,97e-2 | — |
 
 ## Doğrusal cebir (yoğun ve seyrek LU, karmaşık sayılar)
 
@@ -165,20 +173,20 @@ GERÇEK ölçümlerden (`reports/accuracy/*.json`) üretilir. Değerler elle yaz
 | RS diyot: akım | 0,04051563 A | 0,04051563 A | 2,00e-13 (göreli) | 1,00e-8 | Lambert W (R + RS) | geçti |
 | RS diyot: uç gerilimi | 0,9484369 V | 0,9484369 V | 8,52e-13 (göreli) | 1,00e-9 | Vj + I·RS | geçti |
 | diyot (gmin = 1 pS): Vd | 0,6882983 V | 0,6882983 V | 5,92e-12 (göreli) | 1,00e-8 | Shockley + Lambert W | geçti |
-| diyot Vf @ -20 °C, 1 mA | 0,730775 V | 0,730775 V | 1,52e-16 (göreli) | 1,00e-9 | Vf = Vt(T)·ln(I/Is(T) + 1) | geçti |
+| diyot Vf @ -20 °C, 1 mA | 0,730775 V | 0,730775 V | 2,18e-11 (göreli) | 1,00e-9 | Vf = Vt(T)·ln(I/Is(T) + 1) | geçti |
 | diyot Vf @ 25 °C, 1 mA | 0,6507528 V | 0,6507528 V | 1,71e-16 (göreli) | 1,00e-9 | Vf = Vt(T)·ln(I/Is(T) + 1) | geçti |
 | diyot Vf @ 85 °C, 1 mA | 0,5413568 V | 0,5413568 V | 0 (göreli) | 1,00e-9 | Vf = Vt(T)·ln(I/Is(T) + 1) | geçti |
 | 1n4148 Vf @ 0.01 A | 0,7125682 V | 0,7125682 V | 4,67e-16 (göreli) | 1,00e-9 | n·Vt·ln(I/Is + 1) + I·RS (ön ayar parametreleriyle) | geçti |
 | 1n4007 Vf @ 1 A | 0,9297855 V | 0,9297855 V | 1,19e-16 (göreli) | 1,00e-9 | n·Vt·ln(I/Is + 1) + I·RS (ön ayar parametreleriyle) | geçti |
 | 1n5819 Vf @ 1 A | 0,4521277 V | 0,4521277 V | 2,46e-16 (göreli) | 1,00e-9 | n·Vt·ln(I/Is + 1) + I·RS (ön ayar parametreleriyle) | geçti |
-| LED red: Vf @ 20 mA | 2 V | 2 V | 1,11e-16 (göreli) | 1,00e-9 | anma noktası tanımı (Vf, If) | geçti |
-| LED red: normalize parlaklık @ 20 mA | 1 | 1 | 5,55e-16 (mutlak) | 1,00e-9 | I/I_anma | geçti |
-| LED green: Vf @ 20 mA | 2,2 V | 2,2 V | 2,02e-16 (göreli) | 1,00e-9 | anma noktası tanımı (Vf, If) | geçti |
-| LED green: normalize parlaklık @ 20 mA | 1 | 1 | 1,22e-15 (mutlak) | 1,00e-9 | I/I_anma | geçti |
-| LED blue: Vf @ 20 mA | 3,2 V | 3,2 V | 0 (göreli) | 1,00e-9 | anma noktası tanımı (Vf, If) | geçti |
-| LED blue: normalize parlaklık @ 20 mA | 1 | 1 | 0 (mutlak) | 1,00e-9 | I/I_anma | geçti |
-| LED white: Vf @ 20 mA | 3,2 V | 3,2 V | 0 (göreli) | 1,00e-9 | anma noktası tanımı (Vf, If) | geçti |
-| LED white: normalize parlaklık @ 20 mA | 1 | 1 | 0 (mutlak) | 1,00e-9 | I/I_anma | geçti |
+| LED red: Vf @ 20 mA | 2 V | 2 V | 1,29e-11 (göreli) | 1,00e-9 | anma noktası tanımı (Vf, If) | geçti |
+| LED red: normalize parlaklık @ 20 mA | 1 | 1 | 1,00e-10 (mutlak) | 1,00e-9 | I/I_anma | geçti |
+| LED green: Vf @ 20 mA | 2,2 V | 2,2 V | 1,49e-11 (göreli) | 1,00e-9 | anma noktası tanımı (Vf, If) | geçti |
+| LED green: normalize parlaklık @ 20 mA | 1 | 1 | 1,10e-10 (mutlak) | 1,00e-9 | I/I_anma | geçti |
+| LED blue: Vf @ 20 mA | 3,2 V | 3,2 V | 1,74e-11 (göreli) | 1,00e-9 | anma noktası tanımı (Vf, If) | geçti |
+| LED blue: normalize parlaklık @ 20 mA | 1 | 1 | 1,60e-10 (mutlak) | 1,00e-9 | I/I_anma | geçti |
+| LED white: Vf @ 20 mA | 3,2 V | 3,2 V | 1,74e-11 (göreli) | 1,00e-9 | anma noktası tanımı (Vf, If) | geçti |
+| LED white: normalize parlaklık @ 20 mA | 1 | 1 | 1,60e-10 (mutlak) | 1,00e-9 | I/I_anma | geçti |
 | LED infrared: Vf @ 20 mA | 1,25 V | 1,25 V | 1,78e-16 (göreli) | 1,00e-9 | anma noktası tanımı (Vf, If) | geçti |
 | LED infrared: normalize parlaklık @ 20 mA | 1 | 1 | 0 (mutlak) | 1,00e-9 | I/I_anma | geçti |
 | LED+R: akım | 0,01394099 A | 0,01394099 A | 2,59e-14 (göreli) | 1,00e-8 | Lambert W (R + rs) | geçti |
@@ -319,6 +327,7 @@ GERÇEK ölçümlerden (`reports/accuracy/*.json`) üretilir. Değerler elle yaz
 | CD4017 saat→çıkış gecikmesi | 2,500000e-7 s | 2,500000e-7 s | 6,88e-22 (mutlak) | 1,00e-15 | Yapılandırılan yayılma gecikmesi (250 ns) | geçti |
 | 74HC595 işlev denetimleri: eşleşen | 11 denetim | 11 denetim | 0 (mutlak) | 0 | SN74HC595 veri sayfası işlev tablosu ve zamanlama diyagramı | geçti |
 | 74HC595 seri→paralel bayt yükleme: eşleşen bayt | 20 bayt | 20 bayt | 0 (mutlak) | 0 | MSB önce kaydırılan bayt değeri (QA = bit 0) | geçti |
+| 74HC595 ortak saat hattı (tutucu bir saat geride): eşleşen | 4 denetim | 4 denetim | 0 (mutlak) | 0 | SN74HC595 veri sayfası: "the shift register always is one clock pulse ahead of the storage register" | geçti |
 | Saat kaynağı ilk yükselen kenar | 8,500000e-4 s | 8,500000e-4 s | 0 (mutlak) | 1,00e-15 | gecikme + (1 − D)·T = 100 µs + 750 µs | geçti |
 | Saat kaynağı periyodu | 0,001 s | 0,001 s | 0 (mutlak) | 1,00e-15 | T = 1 / f (f = 1 kHz) | geçti |
 | Saat kaynağı görev oranı | 0,25 | 0,25 | 2,22e-16 (mutlak) | 1,00e-12 | Yapılandırılan görev oranı | geçti |
@@ -344,10 +353,15 @@ GERÇEK ölçümlerden (`reports/accuracy/*.json`) üretilir. Değerler elle yaz
 | Saat sürümlü RC: v_C(kenar + t_r/2 + 3τ) | 4,751065 V | 4,751357 V | 6,16e-5 (göreli) | 2,00e-3 | VCC·(1 − e^(−t/τ)), τ = (R + R_çıkış)·C, rampa t_r/2 gecikmeye eşdeğer | geçti |
 | Karma sinyal evirici zinciri toplam gecikmesi | 5,456000e-7 s | 5,456000e-7 s | 0 (mutlak) | 2,00e-11 | 3·(0,7·t_r + t_pd) + t_r/2 = 45,6 ns (kenardan sonra) | geçti |
 | Zamanlanmış mantık girişi: çıkışın yarı seviyeye ulaşma anı | 0,001000003 s | 0,001000003 s | 0 (mutlak) | 2,00e-11 | t_olay + t_r/2 | geçti |
+| Izgara dışı anda değişen mantık girişi: RC boşalması, olaydan 100 µs sonra | 1,84881 V | 1,849606 V | 4,30e-4 (göreli) | 2,00e-3 | VCC·e^(−(t − t_olay − t_pd − t_r/2)/τ), τ = (RL + R_çıkış)·C | geçti |
 | 74HC595 etkin alçak çıkış (10 kΩ çekme direnci) | 0,02487562 V | 0,02487562 V | 0 (göreli) | 1,00e-9 | VCC·R_çıkış/(R_çekme + R_çıkış) | geçti |
 | 74HC595 yüksek empedans çıkış (10 kΩ çekme direnci) | 5 V | 5 V | 2,50e-8 (mutlak) | 1,00e-6 | Sürücü devre dışı: hat çekme direnciyle VCC | geçti |
 | Karma 74HC74 ikiye bölücü: Q periyodu | 2,000000e-4 s | 2,000000e-4 s | 2,71e-20 (mutlak) | 1,00e-10 | 2 / f_saat (f_saat = 10 kHz) | geçti |
 | Karma 74HC74: saat kenarından Q olayına gecikme | 5,002420e-5 s | 5,002420e-5 s | 6,78e-21 (mutlak) | 2,00e-11 | t_kenar + 0,7·t_r + t_pd(74HC74 = 20 ns) | geçti |
+| Kendini sıfırlayan CD4017: DC’de Q0 çıkış gerilimi (10 kΩ yük) | 4,807692 V | 4,807692 V | 1,85e-16 (göreli) | 1,00e-9 | VDD·RL/(RL + R_çıkış), R_çıkış = 400 Ω (CD4000) | geçti |
+| Kendini sıfırlayan CD4017 (operating-point): Q0 periyodu | 0,005 s | 0,005 s | 8,67e-19 (mutlak) | 1,00e-8 | 5 / f_saat (Q5 → RST: sayıcı 0–4 arasında döner) | geçti |
+| Kendini sıfırlayan CD4017 (initial-conditions): Q0 periyodu | 0,005 s | 0,005 s | 8,67e-19 (mutlak) | 1,00e-8 | 5 / f_saat (Q5 → RST: sayıcı 0–4 arasında döner) | geçti |
+| 74HC74 ikiye bölücü (başlangıç koşullarından): Q periyodu | 0,002 s | 0,002 s | 0 (mutlak) | 1,00e-8 | 2 / f_saat (f_saat = 1 kHz) | geçti |
 
 ## Tümdevre modelleri (işlemsel yükselteçler, karşılaştırıcı, NE555)
 
@@ -366,9 +380,20 @@ GERÇEK ölçümlerden (`reports/accuracy/*.json`) üretilir. Değerler elle yaz
 | LM358 doğrusal bölge (kazanç 11, V_g = 0,2 V) | 2,200031 V | 2,200031 V | 8,32e-12 (göreli) | 1,00e-6 | V_ç = (V_orta + A₀·V_g) / (1 + R_ç/(R₁+R₂) + A₀·β) | geçti |
 | LM393 yüksek çıkış (10 kΩ çekme direnci) | 5 V | 5 V | 6,05e-8 (mutlak) | 1,00e-5 | Açık toplayıcı kesimde: V_çekme | geçti |
 | LM393 alçak çıkış (10 kΩ çekme direnci) | 0,02982107 V | 0,02983061 V | 3,20e-4 (göreli) | 2,00e-3 | V_çekme·R_doyma/(R_çekme + R_doyma), R_doyma = 60 Ω | geçti |
-| LM393 çıkış kare dalgası: yüksek süre | 5,000000e-4 s | 4,996694e-4 s | 3,31e-7 (mutlak) | 5,00e-6 | Sinüsün eşik üstünde kaldığı yarı periyot (1 kHz); karşılaştırıcı yanıt süresi mertebesinde sapma | geçti |
-| LM386 (deneysel): durgun çıkış gerilimi | 4,495504 V | 4,495504 V | 0 (göreli) | 1,00e-6 | V_s/2 (1 Ω çıkış direnci, 1 kΩ yük) | geçti |
-| LM386 (deneysel): 1 kHz gerilim kazancı | 20 | 19,97991 | 1,00e-3 (göreli) | 2,00e-3 | Yapılandırılan kazanç (20); kutup 300 kHz | geçti |
+| LM393 çıkış kare dalgası: yüksek süre | 5,000000e-4 s | 4,996899e-4 s | 3,10e-7 (mutlak) | 5,00e-6 | Sinüsün eşik üstünde kaldığı yarı periyot (1 kHz); karşılaştırıcı yanıt süresi mertebesinde sapma | geçti |
+| LM358 gerilim izleyici (V_g = 0.5 V, doğrudan Newton) | 0,5000399 V | 0,5000399 V | 1,86e-11 (göreli) | 1,00e-6 | V_ç = (V_orta + A₀·V_g) / (1 + R_ç/R_y + A₀) | geçti |
+| LM358 gerilim izleyici (V_g = 2 V, doğrudan Newton) | 2,000025 V | 2,000025 V | 2,81e-13 (göreli) | 1,00e-6 | V_ç = (V_orta + A₀·V_g) / (1 + R_ç/R_y + A₀) | geçti |
+| LM358 gerilim izleyici (V_g = 6 V, doğrudan Newton) | 5,999984 V | 5,999984 V | 7,59e-12 (göreli) | 1,00e-6 | V_ç = (V_orta + A₀·V_g) / (1 + R_ç/R_y + A₀) | geçti |
+| LM358 gerilim izleyici doymada (V_g = 8,9 V) | 7,425743 V | 7,426108 V | 3,65e-4 (mutlak) | 3,00e-3 | (V+ − 1,5 V) / (1 + R_ç/R_y) | geçti |
+| LM358 akım sınırında çıkış gerilimi (10 Ω yük) | 0,3779006 V | 0,3779046 V | 1,06e-5 (göreli) | 2,00e-3 | V_int − I·R_y = (I_s/g_ç)·artanh(I/I_s), V_int = V+ − 1,5 V; ikiye bölme | geçti |
+| LM741 eviren yükselteç (kazanç −10, V_g = -1 V, doğrudan Newton) | 9,999446 V | 9,999446 V | 2,28e-10 (göreli) | 1,00e-6 | Sonlu kazanç ve çıkış dirençli iki düğümlü kapalı biçimli çözüm | geçti |
+| LM741 eviren yükselteç (kazanç −10, V_g = 0.2 V, doğrudan Newton) | -1,999889 V | -1,999889 V | 9,10e-12 (göreli) | 1,00e-6 | Sonlu kazanç ve çıkış dirençli iki düğümlü kapalı biçimli çözüm | geçti |
+| LM393 alçak çıkış (V₊ = 1 V, doğrudan Newton) | 0,02982107 V | 0,02983061 V | 3,20e-4 (göreli) | 2,00e-3 | V_çekme·R_doyma/(R_çekme + R_doyma) | geçti |
+| LM393 alçak çıkış (V₊ = 2.4 V, doğrudan Newton) | 0,02982107 V | 0,02983061 V | 3,20e-4 (göreli) | 2,00e-3 | V_çekme·R_doyma/(R_çekme + R_doyma) | geçti |
+| LM393 Schmitt yüksek çıkış (V_g = 4,5 V) | 4,958333 V | 4,958333 V | 1,11e-8 (göreli) | 1,00e-4 | V_ç = V_çekme − R_P·(V_çekme − V_g)/(R_P + R_F + R_I) | geçti |
+| LM35 (25 °C) → LM358 evirmeyen yükselteç (kazanç 4,9) | 1,22516 V | 1,22516 V | 2,05e-11 (göreli) | 1,00e-6 | V_ç = (V_orta + A₀·V_sensör) / (1 + R_ç/(R₁+R₂) + A₀·β) | geçti |
+| LM35 (80 °C) → LM358 evirmeyen yükselteç (kazanç 4,9) | 3,920028 V | 3,920028 V | 9,90e-14 (göreli) | 1,00e-6 | V_ç = (V_orta + A₀·V_sensör) / (1 + R_ç/(R₁+R₂) + A₀·β) | geçti |
+| TMP36 (25 °C) → LM358 evirmeyen yükselteç (kazanç 4,9) | 3,67504 V | 3,67504 V | 1,08e-14 (göreli) | 1,00e-6 | V_ç = (V_orta + A₀·V_sensör) / (1 + R_ç/(R₁+R₂) + A₀·β) | geçti |
 | NE555 kararsız: yüksek süre | 7,624619e-4 s | 7,623082e-4 s | 2,02e-4 (göreli) | 1,00e-3 | (R_A + R_B)·C·ln 2 | geçti |
 | NE555 kararsız: alçak süre | 7,090387e-4 s | 7,087234e-4 s | 4,45e-4 (göreli) | 1,00e-3 | (R_B + R_A∥R_on)·C·ln((⅔V − V_th)/(⅓V − V_th)), R_on = 10 Ω | geçti |
 | NE555 kararsız: frekans (ders kitabı formülü) | 685,7143 Hz | 679,7951 Hz | 8,63e-3 (göreli) | 2,00e-2 | f ≈ 1,44/((R_A + 2·R_B)·C) (ideal boşaltma varsayımı; fark boşaltma direncinden) | geçti |
@@ -409,6 +434,33 @@ GERÇEK ölçümlerden (`reports/accuracy/*.json`) üretilir. Değerler elle yaz
 | DC motor akımı i(0.3 s) | 0,5071538 A | 0,5071989 A | 8,90e-5 (göreli) | 2,00e-3 | İkinci derece (R–L, J–b) sistemin özdeğer çözümü | geçti |
 | DC motor akımı i(1 s) | 0,1334628 A | 0,1334393 A | 1,76e-4 (göreli) | 2,00e-3 | İkinci derece (R–L, J–b) sistemin özdeğer çözümü | geçti |
 | DC motor hızı ω(1,5 s) | 1000,258 rad/s | 1000,265 rad/s | 7,18e-6 (göreli) | 2,00e-3 | İkinci derece sistemin özdeğer çözümü | geçti |
+| DC motor yük altında hız (T = 2 mN·m) | 702,2901 rad/s | 702,2901 rad/s | 1,62e-16 (göreli) | 1,00e-9 | ω = (k·V/R − T)/(b + k²/R) | geçti |
+| DC motor yük altında akım (T = 2 mN·m) | 0,4274809 A | 0,4274809 A | 2,60e-16 (göreli) | 1,00e-9 | i = (b·ω + T)/k | geçti |
+| DC motor boşta akımı (yalnız sabit sürtünme, 3 V) | 0,09090909 A | 0,09090909 A | 0 (göreli) | 1,00e-9 | I₀ = T_s/k_t | geçti |
+| DC motor boşta hızı (yalnız sabit sürtünme, 3 V) | 462,8099 rad/s | 462,8099 rad/s | 0 (göreli) | 1,00e-9 | ω = (V − I₀·R)/k_e | geçti |
+| DC motor boşta akımı (yalnız sabit sürtünme, 6 V) | 0,09090909 A | 0,09090909 A | 9,16e-16 (göreli) | 1,00e-9 | I₀ = T_s/k_t | geçti |
+| DC motor boşta hızı (yalnız sabit sürtünme, 6 V) | 1008,264 rad/s | 1008,264 rad/s | 2,26e-16 (göreli) | 1,00e-9 | ω = (V − I₀·R)/k_e | geçti |
+| DC motor boşta akımı (yalnız sabit sürtünme, -6 V) | -0,09090909 A | -0,09090909 A | 9,16e-16 (göreli) | 1,00e-9 | I₀ = T_s/k_t | geçti |
+| DC motor boşta hızı (yalnız sabit sürtünme, -6 V) | -1008,264 rad/s | -1008,264 rad/s | 2,26e-16 (göreli) | 1,00e-9 | ω = (V − I₀·R)/k_e | geçti |
+| DC motor kilitli rotor akımı (6 V) | 1,199129 A | 1,199129 A | 0 (göreli) | 1,00e-9 | k·(V − k·ω)/R = b·ω + T·tanh(ω) (ikiye bölme); i = (V − k·ω)/R ≈ V/R | geçti |
+| DC motor kilitli rotor akımı (-6 V) | -1,199129 A | -1,199129 A | 0 (göreli) | 1,00e-9 | k·(V − k·ω)/R = b·ω + T·tanh(ω) (ikiye bölme); i = (V − k·ω)/R ≈ V/R | geçti |
+| DC motor kilitli rotor akımı (1 V) | 0,1998786 A | 0,1998786 A | 0 (göreli) | 1,00e-9 | k·(V − k·ω)/R = b·ω + T·tanh(ω) (ikiye bölme); i = (V − k·ω)/R ≈ V/R | geçti |
+| DC motor yük altında gerilim taraması: akım (6.0 V) | 0,5954198 A | 0,5954198 A | 1,86e-16 (göreli) | 1,00e-6 | k·(V − k·ω)/R = b·ω + T·tanh(ω) (ikiye bölme) | geçti |
+| DC motor yük altında gerilim taraması: akım (5.5 V) | 0,5877863 A | 0,5877863 A | 1,89e-16 (göreli) | 1,00e-6 | k·(V − k·ω)/R = b·ω + T·tanh(ω) (ikiye bölme) | geçti |
+| DC motor yük altında gerilim taraması: akım (5.0 V) | 0,5801527 A | 0,5801527 A | 1,91e-16 (göreli) | 1,00e-6 | k·(V − k·ω)/R = b·ω + T·tanh(ω) (ikiye bölme) | geçti |
+| DC motor yük altında gerilim taraması: akım (4.5 V) | 0,5725191 A | 0,5725191 A | 1,94e-16 (göreli) | 1,00e-6 | k·(V − k·ω)/R = b·ω + T·tanh(ω) (ikiye bölme) | geçti |
+| DC motor yük altında gerilim taraması: akım (4.0 V) | 0,5648855 A | 0,5648855 A | 0 (göreli) | 1,00e-6 | k·(V − k·ω)/R = b·ω + T·tanh(ω) (ikiye bölme) | geçti |
+| DC motor yük altında gerilim taraması: akım (3.5 V) | 0,5572519 A | 0,5572519 A | 1,99e-16 (göreli) | 1,00e-6 | k·(V − k·ω)/R = b·ω + T·tanh(ω) (ikiye bölme) | geçti |
+| DC motor yük altında gerilim taraması: akım (3.0 V) | 0,5496183 A | 0,5496183 A | 0 (göreli) | 1,00e-6 | k·(V − k·ω)/R = b·ω + T·tanh(ω) (ikiye bölme) | geçti |
+| DC motor yük altında gerilim taraması: akım (2.5 V) | 0,4982983 A | 0,4982983 A | 3,34e-16 (göreli) | 1,00e-6 | k·(V − k·ω)/R = b·ω + T·tanh(ω) (ikiye bölme) | geçti |
+| DC motor yük altında gerilim taraması: akım (2.0 V) | 0,3989753 A | 0,3989753 A | 0 (göreli) | 1,00e-6 | k·(V − k·ω)/R = b·ω + T·tanh(ω) (ikiye bölme) | geçti |
+| DC motor yük altında gerilim taraması: akım (1.5 V) | 0,2993219 A | 0,2993219 A | 0 (göreli) | 1,00e-6 | k·(V − k·ω)/R = b·ω + T·tanh(ω) (ikiye bölme) | geçti |
+| DC motor yük altında gerilim taraması: akım (1.0 V) | 0,199578 A | 0,199578 A | 0 (göreli) | 1,00e-6 | k·(V − k·ω)/R = b·ω + T·tanh(ω) (ikiye bölme) | geçti |
+| DC motor yük altında gerilim taraması: akım (0.5 V) | 0,09979649 A | 0,09979649 A | 1,39e-16 (göreli) | 1,00e-6 | k·(V − k·ω)/R = b·ω + T·tanh(ω) (ikiye bölme) | geçti |
+| DC motor (sabit sürtünmeli) kalkış akımı i(0.05 s) | 1,059846 A | 1,059984 A | 1,30e-4 (göreli) | 3,00e-3 | Runge–Kutta 4 (bağımsız sayısal çözüm) | geçti |
+| DC motor (sabit sürtünmeli) kalkış akımı i(0.3 s) | 0,6121119 A | 0,6121365 A | 4,01e-5 (göreli) | 3,00e-3 | Runge–Kutta 4 (bağımsız sayısal çözüm) | geçti |
+| DC motor (sabit sürtünmeli) kalkış akımı i(1 s) | 0,2950574 A | 0,2950476 A | 3,33e-5 (göreli) | 3,00e-3 | Runge–Kutta 4 (bağımsız sayısal çözüm) | geçti |
+| DC motor (sabit sürtünmeli) hızı ω(1,2 s) | 838,226 rad/s | 838,2344 rad/s | 9,97e-6 (göreli) | 3,00e-3 | Runge–Kutta 4 (bağımsız sayısal çözüm) | geçti |
 | Buzzer anma akımı (5 V) | 0,03 A | 0,03 A | 1,16e-16 (göreli) | 1,00e-12 | V/R, R = V_anma/I_anma | geçti |
 | Röle çekili: yük akımı | 0,09995835 A | 0,09995835 A | 0 (göreli) | 1,00e-9 | 12 V/(120 Ω + 50 mΩ kontak) | geçti |
 | Röle bobin akımı | 0,07142857 A | 0,07142857 A | 0 (göreli) | 1,00e-9 | V/R_bobin | geçti |
@@ -416,6 +468,7 @@ GERÇEK ölçümlerden (`reports/accuracy/*.json`) üretilir. Değerler elle yaz
 | Röle bırakma gerilimi (azalan tarama) | 0,5 V | 0,5 V | 0 (mutlak) | 1,01e-2 | Yapılandırılan bırakma gerilimi (10 mV adım) | geçti |
 | Röle kontak kapanma anı | 0,00199071 s | 0,001990905 s | 1,94e-7 (mutlak) | 2,00e-6 | t₀ + (L/R)·ln(1/(1 − I_çekme·R/V)) | geçti |
 | Röle bobin akımı i(t₀ + τ) | 0,04515147 A | 0,04512634 A | 5,57e-4 (göreli) | 2,00e-3 | (V/R)·(1 − e⁻¹) | geçti |
+| Röle kontak akımının en büyük kayıtlı değeri (çekme ve bırakma anları dahil) | 0,09995835 A | 0,09995835 A | 3,65e-13 (göreli) | 1,00e-6 | 12 V/(120 Ω + 50 mΩ kontak) | geçti |
 | Röle gecikmeli kapanma anı | 0,00300075 s | 0,00300155 s | 8,00e-7 (mutlak) | 1,00e-6 | t(I = I_çekme) + operateTime | geçti |
 | Yedi parçalı gösterge parça akımı | 0,02 A | 0,02 A | 1,47e-12 (göreli) | 1,00e-6 | Anma noktası: V_s = V_f + I_f·R (I_f = 20 mA) | geçti |
 | ULN2003A yük akımı (100 Ω, 12 V) | 0,1120947 A | 0,1120947 A | 4,09e-15 (göreli) | 1,00e-6 | (V_s − V_CE(sat))/R_yük (ölçülen doyma gerilimiyle KCL tutarlılığı) | geçti |
@@ -519,11 +572,31 @@ GERÇEK ölçümlerden (`reports/accuracy/*.json`) üretilir. Değerler elle yaz
 | Timer0 PWM görev oranı (OCR0A=63) | 0,25 | 0,25 | 6,38e-16 (mutlak) | 1,00e-9 | (OCR0A + 1)/256 (evirmeyen hızlı PWM) | geçti |
 | Timer0 PWM periyodu (OCR0A=191) | 1,600000e-5 s | 1,600000e-5 s | 3,39e-21 (mutlak) | 1,00e-12 | f = f_clk / (N·256), N = 1 (ATmega328P veri sayfası) | geçti |
 | Timer0 PWM görev oranı (OCR0A=191) | 0,75 | 0,75 | 2,22e-16 (mutlak) | 1,00e-9 | (OCR0A + 1)/256 (evirmeyen hızlı PWM) | geçti |
+| Timer0 PWM (ön bölücü 8) periyodu (OCR0A=0) | 1,280000e-4 s | 1,280000e-4 s | 2,71e-20 (mutlak) | 1,00e-12 | f = f_clk / (8·256) | geçti |
+| Timer0 PWM (ön bölücü 8) yüksek süre (OCR0A=0) | 5,000000e-7 s | 6,250000e-7 s | 1,25e-7 (mutlak) | 1,31e-7 | (OCR0A + 1) zamanlayıcı saati (evirmeyen hızlı PWM, ATmega328P veri sayfası) | geçti |
+| Timer0 PWM (ön bölücü 8) periyodu (OCR0A=1) | 1,280000e-4 s | 1,280000e-4 s | 2,71e-20 (mutlak) | 1,00e-12 | f = f_clk / (8·256) | geçti |
+| Timer0 PWM (ön bölücü 8) yüksek süre (OCR0A=1) | 1,000000e-6 s | 1,125000e-6 s | 1,25e-7 (mutlak) | 1,31e-7 | (OCR0A + 1) zamanlayıcı saati (evirmeyen hızlı PWM, ATmega328P veri sayfası) | geçti |
+| Timer0 PWM (ön bölücü 8) periyodu (OCR0A=63) | 1,280000e-4 s | 1,280000e-4 s | 2,71e-20 (mutlak) | 1,00e-12 | f = f_clk / (8·256) | geçti |
+| Timer0 PWM (ön bölücü 8) yüksek süre (OCR0A=63) | 3,200000e-5 s | 3,212500e-5 s | 1,25e-7 (mutlak) | 1,31e-7 | (OCR0A + 1) zamanlayıcı saati (evirmeyen hızlı PWM, ATmega328P veri sayfası) | geçti |
+| Timer0 PWM (ön bölücü 8) periyodu (OCR0A=128) | 1,280000e-4 s | 1,280000e-4 s | 2,71e-20 (mutlak) | 1,00e-12 | f = f_clk / (8·256) | geçti |
+| Timer0 PWM (ön bölücü 8) yüksek süre (OCR0A=128) | 6,450000e-5 s | 6,462500e-5 s | 1,25e-7 (mutlak) | 1,31e-7 | (OCR0A + 1) zamanlayıcı saati (evirmeyen hızlı PWM, ATmega328P veri sayfası) | geçti |
+| Timer0 PWM (ön bölücü 8) periyodu (OCR0A=200) | 1,280000e-4 s | 1,280000e-4 s | 2,71e-20 (mutlak) | 1,00e-12 | f = f_clk / (8·256) | geçti |
+| Timer0 PWM (ön bölücü 8) yüksek süre (OCR0A=200) | 1,005000e-4 s | 1,006250e-4 s | 1,25e-7 (mutlak) | 1,31e-7 | (OCR0A + 1) zamanlayıcı saati (evirmeyen hızlı PWM, ATmega328P veri sayfası) | geçti |
+| Timer0 PWM (ön bölücü 8) periyodu (OCR0A=254) | 1,280000e-4 s | 1,280000e-4 s | 2,71e-20 (mutlak) | 1,00e-12 | f = f_clk / (8·256) | geçti |
+| Timer0 PWM (ön bölücü 8) yüksek süre (OCR0A=254) | 1,275000e-4 s | 1,276250e-4 s | 1,25e-7 (mutlak) | 1,31e-7 | (OCR0A + 1) zamanlayıcı saati (evirmeyen hızlı PWM, ATmega328P veri sayfası) | geçti |
+| Timer0 eviren PWM (ön bölücü 8) yüksek süre (OCR0A=63) | 9,600000e-5 s | 9,587500e-5 s | 1,25e-7 (mutlak) | 1,31e-7 | (255 − OCR0A) zamanlayıcı saati (eviren hızlı PWM) | geçti |
+| Timer1 PWM periyodu (ICR1 = 39999, ön bölücü 8) | 0,02 s | 0,02 s | 3,47e-18 (mutlak) | 1,00e-12 | (ICR1 + 1)·8 / f_clk = 20 ms | geçti |
+| Timer1 PWM darbe genişliği (OCR1A = 2999) | 0,0015 s | 0,001500125 s | 1,25e-7 (mutlak) | 1,31e-7 | (OCR1A + 1)·8 / f_clk = 1,5 ms | geçti |
 | Timer1 CTC periyodu (OCR1A=999, N=8) | 0,001 s | 0,001 s | 0 (mutlak) | 1,00e-12 | f = f_clk / (2·N·(1 + OCR1A)) (veri sayfası) | geçti |
 | INT0 → D13 en büyük gecikme (üst sınır 21 µs) | 0 s | 1,037500e-5 s | 1,04e-5 (mutlak) | 2,10e-5 | eşzamanlama aralığı 20 µs + kesme yanıtı ≤ 1 µs | geçti |
 | Sıfırlama sonrası ilk kenar aralığı | 1,253125e-4 s | 1,253125e-4 s | 0 (mutlak) | 1,00e-12 | (4·DELAY + 5) çevrim × 62,5 ns | geçti |
+| Sıfırlama düğmesi bırakıldıktan sonra ilk kenar aralığı | 1,253125e-4 s | 1,253125e-4 s | 0 (mutlak) | 1,00e-12 | (4·DELAY + 5) çevrim × 62,5 ns | geçti |
 | D13 üzerinden LED akımı (aygıt yazılımı çıkışı yüksek) | 0,01257443 A | 0,01257443 A | 1,69e-11 (göreli) | 1,00e-4 | ideal 5 V + 245,2 Ω + aynı LED modeli (DC) | geçti |
+| ADC girişi / besleme oranı (yük altında) | 0,5025126 | 0,5025126 | 4,97e-11 (göreli) | 1,00e-9 | R_B / (R_A + R_B) | geçti |
 | Karma analiz: LED akımı yükselen kenar anı | 0,00100075 s | 0,001000753 s | 3,37e-9 (mutlak) | 2,00e-8 | aygıt yazılımı çevrim sayımı (2 + 2·8005 çevrim) | geçti |
+| Karma analiz: sıfırlama düğmesi bırakıldıktan sonra LED akımının yükselen kenarı | 0,001200187 s | 0,001200191 s | 3,37e-9 (mutlak) | 2,00e-8 | bırakma anını izleyen ilk işlemci çevrimi + 2 çevrim (ldi + out) | geçti |
+| Uyanma anından 1 ps önce kapanan anahtar: RC gerilimi, 100 µs sonra | 2,161667 V | 2,162233 V | 2,62e-4 (göreli) | 2,00e-3 | V_th + (V_0 − V_th)·e^(−t/τ), τ = (R_S ∥ R_P)·C | geçti |
+| Arduino'nun yanındaki NE555 (C = 2,2 nF): salınım periyodu, 0,15 s sonra | 3,237301e-5 s | 3,250910e-5 s | 4,20e-3 (göreli) | 1,00e-2 | (R_A + R_B)·C·ln 2 + (R_B + R_A∥R_on)·C·ln((⅔V − V_th)/(⅓V − V_th)); model her geçişe 100 ns ekler | geçti |
 
 ## Örnek devreler (19 zorunlu örnek)
 
@@ -600,3 +673,333 @@ GERÇEK ölçümlerden (`reports/accuracy/*.json`) üretilir. Değerler elle yaz
 | Arduino Uno LED aygıt yazılımı: Yanıp sönme frekansı | 999,3754 Hz | 999,3754 Hz | 2,28e-16 (göreli) | 1,00e-9 | 1/(2 × tersleme aralığı) | geçti |
 | Arduino Uno LED aygıt yazılımı: LED akımı (D13 yüksek) | 0,01257443 A | 0,01257443 A | 1,47e-11 (göreli) | 1,00e-4 | Shockley denkleminin ikiye bölme çözümü (5 V, 245,2 Ω) | geçti |
 | Arduino Uno LED aygıt yazılımı: LED akımı (D13 alçak) | 0 A | 6,250707e-23 A | 6,25e-23 (mutlak) | 1,00e-6 | çıkış 0 V | geçti |
+
+## bench-instruments
+
+| Ölçüm | Referans | Ölçülen | Hata | Tolerans | Referans kaynağı | Sonuç |
+|---|---:|---:|---:|---:|---|---|
+| Multimetre: 9 V pil gerilimi | 8,999999 V | 8,999999 V | 0 (göreli) | 1,00e-12 | Bölücü: 1,5 Ω iç direnç, 10 MΩ giriş | geçti |
+| Multimetre: ters prob | -9 V | -9 V | 0 (göreli) | 1,00e-12 | Kutup | geçti |
+| Multimetre: 1 MΩ / 1 MΩ bölücü (yüklü) | 4,761905 V | 4,761905 V | 1,87e-16 (göreli) | 1,00e-12 | 10 MΩ giriş direnci paralel | geçti |
+| Multimetre: seri akım | 0,0089991 A | 0,0089991 A | 1,93e-16 (göreli) | 1,00e-12 | V / (R + 0,1 Ω şönt) | geçti |
+| Multimetre: direnç 10 Ω | 10 Ω | 10 Ω | 0 (göreli) | 1,00e-9 | R = V / I (sınama kaynağı 0,5 V / 1 kΩ) | geçti |
+| Multimetre: direnç 4700 Ω | 4700 Ω | 4700 Ω | 0 (göreli) | 1,00e-9 | R = V / I (sınama kaynağı 0,5 V / 1 kΩ) | geçti |
+| Multimetre: direnç 2200000 Ω | 2,200000e+6 Ω | 2,200000e+6 Ω | 2,50e-14 (göreli) | 1,00e-9 | R = V / I (sınama kaynağı 0,5 V / 1 kΩ) | geçti |
+| Multimetre: diyot ileri gerilimi | 0,5971843 V | 0,5971843 V | 1,86e-16 (göreli) | 1,00e-9 | Shockley + Lambert W (2,8 V / 2,2 kΩ sınama kaynağı) | geçti |
+| Multimetre: akım girişinden kısa devre akımı | 5,625 A | 5,625 A | 0 (göreli) | 1,00e-12 | V / (r_iç + R_şönt) | geçti |
+| Multimetre: 5 V tepe sinüsün etkin değeri | 3,535534 V | 3,533857 V | 4,74e-4 (göreli) | 1,00e-3 | V_tepe / √2 | geçti |
+| Multimetre: sinüs frekansı | 50 Hz | 49,98527 Hz | 2,95e-4 (göreli) | 1,00e-3 | Kaynak frekansı | geçti |
+| Multimetre: ofsetli sinüsün ortalaması | 3 V | 3 V | 2,22e-15 (göreli) | 1,00e-3 | DC bileşen | geçti |
+| Multimetre: ofsetli sinüsün AC etkin değeri | 0,7071068 V | 0,7068742 V | 3,29e-4 (göreli) | 2,00e-3 | AC bağlaşımlı etkin değer | geçti |
+| Multimetre: kare dalga akımı etkin değeri | 0,01998002 A | 0,0199667 A | 6,67e-4 (göreli) | 3,00e-3 | Simetrik kare dalga: I_etkin = I_tepe | geçti |
+| Osiloskop K1 tepe-tepe (2 V sinüs) | 4 V | 3,998371 V | 4,07e-4 (göreli) | 2,00e-3 | 2·V_tepe | geçti |
+| Osiloskop K1 etkin değer | 1,414214 V | 1,413749 V | 3,29e-4 (göreli) | 2,00e-3 | V_tepe / √2 | geçti |
+| Osiloskop K1 frekans | 1000 Hz | 1000 Hz | 1,14e-16 (göreli) | 1,00e-3 | Kaynak frekansı | geçti |
+| Osiloskop K2 tepe-tepe (0–3 V kare) | 3 V | 3 V | 0 (göreli) | 2,00e-3 | Kare dalga genliği | geçti |
+| Osiloskop K2 ortalama | 1,5 V | 1,5 V | 5,92e-16 (göreli) | 5,00e-3 | %50 görev oranı | geçti |
+| Osiloskop K2 frekans | 500 Hz | 500 Hz | 3,41e-16 (göreli) | 1,00e-3 | Kaynak frekansı | geçti |
+| Osiloskop izi: sinüsten en büyük sapma (ekran sayımı) | 0 sayım | 0,4669093 sayım | 4,67e-1 (mutlak) | 1,50e+0 | 8 bit düşey çözünürlük, 32 sayım/bölme | geçti |
+| Osiloskop giriş akımı (1 MΩ) | 2,500000e-6 A | 2,500000e-6 A | 1,69e-16 (göreli) | 1,00e-12 | V / R_giriş | geçti |
+| Fonksiyon üreteci frekansı (kadran 5 × 100 Hz) | 500 Hz | 500,0182 Hz | 3,64e-5 (göreli) | 1,00e-3 | kadran × kademe | geçti |
+| Fonksiyon üreteci: 50 Ω yükte etkin değer | 0,707105 V | 0,7068854 V | 3,11e-4 (göreli) | 1,00e-3 | Çıkış empedansı / yük bölücüsü | geçti |
+| Fonksiyon üreteci: kare dalga etkin değeri | 2,999835 V | 2,997834 V | 6,67e-4 (göreli) | 3,00e-3 | Simetrik kare dalga: V_etkin = V_tepe | geçti |
+| Fonksiyon üreteci: üçgen dalga etkin değeri | 1,731956 V | 1,731956 V | 6,54e-15 (göreli) | 2,00e-3 | Üçgen dalga: V_etkin = V_tepe / √3 | geçti |
+| Fonksiyon üreteci: DC ofset | 1,499918 V | 1,499918 V | 3,27e-14 (göreli) | 1,00e-3 | Ortalama değer = ofset | geçti |
+| Fonksiyon üreteci AC giriş kaynağı: RC alçak geçiren, en büyük karmaşık hata | 0 | 1,037034e-15 | 1,04e-15 (mutlak) | 1,00e-9 | 1/(1 + jω(R + 50 Ω)C) | geçti |
+| Fonksiyon üreteci AC giriş kaynağı: −3 dB kesim frekansı | 1000 Hz | 1000 Hz | 2,68e-11 (göreli) | 1,00e-6 | 1/(2π(R + 50 Ω)C) | geçti |
+
+## digital-logic-family
+
+| Ölçüm | Referans | Ölçülen | Hata | Tolerans | Referans kaynağı | Sonuç |
+|---|---:|---:|---:|---:|---|---|
+| Kapı dizisi nand (2 giriş): eşleşen satır | 4 satır | 4 satır | 0 (mutlak) | 0 | Boole işlevi (bağımsız hesap) | geçti |
+| Kapı dizisi nor (2 giriş): eşleşen satır | 4 satır | 4 satır | 0 (mutlak) | 0 | Boole işlevi (bağımsız hesap) | geçti |
+| Kapı dizisi and (2 giriş): eşleşen satır | 4 satır | 4 satır | 0 (mutlak) | 0 | Boole işlevi (bağımsız hesap) | geçti |
+| Kapı dizisi or (2 giriş): eşleşen satır | 4 satır | 4 satır | 0 (mutlak) | 0 | Boole işlevi (bağımsız hesap) | geçti |
+| Kapı dizisi xor (2 giriş): eşleşen satır | 4 satır | 4 satır | 0 (mutlak) | 0 | Boole işlevi (bağımsız hesap) | geçti |
+| Kapı dizisi xnor (2 giriş): eşleşen satır | 4 satır | 4 satır | 0 (mutlak) | 0 | Boole işlevi (bağımsız hesap) | geçti |
+| Kapı dizisi nand (3 giriş): eşleşen satır | 8 satır | 8 satır | 0 (mutlak) | 0 | Boole işlevi (bağımsız hesap) | geçti |
+| Kapı dizisi nor (3 giriş): eşleşen satır | 8 satır | 8 satır | 0 (mutlak) | 0 | Boole işlevi (bağımsız hesap) | geçti |
+| Kapı dizisi and (3 giriş): eşleşen satır | 8 satır | 8 satır | 0 (mutlak) | 0 | Boole işlevi (bağımsız hesap) | geçti |
+| Kapı dizisi or (3 giriş): eşleşen satır | 8 satır | 8 satır | 0 (mutlak) | 0 | Boole işlevi (bağımsız hesap) | geçti |
+| Kapı dizisi nand (4 giriş): eşleşen satır | 16 satır | 16 satır | 0 (mutlak) | 0 | Boole işlevi (bağımsız hesap) | geçti |
+| Kapı dizisi nor (4 giriş): eşleşen satır | 16 satır | 16 satır | 0 (mutlak) | 0 | Boole işlevi (bağımsız hesap) | geçti |
+| Kapı dizisi and (4 giriş): eşleşen satır | 16 satır | 16 satır | 0 (mutlak) | 0 | Boole işlevi (bağımsız hesap) | geçti |
+| Kapı dizisi or (4 giriş): eşleşen satır | 16 satır | 16 satır | 0 (mutlak) | 0 | Boole işlevi (bağımsız hesap) | geçti |
+| Kapı dizisi nand (8 giriş): eşleşen satır | 256 satır | 256 satır | 0 (mutlak) | 0 | Boole işlevi (bağımsız hesap) | geçti |
+| Kapı dizisi not (altılı): eşleşen satır | 10 satır | 10 satır | 0 (mutlak) | 0 | Boole işlevi | geçti |
+| Kapı dizisi buffer (altılı): eşleşen satır | 10 satır | 10 satır | 0 (mutlak) | 0 | Boole işlevi | geçti |
+| Kapı dizisi açık akaç NAND: eşleşen satır | 2 satır | 2 satır | 0 (mutlak) | 0 | 74HC03 işlev tablosu | geçti |
+| Kapı dizisi açık giriş (TTL): eşleşen satır | 1 satır | 1 satır | 0 (mutlak) | 0 | 74LS: açık giriş yüksek | geçti |
+| Kapı dizisi açık giriş (CMOS): eşleşen satır | 2 satır | 2 satır | 0 (mutlak) | 0 | CMOS: açık giriş belirsiz | geçti |
+| CD4013: eşleşen satır | 9 satır | 9 satır | 0 (mutlak) | 0 | CD4013B veri sayfası işlev tablosu | geçti |
+| 74x107: eşleşen satır | 10 satır | 10 satır | 0 (mutlak) | 0 | 74HC107 veri sayfası işlev tablosu | geçti |
+| 74x109: eşleşen satır | 9 satır | 9 satır | 0 (mutlak) | 0 | 74HC109 veri sayfası işlev tablosu | geçti |
+| 74x112: eşleşen satır | 6 satır | 6 satır | 0 (mutlak) | 0 | 74HC112 veri sayfası işlev tablosu | geçti |
+| CD4027: eşleşen satır | 8 satır | 8 satır | 0 (mutlak) | 0 | CD4027B veri sayfası işlev tablosu | geçti |
+| 74x174: eşleşen satır | 8 satır | 8 satır | 0 (mutlak) | 0 | 74x174 veri sayfası işlev tablosu | geçti |
+| 74x273: eşleşen satır | 8 satır | 8 satır | 0 (mutlak) | 0 | 74x273 veri sayfası işlev tablosu | geçti |
+| 74x175: eşleşen satır | 2 satır | 2 satır | 0 (mutlak) | 0 | 74HC175 veri sayfası işlev tablosu | geçti |
+| 74x374: eşleşen satır | 4 satır | 4 satır | 0 (mutlak) | 0 | 74HC374 veri sayfası işlev tablosu | geçti |
+| 74x373: eşleşen satır | 5 satır | 5 satır | 0 (mutlak) | 0 | 74HC373 veri sayfası işlev tablosu | geçti |
+| 74x377: eşleşen satır | 2 satır | 2 satır | 0 (mutlak) | 0 | 74HC377 veri sayfası işlev tablosu | geçti |
+| 74x259: eşleşen satır | 7 satır | 7 satır | 0 (mutlak) | 0 | 74HC259 veri sayfası işlev tablosu | geçti |
+| CD4043: eşleşen satır | 7 satır | 7 satır | 0 (mutlak) | 0 | CD4043B veri sayfası işlev tablosu | geçti |
+| 74x173: eşleşen satır | 5 satır | 5 satır | 0 (mutlak) | 0 | 74HC173 veri sayfası işlev tablosu | geçti |
+| 74x161: eşleşen satır | 25 satır | 25 satır | 0 (mutlak) | 0 | SN74HC161 veri sayfası işlev tablosu | geçti |
+| 74x163: eşleşen satır | 26 satır | 26 satır | 0 (mutlak) | 0 | SN74HC163 veri sayfası işlev tablosu | geçti |
+| 74x191: eşleşen satır | 7 satır | 7 satır | 0 (mutlak) | 0 | SN74HC191 veri sayfası işlev tablosu | geçti |
+| 74x193: eşleşen satır | 9 satır | 9 satır | 0 (mutlak) | 0 | SN74HC193 veri sayfası işlev tablosu | geçti |
+| 74x390: eşleşen satır | 13 satır | 13 satır | 0 (mutlak) | 0 | SN74HC390 veri sayfası BCD sayma dizisi | geçti |
+| 74x90: eşleşen satır | 14 satır | 14 satır | 0 (mutlak) | 0 | SN74LS90 veri sayfası BCD sayma dizisi | geçti |
+| 74x393: eşleşen satır | 19 satır | 19 satır | 0 (mutlak) | 0 | SN74HC393 veri sayfası sayma dizisi | geçti |
+| 74x93: eşleşen satır | 19 satır | 19 satır | 0 (mutlak) | 0 | SN74LS93 veri sayfası sayma dizisi | geçti |
+| CD4022: eşleşen satır | 13 satır | 13 satır | 0 (mutlak) | 0 | CD4022B veri sayfası zamanlama çizelgesi | geçti |
+| CD4040: eşleşen satır | 47 satır | 47 satır | 0 (mutlak) | 0 | CD4040B: kat n çıkışı = ⌊sayı / 2ⁿ⁻¹⌋ mod 2 | geçti |
+| CD4020: eşleşen satır | 52 satır | 52 satır | 0 (mutlak) | 0 | CD4020B: kat n çıkışı = ⌊sayı / 2ⁿ⁻¹⌋ mod 2 | geçti |
+| CD4024: eşleşen satır | 43 satır | 43 satır | 0 (mutlak) | 0 | CD4024B: kat n çıkışı = ⌊sayı / 2ⁿ⁻¹⌋ mod 2 | geçti |
+| CD4060: eşleşen satır | 52 satır | 52 satır | 0 (mutlak) | 0 | CD4060B: kat n çıkışı = ⌊sayı / 2ⁿ⁻¹⌋ mod 2 | geçti |
+| CD4060 osilatör: eşleşen satır | 3 satır | 3 satır | 0 (mutlak) | 0 | 74HC4060 mantık şeması | geçti |
+| CD4026: eşleşen satır | 13 satır | 13 satır | 0 (mutlak) | 0 | CD4026B veri sayfası çıkış çizelgesi | geçti |
+| CD4033: eşleşen satır | 4 satır | 4 satır | 0 (mutlak) | 0 | CD4033B veri sayfası işlev açıklaması | geçti |
+| CD4029: eşleşen satır | 9 satır | 9 satır | 0 (mutlak) | 0 | CD4029B veri sayfası işlev tablosu | geçti |
+| CD4510: eşleşen satır | 7 satır | 7 satır | 0 (mutlak) | 0 | CD4510B veri sayfası işlev tablosu | geçti |
+| CD4516: eşleşen satır | 7 satır | 7 satır | 0 (mutlak) | 0 | CD4516B veri sayfası işlev tablosu | geçti |
+| CD4518: eşleşen satır | 15 satır | 15 satır | 0 (mutlak) | 0 | CD4518B veri sayfası işlev tablosu | geçti |
+| CD4520: eşleşen satır | 21 satır | 21 satır | 0 (mutlak) | 0 | CD4520B veri sayfası işlev tablosu | geçti |
+| 74x164: eşleşen satır | 3 satır | 3 satır | 0 (mutlak) | 0 | SN74HC164 veri sayfası işlev tablosu | geçti |
+| 74x165: eşleşen satır | 10 satır | 10 satır | 0 (mutlak) | 0 | SN74HC165 veri sayfası işlev tablosu | geçti |
+| 74x166: eşleşen satır | 10 satır | 10 satır | 0 (mutlak) | 0 | SN74HC166 veri sayfası işlev tablosu | geçti |
+| 74x194: eşleşen satır | 6 satır | 6 satır | 0 (mutlak) | 0 | SN74HC194 veri sayfası işlev tablosu | geçti |
+| 74x195: eşleşen satır | 5 satır | 5 satır | 0 (mutlak) | 0 | SN74HC195 veri sayfası işlev tablosu | geçti |
+| CD4094: eşleşen satır | 7 satır | 7 satır | 0 (mutlak) | 0 | CD4094B veri sayfası işlev tablosu | geçti |
+| 74x594: eşleşen satır | 4 satır | 4 satır | 0 (mutlak) | 0 | SN74HC594 veri sayfası işlev tablosu | geçti |
+| 74x597: eşleşen satır | 10 satır | 10 satır | 0 (mutlak) | 0 | SN74HC597 veri sayfası işlev tablosu | geçti |
+| CD4015: eşleşen satır | 2 satır | 2 satır | 0 (mutlak) | 0 | CD4015B veri sayfası işlev tablosu | geçti |
+| CD4021: eşleşen satır | 5 satır | 5 satır | 0 (mutlak) | 0 | CD4021B veri sayfası işlev tablosu | geçti |
+| 74x138: eşleşen satır | 11 satır | 11 satır | 0 (mutlak) | 0 | SN74HC138 veri sayfası doğruluk tablosu | geçti |
+| 74x139: eşleşen satır | 5 satır | 5 satır | 0 (mutlak) | 0 | SN74HC139 veri sayfası doğruluk tablosu | geçti |
+| 74x154: eşleşen satır | 17 satır | 17 satır | 0 (mutlak) | 0 | SN74HC154 veri sayfası doğruluk tablosu | geçti |
+| CD4028: eşleşen satır | 16 satır | 16 satır | 0 (mutlak) | 0 | CD4028B veri sayfası doğruluk tablosu | geçti |
+| CD4514: eşleşen satır | 6 satır | 6 satır | 0 (mutlak) | 0 | CD4514B veri sayfası işlev tablosu | geçti |
+| CD4511: eşleşen satır | 19 satır | 19 satır | 0 (mutlak) | 0 | CD4511B veri sayfası doğruluk tablosu | geçti |
+| 74x47: eşleşen satır | 20 satır | 20 satır | 0 (mutlak) | 0 | SN74LS47 veri sayfası doğruluk tablosu | geçti |
+| 74x151: eşleşen satır | 17 satır | 17 satır | 0 (mutlak) | 0 | 74x151 veri sayfası doğruluk tablosu | geçti |
+| 74x251: eşleşen satır | 17 satır | 17 satır | 0 (mutlak) | 0 | 74x251 veri sayfası doğruluk tablosu | geçti |
+| 74x153: eşleşen satır | 9 satır | 9 satır | 0 (mutlak) | 0 | 74x153 veri sayfası doğruluk tablosu | geçti |
+| 74x253: eşleşen satır | 9 satır | 9 satır | 0 (mutlak) | 0 | 74x253 veri sayfası doğruluk tablosu | geçti |
+| 74x157: eşleşen satır | 3 satır | 3 satır | 0 (mutlak) | 0 | 74x157 veri sayfası doğruluk tablosu | geçti |
+| 74x158: eşleşen satır | 3 satır | 3 satır | 0 (mutlak) | 0 | 74x158 veri sayfası doğruluk tablosu | geçti |
+| 74x257: eşleşen satır | 3 satır | 3 satır | 0 (mutlak) | 0 | 74x257 veri sayfası doğruluk tablosu | geçti |
+| 74x147: eşleşen satır | 11 satır | 11 satır | 0 (mutlak) | 0 | SN74HC147 veri sayfası doğruluk tablosu | geçti |
+| 74x148: eşleşen satır | 10 satır | 10 satır | 0 (mutlak) | 0 | SN74HC148 veri sayfası doğruluk tablosu | geçti |
+| 74x283: eşleşen satır | 512 satır | 512 satır | 0 (mutlak) | 0 | İkili toplama (bağımsız hesap) | geçti |
+| 74x85: eşleşen satır | 11 satır | 11 satır | 0 (mutlak) | 0 | SN74HC85 veri sayfası doğruluk tablosu | geçti |
+| 74x688: eşleşen satır | 6 satır | 6 satır | 0 (mutlak) | 0 | SN74HC688 veri sayfası doğruluk tablosu | geçti |
+| 74x125: eşleşen satır | 3 satır | 3 satır | 0 (mutlak) | 0 | 74x125 veri sayfası işlev tablosu | geçti |
+| 74x126: eşleşen satır | 3 satır | 3 satır | 0 (mutlak) | 0 | 74x126 veri sayfası işlev tablosu | geçti |
+| 74x244: eşleşen satır | 3 satır | 3 satır | 0 (mutlak) | 0 | 74x244 veri sayfası işlev tablosu | geçti |
+| 74x240: eşleşen satır | 3 satır | 3 satır | 0 (mutlak) | 0 | 74x240 veri sayfası işlev tablosu | geçti |
+| 74x241: eşleşen satır | 3 satır | 3 satır | 0 (mutlak) | 0 | 74x241 veri sayfası işlev tablosu | geçti |
+| 74x541: eşleşen satır | 2 satır | 2 satır | 0 (mutlak) | 0 | 74x541 veri sayfası işlev tablosu | geçti |
+| 74x540: eşleşen satır | 2 satır | 2 satır | 0 (mutlak) | 0 | 74x540 veri sayfası işlev tablosu | geçti |
+| 74x365: eşleşen satır | 2 satır | 2 satır | 0 (mutlak) | 0 | 74HC365 veri sayfası işlev tablosu | geçti |
+| 74x367: eşleşen satır | 2 satır | 2 satır | 0 (mutlak) | 0 | 74HC367 veri sayfası işlev tablosu | geçti |
+| 74x245: eşleşen satır | 3 satır | 3 satır | 0 (mutlak) | 0 | SN74HC245 veri sayfası işlev tablosu | geçti |
+| CD4049: eşleşen satır | 4 satır | 4 satır | 0 (mutlak) | 0 | CD4049 veri sayfası işlev tablosu | geçti |
+| CD4050: eşleşen satır | 4 satır | 4 satır | 0 (mutlak) | 0 | CD4050 veri sayfası işlev tablosu | geçti |
+
+## links
+
+| Ölçüm | Referans | Ölçülen | Hata | Tolerans | Referans kaynağı | Sonuç |
+|---|---:|---:|---:|---:|---|---|
+| max232 3 kΩ yükte sürücü çıkışı | 7 V | 7,083326 V | 8,33e-2 (mutlak) | 6,00e-1 | Veri sayfası, tipik | geçti |
+| max3232 3 kΩ yükte sürücü çıkışı | 5,3 V | 5,32258 V | 2,26e-2 (mutlak) | 3,00e-1 | Veri sayfası, tipik | geçti |
+
+## models-drivers
+
+| Ölçüm | Referans | Ölçülen | Hata | Tolerans | Referans kaynağı | Sonuç |
+|---|---:|---:|---:|---:|---|---|
+| L293D V_OH, I_OH = −0,6 A, VCC2 = 12 V | 10,6 V | 10,60001 V | 1,17e-6 (göreli) | 2,00e-4 | TI SLRS008D §6.5: V_OH = VCC2 − 1,4 V (tipik) | geçti |
+| L293D V_OL, I_OL = 0,6 A | 1,2 V | 1,199988 V | 1,03e-5 (göreli) | 2,00e-4 | TI SLRS008D §6.5: V_OL = 1,2 V (tipik) | geçti |
+| L293D V_OKH, I_OK = 0,6 A | 13,3 V | 13,3 V | 8,99e-14 (göreli) | 1,00e-4 | TI SLRS008D §6.5: V_OKH = VCC2 + 1,3 V (tipik) | geçti |
+| L293D V_OKL, I_OK = 0,6 A | -1,3 V | -1,3 V | 5,24e-13 (göreli) | 1,00e-4 | TI SLRS008D §6.5: V_OKL = 1,3 V (tipik, toprağın altında) | geçti |
+| L293D I_CC1, bütün çıkışlar yüksek | 0,013 A | 0,01299882 A | 9,08e-5 (göreli) | 1,00e-3 | TI SLRS008D §6.5 (tipik) | geçti |
+| L293D I_CC2, bütün çıkışlar yüksek | 0,014 A | 0,01400009 A | 6,50e-6 (göreli) | 1,00e-3 | TI SLRS008D §6.5 (tipik) | geçti |
+| L293D I_CC1, bütün çıkışlar alçak | 0,035 A | 0,03499682 A | 9,08e-5 (göreli) | 1,00e-3 | TI SLRS008D §6.5 (tipik) | geçti |
+| L293D I_CC2, bütün çıkışlar alçak | 0,002 A | 0,002 A | 4,80e-8 (göreli) | 1,00e-3 | TI SLRS008D §6.5 (tipik) | geçti |
+| L293D I_CC1, bütün çıkışlar kapalı | 0,008 A | 0,007999274 A | 9,08e-5 (göreli) | 1,00e-3 | TI SLRS008D §6.5 (tipik) | geçti |
+| L293D I_CC2, bütün çıkışlar kapalı | 0,002 A | 0,002 A | 4,80e-8 (göreli) | 1,00e-3 | TI SLRS008D §6.5 (tipik) | geçti |
+| L293D köprü akımı, 20 Ω yük, ileri | 0,4706468 A | 0,4706513 A | 9,60e-6 (göreli) | 1,00e-5 | Kapalı biçim: (VCC2 − V0_H − V0_L)/(R_L + 2·R_ç) | geçti |
+| L293D köprü akımı, 20 Ω yük, geri | -0,4706468 A | -0,4706513 A | 9,60e-6 (göreli) | 1,00e-5 | Simetri: yön değişir | geçti |
+| L293D alt kenetleme, endüktif yük kapatılınca | -1,296821 V | -1,296821 V | 5,64e-7 (göreli) | 2,00e-2 | Diyot denklemi, veri sayfası noktası (0,6 A, 1,3 V) ile I_s | geçti |
+| L298 V_CEsat(H), I_L = 1 A | 22,65 V | 22,65 V | 6,50e-13 (göreli) | 1,00e-4 | ST DS0218 Tablo 4: V_CEsat(H) = 1.35 V (tipik) | geçti |
+| L298 V_CEsat(L), I_L = 1 A | 1,2 V | 1,2 V | 5,00e-13 (göreli) | 1,00e-4 | ST DS0218 Tablo 4: V_CEsat(L) = 1.2 V (tipik) | geçti |
+| L298 V_CEsat(H), I_L = 2 A | 22 V | 22 V | 6,50e-13 (göreli) | 1,00e-4 | ST DS0218 Tablo 4: V_CEsat(H) = 2 V (tipik) | geçti |
+| L298 V_CEsat(L), I_L = 2 A | 1,7 V | 1,7 V | 5,00e-13 (göreli) | 1,00e-4 | ST DS0218 Tablo 4: V_CEsat(L) = 1.7 V (tipik) | geçti |
+| L298 köprü akımı (10 Ω yük, 0,5 Ω algılama) | 0,9098712 A | 0,9098712 A | 1,06e-12 (göreli) | 1,00e-5 | Kapalı biçim, ST DS0218 Tablo 4 doğruları | geçti |
+| L298 algılama gerilimi | 0,4549356 V | 0,4549356 V | 1,02e-11 (göreli) | 1,00e-5 | V_sense = I·R_s | geçti |
+| L298 I_S, V_en = H, V_i = L | 0,013 A | 0,013 A | 0 (göreli) | 1,00e-3 | ST DS0218 Tablo 4 | geçti |
+| L298 I_SS, V_en = H, V_i = L | 0,024 A | 0,02399782 A | 9,08e-5 (göreli) | 1,00e-3 | ST DS0218 Tablo 4 | geçti |
+| L298 I_S, V_en = H, V_i = H | 0,05 A | 0,05000017 A | 3,31e-6 (göreli) | 1,00e-3 | ST DS0218 Tablo 4 | geçti |
+| L298 I_SS, V_en = H, V_i = H | 0,007 A | 0,006999364 A | 9,08e-5 (göreli) | 1,00e-3 | ST DS0218 Tablo 4 | geçti |
+| L298 I_S, V_en = L (en büyük değer) | 0,004 A | 0,004 A | 0 (göreli) | 1,00e-3 | ST DS0218 Tablo 4 | geçti |
+| L298 I_SS, V_en = L (en büyük değer) | 0,006 A | 0,005999455 A | 9,08e-5 (göreli) | 1,00e-3 | ST DS0218 Tablo 4 | geçti |
+
+## models-extended
+
+| Ölçüm | Referans | Ölçülen | Hata | Tolerans | Referans kaynağı | Sonuç |
+|---|---:|---:|---:|---:|---|---|
+| Köprü doğrultucu DC çıkış gerilimi | 10,52378 V | 10,52378 V | 2,54e-9 (göreli) | 1,00e-5 | Shockley denklemi, ikiye bölme | geçti |
+| Köprü doğrultucu pozitif tepe | 8,544287 V | 8,543832 V | 5,33e-5 (göreli) | 2,00e-3 | Shockley denklemi, ikiye bölme | geçti |
+| Köprü doğrultucu negatif yarı periyot tepesi | 8,544287 V | 8,543091 V | 1,40e-4 (göreli) | 2,00e-3 | Tam dalga doğrultma: \|v\| aynı tepe | geçti |
+| Süzgeçli köprü doğrultucu: çıkış tepe değeri | 8,823843 V | 8,755222 V | 7,78e-3 (göreli) | 2,00e-2 | V_p − 2·V_D(I_yük) − R_kaynak·I_yük | geçti |
+| Süzgeçli köprü doğrultucu: çıkışın dip değeri | 7,433121 V | 7,475195 V | 5,66e-3 (göreli) | 2,00e-2 | Üstel boşalma ile sinüsün kesişimi (sabit nokta yinelemesi) | geçti |
+| Direnç ağı bölücü gerilimi | 2,307692 V | 2,307692 V | 0 (göreli) | 1,00e-12 | Paralel/seri direnç | geçti |
+| DIP anahtar kapalı kontak | 4,99975 V | 4,99975 V | 0 (göreli) | 1,00e-12 | Bölücü: 50 mΩ kontak | geçti |
+| DIP anahtar açık kontak | 4,999995e-6 V | 4,999995e-6 V | 0 (göreli) | 1,00e-9 | Bölücü: 1 GΩ kontak | geçti |
+| Kodlayıcı A çıkışı (kapalı) | 2,499988e-5 V | 2,499988e-5 V | 0 (göreli) | 1,00e-9 | Bölücü | geçti |
+| Kodlayıcı B çıkışı (açık) | 4,99995 V | 4,99995 V | 0 (göreli) | 1,00e-12 | Bölücü | geçti |
+| Kodlayıcı butonu (basılı) | 2,499988e-5 V | 2,499988e-5 V | 0 (göreli) | 1,00e-9 | Bölücü | geçti |
+| Pasif buzzer ses frekansı | 2000 Hz | 2000 Hz | 1,14e-16 (göreli) | 1,00e-3 | Sürme işaretinin frekansı | geçti |
+| Pasif buzzer DC kaçak akımı | 5,000000e-7 A | 5,000000e-7 A | 0 (göreli) | 1,00e-9 | V / R_kaçak | geçti |
+| PTC akımı (25 °C) | 0,05 A | 0,05 A | 0 (göreli) | 1,00e-9 | R = R₂₅·exp(eğim·(T − T_geçiş)), üst sınırlı | geçti |
+| PTC akımı (80 °C) | 0,05 A | 0,05 A | 0 (göreli) | 1,00e-9 | R = R₂₅·exp(eğim·(T − T_geçiş)), üst sınırlı | geçti |
+| PTC akımı (100 °C) | 0,00203811 A | 0,00203811 A | 0 (göreli) | 1,00e-9 | R = R₂₅·exp(eğim·(T − T_geçiş)), üst sınırlı | geçti |
+| PTC akımı (200 °C) | 5,000000e-6 A | 5,000000e-6 A | 1,69e-16 (göreli) | 1,00e-9 | R = R₂₅·exp(eğim·(T − T_geçiş)), üst sınırlı | geçti |
+| Fotodiyot çıkış gerilimi (0 lx) | 1,050000e-6 V | 1,050000e-6 V | 0 (mutlak) | 1,00e-9 | I = S·E + I_s (ters kutuplama) | geçti |
+| Fotodiyot çıkış gerilimi (100 lx) | 0,07000105 V | 0,07000105 V | 0 (göreli) | 1,00e-6 | I = S·E + I_s (ters kutuplama) | geçti |
+| Fotodiyot çıkış gerilimi (1000 lx) | 0,700001 V | 0,700001 V | 0 (göreli) | 1,00e-6 | I = S·E + I_s (ters kutuplama) | geçti |
+| Fotodiyot açık devre gerilimi (1000 lx) | 0,3803699 V | 0,3803699 V | 0 (göreli) | 1,00e-7 | I_ph = I_s·(exp(V/nV_T) − 1) + V/R | geçti |
+| Optokuplör kolektör akımı (CTR = %100) | 0,01164991 A | 0,01164848 A | 1,23e-4 (göreli) | 5,00e-4 | I_C = CTR·I_F | geçti |
+| Optokuplör giriş akım dengesi | 0 A | 3,122502e-17 A | 3,12e-17 (mutlak) | 1,00e-12 | Yalıtım | geçti |
+| JFET I_DSS (V_GS = 0, V_DS = 10 V) | 0,0033 A | 0,0033 A | 3,03e-12 (göreli) | 1,00e-9 | Shichman–Hodges | geçti |
+| JFET kendinden kutuplama akımı | 9,323781e-4 A | 9,323781e-4 A | 1,76e-11 (göreli) | 1,00e-7 | Karesel yasa, ikiye bölme | geçti |
+| Tristör kesim akımı | 1,199999e-7 A | 1,199999e-7 A | 0 (göreli) | 1,00e-6 | V / (R_kesim + R_yük) | geçti |
+| Tristör iletim akımı | 0,109967 A | 0,109967 A | 4,03e-14 (göreli) | 1,00e-9 | (V − V_T0) / (R_yük + R_iletim) | geçti |
+| Tristör kilitlenme (darbeden sonra akım) | 0,109967 A | 0,109967 A | 1,26e-16 (göreli) | 1,00e-6 | (V − V_T0) / (R_yük + R_iletim) | geçti |
+| Tristör akımının en büyük kayıtlı değeri (tetikleme anı dahil) | 0,109967 A | 0,109967 A | 4,03e-14 (göreli) | 1,00e-6 | (V − V_T0) / (R_yük + R_iletim) | geçti |
+| Triyak pozitif yarı periyot tepe akımı | 0,229931 A | 0,2299302 A | 3,50e-6 (göreli) | 2,00e-3 | (V_tepe − V_T0) / (R_yük + R_iletim) | geçti |
+| Triyak negatif yarı periyot tepe akımı | -0,229931 A | -0,2299242 A | 2,96e-5 (göreli) | 2,00e-3 | İki yönlü iletim | geçti |
+| Servo açısı (1 ms darbe) | -42,61832 ° | -42,61832 ° | 3,34e-13 (mutlak) | 2,00e-2 | Doğrusal eşleme: 0,5 ms → −90°, 2,4 ms → +90° | geçti |
+| Servo ölçülen darbe genişliği (1 ms) | 0,00100014 s | 0,00100014 s | 1,73e-14 (göreli) | 1,00e-4 | Eşik geçişleri arası süre | geçti |
+| Servo açısı (1.45 ms darbe) | 0,01326316 ° | 0,01326316 ° | 0 (mutlak) | 2,00e-2 | Doğrusal eşleme: 0,5 ms → −90°, 2,4 ms → +90° | geçti |
+| Servo ölçülen darbe genişliği (1.45 ms) | 0,00145014 s | 0,00145014 s | 7,78e-15 (göreli) | 1,00e-4 | Eşik geçişleri arası süre | geçti |
+| Servo açısı (2 ms darbe) | 52,11853 ° | 52,11853 ° | 2,27e-13 (mutlak) | 2,00e-2 | Doğrusal eşleme: 0,5 ms → −90°, 2,4 ms → +90° | geçti |
+| Servo ölçülen darbe genişliği (2 ms) | 0,00200014 s | 0,00200014 s | 8,24e-15 (göreli) | 1,00e-4 | Eşik geçişleri arası süre | geçti |
+| Servo dönüş süresi | 0,08338964 s | 0,08335723 s | 3,89e-4 (göreli) | 5,00e-3 | Δaçı / (600 °/s · V/4,8 V) | geçti |
+| Servo hareket akımı | 0,2145833 A | 0,2145833 A | 1,29e-16 (göreli) | 1,00e-6 | (I_boşta + I_hareket)·V/V_anma | geçti |
+| Servo boşta akımı | 0,00625 A | 0,00625 A | 0 (göreli) | 1,00e-6 | I_boşta·V/V_anma | geçti |
+| Adım motoru mil açısı (8 tam adım) | 1,40625 ° | 1,402118 ° | 4,13e-3 (mutlak) | 1,00e-2 | Yarım adım = 360° / 4096 | geçti |
+| Adım motoru yarım adım sayısı | 16 | 15,953 | 4,70e-2 (mutlak) | 1,00e-1 | Tam adım = 2 yarım adım | geçti |
+| Adım motoru faz akımı | -0,1 A | -0,1 A | 2,78e-16 (göreli) | 1,00e-3 | V / R_bobin (L/R = 0,6 ms) | geçti |
+| Adım motoru ters yön mil açısı | -1,40625 ° | -1,402118 ° | 4,13e-3 (mutlak) | 1,00e-2 | Ters dizi | geçti |
+| LCD arka ışık akımı | 0,01905614 A | 0,01905614 A | 8,96e-14 (göreli) | 1,00e-7 | Shockley + Lambert W (100 Ω + 2 Ω seri) | geçti |
+| Ultrasonik yankı genişliği (0.1 m) | 5,830904e-4 s | 5,830903e-4 s | 6,86e-8 (göreli) | 5,00e-3 | t = 2·d / c | geçti |
+| Ultrasonik ölçülen mesafe (0.1 m) | 0,1 m | 0,1 m | 1,39e-16 (göreli) | 1,00e-9 | d = c·t / 2 | geçti |
+| Ultrasonik yankı genişliği (0.5 m) | 0,002915452 s | 0,002915452 s | 1,37e-8 (göreli) | 5,00e-3 | t = 2·d / c | geçti |
+| Ultrasonik ölçülen mesafe (0.5 m) | 0,5 m | 0,5 m | 2,22e-16 (göreli) | 1,00e-9 | d = c·t / 2 | geçti |
+| Ultrasonik yankı genişliği (2 m) | 0,01166181 s | 0,01166181 s | 3,43e-9 (göreli) | 5,00e-3 | t = 2·d / c | geçti |
+| Ultrasonik ölçülen mesafe (2 m) | 2 m | 2 m | 2,22e-16 (göreli) | 1,00e-9 | d = c·t / 2 | geçti |
+| Ultrasonik zaman aşımı | 0,038 s | 0,038 s | 0 (göreli) | 1,00e-9 | Zaman aşımı parametresi | geçti |
+| Hall çıkışı (alan yok) | 5 V | 5 V | 0 (göreli) | 1,00e-9 | Açık kollektör + çekme direnci | geçti |
+| Hall çıkışı (B > B_OP) | 0,004995005 V | 0,004995005 V | 0 (göreli) | 1,00e-9 | Bölücü: 10 Ω iletim direnci | geçti |
+| PIR çıkışı (hareket var, 10 kΩ yük) | 3 V | 3 V | 0 (göreli) | 1,00e-9 | Thévenin: 3,3 V / 1 kΩ | geçti |
+| IR alıcı boşta çıkış | 4,854369 V | 4,854369 V | 1,83e-16 (göreli) | 1,00e-9 | İç çekme 30 kΩ, yük 1 MΩ | geçti |
+| IR alıcı etkin çıkış | 0,009979442 V | 0,009979442 V | 1,74e-16 (göreli) | 1,00e-9 | İç çekme 30 kΩ, çıkış 60 Ω | geçti |
+| Toprak nemi çıkışı (%0) | 2,79972 V | 2,79972 V | 1,59e-16 (göreli) | 1,00e-9 | Doğrusal ara değer, 1 kΩ çıkış direnci | geçti |
+| Toprak nemi çıkışı (%50) | 1,9998 V | 1,9998 V | 0 (göreli) | 1,00e-9 | Doğrusal ara değer, 1 kΩ çıkış direnci | geçti |
+| Toprak nemi çıkışı (%100) | 1,19988 V | 1,19988 V | 0 (göreli) | 1,00e-9 | Doğrusal ara değer, 1 kΩ çıkış direnci | geçti |
+
+## models-families
+
+| Ölçüm | Referans | Ölçülen | Hata | Tolerans | Referans kaynağı | Sonuç |
+|---|---:|---:|---:|---:|---|---|
+| Düzenleyici çıkış gerilimi (12 V giriş, 100 Ω yük) | 4,999 V | 4,999 V | 0 (göreli) | 1,00e-9 | Gerilim bölücü: 5 V, 0,02 Ω çıkış direnci | geçti |
+| Düzenleyici giriş akımı | 0,05499 A | 0,05499 A | 7,06e-12 (göreli) | 1,00e-8 | Kirchhoff: I_giriş = I_yük + I_q | geçti |
+| Düzenleyici düşüm bölgesi çıkışı (6 V giriş) | 3,9992 V | 3,9992 V | 2,22e-16 (göreli) | 1,00e-9 | V_giriş − düşüm, bölücü | geçti |
+| Düzenleyici yük düzenlemesi (1 kΩ → 10 Ω) | 0,009880042 V | 0,009880042 V | 1,12e-13 (göreli) | 1,00e-6 | İki bölücü çözümünün farkı | geçti |
+| Ayarlı düzenleyici çıkışı (R1 = 240 Ω, R2 = 720 Ω) | 5,036 V | 5,036 V | 8,14e-9 (göreli) | 2,00e-6 | LM317 çıkış bağıntısı | geçti |
+| Ayarlı düzenleyici referansı (V_çıkış − V_ayar) | 1,25 V | 1,25 V | 8,20e-9 (göreli) | 2,00e-6 | Referans gerilimi | geçti |
+| Ayarlı düzenleyici düşüm bölgesi (5 V giriş) | 3 V | 3 V | 2,03e-9 (göreli) | 1,00e-4 | V_giriş − düşüm | geçti |
+| Sağlam sigorta: yük gerilimi (0,5 A) | 4,950495 V | 4,950495 V | 0 (göreli) | 1,00e-12 | Bölücü: 0,1 Ω sigorta, 10 Ω yük | geçti |
+| Atmış sigorta: yük gerilimi | 3,000000e-7 V | 3,000000e-7 V | 0 (göreli) | 1,00e-9 | Bölücü: 1 GΩ açık sigorta | geçti |
+| Sigorta erime süresi (5 A, I²t = 0,5 A²s) | 0,02083333 s | 0,0210048 s | 8,23e-3 (göreli) | 3,00e-2 | t = I²t / (i² − I_n²) | geçti |
+| Açmış PPTC: yük gerilimi | 0,02997003 V | 0,02997003 V | 1,16e-16 (göreli) | 1,00e-9 | Bölücü: 10 kΩ açmış eleman | geçti |
+| Darlington taban–yayıcı gerilimi (iki eklem) | 1,334561 V | 1,331545 V | 2,26e-3 (göreli) | 3,00e-2 | Shockley: V_BE1 + V_BE2 | geçti |
+| IGBT doyma gerilimi (10 A, V_GE = 15 V) | 2 V | 2 V | 8,96e-14 (göreli) | 1,00e-3 | Model tanımı: anma noktasında V_CE(sat) | geçti |
+| Çift yönlü kırpıcı simetrisi | -12,80552 V | -12,80552 V | 9,71e-16 (göreli) | 1,00e-6 | Simetrik yapı | geçti |
+| Kristal seri rezonans frekansı | 1,000000e+6 Hz | 1,000000e+6 Hz | 0 (göreli) | 2,00e-7 | f_s = 1/(2π√(L₁C₁)) | geçti |
+| Kristal seri rezonansta bölücü çıkışı | 0,02912621 V | 0,0291262 V | 4,19e-7 (göreli) | 1,00e-4 | R₁/(R_s + R₁) | geçti |
+| Kristal paralel rezonans frekansı | 1,001998e+6 Hz | 1,001998e+6 Hz | 0 (göreli) | 2,00e-7 | f_p = f_s·√(1 + C₁/C₀) | geçti |
+| Kristal paralel rezonans empedansı | 3,363917e+7 Ω | 3,363919e+7 Ω | 4,46e-7 (göreli) | 2,00e-2 | R_p ≈ 1/(ω²·C₀²·R₁) | geçti |
+| Hoparlör DC gerilimi (8 Ω, 2 Ω seri) | 3,2 V | 3,2 V | 0 (göreli) | 1,00e-12 | Bölücü | geçti |
+| Hoparlör akımının kurulması (t = τ) | 3,494304 V | 3,4943 V | 9,43e-7 (göreli) | 2,00e-3 | R–L üstel yanıtı | geçti |
+| Tek karşılaştırıcı yüksek çıkış (çekme direnci) | 5 V | 5 V | 1,21e-8 (göreli) | 1,00e-3 | Açık toplayıcı: V_CC | geçti |
+| Tek karşılaştırıcı alçak çıkış | 0,02982107 V | 0,02983061 V | 3,20e-4 (göreli) | 2,00e-2 | Bölücü: 60 Ω doyma, 10 kΩ çekme | geçti |
+| 556 birinci hücre frekansı (100 nF) | 679,5784 Hz | 679,6023 Hz | 3,51e-5 (göreli) | 2,00e-3 | Kesin çözüm: t_H = (RA + RB)·C·ln 2, t_L boşaltma direnci (10 Ω) dahil | geçti |
+| 556 ikinci hücre frekansı (47 nF) | 1445,911 Hz | 1446,497 Hz | 4,05e-4 (göreli) | 2,00e-3 | Kesin çözüm: t_H = (RA + RB)·C·ln 2, t_L boşaltma direnci (10 Ω) dahil | geçti |
+| 556 birinci hücre frekansı (ders kitabı formülü) | 685,7143 Hz | 679,6023 Hz | 8,91e-3 (göreli) | 2,00e-2 | f ≈ 1,44/((RA + 2·RB)·C) | geçti |
+| 556 hücre frekanslarının oranı | 2,12766 | 2,128447 | 3,70e-4 (göreli) | 2,00e-3 | f₂/f₁ = C₁/C₂ | geçti |
+| Analog anahtar iletimde: yük gerilimi | 2,666667 V | 2,666667 V | 0 (göreli) | 1,00e-9 | Bölücü: R_on = 125 Ω, 1 kΩ yük | geçti |
+| Analog anahtar kesimde: yük gerilimi | 3,000000e-7 V | 3,000000e-7 V | 0 (göreli) | 1,00e-6 | Bölücü: kaçak direnci 10 GΩ | geçti |
+| Analog anahtar: ikinci kanal bağımsız | 2,666667 V | 2,666667 V | 0 (göreli) | 1,00e-9 | Bölücü | geçti |
+| 8 kanallı çoklayıcı: adres 0 | 0,499376 V | 0,499376 V | 0 (göreli) | 1,00e-9 | Millman: seçilen kanal R_on, diğerleri kaçak | geçti |
+| 8 kanallı çoklayıcı: adres 1 | 0,9987517 V | 0,9987517 V | 0 (göreli) | 1,00e-9 | Millman: seçilen kanal R_on, diğerleri kaçak | geçti |
+| 8 kanallı çoklayıcı: adres 2 | 1,498127 V | 1,498127 V | 1,48e-16 (göreli) | 1,00e-9 | Millman: seçilen kanal R_on, diğerleri kaçak | geçti |
+| 8 kanallı çoklayıcı: adres 3 | 1,997503 V | 1,997503 V | 0 (göreli) | 1,00e-9 | Millman: seçilen kanal R_on, diğerleri kaçak | geçti |
+| 8 kanallı çoklayıcı: adres 4 | 2,496879 V | 2,496879 V | 0 (göreli) | 1,00e-9 | Millman: seçilen kanal R_on, diğerleri kaçak | geçti |
+| 8 kanallı çoklayıcı: adres 5 | 2,996255 V | 2,996255 V | 0 (göreli) | 1,00e-9 | Millman: seçilen kanal R_on, diğerleri kaçak | geçti |
+| 8 kanallı çoklayıcı: adres 6 | 3,49563 V | 3,49563 V | 2,54e-16 (göreli) | 1,00e-9 | Millman: seçilen kanal R_on, diğerleri kaçak | geçti |
+| 8 kanallı çoklayıcı: adres 7 | 3,995006 V | 3,995006 V | 0 (göreli) | 1,00e-9 | Millman: seçilen kanal R_on, diğerleri kaçak | geçti |
+| Çift çoklayıcı: adres 2, birinci bölüm | 0,9876543 V | 0,9876543 V | 1,12e-16 (göreli) | 1,00e-9 | Bölücü | geçti |
+| Çift çoklayıcı: adres 2, ikinci bölüm | 1,975309 V | 1,975309 V | 1,12e-16 (göreli) | 1,00e-9 | Bölücü | geçti |
+| Üçlü çoklayıcı: seçme alçak (kanal 0) | 0,9876544 V | 0,9876544 V | 0 (göreli) | 1,00e-9 | Millman | geçti |
+| Üçlü çoklayıcı: seçme yüksek (kanal 1) | 3,950617 V | 3,950617 V | 0 (göreli) | 1,00e-9 | Millman | geçti |
+| Enstrümantasyon yükselteci çıkışı (R_G = 499 Ω, 10 mV fark) | 0,99998 V | 0,9999697 V | 1,03e-5 (göreli) | 1,00e-3 | G = 1 + 2·R_f/R_G = 100 | geçti |
+| Enstrümantasyon yükselteci, R_G açık (G = 1) | 0,4 V | 0,3999999 V | 3,01e-7 (göreli) | 1,00e-4 | G = 1 | geçti |
+| Enstrümantasyon yükselteci, REF = 1 V | 1,217996 V | 1,217996 V | 3,99e-7 (göreli) | 1,00e-3 | V_çıkış = V_REF + G·ΔV | geçti |
+| Enstrümantasyon yükselteci ortak kip (3 V, fark 0) | 0 V | 2,249999e-9 V | 2,25e-9 (mutlak) | 1,00e-4 | Ortak kip bastırma (ideal direnç eşleşmesi) | geçti |
+| DIP anahtar: doğru durumdaki kontak sayısı | 10 kontak | 10 kontak | 0 (mutlak) | 0 | Bölücü: 10 mΩ kapalı, 1 GΩ açık | geçti |
+| DPDT konum a: birinci kutup a ucu | 4,99995 V | 4,99995 V | 1,78e-16 (göreli) | 1,00e-12 | Bölücü | geçti |
+| DPDT konum a: ikinci kutup a ucu | 4,99995 V | 4,99995 V | 1,78e-16 (göreli) | 1,00e-12 | Bölücü | geçti |
+| DPDT konum b: birinci kutup b ucu | 4,99995 V | 4,99995 V | 1,78e-16 (göreli) | 1,00e-12 | Bölücü | geçti |
+| DPDT konum b: ikinci kutup b ucu | 4,99995 V | 4,99995 V | 1,78e-16 (göreli) | 1,00e-12 | Bölücü | geçti |
+| DPST kapalı: birinci kutup | 4,99995 V | 4,99995 V | 0 (göreli) | 1,00e-12 | Bölücü | geçti |
+| DPST kapalı: ikinci kutup | 4,99995 V | 4,99995 V | 0 (göreli) | 1,00e-12 | Bölücü | geçti |
+| Çift diyot: anma akımında ileri gerilim | 0,32 V | 0,32 V | 0 (göreli) | 1,00e-9 | Model tanımı: (V_F, I_F) noktası | geçti |
+| Çift diyot: ters yönde doyma akımı | -7,054408e-8 A | -7,054408e-8 A | 0 (göreli) | 1,00e-6 | Shockley: I = −I_S (V ≪ −V_T) | geçti |
+| Direnç ağı: 9. direnç bölücüsü | 3,284672 V | 3,284672 V | 0 (göreli) | 1,00e-12 | Gerilim bölücü | geçti |
+| Direnç ağı: 11. direnç bölücüsü | 3,503185 V | 3,503185 V | 0 (göreli) | 1,00e-12 | Gerilim bölücü | geçti |
+| Direnç ağı: 13. direnç bölücüsü | 3,672316 V | 3,672316 V | 1,21e-16 (göreli) | 1,00e-12 | Gerilim bölücü | geçti |
+| Direnç dizisi: 3. direnç bölücüsü | 3 V | 3 V | 0 (göreli) | 1,00e-12 | Gerilim bölücü | geçti |
+| Direnç ağı: ortak uç akımı | 9,659207e-4 A | 9,659207e-4 A | 1,12e-16 (göreli) | 1,00e-12 | Kirchhoff akım yasası | geçti |
+
+## models-negative-regulators
+
+| Ölçüm | Referans | Ölçülen | Hata | Tolerans | Referans kaynağı | Sonuç |
+|---|---:|---:|---:|---:|---|---|
+| L79xx çıkışı (−12 V giriş, 100 Ω yük) | -4,996652 V | -4,996652 V | 1,78e-16 (göreli) | 1,00e-9 | Bölücü: −5 V, 0,067 Ω çıkış direnci | geçti |
+| L79xx giriş bacağından çıkan akım | 0,05296652 A | 0,05296652 A | 4,13e-12 (göreli) | 1,00e-8 | Kirchhoff: I_giriş = I_yük + I_q | geçti |
+| L79xx düşüm bölgesi (−6 V giriş) | -4,59692 V | -4,59692 V | 1,93e-16 (göreli) | 1,00e-9 | −(\|V_giriş\| − düşüm), bölücü | geçti |
+| Ayna simetrisi: çıkış (pozitif ↔ negatif) | -11,97452 V | -11,97452 V | 0 (göreli) | 1,00e-12 | Doğrusal devrenin işaret simetrisi | geçti |
+| Ayna simetrisi: giriş akımı | -0,2577771 A | -0,2577771 A | 0 (göreli) | 1,00e-10 | Doğrusal devrenin işaret simetrisi | geçti |
+| L79xx yük düzenlemesi (1 kΩ → 5 Ω) | -0,06577909 V | -0,06577909 V | 1,35e-14 (göreli) | 1,00e-6 | İki bölücü çözümünün farkı | geçti |
+| LM337 çıkışı (R1 = 120 Ω, R2 = 360 Ω) | -5,0234 V | -5,0234 V | 1,23e-8 (göreli) | 2,00e-6 | TI LM337 çıkış bağıntısı | geçti |
+| LM337 referansı (V_çıkış − V_ayar) | -1,25 V | -1,25 V | 1,24e-8 (göreli) | 2,00e-6 | V_REF = −1,25 V (tipik) | geçti |
+| LM337 düşüm bölgesi (−6 V giriş) | -3,5 V | -3,5 V | 3,07e-9 (göreli) | 1,00e-4 | −(\|V_giriş\| − düşüm) | geçti |
+
+## timers
+
+| Ölçüm | Referans | Ölçülen | Hata | Tolerans | Referans kaynağı | Sonuç |
+|---|---:|---:|---:|---:|---|---|
+| 74hc123 darbe süresi | 4,500000e-5 s | 4,609800e-5 s | 2,44e-2 (göreli) | 3,00e-2 | t = 0.45·R·C | geçti |
+| 74ls123 darbe süresi | 3,700000e-5 s | 3,809800e-5 s | 2,97e-2 (göreli) | 3,00e-2 | t = 0.37·R·C | geçti |
+| CD14538 darbe süresi | 1,000000e-4 s | 1,019536e-4 s | 1,95e-2 (göreli) | 3,00e-2 | TI SCHS093: T = R·C | geçti |
+| CD4046 VCO, VCO_IN = 0 V | 9689,922 Hz | 9760,892 Hz | 7,32e-3 (göreli) | 3,00e-2 | f = 1/(R2·C) + VCO_IN/(V_DD·R1·C) | geçti |
+| CD4046 VCO, VCO_IN = 2.5 V | 58139,53 Hz | 58287,93 Hz | 2,55e-3 (göreli) | 3,00e-2 | f = 1/(R2·C) + VCO_IN/(V_DD·R1·C) | geçti |
+| CD4046 VCO, VCO_IN = 5 V | 106589,1 Hz | 106720,1 Hz | 1,23e-3 (göreli) | 3,00e-2 | f = 1/(R2·C) + VCO_IN/(V_DD·R1·C) | geçti |
+| CD4047 OSC periyodu | 2,200000e-5 s | 2,230799e-5 s | 1,40e-2 (göreli) | 4,00e-2 | TI SCHS044: 2,2·R·C | geçti |
+| CD4047 Q periyodu | 4,400000e-5 s | 4,461598e-5 s | 1,40e-2 (göreli) | 4,00e-2 | TI SCHS044: 4,4·R·C | geçti |
+| CD4047 tek atım | 2,480000e-5 s | 2,525931e-5 s | 1,85e-2 (göreli) | 4,00e-2 | TI SCHS044: 2,48·R·C | geçti |
+| CD4541 gecikmesi (2^7 çevrim) | 5,888000e-4 s | 5,981282e-4 s | 1,58e-2 (göreli) | 5,00e-2 | TI SCHS085: 2,3·R·C | geçti |

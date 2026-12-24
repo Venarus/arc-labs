@@ -164,7 +164,7 @@ Kaynak: `education/library/index.json`, `education/README.md`, `education/SOURCE
 
 ## 3. Simülasyon
 
-- **Seri port bayt düzeyindedir** (geliştirme, 0.12.0 sonrası): Seri Port sekmesi kartın gönderdiği baytları gösterir;
+- **Seri port bayt düzeyindedir:** Seri Port sekmesi kartın gönderdiği baytları gösterir;
   D1 (TX) bacağında bit düzeyinde dalga biçimi yoktur, monitör hızı ile yazılımın hızı uyuşmasa da baytlar doğru
   aktarılır — uyumsuzluk yalnızca bir uyarıyla bildirilir (gerçek kartta karakterler bozulurdu). Kart en son 4096 baytı
   tutar: iki durum raporu arasında bundan fazla bayt gönderilirse aradakiler “kaçırılan” olarak sayılır, uydurulmaz.
@@ -172,11 +172,11 @@ Kaynak: `education/library/index.json`, `education/README.md`, `education/SOURCE
   raporun benzetim zamanıdır (rapor aralığı çözünürlüğünde). Karta yalnızca canlı (etkileşimli) simülasyonda veri
   gönderilebilir. avr8js’in gönderme tamponu tek katlıdır: sürekli yazan bir program gerçek aygıttan bayt başına
   birkaç çevrim yavaş gönderir.
-- **Proje karşılaştırması kaydedilmiş belgeleri karşılaştırır** (geliştirme): şematik ve kart için yalnızca öğe sayıları
+- **Proje karşılaştırması kaydedilmiş belgeleri karşılaştırır:** şematik ve kart için yalnızca öğe sayıları
   ve “başka değişiklik var” bilgisi verilir (tek tek iz ve sembol konumları listelenmez). Farklı iki proje referans adı
   ve parça türüyle eşleştirilir; adı değiştirilmiş bir parça bu durumda “çıkarıldı + eklendi” görünür. Breadboard’a
   takılan bacakların temas noktaları da ağ üyesi olduğundan ağ farklarında listelenir.
-- **Simülasyon geçmişi özet tutar, dalga biçimi tutmaz** (geliştirme): her çalışma için her ağ geriliminin ve bacak
+- **Simülasyon geçmişi özet tutar, dalga biçimi tutmaz:** her çalışma için her ağ geriliminin ve bacak
   akımının ilk, son, en küçük, en büyük ve ortalama değeri ile nokta sayısı saklanır; geçmişteki bir çalışmanın grafiği
   yeniden çizilemez. Karşılaştırma **son değerleri** yan yana koyar (zaman analizinde son andaki, taramada son
   noktadaki değer); tepe değerlerini ve süreleri karşılaştırmaz. Proje başına son 50 çalışma, çalışma başına ada göre
@@ -427,7 +427,7 @@ Kaynak: `COMPONENT_SUPPORT_MATRIX.json` (`interaction` alanı), `tests/integrati
 - Elle yol çizme, via, bakır alan, kart dış hattı düzenleme ve 4 katmanlı kartlar modülün kendi
   testleriyle doğrulanmıştır; bütünleşik uygulamada arayüz üzerinden uçtan uca testleri yoktur.
 
-## 5a. Çizim dışa aktarımı, SVG / PDF (geliştirme, 0.12.0 sonrası)
+## 5a. Çizim dışa aktarımı, SVG / PDF
 
 - **Çizim, düzenleyicinin gösterdiğini kâğıda koyar; bir teknik resim standardına uygunluk iddiası yoktur.** Çerçeve
   ve antet sabittir (proje adı, çizim adı, ayrıntı satırı, ölçek, kâğıt, tarih, sayfa); çizen / onaylayan / revizyon
@@ -510,7 +510,7 @@ Kaynak: `COMPONENT_SUPPORT_MATRIX.json` (`interaction` alanı), `tests/integrati
   gibi kalır.
 - 3D PCB görünümü kendi ışıklandırmasını kullanır; 3D tasarım alanındaki yeni görünüm oraya uygulanmadı.
 
-## 6a. Komut paleti, sağ tık menüleri ve yerleşimler (geliştirme, 0.12.0 sonrası)
+## 6a. Komut paleti, sağ tık menüleri ve yerleşimler
 
 - **Palet uygulama kabuğunun komutlarını içerir.** Şematik ve PCB düzenleyicilerinin kendi araçları (hat çizme, yol
   çizme, sembol yerleştirme, otomatik yönlendirme, bölge doldurma) ile simülasyon tezgâhının sekmeleri ve alet

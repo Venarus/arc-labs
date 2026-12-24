@@ -1,10 +1,10 @@
 {
   "suite": "expansion-simulation-analog",
   "title": "Genişleme paketi – analog tümdevrelerin ve elektromekanik parçaların aile devreleri",
-  "recordedAt": "2026-12-20T14:46:20.904Z",
+  "recordedAt": "2026-12-24T08:11:15.552Z",
   "node": "v26.13.0",
-  "parts": 262,
-  "comparisons": 689,
+  "parts": 265,
+  "comparisons": 707,
   "records": [
     {
       "circuit": "İşlemsel yükselteç (tek): tek beslemede evirmeyen yükselteç — 35 parça, 35 karşılaştırma",
@@ -287,7 +287,7 @@
       "comparisons": 12
     },
     {
-      "circuit": "Doğrusal düzenleyici: düzenleme ve düşüm bölgesi, 1 kΩ yük — 35 parça, 35 karşılaştırma",
+      "circuit": "Doğrusal düzenleyici: düzenleme ve düşüm bölgesi, 1 kΩ yük — 36 parça, 36 karşılaştırma",
       "quantity": "Çıkış gerilimi (düzenleme) (en büyük hata: ntc.ana.ref02.dip-8)",
       "unit": "V",
       "reference": "min(V_ayar, V_giriş − V_düşüm)·R_yük/(R_yük + R_çıkış)",
@@ -297,22 +297,22 @@
       "relativeError": 1.7764456572422204e-16,
       "tolerance": 0.0001,
       "absolute": false,
-      "parts": 35,
-      "comparisons": 35
+      "parts": 36,
+      "comparisons": 36
     },
     {
-      "circuit": "Doğrusal düzenleyici: düzenleme ve düşüm bölgesi, 1 kΩ yük — 35 parça, 35 karşılaştırma",
-      "quantity": "Çıkış gerilimi (düşüm bölgesi) (en büyük hata: ntc.pwr.lf33.to-220)",
+      "circuit": "Doğrusal düzenleyici: düzenleme ve düşüm bölgesi, 1 kΩ yük — 36 parça, 36 karşılaştırma",
+      "quantity": "Çıkış gerilimi (düşüm bölgesi) (en büyük hata: ntc.pwr.l78lxx.soic-8)",
       "unit": "V",
       "reference": "min(V_ayar, V_giriş − V_düşüm)·R_yük/(R_yük + R_çıkış)",
-      "expected": 3.049939001219976,
-      "actual": 3.049939001219975,
-      "absoluteError": 8.881784197001252e-16,
-      "relativeError": 2.912118633667276e-16,
+      "expected": 4.149170165966805,
+      "actual": 4.149170165966807,
+      "absoluteError": 1.7763568394002505e-15,
+      "relativeError": 4.2812340018509184e-16,
       "tolerance": 0.0001,
       "absolute": false,
-      "parts": 35,
-      "comparisons": 35
+      "parts": 36,
+      "comparisons": 36
     },
     {
       "circuit": "Ayarlı düzenleyici: 240 Ω / 720 Ω bölücü — 10 parça, 10 karşılaştırma",
@@ -371,7 +371,7 @@
       "comparisons": 1
     },
     {
-      "circuit": "L293D: dört yarım köprü, 10 Ω yükler, 5 V (VCC1 = VCC2) — 1 parça, 1 karşılaştırma",
+      "circuit": "L293D: dört yarım köprü, 10 Ω yükler, 5 V (VCC1 = VCC2) — 2 parça, 2 karşılaştırma",
       "quantity": "out1 yüksek (kaynak) (en büyük hata: ntc.pwr.l293d.dip-16)",
       "unit": "V",
       "reference": "(V_S − V0_H)·R/(R + R_H)",
@@ -381,11 +381,11 @@
       "relativeError": 0.000037695332831480595,
       "tolerance": 0.001,
       "absolute": false,
-      "parts": 1,
-      "comparisons": 1
+      "parts": 2,
+      "comparisons": 2
     },
     {
-      "circuit": "L293D: dört yarım köprü, 10 Ω yükler, 5 V (VCC1 = VCC2) — 1 parça, 1 karşılaştırma",
+      "circuit": "L293D: dört yarım köprü, 10 Ω yükler, 5 V (VCC1 = VCC2) — 2 parça, 2 karşılaştırma",
       "quantity": "out2 alçak (batan) (en büyük hata: ntc.pwr.l293d.dip-16)",
       "unit": "V",
       "reference": "V_S − (V_S − V0_L)·R/(R + R_L)",
@@ -395,11 +395,11 @@
       "relativeError": 0.00009361177460915287,
       "tolerance": 0.001,
       "absolute": false,
-      "parts": 1,
-      "comparisons": 1
+      "parts": 2,
+      "comparisons": 2
     },
     {
-      "circuit": "L293D: dört yarım köprü, 10 Ω yükler, 5 V (VCC1 = VCC2) — 1 parça, 1 karşılaştırma",
+      "circuit": "L293D: dört yarım köprü, 10 Ω yükler, 5 V (VCC1 = VCC2) — 2 parça, 2 karşılaştırma",
       "quantity": "out3 yüksek (kaynak) (en büyük hata: ntc.pwr.l293d.dip-16)",
       "unit": "V",
       "reference": "(V_S − V0_H)·R/(R + R_H)",
@@ -409,11 +409,11 @@
       "relativeError": 0.000037695332831480595,
       "tolerance": 0.001,
       "absolute": false,
-      "parts": 1,
-      "comparisons": 1
+      "parts": 2,
+      "comparisons": 2
     },
     {
-      "circuit": "L293D: dört yarım köprü, 10 Ω yükler, 5 V (VCC1 = VCC2) — 1 parça, 1 karşılaştırma",
+      "circuit": "L293D: dört yarım köprü, 10 Ω yükler, 5 V (VCC1 = VCC2) — 2 parça, 2 karşılaştırma",
       "quantity": "out4 alçak (batan) (en büyük hata: ntc.pwr.l293d.dip-16)",
       "unit": "V",
       "reference": "V_S − (V_S − V0_L)·R/(R + R_L)",
@@ -423,11 +423,11 @@
       "relativeError": 0.00009361177460915287,
       "tolerance": 0.001,
       "absolute": false,
-      "parts": 1,
-      "comparisons": 1
+      "parts": 2,
+      "comparisons": 2
     },
     {
-      "circuit": "L293D: dört yarım köprü, 10 Ω yükler, 5 V (VCC1 = VCC2) — 1 parça, 1 karşılaştırma",
+      "circuit": "L293D: dört yarım köprü, 10 Ω yükler, 5 V (VCC1 = VCC2) — 2 parça, 2 karşılaştırma",
       "quantity": "out1 alçak (batan) (en büyük hata: ntc.pwr.l293d.dip-16)",
       "unit": "V",
       "reference": "V_S − (V_S − V0_L)·R/(R + R_L)",
@@ -437,11 +437,11 @@
       "relativeError": 0.00009361177460877942,
       "tolerance": 0.001,
       "absolute": false,
-      "parts": 1,
-      "comparisons": 1
+      "parts": 2,
+      "comparisons": 2
     },
     {
-      "circuit": "L293D: dört yarım köprü, 10 Ω yükler, 5 V (VCC1 = VCC2) — 1 parça, 1 karşılaştırma",
+      "circuit": "L293D: dört yarım köprü, 10 Ω yükler, 5 V (VCC1 = VCC2) — 2 parça, 2 karşılaştırma",
       "quantity": "out2 yüksek (kaynak) (en büyük hata: ntc.pwr.l293d.dip-16)",
       "unit": "V",
       "reference": "(V_S − V0_H)·R/(R + R_H)",
@@ -451,11 +451,11 @@
       "relativeError": 0.00003769533283135765,
       "tolerance": 0.001,
       "absolute": false,
-      "parts": 1,
-      "comparisons": 1
+      "parts": 2,
+      "comparisons": 2
     },
     {
-      "circuit": "L293D: dört yarım köprü, 10 Ω yükler, 5 V (VCC1 = VCC2) — 1 parça, 1 karşılaştırma",
+      "circuit": "L293D: dört yarım köprü, 10 Ω yükler, 5 V (VCC1 = VCC2) — 2 parça, 2 karşılaştırma",
       "quantity": "out3 alçak (batan) (en büyük hata: ntc.pwr.l293d.dip-16)",
       "unit": "V",
       "reference": "V_S − (V_S − V0_L)·R/(R + R_L)",
@@ -465,11 +465,11 @@
       "relativeError": 0.00009361177460877942,
       "tolerance": 0.001,
       "absolute": false,
-      "parts": 1,
-      "comparisons": 1
+      "parts": 2,
+      "comparisons": 2
     },
     {
-      "circuit": "L293D: dört yarım köprü, 10 Ω yükler, 5 V (VCC1 = VCC2) — 1 parça, 1 karşılaştırma",
+      "circuit": "L293D: dört yarım köprü, 10 Ω yükler, 5 V (VCC1 = VCC2) — 2 parça, 2 karşılaştırma",
       "quantity": "out4 yüksek (kaynak) (en büyük hata: ntc.pwr.l293d.dip-16)",
       "unit": "V",
       "reference": "(V_S − V0_H)·R/(R + R_H)",
@@ -479,11 +479,11 @@
       "relativeError": 0.00003769533283135765,
       "tolerance": 0.001,
       "absolute": false,
-      "parts": 1,
-      "comparisons": 1
+      "parts": 2,
+      "comparisons": 2
     },
     {
-      "circuit": "L293D: dört yarım köprü, 10 Ω yükler, 5 V (VCC1 = VCC2) — 1 parça, 1 karşılaştırma",
+      "circuit": "L293D: dört yarım köprü, 10 Ω yükler, 5 V (VCC1 = VCC2) — 2 parça, 2 karşılaştırma",
       "quantity": "out1 kapalı (EN = L) (en büyük hata: ntc.pwr.l293d.dip-16)",
       "unit": "V",
       "reference": "Yük akımı yok: çıkış yükün öbür ucunda",
@@ -493,11 +493,11 @@
       "relativeError": 4.9999999999136206e-11,
       "tolerance": 0.0001,
       "absolute": true,
-      "parts": 1,
-      "comparisons": 1
+      "parts": 2,
+      "comparisons": 2
     },
     {
-      "circuit": "L293D: dört yarım köprü, 10 Ω yükler, 5 V (VCC1 = VCC2) — 1 parça, 1 karşılaştırma",
+      "circuit": "L293D: dört yarım köprü, 10 Ω yükler, 5 V (VCC1 = VCC2) — 2 parça, 2 karşılaştırma",
       "quantity": "out2 kapalı (EN = L) (en büyük hata: ntc.pwr.l293d.dip-16)",
       "unit": "V",
       "reference": "Yük akımı yok: çıkış yükün öbür ucunda",
@@ -507,11 +507,11 @@
       "relativeError": 2.000000165480742e-11,
       "tolerance": 0.0001,
       "absolute": true,
-      "parts": 1,
-      "comparisons": 1
+      "parts": 2,
+      "comparisons": 2
     },
     {
-      "circuit": "L293D: dört yarım köprü, 10 Ω yükler, 5 V (VCC1 = VCC2) — 1 parça, 1 karşılaştırma",
+      "circuit": "L293D: dört yarım köprü, 10 Ω yükler, 5 V (VCC1 = VCC2) — 2 parça, 2 karşılaştırma",
       "quantity": "out3 kapalı (EN = L) (en büyük hata: ntc.pwr.l293d.dip-16)",
       "unit": "V",
       "reference": "Yük akımı yok: çıkış yükün öbür ucunda",
@@ -521,11 +521,11 @@
       "relativeError": 4.9999999999136206e-11,
       "tolerance": 0.0001,
       "absolute": true,
-      "parts": 1,
-      "comparisons": 1
+      "parts": 2,
+      "comparisons": 2
     },
     {
-      "circuit": "L293D: dört yarım köprü, 10 Ω yükler, 5 V (VCC1 = VCC2) — 1 parça, 1 karşılaştırma",
+      "circuit": "L293D: dört yarım köprü, 10 Ω yükler, 5 V (VCC1 = VCC2) — 2 parça, 2 karşılaştırma",
       "quantity": "out4 kapalı (EN = L) (en büyük hata: ntc.pwr.l293d.dip-16)",
       "unit": "V",
       "reference": "Yük akımı yok: çıkış yükün öbür ucunda",
@@ -535,8 +535,8 @@
       "relativeError": 2.000000165480742e-11,
       "tolerance": 0.0001,
       "absolute": true,
-      "parts": 1,
-      "comparisons": 1
+      "parts": 2,
+      "comparisons": 2
     },
     {
       "circuit": "L298: dört yarım köprü (iki tam köprü), 10 Ω yükler, 5 V (VSS = VS), SENSE bacakları toprakta — 1 parça, 1 karşılaştırma",
@@ -707,7 +707,7 @@
       "comparisons": 1
     },
     {
-      "circuit": "Darlington dizisi (7 kanal): 5 V lojik girişle 1 kΩ yük — 1 parça, 7 karşılaştırma",
+      "circuit": "Darlington dizisi (7 kanal): 5 V lojik girişle 1 kΩ yük — 2 parça, 11 karşılaştırma",
       "quantity": "Kesimdeki kanalın çıkışı (en büyük hata: ntc.pwr.uln2003a.soic-16)",
       "unit": "V",
       "reference": "yük direncinden akım akmaz: V+",
@@ -717,8 +717,8 @@
       "relativeError": 2.0082000062870977e-9,
       "tolerance": 0.00001,
       "absolute": false,
-      "parts": 1,
-      "comparisons": 7
+      "parts": 2,
+      "comparisons": 11
     },
     {
       "circuit": "Darlington dizisi (8 kanal): 5 V lojik girişle 1 kΩ yük — 2 parça, 16 karşılaştırma",

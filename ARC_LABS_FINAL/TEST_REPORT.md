@@ -1,25 +1,25 @@
 # TEST_REPORT — Test Raporu
 
 > Bu dosya `npm run reports` komutuyla (`scripts/generate-reports.mjs`) **ölçüm ve test çıktılarından otomatik üretilir**; elle düzenlemeyin.
-> Sürüm: Arc Labs 0.12.0. Kaynak dosyalar: `tests/results/unit-integration-summary.json`, `tests/e2e/results/e2e-summary.json`, `tests/e2e/results/e2e-results.xml`, `release/release-verification.json`.
+> Sürüm: Arc Labs 0.13.0. Kaynak dosyalar: `tests/results/unit-integration-summary.json`, `tests/e2e/results/e2e-summary.json`, `tests/e2e/results/e2e-results.xml`, `release/release-verification.json`.
 
 ## 1. Özet
 
 | Test grubu | Kaynak | Dosya | Test | Geçen | Başarısız | Atlanan | Süre |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| `@notreda/core` | PC 1 | 11 | 144 | 144 | 0 | 0 | 5,8 s |
-| `@notreda/engine3d` | PC 2 | 38 | 500 | 500 | 0 | 0 | 9,5 s |
-| `@notreda/components` | PC 3 | 9 | 77 | 77 | 0 | 0 | 8,2 s |
-| `@notreda/simulation` | PC 4 | 29 | 820 | 820 | 0 | 0 | 14,7 s |
-| `@notreda/pcb-schematic` | PC 5 | 21 | 350 | 350 | 0 | 0 | 9,9 s |
-| `@notreda/desktop` | PC 1 (shell) + integration | 4 | 45 | 45 | 0 | 0 | 2,4 s |
-| `tests/ (cross-module)` | integration | 52 | 458 | 458 | 0 | 0 | 73,9 s |
-| Uçtan uca (gerçek uygulama) | entegrasyon | 27 | 149 | 149 | 0 | 0 | 508,7 s |
-| **Toplam** |  | **191** | **2.543** | **2.543** | **0** | **0** |  |
+| `@notreda/core` | PC 1 | 11 | 146 | 146 | 0 | 0 | 17,5 s |
+| `@notreda/engine3d` | PC 2 | 39 | 507 | 507 | 0 | 0 | 10,2 s |
+| `@notreda/components` | PC 3 | 10 | 86 | 86 | 0 | 0 | 7,8 s |
+| `@notreda/simulation` | PC 4 | 68 | 1.437 | 1.424 | 0 | 13 | 66,1 s |
+| `@notreda/pcb-schematic` | PC 5 | 21 | 350 | 350 | 0 | 0 | 11,6 s |
+| `@notreda/desktop` | PC 1 (shell) + integration | 8 | 173 | 173 | 0 | 0 | 21,8 s |
+| `tests/ (cross-module)` | integration | 53 | 463 | 463 | 0 | 0 | 83,2 s |
+| Uçtan uca (gerçek uygulama) | entegrasyon | 28 | 152 | 152 | 0 | 0 | 572,1 s |
+| **Toplam** |  | **238** | **3.314** | **3.301** | **0** | **13** |  |
 
-- Birim/entegrasyon/doğruluk testleri: 20.12.2026 17:47 (Node v26.13.0, vitest).
-- Uçtan uca testler: 20.12.2026 17:56; çıkış kodu 0.
-- Hiçbir test atlanmamış veya “bekleniyor” olarak işaretlenmemiştir; başarısız test yoktur.
+- Birim/entegrasyon/doğruluk testleri: 24.12.2026 11:12 (Node v26.13.0, vitest).
+- Uçtan uca testler: 24.12.2026 11:21; çıkış kodu 0.
+- Başarısız test yoktur; 13 test koşulmamıştır: sınadığı özellik o kartta yoktur (analog girişi ya da PWM çıkışı olmayan mikrodenetleyiciler, `packages/simulation/tests/sketch/every-board.test.ts`) ya da karşılaştırma programı kurulu değildir.
 
 ## 2. Testler nasıl çalışır
 
@@ -130,6 +130,12 @@ Uçtan uca testler ekran dışı, odak almayan pencerelerde ve her test dosyası
 - ✔ the stored circuit library is exactly what the recipes give: every circuit is rebuilt, simulated and compared with its hand calculation
 - ✔ every circuit of the library in the application opens like a project file, draws a clean schematic and reaches a routed board without a finding
 - ✔ every circuit of the library in the application routes every board completely after it was cut to the size of its parts
+
+### `tests/integration/device-bindings.test.ts` — 3/3
+
+- ✔ the inputs of the device tables and the parameters of the models sets only parameters that take effect while the circuit runs, within the limits of the model
+- ✔ the inputs of the device tables and the parameters of the models names the pins of the models by the convention the tables match pin names with
+- ✔ every part of the library on a bench can be placed, translated and solved: no part is refused by its own model
 
 ### `tests/integration/drawing-export.test.ts` — 7/7
 
@@ -344,13 +350,13 @@ Uçtan uca testler ekran dışı, odak almayan pencerelerde ve her test dosyası
 
 ### `tests/integration/expansion-simulation.test.ts` — 9/9
 
-- ✔ simulation of the expansion packages binds 1093 parts to models (1088 family, 5 datasheet-specific), treats 112 as conductors and leaves 485 without a model
-- ✔ simulation of the expansion packages has a reference circuit for every family model that is bound
+- ✔ simulation of the expansion packages binds 1577 parts to models (1572 family or device, 5 datasheet-specific), treats 113 as conductors and leaves none without a model
+- ✔ simulation of the expansion packages has a reference circuit or a test in the engine for every model that is bound
 - ✔ simulation of the expansion packages maps every pin of a model to a pin the part has, or declares it unconnected
 - ✔ simulation of the expansion packages gives every model only parameters it has, with values inside their ranges
 - ✔ simulation of the expansion packages says in the library that a family part is simulated with unverified data, and why - and names the datasheet of a part-specific model
 - ✔ simulation of the expansion packages lets the current pass through every conductor: joined pins are one node, separate pins stay separate
-- ✔ simulation of the expansion packages reports every part without a model and leaves it open, instead of simulating it as something else
+- ✔ simulation of the expansion packages reports a part without a model and leaves it open, instead of simulating it as something else
 - ✔ simulation of the expansion packages reports the brightness of every LED of the packages: what the body of its 3D model shines with
 - ✔ simulation of the expansion packages does not short the elements of resistor arrays and chokes the package lists as joined pins
 
@@ -499,7 +505,7 @@ Uçtan uca testler ekran dışı, odak almayan pencerelerde ve her test dosyası
 
 ### `tests/integration/simulation-bindings.test.ts` — 5/5
 
-- ✔ simulation bindings of the component library binds 80 components to models that exist in the engine
+- ✔ simulation bindings of the component library binds 95 components to models that exist in the engine
 - ✔ simulation bindings of the component library maps model pins to pins the library part really has, and leaves no model pin out
 - ✔ simulation bindings of the component library writes the binding into the definition the application uses
 - ✔ simulation bindings of the component library carries every bound parameter to the model: editable ones by name, data sheet values as fixed values
@@ -520,11 +526,12 @@ Uçtan uca testler ekran dışı, odak almayan pencerelerde ve her test dosyası
 - ✔ simulation service: repeated and overlapping runs replaces an engine that does not answer a stop request and runs again afterwards
 - ✔ simulation service: repeated and overlapping runs reports an engine that never accepts the circuit, in Turkish, and recovers
 
-### `tests/integration/spice-export.test.ts` — 4/4
+### `tests/integration/spice-export.test.ts` — 5/5
 
 - ✔ SPICE netlist of the project names elements and nodes by the references and nets of the project, in plain ASCII
 - ✔ SPICE netlist of the project describes the same circuit: read back by the SPICE importer it has the solution of the project
 - ✔ SPICE netlist of the project writes the analysis chosen in the project and says what SPICE cannot express
+- ✔ SPICE netlist of the project names a board or a chip once, not every element it is made of
 - ✔ SPICE netlist of the project is accepted by ngspice, which computes the voltages of the project from it
 
 ### `tests/integration/sweep-requests.test.ts` — 5/5
@@ -535,12 +542,13 @@ Uçtan uca testler ekran dışı, odak almayan pencerelerde ve her test dosyası
 - ✔ DC sweep chosen in the project is what runs although the host can only ask for an operating point
 - ✔ DC sweep of a virtual source is refused with a note while the source is not connected, and runs once it is
 
-### `tests/integration/wire-colors.test.ts` — 5/5
+### `tests/integration/wire-colors.test.ts` — 6/6
 
 - ✔ jumper wire colours offers black, red, blue, green, yellow, orange, white, purple and gray - the colours of the 3D engine
 - ✔ jumper wire colours recolours a wire without touching its connection, as one undoable step
 - ✔ jumper wire colours keeps the colours in the project file and gives the same simulation result whatever the colours are
 - ✔ jumper wire colours draws new wires in the chosen colour and recolours the selected one in the 3D engine
+- ✔ jumper wire colours colours wires by what they carry: supply red, ground black, every signal its own colour
 - ✔ jumper wire colours paints a jumper wire part and an LED with the colour of their parameter
 
 ### `tests/integration/wire-separation.test.ts` — 3/3
@@ -649,14 +657,14 @@ Uçtan uca testler ekran dışı, odak almayan pencerelerde ve her test dosyası
 
 ## 4. Paket testleri (dosya başına)
 
-### `@notreda/core` — 144/144
+### `@notreda/core` — 146/146
 
 | Dosya | Test | Geçen |
 | --- | ---: | ---: |
 | `tests/unit/commands.session.test.ts` | 15 | 15 |
 | `tests/unit/compare.test.ts` | 8 | 8 |
 | `tests/unit/connectivity.test.ts` | 13 | 13 |
-| `tests/unit/contract.schemas.test.ts` | 23 | 23 |
+| `tests/unit/contract.schemas.test.ts` | 25 | 25 |
 | `tests/unit/definitions.refresh.test.ts` | 10 | 10 |
 | `tests/unit/moduleRegistry.test.ts` | 22 | 22 |
 | `tests/unit/public-api.test.ts` | 3 | 3 |
@@ -665,13 +673,14 @@ Uçtan uca testler ekran dışı, odak almayan pencerelerde ve her test dosyası
 | `tests/unit/simulation.history.test.ts` | 9 | 9 |
 | `tests/unit/units.i18n.test.ts` | 13 | 13 |
 
-### `@notreda/engine3d` — 500/500
+### `@notreda/engine3d` — 507/507
 
 | Dosya | Test | Geçen |
 | --- | ---: | ---: |
 | `tests/assets/assetPipeline.test.ts` | 16 | 16 |
 | `tests/assets/materialRefinement.test.ts` | 10 | 10 |
 | `tests/assets/pathSafety.test.ts` | 4 | 4 |
+| `tests/assets/pictureProjection.test.ts` | 4 | 4 |
 | `tests/assets/shadingRefinement.test.ts` | 7 | 7 |
 | `tests/breadboard/breadboard.test.ts` | 8 | 8 |
 | `tests/camera/camera.test.ts` | 15 | 15 |
@@ -681,14 +690,14 @@ Uçtan uca testler ekran dışı, odak almayan pencerelerde ve her test dosyası
 | `tests/core/commandTranslator.test.ts` | 29 | 29 |
 | `tests/core/coreBridge.test.ts` | 3 | 3 |
 | `tests/core/coreEditing.test.ts` | 35 | 35 |
-| `tests/core/coreIntegration.test.ts` | 15 | 15 |
+| `tests/core/coreIntegration.test.ts` | 17 | 17 |
 | `tests/core/definitions.test.ts` | 38 | 38 |
 | `tests/core/extension.test.ts` | 7 | 7 |
 | `tests/core/projectMapper.test.ts` | 22 | 22 |
 | `tests/core/simulationAdapter.test.ts` | 8 | 8 |
 | `tests/core/transforms.test.ts` | 8 | 8 |
 | `tests/core/vendoredContract.test.ts` | 9 | 9 |
-| `tests/engine/controls.test.ts` | 17 | 17 |
+| `tests/engine/controls.test.ts` | 18 | 18 |
 | `tests/engine/engine.test.ts` | 20 | 20 |
 | `tests/engine/hosting.test.ts` | 12 | 12 |
 | `tests/engine/interaction.test.ts` | 25 | 25 |
@@ -708,7 +717,7 @@ Uçtan uca testler ekran dışı, odak almayan pencerelerde ve her test dosyası
 | `tests/wires/separation.test.ts` | 8 | 8 |
 | `tests/wires/wire.test.ts` | 27 | 27 |
 
-### `@notreda/components` — 77/77
+### `@notreda/components` — 86/86
 
 | Dosya | Test | Geçen |
 | --- | ---: | ---: |
@@ -716,13 +725,14 @@ Uçtan uca testler ekran dışı, odak almayan pencerelerde ve her test dosyası
 | `tests/boards.test.ts` | 5 | 5 |
 | `tests/breadboard.test.ts` | 5 | 5 |
 | `tests/catalog.test.ts` | 15 | 15 |
+| `tests/devices.test.ts` | 9 | 9 |
 | `tests/expansion.test.ts` | 9 | 9 |
 | `tests/families.test.ts` | 22 | 22 |
 | `tests/helpers.test.ts` | 13 | 13 |
 | `tests/library.version.test.ts` | 1 | 1 |
 | `tests/schema.test.ts` | 4 | 4 |
 
-### `@notreda/simulation` — 820/820
+### `@notreda/simulation` — 1424/1437
 
 | Dosya | Test | Geçen |
 | --- | ---: | ---: |
@@ -730,30 +740,69 @@ Uçtan uca testler ekran dışı, odak almayan pencerelerde ve her test dosyası
 | `tests/connectivity/connectivity.test.ts` | 37 | 37 |
 | `tests/dc/linear.test.ts` | 28 | 28 |
 | `tests/dc/nonlinear.test.ts` | 39 | 39 |
+| `tests/dc/pseudo-transient.test.ts` | 2 | 2 |
 | `tests/digital/gates.test.ts` | 51 | 51 |
 | `tests/digital/logic-family.test.ts` | 69 | 69 |
 | `tests/digital/sequential.test.ts` | 17 | 17 |
 | `tests/engine/api.test.ts` | 39 | 39 |
 | `tests/engine/contracts.test.ts` | 23 | 23 |
+| `tests/engine/loose-nodes.test.ts` | 14 | 14 |
 | `tests/engine/worker.test.ts` | 8 | 8 |
 | `tests/examples/examples.test.ts` | 21 | 21 |
 | `tests/instruments/instruments.test.ts` | 24 | 24 |
+| `tests/instruments/signal-window.test.ts` | 2 | 2 |
 | `tests/math/linear-algebra.test.ts` | 18 | 18 |
 | `tests/mcu/adc-timing.test.ts` | 2 | 2 |
+| `tests/mcu/graphics-libraries.test.ts` | 11 | 11 |
+| `tests/mcu/libraries.test.ts` | 12 | 12 |
 | `tests/mcu/mcu.test.ts` | 111 | 111 |
 | `tests/mcu/serial.test.ts` | 8 | 8 |
+| `tests/mcu/user-button.test.ts` | 4 | 4 |
 | `tests/mixed/mixed.test.ts` | 23 | 23 |
+| `tests/mixed/released-output.test.ts` | 1 | 1 |
+| `tests/models/analog-specials.test.ts` | 19 | 19 |
+| `tests/models/audio.test.ts` | 9 | 9 |
 | `tests/models/bench-instruments.test.ts` | 21 | 21 |
+| `tests/models/bus-sensors.test.ts` | 21 | 21 |
+| `tests/models/chargers.test.ts` | 9 | 9 |
+| `tests/models/clocks.test.ts` | 10 | 10 |
+| `tests/models/converters.test.ts` | 14 | 14 |
+| `tests/models/discretes.test.ts` | 15 | 15 |
+| `tests/models/display-drivers.test.ts` | 10 | 10 |
 | `tests/models/drivers.test.ts` | 18 | 18 |
-| `tests/models/extended.test.ts` | 43 | 43 |
+| `tests/models/extended.test.ts` | 44 | 44 |
 | `tests/models/families.test.ts` | 34 | 34 |
-| `tests/models/ics.test.ts` | 19 | 19 |
+| `tests/models/gate-drivers.test.ts` | 9 | 9 |
+| `tests/models/graphic-displays.test.ts` | 23 | 23 |
+| `tests/models/ics.test.ts` | 18 | 18 |
+| `tests/models/lab-instruments.test.ts` | 23 | 23 |
+| `tests/models/links.test.ts` | 24 | 24 |
+| `tests/models/memories.test.ts` | 16 | 16 |
+| `tests/models/modules.test.ts` | 30 | 30 |
+| `tests/models/motor-drivers.test.ts` | 13 | 13 |
 | `tests/models/negative-regulators.test.ts` | 6 | 6 |
+| `tests/models/opto.test.ts` | 11 | 11 |
 | `tests/models/outputs.test.ts` | 31 | 31 |
+| `tests/models/peripherals.test.ts` | 6 | 6 |
+| `tests/models/port-expanders.test.ts` | 7 | 7 |
+| `tests/models/power-converters.test.ts` | 9 | 9 |
+| `tests/models/pwm-controllers.test.ts` | 9 | 9 |
+| `tests/models/remote-codecs.test.ts` | 13 | 13 |
 | `tests/models/sensors.test.ts` | 17 | 17 |
+| `tests/models/serial-modules.test.ts` | 14 | 14 |
+| `tests/models/single-wire.test.ts` | 9 | 9 |
+| `tests/models/timers-and-pots.test.ts` | 17 | 17 |
+| `tests/models/variants.test.ts` | 13 | 13 |
+| `tests/models/wireless.test.ts` | 10 | 10 |
 | `tests/shared/units.test.ts` | 35 | 35 |
+| `tests/sketch/boards.test.ts` | 19 | 19 |
+| `tests/sketch/editor.test.ts` | 4 | 4 |
+| `tests/sketch/every-board.test.ts` | 132 | 119 |
+| `tests/sketch/language.test.ts` | 25 | 25 |
+| `tests/sketch/module-libraries.test.ts` | 27 | 27 |
 | `tests/spice/ngspice-reference.test.ts` | 11 | 11 |
 | `tests/spice/spice.test.ts` | 24 | 24 |
+| `tests/transient/ringing.test.ts` | 1 | 1 |
 | `tests/transient/transient.test.ts` | 26 | 26 |
 
 ### `@notreda/pcb-schematic` — 350/350
@@ -782,242 +831,252 @@ Uçtan uca testler ekran dışı, odak almayan pencerelerde ve her test dosyası
 | `tests/validation.test.ts` | 20 | 20 |
 | `tests/viewer3d.test.ts` | 16 | 16 |
 
-### `@notreda/desktop` — 45/45
+### `@notreda/desktop` — 173/173
 
 | Dosya | Test | Geçen |
 | --- | ---: | ---: |
 | `tests/unit/appPaths.test.ts` | 4 | 4 |
 | `tests/unit/legacyProfile.test.ts` | 3 | 3 |
 | `tests/unit/main.services.test.ts` | 28 | 28 |
+| `tests/unit/screens.test.ts` | 13 | 13 |
 | `tests/unit/security.settings.test.ts` | 10 | 10 |
+| `tests/unit/sketch-examples.test.ts` | 46 | 46 |
+| `tests/unit/slider-scale.test.ts` | 19 | 19 |
+| `tests/unit/starter-sketch.test.ts` | 50 | 50 |
 
 ## 5. Uçtan uca testler (`tests/e2e`)
 
-### `product/05-security-layout.test.mjs` — 9/9
+### `tests/e2e/product/05-security-layout.test.mjs` — 9/9
 
-- ✔ the renderer is sandboxed, isolated and has no Node.js access _(3,5 s)_
+- ✔ the renderer is sandboxed, isolated and has no Node.js access _(4,0 s)_
 - ✔ a strict Content Security Policy is delivered and enforced _(0,1 s)_
-- ✔ no request can leave the computer and no window can be opened _(0,1 s)_
-- ✔ the application protocol serves only files of the application _(0,1 s)_
-- ✔ IPC payloads are validated and paths never come from the renderer _(0,1 s)_
+- ✔ no request can leave the computer and no window can be opened _(0,0 s)_
+- ✔ the application protocol serves only files of the application _(0,0 s)_
+- ✔ IPC payloads are validated and paths never come from the renderer _(0,0 s)_
 - ✔ blocked attempts are written to the local log; user data stays in the chosen folder _(0,3 s)_
-- ✔ the layout adapts to common desktop sizes and keeps the workspace dominant _(2,1 s)_
-- ✔ the product build starts without the test hook and behaves the same _(2,1 s)_
+- ✔ the layout adapts to common desktop sizes and keeps the workspace dominant _(2,0 s)_
+- ✔ the product build starts without the test hook and behaves the same _(2,2 s)_
 - ✔ navigation away from the application is blocked _(1,6 s)_
 
-### `product/06-product-shell.test.mjs` — 6/6
+### `tests/e2e/product/06-product-shell.test.mjs` — 6/6
 
-- ✔ starts in Turkish and activates the four modules of the product _(1,7 s)_
+- ✔ starts in Turkish and activates the four modules of the product _(1,9 s)_
 - ✔ offers the five workspaces and every one of them is available _(0,7 s)_
-- ✔ lists the 1793 real components with search, categories and capability indicators _(2,4 s)_
+- ✔ lists the 1793 real components with search, categories and capability indicators _(2,5 s)_
 - ✔ files the parts of the expansion package under groups and says that their data is not verified _(1,1 s)_
-- ✔ changes graphics quality and language in the settings and keeps them _(0,7 s)_
+- ✔ changes graphics quality and language in the settings and keeps them _(0,8 s)_
 - ✔ shows the modules with their real versions and the application version _(1,2 s)_
 
-### `product/07-reference-workflow.test.mjs` — 11/11
+### `tests/e2e/product/07-reference-workflow.test.mjs` — 11/11
 
-- ✔ 1–3: a new project gets real components from the library, placed with the mouse _(5,4 s)_
-- ✔ 4–5: jumper wires drawn with the wire tool complete the circuit; the nets are the expected ones _(2,6 s)_
-- ✔ 6–8: the simulation computes the circuit; the LED follows the computed current _(1,7 s)_
-- ✔ 9–10: the schematic shows the same components, pins and nets, and edits them in the same project _(0,7 s)_
-- ✔ 10: the netlist of the schematic names the parts, values and nets of the project and is written to a file _(0,2 s)_
+- ✔ 1–3: a new project gets real components from the library, placed with the mouse _(5,5 s)_
+- ✔ 4–5: jumper wires drawn with the wire tool complete the circuit; the nets are the expected ones _(2,7 s)_
+- ✔ 6–8: the simulation computes the circuit; the LED follows the computed current _(2,0 s)_
+- ✔ 9–10: the schematic shows the same components, pins and nets, and edits them in the same project _(0,8 s)_
+- ✔ 10: the netlist of the schematic names the parts, values and nets of the project and is written to a file _(0,3 s)_
 - ✔ 10: the export menu writes the circuit as a SPICE netlist, as the simulation engine solves it _(0,2 s)_
-- ✔ 11–12: the parts are transferred to the board; breadboard and wires are not; footprints are assigned _(1,2 s)_
-- ✔ 13–14: the board is routed automatically and passes the design rule check _(0,5 s)_
+- ✔ 11–12: the parts are transferred to the board; breadboard and wires are not; footprints are assigned _(1,4 s)_
+- ✔ 13–14: the board is routed automatically and passes the design rule check _(0,6 s)_
 - ✔ 15: the 3D view of the board shows the routed board with the models of the component library _(1,3 s)_
 - ✔ 16: manufacturing files are generated, checked and written; open issues are stated _(0,3 s)_
-- ✔ 17–19: the project is saved, the application closed and started again; everything is restored _(3,6 s)_
+- ✔ 17–19: the project is saved, the application closed and started again; everything is restored _(4,6 s)_
 
-### `product/08-instruments-and-sync.test.mjs` — 5/5
+### `tests/e2e/product/08-instruments-and-sync.test.mjs` — 5/5
 
-- ✔ an Arduino Uno with an LED on D13 is built on the bench _(8,3 s)_
-- ✔ the board runs an example program and the oscilloscope measures its square wave _(0,8 s)_
+- ✔ an Arduino Uno with an LED on D13 is built on the bench _(8,5 s)_
+- ✔ the board runs an example program and the oscilloscope measures its square wave _(1,0 s)_
 - ✔ the logic analyzer shows the same square wave for a channel on the net of D13 _(0,3 s)_
-- ✔ a component added in the schematic exists in the project and waits for its place on the bench _(1,4 s)_
+- ✔ a component added in the schematic exists in the project and waits for its place on the bench _(1,6 s)_
 - ✔ a physical connection cannot be removed from the schematic; the user is told why _(0,3 s)_
 
-### `product/09-example-projects.test.mjs` — 6/6
+### `tests/e2e/product/09-example-projects.test.mjs` — 6/6
 
-- ✔ the welcome screen offers the examples of the examples folder _(1,2 s)_
-- ✔ "Buton ile LED": the LED is dark until the button is pressed, then carries the analytic current; the board is routed _(3,5 s)_
-- ✔ "Gerilim Bölücü": the tap voltage is the divider ratio of the values in the file _(2,8 s)_
-- ✔ "Gerilim Bölücü": a DC sweep of the battery and an AC sweep with the battery as the input follow the divider ratio _(2,9 s)_
-- ✔ "RC Şarj Devresi": the capacitor voltage follows 9 V · (1 − e^(−t/τ)) _(2,7 s)_
-- ✔ "Arduino ile Yanıp Sönen LED": the program switches the LED every half second of simulated time _(4,9 s)_
+- ✔ the welcome screen offers the examples of the examples folder _(1,5 s)_
+- ✔ "Buton ile LED": the LED is dark until the button is pressed, then carries the analytic current; the board is routed _(4,0 s)_
+- ✔ "Gerilim Bölücü": the tap voltage is the divider ratio of the values in the file _(3,4 s)_
+- ✔ "Gerilim Bölücü": a DC sweep of the battery and an AC sweep with the battery as the input follow the divider ratio _(3,7 s)_
+- ✔ "RC Şarj Devresi": the capacitor voltage follows 9 V · (1 − e^(−t/τ)) _(3,2 s)_
+- ✔ "Arduino ile Yanıp Sönen LED": the program switches the LED every half second of simulated time _(5,9 s)_
 
-### `product/10-bench-editing.test.mjs` — 7/7
+### `tests/e2e/product/10-bench-editing.test.mjs` — 7/7
 
-- ✔ the example is the expected circuit _(3,4 s)_
-- ✔ a part is moved with the mouse: its position changes in the project, its wires stay attached _(0,9 s)_
-- ✔ the R key turns the selected part by a quarter turn _(0,0 s)_
-- ✔ pulling the LED out of the breadboard opens the circuit; undo seats it again _(0,9 s)_
+- ✔ the example is the expected circuit _(3,8 s)_
+- ✔ a part is moved with the mouse: its position changes in the project, its wires stay attached _(1,1 s)_
+- ✔ the R key turns the selected part by a quarter turn _(0,1 s)_
+- ✔ pulling the LED out of the breadboard opens the circuit; undo seats it again _(1,0 s)_
 - ✔ a wire is selected with a click and removed with Delete; undo brings the connection back _(0,0 s)_
-- ✔ a component is dragged out of the library and dropped onto the breadboard: it is seated where it is dropped _(0,8 s)_
+- ✔ a component is dragged out of the library and dropped onto the breadboard: it is seated where it is dropped _(0,7 s)_
 - ✔ the keyboard edits the bench: arrow keys nudge the selected part by a grid step, Ctrl+D duplicates it _(0,1 s)_
 
-### `product/11-generator-ac-sweep.test.mjs` — 5/5
+### `tests/e2e/product/11-generator-ac-sweep.test.mjs` — 5/5
 
-- ✔ an RC low-pass is built on the breadboard, without a source of its own _(4,4 s)_
-- ✔ the function generator drives an AC sweep; the plot shows the corner frequency of the circuit _(0,5 s)_
-- ✔ at the corner frequency the oscilloscope shows the sine attenuated to 1/√2 _(0,4 s)_
+- ✔ an RC low-pass is built on the breadboard, without a source of its own _(4,7 s)_
+- ✔ the function generator drives an AC sweep; the plot shows the corner frequency of the circuit _(0,7 s)_
+- ✔ at the corner frequency the oscilloscope shows the sine attenuated to 1/√2 _(0,5 s)_
 - ✔ the adjustable DC supply sets its voltage; a capacitor takes no direct current _(0,3 s)_
 - ✔ an AC sweep without an input is refused with a note that says what to connect _(0,1 s)_
 
-### `product/12-live-and-instruments.test.mjs` — 4/4
+### `tests/e2e/product/12-live-and-instruments.test.mjs` — 4/4
 
-- ✔ a live simulation follows the push button while it runs; it is paused, resumed and stopped _(5,2 s)_
-- ✔ computed voltages and currents are shown as labels in the 3D view on request, in Turkish number format _(3,9 s)_
-- ✔ the probes of the multimeter are taken from the selection of the 3D view _(3,0 s)_
-- ✔ a compiled program is loaded from a HEX file of the user and runs; a file that is no program is refused _(3,3 s)_
+- ✔ a live simulation follows the push button while it runs; it is paused, resumed and stopped _(5,3 s)_
+- ✔ computed voltages and currents are shown as labels in the 3D view on request, in Turkish number format _(4,2 s)_
+- ✔ the probes of the multimeter are taken from the selection of the 3D view _(3,4 s)_
+- ✔ a compiled program is loaded from a HEX file of the user and runs; a file that is no program is refused _(3,9 s)_
 
-### `product/13-expansion-parts.test.mjs` — 8/8
+### `tests/e2e/product/13-expansion-parts.test.mjs` — 8/8
 
-- ✔ parts of the expansion package are put on the bench; an IC turns by itself to straddle the channel _(6,0 s)_
-- ✔ jumper wires connect leads in holes and the leads of the part that stands free _(4,3 s)_
-- ✔ the simulation takes the parts in with the models of their families and says what the circuit lacks _(0,3 s)_
+- ✔ parts of the expansion package are put on the bench; an IC turns by itself to straddle the channel _(6,9 s)_
+- ✔ jumper wires connect leads in holes and the leads of the part that stands free _(4,4 s)_
+- ✔ the simulation takes the parts in with the models of their families and says what the circuit lacks _(0,4 s)_
 - ✔ the schematic draws the parts with the pin numbers of the parts _(0,7 s)_
-- ✔ the parts go to the board with their land patterns, are routed and pass the design rule check _(1,5 s)_
-- ✔ the 3D view of the board shows the models of the package on their pads _(1,2 s)_
-- ✔ the manufacturing export states that the generated land pattern is not verified _(0,1 s)_
-- ✔ the project is saved, the application closed and started again; the parts are all there _(2,1 s)_
+- ✔ the parts go to the board with their land patterns, are routed and pass the design rule check _(1,6 s)_
+- ✔ the 3D view of the board shows the models of the package on their pads _(1,3 s)_
+- ✔ the manufacturing export states that the generated land pattern is not verified _(0,2 s)_
+- ✔ the project is saved, the application closed and started again; the parts are all there _(2,6 s)_
 
-### `product/14-wire-terminals.test.mjs` — 1/1
+### `tests/e2e/product/14-wire-terminals.test.mjs` — 1/1
 
-- ✔ the wires of the 9 V battery leave its studs through a snap connector and never run through the cell _(3,4 s)_
+- ✔ the wires of the 9 V battery leave its studs through a snap connector and never run through the cell _(3,8 s)_
 
-### `product/15-wire-obstacles.test.mjs` — 1/1
+### `tests/e2e/product/15-wire-obstacles.test.mjs` — 1/1
 
-- ✔ a motor jumper clears the unrelated meter on placement, rotation and removal without changing pins, waypoints, or nets _(3,8 s)_
+- ✔ a motor jumper clears the unrelated meter on placement, rotation and removal without changing pins, waypoints, or nets _(4,2 s)_
 
-### `product/16-scratch-to-board.test.mjs` — 6/6
+### `tests/e2e/product/16-scratch-to-board.test.mjs` — 6/6
 
-- ✔ a transistor switch is built on an empty bench from library parts and jumper wires _(9,9 s)_
-- ✔ the schematic of the circuit is drawn on its own: six symbols, every net wired _(0,2 s)_
-- ✔ one click each: recommended footprint, transfer, automatic placement _(0,4 s)_
-- ✔ the board is set to the size its parts need: offered after the placement, one click, one undo step _(0,3 s)_
-- ✔ the board routes completely, passes the design rule check and its production files are not blocked _(0,4 s)_
-- ✔ the project file brings the circuit and its board back after the application was closed _(2,1 s)_
+- ✔ a transistor switch is built on an empty bench from library parts and jumper wires _(11,5 s)_
+- ✔ the schematic of the circuit is drawn on its own: six symbols, every net wired _(0,4 s)_
+- ✔ one click each: recommended footprint, transfer, automatic placement _(0,7 s)_
+- ✔ the board is set to the size its parts need: offered after the placement, one click, one undo step _(0,5 s)_
+- ✔ the board routes completely, passes the design rule check and its production files are not blocked _(0,5 s)_
+- ✔ the project file brings the circuit and its board back after the application was closed _(3,4 s)_
 
-### `product/17-workbench-layout.test.mjs` — 4/4
+### `tests/e2e/product/17-workbench-layout.test.mjs` — 4/4
 
-- ✔ tabs that do not fit are announced by an arrow and brought in by it _(2,6 s)_
-- ✔ the result tables fit the panel and the analysis settings are not cut off _(0,4 s)_
+- ✔ tabs that do not fit are announced by an arrow and brought in by it _(3,2 s)_
+- ✔ the result tables fit the panel and the analysis settings are not cut off _(0,5 s)_
 - ✔ the line between the laboratory and the workbench is a handle _(0,2 s)_
 - ✔ a run that fails says why, in the workbench itself _(0,2 s)_
 
-### `product/18-bench-extras.test.mjs` — 5/5
+### `tests/e2e/product/18-bench-extras.test.mjs` — 5/5
 
-- ✔ an empty bench says where to start, and stops saying it with the first part _(3,5 s)_
+- ✔ an empty bench says where to start, and stops saying it with the first part _(4,1 s)_
 - ✔ a seated resistor is duplicated into the next free holes of the board (Edit menu) _(0,6 s)_
 - ✔ the Edit menu turns the selected part, as the R key does _(0,6 s)_
 - ✔ a view that was turned by hand is not shown as a named view any more _(1,2 s)_
 - ✔ the shortcut list covers the bench and the editors _(0,4 s)_
 
-### `product/19-interactive-instruments.test.mjs` — 6/6
+### `tests/e2e/product/19-interactive-instruments.test.mjs` — 6/6
 
-- ✔ the wire colour is chosen before drawing and changed afterwards _(5,3 s)_
+- ✔ the wire colour is chosen before drawing and changed afterwards _(6,0 s)_
 - ✔ the library offers the wire colours in its wires category _(0,2 s)_
-- ✔ the multimeter shows the simulated battery voltage on its own screen _(0,9 s)_
-- ✔ the selector of the multimeter is turned on the model and the reading follows _(0,4 s)_
+- ✔ the multimeter shows the simulated battery voltage on its own screen _(1,0 s)_
+- ✔ the selector of the multimeter is turned on the model and the reading follows _(0,5 s)_
 - ✔ a push button on the bench is pressed by holding the mouse on its cap _(0,5 s)_
-- ✔ a connection of the schematic is made on the bench with one click, where there is room for a wire _(0,1 s)_
+- ✔ a connection of the schematic is made on the bench with one click, where there is room for a wire _(0,2 s)_
 
-### `product/20-older-projects-and-board-reset.test.mjs` — 2/2
+### `tests/e2e/product/20-older-projects-and-board-reset.test.mjs` — 2/2
 
-- ✔ a project of version 0.10.0 passed on the command line gets the definitions of today: its button is pressed on the model _(3,3 s)_
-- ✔ the reset button of the Arduino holds the program while it is pressed and starts it again when it is let go _(6,1 s)_
+- ✔ a project of version 0.10.0 passed on the command line gets the definitions of today: its button is pressed on the model _(3,4 s)_
+- ✔ the reset button of the Arduino holds the program while it is pressed and starts it again when it is let go _(6,9 s)_
 
-### `product/21-circuit-library.test.mjs` — 5/5
+### `tests/e2e/product/21-circuit-library.test.mjs` — 5/5
 
-- ✔ the welcome screen offers the library; the browser lists, searches and filters its circuits _(2,2 s)_
-- ✔ a circuit is opened as an unsaved copy and gives the documented values in the simulation _(2,7 s)_
-- ✔ the schematic of a library circuit is drawn from its nets and its board is made with the steps of the PCB workspace _(2,0 s)_
-- ✔ unsaved work is not thrown away when a circuit of the library is opened _(0,4 s)_
-- ✔ a circuit that is opened for the interactive simulation is operated on the bench _(1,6 s)_
+- ✔ the welcome screen offers the library; the browser lists, searches and filters its circuits _(4,0 s)_
+- ✔ a circuit is opened as an unsaved copy and gives the documented values in the simulation _(3,7 s)_
+- ✔ the schematic of a library circuit is drawn from its nets and its board is made with the steps of the PCB workspace _(2,4 s)_
+- ✔ unsaved work is not thrown away when a circuit of the library is opened _(0,5 s)_
+- ✔ a circuit that is opened for the interactive simulation is operated on the bench _(1,7 s)_
 
-### `product/22-serial-and-export.test.mjs` — 2/2
+### `tests/e2e/product/22-serial-and-export.test.mjs` — 2/2
 
-- ✔ the serial port shows what the board writes and sends what the user types _(3,2 s)_
-- ✔ the oscilloscope capture and the plotted series are saved as CSV _(0,5 s)_
+- ✔ the serial port shows what the board writes and sends what the user types _(3,6 s)_
+- ✔ the oscilloscope capture and the plotted series are saved as CSV _(0,6 s)_
 
-### `product/23-project-compare.test.mjs` — 2/2
+### `tests/e2e/product/23-project-compare.test.mjs` — 2/2
 
-- ✔ the open project is compared with its saved version _(2,7 s)_
+- ✔ the open project is compared with its saved version _(3,1 s)_
 - ✔ the open project is compared with a project file, which is read and not opened _(0,4 s)_
 
-### `product/24-command-palette.test.mjs` — 7/7
+### `tests/e2e/product/24-command-palette.test.mjs` — 7/7
 
-- ✔ Ctrl+K lists the commands that can run now; the keyboard moves through them and Escape closes _(2,7 s)_
+- ✔ Ctrl+K lists the commands that can run now; the keyboard moves through them and Escape closes _(3,0 s)_
 - ✔ a part is found by its reference and selected; the palette then offers the commands for it _(0,2 s)_
 - ✔ a deletion from the palette is one project command, and the palette undoes it _(0,6 s)_
 - ✔ the analysis type is changed from the palette and Ctrl+Z takes the change back _(0,4 s)_
 - ✔ layouts: a preset arranges the workspace, a layout is saved under a name and applied again _(1,0 s)_
-- ✔ the context menu of a part in the project explorer runs the commands of the palette _(0,3 s)_
+- ✔ the context menu of a part in the project explorer runs the commands of the palette _(0,4 s)_
 - ✔ recent commands and saved layouts are kept across a restart; without a project only file commands are offered _(2,7 s)_
 
-### `product/25-drawing-export.test.mjs` — 6/6
+### `tests/e2e/product/25-drawing-export.test.mjs` — 6/6
 
-- ✔ the schematic is exported as an SVG drawing that opens and draws again _(2,8 s)_
+- ✔ the schematic is exported as an SVG drawing that opens and draws again _(3,1 s)_
 - ✔ the schematic is exported as a black-and-white PDF: one A4 page, embedded fonts, vectors and text _(0,4 s)_
-- ✔ the board is exported 1:1 as a PDF with the chosen layers and the drill table of the board _(0,6 s)_
+- ✔ the board is exported 1:1 as a PDF with the chosen layers and the drill table of the board _(0,7 s)_
 - ✔ the board seen from below is exported as a mirrored black-and-white SVG at the true size _(0,3 s)_
 - ✔ the bottom copper is printed on a page of the size of the board, without a title block; a scale that does not fit is said in the dialog _(0,9 s)_
 - ✔ the palette offers the drawings; a drawing without layers is refused with a reason _(0,8 s)_
 
-### `product/26-simulation-history.test.mjs` — 2/2
+### `tests/e2e/product/26-simulation-history.test.mjs` — 2/2
 
-- ✔ runs are kept, compared, exported as CSV and there again after a restart _(4,9 s)_
-- ✔ a transient with hundreds of points is kept as a summary of a few kilobytes _(3,0 s)_
+- ✔ runs are kept, compared, exported as CSV and there again after a restart _(5,6 s)_
+- ✔ a transient with hundreds of points is kept as a summary of a few kilobytes _(3,4 s)_
 
-### `product/27-workspace-navigation.test.mjs` — 4/4
+### `tests/e2e/product/27-workspace-navigation.test.mjs` — 4/4
 
-- ✔ Ctrl+F goes to the filter of the project explorer, which finds parts, nets and connections _(2,2 s)_
+- ✔ Ctrl+F goes to the filter of the project explorer, which finds parts, nets and connections _(4,2 s)_
 - ✔ the arrow keys move through the rows of the project explorer _(0,1 s)_
-- ✔ Alt+← and Alt+→ go back and forward through the selections and skip what was deleted _(0,7 s)_
-- ✔ the context menu of a library part places it and keeps it among the favourites _(1,6 s)_
+- ✔ Alt+← and Alt+→ go back and forward through the selections and skip what was deleted _(0,9 s)_
+- ✔ the context menu of a library part places it and keeps it among the favourites _(1,7 s)_
 
-### `shell/01-startup-navigation.test.mjs` — 12/12
+### `tests/e2e/product/28-programs-and-screens.test.mjs` — 3/3
 
-- ✔ starts on the Turkish welcome screen _(0,7 s)_
-- ✔ creates a new project and shows the engineering workspace _(0,3 s)_
+- ✔ the parking sensor shows the distance that is set while it runs _(5,2 s)_
+- ✔ a mistake in the program is named with its line; the corrected program runs; a program is written from the wiring _(7,2 s)_
+- ✔ the smart station: display, ring, servo, warning light and buzzer follow the controls _(7,3 s)_
+
+### `tests/e2e/shell/01-startup-navigation.test.mjs` — 12/12
+
+- ✔ starts on the Turkish welcome screen _(0,8 s)_
+- ✔ creates a new project and shows the engineering workspace _(0,4 s)_
 - ✔ offers the compact Turkish menu bar _(0,1 s)_
 - ✔ provides labelled toolbar controls and keeps simulation controls disabled _(0,0 s)_
 - ✔ navigates between the five workspaces and marks missing modules honestly _(0,2 s)_
-- ✔ shows the organized component library without inventing components _(0,0 s)_
+- ✔ shows the organized component library without inventing components _(0,1 s)_
 - ✔ collapses and restores every panel; diagnostics stay collapsed by default _(0,4 s)_
-- ✔ keeps the 3D workspace dominant and offers camera, selection and fullscreen controls _(0,3 s)_
+- ✔ keeps the 3D workspace dominant and offers camera, selection and fullscreen controls _(0,4 s)_
 - ✔ reports real status information only _(0,0 s)_
 - ✔ opens settings, switches the interface language and persists the choice _(0,6 s)_
 - ✔ shows help, shortcuts, module manager and about with real version data _(1,2 s)_
 - ✔ finishes without console errors _(0,0 s)_
 
-### `shell/02-project-lifecycle.test.mjs` — 10/10
+### `tests/e2e/shell/02-project-lifecycle.test.mjs` — 10/10
 
-- ✔ opens a sample circuit and shows only properties relevant to the selection _(0,9 s)_
-- ✔ edits parameters, position and names as undoable commands _(0,4 s)_
-- ✔ saves with "Farklı Kaydet" atomically and keeps a backup on the next save _(0,2 s)_
+- ✔ opens a sample circuit and shows only properties relevant to the selection _(1,4 s)_
+- ✔ edits parameters, position and names as undoable commands _(0,5 s)_
+- ✔ saves with "Farklı Kaydet" atomically and keeps a backup on the next save _(0,4 s)_
 - ✔ lists the saved project under recent projects and reloads it unchanged _(0,2 s)_
 - ✔ refuses corrupted or unsupported files without modifying them _(0,7 s)_
 - ✔ opens files with dangling references and lists every problem in Turkish _(0,2 s)_
 - ✔ asks before discarding unsaved changes - on close and on window close _(0,2 s)_
-- ✔ validates in a background worker, exports and imports _(0,3 s)_
-- ✔ opens a project passed on the command line and hands files over to the running instance _(1,7 s)_
+- ✔ validates in a background worker, exports and imports _(0,9 s)_
+- ✔ opens a project passed on the command line and hands files over to the running instance _(2,8 s)_
 - ✔ finishes without console errors _(0,0 s)_
 
-### `shell/03-autosave-recovery.test.mjs` — 5/5
+### `tests/e2e/shell/03-autosave-recovery.test.mjs` — 5/5
 
-- ✔ the autosave timer writes a recovery snapshot of unsaved work _(10,5 s)_
-- ✔ after an unclean exit the snapshot is offered and restores the work _(2,6 s)_
+- ✔ the autosave timer writes a recovery snapshot of unsaved work _(10,6 s)_
+- ✔ after an unclean exit the snapshot is offered and restores the work _(2,7 s)_
 - ✔ saving removes the snapshot _(0,0 s)_
 - ✔ autosave can keep the saved project file up to date when enabled _(0,1 s)_
-- ✔ a discarded snapshot is deleted and not offered again _(3,8 s)_
+- ✔ a discarded snapshot is deleted and not offered again _(4,3 s)_
 
-### `shell/04-module-integration.test.mjs` — 8/8
+### `tests/e2e/shell/04-module-integration.test.mjs` — 8/8
 
 - ✔ a simulation module registered later enables the simulation controls _(0,8 s)_
-- ✔ the host hands a contract-conformant request to the module and shows only what it reports _(0,3 s)_
+- ✔ the host hands a contract-conformant request to the module and shows only what it reports _(0,2 s)_
 - ✔ a component library is validated against the contract before it reaches the interface _(0,3 s)_
-- ✔ a 3D engine takes over the viewport and receives the host controls _(1,1 s)_
+- ✔ a 3D engine takes over the viewport and receives the host controls _(1,2 s)_
 - ✔ schematic and PCB workspaces follow the declared capabilities _(0,6 s)_
 - ✔ a failing or incompatible module is isolated and reported _(0,1 s)_
 - ✔ deactivating a module withdraws its functions again _(0,0 s)_
@@ -1078,7 +1137,25 @@ Dosya: `tests/e2e/product/07-reference-workflow.test.mjs` (gerçek uygulama, ger
 
 ## 8. Paketlenmiş uygulamanın doğrulanması
 
-`release/release-verification.json` bulunamadı: paket doğrulaması bu rapor üretilirken çalıştırılmamıştı (`npm run dist && npm run verify:release`).
+Kaynak: `release/release-verification.json` (24.12.2026 11:36); komut: `npm run verify:release`.
+
+| Denetim | Sonuç |
+| --- | --- |
+| the packaged application starts and works (release/package-verification.json) | ✔ |
+| the archive holds the 4174 files of the application | ✔ |
+| the application starts from the extracted archive (release/portable-verification.json) | ✔ |
+| the installer installs the 4174 files of the verified application, byte sizes equal | ✔ |
+| the executable inside the installer is identical to the verified one (SHA-256) | ✔ |
+| the application code inside the installer is identical to the verified one (SHA-256) | ✔ |
+
+| Dosya | Boyut | SHA-256 |
+| --- | ---: | --- |
+| `release/Arc-Labs-Setup-0.13.0-x64.exe` | 139,6 MB | `c57f654d2a6783c0ba449fcd254e567e46521f2dbe938a45af3893c034745125` |
+| `release/Arc-Labs-0.13.0-x64-portable.zip` | 171,2 MB | `556e525b97ac0f74663d833f2e748e94574faad6ba543778a0a1eab62f2ad60c` |
+
+- Kurulum programı **çalıştırılmamıştır**: kurulum, bu betiği çalıştıran kullanıcının profiline kısayol, kaldırma kaydı ve `.arclabs` dosya ilişkilendirmesi eklerdi. Bunun yerine kurulum dosyasının içeriği açılmış ve doğrulanmış uygulamayla dosya dosya karşılaştırılmıştır.
+- Paketlenmiş yürütülebilir dosyada hata ayıklama arayüzü kapalıdır (Electron sigortaları); bu yüzden paket, uygulamanın kendi günlüğünden doğrulanır (`scripts/verify-package.mjs`).
+- İmza: **imzasız**.
 
 ## 9. Testleri yineleme
 

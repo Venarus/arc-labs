@@ -26,7 +26,7 @@ alınmıştır.
 13. [Ayarlar](#13-ayarlar)
 14. [Klavye ve fare](#14-klavye-ve-fare)
 15. [Sık karşılaşılan durumlar](#15-sık-karşılaşılan-durumlar)
-16. [Geliştirme sürümündeki eklemeler](#16-geliştirme-sürümündeki-eklemeler) (0.12.0 sonrası; 0.13.0’da vardır)
+16. [Komut paleti, yerleşimler, geçmiş ve çizim çıktısı](#16-komut-paleti-yerleşimler-geçmiş-ve-çizim-çıktısı)
 
 ## 1. Kurulum ve başlatma
 
@@ -710,11 +710,9 @@ Aynı liste uygulamada Yardım › Klavye Kısayolları penceresindedir (Genel, 
 
 Uygulama içi kısa yardım: Yardım › Yardım (F1).
 
-## 16. Geliştirme sürümündeki eklemeler
+## 16. Komut paleti, yerleşimler, geçmiş ve çizim çıktısı
 
-Bu bölümdekiler 0.12.0’dan sonra kaynağa eklenmiştir; yayımlanmış 0.12.0 kurulumunda **yoktur**
-([RELEASE_NOTES.md](../RELEASE_NOTES.md), “0.13.0’a giden geliştirme” bölümü). Kaynaktan derlenen uygulamada
-kullanılır; sınırları [KNOWN_LIMITATIONS.md](../KNOWN_LIMITATIONS.md) §3, §5a ve §6a’dadır.
+0.13.0 ile gelmiştir; sınırları [KNOWN_LIMITATIONS.md](../KNOWN_LIMITATIONS.md) §3, §5a ve §6a’dadır.
 
 ### Komut paleti
 

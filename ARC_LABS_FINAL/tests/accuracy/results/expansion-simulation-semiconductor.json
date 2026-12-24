@@ -1,10 +1,10 @@
 {
   "suite": "expansion-simulation-semiconductor",
   "title": "Genişleme paketi – yarı iletkenlerin aile devreleri",
-  "recordedAt": "2026-12-20T14:46:18.445Z",
+  "recordedAt": "2026-12-24T08:11:14.221Z",
   "node": "v26.13.0",
-  "parts": 391,
-  "comparisons": 880,
+  "parts": 398,
+  "comparisons": 900,
   "records": [
     {
       "circuit": "Diyot: 5 V ve 1 kΩ ile ileri ve ters kutuplama — 57 parça, 57 karşılaştırma",
@@ -77,7 +77,7 @@
       "comparisons": 20
     },
     {
-      "circuit": "LED: anma akımı için hesaplanan seri dirençle — 13 parça, 13 karşılaştırma",
+      "circuit": "LED: anma akımı için hesaplanan seri dirençle — 14 parça, 14 karşılaştırma",
       "quantity": "İleri gerilim (en büyük hata: ntc.dsc.led-0402)",
       "unit": "V",
       "reference": "anma noktası: I_F akımında V_F; R = (V − V_F)/I_F",
@@ -87,22 +87,22 @@
       "relativeError": 2.208122573676974e-12,
       "tolerance": 0.001,
       "absolute": false,
-      "parts": 13,
-      "comparisons": 13
+      "parts": 14,
+      "comparisons": 14
     },
     {
-      "circuit": "LED: anma akımı için hesaplanan seri dirençle — 13 parça, 13 karşılaştırma",
-      "quantity": "Ters akım (en büyük hata: ntc.dsc.led-0402)",
+      "circuit": "LED: anma akımı için hesaplanan seri dirençle — 14 parça, 14 karşılaştırma",
+      "quantity": "Ters akım (en büyük hata: ntc.dsc.tsal6200)",
       "unit": "A",
       "reference": "ters kutuplamada akım yok",
       "expected": 0,
-      "actual": 5.0000048545939536e-12,
-      "absoluteError": 5.0000048545939536e-12,
-      "relativeError": 5.0000048545939536e-12,
+      "actual": 6.751653458536566e-12,
+      "absoluteError": 6.751653458536566e-12,
+      "relativeError": 6.751653458536566e-12,
       "tolerance": 1e-7,
       "absolute": true,
-      "parts": 13,
-      "comparisons": 13
+      "parts": 14,
+      "comparisons": 14
     },
     {
       "circuit": "RGB LED: her renk kendi seri direnciyle — 1 parça, 1 karşılaştırma",
@@ -287,7 +287,7 @@
       "comparisons": 9
     },
     {
-      "circuit": "MOSFET (N kanal): 10 V kapı sürüşünde iletim direnci, V_GS = 0 iken kesim — 68 parça, 68 karşılaştırma",
+      "circuit": "MOSFET (N kanal): 10 V kapı sürüşünde iletim direnci, V_GS = 0 iken kesim — 70 parça, 70 karşılaştırma",
       "quantity": "Savak akımı (iletimde) (en büyük hata: ntc.dsc.2n7002.sot-23)",
       "unit": "A",
       "reference": "Shichman–Hodges: I = β·(V_ov·V_DS − V_DS²/2), yük doğrusuyla kapalı çözüm",
@@ -297,25 +297,25 @@
       "relativeError": 1.2042307384013889e-13,
       "tolerance": 0.0001,
       "absolute": false,
-      "parts": 68,
-      "comparisons": 68
+      "parts": 70,
+      "comparisons": 70
     },
     {
-      "circuit": "MOSFET (N kanal): 10 V kapı sürüşünde iletim direnci, V_GS = 0 iken kesim — 68 parça, 68 karşılaştırma",
-      "quantity": "İletim direnci V_DS/I_D (en büyük hata: ntc.dsc.irlr2905.dpak)",
+      "circuit": "MOSFET (N kanal): 10 V kapı sürüşünde iletim direnci, V_GS = 0 iken kesim — 70 parça, 70 karşılaştırma",
+      "quantity": "İletim direnci V_DS/I_D (en büyük hata: ntc.dsc.irf7413.soic-8)",
       "unit": "Ω",
       "reference": "1/(β·(V_ov − V_DS/2))",
-      "expected": 0.009529448982105273,
-      "actual": 0.009529448993726649,
-      "absoluteError": 1.1621375736736717e-11,
-      "relativeError": 1.219522320604238e-9,
+      "expected": 0.011000048480384482,
+      "actual": 0.01100004849562612,
+      "absoluteError": 1.5241637812968278e-11,
+      "relativeError": 1.385597330788813e-9,
       "tolerance": 0.002,
       "absolute": false,
-      "parts": 68,
-      "comparisons": 68
+      "parts": 70,
+      "comparisons": 70
     },
     {
-      "circuit": "MOSFET (N kanal): 10 V kapı sürüşünde iletim direnci, V_GS = 0 iken kesim — 68 parça, 68 karşılaştırma",
+      "circuit": "MOSFET (N kanal): 10 V kapı sürüşünde iletim direnci, V_GS = 0 iken kesim — 70 parça, 70 karşılaştırma",
       "quantity": "Kesimde savak akımı (en büyük hata: ntc.dsc.2n7000.to-92)",
       "unit": "A",
       "reference": "V_GS = 0 iken akım yok",
@@ -325,11 +325,11 @@
       "relativeError": 2.0010000767456405e-11,
       "tolerance": 1e-7,
       "absolute": true,
-      "parts": 68,
-      "comparisons": 68
+      "parts": 70,
+      "comparisons": 70
     },
     {
-      "circuit": "MOSFET (P kanal): 10 V kapı sürüşünde iletim direnci, V_GS = 0 iken kesim — 20 parça, 20 karşılaştırma",
+      "circuit": "MOSFET (P kanal): 10 V kapı sürüşünde iletim direnci, V_GS = 0 iken kesim — 24 parça, 24 karşılaştırma",
       "quantity": "Savak akımı (iletimde) (en büyük hata: ntc.dsc.bss84.sot-23)",
       "unit": "A",
       "reference": "Shichman–Hodges: I = β·(V_ov·V_DS − V_DS²/2), yük doğrusuyla kapalı çözüm",
@@ -339,11 +339,11 @@
       "relativeError": 4.692336433530891e-13,
       "tolerance": 0.0001,
       "absolute": false,
-      "parts": 20,
-      "comparisons": 20
+      "parts": 24,
+      "comparisons": 24
     },
     {
-      "circuit": "MOSFET (P kanal): 10 V kapı sürüşünde iletim direnci, V_GS = 0 iken kesim — 20 parça, 20 karşılaştırma",
+      "circuit": "MOSFET (P kanal): 10 V kapı sürüşünde iletim direnci, V_GS = 0 iken kesim — 24 parça, 24 karşılaştırma",
       "quantity": "İletim direnci V_DS/I_D (en büyük hata: ntc.dsc.irf4905.to-220)",
       "unit": "Ω",
       "reference": "1/(β·(V_ov − V_DS/2))",
@@ -353,11 +353,11 @@
       "relativeError": 1.4041767056054744e-9,
       "tolerance": 0.002,
       "absolute": false,
-      "parts": 20,
-      "comparisons": 20
+      "parts": 24,
+      "comparisons": 24
     },
     {
-      "circuit": "MOSFET (P kanal): 10 V kapı sürüşünde iletim direnci, V_GS = 0 iken kesim — 20 parça, 20 karşılaştırma",
+      "circuit": "MOSFET (P kanal): 10 V kapı sürüşünde iletim direnci, V_GS = 0 iken kesim — 24 parça, 24 karşılaştırma",
       "quantity": "Kesimde savak akımı (en büyük hata: ntc.dsc.ao3401a.sot-23)",
       "unit": "A",
       "reference": "V_GS = 0 iken akım yok",
@@ -367,8 +367,8 @@
       "relativeError": 2.0009999959980004e-11,
       "tolerance": 1e-7,
       "absolute": true,
-      "parts": 20,
-      "comparisons": 20
+      "parts": 24,
+      "comparisons": 24
     },
     {
       "circuit": "JFET (N kanal): V_GS = 0 iken doyma akımı — 10 parça, 10 karşılaştırma",
