@@ -3,20 +3,20 @@
   "package": "@notreda/simulation",
   "generatedBy": "scripts/generate-catalog.ts",
   "summary": {
-    "total": 503,
+    "total": 504,
     "byCapability": {
       "validated-full": 23,
-      "validated-simplified": 480
+      "validated-simplified": 481
     },
     "byDomain": {
       "connectivity": 6,
-      "analog": 208,
+      "analog": 209,
       "mixed": 180,
       "instrument": 7,
       "digital": 100,
       "microcontroller": 2
     },
-    "simulationReady": 503
+    "simulationReady": 504
   },
   "models": [
     {
@@ -98231,6 +98231,169 @@
         "reference": "Defter programlarının devre üzerinde yürütülmesi: G/Ç, PWM, ADC, kesme, seri kapı, I²C ve SPI zamanlaması",
         "tests": [
           "tests/sketch/boards.test.ts"
+        ]
+      }
+    },
+    {
+      "modelId": "own-part",
+      "aliases": [],
+      "displayName": {
+        "tr": "Kullanıcının tanımladığı parça",
+        "en": "Part defined by the user"
+      },
+      "category": "basic",
+      "domain": "analog",
+      "capability": "validated-simplified",
+      "capabilityLabel": "Basitleştirilmiş ve doğrulanmış",
+      "fidelity": "behavioral",
+      "analyses": {
+        "dc": true,
+        "ac": true,
+        "transient": true,
+        "digital": false
+      },
+      "pins": [
+        {
+          "id": "p1",
+          "optional": true
+        },
+        {
+          "id": "p2",
+          "optional": true
+        },
+        {
+          "id": "p3",
+          "optional": true
+        },
+        {
+          "id": "p4",
+          "optional": true
+        },
+        {
+          "id": "p5",
+          "optional": true
+        },
+        {
+          "id": "p6",
+          "optional": true
+        },
+        {
+          "id": "p7",
+          "optional": true
+        },
+        {
+          "id": "p8",
+          "optional": true
+        },
+        {
+          "id": "p9",
+          "optional": true
+        },
+        {
+          "id": "p10",
+          "optional": true
+        },
+        {
+          "id": "p11",
+          "optional": true
+        },
+        {
+          "id": "p12",
+          "optional": true
+        },
+        {
+          "id": "p13",
+          "optional": true
+        },
+        {
+          "id": "p14",
+          "optional": true
+        },
+        {
+          "id": "p15",
+          "optional": true
+        },
+        {
+          "id": "p16",
+          "optional": true
+        }
+      ],
+      "parameters": [
+        {
+          "name": "behavior",
+          "type": "string",
+          "description": "Parçanın kuralları (JSON; uygulama formdan üretir).",
+          "default": "{\"supply\":null,\"rules\":[]}"
+        },
+        {
+          "name": "input1",
+          "type": "number",
+          "unit": "",
+          "description": "1. ayarlanabilir değer.",
+          "default": 0,
+          "live": true
+        },
+        {
+          "name": "input2",
+          "type": "number",
+          "unit": "",
+          "description": "2. ayarlanabilir değer.",
+          "default": 0,
+          "live": true
+        },
+        {
+          "name": "input3",
+          "type": "number",
+          "unit": "",
+          "description": "3. ayarlanabilir değer.",
+          "default": 0,
+          "live": true
+        },
+        {
+          "name": "input4",
+          "type": "number",
+          "unit": "",
+          "description": "4. ayarlanabilir değer.",
+          "default": 0,
+          "live": true
+        },
+        {
+          "name": "switch1",
+          "type": "boolean",
+          "description": "1. açık/kapalı ayarı.",
+          "default": false,
+          "live": true
+        },
+        {
+          "name": "switch2",
+          "type": "boolean",
+          "description": "2. açık/kapalı ayarı.",
+          "default": false,
+          "live": true
+        },
+        {
+          "name": "switch3",
+          "type": "boolean",
+          "description": "3. açık/kapalı ayarı.",
+          "default": false,
+          "live": true
+        },
+        {
+          "name": "switch4",
+          "type": "boolean",
+          "description": "4. açık/kapalı ayarı.",
+          "default": false,
+          "live": true
+        }
+      ],
+      "limitations": [
+        "Davranış kullanıcının seçtiği kurallardan oluşur; gerçek bir parçanın veri sayfasıyla karşılaştırılmamıştır.",
+        "Mantık girişlerinin eşiği beslemenin yarısıdır; çıkış direnci 50 Ω alınır. Gecikme, sıcaklık ve sınır değerler modellenmez."
+      ],
+      "validation": {
+        "reference": "Her kural türünün ucundaki gerilim ve akım, elle hesapla",
+        "tests": [
+          "tests/models/own-part.test.ts"
         ]
       }
     }

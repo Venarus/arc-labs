@@ -150,6 +150,8 @@ export const en: MessageShape<Messages> = {
     quickTitle: 'Most used',
     quickTip: '{name}: click and choose its place on the bench, or drag it there',
     allParts: 'All parts',
+    ownParts: 'My own parts',
+    newPart: 'New part',
     quickName: {
       'breadboard-half-400': 'Breadboard',
       'board-arduino-uno-r3': 'Arduino',

@@ -24,6 +24,9 @@ import { CONTRACT_VERSION, type ComponentDefinition } from '@notreda/shared';
 import { convertDefinition, supportById, SUPPORT_MATRIX_ASSET_PATH, toAssetPath, type SupportMatrixDocument } from '../integration/components/conversion';
 import { loadExpansions, type ExpansionPackageInfo } from '../integration/components/expansions';
 import { setLibraryCatalog } from '../integration/components/libraryCatalog';
+import { ownAssetUrl } from '../integration/ownParts/picture';
+import { definitionFor, ownPartsStore } from '../integration/ownParts/store';
+import { session } from '../renderer/app/services';
 
 /** Definitions are requested a few at a time, so the interface stays responsive while they load. */
 const DEFINITION_BATCH = 12;
@@ -150,15 +153,19 @@ const adapter: NotredaModule<'@notreda/components'> = {
         const definitions = await (core ??= loadDefinitions(library, catalog, support, context));
         // Started once the core library is delivered; the host asks again when `onDidChange` fires.
         expansions ??= loadExpansionPackages();
-        return expansionDefinitions.length > 0 ? [...definitions, ...expansionDefinitions] : definitions;
+        const own = ownPartsStore.getState().parts.map(definitionFor);
+        return expansionDefinitions.length > 0 || own.length > 0 ? [...definitions, ...expansionDefinitions, ...own] : definitions;
       },
       onDidChange(listener) {
         listeners.add(listener);
+        const off = ownPartsStore.subscribe(listener);
         return () => {
+          off();
           listeners.delete(listener);
         };
       },
-      resolveAssetUrl: (relativePath) => context.assets.resolveUrl(relativePath),
+      // The parts of the user have no files: their models are made when they are asked for.
+      resolveAssetUrl: (relativePath) => ownAssetUrl(relativePath, session.getDocument()?.definitions ?? []) ?? context.assets.resolveUrl(relativePath),
     };
   },
   deactivate() {

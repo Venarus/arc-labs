@@ -149,6 +149,8 @@ export const tr = {
     quickTitle: 'Sık kullanılanlar',
     quickTip: '{name}: tıklayın ve tezgâhta yerini seçin ya da sürükleyip bırakın',
     allParts: 'Tüm parçalar',
+    ownParts: 'Kendi parçalarım',
+    newPart: 'Yeni parça',
     quickName: {
       'breadboard-half-400': 'Breadboard',
       'board-arduino-uno-r3': 'Arduino',

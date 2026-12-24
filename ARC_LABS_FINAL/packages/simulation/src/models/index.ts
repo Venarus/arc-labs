@@ -28,6 +28,7 @@ import { PORT_EXPANDER_MODELS } from './library/portExpanders.ts';
 import { MODULE_MODELS } from './library/modules.ts';
 import { MOTOR_DRIVER_MODELS } from './library/motorDrivers.ts';
 import { OPTO_MODELS } from './library/opto.ts';
+import { OWN_PART_MODELS } from './library/ownPart.ts';
 import { POWER_CONVERTER_MODELS } from './library/powerConverters.ts';
 import { PWM_CONTROLLER_MODELS } from './library/pwmControllers.ts';
 import { SEMICONDUCTOR_MODELS } from './library/semiconductors.ts';
@@ -76,6 +77,7 @@ export function builtinModels(): ComponentSimulationModel[] {
     ...LAB_INSTRUMENT_MODELS,
     ...MICROCONTROLLER_MODELS,
     ...BOARD_MODELS,
+    ...OWN_PART_MODELS,
   ];
 }
 

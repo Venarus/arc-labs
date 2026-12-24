@@ -16,9 +16,9 @@ kayıtlardır; elle yazılmış iddia içermez.
 
 ## Özet
 
-- Kayıtlı model: **503**
+- Kayıtlı model: **504**
 - Tam uygulanmış ve doğrulanmış: **23**
-- Basitleştirilmiş ve doğrulanmış: **480**
+- Basitleştirilmiş ve doğrulanmış: **481**
 - Deneysel: **0**
 - Uygulanmadı (yalnızca kayıt arayüzü): **0**
 
@@ -652,6 +652,7 @@ Simülasyon, fiziksel bir devrenin güvenliğini garanti etmez.
 | `mcu-8085` | Intel 8085 | mixed | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | ✓ | `tests/sketch/boards.test.ts` |
 | `mcu-z80` | Zilog Z80 | mixed | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | ✓ | `tests/sketch/boards.test.ts` |
 | `mcu-65c02` | WDC 65C02 | mixed | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | ✓ | `tests/sketch/boards.test.ts` |
+| `own-part` | Kullanıcının tanımladığı parça | analog | Basitleştirilmiş ve doğrulanmış | davranışsal | ✓ | ✓ | ✓ | — | `tests/models/own-part.test.ts` |
 
 ## Model sınırlamaları
 
@@ -5389,4 +5390,11 @@ Doğrulama: Defter programlarının devre üzerinde yürütülmesi: G/Ç, PWM, A
 - Program, uygulamanın kendi Arduino C++ yorumlayıcısında çalışır; gerçek makine kodu üretilmez. Komut süreleri işlemci ailesinin ortalamasıdır: delay(), millis(), PWM, kesme ve veri yolu zamanları doğrudur, çevrim sayan kod değildir.
 - Desteklenmeyen dil özellikleri (şablon tanımı, std::, gömülü assembler, ISR(...) vektörleri, donanım yazmaçlarının çoğu) satır numarasıyla bildirilir. Wi-Fi yalnız ESP32, ESP8266 ve Pico W'de ve sanal ağda çalışır; Bluetooth, dosya sistemi ve FreeRTOS görevleri yoktur.
 - Bacaklar sabit çıkış direnci ve ideal eşiklerle modellenir; bacak başına akım sınırı ve koruma diyotları yoktur.
+
+### `own-part` — Kullanıcının tanımladığı parça
+
+Doğrulama: Her kural türünün ucundaki gerilim ve akım, elle hesapla
+
+- Davranış kullanıcının seçtiği kurallardan oluşur; gerçek bir parçanın veri sayfasıyla karşılaştırılmamıştır.
+- Mantık girişlerinin eşiği beslemenin yarısıdır; çıkış direnci 50 Ω alınır. Gecikme, sıcaklık ve sınır değerler modellenmez.
 

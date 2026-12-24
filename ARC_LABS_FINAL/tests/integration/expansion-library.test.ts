@@ -127,7 +127,7 @@ describe('expansion packages of the component library', () => {
       // part-specific model whose values come from the manufacturer's datasheet (L293D, L298N, L79xx,
       // L79Lxx, LM337); 113 connectors and holders only connect. No part is left without a model
       // (tests/integration/expansion-simulation.test.ts).
-      simulation: { simulationDataUnverified: 1572, simulationDatasheetModel: 5, simulationConnectivity: 113 },
+      simulation: { simulationDataUnverified: 1571, simulationDatasheetModel: 6, simulationConnectivity: 113 },
       // A drawn generic symbol or a generated block - never "verified", because the pin functions are not.
       schematic: { schematicPinsUnverified: 536, schematicBlockPinsUnverified: 1142, schematicPrototyping: 12 },
       // 739 verified land patterns of the package, 106 rows of wire pads for parts that stay off the

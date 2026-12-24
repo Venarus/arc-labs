@@ -11,6 +11,8 @@ import { normalizeForSearch } from '../app/commandCatalogue';
 import { contextMenuEntries, libraryContextMenuEntries } from '../app/commands';
 import { useSession, useSimpleView, useStore, useT, type Translation } from '../app/hooks';
 import { addToProject } from '../app/placement';
+import { definitionFor, ownPartsStore } from '../../integration/ownParts/store';
+import { openTool } from '../tools/registry';
 import { QUICK_PARTS } from '../app/quickParts';
 import { beginLibraryDrag, endLibraryDrag, registry, resolveDefinition, setSelection, toggleFavorite, togglePanel } from '../app/services';
 import { libraryStore, settingsStore, uiStore } from '../app/stores';
@@ -398,6 +400,7 @@ function QuickPart({ definition, name, thumbnailUrl, canAdd }: { definition: Com
 function LibraryTab() {
   const { t, tx, language } = useT();
   const available = useStore(libraryStore, (state) => state.available);
+  const ownParts = useStore(ownPartsStore, (state) => state.parts);
   const definitions = useStore(libraryStore, (state) => state.definitions);
   const libraryById = useStore(libraryStore, (state) => state.byId);
   const favorites = useStore(settingsStore, (state) => state.settings.favorites);
@@ -575,6 +578,18 @@ function LibraryTab() {
               const definition = libraryById.get(id);
               return definition ? [<QuickPart key={id} definition={definition} name={t(`library.quickName.${id}`)} thumbnailUrl={assetUrl(definition.assets.thumbnail)} canAdd={hasDocument} />] : [];
             })}
+          </div>
+          <h3 className="nl-library__heading">{t('library.ownParts')}</h3>
+          <div className="nl-quickparts__grid">
+            {ownParts.map((part) => (
+              <QuickPart key={part.id} definition={definitionFor(part)} name={part.name} thumbnailUrl={assetUrl(definitionFor(part).assets.thumbnail)} canAdd={hasDocument} />
+            ))}
+            <button type="button" className="nl-quickpart" disabled={!hasDocument} data-testid="library-own-part" onClick={() => openTool('own-part')}>
+              <span className="nl-quickpart__picture">
+                <Plus size={22} strokeWidth={1.4} />
+              </span>
+              <span className="nl-quickpart__name">{t('library.newPart')}</span>
+            </button>
           </div>
           <h3 className="nl-library__heading">{t('library.allParts')}</h3>
         </section>

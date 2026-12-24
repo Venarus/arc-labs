@@ -2,7 +2,7 @@
  * The tools of the application: everything that is neither drawing nor running a circuit. The tools button of
  * the toolbar, the menu "Tools" and the command palette all list this table, so a new tool is one entry here.
  */
-import { BatteryMedium, Blocks, BookOpenCheck, Bot, Box, Camera, CircuitBoard, Clapperboard, ClipboardList, Copy, Dices, GraduationCap, Lamp, MessageCircleQuestionMark, Puzzle, SearchX, ShoppingCart, Sparkles, Stethoscope, Upload, Wifi } from 'lucide-react';
+import { BatteryMedium, Blocks, BookOpenCheck, Bot, Box, Camera, CircuitBoard, Clapperboard, ClipboardList, Copy, Dices, GraduationCap, Lamp, MessageCircleQuestionMark, PackagePlus, Puzzle, SearchX, ShoppingCart, Sparkles, Stethoscope, Upload, Wifi } from 'lucide-react';
 import type { ComponentType, ReactNode } from 'react';
 import { useStore } from '../app/hooks';
 import { projectController } from '../app/projectController';
@@ -23,6 +23,7 @@ import { EnclosureCard } from './make/EnclosureCard';
 import { GuideCard } from './make/GuideCard';
 import { ShoppingCard } from './make/ShoppingCard';
 import { VideoCard } from './make/VideoCard';
+import { OwnPartCard } from './ownPart/OwnPartCard';
 import { BatteryCard } from './try/BatteryCard';
 import { FaultCard } from './try/FaultCard';
 import { ToleranceCard } from './try/ToleranceCard';
@@ -82,6 +83,15 @@ export const TOOLS: readonly ToolEntry[] = [
     text: ['Breadboard fotoğrafını tezgâha aktarmayı dener (dil modeli ister)', 'Tries to read a photo of a breadboard (needs a language model)'],
     keywords: ['yapay zeka', 'ai', 'fotoğraf', 'resim', 'kamera', 'photo', 'image', 'camera'],
     card: PhotoCard,
+  },
+  {
+    id: 'own-part',
+    group: 'ai',
+    icon: <PackagePlus {...ICON} />,
+    title: ['Kendi parçanı ekle', 'Add your own part'],
+    text: ['Kütüphanede olmayan bir parçayı formla tanımlayın, kod yazmadan', 'Describe a part the library does not have in a form, without code'],
+    keywords: ['parça', 'bileşen', 'özel', 'ekle', 'sensör', 'modül', 'custom', 'component', 'own', 'library'],
+    card: OwnPartCard,
   },
   {
     id: 'lessons',

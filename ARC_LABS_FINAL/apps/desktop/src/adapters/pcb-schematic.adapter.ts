@@ -13,6 +13,8 @@ import pcbSchematicPackage from '@notreda/pcb-schematic/package.json';
 import EngineWorker from '@notreda/pcb-schematic/workers/engine.worker?worker';
 import { CONTRACT_VERSION } from '@notreda/shared';
 import { expansionFootprint } from '../integration/components/libraryCatalog';
+import { ownAssetUrl } from '../integration/ownParts/picture';
+import { ownFootprint } from '../integration/ownParts/store';
 import { createEdaId } from '../integration/eda/ids';
 import { describeBoard, setBoardSource } from '../integration/eda/boardInfo';
 import { EdaService } from '../integration/eda/service';
@@ -57,7 +59,7 @@ const surfaceHost: EdaSurfaceHost = {
     if (!result.ok) showError(result.error, 'export');
     else if (result.value) reportDiagnostic('info', 'project', i18n.t('messages.exported', { path: result.value.filePath }));
   },
-  assetUrl: (relativePath) => new URL(`module-assets/${relativePath}`, document.baseURI).toString(),
+  assetUrl: (relativePath) => ownAssetUrl(relativePath, session.getDocument()?.definitions ?? []) ?? new URL(`module-assets/${relativePath}`, document.baseURI).toString(),
   quality: () => settingsStore.getState().settings.viewport.quality,
   showWorkspace: (kind) => setWorkspace(WORKSPACE_OF[kind]),
 };
@@ -103,7 +105,7 @@ const adapter: NotredaModule<'@notreda/pcb-schematic'> = {
         },
         resolve: resolveDefinition,
         definitions: () => libraryStore.getState().definitions,
-        footprint: expansionFootprint,
+        footprint: (id) => expansionFootprint(id) ?? ownFootprint(id, session.getDocument()?.definitions),
         createId: createEdaId,
         locale: language,
         getSelection: () => uiStore.getState().selection,
