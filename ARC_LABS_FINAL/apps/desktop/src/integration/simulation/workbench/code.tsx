@@ -531,7 +531,9 @@ function BoardCode({ board, project, picker }: { board: BoardPart; project: Proj
             {fault !== null ? s('codeStopped') : changed ? s('codeChanged') : s('codeRunning')}
           </span>
         )}
-        {!live || changed ? (
+        {/* One run button: in the simple view the toolbar starts the circuit, which is what "load and run" does with
+            a live analysis. A changed program of a running board is still loaded here, and Ctrl+Enter works in both views. */}
+        {(simple && project.settings.simulation.analysis === 'interactive' ? live && changed : !live || changed) ? (
           <Button
             variant="primary"
             icon={live ? <Upload {...ICON} /> : <Play {...ICON} />}

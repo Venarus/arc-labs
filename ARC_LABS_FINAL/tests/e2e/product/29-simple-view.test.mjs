@@ -256,8 +256,22 @@ test('a circuit with a board shows its code; nothing overlaps on small windows a
   await page.waitForSelector(byId('sim-tab-mcu'));
   await page.waitForSelector(byId('sim-code-live'));
   assert.equal(await count('sim-code-stop'), 0, 'the toolbar stops the circuit');
+  assert.equal(await count('sim-code-run'), 0);
   await page.click(byId('right-collapse'));
   await screenshot(page, 'urun-83-sade-simulasyon');
+
+  // A program that was changed while the board runs is loaded from the editor; stopped, the one run button does it.
+  const editor = page.locator(`${byId('sim-workbench')} textarea`).first();
+  await editor.press('Control+End');
+  await editor.pressSequentially('\n// deneme');
+  await page.waitForSelector(byId('sim-code-run'));
+  await page.click(byId('toolbar-sim-stop'));
+  await page.waitForSelector(byId('toolbar-sim-start'));
+  await page.waitForSelector(byId('sim-code-run'), { state: 'detached' });
+  await page.click(byId('toolbar-sim-start'));
+  await page.waitForSelector(byId('sim-code-live'));
+  const sketches = await page.evaluate(() => JSON.stringify(window.__NOTREDA_TEST_HOOK__.session.getDocument().extensions));
+  assert.ok(sketches.includes('// deneme'), 'the edited program is what was started');
   await page.click(byId('toolbar-sim-stop'));
 
   for (const language of ['tr', 'en']) {

@@ -1,4 +1,4 @@
-import { BookOpen, CircuitBoard, Cpu, Play, Spline, X } from 'lucide-react';
+import { BookOpen, CircuitBoard, Cpu, Spline, X } from 'lucide-react';
 import { actions } from '../app/actions';
 import { useSession, useSimpleView, useStore, useT } from '../app/hooks';
 import { nextStep, type NextStep } from '../app/nextStep';
@@ -47,7 +47,7 @@ export function StartCard() {
   );
 }
 
-/** One line at the foot of the bench that says what comes next, with the button that does it. */
+/** One line at the foot of the bench that says what comes next. The run button it speaks of glows in the toolbar meanwhile. */
 export function NextStepHint() {
   const { t } = useT();
   const step = useNextStep();
@@ -59,11 +59,6 @@ export function NextStepHint() {
       {step === 'wire' && !drawing && (
         <Button variant="secondary" icon={<Spline {...ICON_SMALL} />} data-testid="next-step-wire" onClick={() => uiStore.setState({ tool: 'wire' })}>
           {t('viewport.toolWire')}
-        </Button>
-      )}
-      {step === 'run' && (
-        <Button variant="secondary" icon={<Play {...ICON_SMALL} />} data-testid="next-step-run" onClick={actions.startSimulation}>
-          {t('toolbar.start')}
         </Button>
       )}
       <IconButton label={t('viewport.nextDismiss')} icon={<X {...ICON} />} data-testid="next-step-dismiss" onClick={() => void updateSettings({ ui: { hints: false } })} />

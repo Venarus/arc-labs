@@ -376,7 +376,7 @@ export const tr = {
     nextParts: 'Sıradaki adım: soldan bir parça seçip breadboard’a yerleştirin.',
     nextWire: 'Sıradaki adım: parçaları kabloyla birleştirin.',
     nextWireDrawing: 'Önce bir deliğe ya da bacağa, sonra bağlanacağı yere tıklayın.',
-    nextRun: 'Kablolar tamamsa devreyi çalıştırın.',
+    nextRun: 'Kablolar tamamsa sağ üstteki Çalıştır düğmesine basın.',
     nextDismiss: 'İpuçlarını kapat (Ayarlar’dan geri açılır)',
     unresolvedTitle: 'Şematikte var, tezgâhta eksik',
     unresolvedConnections: 'Tel ile kurulmamış {count} bağlantı: {list}',
@@ -942,7 +942,7 @@ export const tr = {
     gettingStartedText: 'Karşılama ekranından yeni bir proje oluşturun veya mevcut bir .arclabs dosyasını açın. Çalışma alanının ortasındaki 3D görünüm tasarım alanınızdır; soldaki panelden parça seçer, tıkladığınız parçanın değerlerini sağda açılan bölümden değiştirirsiniz.',
     viewsTitle: 'Sade ve ayrıntılı görünüm',
     viewsText:
-      'Arc Labs sade görünümle açılır: sık kullanılan parçalar resimleriyle solda, tek bir Çalıştır düğmesi sağ üstte durur; bir parçaya tıklayınca değerleri tezgâhın üzerinde küçük bir kartta görünür ve tezgâhın altında sıradaki adım yazar. Ölçü aletleri Simülasyon çalışma alanında “Ölçü aletleri” menüsünde, analiz türü “Analiz” düğmesinin arkasındadır. Durum çubuğunun sağındaki “Ayrıntılı” bütün araçları, sekmeleri, süzgeçleri ve teknik bilgileri açar; “Sade” geri döner. İki görünüm aynı projeyi gösterir ve aynı işlevlere sahiptir.',
+      'Arc Labs sade görünümle açılır: sık kullanılan parçalar resimleriyle solda, tek bir Çalıştır düğmesi sağ üstte durur; bir parçaya tıklayınca değerleri tezgâhın üzerinde küçük bir kartta görünür ve tezgâhın altında sıradaki adım yazar. Ölçü aletleri Simülasyon çalışma alanında “Ölçü aletleri” menüsünde, analiz türü “Analiz” düğmesinin arkasındadır. Kod sekmesindeki programı da aynı Çalıştır düğmesi karta yükler. Durum çubuğunun sağındaki “Ayrıntılı” bütün araçları, sekmeleri, süzgeçleri ve teknik bilgileri açar; “Sade” geri döner. İki görünüm aynı projeyi gösterir ve aynı işlevlere sahiptir.',
     benchTitle: '3D tezgâh',
     benchText:
       'Kütüphanedeki bir bileşeni tezgâha sürükleyip yerine bırakın; ya da “Projeye ekle” düğmesine basın, imleci tezgâha götürün ve tıklayarak bırakın (bu yolda R tuşu bırakmadan önce döndürür). Bacakları breadboard deliklerinin üzerine getirdiğinizde bileşen yerine oturur ve şeritlerle bağlanır. Kablo Çiz aracıyla önce bir pine ya da deliğe, sonra ikincisine tıklayın; kablolar kendiliğinden renklenir (besleme kırmızı, toprak siyah, her sinyal ayrı renk). Seçili parçayı sürükleyerek taşır, R ile döndürür, Del ile silersiniz. Sağ tuşla sürüklemek görünümü döndürür, orta tuşla (ya da Shift + sağ tuşla) sürüklemek kaydırır, tekerlek yakınlaştırır.',
@@ -954,7 +954,7 @@ export const tr = {
       'Simülasyon çalışma alanında analiz türünü seçin (DC çalışma noktası, geçici durum, AC taraması, DC taraması ya da canlı) ve Çalıştır’a basın. Sonuçlar tabloda ve grafikte görünür; LED’ler 3D görünümde hesaplanan akımla yanar. Canlı analizde Kontroller sekmesinden butonlara basın, sıcaklık ve uzaklık gibi değerleri kaydırın; Ekranlar sekmesi çalışan ekranları, LED’leri ve motorları büyük gösterir. Multimetre, osiloskop, fonksiyon üreteci, güç kaynağı ve lojik analizör sekmelerinde uçları bileşen ve pin seçerek bağlayın. Devre değişirse eski sonuç “güncel değil” olarak işaretlenir. Simülasyon sonuçları gerçek devrenin elektriksel güvenliği için garanti değildir.',
     programTitle: 'Karta program yazmak',
     programText:
-      'Simülasyon › Kod sekmesi Arduino, ESP32, Pico, STM32 gibi kartlara program yazmak içindir. “Devreme göre kod oluştur” karta bağladığınız parçalardan çalışan bir ilk program hazırlar; örneklerden, boş bir koddan ya da bir .ino dosyasından da başlayabilirsiniz. “Yükle ve çalıştır” programı karta yükleyip simülasyonu başlatır. Yanlışlar satır numarasıyla editörün altında yazar. Yaygın kitaplıklar hazırdır: “#include <” yazınca listelenir. Seri Port, Bacaklar ve HEX bölümleri editörün yanındadır; Arduino Uno ve Nano derlenmiş .hex dosyasını da çalıştırır. WiFi ve Bluetooth benzetilmez.',
+      'Simülasyon › Kod sekmesi Arduino, ESP32, Pico, STM32 gibi kartlara program yazmak içindir. “Devreme göre kod oluştur” karta bağladığınız parçalardan çalışan bir ilk program hazırlar; örneklerden, boş bir koddan ya da bir .ino dosyasından da başlayabilirsiniz. “Yükle ve çalıştır” (sade görünümde sağ üstteki Çalıştır) programı karta yükleyip simülasyonu başlatır. Yanlışlar satır numarasıyla editörün altında yazar. Yaygın kitaplıklar hazırdır: “#include <” yazınca listelenir. Seri Port, Bacaklar ve HEX bölümleri editörün yanındadır; Arduino Uno ve Nano derlenmiş .hex dosyasını da çalıştırır. WiFi ve Bluetooth benzetilmez.',
     schematicTitle: 'Şematik',
     schematicText:
       'Tezgâhta kurduğunuz devrenin şeması kendiliğinden oluşur. Şemada eklediğiniz bileşen projeye eklenir ve tezgâhta yerleştirilmeyi bekler; çizdiğiniz bağlantı simülasyonda ve kartta geçerlidir, tezgâhta ise kablosu çekilene kadar “çözülmemiş” olarak listelenir. Tezgâhta fiziksel olarak kurulu bir bağlantı şemadan kaldırılamaz.',
