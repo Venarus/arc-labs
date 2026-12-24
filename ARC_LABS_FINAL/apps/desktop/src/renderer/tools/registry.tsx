@@ -2,15 +2,19 @@
  * The tools of the application: everything that is neither drawing nor running a circuit. The tools button of
  * the toolbar, the menu "Tools" and the command palette all list this table, so a new tool is one entry here.
  */
-import { BatteryMedium, ClipboardList, Dices, GraduationCap, Puzzle, SearchX, Stethoscope } from 'lucide-react';
+import { BatteryMedium, BookOpenCheck, Box, CircuitBoard, ClipboardList, Dices, GraduationCap, Puzzle, SearchX, ShoppingCart, Stethoscope } from 'lucide-react';
 import type { ComponentType, ReactNode } from 'react';
 import { useStore } from '../app/hooks';
+import { projectController } from '../app/projectController';
 import { setWorkspace } from '../app/services';
 import { uiStore } from '../app/stores';
 import { AdvisorCard } from './Advisor';
 import { HomeworkCard } from './learn/HomeworkCard';
 import { LessonCard } from './learn/LessonCard';
 import { PuzzleCard } from './learn/PuzzleCard';
+import { EnclosureCard } from './make/EnclosureCard';
+import { GuideCard } from './make/GuideCard';
+import { ShoppingCard } from './make/ShoppingCard';
 import { BatteryCard } from './try/BatteryCard';
 import { FaultCard } from './try/FaultCard';
 import { ToleranceCard } from './try/ToleranceCard';
@@ -103,6 +107,42 @@ export const TOOLS: readonly ToolEntry[] = [
     text: ['Gizli bir arızayı ölçerek bulun', 'Find a hidden fault by measuring'],
     keywords: ['arıza', 'kopuk', 'bozuk', 'ölçüm', 'exercise'],
     card: FaultCard,
+  },
+  {
+    id: 'guide',
+    group: 'make',
+    icon: <BookOpenCheck {...ICON} />,
+    title: ['Montaj kılavuzu', 'Assembly guide'],
+    text: ['Devreyi gerçek parçalarla adım adım kurun, PDF alın', 'Build it with real parts, step by step, or as a PDF'],
+    keywords: ['pdf', 'adım', 'kur', 'yazdır', 'print', 'instructions'],
+    card: GuideCard,
+  },
+  {
+    id: 'shopping',
+    group: 'make',
+    icon: <ShoppingCart {...ICON} />,
+    title: ['Alışveriş listesi', 'Shopping list'],
+    text: ['Gerekli parçalar, adetleri ve toplam maliyet', 'The parts, their number and the total cost'],
+    keywords: ['fiyat', 'maliyet', 'satın al', 'bom', 'price', 'cost', 'buy'],
+    card: ShoppingCard,
+  },
+  {
+    id: 'enclosure',
+    group: 'make',
+    icon: <Box {...ICON} />,
+    title: ['Kutu tasarımı', 'Enclosure'],
+    text: ['Karta uygun kutu ve kapak, 3D yazıcı için STL', 'A box with a lid for the board, as STL for a 3D printer'],
+    keywords: ['kutu', 'stl', '3d yazıcı', 'kapak', 'case', 'print'],
+    card: EnclosureCard,
+  },
+  {
+    id: 'kicad',
+    group: 'make',
+    icon: <CircuitBoard {...ICON} />,
+    title: ['KiCad’e aktar', 'Export to KiCad'],
+    text: ['Şemayı ve kartı KiCad projesi olarak kaydeder', 'Saves schematic and board as a KiCad project'],
+    keywords: ['kicad', 'dışa aktar', 'şema', 'pcb', 'export'],
+    run: () => void projectController.exportProject('kicad-project'),
   },
 ];
 

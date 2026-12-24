@@ -120,6 +120,8 @@ export {
   type ManufacturingExportSettings,
   type ManufacturingPackage,
 } from './export/manufacturing';
+export { footprintToBoard } from './geometry/transform';
+export { exportKicad, kicadArchive, type KicadExport, type KicadFile } from './export/kicad/kicad';
 export {
   PAPER_CHOICES,
   PAPER_SIZES,

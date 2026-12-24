@@ -4,6 +4,7 @@
  */
 import { DEFAULT_LANGUAGE, isLanguage, type Language } from '../locales';
 import { ID_PATTERN } from '@notreda/shared';
+import { isShopId, type ShopId } from './shops';
 
 export const POWER_PREFERENCES = ['default', 'high-performance', 'low-power'] as const;
 export type PowerPreference = (typeof POWER_PREFERENCES)[number];
@@ -66,6 +67,8 @@ export interface AppSettings {
     /** The short tour of the first start was shown. */
     tourSeen: boolean;
   };
+  /** Prices the user entered for the shopping list, by component definition, and the shop that is searched. */
+  shopping: { prices: Record<string, number>; currency: string; shop: ShopId };
   /** Favorite component definition ids. */
   favorites: string[];
   /** Commands of the command palette, most recently used first. */
@@ -132,6 +135,7 @@ export const DEFAULT_SETTINGS: AppSettings = {
   recentCommands: [],
   layouts: [],
   learning: { lessons: {}, puzzles: {}, lastLesson: null, tourSeen: false },
+  shopping: { prices: {}, currency: 'TL', shop: 'robotistan' },
 };
 
 type Loose = Record<string, unknown>;
@@ -151,6 +155,13 @@ const asStars = (value: unknown): Record<string, number> =>
       .slice(0, SETTINGS_LIMITS.learned),
   );
 
+const asPrices = (value: unknown): Record<string, number> =>
+  Object.fromEntries(
+    Object.entries(asRecord(value))
+      .filter((entry): entry is [string, number] => idExpression.test(entry[0]) && typeof entry[1] === 'number' && entry[1] >= 0 && entry[1] < 1e7)
+      .slice(0, SETTINGS_LIMITS.learned),
+  );
+
 /**
  * Converts any value into valid settings. Unknown keys are dropped, wrong
  * types fall back to defaults and numbers are clamped to their limits.
@@ -162,6 +173,7 @@ export function sanitizeSettings(input: unknown): AppSettings {
   const viewport = asRecord(source.viewport);
   const performance = asRecord(source.performance);
   const learning = asRecord(source.learning);
+  const shopping = asRecord(source.shopping);
   const defaults = DEFAULT_SETTINGS;
   const favorites = Array.isArray(source.favorites)
     ? [...new Set(source.favorites.filter((entry): entry is string => typeof entry === 'string' && idExpression.test(entry)))].slice(
@@ -232,6 +244,11 @@ export function sanitizeSettings(input: unknown): AppSettings {
       puzzles: asStars(learning.puzzles),
       lastLesson: typeof learning.lastLesson === 'string' && idExpression.test(learning.lastLesson) ? learning.lastLesson : null,
       tourSeen: learning.tourSeen === true,
+    },
+    shopping: {
+      prices: asPrices(shopping.prices),
+      currency: typeof shopping.currency === 'string' && /^[^\s\d]{1,4}$/.test(shopping.currency) ? shopping.currency : defaults.shopping.currency,
+      shop: isShopId(shopping.shop) ? shopping.shop : defaults.shopping.shop,
     },
     recentCommands,
     layouts,

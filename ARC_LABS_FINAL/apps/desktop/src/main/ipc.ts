@@ -45,10 +45,13 @@ import type { RecentProjectsStore } from './services/recentProjects';
 import type { RecoveryStore } from './services/recoveryStore';
 import type { CircuitLibraryStore } from './services/circuitLibraryStore';
 import type { SampleStore } from './services/sampleStore';
+import { shopSearchUrl } from '@notreda/core/src/shared/shops';
 import { sanitizeFileName } from './services/safePath';
 import type { SettingsStore } from './services/settingsStore';
 import type { SimulationHistoryStore } from './services/simulationHistoryStore';
 import type { SimulationRunRecord } from '@notreda/core/src/core/simulation/history';
+
+declare const __NOTREDA_E2E__: boolean;
 
 export interface MainState {
   dirty: boolean;
@@ -228,6 +231,15 @@ export function registerIpcHandlers(deps: IpcDependencies): void {
 
   listen(IPC_CHANNELS.appQuit, () => {
     deps.getWindow()?.close();
+  });
+
+  handle<boolean>(IPC_CHANNELS.appSearchShop, async (payload) => {
+    const request = (payload ?? {}) as { shop?: unknown; query?: unknown };
+    const url = shopSearchUrl(request.shop, request.query);
+    if (!url) throw invalid('Unknown shop or empty query');
+    // Automated tests must not open the browser of the developer.
+    if (!__NOTREDA_E2E__) await shell.openExternal(url);
+    return true;
   });
 
   handle<boolean>(IPC_CHANNELS.windowSetFullScreen, (payload) => {

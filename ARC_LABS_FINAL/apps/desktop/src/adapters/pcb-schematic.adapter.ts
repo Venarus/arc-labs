@@ -8,12 +8,13 @@
  */
 import type { DesignRuleViolation } from '@notreda/core/src/integration/moduleApis';
 import type { NotredaModule } from '@notreda/core/src/integration/moduleTypes';
-import { exportManufacturing, type ExportFile, type ManufacturingPackage, type WorkerLike } from '@notreda/pcb-schematic';
+import { exportKicad, exportManufacturing, kicadArchive, type ExportFile, type ManufacturingPackage, type WorkerLike } from '@notreda/pcb-schematic';
 import pcbSchematicPackage from '@notreda/pcb-schematic/package.json';
 import EngineWorker from '@notreda/pcb-schematic/workers/engine.worker?worker';
 import { CONTRACT_VERSION } from '@notreda/shared';
 import { expansionFootprint } from '../integration/components/libraryCatalog';
 import { createEdaId } from '../integration/eda/ids';
+import { describeBoard, setBoardSource } from '../integration/eda/boardInfo';
 import { EdaService } from '../integration/eda/service';
 import { createLiveSchematic } from '../integration/eda/liveSchematic';
 import type { EdaSurfaceHost, EdaSurfaceKind, EdaView } from '../integration/eda/surface';
@@ -164,6 +165,23 @@ const adapter: NotredaModule<'@notreda/pcb-schematic'> = {
       label: { tr: 'PCB yerleşim dosyası (pick-and-place)', en: 'PCB placement file (pick-and-place)' },
       extension: 'csv',
       export: () => fileOfKind(manufacturingPackage(active), 'pick_place'),
+    });
+
+    setBoardSource(() => {
+      const project = active.sync();
+      return project ? describeBoard(project, active.module.footprints) : null;
+    });
+    context.exchange.registerExporter({
+      id: 'kicad-project',
+      label: { tr: 'KiCad projesi (şema ve kart, .zip)', en: 'KiCad project (schematic and board, .zip)' },
+      extension: 'zip',
+      export: () => {
+        const project = active.sync();
+        if (!project) throw new Error(language() === 'en' ? 'No project is open.' : 'Açık proje yok.');
+        const result = exportKicad(project, active.module.footprints, active.module.symbols, { locale: language() });
+        for (const note of result.notes) reportDiagnostic('info', 'module', `KiCad: ${note}`);
+        return kicadArchive(result);
+      },
     });
 
     const mount = async (container: HTMLElement, kind: EdaSurfaceKind) => {

@@ -9,6 +9,7 @@ import type { ValidationIssue } from '../core/validation/projectValidator';
 import type { LocalizedText, Project } from '@notreda/shared';
 import type { Result } from './result';
 import type { AppSettings, SettingsPatch } from './settings';
+import type { ShopId } from './shops';
 
 export const IPC_CHANNELS = {
   appGetInfo: 'notreda:app:get-info',
@@ -17,6 +18,7 @@ export const IPC_CHANNELS = {
   appSetDocumentState: 'notreda:app:set-document-state',
   appConfirmClose: 'notreda:app:confirm-close',
   appQuit: 'notreda:app:quit',
+  appSearchShop: 'notreda:app:search-shop',
   windowSetFullScreen: 'notreda:window:set-fullscreen',
   projectOpen: 'notreda:project:open',
   projectOpenRecent: 'notreda:project:open-recent',
@@ -204,6 +206,8 @@ export interface NotredaBridge {
     /** Confirms a close request previously announced through `onCloseRequested`. */
     confirmClose(): void;
     quit(): void;
+    /** Opens the search page of a known shop in the browser of the user, who asked for it with a click. */
+    searchShop(shop: ShopId, query: string): Promise<Result<boolean>>;
     onCloseRequested(listener: () => void): Unsubscribe;
     /** A project file was passed to the application (file association, second instance). */
     onOpenFileRequested(listener: (token: string) => void): Unsubscribe;

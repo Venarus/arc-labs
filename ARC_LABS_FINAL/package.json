@@ -47,6 +47,7 @@
     "expansions:check": "node scripts/build-expansions.mjs --check",
     "bench": "node scripts/run-benchmarks.mjs",
     "verify": "npm run build && npm run typecheck && npm run test && npm run test:e2e",
+    "verify:kicad": "node scripts/run-ts-module.mjs tests/tools/verify-kicad.ts",
     "circuits": "node scripts/run-ts-module.mjs education/src/generate.ts",
     "circuits:check": "node scripts/run-ts-module.mjs education/src/generate.ts --check",
     "firmware": "node scripts/build-example-firmware.mjs",

@@ -24,6 +24,7 @@ const bridge: NotredaBridge = {
     setDocumentState: (state) => ipcRenderer.send(IPC_CHANNELS.appSetDocumentState, state),
     confirmClose: () => ipcRenderer.send(IPC_CHANNELS.appConfirmClose),
     quit: () => ipcRenderer.send(IPC_CHANNELS.appQuit),
+    searchShop: (shop, query) => invoke(IPC_CHANNELS.appSearchShop, { shop, query }),
     onCloseRequested: (listener) => subscribe<void>(IPC_EVENTS.closeRequested, () => listener()),
     onOpenFileRequested: (listener) => subscribe<string>(IPC_EVENTS.openFileRequested, listener),
   },

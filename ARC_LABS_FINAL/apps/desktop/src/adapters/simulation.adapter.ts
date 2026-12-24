@@ -16,6 +16,7 @@ import simulationPackage from '@notreda/simulation/package.json';
 import { SimulationService } from '../integration/simulation/service';
 import { observeStrain } from '../integration/simulation/damage';
 import { setFrameDisplay } from '../integration/simulation/recorder';
+import { openSpiceNetlist } from '../integration/simulation/spiceImport';
 import { visualsStore } from '../integration/simulation/visuals';
 import { browserWorkers } from '../integration/simulation/workers';
 import { reportDiagnostic } from '../renderer/app/stores';
@@ -60,6 +61,17 @@ const adapter: NotredaModule<'@notreda/simulation'> = {
         // What the file does not contain is said in the application too, not only in the file.
         for (const note of netlist.notes) reportDiagnostic('warning', 'module', `SPICE netlist: ${note}`);
         return netlist.text;
+      },
+    });
+    // File > Import: a SPICE netlist becomes a circuit on the bench.
+    context.exchange.registerImporter({
+      id: 'spice-netlist',
+      label: { tr: 'SPICE netlist (.cir, .net, .sp)', en: 'SPICE netlist (.cir, .net, .sp)' },
+      extensions: ['cir', 'net', 'sp', 'spice'],
+      import: (text, { appVersion, resolver }) => {
+        const opened = openSpiceNetlist(text, { appVersion, resolve: (id) => resolver?.(id), locale: context.locale.getLanguage() === 'en' ? 'en' : 'tr' });
+        for (const note of opened.notes) reportDiagnostic('warning', 'module', `SPICE: ${note}`);
+        return opened;
       },
     });
     return {
