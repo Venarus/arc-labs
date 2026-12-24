@@ -425,6 +425,12 @@ export class DigitalOutputBridge implements AnalogElement {
     };
   }
 
+  /** Raylara göre düşüm: yüksekte besleme altında, alçakta toprak üstünde kalan sabit gerilim. */
+  private offset(alpha: number): number {
+    const { outputDropHigh = 0, outputDropLow = 0 } = this.domain.family;
+    return this.resistance === null ? (1 - alpha) * outputDropLow - alpha * outputDropHigh : 0;
+  }
+
   private conductance(alpha: number, zeta: number): number {
     const family = this.domain.family;
     const resistance = this.resistance ?? alpha * family.outputResistanceHigh + (1 - alpha) * family.outputResistanceLow;
@@ -480,10 +486,16 @@ export class DigitalOutputBridge implements AnalogElement {
       A[h[6] as number] = (A[h[6] as number] as number) + g * w2 * w0;
       A[h[7] as number] = (A[h[7] as number] as number) + g * w2 * w1;
       A[h[8] as number] = (A[h[8] as number] as number) + g * w2 * w2;
+      const shift = g * this.offset(alpha) * ctx.sourceScale;
+      if (shift !== 0) {
+        ctx.b[this.io] = (ctx.b[this.io] as number) + shift * w0;
+        ctx.b[this.iv] = (ctx.b[this.iv] as number) + shift * w1;
+        ctx.b[this.ig] = (ctx.b[this.ig] as number) + shift * w2;
+      }
     } else {
       // İç besleme: devre toprağına göre V_th = α · V_anma (kaynak adımlamada ölçeklenir).
       A[h[0] as number] = (A[h[0] as number] as number) + g;
-      ctx.b[this.io] = (ctx.b[this.io] as number) + g * alpha * this.domain.nominal * ctx.sourceScale;
+      ctx.b[this.io] = (ctx.b[this.io] as number) + g * (alpha * this.domain.nominal + this.offset(alpha)) * ctx.sourceScale;
     }
   }
 
@@ -527,7 +539,7 @@ export class DigitalOutputBridge implements AnalogElement {
     const g = this.conductance(alpha, zeta);
     const vo = x[this.io] as number;
     if (this.nodes.length === 3) {
-      const thevenin = alpha * (x[this.iv] as number) + (1 - alpha) * (x[this.ig] as number);
+      const thevenin = alpha * (x[this.iv] as number) + (1 - alpha) * (x[this.ig] as number) + this.offset(alpha);
       const sourced = g * (thevenin - vo); // sürücüden çıkış düğümüne akan akım
       return {
         currents: [-sourced, alpha * sourced, (1 - alpha) * sourced],
@@ -535,7 +547,7 @@ export class DigitalOutputBridge implements AnalogElement {
         quantities: { current: sourced, level: alpha },
       };
     }
-    const thevenin = alpha * this.domain.nominal;
+    const thevenin = alpha * this.domain.nominal + this.offset(alpha);
     const sourced = g * (thevenin - vo);
     // İç besleme ideal kaynaktır: bileşen, yüke verdiği gücü üretir (negatif = güç veriyor).
     return { currents: [-sourced], power: -sourced * vo, quantities: { current: sourced, level: alpha } };

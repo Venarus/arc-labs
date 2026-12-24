@@ -132,7 +132,7 @@ Simülasyon, fiziksel bir devrenin güvenliğini garanti etmez.
 
 | Model | Sınırlar | Kaynak |
 |---|---|---|
-| `lm741` | maxSupplyVoltage = 44, minSupplyVoltage = 20 | Texas Instruments LM741 veri sayfası (SNOSC25): mutlak en yüksek besleme ±22 V (toplam 44 V), en düşük ±10 V |
+| `lm741` | maxSupplyVoltage = 36, minSupplyVoltage = 20 | Texas Instruments LM741 veri sayfası (SNOSC25D): LM741C için mutlak en yüksek besleme ±18 V (toplam 36 V; LM741 ve LM741A ±22 V), önerilen en düşük ±10 V |
 | `lm358` | maxSupplyVoltage = 32, minSupplyVoltage = 3 | Texas Instruments LM358 veri sayfası (SLOS068): mutlak en yüksek besleme 32 V, önerilen 3–30 V |
 | `lm324` | maxSupplyVoltage = 32, minSupplyVoltage = 3 | Texas Instruments LM324 veri sayfası (SLOS066): mutlak en yüksek besleme 32 V, önerilen 3–30 V |
 | `lm393` | maxSupplyVoltage = 36, minSupplyVoltage = 2 | Texas Instruments LM393 veri sayfası: mutlak en yüksek besleme 36 V, önerilen 2–30 V |
@@ -1263,7 +1263,7 @@ Doğrulama: Kapalı çevrim kazanç, bant genişliği, dönüş hızı ve doyma 
 - Davranışsal makro model: tek baskın kutup (GBW), dönüş hızı sınırı, raylara yumuşak çıkış kıskacı, çıkış direnci ve akım sınırı. Besleme akımı çıkış akımıyla tutarlıdır (kaynak akımı V+, yutak akımı V− bacağından).
 - Modellenmeyenler: ortak mod giriş aralığı ve faz terslenmesi, ikinci kutup / faz payı, CMRR/PSRR, gürültü, giriş kapasitesi, sıcaklık kayması. Giriş ofseti ve kutuplama akımı yalnızca parametre verilirse uygulanır.
 - Tam simetrik iki kararlı devrelerde (ör. ofsetsiz Schmitt tetikleyici) DC çözümü kararsız orta noktayı bulabilir.
-- LM358 ön ayarı (tipik): A₀ = 100 dB, GBW ≈ 1 MHz, SR ≈ 0,3 V/µs, çıkış V− + 20 mV ile V+ − 1,5 V arasında, kaynak/yutak sınırı 40/20 mA. Tek beslemede çıkışın toprağa kadar inebilmesi modellenir.
+- LM358 ön ayarı (TI SLOS068, tipik): A₀ = 100 dB, GBW = 0,7 MHz, SR = 0,3 V/µs, çıkış V− + 20 mV ile V+ − 1,5 V arasında, kaynak/yutak sınırı 40/20 mA. Tek beslemede çıkışın toprağa kadar inebilmesi modellenir.
 
 ### `lm324` — LM324 dörtlü işlemsel yükselteç
 
@@ -1274,7 +1274,7 @@ Doğrulama: Kapalı çevrim kazanç, bant genişliği, dönüş hızı ve doyma 
 - Davranışsal makro model: tek baskın kutup (GBW), dönüş hızı sınırı, raylara yumuşak çıkış kıskacı, çıkış direnci ve akım sınırı. Besleme akımı çıkış akımıyla tutarlıdır (kaynak akımı V+, yutak akımı V− bacağından).
 - Modellenmeyenler: ortak mod giriş aralığı ve faz terslenmesi, ikinci kutup / faz payı, CMRR/PSRR, gürültü, giriş kapasitesi, sıcaklık kayması. Giriş ofseti ve kutuplama akımı yalnızca parametre verilirse uygulanır.
 - Tam simetrik iki kararlı devrelerde (ör. ofsetsiz Schmitt tetikleyici) DC çözümü kararsız orta noktayı bulabilir.
-- LM324 ön ayarı LM358 ile aynı yükselteç hücresini kullanır (dört yükselteç, ortak besleme).
+- LM324 ön ayarı (TI SLOS066, tipik): GBW = 1,2 MHz, SR = 0,5 V/µs; kazanç ve çıkış sınırları LM358 hücresiyle aynıdır (dört yükselteç, ortak besleme).
 
 ### `lm393` — LM393 çift karşılaştırıcı
 
@@ -1284,7 +1284,7 @@ Doğrulama: Eşik karşılaştırma, açık toplayıcı seviye ve Schmitt tetikl
 
 - Davranışsal karşılaştırıcı modeli: yüksek kazançlı giriş katı + tek kutuplu iç düğüm + açık toplayıcı çıkış transistörü (V− bacağına). Çıkış yüksek seviyesi yalnızca dış çekme direnciyle oluşur.
 - Modellenmeyenler: ortak mod giriş aralığı, giriş kutuplama akımı (parametre verilmezse), histerezis (yoktur), çıkış transistörü kırılması.
-- LM393 ön ayarı (tipik): açık toplayıcı çıkış (dış çekme direnci GEREKİR), doyma ≈ 250 mV @ 4 mA (60 Ω), yutak sınırı ≈ 16 mA, kazanç 200 V/mV. Yanıt süresi tek kutuplu iç düğümle yaklaşık olarak modellenir.
+- LM393 ön ayarı (tipik): açık toplayıcı çıkış (dış çekme direnci GEREKİR), doyma ≈ 130 mV @ 4 mA (33 Ω; TI SLCS005), yutak sınırı ≈ 16 mA, kazanç 200 V/mV. Yanıt süresi tek kutuplu iç düğümle yaklaşık olarak modellenir.
 
 ### `comparator` — Karşılaştırıcı (tek, açık toplayıcı)
 
@@ -1294,7 +1294,7 @@ Doğrulama: Eşik karşılaştırma, açık toplayıcı seviye ve Schmitt tetikl
 
 - Davranışsal karşılaştırıcı modeli: yüksek kazançlı giriş katı + tek kutuplu iç düğüm + açık toplayıcı çıkış transistörü (V− bacağına). Çıkış yüksek seviyesi yalnızca dış çekme direnciyle oluşur.
 - Modellenmeyenler: ortak mod giriş aralığı, giriş kutuplama akımı (parametre verilmezse), histerezis (yoktur), çıkış transistörü kırılması.
-- LM393 ön ayarı (tipik): açık toplayıcı çıkış (dış çekme direnci GEREKİR), doyma ≈ 250 mV @ 4 mA (60 Ω), yutak sınırı ≈ 16 mA, kazanç 200 V/mV. Yanıt süresi tek kutuplu iç düğümle yaklaşık olarak modellenir.
+- LM393 ön ayarı (tipik): açık toplayıcı çıkış (dış çekme direnci GEREKİR), doyma ≈ 130 mV @ 4 mA (33 Ω; TI SLCS005), yutak sınırı ≈ 16 mA, kazanç 200 V/mV. Yanıt süresi tek kutuplu iç düğümle yaklaşık olarak modellenir.
 
 ### `lm339` — LM339 dörtlü karşılaştırıcı
 
@@ -1304,7 +1304,7 @@ Doğrulama: Eşik karşılaştırma, açık toplayıcı seviye ve Schmitt tetikl
 
 - Davranışsal karşılaştırıcı modeli: yüksek kazançlı giriş katı + tek kutuplu iç düğüm + açık toplayıcı çıkış transistörü (V− bacağına). Çıkış yüksek seviyesi yalnızca dış çekme direnciyle oluşur.
 - Modellenmeyenler: ortak mod giriş aralığı, giriş kutuplama akımı (parametre verilmezse), histerezis (yoktur), çıkış transistörü kırılması.
-- LM393 ön ayarı (tipik): açık toplayıcı çıkış (dış çekme direnci GEREKİR), doyma ≈ 250 mV @ 4 mA (60 Ω), yutak sınırı ≈ 16 mA, kazanç 200 V/mV. Yanıt süresi tek kutuplu iç düğümle yaklaşık olarak modellenir.
+- LM393 ön ayarı (tipik): açık toplayıcı çıkış (dış çekme direnci GEREKİR), doyma ≈ 130 mV @ 4 mA (33 Ω; TI SLCS005), yutak sınırı ≈ 16 mA, kazanç 200 V/mV. Yanıt süresi tek kutuplu iç düğümle yaklaşık olarak modellenir.
 
 ### `ne555` — NE555 zamanlayıcı
 
@@ -1313,7 +1313,7 @@ Takma adlar: `555`, `lm555`, `ne555p`, `ne555n`, `timer-555`
 Doğrulama: Kararsız (f = 1,44/((RA + 2·RB)·C)) ve tek atımlı (t = 1,1·R·C) analitik çözümleri
 
 - Davranışsal model: ideal (gecikmesiz, ofsetsiz) eşik (2/3·VCC) ve tetik (1/3·VCC) karşılaştırıcıları, SR tutucu (tetik baskın), RESET, 5 kΩ–5 kΩ–5 kΩ bölücü (CTRL bacağı dışarıdan sürülebilir), doğrusal çıkış katı ve dirençli boşaltma transistörü. Eşik geçiş anları zaman adımı içinde konumlanır.
-- Modellenmeyenler: karşılaştırıcı giriş akımları ve yayılma gecikmesi, çıkış katının akıma bağlı düşümü, besleme geçiş akımı darbeleri, sıcaklık kayması. Varsayılanlar çift kutuplu NE555 için tipik büyüklüklerdir.
+- Modellenmeyenler: karşılaştırıcı giriş akımları ve yayılma gecikmesi, çıkış katının akıma bağlı düşümü, besleme geçiş akımı darbeleri, sıcaklık kayması. Varsayılanlar çift kutuplu NE555 için tipik büyüklüklerdir (TI SLFS022).
 - Kararsız (astable) bağlantıda kararlı DC çalışma noktası yoktur; bu durum uyarı olarak bildirilir.
 
 ### `ne556` — NE556 çift zamanlayıcı
@@ -1323,7 +1323,7 @@ Takma adlar: `556`, `lm556`, `ne556n`, `timer-556`
 Doğrulama: İki hücrenin bağımsız kararsız çalışması: f = 1,44/((RA + 2·RB)·C) her hücre için ayrı ayrı
 
 - Davranışsal model: ideal (gecikmesiz, ofsetsiz) eşik (2/3·VCC) ve tetik (1/3·VCC) karşılaştırıcıları, SR tutucu (tetik baskın), RESET, 5 kΩ–5 kΩ–5 kΩ bölücü (CTRL bacağı dışarıdan sürülebilir), doğrusal çıkış katı ve dirençli boşaltma transistörü. Eşik geçiş anları zaman adımı içinde konumlanır.
-- Modellenmeyenler: karşılaştırıcı giriş akımları ve yayılma gecikmesi, çıkış katının akıma bağlı düşümü, besleme geçiş akımı darbeleri, sıcaklık kayması. Varsayılanlar çift kutuplu NE555 için tipik büyüklüklerdir.
+- Modellenmeyenler: karşılaştırıcı giriş akımları ve yayılma gecikmesi, çıkış katının akıma bağlı düşümü, besleme geçiş akımı darbeleri, sıcaklık kayması. Varsayılanlar çift kutuplu NE555 için tipik büyüklüklerdir (TI SLFS022).
 - Kararsız (astable) bağlantıda kararlı DC çalışma noktası yoktur; bu durum uyarı olarak bildirilir.
 - İki bağımsız 555 hücresi ortak beslemeyi paylaşır; hücreler arası etkileşim yoktur.
 

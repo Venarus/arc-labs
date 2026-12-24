@@ -26,8 +26,9 @@ import { TerminalStamp } from './stamping.ts';
 export interface Timer555Parameters {
   /** İç bölücü direnci (her biri; Ω). */
   dividerResistance: number;
-  /** Çıkış direnci (Ω). */
+  /** Alçak ve yüksek çıkışın direnci (Ω). */
   outputResistance: number;
+  outputHighResistance: number;
   /** Yüksek çıkışta VCC'ye göre düşüm (V) ve alçak çıkış gerilimi (V). */
   outputHighDrop: number;
   outputLowVoltage: number;
@@ -37,13 +38,14 @@ export interface Timer555Parameters {
   transitionTime: number;
   /** RESET eşiği (V). */
   resetThreshold: number;
-  /** Bölücü dışındaki durgun besleme akımı (A). */
+  /** Bölücü dışındaki besleme akımı: 5 V beslemedeki değeri (A); beslemeyle orantılı değişir. */
   quiescentCurrent: number;
 }
 
 export const DEFAULT_TIMER555_PARAMETERS: Readonly<Timer555Parameters> = Object.freeze({
   dividerResistance: 5000,
   outputResistance: 10,
+  outputHighResistance: 3,
   outputHighDrop: 1.4,
   outputLowVoltage: 0.1,
   dischargeResistance: 10,
@@ -114,7 +116,7 @@ export class Timer555 implements AnalogElement {
     for (const [name, value] of Object.entries(p)) {
       if (!Number.isFinite(value) || value < 0) throw new RangeError(`'${id}': ${name} negatif olmayan sonlu bir sayı olmalı.`);
     }
-    if (!(p.dividerResistance > 0) || !(p.outputResistance > 0) || !(p.dischargeResistance > 0)) {
+    if (!(p.dividerResistance > 0) || !(p.outputResistance > 0) || !(p.outputHighResistance > 0) || !(p.dischargeResistance > 0)) {
       throw new RangeError(`'${id}': dirençler pozitif olmalı.`);
     }
   }
@@ -177,7 +179,7 @@ export class Timer555 implements AnalogElement {
     const low = ground + (lowFull ? p.outputLowVoltage : span / 2);
     const thevenin = alpha * high + (1 - alpha) * low;
     const cSupply = alpha * (highFull ? 1 : 0.5) + (1 - alpha) * (lowFull ? 0 : 0.5);
-    const gOut = 1 / p.outputResistance;
+    const gOut = alpha / p.outputHighResistance + (1 - alpha) / p.outputResistance;
     const sourced = gOut * (thevenin - out);
     const rows: [number, number][] = [
       [T_OUT, -1],
@@ -195,17 +197,7 @@ export class Timer555 implements AnalogElement {
     const gDischarge = Math.max((1 - alpha) / p.dischargeResistance, gmin);
     s.addConductance(T_DIS, T_GND, gDischarge, discharge, ground);
 
-    if (p.quiescentCurrent > 0) {
-      const t = Math.tanh(span);
-      const iq = p.quiescentCurrent * t;
-      const gq = p.quiescentCurrent * (1 - t * t);
-      s.addF(T_VCC, iq);
-      s.addF(T_GND, -iq);
-      s.addJ(T_VCC, T_VCC, gq);
-      s.addJ(T_VCC, T_GND, -gq);
-      s.addJ(T_GND, T_VCC, -gq);
-      s.addJ(T_GND, T_GND, gq);
-    }
+    if (p.quiescentCurrent > 0) s.addConductance(T_VCC, T_GND, p.quiescentCurrent / 5, supply, ground);
   }
 
   load(ctx: LoadContext): void {

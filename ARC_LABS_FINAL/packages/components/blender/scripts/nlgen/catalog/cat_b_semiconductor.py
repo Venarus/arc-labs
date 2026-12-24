@@ -272,7 +272,7 @@ COMPONENTS += [
             P("g", "3", "G", "input", tr="Kapı (Gate)", en="Gate")],
            ("mt1", "mt2", "g"), ("BT136", "600E"), "BT136-600E", "WeEn Semiconductors (NXP)", "https://www.ween-semi.com",
            [EP("gateTriggerCurrent", "Kapı tetikleme akımı (model)", "Gate trigger current (model)", "A", 5e-3, 1e-3, 25e-3),
-            EP("holdingCurrent", "Tutma akımı (model)", "Holding current (model)", "A", 10e-3, 1e-3, 30e-3),
+            EP("holdingCurrent", "Tutma akımı (model)", "Holding current (model)", "A", 5e-3, 1e-3, 30e-3),
             p_rating("vdrm", "Tekrarlı tepe kapama gerilimi", "Repetitive peak off-state voltage", "V", 600.0),
             p_rating("itRms", "Azami etkin akım", "RMS on-state current", "A", 4.0)],
            "triac", "triac", CROSS, prefix="Q", keywords=["triyak", "triac", "ac anahtar", "bt136"]),

@@ -16,6 +16,8 @@ const ptcResistance = (celsius: number): number => 100 * (celsius > 80 ? Math.ex
 const soilSensor = (moisture: number): PartSpec => other('sensor-soil-moisture-capacitive', { soilMoisture: moisture });
 const irReceiver = (): PartSpec => other('sensor-ir-receiver-tsop38238');
 
+/** A share of the supply the way a formula of the library shows it: three decimals, a comma. */
+const share3 = (value: number): string => value.toFixed(3).replace('.', ',');
 const light = (lux: number, text: string) => when(text, { R1: { illuminance: lux } });
 const heat = (celsius: number, reference = 'RT1') => when(`${celsius} °C’de`, { [reference]: { temperature: celsius } });
 
@@ -113,10 +115,10 @@ export const SENSOR: CircuitRecipe[] = [
       const sensed = (lux: number): number => ldrResistance(lux) / (10_000 + ldrResistance(lux));
       return [
         reports('LED', 'D1', 'lit', false, 'V_ışık = 1,1 V < 2,7 V', light(300, '300 lükste')),
-        reports('LED', 'D1', 'lit', false, `V_ışık / V_pil = ${sensed(80).toFixed(3)} < 0,3`, light(80, '80 lükste (eşiğin üstü)')),
-        reports('LED', 'D1', 'lit', true, `V_ışık / V_pil = ${sensed(45).toFixed(3)} > 0,3`, light(45, '45 lükste (eşiğin altı)')),
+        reports('LED', 'D1', 'lit', false, `V_ışık / V_pil = ${share3(sensed(80))} < 0,3`, light(80, '80 lükste (eşiğin üstü)')),
+        reports('LED', 'D1', 'lit', true, `V_ışık / V_pil = ${share3(sensed(45))} > 0,3`, light(45, '45 lükste (eşiğin altı)')),
         reports('LED', 'D1', 'lit', true, 'V_ışık = 6,4 V > 2,7 V', light(5, '5 lükste')),
-        amp('LED akımı', 'D1.anode', junctionLoopCurrent(9, 1000 + 60 + RI, LED_JUNCTION.yellow), 'I = (9 V − V_LED) / (R3 + 60 Ω)', { ...light(5, '5 lükste'), tolerance: 0.03 }),
+        amp('LED akımı', 'D1.anode', junctionLoopCurrent(9, 1000 + 33 + RI, LED_JUNCTION.yellow), 'I = (9 V − V_LED) / (R3 + 33 Ω)', { ...light(5, '5 lükste'), tolerance: 0.03 }),
       ];
     })(),
   },
@@ -175,7 +177,7 @@ export const SENSOR: CircuitRecipe[] = [
     rails: { plus: 'ARTI', minus: 'EKSI' },
     analysis: { type: 'interactive' },
     checks: (() => {
-      const share = (celsius: number): string => (10_000 / (10_000 + ntcResistance(celsius))).toFixed(3);
+      const share = (celsius: number): string => share3(10_000 / (10_000 + ntcResistance(celsius)));
       return [
         reports('LED', 'D1', 'lit', false, `sensör / pil = ${share(25)} < 0,641`, heat(25)),
         reports('LED', 'D1', 'lit', false, `sensör / pil = ${share(35)} < 0,641`, heat(35)),

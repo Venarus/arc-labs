@@ -701,7 +701,8 @@ const amplifiers: Rule = (part): RuleResult => {
 
   if (part.group === 'timers') {
     const cmos = /7555|TLC55|LMC55|7556/.test(part.number) || /cmos/.test(part.title);
-    const fixed = cmos ? { outputHighDrop: 0.05, outputLowVoltage: 0.02 } : undefined;
+    // The supply current of the CMOS types is a small fraction of the bipolar one (TLC555, TI SLFS043: typically 0.17 mA at 5 V).
+    const fixed = cmos ? { outputHighDrop: 0.05, outputLowVoltage: 0.02, outputHighResistance: 10, quiescentCurrent: 0.17e-3 } : undefined;
     const limits = ratings(part, { maxSupplyVoltage: ['vcc_max'], minSupplyVoltage: ['vcc_min'] });
     const common = { ...(fixed ? { fixed } : {}), ...(limits ? { ratings: limits } : {}), detail: cmos ? 'CMOS tür: çıkış raydan raya salınır.' : 'Çift kutuplu tür: yüksek çıkış beslemenin yaklaşık 1,4 V altındadır.' };
     const single = byName(part, { gnd: 'GND', trig: 'TRIG', out: 'OUT', reset: '~RESET', ctrl: 'CONT', thr: 'THRES', dis: 'DISCH', vcc: 'VCC' });
@@ -956,10 +957,26 @@ interface LogicFamily {
 
 const LOGIC_FAMILIES: LogicFamily[] = [
   { test: /^74HCT/, label: '74HCT', values: { propagationDelay: 12e-9, outputResistance: 50, transitionTime: 6e-9, vilRatio: 0.16, vihRatio: 0.4, minSupply: 4.5, floatingInputs: 'unknown' }, schmitt: [0.19, 0.31] },
-  { test: /^74HC/, label: '74HC', values: { propagationDelay: 10e-9, outputResistance: 50, transitionTime: 6e-9, vilRatio: 0.3, vihRatio: 0.7, minSupply: 2, floatingInputs: 'unknown' }, schmitt: [0.31, 0.53] },
+  { test: /^74HC/, label: '74HC', values: { propagationDelay: 10e-9, outputResistance: 50, transitionTime: 6e-9, vilRatio: 0.3, vihRatio: 0.7, minSupply: 2, floatingInputs: 'unknown' }, schmitt: [0.356, 0.556] },
   { test: /^74LS/, label: '74LS', values: { propagationDelay: 10e-9, outputResistance: 60, transitionTime: 5e-9, vilRatio: 0.16, vihRatio: 0.4, minSupply: 4.75, floatingInputs: 'high' }, schmitt: [0.16, 0.32] },
   { test: /^(CD4|CD14|HEF4|MC14)/, label: 'CD4000', values: { propagationDelay: 250e-9, outputResistance: 400, transitionTime: 100e-9, vilRatio: 0.3, vihRatio: 0.7, minSupply: 3, floatingInputs: 'unknown' }, schmitt: [0.38, 0.58] },
 ];
+
+/**
+ * Typical propagation delays that differ clearly from the value of the family, read in the documents of Texas
+ * Instruments (74HC at 4.5 V and 50 pF, CD4000 at 5 V); see docs/PARCA_DOGRULAMA.md.
+ */
+const TYPICAL_DELAYS: Readonly<Record<string, number>> = {
+  '74HC 74': 20e-9,
+  '74HC 138': 18e-9,
+  '74HC 161': 25e-9,
+  '74HC 163': 25e-9,
+  '74HC 595': 17e-9,
+  'CD4000 4017': 325e-9,
+  'CD4000 4026': 350e-9,
+  'CD4000 4027': 150e-9,
+  'CD4000 4511': 660e-9,
+};
 
 /** Function code of a part number -> model. "74HC161" and "74LS161" are both function 161. */
 const LOGIC_FUNCTIONS: Record<string, string> = {
@@ -1047,6 +1064,8 @@ function logic(models: FamilyModelLookup): Rule {
 
     const schmitt = /schmitt/.test(part.title);
     const values: Record<string, string | number> = { ...family.values };
+    const delay = TYPICAL_DELAYS[`${family.label} ${code}`];
+    if (delay !== undefined) values.propagationDelay = delay;
     if (schmitt) {
       values.vilRatio = family.schmitt[0];
       values.vihRatio = family.schmitt[1];

@@ -6023,8 +6023,8 @@
     {
      "label": "Çalışma bölgesi",
      "when": "butona basılıyken",
-     "expected": "saturation",
-     "simulated": "saturation",
+     "expected": "doyum",
+     "simulated": "doyum",
      "formula": "β · I_B ≫ I_C → doyum",
      "tolerance": "tam eşleşme"
     }
@@ -6193,8 +6193,8 @@
     {
      "label": "Çalışma bölgesi",
      "when": "sürgü en alttayken",
-     "expected": "cutoff",
-     "simulated": "cutoff",
+     "expected": "kesim",
+     "simulated": "kesim",
      "formula": "I_B = 0",
      "tolerance": "tam eşleşme"
     },
@@ -6217,8 +6217,8 @@
     {
      "label": "Çalışma bölgesi",
      "when": "sürgü %20 konumundayken",
-     "expected": "active",
-     "simulated": "active",
+     "expected": "etkin bölge",
+     "simulated": "etkin bölge",
      "formula": "V_CE > V_CE(doyum)",
      "tolerance": "tam eşleşme"
     },
@@ -6241,8 +6241,8 @@
     {
      "label": "Çalışma bölgesi",
      "when": "sürgü en üstteyken",
-     "expected": "saturation",
-     "simulated": "saturation",
+     "expected": "doyum",
+     "simulated": "doyum",
      "formula": "β · I_B > I_C",
      "tolerance": "tam eşleşme"
     }
@@ -6500,8 +6500,8 @@
     {
      "label": "Çalışma bölgesi",
      "when": "β = 300 olan bir transistörle",
-     "expected": "active",
-     "simulated": "active",
+     "expected": "etkin bölge",
+     "simulated": "etkin bölge",
      "formula": "V_C > V_B: doyum olanaksız",
      "tolerance": "tam eşleşme"
     }
@@ -7347,7 +7347,7 @@
      "label": "Kaynak–savak gerilimi",
      "when": "butona basılıyken",
      "expected": "0 V",
-     "simulated": "1,742 mV",
+     "simulated": "1,597 mV",
      "formula": "V_SD = I · R_DS(açık) ≈ 15 mA · 0,12 Ω ≈ 2 mV",
      "tolerance": "±5 mV"
     }
@@ -8365,8 +8365,8 @@
     {
      "label": "Yükseltecin durumu",
      "when": "sürgü ortadayken",
-     "expected": "saturated-high",
-     "simulated": "saturated-high",
+     "expected": "üst sınırda doymuş",
+     "simulated": "üst sınırda doymuş",
      "formula": "3,2 · 4,5 V = 14,4 V > 7,5 V",
      "tolerance": "tam eşleşme"
     }
@@ -8746,17 +8746,17 @@
     {
      "label": "LED akımı",
      "when": "giriş 6,75 V iken (sürgü %75)",
-     "expected": "6,742 mA",
-     "simulated": "6,715 mA",
-     "formula": "I = (9 V − V_LED) / (R3 + 60 Ω)",
+     "expected": "6,915 mA",
+     "simulated": "6,897 mA",
+     "formula": "I = (9 V − V_LED) / (R3 + 33 Ω)",
      "tolerance": "±% 3"
     },
     {
      "label": "Çıkış gerilimi",
      "when": "giriş 6,75 V iken (sürgü %75)",
-     "expected": "404,5 mV",
-     "simulated": "429,4 mV",
-     "formula": "doyum: V_çıkış ≈ I · 60 Ω ≈ 0,4 V",
+     "expected": "228,2 mV",
+     "simulated": "243,5 mV",
+     "formula": "doyum: V_çıkış ≈ I · 33 Ω ≈ 0,24 V",
      "tolerance": "±% 10"
     },
     {
@@ -9245,7 +9245,7 @@
     {
      "label": "Salınım frekansı",
      "expected": "70,6 Hz",
-     "simulated": "70,48 Hz",
+     "simulated": "70,47 Hz",
      "formula": "T = t₁ + t₂ ≈ 1,42 · R4 · C1",
      "tolerance": "±% 2"
     },
@@ -9259,7 +9259,7 @@
     {
      "label": "Kondansatör geriliminin en yüksek değeri",
      "expected": "5,5 V",
-     "simulated": "5,497 V",
+     "simulated": "5,499 V",
      "formula": "üst eşik: (V₊ + V_yüksek) / 3",
      "tolerance": "±% 2"
     },
@@ -9726,7 +9726,7 @@
    "explanation": [
     "Tek beslemeyle çalışan yükselteç negatif gerilim üretemez; sıfır çevresinde salınan bir işareti olduğu gibi yükseltemez. Çözüm, çalışma noktasını beslemenin ortasına taşımaktır: R1 ve R2 evirmeyen girişi 4,5 V’a kutuplar, işaret C1 üzerinden bu düzeyin üzerine bindirilir.",
     "C2 doğru akımı geçirmediği için doğru gerilim kazancı 1’dir ve çıkış da 4,5 V’ta durur. İşaret frekanslarında C2 kısa devre gibidir; kazanç 1 + R4 / R3 = 11 olur. Çıkış, 4,5 V çevresinde yukarı ve aşağı salınabilir.",
-    "Alt kesim frekansını giriş kuplajı (C1 ile 50 kΩ: 3,2 Hz) ve geri besleme kolu (C2 ile R3: 1,6 Hz) belirler; üst kesim frekansı GBW / 11 ≈ 91 kHz’dir."
+    "Alt kesim frekansını giriş kuplajı (C1 ile 50 kΩ: 3,2 Hz) ve geri besleme kolu (C2 ile R3: 1,6 Hz) belirler; üst kesim frekansı GBW / 11 = 0,7 MHz / 11 ≈ 64 kHz’dir."
    ],
    "tryIt": [
     "AC taramasını çalıştırın: kazanç yaklaşık 10 Hz ile 30 kHz arasında düzdür.",
@@ -9799,9 +9799,9 @@
      "tolerance": "±% 2"
     },
     {
-     "label": "Kazanç, 91 kHz",
+     "label": "Kazanç, 64 kHz",
      "expected": "7,77",
-     "simulated": "7,765",
+     "simulated": "7,766",
      "formula": "f = GBW / 11: A ≈ 11 / √2",
      "tolerance": "±% 2"
     },
@@ -10080,14 +10080,14 @@
     {
      "label": "Kondansatör geriliminin en yüksek değeri",
      "expected": "6 V",
-     "simulated": "5,986 V",
+     "simulated": "5,98 V",
      "formula": "üst eşik: 2/3 · V_CC",
      "tolerance": "±% 1"
     },
     {
      "label": "Kondansatör geriliminin en düşük değeri",
      "expected": "3 V",
-     "simulated": "2,999 V",
+     "simulated": "2,996 V",
      "formula": "alt eşik: 1/3 · V_CC",
      "tolerance": "±% 1"
     }
@@ -10182,15 +10182,15 @@
     },
     {
      "label": "LED akımı, darbe sırasında (t = 0,5 s)",
-     "expected": "11,81 mA",
-     "simulated": "11,81 mA",
-     "formula": "I = (V_CC − 1,4 V − V_LED) / (R3 + 10 Ω)",
+     "expected": "11,98 mA",
+     "simulated": "11,96 mA",
+     "formula": "I = (V_CC − 1,4 V − V_LED) / (R3 + 3 Ω)",
      "tolerance": "±% 2"
     },
     {
      "label": "Kondansatör geriliminin en yüksek değeri",
      "expected": "6 V",
-     "simulated": "5,986 V",
+     "simulated": "5,98 V",
      "formula": "üst eşik: 2/3 · V_CC",
      "tolerance": "±% 1"
     },
@@ -10286,9 +10286,9 @@
     {
      "label": "LED akımı",
      "when": "kur butonuna (SW1) basılıyken",
-     "expected": "11,44 mA",
-     "simulated": "11,43 mA",
-     "formula": "I = (V_CC − 1,4 V − V_LED) / (R3 + 10 Ω)",
+     "expected": "11,6 mA",
+     "simulated": "11,58 mA",
+     "formula": "I = (V_CC − 1,4 V − V_LED) / (R3 + 3 Ω)",
      "tolerance": "±% 3"
     },
     {
@@ -10404,15 +10404,15 @@
     },
     {
      "label": "Kırmızı LED akımı (R3 üzerindeki gerilimin tepe değeri)",
-     "expected": "5,55 V",
-     "simulated": "5,549 V",
-     "formula": "çıkış yüksek: I = (V_CC − 1,4 V − V_LED) / (R3 + 10 Ω); V = I · R3",
+     "expected": "5,63 V",
+     "simulated": "5,621 V",
+     "formula": "çıkış yüksek: I = (V_CC − 1,4 V − V_LED) / (R3 + 3 Ω); V = I · R3",
      "tolerance": "±% 3"
     },
     {
      "label": "Yeşil LED akımı (R4 üzerindeki gerilimin tepe değeri)",
      "expected": "6,608 V",
-     "simulated": "6,604 V",
+     "simulated": "6,596 V",
      "formula": "çıkış alçak: I = (V_CC − 0,1 V − V_LED) / (R4 + 10 Ω); V = I · R4",
      "tolerance": "±% 3"
     }
@@ -10476,7 +10476,7 @@
     {
      "label": "Salınım frekansı",
      "expected": "56,62 Hz",
-     "simulated": "56,61 Hz",
+     "simulated": "56,59 Hz",
      "formula": "T = t₁ + t₂ ≈ 1,77 · R1 · C1",
      "tolerance": "±% 2"
     },
@@ -10490,7 +10490,7 @@
     {
      "label": "Çıkışın yüksek düzeyi",
      "expected": "7,6 V",
-     "simulated": "7,599 V",
+     "simulated": "7,59 V",
      "formula": "V_CC − 1,4 V",
      "tolerance": "±% 1"
     }
@@ -10587,7 +10587,7 @@
      "label": "Frekans",
      "when": "sürgü ortadayken",
      "expected": "127 Hz",
-     "simulated": "125,3 Hz",
+     "simulated": "125,2 Hz",
      "formula": "f = 1 / (ln((6 V − V_D) / (3 V − V_D)) · (R1 + R_pot) · C1); V_D ≈ 0,46 V",
      "tolerance": "±% 4"
     },
@@ -10813,7 +10813,7 @@
      "label": "Kondansatör geriliminin tepe değeri",
      "when": "sürgü ortadayken",
      "expected": "5,143 V",
-     "simulated": "5,141 V",
+     "simulated": "5,136 V",
      "formula": "üst eşik = kontrol gerilimi",
      "tolerance": "±% 2"
     },
@@ -10896,7 +10896,7 @@
     {
      "label": "Çıkışın yüksek kalma oranı",
      "expected": "% 56,2",
-     "simulated": "% 56,2",
+     "simulated": "% 56,1",
      "formula": "D = (V_CC/3 + 2·V_CC/3) / (2 · 8 V)",
      "tolerance": "±% 1"
     },
@@ -10909,9 +10909,9 @@
     },
     {
      "label": "Çıkışın yüksek düzeyi",
-     "expected": "7,461 V",
-     "simulated": "7,461 V",
-     "formula": "V_CC − 1,4 V − 10 Ω · I_LED",
+     "expected": "7,534 V",
+     "simulated": "7,534 V",
+     "formula": "V_CC − 1,4 V − 3 Ω · I_LED",
      "tolerance": "±% 1"
     }
    ]
@@ -11021,8 +11021,8 @@
     {
      "label": "Regülatörün durumu",
      "when": "pil 6,5 V’a düştüğünde",
-     "expected": "dropout",
-     "simulated": "dropout",
+     "expected": "düşüm bölgesi",
+     "simulated": "düşüm bölgesi",
      "formula": "V_giriş − V_çıkış < 2 V",
      "tolerance": "tam eşleşme"
     }
@@ -11588,16 +11588,16 @@
     {
      "label": "Sigortanın durumu",
      "when": "buton bırakılmışken",
-     "expected": "intact",
-     "simulated": "intact",
+     "expected": "sağlam",
+     "simulated": "sağlam",
      "formula": "41 mA < 50 mA",
      "tolerance": "tam eşleşme"
     },
     {
      "label": "Sigortanın durumu",
      "when": "butonla kısa devre yapıldığında",
-     "expected": "blown",
-     "simulated": "blown",
+     "expected": "atmış",
+     "simulated": "atmış",
      "formula": "kısa devre akımı anma akımının çok üstünde",
      "tolerance": "tam eşleşme"
     },
@@ -13813,7 +13813,7 @@
    "explanation": [
     "İkili kodlanmış onlu (BCD) gösterimde her onluk rakam dört bitle yazılır: 0000 = 0 … 1001 = 9. Bir rakamı yedi parçalı göstergede göstermek için hangi parçaların yanacağı belirlenmelidir; CD4511 bu dönüşümü yapar.",
     "Tümdevrenin dört girişi (A en düşük basamak) ve yedi parça çıkışı (a–g) vardır. Çıkışlar ortak katotlu göstergeyi dirençler üzerinden doğrudan sürer. Lamba sınama (LT′) ve karartma (BL′) girişleri +5 V’a, tutma girişi (LE) toprağa bağlıdır: çıkış girişi sürekli izler.",
-    "1001’den büyük girişler geçerli bir BCD rakamı değildir; CD4511 bu durumda göstergeyi karartır. CD4000 ailesinin çıkış direnci yüksektir (5 V’ta yaklaşık 400 Ω): LED akımı çıkış gerilimini 3,2 V’a düşürür. Bu çıkış başka bir lojik girişi sürmek için artık güvenilir bir 1 değildir; gösterge sürmek içinse yeterlidir."
+    "1001’den büyük girişler geçerli bir BCD rakamı değildir; CD4511 bu durumda göstergeyi karartır. CD4000 ailesinin sıradan çıkışları ancak birkaç miliamper verebilir; CD4511’in çıkışlarında ise gösterge için güçlü bir transistör katı vardır ve parça başına 25 mA’e kadar akım verir. Bedeli küçük bir gerilim kaybıdır: 5 V beslemede yüksek çıkış yükteyken yaklaşık 4,3 V’tur."
    ],
    "tryIt": [
     "DIP anahtarlarla 0’dan 9’a kadar sayın.",
@@ -13911,9 +13911,9 @@
     {
      "label": "a parçası çıkış gerilimi",
      "when": "giriş 0101 (5) iken",
-     "expected": "3,247 V",
-     "simulated": "3,247 V",
-     "formula": "V = 5 V − I · 400 Ω: LED yükü altında çıkış 3,2 V’a düşer",
+     "expected": "4,258 V",
+     "simulated": "4,258 V",
+     "formula": "V = 4,55 V − I · 40 Ω (CD4511’in tipik çıkışı): yük altında ≈ 4,3 V",
      "tolerance": "±% 2"
     },
     {
@@ -13951,9 +13951,9 @@
     {
      "label": "a parçasının akımı",
      "when": "giriş 1000 (8) iken",
-     "expected": "4,382 mA",
-     "simulated": "4,382 mA",
-     "formula": "I = (5 V − V_LED) / (R1 + 400 Ω); 400 Ω CD4511’in çıkış direncidir",
+     "expected": "7,296 mA",
+     "simulated": "7,296 mA",
+     "formula": "I = (4,55 V − V_LED) / (R1 + 40 Ω); 4,55 V ve 40 Ω CD4511’in çıkışıdır",
      "tolerance": "±% 3"
     }
    ]
@@ -14857,7 +14857,7 @@
     {
      "label": "Ortak direnç üzerindeki gerilim",
      "expected": "3,848 V",
-     "simulated": "3,847 V",
+     "simulated": "3,843 V",
      "formula": "I = (9 V − V_LED) / (R3 + 400 Ω); V = I · R3",
      "tolerance": "±% 3"
     }
@@ -14867,7 +14867,7 @@
    "id": "schmitt-rc-osilator-74hc14",
    "file": "projects/schmitt-rc-osilator-74hc14.json",
    "title": "Schmitt Tetikleyicili RC Osilatör (74HC14)",
-   "summary": "Tek evirici, bir direnç ve bir kondansatör: 74HC14 yaklaşık 110 Hz’lik saat işareti üretir.",
+   "summary": "Tek evirici, bir direnç ve bir kondansatör: 74HC14 yaklaşık 120 Hz’lik saat işareti üretir.",
    "category": "sayisal",
    "level": 3,
    "topics": [
@@ -14879,12 +14879,12 @@
     "histerezis"
    ],
    "explanation": [
-    "74HC14’ün eviricileri Schmitt tetikleyici girişlidir: giriş yükselirken beslemenin yaklaşık %53’ünde, düşerken %31’inde konum değiştirir. Aradaki histerezis, bir RC devresiyle osilatör kurmaya yeter.",
-    "Kondansatör, çıkıştan direnç üzerinden dolar. Gerilimi üst eşiğe ulaşınca çıkış 0’a iner ve kondansatör aynı dirençten boşalır; alt eşikte çıkış yeniden yükselir. Periyot T = R·C · (ln((V_CC − V_alt) / (V_CC − V_üst)) + ln(V_üst / V_alt)) ≈ 0,92 · R·C olur.",
+    "74HC14’ün eviricileri Schmitt tetikleyici girişlidir: giriş yükselirken beslemenin yaklaşık %56’sında, düşerken %36’sında konum değiştirir. Aradaki histerezis, bir RC devresiyle osilatör kurmaya yeter.",
+    "Kondansatör, çıkıştan direnç üzerinden dolar. Gerilimi üst eşiğe ulaşınca çıkış 0’a iner ve kondansatör aynı dirençten boşalır; alt eşikte çıkış yeniden yükselir. Periyot T = R·C · (ln((V_CC − V_alt) / (V_CC − V_üst)) + ln(V_üst / V_alt)) ≈ 0,82 · R·C olur.",
     "İkinci evirici çıkışı tamponlar; zamanlama devresi yükten etkilenmez. Sıradan bir eviricide (74HC04) histerezis olmadığından bu devre çalışmaz. Eşikler tümdevreden tümdevreye değiştiği için frekans kesin değildir; hassas zamanlama gereken yerde kristal kullanılır."
    ],
    "tryIt": [
-    "C1’i 1 µF yapın: frekans 11 Hz’e iner ve LED’in yanıp söndüğü görülür."
+    "C1’i 1 µF yapın: frekans 12 Hz’e iner ve LED’in yanıp söndüğü görülür."
    ],
    "analysis": "transient",
    "componentCount": 7,
@@ -14925,30 +14925,30 @@
    "results": [
     {
      "label": "Salınım frekansı",
-     "expected": "108,6 Hz",
-     "simulated": "108,6 Hz",
-     "formula": "T = R·C · (ln((5 − 1,55) / (5 − 2,65)) + ln(2,65 / 1,55)) ≈ 0,92 · R1 · C1",
+     "expected": "122,2 Hz",
+     "simulated": "122,2 Hz",
+     "formula": "T = R·C · (ln((5 − 1,78) / (5 − 2,78)) + ln(2,78 / 1,78)) ≈ 0,82 · R1 · C1",
      "tolerance": "±% 2"
     },
     {
      "label": "Çıkışın yüksek kalma oranı",
-     "expected": "% 41,7",
-     "simulated": "% 41,7",
-     "formula": "D = t₁ / (t₁ + t₂) ≈ 0,42",
+     "expected": "% 45,5",
+     "simulated": "% 45,5",
+     "formula": "D = t₁ / (t₁ + t₂) ≈ 0,45",
      "tolerance": "±% 2"
     },
     {
      "label": "Kondansatör geriliminin en yüksek değeri",
-     "expected": "2,65 V",
-     "simulated": "2,65 V",
-     "formula": "üst eşik: 0,53 · V_CC",
+     "expected": "2,78 V",
+     "simulated": "2,78 V",
+     "formula": "üst eşik: 0,556 · V_CC",
      "tolerance": "±% 2"
     },
     {
      "label": "Kondansatör geriliminin en düşük değeri",
-     "expected": "1,55 V",
-     "simulated": "1,55 V",
-     "formula": "alt eşik: 0,31 · V_CC",
+     "expected": "1,78 V",
+     "simulated": "1,78 V",
+     "formula": "alt eşik: 0,356 · V_CC",
      "tolerance": "±% 2"
     }
    ]
@@ -15212,7 +15212,7 @@
      "when": "80 lükste (eşiğin üstü)",
      "expected": "hayır",
      "simulated": "hayır",
-     "formula": "V_ışık / V_pil = 0.259 < 0,3",
+     "formula": "V_ışık / V_pil = 0,259 < 0,3",
      "tolerance": "tam eşleşme"
     },
     {
@@ -15220,7 +15220,7 @@
      "when": "45 lükste (eşiğin altı)",
      "expected": "evet",
      "simulated": "evet",
-     "formula": "V_ışık / V_pil = 0.344 > 0,3",
+     "formula": "V_ışık / V_pil = 0,344 > 0,3",
      "tolerance": "tam eşleşme"
     },
     {
@@ -15234,9 +15234,9 @@
     {
      "label": "LED akımı",
      "when": "5 lükste",
-     "expected": "6,649 mA",
-     "simulated": "6,623 mA",
-     "formula": "I = (9 V − V_LED) / (R3 + 60 Ω)",
+     "expected": "6,819 mA",
+     "simulated": "6,802 mA",
+     "formula": "I = (9 V − V_LED) / (R3 + 33 Ω)",
      "tolerance": "±% 3"
     }
    ]
@@ -15402,7 +15402,7 @@
      "when": "25 °C’de",
      "expected": "hayır",
      "simulated": "hayır",
-     "formula": "sensör / pil = 0.500 < 0,641",
+     "formula": "sensör / pil = 0,500 < 0,641",
      "tolerance": "tam eşleşme"
     },
     {
@@ -15410,7 +15410,7 @@
      "when": "35 °C’de",
      "expected": "hayır",
      "simulated": "hayır",
-     "formula": "sensör / pil = 0.607 < 0,641",
+     "formula": "sensör / pil = 0,607 < 0,641",
      "tolerance": "tam eşleşme"
     },
     {
@@ -15426,7 +15426,7 @@
      "when": "42 °C’de",
      "expected": "evet",
      "simulated": "evet",
-     "formula": "sensör / pil = 0.673 > 0,641",
+     "formula": "sensör / pil = 0,673 > 0,641",
      "tolerance": "tam eşleşme"
     },
     {
@@ -15434,7 +15434,7 @@
      "when": "60 °C’de",
      "expected": "evet",
      "simulated": "evet",
-     "formula": "sensör / pil = 0.802 > 0,641",
+     "formula": "sensör / pil = 0,802 > 0,641",
      "tolerance": "tam eşleşme"
     }
    ]
@@ -17546,7 +17546,7 @@
    ],
    "explanation": [
     "Triyak, ters paralel bağlı iki tristör gibi davranır: kapısına hangi yönde akım verilirse verilsin tetiklenir ve akımı iki yönde de taşır. Bu yüzden alternatif akım yüklerini (lamba, ısıtıcı, motor) anahtarlamakta kullanılır.",
-    "Kapı akımı, R2 üzerinden yükün kendisinden alınır. Her yarı periyotta gerilim yükselirken kapı akımı tetikleme değerine (5 mA) ulaşır ve triyak iletime geçer; üzerindeki gerilim 1 V’a düştüğü için kapı akımı da kendiliğinden azalır. Akım tutma değerinin (10 mA) altına inince, yani sıfır geçişinin hemen öncesinde triyak söner ve sonraki yarı periyotta yeniden tetiklenir.",
+    "Kapı akımı, R2 üzerinden yükün kendisinden alınır. Her yarı periyotta gerilim yükselirken kapı akımı tetikleme değerine (5 mA) ulaşır ve triyak iletime geçer; üzerindeki gerilim 1 V’a düştüğü için kapı akımı da kendiliğinden azalır. Akım tutma değerinin (5 mA) altına inince, yani sıfır geçişinin hemen öncesinde triyak söner ve sonraki yarı periyotta yeniden tetiklenir.",
     "SW1 açıkken kapı akımı yoktur ve yük gerilimsiz kalır. Küçük bir anahtar yalnızca birkaç miliamperlik kapı akımını taşır; yük akımı triyaktan geçer. Burada şebeke yerine güvenli bir 10 V’luk sinüs kullanılmıştır."
    ],
    "tryIt": [
@@ -17587,14 +17587,14 @@
     {
      "label": "Yük geriliminin pozitif tepe değeri",
      "expected": "7,333 V",
-     "simulated": "7,332 V",
+     "simulated": "7,333 V",
      "formula": "V = (10 V − 1 V) · R1 / (R1 + 50 Ω) ≈ 7,3 V",
      "tolerance": "±% 1"
     },
     {
      "label": "Yük geriliminin negatif tepe değeri",
      "expected": "-7,333 V",
-     "simulated": "-7,331 V",
+     "simulated": "-7,333 V",
      "formula": "triyak iki yönde de iletir",
      "tolerance": "±% 1"
     },
@@ -18021,7 +18021,7 @@
      "label": "1. çıkış gerilimi (16. bacak)",
      "when": "SW1 kapalıyken",
      "expected": "800 mV",
-     "simulated": "766,2 mV",
+     "simulated": "827,3 mV",
      "formula": "Darlington doyum gerilimi ≈ 0,8 V (V_BE + V_CE(doyum))",
      "tolerance": "±100 mV"
     },
@@ -18029,7 +18029,7 @@
      "label": "Bobin akımı",
      "when": "SW1 kapalıyken",
      "expected": "60,52 mA",
-     "simulated": "61,01 mA",
+     "simulated": "60,12 mA",
      "formula": "I = (5 V − 0,8 V) / 69,4 Ω ≈ 60 mA",
      "tolerance": "±% 3"
     },
@@ -18053,7 +18053,7 @@
      "label": "Giriş akımı (1. bacak)",
      "when": "SW1 kapalıyken",
      "expected": "1,352 mA",
-     "simulated": "1,327 mA",
+     "simulated": "1,304 mA",
      "formula": "I = (5 V − 2 · V_BE) / 2,7 kΩ ≈ 1,35 mA",
      "tolerance": "±% 5"
     },
@@ -18061,7 +18061,7 @@
      "label": "Buzzer akımı",
      "when": "SW2 kapalıyken",
      "expected": "25,2 mA",
-     "simulated": "25,57 mA",
+     "simulated": "25,41 mA",
      "formula": "I = (5 V − V_CE(doyum)) / 167 Ω ≈ 25 mA",
      "tolerance": "±% 3"
     },
@@ -18204,7 +18204,7 @@
      "label": "Kapı gerilimi",
      "when": "45 °C’de",
      "expected": "2,94 V",
-     "simulated": "2,94 V",
+     "simulated": "2,939 V",
      "formula": "karşılaştırıcı çıkışı açık: R4 kapıyı beslemeye çeker",
      "tolerance": "±% 0,5"
     },
@@ -18424,7 +18424,7 @@
     {
      "label": "Ortak uç (kırmızı) akımı, t = 35 ms",
      "expected": "84 mA",
-     "simulated": "84,4 mA",
+     "simulated": "82,73 mA",
      "formula": "tek faz enerjili: I = (5 V − V_CE(doyum)) / 50 Ω ≈ 84 mA",
      "tolerance": "±% 3"
     },

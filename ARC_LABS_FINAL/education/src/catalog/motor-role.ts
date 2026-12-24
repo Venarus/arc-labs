@@ -561,7 +561,7 @@ export const MOTOR_ROLE: CircuitRecipe[] = [
     summary: 'Triyak iki yönde de iletir: kapı direnci bağlıyken her yarı periyodun başında tetiklenir ve yükü besler.',
     explanation: [
       'Triyak, ters paralel bağlı iki tristör gibi davranır: kapısına hangi yönde akım verilirse verilsin tetiklenir ve akımı iki yönde de taşır. Bu yüzden alternatif akım yüklerini (lamba, ısıtıcı, motor) anahtarlamakta kullanılır.',
-      'Kapı akımı, R2 üzerinden yükün kendisinden alınır. Her yarı periyotta gerilim yükselirken kapı akımı tetikleme değerine (5 mA) ulaşır ve triyak iletime geçer; üzerindeki gerilim 1 V’a düştüğü için kapı akımı da kendiliğinden azalır. Akım tutma değerinin (10 mA) altına inince, yani sıfır geçişinin hemen öncesinde triyak söner ve sonraki yarı periyotta yeniden tetiklenir.',
+      'Kapı akımı, R2 üzerinden yükün kendisinden alınır. Her yarı periyotta gerilim yükselirken kapı akımı tetikleme değerine (5 mA) ulaşır ve triyak iletime geçer; üzerindeki gerilim 1 V’a düştüğü için kapı akımı da kendiliğinden azalır. Akım tutma değerinin (5 mA) altına inince, yani sıfır geçişinin hemen öncesinde triyak söner ve sonraki yarı periyotta yeniden tetiklenir.',
       'SW1 açıkken kapı akımı yoktur ve yük gerilimsiz kalır. Küçük bir anahtar yalnızca birkaç miliamperlik kapı akımını taşır; yük akımı triyaktan geçer. Burada şebeke yerine güvenli bir 10 V’luk sinüs kullanılmıştır.',
     ],
     tryIt: ['Geçici durum analizinde yük gerilimini osiloskopla izleyin: sinüsün sıfır geçişleri dolayında kısa boşluklar vardır.', 'SW1’i açın: yük gerilimi sıfırlanır.'],

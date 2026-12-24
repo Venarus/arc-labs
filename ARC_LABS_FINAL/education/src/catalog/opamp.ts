@@ -11,7 +11,7 @@ const CATEGORY = 'opamp';
 const TAU = 2 * Math.PI;
 
 /** LM358 of the library: output from V− + 20 mV up to V+ − 1,5 V (less 100 Ω times the output current), 0,35 mA per amplifier. */
-const LM358 = { highDrop: 1.5, low: 0.02, quiescent: 0.00035, gain: 1e5, gbw: 1e6, outputResistance: 100 };
+const LM358 = { highDrop: 1.5, low: 0.02, quiescent: 0.00035, gain: 1e5, gbw: 0.7e6, outputResistance: 100 };
 /** LM741 of the library: output up to 1 V from either rail, open-loop gain 200 000, gain–bandwidth product 1 MHz. */
 const LM741 = { drop: 1, gain: 2e5, gbw: 1e6 };
 
@@ -236,13 +236,13 @@ export const OPAMP: CircuitRecipe[] = [
     checks: (() => {
       const below = when('giriş 2,25 V iken (sürgü %25)', { RV1: { position: 0.25 } });
       const above = when('giriş 6,75 V iken (sürgü %75)', { RV1: { position: 0.75 } });
-      // Output transistor: about 60 Ω when it conducts.
-      const current = junctionLoopCurrent(9, 1000 + 60 + RI, LED_JUNCTION.red);
+      // Output transistor: about 33 Ω when it conducts.
+      const current = junctionLoopCurrent(9, 1000 + 33 + RI, LED_JUNCTION.red);
       return [
         amp('LED akımı', 'D1.anode', 0, 'V₋ < V₊: çıkış transistörü kesimde', { ...below, tolerance: 0.00001, absolute: true }),
         reports('LED', 'D1', 'lit', false, 'giriş referansın altında', below),
-        amp('LED akımı', 'D1.anode', current, 'I = (9 V − V_LED) / (R3 + 60 Ω)', { ...above, tolerance: 0.03 }),
-        volt('Çıkış gerilimi', 'U1.p1', current * 60, 'doyum: V_çıkış ≈ I · 60 Ω ≈ 0,4 V', { ...above, tolerance: 0.1 }),
+        amp('LED akımı', 'D1.anode', current, 'I = (9 V − V_LED) / (R3 + 33 Ω)', { ...above, tolerance: 0.03 }),
+        volt('Çıkış gerilimi', 'U1.p1', current * 33, 'doyum: V_çıkış ≈ I · 33 Ω ≈ 0,24 V', { ...above, tolerance: 0.1 }),
         reports('LED', 'D1', 'lit', true, 'giriş referansın üstünde', above),
       ];
     })(),
@@ -612,7 +612,7 @@ export const OPAMP: CircuitRecipe[] = [
     explanation: [
       'Tek beslemeyle çalışan yükselteç negatif gerilim üretemez; sıfır çevresinde salınan bir işareti olduğu gibi yükseltemez. Çözüm, çalışma noktasını beslemenin ortasına taşımaktır: R1 ve R2 evirmeyen girişi 4,5 V’a kutuplar, işaret C1 üzerinden bu düzeyin üzerine bindirilir.',
       'C2 doğru akımı geçirmediği için doğru gerilim kazancı 1’dir ve çıkış da 4,5 V’ta durur. İşaret frekanslarında C2 kısa devre gibidir; kazanç 1 + R4 / R3 = 11 olur. Çıkış, 4,5 V çevresinde yukarı ve aşağı salınabilir.',
-      'Alt kesim frekansını giriş kuplajı (C1 ile 50 kΩ: 3,2 Hz) ve geri besleme kolu (C2 ile R3: 1,6 Hz) belirler; üst kesim frekansı GBW / 11 ≈ 91 kHz’dir.',
+      'Alt kesim frekansını giriş kuplajı (C1 ile 50 kΩ: 3,2 Hz) ve geri besleme kolu (C2 ile R3: 1,6 Hz) belirler; üst kesim frekansı GBW / 11 = 0,7 MHz / 11 ≈ 64 kHz’dir.',
     ],
     tryIt: ['AC taramasını çalıştırın: kazanç yaklaşık 10 Hz ile 30 kHz arasında düzdür.', 'DC çalışma noktasında çıkışı ölçün: 4,5 V.'],
     parts: { BT1: battery9(), FG1: generator('sine', 1, '1000', 0.1), C1: cFilm(1e-6), R1: r(100_000), R2: r(100_000), U1: lm358(), R3: r(10_000), C2: cPolar(10e-6, 0), R4: r(100_000) },
@@ -640,7 +640,7 @@ export const OPAMP: CircuitRecipe[] = [
       return [
         gain('Kazanç, 1 kHz', 1000, h(1000), 'orta bant: A = 1 + R4 / R3 = 11', 0.01),
         gain('Kazanç, 3,2 Hz', 3.2, h(3.2), 'alt kesim bölgesi: giriş kuplajı ve C2 birlikte', 0.02),
-        gain('Kazanç, 91 kHz', LM358.gbw / 11, h(LM358.gbw / 11), 'f = GBW / 11: A ≈ 11 / √2', 0.02),
+        gain('Kazanç, 64 kHz', LM358.gbw / 11, h(LM358.gbw / 11), 'f = GBW / 11: A ≈ 11 / √2', 0.02),
         volt('Çıkışın doğru gerilim düzeyi', 'U1.p1', (9 - RI * 2 * LM358.quiescent) / (1 + RI / 200_000) / 2, 'V = V_pil / 2', { analysis: { type: 'dc' }, tolerance: 0.003 }),
       ];
     })(),

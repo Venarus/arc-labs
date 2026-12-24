@@ -33,11 +33,22 @@ export type CircuitIndexEntry = CircuitEntry;
 export type CircuitIndexDocument = CircuitLibraryIndex;
 export type { CircuitDefinitionsDocument, CircuitResultEntry };
 
+/** States the models report, in the words of the library. */
+const STATE_WORDS: Readonly<Record<string, string>> = {
+  active: 'etkin bölge',
+  cutoff: 'kesim',
+  saturation: 'doyum',
+  'saturated-high': 'üst sınırda doymuş',
+  dropout: 'düşüm bölgesi',
+  intact: 'sağlam',
+  blown: 'atmış',
+};
+
 function describeOutcome(outcome: CheckOutcome): CircuitResultEntry {
   const { check } = outcome;
   const show = (value: number | boolean | string): string => {
     if (typeof value === 'boolean') return value ? 'evet' : 'hayır';
-    if (typeof value === 'string') return value;
+    if (typeof value === 'string') return STATE_WORDS[value] ?? value;
     if (check.kind === 'logic') return value === 1 ? '1 (yüksek)' : '0 (düşük)';
     if (check.kind === 'duty') return `% ${formatValue(value * 100, '', 3)}`;
     return formatValue(value, outcome.unit, 4);

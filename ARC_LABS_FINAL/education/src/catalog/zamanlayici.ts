@@ -6,8 +6,8 @@ import { battery9, button, c, cFilm, cPolar, generator, led, ne555, other, pot, 
 const RI = R_BATTERY_9V;
 const CATEGORY = 'zamanlayici';
 
-/** NE555 of the library: output 1,4 V below the supply when high, 0,1 V when low, 10 Ω in the output and the discharge path. */
-const TIMER = { highDrop: 1.4, low: 0.1, outputResistance: 10, dischargeResistance: 10 };
+/** NE555 of the library: output 1,4 V (and 3 Ω) below the supply when high, 0,1 V (and 10 Ω) when low, 10 Ω in the discharge path. */
+const TIMER = { highDrop: 1.4, low: 0.1, outputResistance: 10, highResistance: 3, dischargeResistance: 10 };
 
 export const ZAMANLAYICI: CircuitRecipe[] = [
   {
@@ -72,7 +72,7 @@ export const ZAMANLAYICI: CircuitRecipe[] = [
     instruments: { oscilloscope: ['U1.p3', 'C1.pos'] },
     checks: [
       timeTo('Çıkış darbesinin süresi', 'U1.p3', 4, 100_000 * 10e-6 * Math.log(3), 't = R1 · C1 · ln 3 ≈ 1,1 · R1 · C1', { from: 0.01, tolerance: 0.01 }),
-      amp('LED akımı, darbe sırasında (t = 0,5 s)', 'R3.1', junctionLoopCurrent(9 - TIMER.highDrop, 470 + TIMER.outputResistance + RI, LED_JUNCTION.red), 'I = (V_CC − 1,4 V − V_LED) / (R3 + 10 Ω)', { at: 0.5, tolerance: 0.02 }),
+      amp('LED akımı, darbe sırasında (t = 0,5 s)', 'R3.1', junctionLoopCurrent(9 - TIMER.highDrop, 470 + TIMER.highResistance + RI, LED_JUNCTION.red), 'I = (V_CC − 1,4 V − V_LED) / (R3 + 3 Ω)', { at: 0.5, tolerance: 0.02 }),
       extreme('Kondansatör geriliminin en yüksek değeri', 'max', 'C1.pos', 6, 'üst eşik: 2/3 · V_CC', { tolerance: 0.01 }),
       amp('LED akımı, darbeden sonra (t = 1,8 s)', 'R3.1', 0, 'çıkış alçak (0,1 V): LED sönük', { at: 1.8, tolerance: 0.00001, absolute: true }),
     ],
@@ -105,10 +105,10 @@ export const ZAMANLAYICI: CircuitRecipe[] = [
     checks: (() => {
       const set = when('kur butonuna (SW1) basılıyken', { SW1: { pressed: true } });
       const reset = when('sıfırla butonuna (SW2) basılıyken', { SW2: { pressed: true } });
-      const current = junctionLoopCurrent(9 - TIMER.highDrop, 470 + TIMER.outputResistance + RI, LED_JUNCTION.green);
+      const current = junctionLoopCurrent(9 - TIMER.highDrop, 470 + TIMER.highResistance + RI, LED_JUNCTION.green);
       return [
         reports('LED', 'D1', 'lit', true, 'tetik alçak → çıkış yüksek', set),
-        amp('LED akımı', 'D1.anode', current, 'I = (V_CC − 1,4 V − V_LED) / (R3 + 10 Ω)', { ...set, tolerance: 0.03 }),
+        amp('LED akımı', 'D1.anode', current, 'I = (V_CC − 1,4 V − V_LED) / (R3 + 3 Ω)', { ...set, tolerance: 0.03 }),
         reports('LED', 'D1', 'lit', false, 'sıfırlama alçak → çıkış alçak', reset),
         volt('Çıkış gerilimi', 'U1.p3', TIMER.low, 'alçak düzey ≈ 0,1 V', { ...reset, tolerance: 0.02, absolute: true }),
       ];
@@ -148,7 +148,7 @@ export const ZAMANLAYICI: CircuitRecipe[] = [
       return [
         frequency('Yanıp sönme frekansı', 'U1.p3', 1 / (high + low), 'f = 1 / (ln 2 · (R1 + 2·R2) · C1) ≈ 1,44 / ((R1 + 2·R2) · C1)', { from: 1, tolerance: 0.02 }),
         duty('Çıkışın yüksek kalma oranı', 'U1.p3', high / (high + low), 'D = (R1 + R2) / (R1 + 2·R2)', { from: 1, tolerance: 0.02 }),
-        extreme('Kırmızı LED akımı (R3 üzerindeki gerilimin tepe değeri)', 'max', 'R3.1', junctionLoopCurrent(9 - TIMER.highDrop, 470 + TIMER.outputResistance + RI, LED_JUNCTION.red) * 470, 'çıkış yüksek: I = (V_CC − 1,4 V − V_LED) / (R3 + 10 Ω); V = I · R3', { minus: 'R3.2', from: 1, tolerance: 0.03 }),
+        extreme('Kırmızı LED akımı (R3 üzerindeki gerilimin tepe değeri)', 'max', 'R3.1', junctionLoopCurrent(9 - TIMER.highDrop, 470 + TIMER.highResistance + RI, LED_JUNCTION.red) * 470, 'çıkış yüksek: I = (V_CC − 1,4 V − V_LED) / (R3 + 3 Ω); V = I · R3', { minus: 'R3.2', from: 1, tolerance: 0.03 }),
         extreme('Yeşil LED akımı (R4 üzerindeki gerilimin tepe değeri)', 'max', 'R4.1', junctionLoopCurrent(9 - TIMER.low, 470 + TIMER.outputResistance + RI, LED_JUNCTION.green) * 470, 'çıkış alçak: I = (V_CC − 0,1 V − V_LED) / (R4 + 10 Ω); V = I · R4', { minus: 'R4.2', from: 1, tolerance: 0.03 }),
       ];
     })(),
@@ -344,13 +344,13 @@ export const ZAMANLAYICI: CircuitRecipe[] = [
     instruments: { oscilloscope: ['FG1.out', 'U1.p3'] },
     checks: (() => {
       // While the output is high the LED loads the battery: the upper threshold is 2/3 of the sagged supply.
-      const current = junctionLoopCurrent(9 - TIMER.highDrop, 470 + TIMER.outputResistance + RI, LED_JUNCTION.red);
+      const current = junctionLoopCurrent(9 - TIMER.highDrop, 470 + TIMER.highResistance + RI, LED_JUNCTION.red);
       const upper = (2 / 3) * (9 - RI * (current + 0.0006));
       const lower = (1 / 3) * (9 - RI * 0.0006);
       return [
         duty('Çıkışın yüksek kalma oranı', 'U1.p3', (lower + upper) / 16, 'D = (V_CC/3 + 2·V_CC/3) / (2 · 8 V)', { tolerance: 0.01 }),
         frequency('Çıkışın frekansı', 'U1.p3', 10, 'giriş frekansı: 10 Hz', { tolerance: 0.005 }),
-        extreme('Çıkışın yüksek düzeyi', 'max', 'U1.p3', 9 - RI * (current + 0.0006) - TIMER.highDrop - TIMER.outputResistance * current, 'V_CC − 1,4 V − 10 Ω · I_LED', { tolerance: 0.01 }),
+        extreme('Çıkışın yüksek düzeyi', 'max', 'U1.p3', 9 - RI * (current + 0.0056) - TIMER.highDrop - TIMER.highResistance * current, 'V_CC − 1,4 V − 3 Ω · I_LED', { tolerance: 0.01 }),
       ];
     })(),
   },

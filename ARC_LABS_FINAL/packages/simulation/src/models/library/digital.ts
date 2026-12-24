@@ -52,6 +52,9 @@ export interface FamilyDefaults {
   vilRatio: number;
   vihRatio: number;
   minSupply: number;
+  /** Yüksek seviyeyi başka bir katla süren tümdevreler (ör. CD4511'in emetör izleyicisi). */
+  outputResistanceHigh?: number;
+  outputDropHigh?: number;
 }
 
 /** 74HC ailesi: CMOS eşikleri 0,3·VCC / 0,7·VCC; tipik değerler 4,5–5 V besleme içindir. */
@@ -83,7 +86,8 @@ export function familyOf(defaults: FamilyDefaults): (params: ParamReader) => Log
       name: defaults.name,
       vilRatio: params.numOr('vilRatio', defaults.vilRatio),
       vihRatio: params.numOr('vihRatio', defaults.vihRatio),
-      outputResistanceHigh: resistance,
+      outputResistanceHigh: defaults.outputResistanceHigh ?? resistance,
+      ...(defaults.outputDropHigh === undefined ? {} : { outputDropHigh: defaults.outputDropHigh }),
       outputResistanceLow: resistance,
       transitionTime: params.numOr('transitionTime', defaults.transitionTime),
       minSupply: params.numOr('minSupply', defaults.minSupply),
@@ -398,7 +402,8 @@ export const cd4017Model: ComponentSimulationModel = {
         ctx.elementId(),
         ctx.componentId,
         { clock: ctx.input('CLK'), inhibit: ctx.input('INH'), reset: ctx.input('RST'), outputs, carry: ctx.output('CO') },
-        delayPs(ctx.params, CD4000_DEFAULTS),
+        // CD4017B (TI SCHS027): saat → çözülmüş çıkış, 5 V'ta tipik 325 ns.
+        secondsToPs(ctx.params.numOr('propagationDelay', 325e-9)),
         ctx.params.strOr('initialState', 'low') !== 'unknown',
       ),
     );

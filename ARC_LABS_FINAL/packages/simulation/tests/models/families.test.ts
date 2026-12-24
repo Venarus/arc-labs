@@ -355,8 +355,8 @@ describe('karşılaştırıcılar (tek ve dörtlü)', () => {
     const high = solveDc(circuit(3));
     const low = solveDc(circuit(2));
     recordAccuracy(SUITE, 'Tek karşılaştırıcı yüksek çıkış (çekme direnci)', 5, high.v('out'), { relative: 1e-3, unit: 'V', source: 'Açık toplayıcı: V_CC' });
-    // Alçak seviye: 60 Ω doyma direnci ile 10 kΩ çekme direncinin bölücüsü.
-    recordAccuracy(SUITE, 'Tek karşılaştırıcı alçak çıkış', (5 * 60) / 10060, low.v('out'), { relative: 0.02, unit: 'V', source: 'Bölücü: 60 Ω doyma, 10 kΩ çekme' });
+    // Alçak seviye: 33 Ω doyma direnci ile 10 kΩ çekme direncinin bölücüsü.
+    recordAccuracy(SUITE, 'Tek karşılaştırıcı alçak çıkış', (5 * 33) / 10033, low.v('out'), { relative: 0.02, unit: 'V', source: 'Bölücü: 33 Ω doyma, 10 kΩ çekme' });
   });
 
   it('dörtlü karşılaştırıcı: dört kanal birbirinden bağımsızdır (pencere dizisi)', () => {

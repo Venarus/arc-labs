@@ -1,0 +1,69 @@
+name: Kurulum denemesi
+
+# Yayımlanan kurulum programını temiz bir Windows'ta gerçekten kurar, çalıştırır, güncelleme olarak kurar
+# ve kaldırır (scripts/verify-installer.mjs). Yeni bir sürüm yayımlandığında ya da Actions sekmesinden
+# sürüm numarası verilerek çalışır.
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      surum:
+        description: Denenecek sürümün etiketi (örneğin v0.15.0)
+        required: true
+      onceki:
+        description: Üzerine kurulacak eski sürümün etiketi (boş bırakılabilir)
+        required: false
+
+permissions:
+  contents: read
+
+jobs:
+  kur:
+    name: ${{ matrix.windows }}
+    runs-on: ${{ matrix.windows }}
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        windows: [windows-latest, windows-2022]
+    env:
+      GH_TOKEN: ${{ github.token }}
+      SURUM: ${{ github.event.release.tag_name || inputs.surum }}
+      ONCEKI: ${{ inputs.onceki }}
+    defaults:
+      run:
+        shell: pwsh
+        working-directory: ARC_LABS_FINAL
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Kurulum programlarını indir
+        run: |
+          gh release download $env:SURUM --repo $env:GITHUB_REPOSITORY --pattern '*Setup*.exe' --dir indirilen
+          $onceki = $env:ONCEKI
+          if (-not $onceki) {
+            # Bir önceki yayımlanmış sürüm: yeni sürüm onun üzerine güncelleme olarak kurulur.
+            $onceki = gh release list --repo $env:GITHUB_REPOSITORY --exclude-drafts --limit 20 --json tagName --jq '.[].tagName' | Where-Object { $_ -ne $env:SURUM } | Select-Object -First 1
+          }
+          if ($onceki) { gh release download $onceki --repo $env:GITHUB_REPOSITORY --pattern '*Setup*.exe' --dir onceki }
+          Get-ChildItem indirilen, onceki -ErrorAction SilentlyContinue | Select-Object Name, Length
+      - name: Kur, çalıştır, kaldır
+        run: |
+          $yeni = (Get-ChildItem indirilen/*.exe | Select-Object -First 1).FullName
+          node scripts/verify-installer.mjs $yeni
+          if ($LASTEXITCODE -ne 0) { exit 1 }
+      - name: Eski sürümün üzerine kur
+        run: |
+          $yeni = (Get-ChildItem indirilen/*.exe | Select-Object -First 1).FullName
+          $eski = (Get-ChildItem onceki/*.exe -ErrorAction SilentlyContinue | Select-Object -First 1).FullName
+          if (-not $eski) { Write-Host 'Önceki sürüm yok.'; exit 0 }
+          node scripts/verify-installer.mjs $yeni --from $eski
+          if ($LASTEXITCODE -ne 0) { exit 1 }
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: kurulum-${{ matrix.windows }}
+          path: ARC_LABS_FINAL/release/*.json

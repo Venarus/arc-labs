@@ -15,14 +15,39 @@ interface EnglishCircuit {
 interface EnglishLibrary {
   categories: Record<string, { name: string; description: string }>;
   circuits: Record<string, EnglishCircuit>;
-  /** Labels and states of the measured values, by their Turkish text. */
+  /** Labels and conditions of the measured values, by their Turkish text. */
   labels: Record<string, string>;
+  /** Formulas with words in them, by their Turkish text. */
+  formulas: Record<string, string>;
+  /** Symbols named after a Turkish word ("V_pil"), for the formulas that need nothing else. */
+  symbols: Record<string, string>;
+  /** Words that stand alone in such a formula. */
+  words: Record<string, string>;
+  /** Results that are words. */
+  values: Record<string, string>;
 }
 
 const library = english as EnglishLibrary;
 const of = (circuit: Pick<CircuitEntry, 'id'>): EnglishCircuit | undefined => library.circuits[circuit.id];
 
 type Language = 'tr' | 'en';
+
+/** "2,877" → "2.877"; a comma between two values of a list keeps its space and is left alone. */
+const decimalPoints = (text: string): string => text.replace(/(\d),(?=\d)/g, '$1.');
+
+const symbols = Object.entries(library.symbols).map(([from, to]) => [new RegExp(`${from}(?!\\p{L})`, 'gu'), to] as const);
+const words = Object.entries(library.words).map(([from, to]) => [new RegExp(`(?<!\\p{L})${from}(?!\\p{L})`, 'gu'), to] as const);
+
+function englishFormula(text: string): string {
+  const written = library.formulas[text];
+  if (written !== undefined) return written;
+  return decimalPoints([...symbols, ...words].reduce((result, [from, to]) => result.replace(from, to), text));
+}
+
+/** "2,877 V" → "2.877 V", "% 50" → "50%", "±% 0,1" → "±0.1%", "evet" → "yes". */
+function englishValue(text: string): string {
+  return library.values[text] ?? decimalPoints(text).replace(/% (\d[\d.]*(?:e-?\d+)?)/, '$1%');
+}
 
 export const circuitText = {
   category: (category: Pick<CircuitCategory, 'id' | 'name'>, language: Language): string => (language === 'en' ? (library.categories[category.id]?.name ?? category.name) : category.name),
@@ -32,6 +57,9 @@ export const circuitText = {
   explanation: (circuit: Pick<CircuitEntry, 'id' | 'explanation'>, language: Language): readonly string[] => (language === 'en' ? (of(circuit)?.explanation ?? circuit.explanation) : circuit.explanation),
   tryIt: (circuit: Pick<CircuitEntry, 'id' | 'tryIt'>, language: Language): readonly string[] => (language === 'en' ? (of(circuit)?.tryIt ?? circuit.tryIt) : circuit.tryIt),
   label: (text: string, language: Language): string => (language === 'en' ? (library.labels[text] ?? text) : text),
+  formula: (text: string, language: Language): string => (language === 'en' ? englishFormula(text) : text),
+  /** A result, a tolerance or the value of a part. */
+  value: (text: string, language: Language): string => (language === 'en' ? englishValue(text) : text),
   /** A sentence of "try it", found by its Turkish text. */
   sentence: (text: string, language: Language): string => (language === 'en' ? (sentences().get(text) ?? text) : text),
 };

@@ -23,6 +23,7 @@ import { createReadStream, existsSync, mkdirSync, mkdtempSync, readdirSync, read
 import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { signatureOf } from './windows.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const release = path.join(root, 'release');
@@ -136,7 +137,9 @@ const sums = [];
 for (const file of [installer, archive]) sums.push(`${await sha256(file)}  ${path.basename(file)}`);
 writeFileSync(path.join(release, 'SHA256SUMS.txt'), `${sums.join('\n')}\n`, 'utf8');
 results.artifacts = [installer, archive].map((file, index) => ({ file: path.basename(file), bytes: statSync(file).size, sha256: sums[index].split('  ')[0] }));
-results.signed = false;
+results.signature = signatureOf(installer);
+results.signed = results.signature.signed;
+console.log(results.signed ? `signed by ${results.signature.subject} (${results.signature.status})` : 'not signed (docs/IMZALAMA.md tells how)');
 results.installerExecuted = false;
 results.passed = results.steps.every((entry) => entry.ok);
 writeFileSync(path.join(release, 'release-verification.json'), `${JSON.stringify(results, null, 2)}\n`, 'utf8');

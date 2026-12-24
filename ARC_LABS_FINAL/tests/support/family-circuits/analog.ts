@@ -79,8 +79,8 @@ function comparator(sections: number): FamilyRecipe {
           if (isHigh) {
             recorder.check({ circuit: this.circuit, quantity: 'Çıkış yüksek (transistör kesimde)', unit: 'V', reference: 'V+ (çekme direncinden akım akmaz)', part: part.id, expected: supply, actual: output, tolerance: 1e-4 });
           } else {
-            // The output transistor saturates into 60 Ω: V = V+·R_sat/(R_çekme + R_sat).
-            recorder.check({ circuit: this.circuit, quantity: 'Çıkış alçak (transistör doymada)', unit: 'V', reference: 'V+·R_doyma/(R_çekme + R_doyma), R_doyma = 60 Ω', part: part.id, expected: (supply * 60) / (pull + 60), actual: output, tolerance: 2e-2 });
+            // The output transistor saturates into 33 Ω (130 mV at 4 mA, data sheet of the LM393): V = V+·R_sat/(R_çekme + R_sat).
+            recorder.check({ circuit: this.circuit, quantity: 'Çıkış alçak (transistör doymada)', unit: 'V', reference: 'V+·R_doyma/(R_çekme + R_doyma), R_doyma = 33 Ω', part: part.id, expected: (supply * 33) / (pull + 33), actual: output, tolerance: 2e-2 });
           }
         }
       }

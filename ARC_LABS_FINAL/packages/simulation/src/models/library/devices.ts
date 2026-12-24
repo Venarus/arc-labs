@@ -549,7 +549,10 @@ function darlingtonArrayModel(options: { modelId: string; aliases: string[]; nam
       ctx.add(new Resistor(ctx.elementId(`ch${k}.r1`), ctx.componentId, base1, base2, 7200, [null, null]));
       ctx.add(new Resistor(ctx.elementId(`ch${k}.r2`), ctx.componentId, base2, ground, 3000, [null, 'gnd']));
       ctx.add(new Bjt(ctx.elementId(`ch${k}.q1`), ctx.componentId, out, base1, base2, 1, transistor, [output, null, null]));
-      ctx.add(new Bjt(ctx.elementId(`ch${k}.q2`), ctx.componentId, out, base2, ground, 1, transistor, [output, null, 'gnd']));
+      // Çıkış transistörünün yayıcı direnci: V_CE(sat) akımla veri sayfasındaki kadar artar (TI SLRS027: 100 mA'de 0,9 V, 350 mA'de 1,2 V).
+      const inner = ctx.internalNode(`ch${k}.e2`);
+      ctx.add(new Resistor(ctx.elementId(`ch${k}.re`), ctx.componentId, inner, ground, 1, [null, 'gnd']));
+      ctx.add(new Bjt(ctx.elementId(`ch${k}.q2`), ctx.componentId, out, base2, inner, 1, transistor, [output, null, null]));
       if (comConnected) {
         ctx.add(new Diode(ctx.elementId(`ch${k}.d`), ctx.componentId, out, ctx.node('com'), { is: 1e-12, n: 1.5 }, [output, 'com']));
       }

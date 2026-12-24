@@ -731,7 +731,7 @@ export const NMOS_PRESETS: Record<string, MosfetPreset> = {
 export const PMOS_PRESETS: Record<string, MosfetPreset> = {
   generic: { vto: 2, kp: 0.05, lambda: 0.01 },
   bs250: { vto: 2.1, kp: 0.014, lambda: 0.01, rd: 1, cgs: 4.5e-11, cgd: 8e-12, cds: 1.7e-11, bodyIs: 1e-13 },
-  irf9540n: { vto: 3, kp: 10, lambda: 0.003, rd: 0.1, rs: 0.003, cgs: 1.2e-9, cgd: 1.1e-10, cds: 3e-10, bodyIs: 1e-11, bodyN: 1.1 },
+  irf9540n: { vto: 3, kp: 10, lambda: 0.003, rd: 0.09, rs: 0.003, cgs: 1.2e-9, cgd: 1.1e-10, cds: 3e-10, bodyIs: 1e-11, bodyN: 1.1 },
 };
 
 const MOSFET_PARAMETERS: ParameterSpec[] = [

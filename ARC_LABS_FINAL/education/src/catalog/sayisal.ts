@@ -629,7 +629,7 @@ export const SAYISAL: CircuitRecipe[] = [
       explanation: [
         'İkili kodlanmış onlu (BCD) gösterimde her onluk rakam dört bitle yazılır: 0000 = 0 … 1001 = 9. Bir rakamı yedi parçalı göstergede göstermek için hangi parçaların yanacağı belirlenmelidir; CD4511 bu dönüşümü yapar.',
         'Tümdevrenin dört girişi (A en düşük basamak) ve yedi parça çıkışı (a–g) vardır. Çıkışlar ortak katotlu göstergeyi dirençler üzerinden doğrudan sürer. Lamba sınama (LT′) ve karartma (BL′) girişleri +5 V’a, tutma girişi (LE) toprağa bağlıdır: çıkış girişi sürekli izler.',
-        '1001’den büyük girişler geçerli bir BCD rakamı değildir; CD4511 bu durumda göstergeyi karartır. CD4000 ailesinin çıkış direnci yüksektir (5 V’ta yaklaşık 400 Ω): LED akımı çıkış gerilimini 3,2 V’a düşürür. Bu çıkış başka bir lojik girişi sürmek için artık güvenilir bir 1 değildir; gösterge sürmek içinse yeterlidir.',
+        '1001’den büyük girişler geçerli bir BCD rakamı değildir; CD4511 bu durumda göstergeyi karartır. CD4000 ailesinin sıradan çıkışları ancak birkaç miliamper verebilir; CD4511’in çıkışlarında ise gösterge için güçlü bir transistör katı vardır ve parça başına 25 mA’e kadar akım verir. Bedeli küçük bir gerilim kaybıdır: 5 V beslemede yüksek çıkış yükteyken yaklaşık 4,3 V’tur.',
       ],
       tryIt: ['DIP anahtarlarla 0’dan 9’a kadar sayın.', '1010 (10) girin: gösterge kararır.'],
       parts: { PS1: supply(5), U1: cd4511(), SW1: dip4([true, false, true, false]), R8: r(10_000), R9: r(10_000), R10: r(10_000), R11: r(10_000), DS1: sevenSegment(), ...resistors },
@@ -649,12 +649,12 @@ export const SAYISAL: CircuitRecipe[] = [
       analysis: { type: 'interactive' },
       checks: [
         reports('Göstergedeki rakam', 'DS1', 'character', '5', '0101 → a, c, d, f, g parçaları', digit(5)),
-        volt('a parçası çıkış gerilimi', 'U1.p13', 5 - 400 * junctionLoopCurrent(5, 330 + 400, LED_JUNCTION.red), 'V = 5 V − I · 400 Ω: LED yükü altında çıkış 3,2 V’a düşer', { ...digit(5), tolerance: 0.02 }),
+        volt('a parçası çıkış gerilimi', 'U1.p13', 4.55 - 40 * junctionLoopCurrent(4.55, 330 + 40, LED_JUNCTION.red), 'V = 4,55 V − I · 40 Ω (CD4511’in tipik çıkışı): yük altında ≈ 4,3 V', { ...digit(5), tolerance: 0.02 }),
         level('b parçası çıkışı', 'U1.p12', 0, '5 rakamında b sönüktür', digit(5)),
         reports('Göstergedeki rakam', 'DS1', 'character', '2', '0010 → a, b, d, e, g parçaları', digit(2)),
         reports('Göstergedeki rakam', 'DS1', 'character', '8', '1000 → yedi parçanın tümü', digit(8)),
         reports('Göstergedeki rakam', 'DS1', 'character', '0', '0000 → g dışındaki parçalar', digit(0)),
-        amp('a parçasının akımı', 'DS1.p7', junctionLoopCurrent(5, 330 + 400, LED_JUNCTION.red), 'I = (5 V − V_LED) / (R1 + 400 Ω); 400 Ω CD4511’in çıkış direncidir', { ...digit(8), tolerance: 0.03 }),
+        amp('a parçasının akımı', 'DS1.p7', junctionLoopCurrent(4.55, 330 + 40, LED_JUNCTION.red), 'I = (4,55 V − V_LED) / (R1 + 40 Ω); 4,55 V ve 40 Ω CD4511’in çıkışıdır', { ...digit(8), tolerance: 0.03 }),
       ],
     } satisfies CircuitRecipe;
   })(),
@@ -1004,13 +1004,13 @@ export const SAYISAL: CircuitRecipe[] = [
     category: CATEGORY,
     level: 3,
     topics: ['osilatör', 'schmitt tetikleyici', '74hc14', 'rc osilatör', 'saat üreteci', 'histerezis'],
-    summary: 'Tek evirici, bir direnç ve bir kondansatör: 74HC14 yaklaşık 110 Hz’lik saat işareti üretir.',
+    summary: 'Tek evirici, bir direnç ve bir kondansatör: 74HC14 yaklaşık 120 Hz’lik saat işareti üretir.',
     explanation: [
-      '74HC14’ün eviricileri Schmitt tetikleyici girişlidir: giriş yükselirken beslemenin yaklaşık %53’ünde, düşerken %31’inde konum değiştirir. Aradaki histerezis, bir RC devresiyle osilatör kurmaya yeter.',
-      'Kondansatör, çıkıştan direnç üzerinden dolar. Gerilimi üst eşiğe ulaşınca çıkış 0’a iner ve kondansatör aynı dirençten boşalır; alt eşikte çıkış yeniden yükselir. Periyot T = R·C · (ln((V_CC − V_alt) / (V_CC − V_üst)) + ln(V_üst / V_alt)) ≈ 0,92 · R·C olur.',
+      '74HC14’ün eviricileri Schmitt tetikleyici girişlidir: giriş yükselirken beslemenin yaklaşık %56’sında, düşerken %36’sında konum değiştirir. Aradaki histerezis, bir RC devresiyle osilatör kurmaya yeter.',
+      'Kondansatör, çıkıştan direnç üzerinden dolar. Gerilimi üst eşiğe ulaşınca çıkış 0’a iner ve kondansatör aynı dirençten boşalır; alt eşikte çıkış yeniden yükselir. Periyot T = R·C · (ln((V_CC − V_alt) / (V_CC − V_üst)) + ln(V_üst / V_alt)) ≈ 0,82 · R·C olur.',
       'İkinci evirici çıkışı tamponlar; zamanlama devresi yükten etkilenmez. Sıradan bir eviricide (74HC04) histerezis olmadığından bu devre çalışmaz. Eşikler tümdevreden tümdevreye değiştiği için frekans kesin değildir; hassas zamanlama gereken yerde kristal kullanılır.',
     ],
-    tryIt: ['C1’i 1 µF yapın: frekans 11 Hz’e iner ve LED’in yanıp söndüğü görülür.'],
+    tryIt: ['C1’i 1 µF yapın: frekans 12 Hz’e iner ve LED’in yanıp söndüğü görülür.'],
     parts: { PS1: supply(5), U1: hc14(), R1: r(100_000), C1: cFilm(100e-9), R2: r(470), D1: led('green') },
     nets: {
       VCC: ['PS1.pos', 'U1.p14'],
@@ -1026,16 +1026,16 @@ export const SAYISAL: CircuitRecipe[] = [
     analysis: { type: 'transient', stopTime: 0.1, timeStep: 0.00002, start: 'zero-state' },
     instruments: { oscilloscope: ['U1.p2', 'C1.1'] },
     checks: (() => {
-      const upper = 0.53 * 5;
-      const lower = 0.31 * 5;
+      const upper = 0.556 * 5;
+      const lower = 0.356 * 5;
       const rc = (100_000 + 50) * 100e-9;
       const high = rc * Math.log((5 - lower) / (5 - upper));
       const low = rc * Math.log(upper / lower);
       return [
-        frequency('Salınım frekansı', 'U1.p2', 1 / (high + low), 'T = R·C · (ln((5 − 1,55) / (5 − 2,65)) + ln(2,65 / 1,55)) ≈ 0,92 · R1 · C1', { from: 0.02, tolerance: 0.02 }),
-        { kind: 'duty', label: 'Çıkışın yüksek kalma oranı', plus: 'U1.p2', expected: high / (high + low), formula: 'D = t₁ / (t₁ + t₂) ≈ 0,42', from: 0.02, tolerance: 0.02 },
-        { kind: 'extreme', of: 'max', label: 'Kondansatör geriliminin en yüksek değeri', plus: 'C1.1', expected: upper, formula: 'üst eşik: 0,53 · V_CC', from: 0.02, tolerance: 0.02 },
-        { kind: 'extreme', of: 'min', label: 'Kondansatör geriliminin en düşük değeri', plus: 'C1.1', expected: lower, formula: 'alt eşik: 0,31 · V_CC', from: 0.02, tolerance: 0.02 },
+        frequency('Salınım frekansı', 'U1.p2', 1 / (high + low), 'T = R·C · (ln((5 − 1,78) / (5 − 2,78)) + ln(2,78 / 1,78)) ≈ 0,82 · R1 · C1', { from: 0.02, tolerance: 0.02 }),
+        { kind: 'duty', label: 'Çıkışın yüksek kalma oranı', plus: 'U1.p2', expected: high / (high + low), formula: 'D = t₁ / (t₁ + t₂) ≈ 0,45', from: 0.02, tolerance: 0.02 },
+        { kind: 'extreme', of: 'max', label: 'Kondansatör geriliminin en yüksek değeri', plus: 'C1.1', expected: upper, formula: 'üst eşik: 0,556 · V_CC', from: 0.02, tolerance: 0.02 },
+        { kind: 'extreme', of: 'min', label: 'Kondansatör geriliminin en düşük değeri', plus: 'C1.1', expected: lower, formula: 'alt eşik: 0,356 · V_CC', from: 0.02, tolerance: 0.02 },
       ];
     })(),
   },

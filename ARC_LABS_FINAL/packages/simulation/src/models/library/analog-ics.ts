@@ -210,7 +210,7 @@ function multiAmplifierModel(options: {
 
 const LM358_PRESET: Preset = {
   gain: 1e5,
-  gbw: 1e6,
+  gbw: 0.7e6,
   slewRate: 0.3e6,
   outputResistance: 100,
   dropHigh: 1.5,
@@ -232,7 +232,7 @@ export const lm358Model = multiAmplifierModel({
     source: 'Texas Instruments LM358 veri sayfası (SLOS068): mutlak en yüksek besleme 32 V, önerilen 3–30 V',
   },
   note:
-    'LM358 ön ayarı (tipik): A₀ = 100 dB, GBW ≈ 1 MHz, SR ≈ 0,3 V/µs, çıkış V− + 20 mV ile V+ − 1,5 V arasında, ' +
+    'LM358 ön ayarı (TI SLOS068, tipik): A₀ = 100 dB, GBW = 0,7 MHz, SR = 0,3 V/µs, çıkış V− + 20 mV ile V+ − 1,5 V arasında, ' +
     'kaynak/yutak sınırı 40/20 mA. Tek beslemede çıkışın toprağa kadar inebilmesi modellenir.',
 });
 
@@ -257,13 +257,13 @@ export const lm324Model = multiAmplifierModel({
     'in4-': '13',
     out4: '14',
   },
-  preset: { ...LM358_PRESET, quiescentCurrent: 0.175e-3 },
+  preset: { ...LM358_PRESET, gbw: 1.2e6, slewRate: 0.5e6, quiescentCurrent: 0.175e-3 },
   ratings: {
     maxSupplyVoltage: 32,
     minSupplyVoltage: 3,
     source: 'Texas Instruments LM324 veri sayfası (SLOS066): mutlak en yüksek besleme 32 V, önerilen 3–30 V',
   },
-  note: 'LM324 ön ayarı LM358 ile aynı yükselteç hücresini kullanır (dört yükselteç, ortak besleme).',
+  note: 'LM324 ön ayarı (TI SLOS066, tipik): GBW = 1,2 MHz, SR = 0,5 V/µs; kazanç ve çıkış sınırları LM358 hücresiyle aynıdır (dört yükselteç, ortak besleme).',
 });
 
 export const lm741Model: ComponentSimulationModel = (() => {
@@ -285,9 +285,9 @@ export const lm741Model: ComponentSimulationModel = (() => {
       quiescentCurrent: 1.7e-3,
     },
     ratings: {
-      maxSupplyVoltage: 44,
+      maxSupplyVoltage: 36,
       minSupplyVoltage: 20,
-      source: 'Texas Instruments LM741 veri sayfası (SNOSC25): mutlak en yüksek besleme ±22 V (toplam 44 V), en düşük ±10 V',
+      source: 'Texas Instruments LM741 veri sayfası (SNOSC25D): LM741C için mutlak en yüksek besleme ±18 V (toplam 36 V; LM741 ve LM741A ±22 V), önerilen en düşük ±10 V',
     },
     note:
       'LM741 ön ayarı (tipik): A₀ = 200 V/mV, GBW ≈ 1 MHz, SR = 0,5 V/µs, çıkış salınımı her raydan ≈ 1 V içeride, ' +
@@ -362,14 +362,14 @@ const COMPARATOR_PRESET: Preset = {
   gbw: 60e6,
   slewRate: 10e6,
   output: 'open-collector',
-  saturationResistance: 60,
+  saturationResistance: 33,
   sinkLimit: 0.016,
   compensationCapacitance: 10e-12,
   quiescentCurrent: 0.2e-3,
 };
 
 const COMPARATOR_NOTE =
-  'LM393 ön ayarı (tipik): açık toplayıcı çıkış (dış çekme direnci GEREKİR), doyma ≈ 250 mV @ 4 mA (60 Ω), ' +
+  'LM393 ön ayarı (tipik): açık toplayıcı çıkış (dış çekme direnci GEREKİR), doyma ≈ 130 mV @ 4 mA (33 Ω; TI SLCS005), ' +
   'yutak sınırı ≈ 16 mA, kazanç 200 V/mV. Yanıt süresi tek kutuplu iç düğümle yaklaşık olarak modellenir.';
 
 /** Açık toplayıcı çıkışlı karşılaştırıcı: tek (LM311 türü), çift (LM393) ya da dörtlü (LM339) kılıf. */
@@ -458,6 +458,7 @@ export const lm339Model = comparatorModel({
 const TIMER_KEYS: (keyof Timer555Parameters)[] = [
   'dividerResistance',
   'outputResistance',
+  'outputHighResistance',
   'outputHighDrop',
   'outputLowVoltage',
   'dischargeResistance',
@@ -486,20 +487,21 @@ export const ne555Model: ComponentSimulationModel = {
   ],
   parameters: [
     numberParam('dividerResistance', 'Ω', 'İç bölücü dirençlerinin her biri.', { default: 5000, min: 0, exclusiveMin: true }),
-    numberParam('outputResistance', 'Ω', 'Çıkış direnci.', { default: 10, min: 0, exclusiveMin: true }),
+    numberParam('outputResistance', 'Ω', 'Alçak çıkışın direnci.', { default: 10, min: 0, exclusiveMin: true }),
+    numberParam('outputHighResistance', 'Ω', 'Yüksek çıkışın direnci.', { default: 3, min: 0, exclusiveMin: true }),
     numberParam('outputHighDrop', 'V', 'Yüksek çıkışta VCC\'ye göre düşüm (çift kutuplu çıkış katı).', { default: 1.4, min: 0 }),
     numberParam('outputLowVoltage', 'V', 'Alçak çıkış gerilimi (yüksüz).', { default: 0.1, min: 0 }),
     numberParam('dischargeResistance', 'Ω', 'Boşaltma transistörü iletim direnci.', { default: 10, min: 0, exclusiveMin: true }),
     numberParam('transitionTime', 's', 'Çıkış ve boşaltma geçiş süresi.', { default: 100e-9, min: 0 }),
     numberParam('resetThreshold', 'V', 'RESET eşik gerilimi.', { default: 0.7, min: 0 }),
-    numberParam('quiescentCurrent', 'A', 'Bölücü dışındaki durgun besleme akımı.', { default: 0, min: 0 }),
+    numberParam('quiescentCurrent', 'A', 'Bölücü dışındaki besleme akımı, 5 V beslemede (beslemeyle orantılı değişir).', { default: 2.8e-3, min: 0 }),
   ],
   limitations: [
     'Davranışsal model: ideal (gecikmesiz, ofsetsiz) eşik (2/3·VCC) ve tetik (1/3·VCC) karşılaştırıcıları, SR tutucu ' +
       '(tetik baskın), RESET, 5 kΩ–5 kΩ–5 kΩ bölücü (CTRL bacağı dışarıdan sürülebilir), doğrusal çıkış katı ve ' +
       'dirençli boşaltma transistörü. Eşik geçiş anları zaman adımı içinde konumlanır.',
     'Modellenmeyenler: karşılaştırıcı giriş akımları ve yayılma gecikmesi, çıkış katının akıma bağlı düşümü, ' +
-      'besleme geçiş akımı darbeleri, sıcaklık kayması. Varsayılanlar çift kutuplu NE555 için tipik büyüklüklerdir.',
+      'besleme geçiş akımı darbeleri, sıcaklık kayması. Varsayılanlar çift kutuplu NE555 için tipik büyüklüklerdir (TI SLFS022).',
     'Kararsız (astable) bağlantıda kararlı DC çalışma noktası yoktur; bu durum uyarı olarak bildirilir.',
   ],
   validation: validated('Kararsız (f = 1,44/((RA + 2·RB)·C)) ve tek atımlı (t = 1,1·R·C) analitik çözümleri', IC_TESTS),

@@ -10,6 +10,8 @@
  *    workspace offers.
  *  - A circuit that is opened for the interactive simulation is operated on the bench.
  *  - Unsaved work is not thrown away when a circuit is opened.
+ *  - With the interface in English the library is in English: texts, results, formulas, materials
+ *    and the name of the opened project.
  *
  * Every circuit of the library is built, simulated and compared with its hand calculation when
  * the library is made (`npm run circuits`) and again in tests/integration/circuit-library.test.ts;
@@ -342,5 +344,42 @@ test('a circuit that is opened for the interactive simulation is operated on the
   await page.click(byId('toolbar-sim-stop'));
   await page.waitForFunction(() => !['running', 'paused'].includes(window.__NOTREDA_TEST_HOOK__.stores.simulation.getState().status));
   assert.deepEqual(await problems(), []);
+  assert.deepEqual(consoleErrors, []);
+});
+
+test('with the interface in English the library is in English', async () => {
+  const useLanguage = async (language) => {
+    await page.keyboard.press('Control+,');
+    await page.waitForSelector(byId('dialog-settings'));
+    await page.selectOption(byId('settings-language'), language);
+    await page.click(byId('settings-close'));
+    await page.waitForSelector(byId('dialog-settings'), { state: 'detached' });
+  };
+  const english = JSON.parse(fs.readFileSync(path.join(root, 'education', 'translations', 'en.json'), 'utf8'));
+  const id = 'gerilim-bolucu';
+  const text = english.circuits[id];
+
+  await useLanguage('en');
+  await page.keyboard.press('Control+l');
+  await page.waitForSelector(byId('dialog-circuits'));
+  // Found by its English title and, for whoever knows it from a Turkish lesson, by the Turkish one.
+  await page.fill(byId('circuits-search'), circuitOf(id).title);
+  await page.waitForSelector(byId(`circuit-${id}`));
+  await page.fill(byId('circuits-search'), text.title);
+  await page.click(byId(`circuit-${id}`));
+  const detail = page.locator(byId(`circuit-detail-${id}`));
+  await detail.waitFor();
+  const shown = await detail.innerText();
+  assert.ok(shown.includes(text.title) && shown.includes(text.explanation[0]) && shown.includes(text.tryIt[0]), 'title, explanation and suggestions');
+  assert.doesNotMatch(shown, /[ğışĞİŞ]/, 'no Turkish text is left in the description');
+  const results = await page.locator(byId('circuit-results')).innerText();
+  assert.match(results, /\d\.\d+ V/);
+  assert.doesNotMatch(results, /\d,\d/, 'numbers are written with a decimal point');
+  await screenshot(page, 'urun-84-devre-kutuphanesi-ingilizce');
+
+  await page.click(byId('circuit-open'));
+  await page.waitForSelector(byId('dialog-unsaved'), { timeout: 3_000 }).then(() => page.click(byId('unsaved-discard')), () => undefined);
+  await page.waitForFunction((name) => window.__NOTREDA_TEST_HOOK__.session.getDocument()?.name === name, text.title, { timeout: 30_000 });
+  await useLanguage('tr');
   assert.deepEqual(consoleErrors, []);
 });

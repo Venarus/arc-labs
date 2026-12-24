@@ -235,10 +235,10 @@ describe('LM393 karşılaştırıcı (açık toplayıcı)', () => {
 
   it('V₊ < V₋: çıkış doyma direnciyle toprağa çekilir', () => {
     const solution = solveDc(comparator(1, 2));
-    recordAccuracy(SUITE, 'LM393 alçak çıkış (10 kΩ çekme direnci)', (5 * 60) / 10060, solution.v('out'), {
+    recordAccuracy(SUITE, 'LM393 alçak çıkış (10 kΩ çekme direnci)', (5 * 33) / 10033, solution.v('out'), {
       relative: 2e-3,
       unit: 'V',
-      source: 'V_çekme·R_doyma/(R_çekme + R_doyma), R_doyma = 60 Ω',
+      source: 'V_çekme·R_doyma/(R_çekme + R_doyma), R_doyma = 33 Ω',
     });
   });
 
@@ -382,7 +382,7 @@ describe('Newton yakınsaması: doyan katlarda adım sınırlaması', () => {
     for (const input of [1, 2.4]) {
       const solution = solveDc(comparator(input, false));
       expectDirect(solution);
-      recordAccuracy(SUITE, `LM393 alçak çıkış (V₊ = ${input} V, doğrudan Newton)`, (5 * 60) / 10_060, solution.v('out'), {
+      recordAccuracy(SUITE, `LM393 alçak çıkış (V₊ = ${input} V, doğrudan Newton)`, (5 * 33) / 10_033, solution.v('out'), {
         relative: 2e-3,
         unit: 'V',
         source: 'V_çekme·R_doyma/(R_çekme + R_doyma)',
@@ -517,7 +517,7 @@ describe('NE555 zamanlayıcı', () => {
     recordAccuracy(SUITE, 'NE555 kondansatör alt eşiği', VCC / 3, minimum, { absolute: 5e-3, unit: 'V', source: '⅓·VCC' });
     recordAccuracy(SUITE, 'NE555 kondansatör üst eşiği', (2 * VCC) / 3, maximum, { absolute: 5e-3, unit: 'V', source: '⅔·VCC' });
     // Çıkış seviyeleri
-    expect(interpolate(solution.time, out, rise1 + tHigh / 2)).toBeCloseTo(((VCC - 1.4) * 10000) / 10010, 3);
+    expect(interpolate(solution.time, out, rise1 + tHigh / 2)).toBeCloseTo(((VCC - 1.4) * 10000) / 10003, 3);
     expect(interpolate(solution.time, out, fall1 + tLow / 2)).toBeCloseTo((0.1 * 10000) / 10010, 3);
   });
 

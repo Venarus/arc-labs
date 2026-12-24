@@ -332,7 +332,7 @@ describe('sayıcılar', () => {
       unit: 'örnek',
       source: 'CD4017B veri sayfası zamanlama diyagramı (Q_n tek-etkin, CO = sayı < 5)',
     });
-    recordAccuracy(SUITE, 'CD4017 saat→çıkış gecikmesi', 250e-9, (edgesTo(result, 'q1', 'H')[0] as number) - us(5), {
+    recordAccuracy(SUITE, 'CD4017 saat→çıkış gecikmesi', 325e-9, (edgesTo(result, 'q1', 'H')[0] as number) - us(5), {
       absolute: 1e-15,
       unit: 's',
       source: 'Yapılandırılan yayılma gecikmesi (250 ns)',

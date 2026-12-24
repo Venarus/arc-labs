@@ -457,7 +457,8 @@ const FLIP_FLOP_MODELS: ComponentSimulationModel[] = [
     modelId: 'cd4027',
     aliases: ['4027', 'cd4027b', 'hef4027'],
     title: { tr: 'CD4027 çift JK flip-flop (etkin-yüksek kur/sil)', en: 'CD4027 dual JK flip-flop (active-high set/reset)' },
-    defaults: CD4000_DEFAULTS,
+    // TI SCHS032: saat → çıkış, 5 V'ta tipik 150 ns.
+    defaults: { ...CD4000_DEFAULTS, propagationDelay: 150e-9 },
     sequential: true,
     sections: units(2).map((u) =>
       jkFlipFlopSection(
@@ -641,6 +642,8 @@ function synchronousCounter(modelId: string, aliases: string[], synchronousClear
       tr: `${modelId} 4 bit eşzamanlı ikili sayıcı (${synchronousClear ? 'eşzamanlı' : 'eşzamansız'} silme)`,
       en: `${modelId} 4-bit synchronous binary counter (${synchronousClear ? 'synchronous' : 'asynchronous'} clear)`,
     },
+    // TI SCLS297: saat → Q, 4,5 V'ta tipik 25 ns.
+    defaults: { ...HC_DEFAULTS, propagationDelay: 25e-9 },
     sequential: true,
     sections: [
       {
@@ -790,7 +793,8 @@ function displayCounter(modelId: string, aliases: string[], rippleBlanking: bool
       tr: `${modelId.toUpperCase()} yedi parçalı çıkışlı onlu sayıcı${rippleBlanking ? ' (sıfır karartmalı)' : ''}`,
       en: `${modelId.toUpperCase()} decade counter with 7-segment outputs${rippleBlanking ? ' (ripple blanking)' : ''}`,
     },
-    defaults: CD4000_DEFAULTS,
+    // TI SCHS031: saat → parça çıkışları, 5 V'ta tipik 350 ns.
+    defaults: { ...CD4000_DEFAULTS, propagationDelay: 350e-9 },
     sequential: true,
     pinAliases: { INH: ['CLK_INH'], RST: ['CLR', 'MR', 'RESET'] },
     sections: [
@@ -1555,6 +1559,8 @@ const DECODER_MODELS: ComponentSimulationModel[] = [
     modelId: '74x138',
     aliases: ['74138', '74hc138', '74hct138', '74ls138'],
     title: { tr: '74x138 3\'ten 8\'e kod çözücü / seçici', en: '74x138 3-to-8 line decoder / demultiplexer' },
+    // TI SCLS107: adres → çıkış, 4,5 V'ta tipik 18 ns.
+    defaults: { ...HC_DEFAULTS, propagationDelay: 18e-9 },
     sections: [
       {
         key: '',
@@ -1662,7 +1668,8 @@ const DECODER_MODELS: ComponentSimulationModel[] = [
     modelId: 'cd4511',
     aliases: ['4511', 'cd4511b', '74hc4511'],
     title: { tr: 'CD4511 BCD\'den yedi parçalıya tutucu / kod çözücü / sürücü', en: 'CD4511 BCD to 7-segment latch / decoder / driver' },
-    defaults: CD4000_DEFAULTS,
+    // TI SCHS072: veri → çıkış 5 V'ta tipik 660 ns; yüksek seviyeyi emetör izleyici sürer (V_OH tipik: boşta 4,55 V, 10 mA'de 4,10 V, 25 mA'de 3,55 V).
+    defaults: { ...CD4000_DEFAULTS, propagationDelay: 660e-9, outputResistanceHigh: 40, outputDropHigh: 0.45 },
     sequential: true,
     sections: [
       {

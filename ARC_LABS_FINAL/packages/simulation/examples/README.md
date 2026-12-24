@@ -277,7 +277,7 @@ NE555, R1 = 10 kΩ, R2 = 100 kΩ, C = 10 nF, 5 V. f = 1/(ln2·(R1 + 2·R2)·C) �
 | Salınım frekansı | 686,998 Hz | 686,185 Hz | 1.18e-3 (göreli) | 5e-3 | f = 1/(ln2·(R1 + 2·R2)·C) |
 | Görev oranı | 0,52381 | 0,523295 | 9.83e-4 (göreli) | 5e-3 | (R1 + R2)/(R1 + 2·R2) |
 | Kondansatör üst eşiği | 3,33333 V | 3,33333 V | 2.75e-10 (göreli) | 5e-3 | 2/3·VCC |
-| Kondansatör alt eşiği | 1,66667 V | 1,6665 V | 9.80e-5 (göreli) | 5e-3 | 1/3·VCC |
+| Kondansatör alt eşiği | 1,66667 V | 1,6665 V | 9.79e-5 (göreli) | 5e-3 | 1/3·VCC |
 
 Sınırlamalar:
 - NE555 davranışsal modeldir (iç bölücü, iki karşılaştırıcı, SR tutucu, boşaltma anahtarı); iç transistör düzeyi modellenmez.

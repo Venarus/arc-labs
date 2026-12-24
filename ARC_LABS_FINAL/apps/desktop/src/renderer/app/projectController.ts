@@ -11,6 +11,7 @@ import type { Project } from '@notreda/shared';
 import type { OpenedProject } from '@notreda/core/src/shared/ipc';
 import { toErrorInfo, type Result } from '@notreda/core/src/shared/result';
 import type { AppSettings } from '@notreda/core/src/shared/settings';
+import { circuitText } from '../../integration/circuitTexts';
 import { validateInWorker } from '../workers/validationClient';
 import { loadProjectFromText } from '@notreda/core/src/core/project/serialization';
 import { bridge, closeDialog, exchange, i18n, libraryResolver, log, openDialog, refreshRecents, registry, session, setSelection, showError, showNotice } from './services';
@@ -88,6 +89,16 @@ function definitionNames(document: Project, ids: readonly string[]): string {
     return definition ? localize(definition.name, language) : id;
   });
   return names.length > 6 ? `${names.slice(0, 6).join(', ')} (+${names.length - 6})` : names.join(', ');
+}
+
+/** A circuit of the library with the name and the description of the language of the interface. */
+function nameInLanguage(document: Project, circuitId: string): Project {
+  const language = i18n.getLanguage();
+  if (language === 'tr') return document;
+  const name = circuitText.title({ id: circuitId, title: document.name }, language);
+  const { metadata } = document;
+  if (metadata?.description === undefined) return { ...document, name };
+  return { ...document, name, metadata: { ...metadata, description: circuitText.summary({ id: circuitId, summary: metadata.description }, language) } };
 }
 
 /** Tells the user which definition snapshots of the opened file were refreshed and which were kept. */
@@ -219,8 +230,9 @@ export const projectController = {
   async openCircuit(circuitId: string, { ask = true, prepare }: { ask?: boolean; prepare?: (project: Project) => Project } = {}): Promise<boolean> {
     if (ask && !(await projectController.confirmDiscardChanges())) return false;
     const opened = await bridge.circuits.open(circuitId);
-    if (!opened.ok || !prepare) return adoptResult(opened, (name) => i18n.t('messages.circuitOpened', { name }));
-    adopt({ ...opened.value, document: prepare(opened.value.document) }, { message: i18n.t('messages.circuitOpened', { name: opened.value.document.name }) });
+    if (!opened.ok) return adoptResult(opened, (name) => i18n.t('messages.circuitOpened', { name }));
+    const circuit = nameInLanguage(opened.value.document, circuitId);
+    adopt({ ...opened.value, document: prepare ? prepare(circuit) : circuit }, { message: i18n.t('messages.circuitOpened', { name: circuit.name }) });
     return true;
   },
 

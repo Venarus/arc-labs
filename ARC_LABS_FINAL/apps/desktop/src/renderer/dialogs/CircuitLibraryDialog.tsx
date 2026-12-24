@@ -1,12 +1,13 @@
 import { BookOpen, Search } from 'lucide-react';
 import { useEffect, useMemo, useState } from 'react';
-import type { CircuitEntry, CircuitLibraryIndex } from '@notreda/core/src/core/library/circuitLibrary';
+import type { CircuitCategory, CircuitEntry, CircuitLibraryIndex } from '@notreda/core/src/core/library/circuitLibrary';
 import type { TranslationKey } from '@notreda/core/src/locales/index';
+import { circuitText } from '../../integration/circuitTexts';
 import { foldText } from '../../integration/components/librarySearch';
 import { useStore, useT } from '../app/hooks';
 import { projectController } from '../app/projectController';
 import { closeDialog, loadCircuitLibrary } from '../app/services';
-import { catalogStore } from '../app/stores';
+import { catalogStore, libraryStore } from '../app/stores';
 import { Button } from '../ui/controls';
 import { Dialog } from '../ui/Dialog';
 import { ICON } from '../ui/icons';
@@ -14,9 +15,21 @@ import { ICON } from '../ui/icons';
 const LEVELS = [1, 2, 3] as const;
 const LEVEL_KEYS: Readonly<Record<number, TranslationKey>> = { 1: 'circuits.level1', 2: 'circuits.level2', 3: 'circuits.level3' };
 
-/** What the search compares for one circuit: every text a user may remember it by, folded. */
-function haystackOf(circuit: CircuitEntry, categoryName: string): string {
-  return foldText([circuit.title, circuit.summary, categoryName, ...circuit.topics, ...circuit.materials.map((material) => `${material.name} ${material.value ?? ''}`)].join(' '));
+/** Names of parts in the language of the interface; the library of circuits lists them in Turkish. */
+type PartNames = ReadonlyMap<string, string>;
+
+/**
+ * What the search compares for one circuit: every text a user may remember it by, folded. Both languages
+ * are in it, so that a circuit is found by the name it had in a lesson of the other one.
+ */
+function haystackOf(circuit: CircuitEntry, category: CircuitCategory | undefined, partNames: PartNames): string {
+  const texts = (['tr', 'en'] as const).flatMap((language) => [
+    circuitText.title(circuit, language),
+    circuitText.summary(circuit, language),
+    category ? circuitText.category(category, language) : '',
+  ]);
+  const parts = circuit.materials.map((material) => `${material.name} ${partNames.get(material.name) ?? ''} ${material.value ?? ''}`);
+  return foldText([...texts, ...circuit.topics, ...parts].join(' '));
 }
 
 interface Prepared {
@@ -44,16 +57,24 @@ function search(prepared: readonly Prepared[], query: string): CircuitEntry[] {
   return scored.sort((first, second) => second.score - first.score || first.order - second.order).map((entry) => entry.circuit);
 }
 
-function Detail({ circuit, library, onOpen, opening }: { circuit: CircuitEntry; library: CircuitLibraryIndex; onOpen: () => void; opening: boolean }) {
-  const { t, tx } = useT();
+interface DetailProps {
+  circuit: CircuitEntry;
+  library: CircuitLibraryIndex;
+  partNames: PartNames;
+  onOpen: () => void;
+  opening: boolean;
+}
+
+function Detail({ circuit, library, partNames, onOpen, opening }: DetailProps) {
+  const { t, tx, language } = useT();
   const category = library.categories.find((candidate) => candidate.id === circuit.category);
   return (
     <article className="nl-circuits__detail" data-testid={`circuit-detail-${circuit.id}`}>
       <header className="nl-circuits__detail-header">
         <div>
-          <h3>{circuit.title}</h3>
+          <h3>{circuitText.title(circuit, language)}</h3>
           <p className="nl-circuits__meta">
-            <span>{category?.name ?? circuit.category}</span>
+            <span>{category ? circuitText.category(category, language) : circuit.category}</span>
             <span className="nl-circuits__level" data-level={circuit.level}>
               {t(LEVEL_KEYS[circuit.level] as TranslationKey)}
             </span>
@@ -68,7 +89,7 @@ function Detail({ circuit, library, onOpen, opening }: { circuit: CircuitEntry; 
       <div className="nl-circuits__detail-body">
         <section>
           <h4>{t('circuits.about')}</h4>
-          {circuit.explanation.map((paragraph, index) => (
+          {circuitText.explanation(circuit, language).map((paragraph, index) => (
             <p key={index}>{paragraph}</p>
           ))}
         </section>
@@ -89,14 +110,14 @@ function Detail({ circuit, library, onOpen, opening }: { circuit: CircuitEntry; 
                 {circuit.results.map((result, index) => (
                   <tr key={index}>
                     <td>
-                      {result.label}
-                      {result.when && <small>{result.when}</small>}
+                      {circuitText.label(result.label, language)}
+                      {result.when && <small>{circuitText.label(result.when, language)}</small>}
                     </td>
-                    <td className="nl-circuits__number">{result.expected}</td>
-                    <td className="nl-circuits__number" data-tip={result.tolerance}>
-                      {result.simulated}
+                    <td className="nl-circuits__number">{circuitText.value(result.expected, language)}</td>
+                    <td className="nl-circuits__number" data-tip={circuitText.value(result.tolerance, language)}>
+                      {circuitText.value(result.simulated, language)}
                     </td>
-                    <td className="nl-circuits__formula">{result.formula}</td>
+                    <td className="nl-circuits__formula">{circuitText.formula(result.formula, language)}</td>
                   </tr>
                 ))}
               </tbody>
@@ -109,7 +130,7 @@ function Detail({ circuit, library, onOpen, opening }: { circuit: CircuitEntry; 
           <section>
             <h4>{t('circuits.tryIt')}</h4>
             <ul className="nl-circuits__try">
-              {circuit.tryIt.map((step, index) => (
+              {circuitText.tryIt(circuit, language).map((step, index) => (
                 <li key={index}>{step}</li>
               ))}
             </ul>
@@ -122,8 +143,8 @@ function Detail({ circuit, library, onOpen, opening }: { circuit: CircuitEntry; 
             {circuit.materials.map((material) => (
               <li key={material.reference}>
                 <code>{material.reference}</code>
-                <span>{material.name}</span>
-                {material.value && <em>{material.value}</em>}
+                <span>{language === 'en' ? (partNames.get(material.name) ?? material.name) : material.name}</span>
+                {material.value && <em>{circuitText.value(material.value, language)}</em>}
               </li>
             ))}
           </ul>
@@ -138,8 +159,9 @@ function Detail({ circuit, library, onOpen, opening }: { circuit: CircuitEntry; 
 
 /** Browser of the educational circuit library: subjects on the left, the list, the chosen circuit. */
 export default function CircuitLibraryDialog() {
-  const { t } = useT();
+  const { t, language } = useT();
   const library = useStore(catalogStore, (state) => state.circuits);
+  const definitions = useStore(libraryStore, (state) => state.definitions);
   const [query, setQuery] = useState('');
   const [category, setCategory] = useState<string | null>(null);
   const [level, setLevel] = useState<number | null>(null);
@@ -150,11 +172,16 @@ export default function CircuitLibraryDialog() {
     void loadCircuitLibrary();
   }, []);
 
+  const partNames = useMemo<PartNames>(() => new Map(definitions.map((definition) => [definition.name.tr, definition.name.en ?? definition.name.tr])), [definitions]);
   const prepared = useMemo<Prepared[]>(() => {
     if (!library) return [];
-    const names = new Map(library.categories.map((entry) => [entry.id, entry.name]));
-    return library.circuits.map((circuit) => ({ circuit, title: foldText(circuit.title), haystack: haystackOf(circuit, names.get(circuit.category) ?? '') }));
-  }, [library]);
+    const categories = new Map(library.categories.map((entry) => [entry.id, entry]));
+    return library.circuits.map((circuit) => ({
+      circuit,
+      title: foldText(`${circuit.title} ${circuitText.title(circuit, 'en')}`),
+      haystack: haystackOf(circuit, categories.get(circuit.category), partNames),
+    }));
+  }, [library, partNames]);
 
   // The search and the level narrow the list; the subject list shows how many circuits remain in each.
   const matching = useMemo(() => search(prepared, query).filter((circuit) => level === null || circuit.level === level), [prepared, query, level]);
@@ -211,11 +238,11 @@ export default function CircuitLibraryDialog() {
                     type="button"
                     className={category === entry.id ? 'is-active' : ''}
                     disabled={!counts.has(entry.id)}
-                    data-tip={entry.description}
+                    data-tip={circuitText.categoryDescription(entry, language)}
                     data-testid={`circuits-category-${entry.id}`}
                     onClick={() => setCategory(entry.id)}
                   >
-                    <span>{entry.name}</span>
+                    <span>{circuitText.category(entry, language)}</span>
                     <em>{counts.get(entry.id) ?? 0}</em>
                   </button>
                 </li>
@@ -244,8 +271,8 @@ export default function CircuitLibraryDialog() {
                     >
                       <BookOpen size={15} strokeWidth={1.5} />
                       <span className="nl-circuits__row-main">
-                        <strong>{circuit.title}</strong>
-                        <small>{circuit.summary}</small>
+                        <strong>{circuitText.title(circuit, language)}</strong>
+                        <small>{circuitText.summary(circuit, language)}</small>
                       </span>
                       <span className="nl-circuits__level" data-level={circuit.level}>
                         {t(LEVEL_KEYS[circuit.level] as TranslationKey)}
@@ -257,7 +284,7 @@ export default function CircuitLibraryDialog() {
             )}
           </section>
 
-          {selected ? <Detail circuit={selected} library={library} onOpen={() => void open(selected)} opening={opening} /> : <p className="nl-circuits__detail nl-circuits__empty">{t('circuits.selectHint')}</p>}
+          {selected ? <Detail circuit={selected} library={library} partNames={partNames} onOpen={() => void open(selected)} opening={opening} /> : <p className="nl-circuits__detail nl-circuits__empty">{t('circuits.selectHint')}</p>}
         </div>
       )}
     </Dialog>
