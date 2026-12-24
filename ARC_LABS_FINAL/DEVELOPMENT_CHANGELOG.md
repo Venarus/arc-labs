@@ -1,7 +1,7 @@
 # DEVELOPMENT_CHANGELOG — Engineering development programme
 
-Unreleased development after Arc Labs 0.12.0. Nothing here has been packaged, installed or distributed;
-the version number stays 0.12.0 until a release is approved. Audit and plan: [DEVELOPMENT_AUDIT.md](DEVELOPMENT_AUDIT.md).
+Development after Arc Labs 0.12.0. Increments 1 to 4 are released together as version **0.13.0** (24 December 2026).
+Audit and plan: [DEVELOPMENT_AUDIT.md](DEVELOPMENT_AUDIT.md).
 Component status: [inventory/INVENTORY_SUMMARY.md](inventory/INVENTORY_SUMMARY.md).
 
 ## Increment 4 — every part simulated, programs in the application, live screens (version 0.13.0, 24 December 2026)
@@ -50,6 +50,8 @@ Component status: [inventory/INVENTORY_SUMMARY.md](inventory/INVENTORY_SUMMARY.m
 - New: `sketch/*` (language, core, buses, libraries), model tests of every new family, `engine/loose-nodes`, `instruments/signal-window`,
   `assets/pictureProjection`, `unit/starter-sketch` (every rule on every board in both languages), `unit/screens`, `unit/slider-scale`,
   automatic wire colours with real parts, e2e/28 (write, correct and run a program; change distance and temperature while the circuit runs).
+- The examples of `packages/pcb-schematic` were reproduced byte for byte only in the time zone of Turkey (a zip archive stores local
+  times): their generator now fixes the time zone. Found by building a fresh clone on another computer (`.github/workflows/dogrula.yml`).
 - Changed on purpose: e2e 06, 08, 09, 12, 17, 23 and 27 (every part is simulated, new tab order, 470 Ω in the example, six examples).
 
 ### Limits of this increment (also in KNOWN_LIMITATIONS.md)

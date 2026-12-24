@@ -715,6 +715,7 @@ function performanceReport() {
           ['Bilgisayar', `${app.machine.cpu}, ${app.machine.logicalCores} mantıksal çekirdek, ${tr(app.machine.memoryGB, 1)} GB RAM (ölçüm başında ${tr(app.machine.freeMemoryGBAtStart, 1)} GB boş)`],
           ['İşletim sistemi', app.machine.os],
           ['3D görünümü çizen grafik bağdaştırıcı', `${adapter} — uygulamanın varsayılan güç tercihiyle seçilen bağdaştırıcı`],
+          ['Ölçülen sürüm', app.version ?? '0.12.0'],
           ['Ölçüm zamanı', when(app.measuredAt)],
           ['Pencere', app.conditions.window.replace('CSS pixels at device scale 1, off-screen and unfocused', 'CSS pikseli, ölçek 1; ekran dışında ve odaksız')],
           ['Derleme', 'Başlangıç ölçümleri: üretim derlemesi (`apps/desktop/dist`). Sahne, simülasyon ve çalışma alanı ölçümleri: test derlemesi (`dist-e2e`, aynı kod + test kancası). Paketlenmemiş'],

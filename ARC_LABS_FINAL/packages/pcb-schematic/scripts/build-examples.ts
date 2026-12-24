@@ -46,6 +46,10 @@ const pcbStackup = require('pcb-stackup') as (layers: Array<{ filename: string; 
 }>;
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
+
+// A zip archive stores local times. The examples are built with the time zone they were first built in,
+// so that they come out the same, byte for byte, on every computer.
+process.env.TZ = 'Europe/Istanbul';
 const OUT = join(ROOT, 'examples');
 export const EXAMPLE_CREATION_DATE = '2026-12-02T00:00:00Z';
 

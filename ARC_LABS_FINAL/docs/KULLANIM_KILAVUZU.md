@@ -713,7 +713,7 @@ Uygulama içi kısa yardım: Yardım › Yardım (F1).
 ## 16. Geliştirme sürümündeki eklemeler
 
 Bu bölümdekiler 0.12.0’dan sonra kaynağa eklenmiştir; yayımlanmış 0.12.0 kurulumunda **yoktur**
-([RELEASE_NOTES.md](../RELEASE_NOTES.md), “Yayımlanmamış” bölümü). Kaynaktan derlenen uygulamada
+([RELEASE_NOTES.md](../RELEASE_NOTES.md), “0.13.0’a giden geliştirme” bölümü). Kaynaktan derlenen uygulamada
 kullanılır; sınırları [KNOWN_LIMITATIONS.md](../KNOWN_LIMITATIONS.md) §3, §5a ve §6a’dadır.
 
 ### Komut paleti

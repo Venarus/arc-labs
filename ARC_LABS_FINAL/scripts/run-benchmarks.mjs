@@ -126,6 +126,7 @@ const previous = fs.existsSync(resultFile) ? JSON.parse(fs.readFileSync(resultFi
 const result = {
   ...previous,
   measuredAt: new Date().toISOString(),
+  version: JSON.parse(fs.readFileSync(path.join(root, 'apps', 'desktop', 'package.json'), 'utf8')).version,
   machine: machine(),
   conditions: {
     window: `${WINDOW.width} x ${WINDOW.height} CSS pixels at device scale 1, off-screen and unfocused`,
