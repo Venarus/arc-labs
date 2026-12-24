@@ -2,7 +2,7 @@
 
 > Bu dosya `npm run licenses` komutuyla **kurulu paketlerden ve gerçek derleme çıktılarından otomatik üretilir**
 > (`scripts/generate-license-notices.mjs`). Elle düzenlemeyin; varlık ve araç bölümlerindeki sabit metinler betiğin içindedir.
-> Üretim: Arc Labs 0.13.0, 394 kurulu paket incelendi.
+> Üretim: Arc Labs 0.14.0, 394 kurulu paket incelendi.
 > Bu belge hukuki görüş değildir.
 
 ## 1. Arc Labs'ın kendi lisansı
