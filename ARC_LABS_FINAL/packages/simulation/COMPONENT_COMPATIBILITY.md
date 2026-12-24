@@ -2736,7 +2736,7 @@ Takma adlar: `loudspeaker`, `speaker-8ohm`
 Doğrulama: DC direnç ve R–L zaman sabiti L/R analitik çözümleri
 
 - Ses bobininin elektriksel modeli: seri direnç ve endüktans. Verilen güç P = I²·R olarak raporlanır.
-- Mekanik rezonans, hareket empedansı, akustik çıkış ve ses üretimi modellenmez.
+- Mekanik rezonans, hareket empedansı ve ses basıncı modellenmez; sesin frekansı uç geriliminin yükselen geçişlerinden ölçülür.
 
 ### `analog-switch-quad` — Dörtlü iki yönlü analog anahtar (CD4066 / CD4016)
 

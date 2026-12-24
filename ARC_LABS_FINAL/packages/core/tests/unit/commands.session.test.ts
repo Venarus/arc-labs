@@ -210,6 +210,22 @@ describe('project session (undo/redo, dirty state)', () => {
     expect(session.getDocument()?.components[1]?.transform.position.x).toBe(0);
   });
 
+  it('derived changes are no step: undo passes over them and redo survives them', () => {
+    const session = new ProjectSession();
+    session.load(exampleProject());
+    const move = (x: number) => ({ type: 'component/set-transform', componentId: 'cmp_r1', transform: { position: { x, y: 0, z: 0 }, rotation: { x: 0, y: 0, z: 0 } } }) as const;
+    session.dispatch(move(7));
+    session.dispatch(rename('measured'), { derived: true });
+    expect(session.getHistoryDepth()).toEqual({ undo: 1, redo: 0 });
+    session.undo();
+    expect(session.getDocument()?.name).toBe(exampleProject().name);
+    session.dispatch(rename('measured again'), { derived: true });
+    expect(session.getHistoryDepth()).toEqual({ undo: 0, redo: 1 });
+    session.redo();
+    expect(session.getDocument()?.name).toBe('measured');
+    expect(session.getDocument()?.components[1]?.transform.position.x).toBe(7);
+  });
+
   it('limits the history depth', () => {
     const session = new ProjectSession({ historyLimit: 5 });
     session.load(exampleProject());

@@ -20,6 +20,7 @@
  * A part the rules do not recognise stays without a model and is reported as unsupported; nothing
  * here turns an unknown part into a wire or an open circuit.
  */
+import { MOTOR_DATA, motorConstants } from './motors.js';
 import type { LocalizedNote, SimulationBinding, SimulationModelBinding, ValueTransform } from '../bindings/types.js';
 import type { ComponentDefinition, ElectricalParameter, ParameterValue } from '../shared/types.js';
 import { DEVICE_INPUTS, DEVICE_TABLES, displayFace, pinKey, type DeviceRow, type DisplayFace } from './devices/index.js';
@@ -1153,6 +1154,18 @@ const electromechanical: Rule = (part): RuleResult => {
     if (!pinMap) return null;
     const limits = ratings(part, { maxVoltage: ['vcc_max'] });
     const kind = part.group === 'fans' ? 'Fan' : part.group === 'gear-motors' ? 'Redüktörlü motor' : 'Motor';
+    const measured = MOTOR_DATA[part.slug];
+    if (measured) {
+      return {
+        family: 'dc-motor',
+        modelId: 'dc-motor',
+        pinMap,
+        fixed: motorConstants(measured),
+        ...(limits ? { ratings: limits } : {}),
+        datasheet: { source: measured.source, pinoutVerified: true },
+        detail: `Sargı direnci, tork sabiti ve sürtünme; boşta devir (${measured.shaftRpm} d/dk), boşta akım (${Math.round(measured.noLoad * 1000)} mA) ve durdurulmuş mil akımından (${measured.stall} A, ${measured.volts} V) hesaplanır; rotorun eylemsizliği tahmindir.${measured.gear > 1 ? ` Hız, dişliden önceki motorun hızıdır (oran 1:${measured.gear}).` : ''}`,
+      };
+    }
     return {
       family: 'dc-motor',
       modelId: 'dc-motor',

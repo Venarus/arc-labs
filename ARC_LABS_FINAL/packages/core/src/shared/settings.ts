@@ -50,6 +50,8 @@ export interface AppSettings {
     /** What the bench shows of a running circuit besides its lights. */
     showCurrents: boolean;
     showHeat: boolean;
+    /** Buzzers and speakers of a running circuit are heard. */
+    sound: boolean;
   };
   viewport: {
     gridVisible: boolean;
@@ -128,6 +130,7 @@ export const DEFAULT_SETTINGS: AppSettings = {
     schematicPaper: 'light',
     showCurrents: true,
     showHeat: false,
+    sound: true,
   },
   viewport: { gridVisible: true, powerPreference: 'default', quality: 'medium' },
   performance: { hardwareAcceleration: true },
@@ -228,6 +231,7 @@ export function sanitizeSettings(input: unknown): AppSettings {
       hints: asBoolean(ui.hints, defaults.ui.hints),
       showCurrents: asBoolean(ui.showCurrents, defaults.ui.showCurrents),
       showHeat: asBoolean(ui.showHeat, defaults.ui.showHeat),
+      sound: asBoolean(ui.sound, defaults.ui.sound),
       schematicPaper: SCHEMATIC_PAPERS.find((entry) => entry === ui.schematicPaper) ?? defaults.ui.schematicPaper,
     },
     viewport: {

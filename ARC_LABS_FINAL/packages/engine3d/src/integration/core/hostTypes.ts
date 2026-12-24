@@ -13,6 +13,9 @@
  * registry, further commands); the engine does not touch it.
  */
 import type { BenchEffects } from '../../rendering/EffectsLayer';
+import type { BenchProp } from '../../rendering/PropsLayer';
+import type { PropHandlers } from '../../interaction/operations/PropOperation';
+import type { ContextMenuRequest } from '../../interaction/types';
 import type {
   ComponentDefinition as CoreComponentDefinition,
   ComponentInstance as CoreComponentInstance,
@@ -208,6 +211,14 @@ export interface CoreEngine3DViewport {
   applySimulationResult(result: CoreSimulationResult | null, options?: CoreSimulationDisplayOptions): boolean;
   /** Arrows on the wires, warm and destroyed parts; null removes them. */
   setEffects(effects: CoreBenchEffects | null): void;
+  /** Lamp, candle, obstacle … around the circuit, and the brightness of the room (0 … 1). */
+  setSurroundings(props: readonly BenchProp[], daylight?: number, handlers?: PropHandlers | null): void;
+  /** Called for a click of the secondary button; returns the function that ends it. */
+  onMenuRequest(listener: (request: ContextMenuRequest) => void): () => void;
+  /** Draws the present picture of the view into a canvas of the host (for a poster or a video). */
+  drawFrame(target: CanvasRenderingContext2D, x: number, y: number, width: number, height: number): boolean;
+  /** Turns the camera around the middle of the picture. */
+  orbitBy(degrees: number): void;
   /**
    * Shows a canvas of the host on the screen of a component (the display of a multimeter, the
    * trace of an oscilloscope); null removes it. The host owns and repaints the canvas and calls

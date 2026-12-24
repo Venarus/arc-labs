@@ -168,6 +168,8 @@ export class SketchBoard implements ChipBehavior {
   private readBits: number;
   private writeBits = 8;
   private pwmHz: number;
+  /** İlk PWM bacağının yükseldiği an, dönem uzunluğuna göre: sonrakiler ona eş zamanlı başlar. */
+  private readonly pwmOrigins = new Map<number, number>();
   private pinPwmHz = new Map<number, number>();
   private reference = 0;
 
@@ -257,6 +259,7 @@ export class SketchBoard implements ChipBehavior {
     this.writeBits = 8;
     this.pwmHz = this.family.pwmHz;
     this.pinPwmHz.clear();
+    this.pwmOrigins.clear();
     this.reference = 0;
     this.extras.clear();
     for (const pin of this.pins.values()) {
@@ -664,8 +667,11 @@ export class SketchBoard implements ChipBehavior {
     return this.drive(pin, mode, latch);
   }
 
-  /** Kare dalga başlatır (PWM, tone, servo). Süreler ps. */
-  wave(pin: BoardPin, period: number, high: number, until = Number.POSITIVE_INFINITY): unknown {
+  /**
+   * Kare dalga başlatır (PWM, tone, servo). Süreler ps. `shared`: dalga donanım PWM'idir; aynı hızdaki PWM
+   * bacakları birlikte yükselir (Uno'da 5 ve 6. bacaklar aynı sayaçtandır).
+   */
+  wave(pin: BoardPin, period: number, high: number, until = Number.POSITIVE_INFINITY, shared = false): unknown {
     const running = pin.wave;
     if (running !== null && running.period === period && running.high === high && running.until === until) return 0;
     return this.commit(() => {
@@ -696,7 +702,10 @@ export class SketchBoard implements ChipBehavior {
         }
         this.later(at + wave.period, rise);
       };
-      this.later(this.outputTime(pin), rise);
+      const first = this.outputTime(pin);
+      const origin = shared ? this.pwmOrigins.get(period) : undefined;
+      if (shared && origin === undefined) this.pwmOrigins.set(period, first);
+      this.later(origin === undefined ? first : origin + Math.ceil((first - origin) / period) * period, rise);
       return 0;
     });
   }
@@ -770,7 +779,7 @@ export class SketchBoard implements ChipBehavior {
     // 5 ve 6. bacaklar Timer0'ın hızlı PWM'idir (256 basamak), ötekiler faz doğru PWM (510 basamak): 976,6 ve 490,2 Hz.
     const fast = this.family.avr && (number === 5 || number === 6) && this.pwmHz === this.family.pwmHz ? 510 / 256 : 1;
     const period = Math.round(1e12 / (hz ?? this.pinPwmHz.get(number) ?? this.pwmHz * fast));
-    return this.wave(pin, period, Math.round((period * code) / (full + 1)));
+    return this.wave(pin, period, Math.round((period * code) / (full + 1)), Number.POSITIVE_INFINITY, true);
   }
 
   private supply(): number {

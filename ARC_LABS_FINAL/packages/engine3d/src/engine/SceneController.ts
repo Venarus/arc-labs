@@ -13,6 +13,7 @@ import { GhostMaterials, GhostVisual } from '../rendering/GhostVisual';
 import { InstancingManager } from '../rendering/InstancedPartPool';
 import { LAB_COLORS, LabEnvironment } from '../rendering/LabEnvironment';
 import { EffectsLayer, type BenchEffects } from '../rendering/EffectsLayer';
+import { PropsLayer, type BenchProp } from '../rendering/PropsLayer';
 import { MarkerLayer } from '../rendering/MarkerLayer';
 import type { QualitySettings } from '../rendering/quality';
 import { BracketOverlay } from '../rendering/SelectionOverlay';
@@ -108,6 +109,8 @@ export class SceneController {
   readonly wires: WireSceneManager;
   readonly markers: MarkerLayer;
   readonly effects: EffectsLayer;
+  /** Lamp, candle, obstacle …: what stands around the circuit. */
+  readonly props: PropsLayer;
   readonly environment: LabEnvironment;
   readonly ghostMaterials = new GhostMaterials();
 
@@ -149,6 +152,7 @@ export class SceneController {
   private readonly pickRay = new Ray();
   private lodDirty = true;
   private shadowsDirty = true;
+  private shownProps: readonly BenchProp[] = [];
   private boundsDirty = true;
   private readonly contentBounds = new Box3();
   private readonly scratchBox = new Box3();
@@ -195,6 +199,7 @@ export class SceneController {
         return { position: new Vector3((bounds.min.x + bounds.max.x) / 2, bounds.max.y, (bounds.min.z + bounds.max.z) / 2), size: Math.min(size.x, size.z) * 0.6 };
       },
     });
+    this.props = new PropsLayer(this.scene, options.quality.shadows);
     this.selectionBrackets = new BracketOverlay(this.overlayRoot, LAB_COLORS.accent, 0.95);
     this.hoverBrackets = new BracketOverlay(this.overlayRoot, LAB_COLORS.neutral, 0.6);
 
@@ -447,6 +452,17 @@ export class SceneController {
     this.applyTints();
   }
 
+  /**
+   * The surroundings of the circuit: the things that stand around it, and how bright the room is
+   * (0 dark … 1 daylight).
+   */
+  setSurroundings(props: readonly BenchProp[], daylight: number): void {
+    this.props.set(props);
+    this.shownProps = props;
+    this.environment.setDaylight(daylight);
+    this.shadowsDirty = true;
+  }
+
   /** The colour of a component: what the circuit did to it, over that the selection and a collision. */
   private applyTints(): void {
     const state = this.highlight;
@@ -663,6 +679,7 @@ export class SceneController {
     }
     this.wires.setQuality(quality);
     this.environment.applyQuality(quality);
+    this.props.setShadows(quality.shadows);
     this.lodDirty = true;
     this.shadowsDirty = true;
   }
@@ -712,7 +729,7 @@ export class SceneController {
 
     const moved = this.shadowsDirty || wiresMoved;
     if (moved && this.quality.shadows) {
-      this.environment.fitShadows(this.getContentBounds());
+      this.environment.fitShadows(this.getSceneBounds());
     }
     this.shadowsDirty = false;
     return moved;
@@ -787,6 +804,18 @@ export class SceneController {
     return this.contentBounds;
   }
 
+  /** World bounds of the circuit and of what stands around it. */
+  getSceneBounds(): Box3 {
+    const bounds = new Box3().copy(this.getContentBounds());
+    for (const prop of this.shownProps) {
+      const space = this.props.boundsOf(prop.id);
+      if (space) {
+        bounds.union(space);
+      }
+    }
+    return bounds;
+  }
+
   /** World bounds of the given instances. */
   getBoundsOf(ids: Iterable<string>, target: Box3 = new Box3()): Box3 {
     target.makeEmpty();
@@ -852,6 +881,7 @@ export class SceneController {
     this.displays.clear();
     this.wires.dispose();
     this.markers.dispose();
+    this.props.dispose();
     this.selectionBrackets.dispose();
     this.hoverBrackets.dispose();
     this.instancing?.dispose();

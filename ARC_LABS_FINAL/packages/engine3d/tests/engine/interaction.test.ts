@@ -607,3 +607,48 @@ describe('keyboard shortcuts', () => {
     expect(interaction.keyDown({ key: 'q', ...key })).toBe(false);
   });
 });
+
+describe('surroundings and menus', () => {
+  const mug = { id: 'mug', kind: 'mug' as const, position: { x: 100, y: 0, z: 0 }, strength: 1 };
+
+  it('a thing around the circuit is dragged over the bench and tells the host where it is', () => {
+    const ws = setup();
+    const moves: { id: string; x: number; z: number; done: boolean }[] = [];
+    const selected: (string | null)[] = [];
+    ws.engine.setSurroundings([mug], 1, { move: (id, position, done) => moves.push({ id, x: position.x, z: position.z, done }), select: (id) => selected.push(id) });
+    const before = ws.project();
+    drag(ws, { x: 100, y: 48, z: 0 }, { x: 140, y: 48, z: 30 });
+    expect(selected).toEqual(['mug']);
+    expect(moves.at(-1)).toEqual({ id: 'mug', x: 140, z: 30, done: true });
+    expect(moves.filter((move) => move.done)).toHaveLength(1);
+    // Nothing of the circuit changes, and Escape puts it back.
+    expect(ws.project()).toBe(before);
+    drag(ws, { x: 100, y: 48, z: 0 }, { x: 160, y: 48, z: 0 }, { release: false });
+    expect(ws.engine.cancelOperation()).toBe(true);
+    expect(moves.at(-1)).toEqual({ id: 'mug', x: 100, z: 0, done: true });
+    // The sensors of the circuit change while it is dragged: the drag goes on.
+    drag(ws, { x: 100, y: 48, z: 0 }, { x: 120, y: 48, z: 0 }, { release: false });
+    ws.engine.setProject({ ...ws.project() });
+    expect(ws.engine.interaction.getOperationKind()).toBe('prop');
+    ws.engine.cancelOperation();
+    // Without handlers it is scenery only.
+    ws.engine.setSurroundings([mug], 1, null);
+    const count = moves.length;
+    drag(ws, { x: 100, y: 48, z: 0 }, { x: 160, y: 48, z: 0 });
+    expect(moves).toHaveLength(count);
+  });
+
+  it('a click of the secondary button selects what is there and asks for a menu', () => {
+    const ws = setup();
+    const id = place(ws, DEF.resistor, 0, 0);
+    ws.engine.setSurroundings([mug], 0.5, null);
+    const requests: unknown[] = [];
+    ws.engine.on('menuRequest', (request) => requests.push(request.target));
+    const right = (x: number, y: number) => ws.engine.interaction.contextClick(pointer(ws, { x, y, z: 0 }, { button: 2 }));
+    expect(right(0, 0)).toBe(true);
+    expect(ws.engine.getSelection().components).toEqual([id]);
+    right(100, 48);
+    right(-150, 0);
+    expect(requests).toEqual([{ kind: 'component', componentId: id }, { kind: 'prop', propId: 'mug' }, null]);
+  });
+});

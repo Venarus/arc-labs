@@ -1,6 +1,9 @@
 import type { ViewPreset } from '../../camera/CameraController';
 import { Engine3D } from '../../engine/Engine3D';
 import type { Engine3DOptions, EngineMessage } from '../../engine/Engine3D';
+import type { PropHandlers } from '../../interaction/operations/PropOperation';
+import type { ContextMenuRequest } from '../../interaction/types';
+import type { BenchProp } from '../../rendering/PropsLayer';
 import type { QualityLevel } from '../../rendering/quality';
 import type { CameraState } from '../../shared/contract';
 import { EngineError } from '../../shared/errors';
@@ -280,6 +283,26 @@ class HostedViewport implements CoreEngine3DViewport {
 
   setEffects(effects: CoreBenchEffects | null): void {
     this.engine.setEffects(effects, effects?.labels ?? []);
+  }
+
+  setSurroundings(props: readonly BenchProp[], daylight = 1, handlers: PropHandlers | null = null): void {
+    if (!this.disposed) {
+      this.engine.setSurroundings(props, daylight, handlers);
+    }
+  }
+
+  onMenuRequest(listener: (request: ContextMenuRequest) => void): () => void {
+    return this.engine.on('menuRequest', listener);
+  }
+
+  drawFrame(target: CanvasRenderingContext2D, x: number, y: number, width: number, height: number): boolean {
+    return !this.disposed && this.engine.drawFrame(target, x, y, width, height);
+  }
+
+  orbitBy(degrees: number): void {
+    if (!this.disposed) {
+      this.engine.orbitBy(degrees);
+    }
   }
 
   applySimulationResult(result: CoreSimulationResult | null, options?: CoreSimulationDisplayOptions): boolean {

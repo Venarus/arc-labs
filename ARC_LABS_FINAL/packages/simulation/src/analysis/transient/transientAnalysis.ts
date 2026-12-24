@@ -93,6 +93,13 @@ export interface TransientRunOptions {
 }
 
 const RESTART_FRACTION = 2e-3;
+
+/**
+ * Gerçek zamana yetişemeyen canlı çalıştırmanın kaba çözünürlüğü: anahtarlama kenarlarının mikrosaniye
+ * altındaki ayrıntısı çözülmez, yerel kesme hatasının toleransı gevşer. Olaylara ve kırılma noktalarına
+ * giden adımlar ile yakınsama sorununda yapılan küçültme bundan etkilenmez.
+ */
+const COARSE = { shortestStep: 1e-6, lteReltol: 1e-2, lteAbstol: 1e-3, growth: 4 } as const;
 const MAX_EVENT_REFINEMENTS = 12;
 const INSTABILITY_LIMIT = 1e15;
 
@@ -126,6 +133,9 @@ export class TransientRun implements AnalysisRun {
   private trapezoidal = true;
   private maxStep = 0;
   private minStep = 0;
+  /** Doğruluk için kendiliğinden altına inilmeyen adım; 0: sınır yok (bkz. `COARSE`). */
+  private shortestStep = 0;
+  private coarse = false;
   private fixedStep = 0;
   private eventTolerance = 0;
 
@@ -334,7 +344,18 @@ export class TransientRun implements AnalysisRun {
       const suggestion = (element.maxTimeStep as () => number)();
       if (suggestion < limit) limit = suggestion;
     }
-    return Math.max(limit, this.minStep * 4);
+    return Math.max(limit, this.minStep * 4, this.shortestStep);
+  }
+
+  /** Bir süreksizlikten sonraki ilk adım. */
+  private restartStep(horizon: number): number {
+    return Math.max(this.minStep * 10, horizon * RESTART_FRACTION, Math.min(this.shortestStep, horizon));
+  }
+
+  /** Canlı çalıştırma duvar saatinin gerisinde kaldıysa kaba, yetiştiyse yeniden ince adımlarla sürer. */
+  setCoarse(coarse: boolean): void {
+    this.coarse = coarse && this.adaptive;
+    this.shortestStep = this.coarse ? Math.min(COARSE.shortestStep, this.maxStep / 20) : 0;
   }
 
   private computeNextBreak(): number {
@@ -519,7 +540,7 @@ export class TransientRun implements AnalysisRun {
     this.restart = true;
     this.nextBreak = this.computeNextBreak();
     const horizon = Math.min(this.effectiveMaxStep(), this.nextBreak - this.time);
-    this.nextStep = this.adaptive ? Math.max(this.minStep * 10, horizon * RESTART_FRACTION) : this.fixedStep;
+    this.nextStep = this.adaptive ? this.restartStep(horizon) : this.fixedStep;
   }
 
   /**
@@ -605,8 +626,9 @@ export class TransientRun implements AnalysisRun {
     const x = this.system.x;
     const predicted = this.predicted;
     const previous = this.history[0] as Float64Array;
-    const reltol = this.system.options.lteReltol;
-    const abstol = this.system.options.lteAbstol;
+    const { options } = this.system;
+    const reltol = this.coarse ? Math.max(options.lteReltol, COARSE.lteReltol) : options.lteReltol;
+    const abstol = this.coarse ? Math.max(options.lteAbstol, COARSE.lteAbstol) : options.lteAbstol;
     const currentAbstol = abstol * 1e-3;
     let ratio = 0;
     for (let k = 0; k < indices.length; k++) {
@@ -647,7 +669,7 @@ export class TransientRun implements AnalysisRun {
         this.resetHistory();
         this.nextBreak = this.computeNextBreak();
         const horizon = Math.min(this.effectiveMaxStep(), this.nextBreak - this.time);
-        if (this.adaptive) this.nextStep = Math.max(this.minStep * 10, horizon * RESTART_FRACTION);
+        if (this.adaptive) this.nextStep = this.restartStep(horizon);
       }
     }
 
@@ -672,9 +694,10 @@ export class TransientRun implements AnalysisRun {
     let usedBackwardEuler = false;
     let stalled = 0;
     let jump = false;
+    ctx.reuse = this.coarse;
     // Cebirsel sıçramalarda (enerji depolamayan düğümlerin ani konum değiştirmesi) LTE hiçbir adımda
     // sağlanamaz; adım bu tabanın altına indirilmez, sıçrama süreksizlik olarak kabul edilir.
-    const lteFloor = Math.max(this.minStep * 8, this.stopTime * 1e-9);
+    const lteFloor = Math.max(this.minStep * 8, this.stopTime * 1e-9, this.shortestStep);
 
     for (;;) {
       if (!(h >= this.minStep)) {
@@ -736,6 +759,7 @@ export class TransientRun implements AnalysisRun {
       this.lastResidual = outcome.residualNorm;
       this.lastDelta = outcome.maxDelta;
       if (!outcome.converged) {
+        ctx.reuse = false;
         this.rollback();
         if (h <= this.minStep * 1.0001) {
           if (outcome.failure === 'iteration-limit') {
@@ -786,14 +810,15 @@ export class TransientRun implements AnalysisRun {
         }
         if (ratio > 1) jump = true;
         const order = usedBackwardEuler || this.historyCount < 3 ? 1 : 2;
-        const growth = ratio > 0 ? 0.9 * Math.pow(ratio, -1 / (order + 1)) : 2;
-        let next = h * Math.min(2, Math.max(0.3, growth));
+        const fastest = this.coarse ? COARSE.growth : 2;
+        const growth = ratio > 0 ? 0.9 * Math.pow(ratio, -1 / (order + 1)) : fastest;
+        let next = h * Math.min(fastest, Math.max(0.3, growth));
         // Cebirsel bilinmeyenler adımı reddetmez (tümlev hatası taşımazlar); yalnızca dalga biçimi
         // çözünürlüğü için sonraki adımı, analizin en büyük adımının 1/256'sından küçük olmayacak şekilde
         // sınırlar. Böylece bellek içermeyen devrelerdeki hızlı mantık geçişleri adım fırtınası üretmez.
         const smooth = this.lteRatio(lteFactor, this.algebraicIndices);
         if (smooth > 0) {
-          const resolution = h * Math.min(2, Math.max(0.3, 0.9 * Math.pow(smooth, -1 / (order + 1))));
+          const resolution = h * Math.min(fastest, Math.max(0.3, 0.9 * Math.pow(smooth, -1 / (order + 1))));
           next = Math.min(next, Math.max(resolution, this.maxStep / 256, lteFloor));
         }
         this.nextStep = next;
@@ -870,7 +895,7 @@ export class TransientRun implements AnalysisRun {
       this.resetHistory();
       // Adım sınırı yeniden okunur: süreksizlikle birlikte değişmiş olabilir (ör. biten mantık geçişi).
       const horizon = Math.min(this.effectiveMaxStep(), this.nextBreak - this.time);
-      if (this.adaptive) this.nextStep = Math.max(this.minStep * 10, horizon * RESTART_FRACTION);
+      if (this.adaptive) this.nextStep = this.restartStep(horizon);
     }
   }
 

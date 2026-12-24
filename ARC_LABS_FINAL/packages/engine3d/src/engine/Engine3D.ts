@@ -41,6 +41,9 @@ import type {
 import { I18n } from '../locales/I18n';
 import type { MessageKey } from '../locales/I18n';
 import type { BenchEffects } from '../rendering/EffectsLayer';
+import type { BenchProp } from '../rendering/PropsLayer';
+import type { PropHandlers } from '../interaction/operations/PropOperation';
+import type { ContextMenuRequest } from '../interaction/types';
 import type { Marker } from '../rendering/MarkerLayer';
 import { OverlayLayer } from '../rendering/OverlayLayer';
 import type { LabelTone, OverlayLabel } from '../rendering/OverlayLayer';
@@ -115,6 +118,8 @@ export interface EngineEventMap {
   command: CommandBatch;
   selectionChange: SelectionState;
   hoverChange: HoverTarget;
+  /** A click of the secondary button without dragging; the host may open a menu there. */
+  menuRequest: ContextMenuRequest;
   toolChange: ToolId;
   operationChange: OperationKind | null;
   wireDraftChange: WireDraftState | null;
@@ -311,6 +316,7 @@ export class Engine3D {
         },
         operationChanged: (kind) => this.emitter.emit('operationChange', kind),
         wireDraftChanged: (draft) => this.emitter.emit('wireDraftChange', draft),
+        menuRequested: (request) => this.emitter.emit('menuRequest', request),
       },
       getProject: () => this.project,
       getIndex: () => this.index,
@@ -635,7 +641,9 @@ export class Engine3D {
         throw EngineError.fromIssues(issues);
       }
     }
-    if (!this.emitting) {
+    // An edit from outside ends what is being done to the circuit. A thing around the circuit is no part of it,
+    // and its host writes what the sensors measure while it is dragged.
+    if (!this.emitting && this.interaction.getOperationKind() !== 'prop') {
       this.interaction.cancelOperation();
     }
     this.project = project;
@@ -1075,7 +1083,7 @@ export class Engine3D {
 
   /** Frames all components of the project. */
   fitAll(options?: AnimateOptions): boolean {
-    const bounds = this.scene.getContentBounds();
+    const bounds = this.scene.getSceneBounds();
     if (bounds.isEmpty()) {
       this.camera.reset(options ?? { animate: this.isMounted });
       return false;
@@ -1241,6 +1249,28 @@ export class Engine3D {
     }
   }
 
+  /**
+   * Renders a frame and draws it into another canvas, filling the given area (what does not fit its shape
+   * is cut off evenly). For pictures and videos that are put together by the host.
+   */
+  drawFrame(target: CanvasRenderingContext2D, x: number, y: number, width: number, height: number): boolean {
+    const source = this.render.renderer?.domElement;
+    if (!source || source.width === 0 || source.height === 0) {
+      return false;
+    }
+    this.renderNow();
+    const scale = Math.max(width / source.width, height / source.height);
+    const [cutWidth, cutHeight] = [width / scale, height / scale];
+    target.drawImage(source, (source.width - cutWidth) / 2, (source.height - cutHeight) / 2, cutWidth, cutHeight, x, y, width, height);
+    return true;
+  }
+
+  /** Turns the camera around the middle of the picture. */
+  orbitBy(degrees: number): void {
+    this.camera.orbitByAngles((degrees * Math.PI) / 180, 0);
+    this.invalidate();
+  }
+
   // -------------------------------------------------------------------------------------------
   // Simulation display
   // -------------------------------------------------------------------------------------------
@@ -1301,6 +1331,24 @@ export class Engine3D {
         return position ? [{ id: `effect-${label.componentId}`, text: label.text, position, tone: label.tone, offsetPx: 14 }] : [];
       }),
     );
+    this.invalidate();
+  }
+
+  /** Shows what stands around the circuit; the user moves the things through the handlers. */
+  setSurroundings(props: readonly BenchProp[], daylight = 1, handlers: PropHandlers | null = null): void {
+    const added = props.filter((prop) => this.scene.props.get(prop.id) === null);
+    this.scene.setSurroundings(props, daylight);
+    this.interaction.setPropHandlers(handlers);
+    // What was just put on the bench is never out of the picture.
+    const { clientWidth = 0, clientHeight = 0 } = this.container ?? {};
+    const margin = 60;
+    const outside = added.some((prop) => {
+      const place = this.worldToViewport(prop.position);
+      return !place.visible || place.x < margin || place.y < margin || place.x > clientWidth - margin || place.y > clientHeight - margin;
+    });
+    if (outside && clientWidth > 0) {
+      this.fitAll({ animate: true });
+    }
     this.invalidate();
   }
 

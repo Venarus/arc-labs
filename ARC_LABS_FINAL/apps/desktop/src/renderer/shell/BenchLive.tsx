@@ -1,4 +1,4 @@
-import { Flame, MoveRight, Thermometer, Wrench, Zap } from 'lucide-react';
+import { Flame, MoveRight, Thermometer, Volume2, VolumeX, Wrench, Zap } from 'lucide-react';
 import { useEffect, useMemo } from 'react';
 import type { Engine3DViewport } from '@notreda/core/src/integration/moduleApis';
 import { burnReason, effectsFor } from '../../integration/simulation/benchEffects';
@@ -12,6 +12,7 @@ import { libraryStore, settingsStore, simulationStore } from '../app/stores';
 import { Button } from '../ui/controls';
 import { ICON_SMALL } from '../ui/icons';
 import { useFindings } from '../tools/Advisor';
+import { propHandlers, surroundingsOf, worldStore } from '../tools/world/worldLive';
 
 /** Hands the 3D view what the running circuit does to the bench: currents, heat, burnt parts. */
 export function useBenchEffects(view: Engine3DViewport | null): void {
@@ -53,12 +54,29 @@ export function useBenchEffects(view: Engine3DViewport | null): void {
   }, [view, effects, marks]);
 }
 
+/** Shows the lamp, the obstacles and the light of the room around the circuit. */
+export function useSurroundings(view: Engine3DViewport | null): void {
+  const extensions = useSession((state) => state.document?.extensions);
+  const selected = useStore(worldStore, (state) => state.selected);
+  const { props, daylight } = useMemo(() => surroundingsOf(session.getDocument(), selected), [extensions, selected]);
+  useEffect(() => {
+    try {
+      view?.setSurroundings?.(props, daylight, props.length > 0 ? propHandlers : null);
+    } catch (error) {
+      registry.reportFault('@notreda/engine3d', 'setSurroundings', error);
+    }
+  }, [view, props, daylight]);
+}
+
 /** What the bench shows of the running circuit, as three switches at its foot. They appear with the first result. */
 export function LiveLayers() {
   const { t } = useT();
   const currents = useStore(settingsStore, (state) => state.settings.ui.showCurrents);
   const heat = useStore(settingsStore, (state) => state.settings.ui.showHeat);
   const voltages = useSession((state) => readSimulationSettings(state.document).display.netVoltages);
+  const sound = useStore(settingsStore, (state) => state.settings.ui.sound);
+  // Only a circuit that can sound needs the switch.
+  const audible = useStore(visualsStore, (state) => Object.values(state.visuals).some((visual) => visual.buzzerActive !== undefined));
   const shown = useStore(simulationStore, (state) => !state.outdated && state.results.length > 0);
   if (!shown) return null;
   const toggleVoltages = (): void => {
@@ -81,6 +99,12 @@ export function LiveLayers() {
         <Thermometer {...ICON_SMALL} />
         {t('viewport.layerHeat')}
       </button>
+      {audible && (
+        <button type="button" aria-pressed={sound} data-tip={t('viewport.layerSoundHint')} data-testid="layer-sound" onClick={() => void updateSettings({ ui: { sound: !sound } })}>
+          {sound ? <Volume2 {...ICON_SMALL} /> : <VolumeX {...ICON_SMALL} />}
+          {t('viewport.layerSound')}
+        </button>
+      )}
     </div>
   );
 }

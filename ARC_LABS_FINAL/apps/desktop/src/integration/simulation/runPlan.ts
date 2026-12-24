@@ -220,6 +220,12 @@ export function liveUpdateFor(before: readonly ComponentInstance[], after: reado
   return { kind: 'state', updates };
 }
 
+/** Values for a part of a running simulation that do not come from the project; null when it cannot take them. */
+export function liveInput(circuit: TranslatedCircuit, componentId: string, values: Readonly<Record<string, ParameterValue>>): ParameterMap | null {
+  const component = circuit.components.get(componentId);
+  return component && component.role === 'model' ? liveState(component, values) : null;
+}
+
 function liveState(component: TranslatedComponent, changed: Readonly<Record<string, ParameterValue>>): ParameterMap | null {
   const binding = component.binding;
   if (!binding) return null;

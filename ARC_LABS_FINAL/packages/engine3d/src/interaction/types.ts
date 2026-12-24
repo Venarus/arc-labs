@@ -64,7 +64,14 @@ export type HoverTarget =
   | { kind: 'pin'; pin: PinReference; compatible: boolean; reason: EngineErrorCode | null }
   | null;
 
-export type OperationKind = 'move' | 'rotate' | 'marquee' | 'placement' | 'wire-draft' | 'wire-handle' | 'control';
+/** What was clicked with the secondary button, and where in the view (pixels from its top left corner). */
+export interface ContextMenuRequest {
+  target: { kind: 'component'; componentId: string } | { kind: 'wire'; wireId: string } | { kind: 'prop'; propId: string } | null;
+  x: number;
+  y: number;
+}
+
+export type OperationKind = 'move' | 'rotate' | 'marquee' | 'placement' | 'wire-draft' | 'wire-handle' | 'control' | 'prop';
 
 /** State of the wire that is currently being constructed, for user interface panels. */
 export interface WireDraftState {
@@ -111,6 +118,8 @@ export interface InteractionEvents {
   toolChanged(tool: ToolId): void;
   operationChanged(kind: OperationKind | null): void;
   wireDraftChanged(draft: WireDraftState | null): void;
+  /** The secondary button was clicked on something that is not in the middle of an operation. */
+  menuRequested(request: ContextMenuRequest): void;
 }
 
 /** Services the interaction layer needs from the engine. */

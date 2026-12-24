@@ -30,6 +30,9 @@ export interface NewtonOutcome {
   worstUnknown: number;
 }
 
+/** Büyük terimlerin farkında kalan göreli yuvarlama hatası (birkaç makine epsilonu). */
+const ROUNDING = 1e-15;
+
 export class AnalogSystem {
   readonly circuit: Circuit;
   readonly options: NumericalOptions;
@@ -262,6 +265,9 @@ export class AnalogSystem {
       // Sonluluk ve değişim denetimi
       deltaConverged = true;
       maxDelta = 0;
+      // Çok kısa adımda sığaçların eşlik kaynakları milyonlarca amperlik terimlerdir; dal akımları onların
+      // farkından çıkar ve bu yuvarlama hatasından daha kesin olamaz.
+      const currentTolerance = abstol + ROUNDING * real.largestScale;
       for (let i = 0; i < n; i++) {
         const next = xNew[i] as number;
         if (!Number.isFinite(next)) {
@@ -277,8 +283,9 @@ export class AnalogSystem {
         const previous = x[i] as number;
         const delta = Math.abs(next - previous);
         const magnitude = Math.max(Math.abs(next), Math.abs(previous));
-        const tolerance = reltol * magnitude + (i < nodeUnknowns ? vntol : abstol);
-        const relative = delta / (magnitude + (i < nodeUnknowns ? vntol : abstol) / reltol);
+        const absolute = i < nodeUnknowns ? vntol : currentTolerance;
+        const tolerance = reltol * magnitude + absolute;
+        const relative = delta / (magnitude + absolute / reltol);
         if (relative > maxDelta) {
           maxDelta = relative;
           if (delta > tolerance) worstUnknown = i;

@@ -7,6 +7,7 @@ import type { CommandAction, EngineCommand } from '../integration/commands';
 import { nextDesignator } from '../integration/projectDocument';
 import { MAX_ROUTE_POINTS, WIRE_COLOR_PATTERN } from '../integration/projectReducer';
 import type { Marker } from '../rendering/MarkerLayer';
+import type { PropPick } from '../rendering/PropsLayer';
 import type { ComponentInstance, Transform3D, Vec3, Wire, WireEndpoint } from '../shared/contract';
 import type { ValidationIssue } from '../shared/errors';
 import { composeTransform, decomposeTransform, roundLength } from '../shared/math';
@@ -18,6 +19,7 @@ import { MarqueeOperation } from './operations/MarqueeOperation';
 import { MoveOperation } from './operations/MoveOperation';
 import { clickControlOf, controlText, dragControlOf, PartControlOperation } from './operations/PartControlOperation';
 import { PlacementOperation } from './operations/PlacementOperation';
+import { PropOperation, type PropHandlers } from './operations/PropOperation';
 import { RotateOperation, rotationAboutPivot } from './operations/RotateOperation';
 import { PIN_PICK_MIN_TOLERANCE_MM, PIN_PICK_TOLERANCE_PX, WireDraftOperation } from './operations/WireDraftOperation';
 import { WireHandleOperation } from './operations/WireHandleOperation';
@@ -96,6 +98,7 @@ export class InteractionController implements OperationHost {
   private activeRoutePoint: number | null = null;
   private pendingClickSelection: string | null = null;
   private lastPointer: PointerInfo | null = null;
+  private propHandlers: PropHandlers | null = null;
   private readonly ray = new Ray();
   private readonly projected = { x: 0, y: 0, visible: false };
 
@@ -345,6 +348,21 @@ export class InteractionController implements OperationHost {
     return hit;
   }
 
+  /** Things of the surroundings are moved by these; null while the host shows none. */
+  setPropHandlers(handlers: PropHandlers | null): void {
+    this.propHandlers = handlers;
+  }
+
+  /** A thing of the surroundings under the pointer that no component hides. */
+  private pickProp(ray: Ray): PropPick | null {
+    const hit = this.ctx.scene.props.pick(ray);
+    if (!hit) {
+      return null;
+    }
+    const occluder = this.ctx.picker.pickComponent(ray);
+    return occluder && occluder.distance < hit.distance ? null : hit;
+  }
+
   /** Name, value and operating hint of the part under the pointer. */
   private controlHoverText(hit: ControlHit): string | null {
     const control = dragControlOf(hit.controls) ?? clickControlOf(hit.controls);
@@ -409,6 +427,13 @@ export class InteractionController implements OperationHost {
     const wire = handle ? this.editableWire() : null;
     if (handle && wire) {
       this.startOperation(new WireHandleOperation(this, wire, handle, pointer));
+      return;
+    }
+
+    const prop = this.pickProp(this.ray);
+    if (prop && this.propHandlers) {
+      this.clearSelection();
+      this.startOperation(new PropOperation(this, prop, pointer, this.propHandlers));
       return;
     }
 
@@ -515,6 +540,11 @@ export class InteractionController implements OperationHost {
   private updateEditToolHover(pointer: PointerInfo): void {
     this.ctx.setHoverLabel(null);
     if (this.handles.length > 0 && this.pickHandle(pointer)) {
+      this.setHover(null);
+      this.ctx.setCursor('grab');
+      return;
+    }
+    if (this.propHandlers && this.pickProp(this.ray)) {
       this.setHover(null);
       this.ctx.setCursor('grab');
       return;
@@ -633,7 +663,24 @@ export class InteractionController implements OperationHost {
       this.afterOperationEvent();
       return true;
     }
-    return false;
+    if (this.operation) {
+      return false;
+    }
+    this.ctx.picker.rayFromNdc(pointer.ndcX, pointer.ndcY, this.ray);
+    const prop = this.pickProp(this.ray);
+    const target = prop ? null : this.pickTarget(this.ray);
+    // The menu is about what was clicked; several selected parts stay together.
+    if (target?.kind === 'component' && !this.selection.components.includes(target.componentId)) {
+      this.setSelection({ components: [target.componentId], wires: [] });
+    } else if (target?.kind === 'wire' && !this.selection.wires.includes(target.wireId)) {
+      this.setSelection({ components: [], wires: [target.wireId] });
+    }
+    this.ctx.events.menuRequested({
+      target: prop ? { kind: 'prop', propId: prop.id } : target?.kind === 'component' ? { kind: 'component', componentId: target.componentId } : target?.kind === 'wire' ? { kind: 'wire', wireId: target.wireId } : null,
+      x: pointer.x,
+      y: pointer.y,
+    });
+    return true;
   }
 
   // -------------------------------------------------------------------------------------------

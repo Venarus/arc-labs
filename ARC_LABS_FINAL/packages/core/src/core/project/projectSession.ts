@@ -29,6 +29,11 @@ export interface DispatchOptions {
    * merged into a single undo step (dragging, typing, scrubbing a value).
    */
   coalesceKey?: string;
+  /**
+   * The change follows from what the document already says (what a sensor measures where it stands), so it
+   * is no step of its own: undo and redo pass over it, and what was undone can still be redone.
+   */
+  derived?: boolean;
 }
 
 export interface ProjectSessionOptions {
@@ -121,6 +126,11 @@ export class ProjectSession {
     if (!current) throw new Error('No project is open');
     const next = applyCommand(current, command, this.context());
     if (next === current) return false;
+    if (options.derived) {
+      this.document = next;
+      this.publish();
+      return true;
+    }
 
     const at = this.now();
     const label = options.label ?? (command.type === 'batch' ? command.label : command.type);

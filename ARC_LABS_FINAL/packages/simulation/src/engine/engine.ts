@@ -125,6 +125,10 @@ export class EngineDisposedError extends Error {
   }
 }
 
+/** Canlı çalıştırma bu kadar geride kalınca kaba adımlara geçer; bu kadar yaklaşınca ince adımlara döner (ms). */
+const BEHIND_MS = 60;
+const CAUGHT_UP_MS = 15;
+
 const ANALYSIS_TYPES: readonly AnalysisType[] = ['dc', 'dc-sweep', 'ac', 'transient', 'digital', 'mixed'];
 
 class Job implements SimulationHandle {
@@ -583,6 +587,7 @@ export class SimulationEngine {
             : 0;
         let pausedMs = 0;
         let limitHit = false;
+        let coarse = false;
 
         while (!run.done && !job.cancelRequested) {
           if (job.status === 'paused') {
@@ -617,6 +622,12 @@ export class SimulationEngine {
             // Gerçek zaman eşlemesi: simülasyon zamanı duvar saatinin önüne geçtiyse bekle.
             const target = (run.simulationTime / realTimeFactor) * 1000;
             const elapsed = now - solveStart - pausedMs;
+            // Geride kaldıysa kaba adımlarla yetişmeye çalışır, yetişince ince adımlara döner.
+            const behind: boolean = elapsed - target > (coarse ? CAUGHT_UP_MS : BEHIND_MS);
+            if (behind !== coarse) {
+              coarse = behind;
+              run.setCoarse?.(coarse);
+            }
             if (target > elapsed) {
               await new Promise<void>((resolve) => setTimeout(resolve, Math.min(50, target - elapsed)));
               continue;

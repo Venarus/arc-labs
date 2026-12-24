@@ -323,6 +323,20 @@ describe('hoparlör', () => {
   });
 });
 
+describe('hoparlörün sesi', () => {
+  it('uç geriliminin frekansını bildirir; doğru gerilimde ses yoktur', () => {
+    const drive = (parameters: Record<string, string | number>) =>
+      solveTransient(
+        new ProjectBuilder('tone').add('V1', 'voltage-source', parameters).add('RS', 'resistor', { resistance: 100 }).add('LS1', 'speaker').connect('a', ['V1.pos', 'RS.a']).connect('b', ['RS.b', 'LS1.pos']).ground(['V1.neg', 'LS1.neg']).build(),
+        { stopTime: 0.06, timeStep: 2e-5 },
+      ).output.snapshot?.components.LS1?.visual;
+    const tone = drive({ waveform: 'square', amplitude: 2.5, offset: 2.5, frequency: 440, dutyCycle: 0.5 });
+    expect(tone?.buzzerActive).toBe(true);
+    expect(tone?.buzzerFrequency).toBeCloseTo(440, 0);
+    expect(drive({ waveform: 'dc', voltage: 5 })?.buzzerActive).toBe(false);
+  });
+});
+
 describe('karşılaştırıcılar (tek ve dörtlü)', () => {
   it('tek karşılaştırıcı: giriş eşiği aşınca açık toplayıcı çıkış bırakılır', () => {
     const circuit = (input: number): Project =>

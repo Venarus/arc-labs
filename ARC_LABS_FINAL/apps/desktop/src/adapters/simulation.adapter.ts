@@ -17,6 +17,7 @@ import { SimulationService } from '../integration/simulation/service';
 import { observeStrain } from '../integration/simulation/damage';
 import { setFrameDisplay } from '../integration/simulation/recorder';
 import { openSpiceNetlist } from '../integration/simulation/spiceImport';
+import { companionStore } from '../integration/simulation/companion';
 import { visualsStore } from '../integration/simulation/visuals';
 import { browserWorkers } from '../integration/simulation/workers';
 import { reportDiagnostic } from '../renderer/app/stores';
@@ -37,6 +38,13 @@ const adapter: NotredaModule<'@notreda/simulation'> = {
     const active = new SimulationService(context, browserWorkers);
     service = active;
     setFrameDisplay((frame) => active.display(frame));
+    let restarts = companionStore.getState().run;
+    companionStore.subscribe(() => {
+      const { companion, run } = companionStore.getState();
+      active.setCompanion(companion);
+      if (run !== restarts) active.reload();
+      restarts = run;
+    });
     // The screens of the 3D view show the pictures of the run.
     active.store.subscribe(() => {
       const { visuals, strain, simulatedTime: time, analysisType, status } = active.store.getState();

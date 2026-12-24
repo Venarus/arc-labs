@@ -2,7 +2,7 @@
  * The tools of the application: everything that is neither drawing nor running a circuit. The tools button of
  * the toolbar, the menu "Tools" and the command palette all list this table, so a new tool is one entry here.
  */
-import { BatteryMedium, BookOpenCheck, Box, CircuitBoard, ClipboardList, Dices, GraduationCap, Puzzle, SearchX, ShoppingCart, Stethoscope } from 'lucide-react';
+import { BatteryMedium, BookOpenCheck, Bot, Box, CircuitBoard, Clapperboard, ClipboardList, Dices, GraduationCap, Lamp, Puzzle, SearchX, ShoppingCart, Stethoscope } from 'lucide-react';
 import type { ComponentType, ReactNode } from 'react';
 import { useStore } from '../app/hooks';
 import { projectController } from '../app/projectController';
@@ -15,9 +15,12 @@ import { PuzzleCard } from './learn/PuzzleCard';
 import { EnclosureCard } from './make/EnclosureCard';
 import { GuideCard } from './make/GuideCard';
 import { ShoppingCard } from './make/ShoppingCard';
+import { VideoCard } from './make/VideoCard';
 import { BatteryCard } from './try/BatteryCard';
 import { FaultCard } from './try/FaultCard';
 import { ToleranceCard } from './try/ToleranceCard';
+import { RobotCard } from './world/RobotCard';
+import { WorldCard } from './world/WorldCard';
 
 export const TOOL_GROUPS = ['learn', 'try', 'code', 'world', 'make'] as const;
 export type ToolGroup = (typeof TOOL_GROUPS)[number];
@@ -109,6 +112,24 @@ export const TOOLS: readonly ToolEntry[] = [
     card: FaultCard,
   },
   {
+    id: 'world',
+    group: 'world',
+    icon: <Lamp {...ICON} />,
+    title: ['Sanal ortam', 'Virtual environment'],
+    text: ['Işık, sıcaklık, engel ve mıknatısı fareyle taşıyın', 'Move light, heat, obstacles and magnets with the mouse'],
+    keywords: ['lamba', 'ışık', 'sıcaklık', 'engel', 'mıknatıs', 'algılayıcı', 'sensör', 'sensor', 'light'],
+    card: WorldCard,
+  },
+  {
+    id: 'robot',
+    group: 'world',
+    icon: <Bot {...ICON} />,
+    title: ['Robot pisti', 'Robot track'],
+    text: ['İki motorlu aracınızı çizgide ya da labirentte sürün', 'Drive your two-motor car along a line or through a maze'],
+    keywords: ['robot', 'çizgi izleyen', 'labirent', 'araba', 'motor', 'line follower', 'maze', 'car'],
+    card: RobotCard,
+  },
+  {
     id: 'guide',
     group: 'make',
     icon: <BookOpenCheck {...ICON} />,
@@ -143,6 +164,15 @@ export const TOOLS: readonly ToolEntry[] = [
     text: ['Şemayı ve kartı KiCad projesi olarak kaydeder', 'Saves schematic and board as a KiCad project'],
     keywords: ['kicad', 'dışa aktar', 'şema', 'pcb', 'export'],
     run: () => void projectController.exportProject('kicad-project'),
+  },
+  {
+    id: 'video',
+    group: 'make',
+    icon: <Clapperboard {...ICON} />,
+    title: ['Tanıtım videosu', 'Short video'],
+    text: ['Çalışan devrenin çevresinde dönen kısa bir film', 'A short film that goes around the running circuit'],
+    keywords: ['video', 'film', 'kayıt', 'paylaş', 'webm', 'record', 'share'],
+    card: VideoCard,
   },
 ];
 

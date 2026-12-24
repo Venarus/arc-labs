@@ -4,6 +4,8 @@ import { installE2EHook } from './e2eHook';
 import { checkForRecovery, initializeProjectController } from './projectController';
 import { applySettings, bridge, i18n, log, registry } from './services';
 import { appInfoStore, reportDiagnostic, uiStore } from './stores';
+import { startWorld } from '../tools/world/worldLive';
+import { startSound } from './sound';
 
 function installErrorHandlers(): void {
   window.addEventListener('error', (event) => {
@@ -39,6 +41,8 @@ export async function bootstrap(): Promise<void> {
   if (info.ok) appInfoStore.setState({ info: info.value });
   document.documentElement.lang = i18n.getLanguage();
   initializeProjectController();
+  startWorld();
+  startSound();
   if (__NOTREDA_E2E__) installE2EHook();
 }
 

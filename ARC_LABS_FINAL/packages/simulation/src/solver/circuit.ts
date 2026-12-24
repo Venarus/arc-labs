@@ -52,6 +52,11 @@ export interface LoadContext {
   iteration: number;
   /** Elemanlar eklem gerilimini sınırladıysa true yapar; yakınsama kabul edilmez. */
   limited: boolean;
+  /**
+   * Eleman, artığı kesin hesapladıktan sonra eldeki Jacobian hâlâ uyuyorsa onu yeniden kullanabilir (yalnızca
+   * gerçek zamana yetişemeyen canlı çalıştırmada; yakınsamayan adımda kapatılır).
+   */
+  reuse?: boolean;
 }
 
 export interface AcLoadContext {

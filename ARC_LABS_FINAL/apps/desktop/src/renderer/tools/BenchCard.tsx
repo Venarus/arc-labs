@@ -14,19 +14,21 @@ export interface BenchCardProps {
   /** One line below everything: what the tool does not promise. */
   note?: string;
   wide?: boolean;
+  /** Takes most of the place: a scene of its own. */
+  stage?: boolean;
   onClose?: () => void;
   children: ReactNode;
 }
 
 /** Frame of a tool that works next to the bench: one is open at a time, at the left over the 3D view. */
-export function BenchCard({ id, icon, title, badge, note, wide, onClose, children }: BenchCardProps) {
+export function BenchCard({ id, icon, title, badge, note, wide, stage, onClose, children }: BenchCardProps) {
   const { t } = useT();
   const close = (): void => {
     onClose?.();
     uiStore.setState({ benchCard: null });
   };
   return (
-    <section className={`nl-card${wide ? ' nl-card--wide' : ''}`} aria-label={title} data-testid={`card-${id}`}>
+    <section className={`nl-card${wide ? ' nl-card--wide' : ''}${stage ? ' nl-card--stage' : ''}`} aria-label={title} data-testid={`card-${id}`}>
       <header className="nl-card__head">
         {icon}
         <strong>{title}</strong>

@@ -86,6 +86,29 @@ export interface BenchEffects {
   labels?: readonly { componentId: Id; text: string; tone: 'info' | 'warning' | 'error' }[];
 }
 
+/** Something that stands around the circuit and is no part of it: sensors react to it, the user moves it. */
+export interface BenchProp {
+  id: Id;
+  kind: 'lamp' | 'candle' | 'mug' | 'box' | 'hand' | 'magnet';
+  /** Millimetres; y is the height of its lowest point above the bench. */
+  position: { x: number; y: number; z: number };
+  /** 0 … 1: brightness of a lamp or a flame, warmth of the mug. The sign of a magnet is its pole. */
+  strength: number;
+  selected?: boolean;
+}
+
+export interface BenchPropHandlers {
+  move(id: Id, position: { x: number; y: number; z: number }, done: boolean): void;
+  select(id: Id | null): void;
+}
+
+/** What was clicked with the secondary button, and where in the view (pixels from its top left corner). */
+export interface ViewMenuRequest {
+  target: { kind: 'component'; componentId: Id } | { kind: 'wire'; wireId: Id } | { kind: 'prop'; propId: Id } | null;
+  x: number;
+  y: number;
+}
+
 export interface Engine3DViewport extends MountedView {
   setView(orientation: ViewOrientation): void;
   zoom(direction: 'in' | 'out'): void;
@@ -116,6 +139,14 @@ export interface Engine3DViewport extends MountedView {
    */
   applySimulationResult?(result: SimulationResult | null, options?: SimulationDisplayOptions): boolean;
   setEffects?(effects: BenchEffects | null): void;
+  /** Lamp, candle, obstacle … around the circuit, and the brightness of the room (0 … 1). */
+  setSurroundings?(props: readonly BenchProp[], daylight?: number, handlers?: BenchPropHandlers | null): void;
+  /** Called for a click of the secondary button; the component or wire is selected already. */
+  onMenuRequest?(listener: (request: ViewMenuRequest) => void): Unsubscribe;
+  /** Draws the present picture of the view into a canvas of the host (for a poster or a video). */
+  drawFrame?(target: CanvasRenderingContext2D, x: number, y: number, width: number, height: number): boolean;
+  /** Turns the camera around the middle of the picture. */
+  orbitBy?(degrees: number): void;
   /**
    * Shows a canvas of the host on the screen of a component - the reading of a multimeter, the
    * trace of an oscilloscope, the characters of an LCD - or removes it with `null`. The host

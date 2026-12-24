@@ -383,6 +383,8 @@ export const tr = {
     layerCurrentsHint: 'Kablolarda akımın yönü ve büyüklüğü akan oklarla görünür',
     layerVoltages: 'Gerilim',
     layerVoltagesHint: 'Bağlantıların gerilimi yazıyla görünür',
+    layerSound: 'Ses',
+    layerSoundHint: 'Buzzer ve hoparlörler bilgisayardan duyulur',
     layerHeat: 'Isı',
     layerHeatHint: 'Parçalar ısındıkça renk değiştirir; sıcaklıklar 25 °C havada tahmindir',
     burntMore: '(+{count} parça daha)',

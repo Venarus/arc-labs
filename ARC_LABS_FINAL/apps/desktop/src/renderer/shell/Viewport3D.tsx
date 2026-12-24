@@ -20,7 +20,8 @@ import { ComponentDisplays } from './componentDisplays';
 import { ReferenceGrid, type GridMarker } from './ReferenceGrid';
 import { OpenBenchCard } from '../tools/registry';
 import { Timeline } from '../tools/Timeline';
-import { BurntNotice, LiveLayers, useBenchEffects } from './BenchLive';
+import { benchView } from '../app/benchView';
+import { BurntNotice, LiveLayers, useBenchEffects, useSurroundings } from './BenchLive';
 import { NextStepHint, StartCard } from './StartGuide';
 import { hasCapability } from './Toolbar';
 import { useMountedView } from './useMountedView';
@@ -233,7 +234,13 @@ export function Viewport3D() {
     return () => cancelAnimationFrame(frame);
   }, [view, computed, display.netVoltages, display.pinCurrents]);
 
+  useEffect(() => {
+    benchView.setState({ view });
+    return () => benchView.setState({ view: null });
+  }, [view]);
+
   useBenchEffects(view);
+  useSurroundings(view);
 
   // The screens of instruments and display modules show what the simulation reported for them:
   // the reading of a multimeter, the traces of an oscilloscope, the characters of an LCD, the

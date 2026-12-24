@@ -128,6 +128,7 @@ export class LabEnvironment {
   private environmentTarget: WebGLRenderTarget | null = null;
   private readonly lightDirection = new Vector3(-0.42, 0.82, 0.38).normalize();
   private readonly scratch = new Vector3();
+  private daylight = 1;
 
   constructor(
     private readonly scene: Scene,
@@ -209,11 +210,25 @@ export class LabEnvironment {
       studio.dispose();
       generator.dispose();
       this.scene.environment = this.environmentTarget.texture as Texture;
-      this.scene.environmentIntensity = STUDIO_LIGHTING.environment.intensity;
     }
-    // Without the environment the sky light alone has to fill the shadows.
-    this.hemisphere.intensity = quality.environmentLighting ? STUDIO_LIGHTING.hemisphere.intensity : STUDIO_LIGHTING.hemisphereAlone;
+    this.light();
     this.applyQuality(quality);
+  }
+
+  /** Brightness of the room: 1 as usual, 0 a room at night in which only lamps of the bench give light. */
+  setDaylight(daylight: number): void {
+    this.daylight = Math.min(1, Math.max(0, daylight));
+    this.light();
+  }
+
+  private light(): void {
+    // It never gets so dark that the circuit cannot be seen any more.
+    const share = 0.1 + 0.9 * this.daylight;
+    this.scene.environmentIntensity = STUDIO_LIGHTING.environment.intensity * share;
+    // Without the environment the sky light alone has to fill the shadows.
+    this.hemisphere.intensity = (this.environmentTarget ? STUDIO_LIGHTING.hemisphere.intensity : STUDIO_LIGHTING.hemisphereAlone) * share;
+    this.keyLight.intensity = STUDIO_LIGHTING.key.intensity * share;
+    this.fillLight.intensity = STUDIO_LIGHTING.fill.intensity * share;
   }
 
   detachRenderer(): void {

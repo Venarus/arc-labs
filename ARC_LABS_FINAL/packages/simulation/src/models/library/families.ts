@@ -12,6 +12,7 @@
 
 import type { ParameterMap } from '../../shared/types.ts';
 import type { AcceptContext, ElementProbe, SetupContext } from '../../solver/circuit.ts';
+import { VoltageObserver } from '../elements/behavioral.ts';
 import { Bjt } from '../elements/bjt.ts';
 import { Diode } from '../elements/diode.ts';
 import { RailLimitedSource } from '../elements/electromech.ts';
@@ -609,7 +610,7 @@ export const speakerModel: ComponentSimulationModel = {
   ],
   limitations: [
     'Ses bobininin elektriksel modeli: seri direnç ve endüktans. Verilen güç P = I²·R olarak raporlanır.',
-    'Mekanik rezonans, hareket empedansı, akustik çıkış ve ses üretimi modellenmez.',
+    'Mekanik rezonans, hareket empedansı ve ses basıncı modellenmez; sesin frekansı uç geriliminin yükselen geçişlerinden ölçülür.',
   ],
   validation: validated('DC direnç ve R–L zaman sabiti L/R analitik çözümleri', FAMILY_TESTS),
   buildAnalog(ctx: AnalogBuildContext): void {
@@ -624,10 +625,19 @@ export const speakerModel: ComponentSimulationModel = {
     } else {
       ctx.add(new Resistor(ctx.elementId('r'), ctx.componentId, pos, neg, p.num('impedance'), ['pos', 'neg']));
     }
+    ctx.add(new VoltageObserver(ctx.elementId('tone'), ctx.componentId, pos, neg, 0.05));
   },
   describeState(ctx) {
     const current = ctx.pinCurrents.pos ?? 0;
-    return { quantities: { current, electricalPower: current * current * ctx.params.num('impedance') } };
+    const observer = ctx.elements.find((element): element is VoltageObserver => element instanceof VoltageObserver);
+    const statistics = observer?.window.statistics();
+    const frequency = statistics?.frequency ?? 0;
+    // 50 mV tepe-tepe, 8 Ω'luk hoparlörde duyulabilen en düşük sestir.
+    const sounding = statistics !== undefined && statistics !== null && statistics.max - statistics.min >= 0.05 && frequency >= 20 && frequency <= 20e3;
+    return {
+      quantities: { current, electricalPower: current * current * ctx.params.num('impedance') },
+      visual: sounding ? { buzzerActive: true, buzzerFrequency: frequency } : { buzzerActive: false },
+    };
   },
 };
 

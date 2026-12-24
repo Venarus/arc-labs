@@ -39,6 +39,7 @@ import { TerminalStamp } from './stamping.ts';
 /** max(0, x) için düzgün yaklaşım; geçiş genişliği `width`. */
 export function softplus(x: number, width = 1): number {
   const z = x / width;
+  // Bu sınırdan sonra düzeltme, sayının son basamağından küçüktür.
   if (z > 40) return x;
   if (z < -40) return 0;
   return width * Math.log1p(Math.exp(z));
@@ -356,6 +357,8 @@ export interface FunctionalOptions {
 }
 
 const STEP = 1e-6;
+/** Bir zaman adımının kaç yinelemesinde eldeki Jacobian yeniden kullanılabilir. */
+const REUSE_ITERATIONS = 3;
 
 export class FunctionalElement implements AnalogElement {
   readonly id: string;
@@ -374,6 +377,10 @@ export class FunctionalElement implements AnalogElement {
   private readonly before: number[] = [];
   private readonly after: number[] = [];
   private lastTime = 0;
+  /** Son Jacobian'ın hesaplandığı nokta: gerilimler ve o noktadaki akımlar. */
+  private readonly baseVolts: Float64Array;
+  private readonly baseAmps: Float64Array;
+  private linearized = false;
 
   constructor(
     id: string,
@@ -392,6 +399,8 @@ export class FunctionalElement implements AnalogElement {
     this.behavior = behavior;
     this.flow = new Flow(nodes.length);
     this.stamp = new TerminalStamp(nodes.length);
+    this.baseVolts = new Float64Array(nodes.length);
+    this.baseAmps = new Float64Array(nodes.length);
     if (options.dcPairs) this.dcPairs = options.dcPairs;
     if (options.dcGrounded) this.dcGrounded = options.dcGrounded;
   }
@@ -406,8 +415,28 @@ export class FunctionalElement implements AnalogElement {
     return volts;
   }
 
+  /**
+   * Eldeki Jacobian yeni noktada da geçerli mi: eski noktadan onunla kestirilen akımlar, işlevin verdiği
+   * kesin akımlara uyuyorsa geçerlidir. İleri fark her uç için işlevi bir kez daha çalıştırır; çok uçlu
+   * parçalarda (motor sürücüsü, gösterge) sürenin çoğu ona gider. Artık her zaman kesin hesaplandığından
+   * yakınsanan çözüm bundan etkilenmez.
+   */
+  private stillLinear(volts: Float64Array): boolean {
+    if (!this.linearized) return false;
+    const { stamp, baseVolts, baseAmps } = this;
+    const size = volts.length;
+    for (let row = 0; row < size; row++) {
+      let expected = baseAmps[row] as number;
+      for (let column = 0; column < size; column++) expected += (stamp.j[row * size + column] as number) * ((volts[column] as number) - (baseVolts[column] as number));
+      const actual = stamp.f[row] as number;
+      // Her uç kendi akımıyla ölçülür: besleme ucunun önemsiz sapması, yüksek dirençli bir girişte volt eder.
+      if (!(Math.abs(actual - expected) <= 1e-3 * Math.abs(actual) + 1e-12)) return false;
+    }
+    return true;
+  }
+
   /** Artığı ve ileri fark Jacobian'ını hesaplar. */
-  private linearize(x: Float64Array, time: number, settled: boolean, jacobian: boolean): void {
+  private linearize(x: Float64Array, time: number, settled: boolean, jacobian: boolean, reuse = false): void {
     const { flow, stamp, behavior } = this;
     const size = this.nodes.length;
     const volts = this.read(x);
@@ -416,7 +445,10 @@ export class FunctionalElement implements AnalogElement {
     flow.clear();
     behavior.currents(flow);
     stamp.f.set(flow.amps);
-    if (!jacobian) return;
+    if (!jacobian || (reuse && this.stillLinear(volts))) return;
+    this.linearized = true;
+    this.baseVolts.set(volts);
+    this.baseAmps.set(stamp.f);
     for (let column = 0; column < size; column++) {
       const value = volts[column] as number;
       const h = STEP * Math.max(1, Math.abs(value));
@@ -431,7 +463,7 @@ export class FunctionalElement implements AnalogElement {
   }
 
   load(ctx: LoadContext): void {
-    this.linearize(ctx.x, ctx.time, ctx.mode === 'dc', true);
+    this.linearize(ctx.x, ctx.time, ctx.mode === 'dc', true, ctx.reuse === true && ctx.iteration < REUSE_ITERATIONS);
     this.stamp.stamp(ctx);
   }
 

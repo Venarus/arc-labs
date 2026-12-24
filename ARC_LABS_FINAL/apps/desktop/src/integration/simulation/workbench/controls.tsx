@@ -7,6 +7,7 @@ import { Button, CommitField, EmptyState, IconButton, Select, Switch } from '../
 import { ICON } from '../../../renderer/ui/icons';
 import { PRESSED } from '../operable';
 import { takesOverLive } from '../runPlan';
+import { drivenByWorld } from '../../world/world';
 import { definitionOf, parseValue, useProject, useTexts, type Texts } from './environment';
 import { sliderScale } from './sliderScale';
 
@@ -110,6 +111,18 @@ function ControlRow({ entry }: { entry: ControlEntry }) {
   const hint = parameter.description && nameIn(parameter.description, texts.locale);
   const row = { className: 'nl-sim-control', 'data-control': `${component.reference}.${parameter.id}` };
 
+  if (drivenByWorld(session.getDocument(), definitionOf(component), parameter.id)) {
+    const shown = typeof value === 'number' ? quantityText(value, parameter.unit ?? '', texts) : texts.s(value === true ? 'on' : 'off');
+    return (
+      <div {...row} data-driven="world">
+        <span className="nl-sim-control__title">
+          <span data-tip={hint}>{title}</span>
+          <b data-testid={`${testId}-value`}>{shown}</b>
+        </span>
+        <p className="nl-sim-note">{texts.s('setByWorld')}</p>
+      </div>
+    );
+  }
   if (parameter.kind === 'boolean') {
     return (
       <div {...row}>

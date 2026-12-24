@@ -92,6 +92,9 @@ export class RealLinearSystem {
   private readonly tripletToCsc: Int32Array | null;
   private readonly rowSum: Float64Array;
   private readonly rowScale: Float64Array;
+  private readonly correction: Float64Array;
+  /** Son artık hesabında en büyük satır ölçeği: toplanan terimlerin büyüklüğü, yani yuvarlama hatasının kaynağı. */
+  largestScale = 0;
 
   constructor(structure: MatrixStructure, options: LinearSolverOptions) {
     structure.freeze();
@@ -107,6 +110,7 @@ export class RealLinearSystem {
     this.cols = Int32Array.from(structure.cols);
     this.rowSum = new Float64Array(n + 1);
     this.rowScale = new Float64Array(n + 1);
+    this.correction = new Float64Array(n + 1);
     if (options.backend === 'dense') {
       this.dense = new DenseLU(n);
       this.denseMatrix = new Float64Array(n * n);
@@ -168,6 +172,7 @@ export class RealLinearSystem {
       if (!status.ok) return status;
       this.dense.solve(this.b, out);
       out[n] = 0;
+      this.refine(out);
       return status;
     }
     const sparse = this.sparse as SparseLU;
@@ -188,19 +193,34 @@ export class RealLinearSystem {
     }
     sparse.solve(this.b, out);
     out[n] = 0;
-    if (reused) {
-      const check = this.residual(out, 0, 0);
-      if (!(check.maxScaled <= 1e-9)) {
-        // Eski pivot sırası bu değerler için yeterince kararlı değil: tam ayrıştırma.
-        this.stats.refactorFallbacks++;
-        status = sparse.factor(values);
-        this.stats.factorizations++;
-        if (!status.ok) return status;
-        sparse.solve(this.b, out);
-        out[n] = 0;
-      }
+    if (!(this.refine(out) <= 1e-9) && reused) {
+      // Eski pivot sırası bu değerler için yeterince kararlı değil: tam ayrıştırma.
+      this.stats.refactorFallbacks++;
+      status = sparse.factor(values);
+      this.stats.factorizations++;
+      if (!status.ok) return status;
+      sparse.solve(this.b, out);
+      out[n] = 0;
+      this.refine(out);
     }
     return status;
+  }
+
+  /**
+   * Çözümü bir adım iyileştirir ve kalan ölçekli artığı döndürür. Bir devrede 10⁶ Ω'luk bir dal denklemi ile
+   * 10⁻⁹ S'lik kaçaklarla tutunan (boştaki motorun uçları gibi) düğümler yan yana durabilir; ayrıştırmanın
+   * yuvarlama hatası o düğümlerde milivolt eder ve Newton yinelemesi yakınsayamaz. A·d = b − A·x çözülüp x'e
+   * eklenince hata makine doğruluğuna iner. İyi çözülmüş sistemde yalnızca artık hesaplanır.
+   */
+  private refine(x: Float64Array): number {
+    const { maxScaled } = this.residual(x, 0, 0);
+    if (!(maxScaled > 1e-13) || maxScaled === Number.POSITIVE_INFINITY) return maxScaled;
+    const { n, rowSum, correction } = this;
+    if (this.dense) this.dense.solve(rowSum, correction);
+    else (this.sparse as SparseLU).solve(rowSum, correction);
+    for (let i = 0; i < n; i++) if (!Number.isFinite(correction[i] as number)) return maxScaled;
+    for (let i = 0; i < n; i++) x[i] = (x[i] as number) - (correction[i] as number);
+    return this.residual(x, 0, 0).maxScaled;
   }
 
   /**
@@ -233,9 +253,11 @@ export class RealLinearSystem {
     let maxAbs = 0;
     let maxScaled = 0;
     let worstRow = -1;
+    let largest = 0;
     for (let i = 0; i < n; i++) {
       const magnitude = Math.abs(sum[i] as number);
       if (magnitude > maxAbs) maxAbs = magnitude;
+      if ((scale[i] as number) > largest) largest = scale[i] as number;
       const excess = magnitude - (i < split ? nodeAbsTol : branchAbsTol);
       if (excess > 0) {
         const rowScale = scale[i] as number;
@@ -249,6 +271,7 @@ export class RealLinearSystem {
         worstRow = i;
       }
     }
+    this.largestScale = largest;
     return { maxAbs, maxScaled, worstRow };
   }
 }

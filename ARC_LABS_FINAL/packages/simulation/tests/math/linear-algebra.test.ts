@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import {
   cabs,
@@ -407,6 +408,25 @@ describe('MNA doğrusal sistem sarmalayıcıları', () => {
     expect(system.solve(x).ok).toBe(true);
     return { system, x };
   }
+
+  it('yalnızca kaçaklarla tutunan düğümlerde de yuvarlama hatası bırakmaz', () => {
+    // L298N ile iki motor süren kartın gerçek bir adımı: bir motorun uçları boşta. İyileştirme olmadan bu
+    // düğümler milivoltlarca kayar ve Newton yinelemesi yakınsayamaz (canlı çalıştırma dururdu).
+    const { n, entries, b, x: expected } = JSON.parse(readFileSync(new URL('./floating-motor.json', import.meta.url), 'utf8')) as { n: number; entries: [number, number, number][]; b: number[]; x: number[] };
+    for (const backend of ['dense', 'sparse'] as const) {
+      const structure = new MatrixStructure(n);
+      const handles = entries.map(([row, column]) => structure.entry(row, column));
+      const system = new RealLinearSystem(structure, { backend, pivotAbsoluteTolerance: 1e-13, pivotRelativeTolerance: 1e-3 });
+      entries.forEach(([, , value], index) => {
+        system.A[handles[index] as number] = value;
+      });
+      system.b.set(b);
+      const x = new Float64Array(n + 1);
+      expect(system.solve(x).ok).toBe(true);
+      const worst = Math.max(...expected.map((value, index) => Math.abs((x[index] as number) - value)));
+      expect(worst, backend).toBeLessThan(1e-8);
+    }
+  });
 
   it('yoğun ve seyrek arka uçlar aynı MNA çözümünü verir', () => {
     const dense = build('dense');

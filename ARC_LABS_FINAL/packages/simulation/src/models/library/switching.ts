@@ -92,7 +92,7 @@ export function supervised(
 /** Anahtar: MOSFET'te yalnızca direnç, bipolar katta doyma gerilimi + direnç. */
 export function conduct(f: Flow, from: number, to: number, on: number, ohms: number, drop = 0): number {
   if (drop === 0) return f.switch(from, to, on, ohms);
-  const amps = (on * softplus(f.v(from, to) - drop, 0.03)) / ohms;
+  const amps = on === 0 ? 0 : (on * softplus(f.v(from, to) - drop, 0.03)) / ohms;
   f.flow(from, to, amps);
   f.resistor(from, to, 1e9);
   return amps;

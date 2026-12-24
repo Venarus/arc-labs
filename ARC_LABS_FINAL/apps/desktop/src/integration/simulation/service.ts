@@ -23,7 +23,8 @@ import type { ComponentResult, ComponentVisualState, DebugAction, MultimeterConf
 import { isBlocked, type TranslatedCircuit } from './circuitTranslator';
 import type { MeasuredReading, MeasureRequest, MeasureResponse } from './instrument.worker';
 import { createDiagnosticTranslator, failedResult, toContractResult, toLiveResult } from './resultTranslator';
-import { liveUpdateFor, planRun, type RunPlan } from './runPlan';
+import type { Companion, LiveInput } from './companion';
+import { liveInput, liveUpdateFor, planRun, type RunPlan } from './runPlan';
 import { absorbSerial, clearSerialLog, EMPTY_SERIAL_LOG, markRestart, readSerialPort, recordSent, type SerialLog } from './serialLog';
 import { readSimulationSettings, type MultimeterModeSetting, type SimulationSettings } from './settings';
 import { circuitSignature, parameterSignature, topologySignature } from './signature';
@@ -93,6 +94,8 @@ export interface SimulationServiceOptions {
 
 const DEFAULT_LOAD_TIMEOUT_MS = 20_000;
 const DEFAULT_STOP_TIMEOUT_MS = 4_000;
+/** The screen is painted at most this often while a companion follows the run more closely. */
+const SCREEN_INTERVAL_MS = 90;
 
 const IDLE: RunSnapshot = { status: 'idle', analysisType: null, fraction: null, simulatedTime: null, plan: null, native: null, result: null, live: false, outdated: false, serial: {}, visuals: {}, strain: {}, sketches: {} };
 
@@ -107,6 +110,8 @@ interface ActiveRun {
   interactive: boolean;
   /** Incremented by every (re)start, so that a launch that was overtaken ends quietly. */
   generation: number;
+  /** When the screen was painted last (ms), while a companion is told more often. */
+  shownAt: number;
   /**
    * The project changed while the run was being started or restarted. A change in that window
    * cannot be handed to the engine (there is no running job yet); it is taken over as soon as
@@ -160,6 +165,7 @@ export class SimulationService {
   private readonly pendingMeasurements = new Map<number, { resolve(reading: MeasuredReading): void; reject(error: Error): void }>();
   private nextMeasurementId = 1;
   private active: ActiveRun | null = null;
+  private companion: Companion | null = null;
   private resultSignature = '';
   private readonly unsubscribeProject: () => void;
   private readonly unsubscribeFaults: () => void;
@@ -260,6 +266,7 @@ export class SimulationService {
       stopRequested: false,
       interactive: request.analysis.type === 'interactive',
       generation: 0,
+      shownAt: 0,
       pendingChange: false,
       stopTimer: null,
       topology: '',
@@ -323,7 +330,8 @@ export class SimulationService {
         return;
       }
 
-      const handle = client.start(plan.circuit.request);
+      const companion = run.interactive ? this.companion : null;
+      const handle = client.start(companion ? { ...plan.circuit.request, progressIntervalMs: companion.intervalMs } : plan.circuit.request);
       run.handle = handle;
       run.state = 'running';
       this.store.setState({ status: 'running' });
@@ -333,10 +341,18 @@ export class SimulationService {
           const board = debugOf(componentId);
           if (board.watching) handle.setComponentState(componentId, { debug: debugRequest(board) });
         }
+        if (companion) this.feed(run, companion.begin());
       }
       handle.onProgress((progress) => {
         if (run.handle !== handle || this.active !== run) return;
         try {
+          if (this.companion && run.interactive && progress.status === 'running') {
+            this.feed(run, this.companion.advance(progress.components ?? {}, progress.simulationTime));
+            // The companion is told more often than a screen needs to be painted.
+            const now = performance.now();
+            if (now - run.shownAt < SCREEN_INTERVAL_MS) return;
+            run.shownAt = now;
+          }
           this.onProgress(run, progress);
         } catch (error) {
           // A state that cannot be shown must not leave an older one on display as if it were current.
@@ -610,6 +626,28 @@ export class SimulationService {
       this.store.setState({ serial: Object.fromEntries(Object.entries(snapshot.serial).map(([componentId, log]) => [componentId, markRestart(log, time)])) });
     }
     void this.launch(run, this.requestFor(document, { ...run.plan.request, analysis: run.analysis }));
+  }
+
+  /* ---------------------------------------------------------------- */
+  /* A world around the circuit                                       */
+  /* ---------------------------------------------------------------- */
+
+  /**
+   * Joins a live run with something that moves with it (the car on its track), or parts them with null. A
+   * running simulation starts again, so that both begin at the same moment.
+   */
+  setCompanion(companion: Companion | null): void {
+    if (this.companion === companion) return;
+    this.companion = companion;
+    this.reload();
+  }
+
+  private feed(run: ActiveRun, inputs: readonly LiveInput[]): void {
+    if (!run.plan || !run.handle) return;
+    for (const { componentId, parameters } of inputs) {
+      const state = liveInput(run.plan.circuit, componentId, parameters);
+      if (state && Object.keys(state).length > 0) run.handle.setComponentState(componentId, state);
+    }
   }
 
   /* ---------------------------------------------------------------- */

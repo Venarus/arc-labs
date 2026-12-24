@@ -19,6 +19,8 @@ export interface AnalysisRun {
   readonly steps: number;
   /** Bir iş birimi (bir tarama noktası / bir zaman adımı) yürütür. `done` iken çağrılmamalıdır. */
   step(): void;
+  /** Gerçek zamana yetişemeyen canlı çalıştırmada kaba, yetişince yeniden ince çözünürlük. */
+  setCoarse?(coarse: boolean): void;
 }
 
 /** Bir analizi eşzamanlı olarak sonuna kadar yürütür (testler ve betikler için). */

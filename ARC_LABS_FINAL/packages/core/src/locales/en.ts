@@ -384,6 +384,8 @@ export const en: MessageShape<Messages> = {
     layerCurrentsHint: 'Arrows moving along the wires show direction and size of the current',
     layerVoltages: 'Voltage',
     layerVoltagesHint: 'The voltage of every connection as a label',
+    layerSound: 'Sound',
+    layerSoundHint: 'Buzzers and speakers are heard from the computer',
     layerHeat: 'Heat',
     layerHeatHint: 'Parts change colour as they warm up; temperatures are estimates for air of 25 °C',
     burntMore: '(and {count} more)',

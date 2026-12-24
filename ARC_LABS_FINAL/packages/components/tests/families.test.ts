@@ -410,6 +410,21 @@ describe('veri sayfasına dayalı parçaya özgü kurallar', () => {
     }
     const sources = new Set(expansion.partData.values());
     expect([...sources].sort()).toEqual(['datasheet', 'package']);
-    expect([...expansion.partData.values()].filter((value) => value === 'datasheet')).toHaveLength(5);
+    expect([...expansion.partData.values()].filter((value) => value === 'datasheet')).toHaveLength(6);
+  });
+
+  it('TT motorun sabitleri belgedeki boşta devir, boşta akım ve durdurulmuş mil akımını geri verir', () => {
+    const binding = modelBindingOf('ntc.dmr.tt-gear-motor');
+    expect(binding.modelId).toBe('dc-motor');
+    expect(binding.note?.tr).toContain('Adafruit 3777');
+    const { resistance, torqueConstant, frictionTorque } = binding.fixed as Record<string, number>;
+    expect(6 / (resistance as number)).toBeCloseTo(1.5, 6);
+    const free = (frictionTorque as number) / (torqueConstant as number);
+    expect(free).toBeCloseTo(0.16, 3);
+    // Dişliden sonra 250 d/dk; 3 V'ta belge 120 d/dk der, doğrusal model 110'a yakın verir.
+    const rpm = (volts: number): number => ((volts - (resistance as number) * free) / (torqueConstant as number) / 48) * (60 / (2 * Math.PI));
+    expect(rpm(6)).toBeCloseTo(250, 0);
+    expect(rpm(3)).toBeGreaterThan(100);
+    expect(rpm(3)).toBeLessThan(125);
   });
 });
