@@ -119,7 +119,9 @@ test('parts of the expansion package are put on the bench; an IC turns by itself
   // An axial resistor spans four holes; the LED goes next to its second lead.
   await placeFromLibrary(page, PARTS.R1, middle(await pinPage(page, 'BB1.c16'), await pinPage(page, 'BB1.c20')));
   assert.deepEqual(await seatsOf('R1'), { p1: 'c16', p2: 'c20' });
-  await placeFromLibrary(page, PARTS.D1, middle(await pinPage(page, 'BB1.b20'), await pinPage(page, 'BB1.b21')));
+  // One row away from the resistor: right next to it the bodies would touch, and the engine moves the LED to
+  // the nearest free holes - one row down or one strip on, which are equally near.
+  await placeFromLibrary(page, PARTS.D1, middle(await pinPage(page, 'BB1.a20'), await pinPage(page, 'BB1.a21')));
   const led = await seatsOf('D1');
   assert.match(led.p1, /^[a-e]20$/, 'the cathode shares strip 20 with the resistor');
   assert.match(led.p2, /^[a-e]21$/);

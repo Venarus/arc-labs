@@ -1,9 +1,9 @@
 import { useMemo } from 'react';
 import { actions } from '../app/actions';
-import { useSession, useStore, useT } from '../app/hooks';
+import { useSession, useSimpleView, useStore, useT } from '../app/hooks';
 import { applyLayout, BUILT_IN_LAYOUTS, builtInLayout } from '../app/commands';
 import { projectController } from '../app/projectController';
-import { exchange, setWorkspace } from '../app/services';
+import { exchange, setViewMode, setWorkspace } from '../app/services';
 import { catalogStore, panelOpen, settingsStore, uiStore, WORKSPACES } from '../app/stores';
 import { BrandMark } from '../ui/icons';
 import { MenuBar, type MenuDefinition, type MenuEntry } from '../ui/Menu';
@@ -24,6 +24,7 @@ function AppMenuBar() {
   const workspace = useStore(uiStore, (state) => state.workspace);
   const gridVisible = useStore(uiStore, (state) => state.gridVisible);
   const selectionKind = useStore(uiStore, (state) => state.selection?.kind ?? null);
+  const simple = useSimpleView();
   const layouts = useStore(settingsStore, (state) => state.settings.layouts);
 
   const menus = useMemo<MenuDefinition[]>(() => {
@@ -101,6 +102,9 @@ function AppMenuBar() {
         id: 'view',
         label: t('menu.view'),
         entries: [
+          item('view-simple', t('status.viewSimpleLong'), () => setViewMode('simple'), { checked: simple }),
+          item('view-full', t('status.viewFullLong'), () => setViewMode('full'), { checked: !simple }),
+          separator,
           item('panel-left', t('menu.componentPanel'), actions.toggleLeftPanel, { shortcut: 'Ctrl+B', checked: leftOpen }),
           item('panel-right', t('menu.propertiesPanel'), actions.toggleRightPanel, { shortcut: 'Ctrl+Alt+B', checked: rightOpen }),
           item('panel-bottom', t('menu.diagnosticsPanel'), actions.toggleBottomPanel, { shortcut: 'Ctrl+J', checked: bottomOpen }),
@@ -143,7 +147,7 @@ function AppMenuBar() {
         ],
       },
     ];
-  }, [t, tx, language, hasDocument, canUndo, canRedo, undoLabel, redoLabel, recents, leftOpen, rightOpen, bottomOpen, workspace, gridVisible, selectionKind, layouts]);
+  }, [t, tx, language, hasDocument, canUndo, canRedo, undoLabel, redoLabel, recents, leftOpen, rightOpen, bottomOpen, workspace, gridVisible, selectionKind, layouts, simple]);
 
   return <MenuBar menus={menus} />;
 }

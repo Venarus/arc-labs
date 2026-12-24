@@ -16,7 +16,7 @@ import type { SimulationResult } from '@notreda/shared';
 import { createSignatureTracker } from '../../integration/simulation/signature';
 import { i18n, libraryResolver, log, registry, session } from './services';
 import { recordRun } from './simulationHistory';
-import { reportDiagnostic, simulationStore, uiStore, type SimulationStatus } from './stores';
+import { markDiagnostics, reportDiagnostic, simulationStore, uiStore, type SimulationStatus } from './stores';
 
 const MAX_RESULTS = 20;
 /** Diagnostics of one run are reported once, however often a live simulation repeats them. */
@@ -108,6 +108,7 @@ export const simulationController = {
     // started; it must never lock the simulation until the application is restarted.
     if (status === 'running' && active !== null) return;
 
+    markDiagnostics('runMark');
     const { request, unresolvedDefinitionIds } = buildSimulationRequest(document, libraryResolver);
     if (unresolvedDefinitionIds.length > 0) {
       reportDiagnostic('warning', 'simulation', i18n.t('messages.simulationUnresolved', { count: unresolvedDefinitionIds.length }), unresolvedDefinitionIds.join(', '));

@@ -1,8 +1,21 @@
 # DEVELOPMENT_CHANGELOG — Engineering development programme
 
-Development after Arc Labs 0.12.0. Increments 1 to 4 are released together as version **0.13.0** (24 December 2026).
+Development after Arc Labs 0.12.0. Increments 1 to 4 are released together as version **0.13.0**, increment 5 as **0.14.0** (24 December 2026).
 Audit and plan: [DEVELOPMENT_AUDIT.md](DEVELOPMENT_AUDIT.md).
 Component status: [inventory/INVENTORY_SUMMARY.md](inventory/INVENTORY_SUMMARY.md).
+
+## Increment 5 — a simple view of the interface (version 0.14.0, 24 December 2026)
+
+- **Setting `ui.mode`** (`simple` | `full`, default `simple`) and `ui.hints` in `packages/core/src/shared/settings.ts`. Files of earlier versions
+  start in the simple view. `useSimpleView()` (`app/hooks.ts`) and `isSimpleView()` (`app/stores.ts`) read it, `setViewMode()` changes it.
+- **Shell**: `ViewModeSwitch` and the problem indicator in the status bar, `StartGuide.tsx` (start card, next step), picture list of the most used
+  parts (`app/quickParts.ts`), properties as a floating card (`PropertiesPanel floating`), message panel only while it is open.
+- **Rules without interface code**: `app/nextStep.ts` (what a new circuit needs next), `app/placement.ts` (placing parts and starters, one undo step).
+- **Workbench**: one menu for the five instruments, analysis settings on request, no second run button, the code tab only with a board or a memory.
+- **Problems are counted for the circuit as it is**: `projectMark` / `runMark` in the diagnostics store leave out earlier projects and earlier runs.
+- Type sizes and secondary text colours in `tokens.css` are larger and lighter in both views; cards of the Screens tab keep their own height.
+- **Tests**: `tests/e2e/product/29-simple-view.test.mjs` (8), `apps/desktop/tests/unit/simple-view.test.ts` (5). The other end-to-end tests start in the
+  detailed view (`launchApp`, option `view`), so every control of it stays covered.
 
 ## Increment 4 — every part simulated, programs in the application, live screens (version 0.13.0, 24 December 2026)
 

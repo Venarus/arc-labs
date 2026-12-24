@@ -1,6 +1,6 @@
 # Arc Labs — Kullanım Kılavuzu
 
-Sürüm 0.13.0 (ön sürüm). Bu kılavuz, uygulamayı ilk kez açan birinin bir devreyi tezgâhta kurup
+Sürüm 0.14.0 (ön sürüm). Bu kılavuz, uygulamayı ilk kez açan birinin bir devreyi tezgâhta kurup
 simüle etmesini, şemasını görmesini, kartını çizmesini ve üretim dosyalarını almasını anlatır.
 Buradaki bütün ekran görüntüleri çalışan uygulamadan, otomatik uçtan uca testler sırasında
 alınmıştır.
@@ -32,11 +32,11 @@ alınmıştır.
 
 | Yol | Ne yapılır |
 | --- | --- |
-| Kurulum programı | `Arc-Labs-Setup-0.13.0-x64.exe` çalıştırılır. Kurulum kullanıcıya özeldir, yönetici hakkı istemez; Başlat menüsüne kısayol ekler ve `.arclabs` dosyalarını uygulamayla ilişkilendirir. Dosya **imzasız** olduğundan Windows SmartScreen “bilinmeyen yayıncı” uyarısı gösterebilir |
-| Taşınabilir sürüm | `Arc-Labs-0.13.0-x64-portable.zip` bir klasöre açılır, `Arc Labs.exe` çalıştırılır. Kurulum gerekmez |
+| Kurulum programı | `Arc-Labs-Setup-0.14.0-x64.exe` çalıştırılır. Kurulum kullanıcıya özeldir, yönetici hakkı istemez; Başlat menüsüne kısayol ekler ve `.arclabs` dosyalarını uygulamayla ilişkilendirir. Dosya **imzasız** olduğundan Windows SmartScreen “bilinmeyen yayıncı” uyarısı gösterebilir |
+| Taşınabilir sürüm | `Arc-Labs-0.14.0-x64-portable.zip` bir klasöre açılır, `Arc Labs.exe` çalıştırılır. Kurulum gerekmez |
 | Kaynaktan | `npm ci`, `npm run build`, `npm start` (bkz. [GELISTIRICI_KILAVUZU.md](GELISTIRICI_KILAVUZU.md)) |
 
-Gereksinim: Windows 10 ya da 11, 64 bit (0.13.0 Windows 11 üzerinde denenmiştir; 0.11.x Windows 10 22H2’de denenmişti). Node.js, Blender ya da
+Gereksinim: Windows 10 ya da 11, 64 bit (0.14.0 Windows 11 üzerinde denenmiştir; 0.11.x Windows 10 22H2’de denenmişti). Node.js, Blender ya da
 başka bir program gerekmez. Uygulama internete bağlanmaz; telemetri yoktur. Ayarlar, günlükler ve
 kurtarma kopyaları yalnızca bu bilgisayarda tutulur (konumu: Ayarlar › Gizlilik › “Uygulama verileri”).
 
@@ -123,12 +123,36 @@ tezgâhta, şemada ve kartta yaptıklarınız yapıldıkları sırayla geri alı
 
 ## 3. Arayüz
 
+### Sade ve ayrıntılı görünüm
+
+Uygulama **sade görünümle** açılır. Durum çubuğunun sağ ucundaki **Sade / Ayrıntılı** anahtarı (ya da Görünüm menüsü, Ayarlar › Görünüm)
+görünümü değiştirir; seçiminiz hatırlanır. İki görünüm aynı projeyi gösterir ve aynı işlevlere sahiptir.
+
+![Sade görünümde boş tezgâh](screenshots/urun-80-sade-bos-tezgah.png)
+
+| Sade görünümde | Nasıl kullanılır |
+| --- | --- |
+| **Başlangıç kartı** | Boş tezgâhta *Breadboard koy*, *Arduino ile başla* ya da *Hazır devre aç* |
+| **Sık kullanılanlar** | Resme tıklayıp tezgâhta yerine tıklayın ya da resmi sürükleyip bırakın. Bütün parçalar altındaki listede ve aramadadır |
+| **Çalıştır** | Sağ üstteki tek düğme. Devre çalışırken yerinde Duraklat ve Durdur vardır |
+| **Sıradaki adım** | Tezgâhın altındaki satır yeni devrede ne yapılacağını söyler; × ile kapanır, Ayarlar › Yol gösterici ipuçları ile geri açılır |
+| **Özellik kartı** | Bir parçaya ya da kabloya tıklayınca sağda açılır; numara, konum, pinler ve bağlantılar *Ayrıntılar* altındadır. Kablo aracı seçiliyken gösterilmez |
+| **Ölçü aletleri** | Simülasyon alanında tek menü: multimetre, osiloskop, fonksiyon üreteci, güç kaynağı, lojik analizör |
+| **Analiz** | Analiz türü ve ayarları bu düğmenin arkasındadır. Sade görünümde oluşturulan proje canlı çalışır |
+| **Sorun yok / uyarı / hata** | Durum çubuğundaki düğme mesajları açar ve kapatır |
+
+![Sade görünümde simülasyon](screenshots/urun-83-sade-simulasyon.png)
+
+Kılavuzun geri kalanı ayrıntılı görünümü anlatır; ekran görüntülerinin çoğu da ondandır.
+
+### Ayrıntılı görünümün bölümleri
+
 ![3D tasarım çalışma alanı](screenshots/urun-02-3d-tasarim.png)
 
 | Bölge | İşlev |
 | --- | --- |
 | Menü çubuğu | Dosya, Düzenle, Görünüm, Araçlar, Yardım |
-| Araç çubuğu | Kaydet, Geri Al, Yinele · çalışma alanı sekmeleri · Başlat / Duraklat / Durdur (simülasyon) |
+| Araç çubuğu | Kaydet, Geri Al, Yinele · çalışma alanı sekmeleri · Çalıştır / Duraklat / Durdur (simülasyon) |
 | Çalışma alanı sekmeleri | **3D Tasarım**, **Şematik**, **Simülasyon**, **PCB Tasarımı**, **3D PCB** (Ctrl+1…5). Hepsi aynı projenin görünümleridir ve tek bir elektriksel bağlantı modelini paylaşır |
 | Sol panel | **Kütüphane** (bileşenler) ve **Proje** (bileşen, ağ ve bağlantı listesi). Ctrl+B ile açılır/kapanır |
 | Sağ panel | **Özellikler**: seçili bileşenin, kablonun, ağın ya da projenin özellikleri. Ctrl+Alt+B |

@@ -74,15 +74,16 @@ describe('localization', () => {
     const i18n = createI18n();
     expect(i18n.getLanguage()).toBe('tr');
     expect(i18n.t('welcome.newProject')).toBe('Yeni Proje');
-    expect(i18n.t('toolbar.start')).toBe('Başlat');
+    expect(i18n.t('toolbar.start')).toBe('Çalıştır');
   });
 
+  // The specification says "Başlat"; since 0.14.0 the button carries the word the whole application uses for it, "Çalıştır".
   it('contains the labels required by the product specification', () => {
     const required: Record<string, string[]> = {
       welcome: ['Yeni Proje', 'Proje Aç', 'Son Projeler', 'Örnek Devreler', 'Ayarlar', 'Yardım'],
       menu: ['Dosya', 'Düzenle', 'Görünüm', 'Araçlar', 'Yardım'],
       workspaces: ['3D Tasarım', 'Şematik', 'Simülasyon', 'PCB Tasarımı', '3D PCB'],
-      toolbar: ['Kaydet', 'Geri Al', 'Yinele', 'Başlat', 'Duraklat', 'Durdur'],
+      toolbar: ['Kaydet', 'Geri Al', 'Yinele', 'Çalıştır', 'Duraklat', 'Durdur'],
       diagnostics: ['Mesajlar', 'Hatalar', 'Uyarılar', 'Simülasyon Sonuçları'],
       categories: [
         'Temel Bileşenler', 'Dirençler', 'Kondansatörler', 'Diyotlar', 'Transistörler', 'Entegre Devreler', 'Mikrodenetleyiciler',

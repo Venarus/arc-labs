@@ -1,5 +1,20 @@
 # RELEASE_NOTES — Sürüm Notları
 
+## 0.14.0 — 24 Aralık 2026
+
+Bu sürümün konusu **arayüzdür**: uygulama artık sade bir görünümle açılır. Hiçbir işlev kaldırılmadı; uzman denetimleri tek tıkla açılan
+**Ayrıntılı** görünümdedir. Ayrıntı: [DEVELOPMENT_CHANGELOG.md](DEVELOPMENT_CHANGELOG.md), “Increment 5”.
+
+- **Tek bir Çalıştır düğmesi**, sağ üstte ve vurgu renginde. Devre çalışırken yerini Duraklat ve Durdur alır.
+- **Boş tezgâhta üç başlangıç:** Breadboard koy, Arduino ile başla, Hazır devre aç.
+- **Sıradaki adım:** yeni bir devrede tezgâhın altında ne yapılacağı yazar (parça ekle, kabloyla birleştir, çalıştır); istenirse kapatılır.
+- **Sık kullanılan 12 parça** kütüphanenin başında resimleriyle durur; tıklanır ya da sürüklenir.
+- **Özellik kartı:** bir parçaya tıklayınca değerleri tezgâhın üzerinde küçük bir kartta görünür; teknik bilgiler “Ayrıntılar”dadır.
+- **Simülasyon alanında** on bir sekme yerine en çok altı: ölçü aletleri tek menüde, analiz ayarları tek düğmenin arkasındadır.
+- **Durum çubuğu** yalnızca kayıt durumunu ve sorunları söyler; sağ ucunda **Sade / Ayrıntılı** anahtarı vardır (Görünüm menüsünde ve Ayarlar’da da).
+- Yazılar büyüdü, ikincil yazıların kontrastı arttı (iki görünümde de).
+- Sade görünümde oluşturulan yeni proje canlı analizle çalışır; var olan projelerin ayarı değişmez.
+
 ## 0.13.0 — 24 Aralık 2026
 
 Bu sürümde **kütüphanedeki her parça simülasyonda çalışır** ve kartlara programı uygulamanın içinde yazarsınız. 0.12.0’dan sonra

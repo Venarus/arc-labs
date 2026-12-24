@@ -1,7 +1,7 @@
 # ACCURACY_REPORT — Sayısal Doğruluk Raporu
 
 > Bu dosya `npm run reports` komutuyla (`scripts/generate-reports.mjs`) **ölçüm ve test çıktılarından otomatik üretilir**; elle düzenlemeyin.
-> Sürüm: Arc Labs 0.13.0. Kaynak dosyalar: `tests/accuracy/results/*.json`.
+> Sürüm: Arc Labs 0.14.0. Kaynak dosyalar: `tests/accuracy/results/*.json`.
 
 ## 1. Yöntem
 
@@ -16,21 +16,21 @@
 
 | Grup | Karşılaştırma | Tolerans içinde | En büyük göreli hata | En büyük mutlak hata | Kayıt zamanı |
 | --- | ---: | ---: | ---: | ---: | --- |
-| Tezgah devreleri: ölçü aletleri, etkileşimli parçalar ve temel devreler | 34 | 34 | 0,0059 | 0,095 ° | 24.12.2026 11:11 |
-| Önceki sürümle kaydedilmiş projeler: tanımlar yenilendikten sonra devre | 1 | 1 | 6,1·10^-4 | — | 24.12.2026 11:11 |
-| Serial example programs on the emulated Arduino Uno R3 | 2 | 2 | 0 | 0 LSB | 24.12.2026 11:11 |
-| Doğrusal devreler: gerilim bölücü, seri/paralel dirençler, RC şarj | 22 | 22 | 1,6·10^-6 | 1,1·10^-18 A; 4,5·10^-11 V | 24.12.2026 11:11 |
-| Doğrusal olmayan DC devreler: diyot, LED, transistörlü anahtar | 23 | 23 | 0,0052 | 1,4·10^-6 A | 24.12.2026 11:11 |
-| Sayısal lojik ve mikrodenetleyici emülasyonu | 14 | 14 | 3,1·10^-6 | 0,32 V | 24.12.2026 11:11 |
-| Sanal ölçü aletleri: multimetre, fonksiyon üreteci, ayarlı DC kaynak | 17 | 17 | 3,8·10^-5 | 4,5·10^-15 dB; 1,8·10^-15 ° | 24.12.2026 11:11 |
-| DC taraması ve lojik analizör | 25 | 25 | 1,1·10^-16 | 1,6·10^-13 V; 0 count | 24.12.2026 11:11 |
-| Genişleme paketi – simülasyon: pasif parçaların aile devreleri (bütün parçalar) | 19 | 19 | 4,8·10^-6 | 0 V | 24.12.2026 11:11 |
-| Genişleme paketi – simülasyon: yarı iletkenlerin aile devreleri (bütün parçalar) | 36 | 36 | 0,0014 | 2,5·10^-11 A | 24.12.2026 11:11 |
-| Genişleme paketi – simülasyon: analog tümdevrelerin ve elektromekanik parçaların aile devreleri (bütün parçalar) | 76 | 76 | 0,002 | 1,0·10^-10 V; 0,095 ° | 24.12.2026 11:11 |
-| Genişleme paketi – simülasyon: lojik tümdevrelerin aile devreleri (bütün parçalar) | 79 | 79 | — | 0 çıkış | 24.12.2026 11:11 |
-| PCB üzerinde 3D modeller: model pinleri ile ayak izi pedlerinin çakışması (çekirdek kütüphane) | 67 | 67 | — | 0,29 mm; 1 count | 24.12.2026 11:11 |
-| Genişleme paketi – PCB üzerinde 3D modeller: model pinleri ile pedlerin çakışması | 2 | 2 | — | 0,27 mm; 0 count | 24.12.2026 11:11 |
-| Genişleme paketi – 3D çalışma alanı: modellerin motorun varlık denetiminden geçmesi, breadboard’a oturma | 2 | 2 | — | 0 count | 24.12.2026 11:11 |
+| Tezgah devreleri: ölçü aletleri, etkileşimli parçalar ve temel devreler | 34 | 34 | 0,0059 | 0,095 ° | 24.12.2026 13:12 |
+| Önceki sürümle kaydedilmiş projeler: tanımlar yenilendikten sonra devre | 1 | 1 | 6,1·10^-4 | — | 24.12.2026 13:12 |
+| Serial example programs on the emulated Arduino Uno R3 | 2 | 2 | 0 | 0 LSB | 24.12.2026 13:12 |
+| Doğrusal devreler: gerilim bölücü, seri/paralel dirençler, RC şarj | 22 | 22 | 1,6·10^-6 | 1,1·10^-18 A; 4,5·10^-11 V | 24.12.2026 13:12 |
+| Doğrusal olmayan DC devreler: diyot, LED, transistörlü anahtar | 23 | 23 | 0,0052 | 1,4·10^-6 A | 24.12.2026 13:12 |
+| Sayısal lojik ve mikrodenetleyici emülasyonu | 14 | 14 | 3,1·10^-6 | 0,32 V | 24.12.2026 13:12 |
+| Sanal ölçü aletleri: multimetre, fonksiyon üreteci, ayarlı DC kaynak | 17 | 17 | 3,8·10^-5 | 4,5·10^-15 dB; 1,8·10^-15 ° | 24.12.2026 13:12 |
+| DC taraması ve lojik analizör | 25 | 25 | 1,1·10^-16 | 1,6·10^-13 V; 0 count | 24.12.2026 13:12 |
+| Genişleme paketi – simülasyon: pasif parçaların aile devreleri (bütün parçalar) | 19 | 19 | 4,8·10^-6 | 0 V | 24.12.2026 13:12 |
+| Genişleme paketi – simülasyon: yarı iletkenlerin aile devreleri (bütün parçalar) | 36 | 36 | 0,0014 | 2,5·10^-11 A | 24.12.2026 13:12 |
+| Genişleme paketi – simülasyon: analog tümdevrelerin ve elektromekanik parçaların aile devreleri (bütün parçalar) | 76 | 76 | 0,002 | 1,0·10^-10 V; 0,095 ° | 24.12.2026 13:12 |
+| Genişleme paketi – simülasyon: lojik tümdevrelerin aile devreleri (bütün parçalar) | 79 | 79 | — | 0 çıkış | 24.12.2026 13:12 |
+| PCB üzerinde 3D modeller: model pinleri ile ayak izi pedlerinin çakışması (çekirdek kütüphane) | 67 | 67 | — | 0,29 mm; 1 count | 24.12.2026 13:12 |
+| Genişleme paketi – PCB üzerinde 3D modeller: model pinleri ile pedlerin çakışması | 2 | 2 | — | 0,27 mm; 0 count | 24.12.2026 13:12 |
+| Genişleme paketi – 3D çalışma alanı: modellerin motorun varlık denetiminden geçmesi, breadboard’a oturma | 2 | 2 | — | 0 count | 24.12.2026 13:12 |
 
 Toplam 419 karşılaştırmanın 419 tanesi toleransın içindedir.
 

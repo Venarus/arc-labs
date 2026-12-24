@@ -39,7 +39,7 @@ import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import type { Project } from '@notreda/shared';
 import { ATMEGA328P_FLASH_BYTES, checkBoardSketch, parseIntelHex, type SketchBoardInfo, type SketchProblem } from '@notreda/simulation';
 import { actions } from '../../../renderer/app/actions';
-import { useStore } from '../../../renderer/app/hooks';
+import { useSimpleView, useStore } from '../../../renderer/app/hooks';
 import { session } from '../../../renderer/app/services';
 import { simulationStore } from '../../../renderer/app/stores';
 import { Button, EmptyState, IconButton, Select } from '../../../renderer/ui/controls';
@@ -409,6 +409,7 @@ function BoardCode({ board, project, picker }: { board: BoardPart; project: Proj
   const settings = useSettings();
   const editor = useRef<CodeEditorHandle>(null);
   const [choosing, setChoosing] = useState(false);
+  const simple = useSimpleView();
   const [aside, setAside] = useState<AsideTab>(remembered.aside);
   const [message, setMessage] = useState<Message | null>(null);
   const [firmwareMessage, setFirmwareMessage] = useState<Message | null>(null);
@@ -542,7 +543,8 @@ function BoardCode({ board, project, picker }: { board: BoardPart; project: Proj
             {live ? s('codeUpload') : s('codeRun')}
           </Button>
         ) : null}
-        {busy && (
+        {/* The simple view stops the circuit with the one button of the toolbar. */}
+        {busy && !simple && (
           <Button icon={<Square {...ICON} />} onClick={actions.stopSimulation} data-testid="sim-code-stop">
             {s('stop')}
           </Button>

@@ -6,6 +6,7 @@ import { Dialog } from '../ui/Dialog';
 
 const TOPICS: { title: TranslationKey; text: TranslationKey }[] = [
   { title: 'help.gettingStartedTitle', text: 'help.gettingStartedText' },
+  { title: 'help.viewsTitle', text: 'help.viewsText' },
   { title: 'help.benchTitle', text: 'help.benchText' },
   { title: 'help.libraryTitle', text: 'help.libraryText' },
   { title: 'help.simulationTitle', text: 'help.simulationText' },

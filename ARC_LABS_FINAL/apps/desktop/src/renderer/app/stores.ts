@@ -58,6 +58,10 @@ export interface UiState {
    */
   editorLeftPanelOpen: boolean;
   editorRightPanelOpen: boolean;
+  /** The simple view shows the properties of the selection as a card over the bench; this is a choice for the session. */
+  inspectorOpen: boolean;
+  /** The card shows the technical details of the part below its values. */
+  inspectorDetails: boolean;
   /** The diagnostics panel is collapsed on every start. */
   bottomPanelOpen: boolean;
   leftPanelWidth: number;
@@ -91,6 +95,8 @@ export const uiStore = createStore<UiState>({
   rightPanelOpen: DEFAULT_SETTINGS.ui.rightPanelOpen,
   editorLeftPanelOpen: false,
   editorRightPanelOpen: false,
+  inspectorOpen: true,
+  inspectorDetails: false,
   bottomPanelOpen: false,
   leftPanelWidth: DEFAULT_SETTINGS.ui.leftPanelWidth,
   rightPanelWidth: DEFAULT_SETTINGS.ui.rightPanelWidth,
@@ -116,6 +122,7 @@ export const isEditorWorkspace = (workspace: WorkspaceId): boolean => workspace 
 /** Whether a side panel of the shell is open in the workspace that is shown. */
 export function panelOpen(state: UiState, side: 'left' | 'right'): boolean {
   if (isEditorWorkspace(state.workspace)) return side === 'left' ? state.editorLeftPanelOpen : state.editorRightPanelOpen;
+  if (side === 'right' && isSimpleView()) return state.inspectorOpen;
   return side === 'left' ? state.leftPanelOpen : state.rightPanelOpen;
 }
 
@@ -155,7 +162,20 @@ export interface DiagnosticEntry {
 const MAX_DIAGNOSTICS = 500;
 let nextDiagnosticId = 1;
 
-export const diagnosticsStore = createStore<{ entries: readonly DiagnosticEntry[] }>({ entries: [] });
+/**
+ * `projectMark` and `runMark` are the number of the first entry after the open project was loaded and
+ * after the last run was started: a warning of an earlier project or run is history, not a problem.
+ */
+export const diagnosticsStore = createStore<{ entries: readonly DiagnosticEntry[]; projectMark: number; runMark: number }>({ entries: [], projectMark: 0, runMark: 0 });
+
+export function markDiagnostics(mark: 'projectMark' | 'runMark'): void {
+  diagnosticsStore.setState({ [mark]: nextDiagnosticId });
+}
+
+/** How many errors and warnings concern the circuit as it is now. */
+export function currentProblems(state: { entries: readonly DiagnosticEntry[]; projectMark: number; runMark: number }, severity: 'warning' | 'error'): number {
+  return state.entries.filter((entry) => entry.severity === severity && entry.id >= (entry.source === 'simulation' ? Math.max(state.projectMark, state.runMark) : state.projectMark)).length;
+}
 
 export function reportDiagnostic(severity: DiagnosticSeverity, source: DiagnosticSource, text: string, detail?: string): void {
   const entry: DiagnosticEntry = { id: nextDiagnosticId, time: Date.now(), severity, source, text, ...(detail ? { detail } : {}) };
@@ -168,6 +188,9 @@ export function clearDiagnostics(predicate: (entry: DiagnosticEntry) => boolean 
 }
 
 export const settingsStore = createStore<{ settings: AppSettings }>({ settings: DEFAULT_SETTINGS });
+
+/** The interface shows its simple form (Settings, the status bar and the View menu change it). */
+export const isSimpleView = (): boolean => settingsStore.getState().settings.ui.mode === 'simple';
 
 export const appInfoStore = createStore<{ info: AppInfo | null }>({ info: null });
 

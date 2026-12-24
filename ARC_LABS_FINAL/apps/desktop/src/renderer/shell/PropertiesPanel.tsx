@@ -1,4 +1,4 @@
-import { ChevronRight, Trash2 } from 'lucide-react';
+import { ChevronDown, ChevronRight, Copy, RotateCw, Trash2, X } from 'lucide-react';
 import type { ReactNode } from 'react';
 import type { ProjectCommand } from '@notreda/core/src/core/project/commands';
 import { buildConnectivityIndex, describeComponentConnections, pinKey, referencedPinIds } from '@notreda/core/src/core/project/connectivity';
@@ -16,7 +16,7 @@ import {
   type Vec3,
   type Wire,
 } from '@notreda/shared';
-import { deleteSelection, dispatchSafely } from '../app/actions';
+import { actions, deleteSelection, dispatchSafely } from '../app/actions';
 import { useSession, useStore, useT, type Translation } from '../app/hooks';
 import { dispatchEdit, resolveDefinition, setSelection, togglePanel } from '../app/services';
 import { fileStore, libraryStore, uiStore } from '../app/stores';
@@ -212,7 +212,22 @@ function VectorEditor({ vector, unit, label, locale, testId, onChange }: { vecto
   );
 }
 
-function ComponentProperties({ document, component, tr }: { document: Project; component: ComponentInstance; tr: Translation }) {
+/** The part of the floating card that is folded until it is asked for; it stays as it was for the next selection. */
+function Details({ children }: { children: ReactNode }) {
+  const { t } = useT();
+  const open = useStore(uiStore, (state) => state.inspectorDetails);
+  return (
+    <div className="nl-inspector__details">
+      <button type="button" className="nl-inspector__more" aria-expanded={open} data-testid="prop-details" onClick={() => uiStore.setState({ inspectorDetails: !open })}>
+        {open ? <ChevronDown {...ICON_SMALL} /> : <ChevronRight {...ICON_SMALL} />}
+        {t('properties.details')}
+      </button>
+      {open && children}
+    </div>
+  );
+}
+
+function ComponentProperties({ document, component, tr, floating }: { document: Project; component: ComponentInstance; tr: Translation; floating: boolean }) {
   const { t, tx, language, locale } = tr;
   const definition = resolveDefinition(component.definitionId);
   const references = new Map(document.components.map((entry) => [entry.id, entry.reference]));
@@ -227,8 +242,7 @@ function ComponentProperties({ document, component, tr }: { document: Project; c
   const setTransform = (patch: Partial<ComponentInstance['transform']>): boolean =>
     apply({ type: 'component/set-transform', componentId: component.id, transform: { ...component.transform, ...patch } });
 
-  return (
-    <>
+  const general = (
       <Section title={t('properties.general')}>
         <Field label={t('properties.reference')}>
           <CommitField
@@ -259,8 +273,9 @@ function ComponentProperties({ document, component, tr }: { document: Project; c
           <Value mono>{component.definitionId}</Value>
         </Field>
       </Section>
-
-      <Section title={t('properties.parameters')}>
+  );
+  const parameters = (
+      <Section title={t(floating ? 'properties.values' : 'properties.parameters')}>
         {definition ? (
           definition.parameters.length > 0 ? (
             definition.parameters.map((parameter) => <ParameterEditor key={parameter.id} component={component} parameter={parameter} tr={tr} />)
@@ -280,7 +295,9 @@ function ComponentProperties({ document, component, tr }: { document: Project; c
           </>
         )}
       </Section>
-
+  );
+  const placementAndPins = (
+    <>
       <Section title={t('properties.position')}>
         <VectorEditor vector={component.transform.position} unit="mm" label={t('properties.position')} locale={locale} testId="prop-position" onChange={(position) => setTransform({ position })} />
       </Section>
@@ -346,7 +363,37 @@ function ComponentProperties({ document, component, tr }: { document: Project; c
           </ul>
         )}
       </Section>
+    </>
+  );
 
+  if (floating) {
+    // What is changed most comes first: the values of the part, then what can be done with it.
+    return (
+      <>
+        {parameters}
+        <div className="nl-inspector__actions">
+          <Button variant="secondary" icon={<RotateCw {...ICON_SMALL} />} onClick={actions.rotateClockwise} data-testid="prop-rotate" tip={`${t('viewport.toolRotate')} (R)`}>
+            {t('viewport.toolRotate')}
+          </Button>
+          <Button variant="secondary" icon={<Copy {...ICON_SMALL} />} onClick={actions.duplicateSelection} data-testid="prop-duplicate" tip={`${t('properties.duplicate')} (Ctrl+D)`}>
+            {t('properties.duplicate')}
+          </Button>
+          <Button variant="danger" icon={<Trash2 {...ICON_SMALL} />} onClick={deleteSelection} data-testid="prop-delete" tip={`${t('common.delete')} (Del)`}>
+            {t('common.delete')}
+          </Button>
+        </div>
+        <Details>
+          {general}
+          {placementAndPins}
+        </Details>
+      </>
+    );
+  }
+  return (
+    <>
+      {general}
+      {parameters}
+      {placementAndPins}
       <div className="nl-panel__actions">
         <Button variant="danger" icon={<Trash2 {...ICON_SMALL} />} onClick={deleteSelection} data-testid="prop-delete">
           {t('properties.deleteComponent')}
@@ -369,73 +416,114 @@ function PinLink({ document, pin }: { document: Project; pin: PinReference }) {
   );
 }
 
-function WireProperties({ document, wire, tr }: { document: Project; wire: Wire; tr: Translation }) {
+function WireProperties({ document, wire, tr, floating }: { document: Project; wire: Wire; tr: Translation; floating: boolean }) {
   const { t, tx } = tr;
   const net = document.nets.find((candidate) => candidate.id === wire.netId);
+  const palette = (
+    // The standard jumper colours and a colour of one's own; the connection itself is not changed.
+    <WireColorPalette
+      value={wire.color ?? null}
+      label={t('properties.color')}
+      testId="prop-wire-palette"
+      onChange={(color) => {
+        apply({ type: 'wire/update', wireId: wire.id, patch: { color: color.toUpperCase() } });
+        // The next wire is drawn in the colour that was chosen last, unless wires are coloured automatically.
+        if (uiStore.getState().wireColor !== AUTOMATIC_WIRE_COLOR) uiStore.setState({ wireColor: color.toLowerCase() });
+      }}
+    />
+  );
+  const colorCode = (
+    <span className="nl-colorfield">
+      <span className="nl-wireswatch nl-wireswatch--large" style={{ background: wire.color ?? 'transparent' }} />
+      <CommitField
+        mono
+        value={wire.color ?? ''}
+        placeholder="#RRGGBB"
+        ariaLabel={t('properties.color')}
+        testId="prop-wire-color"
+        onCommit={(text) => apply({ type: 'wire/update', wireId: wire.id, patch: { color: text.trim().toUpperCase() } })}
+      />
+    </span>
+  );
+  const kind = (
+    <Field label={t('properties.wireKind')}>
+      <Select
+        value={wire.kind}
+        options={WIRE_KINDS.map((entry) => ({ value: entry, label: tx(`wireKinds.${entry}`) }))}
+        ariaLabel={t('properties.wireKind')}
+        testId="prop-wire-kind"
+        onChange={(value) => void apply({ type: 'wire/update', wireId: wire.id, patch: { kind: value } })}
+      />
+    </Field>
+  );
+  const identifier = (
+    <Field label={t('properties.id')}>
+      <Value mono>{wire.id}</Value>
+    </Field>
+  );
+  const ends = (
+    <>
+      <Field label={t('properties.from')}>
+        <PinLink document={document} pin={wire.from} />
+      </Field>
+      <Field label={t('properties.to')}>
+        <PinLink document={document} pin={wire.to} />
+      </Field>
+    </>
+  );
+  const netField = (
+    <Field label={t('properties.net')}>
+      {net ? (
+        <button type="button" className="nl-inlinelink" onClick={() => setSelection({ kind: 'net', id: net.id })}>
+          {net.name}
+        </button>
+      ) : (
+        <Value>—</Value>
+      )}
+    </Field>
+  );
+  const remove = (
+    <div className="nl-panel__actions">
+      <Button variant="danger" icon={<Trash2 {...ICON_SMALL} />} onClick={deleteSelection} data-testid="prop-delete">
+        {t('properties.deleteWire')}
+      </Button>
+    </div>
+  );
+
+  if (floating) {
+    return (
+      <>
+        <Section title={t('properties.color')}>{palette}</Section>
+        <Section title={t('properties.endpoints')}>{ends}</Section>
+        {remove}
+        <Details>
+          <Section title={t('properties.general')}>
+            {kind}
+            <Field label={t('properties.color')}>{colorCode}</Field>
+            {netField}
+            {identifier}
+          </Section>
+        </Details>
+      </>
+    );
+  }
   return (
     <>
       <Section title={t('properties.general')}>
-        <Field label={t('properties.wireKind')}>
-          <Select
-            value={wire.kind}
-            options={WIRE_KINDS.map((kind) => ({ value: kind, label: tx(`wireKinds.${kind}`) }))}
-            ariaLabel={t('properties.wireKind')}
-            testId="prop-wire-kind"
-            onChange={(kind) => void apply({ type: 'wire/update', wireId: wire.id, patch: { kind } })}
-          />
-        </Field>
+        {kind}
         <Field label={t('properties.color')}>
           <span className="nl-colorfield nl-colorfield--stacked">
-            {/* The standard jumper colours and a colour of one's own; the connection itself is not changed. */}
-            <WireColorPalette
-              value={wire.color ?? null}
-              label={t('properties.color')}
-              testId="prop-wire-palette"
-              onChange={(color) => {
-                apply({ type: 'wire/update', wireId: wire.id, patch: { color: color.toUpperCase() } });
-                // The next wire is drawn in the colour that was chosen last, unless wires are coloured automatically.
-                if (uiStore.getState().wireColor !== AUTOMATIC_WIRE_COLOR) uiStore.setState({ wireColor: color.toLowerCase() });
-              }}
-            />
-            <span className="nl-colorfield">
-              <span className="nl-wireswatch nl-wireswatch--large" style={{ background: wire.color ?? 'transparent' }} />
-              <CommitField
-                mono
-                value={wire.color ?? ''}
-                placeholder="#RRGGBB"
-                ariaLabel={t('properties.color')}
-                testId="prop-wire-color"
-                onCommit={(text) => apply({ type: 'wire/update', wireId: wire.id, patch: { color: text.trim().toUpperCase() } })}
-              />
-            </span>
+            {palette}
+            {colorCode}
           </span>
         </Field>
-        <Field label={t('properties.id')}>
-          <Value mono>{wire.id}</Value>
-        </Field>
+        {identifier}
       </Section>
       <Section title={t('properties.endpoints')}>
-        <Field label={t('properties.from')}>
-          <PinLink document={document} pin={wire.from} />
-        </Field>
-        <Field label={t('properties.to')}>
-          <PinLink document={document} pin={wire.to} />
-        </Field>
-        <Field label={t('properties.net')}>
-          {net ? (
-            <button type="button" className="nl-inlinelink" onClick={() => setSelection({ kind: 'net', id: net.id })}>
-              {net.name}
-            </button>
-          ) : (
-            <Value>—</Value>
-          )}
-        </Field>
+        {ends}
+        {netField}
       </Section>
-      <div className="nl-panel__actions">
-        <Button variant="danger" icon={<Trash2 {...ICON_SMALL} />} onClick={deleteSelection} data-testid="prop-delete">
-          {t('properties.deleteWire')}
-        </Button>
-      </div>
+      {remove}
     </>
   );
 }
@@ -480,8 +568,11 @@ function NetProperties({ document, net, tr }: { document: Project; net: Net; tr:
 
 /* ------------------------------------------------------------------ */
 
-/** Context-sensitive properties: only what is relevant to the current selection is shown. */
-export function PropertiesPanel() {
+/**
+ * Context-sensitive properties: only what is relevant to the current selection is shown.
+ * `floating` is the card of the simple view: the name of the part, its values, and the rest on request.
+ */
+export function PropertiesPanel({ floating = false }: { floating?: boolean }) {
   const tr = useT();
   const { t } = tr;
   const document = useSession((state) => state.document);
@@ -489,6 +580,7 @@ export function PropertiesPanel() {
   // Definition names and pins depend on the library content.
   useStore(libraryStore, (state) => state.definitions);
 
+  let title = t('properties.title');
   let heading = t('properties.project');
   let body: ReactNode;
   if (!document) {
@@ -498,13 +590,17 @@ export function PropertiesPanel() {
     const wire = selection?.kind === 'wire' ? document.wires.find((entry) => entry.id === selection.id) : undefined;
     const net = selection?.kind === 'net' ? document.nets.find((entry) => entry.id === selection.id) : undefined;
     if (component) {
-      heading = `${t('properties.selectionComponent')} · ${component.reference}`;
-      body = <ComponentProperties key={component.id} document={document} component={component} tr={tr} />;
+      const definition = resolveDefinition(component.definitionId);
+      title = component.label || (definition ? localize(definition.name, tr.language) : component.reference);
+      heading = floating ? component.reference : `${t('properties.selectionComponent')} · ${component.reference}`;
+      body = <ComponentProperties key={component.id} document={document} component={component} tr={tr} floating={floating} />;
     } else if (wire) {
-      heading = t('properties.selectionWire');
-      body = <WireProperties key={wire.id} document={document} wire={wire} tr={tr} />;
+      title = t('properties.selectionWire');
+      heading = floating ? '' : t('properties.selectionWire');
+      body = <WireProperties key={wire.id} document={document} wire={wire} tr={tr} floating={floating} />;
     } else if (net) {
-      heading = `${t('properties.selectionNet')} · ${net.name}`;
+      title = t('properties.selectionNet');
+      heading = floating ? net.name : `${t('properties.selectionNet')} · ${net.name}`;
       body = <NetProperties key={net.id} document={document} net={net} tr={tr} />;
     } else {
       body = <ProjectProperties document={document} tr={tr} />;
@@ -514,11 +610,17 @@ export function PropertiesPanel() {
   return (
     <div className="nl-panel__content" data-testid="properties-panel" data-selection={selection?.kind ?? 'none'}>
       <header className="nl-panel__header">
-        <h2 className="nl-panel__title">{t('properties.title')}</h2>
+        <h2 className={floating ? 'nl-inspector__title' : 'nl-panel__title'} title={floating ? title : undefined}>
+          {floating ? title : t('properties.title')}
+        </h2>
         <span className="nl-panel__subtitle" data-testid="properties-heading">
           {heading}
         </span>
-        <IconButton label={t('common.collapse')} hint="Ctrl+Alt+B" icon={<ChevronRight {...ICON} />} data-testid="right-collapse" onClick={() => togglePanel('right')} />
+        {floating ? (
+          <IconButton label={t('common.close')} hint="Esc" icon={<X {...ICON} />} data-testid="right-collapse" onClick={() => setSelection(null)} />
+        ) : (
+          <IconButton label={t('common.collapse')} hint="Ctrl+Alt+B" icon={<ChevronRight {...ICON} />} data-testid="right-collapse" onClick={() => togglePanel('right')} />
+        )}
       </header>
       <div className="nl-panel__scroll">{body}</div>
     </div>

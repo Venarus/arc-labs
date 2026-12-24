@@ -1,18 +1,18 @@
 import { ChevronDown, ChevronRight, Plus, Search, Star, X } from 'lucide-react';
 import { lazy, memo, Suspense, useCallback, useMemo, useRef, useState, type KeyboardEvent, type ReactNode } from 'react';
 import { readLibraryExtension, readPcbSchematicExtension, type PartValue } from '@notreda/components';
-import { createComponentInstance } from '@notreda/core/src/core/project/factory';
 import { localize } from '@notreda/core/src/core/project/definitions';
 import { formatSI } from '@notreda/core/src/core/units/si';
 import { COMPONENT_CATEGORY_IDS, type ComponentCategoryId, type ComponentDefinition, type ParameterDefinition, type Project } from '@notreda/shared';
 import { CAPABILITY_IDS, describeCapabilities, type CapabilityId, type CapabilityInfo } from '../../integration/components/capabilities';
 import { libraryCatalogStore } from '../../integration/components/libraryCatalog';
 import { buildSearchEntry, scoreEntry, searchTerms } from '../../integration/components/librarySearch';
-import { dispatchSafely } from '../app/actions';
 import { normalizeForSearch } from '../app/commandCatalogue';
 import { contextMenuEntries, libraryContextMenuEntries } from '../app/commands';
-import { useSession, useStore, useT, type Translation } from '../app/hooks';
-import { beginLibraryDrag, endLibraryDrag, registry, requestPlacement, resolveDefinition, session, setSelection, toggleFavorite, togglePanel } from '../app/services';
+import { useSession, useSimpleView, useStore, useT, type Translation } from '../app/hooks';
+import { addToProject } from '../app/placement';
+import { QUICK_PARTS } from '../app/quickParts';
+import { beginLibraryDrag, endLibraryDrag, registry, resolveDefinition, setSelection, toggleFavorite, togglePanel } from '../app/services';
 import { libraryStore, settingsStore, uiStore } from '../app/stores';
 import { isContextMenuKey, openContextMenu } from '../ui/ContextMenu';
 import { EmptyState, IconButton } from '../ui/controls';
@@ -59,25 +59,6 @@ function splitGroups(items: readonly ComponentDefinition[], language: string): {
 }
 
 const NO_CAPABILITIES: readonly CapabilityInfo[] = [];
-
-/**
- * Adds a library component to the project. When the 3D engine offers
- * interactive placement it takes over; otherwise the component is put on the
- * next free position of a coarse grid so it can be edited through its properties.
- */
-function addToProject(definition: ComponentDefinition): void {
-  const document = session.getDocument();
-  if (!document) return;
-  if (requestPlacement(definition.id)) return;
-  const pitch = document.settings.grid.size * 10;
-  const component = createComponentInstance(document, definition, {
-    position: { x: (document.components.length % 8) * pitch, y: 0, z: Math.floor(document.components.length / 8) * pitch },
-    rotation: { x: 0, y: 0, z: 0 },
-  });
-  if (dispatchSafely(() => session.dispatch({ type: 'component/add', component, definition }))) {
-    setSelection({ kind: 'component', id: component.id });
-  }
-}
 
 /**
  * Colour of the jumper wires, at the head of the "Kablolar" category: the wires drawn with the
@@ -290,6 +271,7 @@ const LibraryItem = memo(function LibraryItem({
 }) {
   const { t, tx, language } = useT();
   const [thumbnailFailed, setThumbnailFailed] = useState(false);
+  const simple = useSimpleView();
   const usableThumbnail = thumbnailUrl && !thumbnailFailed ? thumbnailUrl : null;
   const name = localize(definition.name, language);
   // The same part in two packages has the same name: the package tells the rows apart. A name
@@ -336,7 +318,7 @@ const LibraryItem = memo(function LibraryItem({
         >
           <strong>{name}</strong>
           <small>
-            {capabilities.length > 0 && (
+            {!simple && capabilities.length > 0 && (
               <span className="nl-caps" data-testid={`library-caps-${definition.id}`}>
                 {capabilities.map((capability) => (
                   <span
@@ -380,16 +362,53 @@ const LibraryItem = memo(function LibraryItem({
   );
 });
 
+/** Picture of a part of the quick list; the icon of its category where there is none. */
+function QuickPart({ definition, name, thumbnailUrl, canAdd }: { definition: ComponentDefinition; name: string; thumbnailUrl: string | null; canAdd: boolean }) {
+  const [failed, setFailed] = useState(false);
+  const { t, language } = useT();
+  return (
+    <button
+      type="button"
+      className="nl-quickpart"
+      draggable={canAdd}
+      disabled={!canAdd}
+      data-tip={t('library.quickTip', { name: localize(definition.name, language) })}
+      data-testid={`library-quick-${definition.id}`}
+      onClick={() => addToProject(definition)}
+      onDragStart={(event) => {
+        if (!canAdd || !beginLibraryDrag(definition.id)) {
+          event.preventDefault();
+          return;
+        }
+        event.dataTransfer.effectAllowed = 'copy';
+        event.dataTransfer.setData('text/plain', name);
+        const picture = event.currentTarget.querySelector('img');
+        if (picture) event.dataTransfer.setDragImage(picture, picture.clientWidth / 2, picture.clientHeight / 2);
+      }}
+      onDragEnd={endLibraryDrag}
+    >
+      <span className="nl-quickpart__picture">
+        {thumbnailUrl && !failed ? <img src={thumbnailUrl} alt="" decoding="async" draggable={false} onError={() => setFailed(true)} /> : <CategoryIcon category={definition.category} size={24} />}
+      </span>
+      <span className="nl-quickpart__name">{name}</span>
+    </button>
+  );
+}
+
 function LibraryTab() {
   const { t, tx, language } = useT();
   const available = useStore(libraryStore, (state) => state.available);
   const definitions = useStore(libraryStore, (state) => state.definitions);
+  const libraryById = useStore(libraryStore, (state) => state.byId);
   const favorites = useStore(settingsStore, (state) => state.settings.favorites);
   const hasDocument = useSession((state) => state.document !== null);
   const support = useStore(libraryCatalogStore, (state) => state.current?.support ?? null);
   const [query, setQuery] = useState('');
   const [favoritesOnly, setFavoritesOnly] = useState(false);
-  const [capabilityFilter, setCapabilityFilter] = useState<CapabilityId | 'all'>('all');
+  const simple = useSimpleView();
+  const [chosenCapability, setCapabilityFilter] = useState<CapabilityId | 'all'>('all');
+  // The simple view has no such filter: one that was set in the detailed view does not hide parts there.
+  const capabilityFilter = simple ? 'all' : chosenCapability;
   const [detailId, setDetailId] = useState<string | null>(null);
   const toggleDetail = useCallback((definitionId: string) => setDetailId((current) => (current === definitionId ? null : definitionId)), []);
   const expandedList = useStore(uiStore, (state) => state.libraryExpanded);
@@ -514,7 +533,7 @@ function LibraryTab() {
         />
       </div>
 
-      {available && support && (
+      {available && support && !simple && (
         <div className="nl-library__filter" role="group" aria-label={t('library.filter')}>
           {(['all', ...CAPABILITY_IDS] as const).map((entry) => (
             <button
@@ -546,6 +565,19 @@ function LibraryTab() {
               : t('library.noSearchResults')
             : t('library.resultCount', { count: resultCount })}
         </p>
+      )}
+
+      {simple && available && !filtering && (
+        <section className="nl-quickparts" data-testid="library-quick" aria-label={t('library.quickTitle')}>
+          <h3 className="nl-library__heading">{t('library.quickTitle')}</h3>
+          <div className="nl-quickparts__grid">
+            {QUICK_PARTS.flatMap((id) => {
+              const definition = libraryById.get(id);
+              return definition ? [<QuickPart key={id} definition={definition} name={t(`library.quickName.${id}`)} thumbnailUrl={assetUrl(definition.assets.thumbnail)} canAdd={hasDocument} />] : [];
+            })}
+          </div>
+          <h3 className="nl-library__heading">{t('library.allParts')}</h3>
+        </section>
       )}
 
       <ul className="nl-categories" data-testid="library-categories">

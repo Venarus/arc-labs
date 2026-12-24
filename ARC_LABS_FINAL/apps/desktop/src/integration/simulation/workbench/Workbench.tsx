@@ -4,11 +4,13 @@ import {
   BatteryCharging,
   Binary,
   ChartSpline,
+  ChevronDown,
   ChevronLeft,
   ChevronRight,
   CircleAlert,
   CodeXml,
   Gauge,
+  Settings2,
   Info,
   MonitorSmartphone,
   PanelBottom,
@@ -27,9 +29,10 @@ import { readSimulationExtension } from '@notreda/components';
 import type { MountedView } from '@notreda/core/src/integration/moduleApis';
 import type { Project, SimulationAnalysisType } from '@notreda/shared';
 import { actions } from '../../../renderer/app/actions';
-import { useStore } from '../../../renderer/app/hooks';
+import { useSimpleView, useStore } from '../../../renderer/app/hooks';
 import { session } from '../../../renderer/app/services';
 import { simulationStore, uiStore, type SimulationPanel } from '../../../renderer/app/stores';
+import { openContextMenu } from '../../../renderer/ui/ContextMenu';
 import { Button, EmptyState, IconButton, Select, Switch } from '../../../renderer/ui/controls';
 import { ErrorBoundary } from '../../../renderer/ui/ErrorBoundary';
 import { ICON } from '../../../renderer/ui/icons';
@@ -37,7 +40,7 @@ import { AC_INPUT_MODELS, DC_SWEEP_MODELS } from '../circuitTranslator';
 import { FUNCTION_GENERATOR_ID, POWER_SUPPLY_ID } from '../runPlan';
 import type { SimulationService } from '../service';
 import type { AnalysisSettings, SimulationSettings } from '../settings';
-import { boardsOf } from './boards';
+import { boardsOf, memoriesOf } from './boards';
 import { CodePanel } from './code';
 import { ControlsPanel } from './controls';
 import { definitionOf, ServiceContext, updateSettings, useProject, useRun, useSettings, useTexts } from './environment';
@@ -76,6 +79,8 @@ const TAB_GROUPS: readonly (readonly { id: SimulationPanel; icon: ReactNode; pan
   ],
 ];
 const TABS = TAB_GROUPS.flat();
+/** The instruments: tabs of their own in the detailed view, one menu in the simple view. */
+const INSTRUMENTS = TAB_GROUPS[2] ?? [];
 
 function updateAnalysis<Key extends keyof AnalysisSettings>(key: Key, patch: Partial<AnalysisSettings[Key]>): void {
   updateSettings((settings) => ({ ...settings, analysis: { ...settings.analysis, [key]: { ...settings.analysis[key], ...patch } } }), `analysis:${key}:${Object.keys(patch).join(',')}`);
@@ -188,9 +193,14 @@ function RunBar({ project }: { project: Project }) {
   const running = hostStatus === 'running';
   const paused = hostStatus === 'paused';
   const sweepIncomplete = type === 'dc-sweep' && settings.analysis.dcSweep.sourceComponentId === null;
+  // The simple view starts a circuit with the one button of the toolbar; how it is computed is asked only on request.
+  const simple = useSimpleView();
+  const [settingsOpen, setSettingsOpen] = useState(false);
+  const showsAnalysis = !simple || settingsOpen || sweepIncomplete;
 
   return (
-    <aside className="nl-sim-sidebar" data-testid="sim-sidebar" data-status={status} data-analysis={type}>
+    <aside className="nl-sim-sidebar" data-testid="sim-sidebar" data-status={status} data-analysis={type} data-view={simple ? 'simple' : 'full'}>
+      {!simple && (
       <div className="nl-sim-run" role="group" aria-label={s('playGroup')}>
         <Button variant="primary" icon={<Play {...ICON} />} onClick={actions.startSimulation} disabled={running || sweepIncomplete || hostStatus === 'unavailable'} data-testid="sim-run">
           {paused ? s('resume') : s('run')}
@@ -198,6 +208,8 @@ function RunBar({ project }: { project: Project }) {
         <Button variant="secondary" icon={<Pause {...ICON} />} onClick={actions.pauseSimulation} disabled={!running} data-testid="sim-pause" tip={s('pause')} />
         <Button variant="secondary" icon={<Square {...ICON} />} onClick={actions.stopSimulation} disabled={!running && !paused} data-testid="sim-stop" tip={s('stop')} />
       </div>
+      )}
+      {showsAnalysis && (
       <div className="nl-sim-analysis">
         <Field label={s('analysisType')}>
           <span className="nl-sim-analysis__type">
@@ -216,6 +228,7 @@ function RunBar({ project }: { project: Project }) {
         </Field>
         <AnalysisParameters type={type} settings={settings} project={project} />
       </div>
+      )}
       <div className="nl-sim-status" data-testid="sim-status" data-status={status}>
         <span className="nl-badge" data-status={status === 'completed' ? 'completed' : status === 'failed' ? 'failed' : status === 'stopped' ? 'cancelled' : undefined}>
           {s(`status.${status}` as StringKey)}
@@ -249,6 +262,13 @@ function RunBar({ project }: { project: Project }) {
             onChange={(pinCurrents) => updateSettings((current) => ({ ...current, display: { ...current.display, pinCurrents } }))}
           />
         </span>
+        {simple && (
+          <button type="button" className="nl-sim-more" aria-expanded={showsAnalysis} data-tip={s(`hint.${type}`)} data-testid="sim-analysis-toggle" onClick={() => setSettingsOpen(!settingsOpen)}>
+            <Settings2 {...ICON} />
+            {s('analysis')}: {s(`analysis.${type}`)}
+            <ChevronDown {...ICON} />
+          </button>
+        )}
         <IconButton
           label={s(layout === 'side' ? 'layoutBottom' : 'layoutSide')}
           icon={layout === 'side' ? <PanelBottom {...ICON} /> : <PanelRight {...ICON} />}
@@ -265,8 +285,15 @@ function RunBar({ project }: { project: Project }) {
  * The tabs of the workbench, in groups. With both side panels of the application open they do not all fit
  * on an ordinary screen: the strip scrolls, and while tabs are hidden on a side an arrow says so and brings them in.
  */
-function TabStrip({ tab, onSelect }: { tab: SimulationPanel; onSelect(id: SimulationPanel): void }) {
+function TabStrip({ tab, programmable, onSelect }: { tab: SimulationPanel; programmable: boolean; onSelect(id: SimulationPanel): void }) {
   const { s } = useTexts();
+  const simple = useSimpleView();
+  // The simple view: no code without a board, the serial port stays inside the code panel, and the
+  // instruments share one menu. A panel that is shown always has its tab.
+  const groups = simple
+    ? TAB_GROUPS.slice(0, 2).map((group) => group.filter(({ id }) => id === tab || (id !== 'serial' && (id !== 'mcu' || programmable))))
+    : TAB_GROUPS;
+  const instrument = INSTRUMENTS.find(({ id }) => id === tab);
   const strip = useRef<HTMLDivElement | null>(null);
   const [hidden, setHidden] = useState({ overflowing: false, before: false, after: false });
   const measure = useCallback(() => {
@@ -324,7 +351,7 @@ function TabStrip({ tab, onSelect }: { tab: SimulationPanel; onSelect(id: Simula
           if (strip.current && event.deltaY !== 0 && event.deltaX === 0) strip.current.scrollLeft += event.deltaY;
         }}
       >
-        {TAB_GROUPS.map((group, index) => (
+        {groups.map((group, index) => (
           <div key={index} className="nl-sim-tabs__group" role="presentation">
             {group.map(({ id, icon }) => (
               <button key={id} type="button" role="tab" aria-selected={tab === id} className={tab === id ? 'is-active' : ''} data-testid={`sim-tab-${id}`} onClick={() => onSelect(id)}>
@@ -334,6 +361,31 @@ function TabStrip({ tab, onSelect }: { tab: SimulationPanel; onSelect(id: Simula
             ))}
           </div>
         ))}
+        {simple && (
+          <div className="nl-sim-tabs__group" role="presentation">
+            <button
+              type="button"
+              role="tab"
+              aria-selected={instrument !== undefined}
+              aria-haspopup="menu"
+              className={instrument ? 'is-active' : ''}
+              data-testid="sim-tab-instruments"
+              onClick={(event) => {
+                const box = event.currentTarget.getBoundingClientRect();
+                openContextMenu(
+                  box.left,
+                  box.bottom + 2,
+                  s('instruments'),
+                  INSTRUMENTS.map(({ id }) => ({ id: `instrument-${id}`, label: s(`tab.${id}`), run: () => onSelect(id) })),
+                );
+              }}
+            >
+              {instrument?.icon ?? <Gauge {...ICON} />}
+              {instrument ? s(`tab.${instrument.id}`) : s('instruments')}
+              <ChevronDown {...ICON} />
+            </button>
+          </div>
+        )}
       </div>
       {hidden.overflowing && (
         <button type="button" className="nl-sim-tabstrip__more" aria-label={s('tabsNext')} title={s('tabsNext')} disabled={!hidden.after} data-testid="sim-tabs-next" onClick={() => scroll(1)}>
@@ -383,7 +435,7 @@ export function Workbench() {
     <div className="nl-sim-workbench" data-testid="sim-workbench" data-tab={tab}>
       <RunBar project={project} />
       <div className="nl-sim-main">
-        <TabStrip tab={tab} onSelect={(simulationPanel) => uiStore.setState({ simulationPanel })} />
+        <TabStrip tab={tab} programmable={boardsOf(project).length + memoriesOf(project).length > 0} onSelect={(simulationPanel) => uiStore.setState({ simulationPanel })} />
         <FailureBanner />
         {outdated && (
           <div className="nl-sim-banner" role="status" data-testid="sim-outdated">

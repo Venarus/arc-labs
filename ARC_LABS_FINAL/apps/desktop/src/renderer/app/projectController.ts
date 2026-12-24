@@ -19,7 +19,9 @@ import {
   clearDiagnostics,
   EMPTY_FILE_STATE,
   fileStore,
+  isSimpleView,
   libraryStore,
+  markDiagnostics,
   reportDiagnostic,
   settingsStore,
   uiStore,
@@ -119,6 +121,7 @@ function adopt(opened: OpenedProject, options: { dirty?: boolean; message: strin
   fileStore.setState({ ...EMPTY_FILE_STATE, handle: opened.handle, filePath: opened.filePath, fileName: opened.fileName });
   setSelection(null);
   uiStore.setState({ screen: 'workspace', leftTab: opened.document.components.length > 0 && !libraryStore.getState().available ? 'project' : 'library' });
+  markDiagnostics('projectMark');
   reportIssues(opened.issues);
   reportDiagnostic('info', 'project', options.message);
   if (opened.migratedFrom) reportDiagnostic('warning', 'project', i18n.t('messages.projectMigrated', { from: opened.migratedFrom }));
@@ -173,7 +176,9 @@ export const projectController = {
   },
 
   createProject(name: string, description: string): void {
-    const document = createEmptyProject({ name, description, appVersion: appVersion() });
+    const empty = createEmptyProject({ name, description, appVersion: appVersion() });
+    // In the simple view a new circuit runs live, as on a real bench: buttons and knobs answer while it runs.
+    const document: Project = isSimpleView() ? { ...empty, settings: { ...empty.settings, simulation: { ...empty.settings.simulation, analysis: 'interactive' } } } : empty;
     adopt({ handle: null, document, filePath: null, fileName: null, issues: [] }, { message: i18n.t('messages.projectCreated', { name: document.name }) });
   },
 

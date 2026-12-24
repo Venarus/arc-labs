@@ -1,12 +1,13 @@
 import { Activity, Box, CircuitBoard, Layers, Pause, Play, Redo2, Save, Square, Undo2, Workflow } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { actions } from '../app/actions';
-import { useModules, useSession, useStore, useT } from '../app/hooks';
+import { useModules, useSession, useSimpleView, useStore, useT } from '../app/hooks';
 import { setWorkspace } from '../app/services';
 import { simulationStore, uiStore, WORKSPACES, type WorkspaceId } from '../app/stores';
 import { CAPABILITIES } from '@notreda/core/src/integration/capabilities';
 import type { ModuleRecord } from '@notreda/core/src/integration/moduleTypes';
 import { ICON } from '../ui/icons';
+import { useNextStep } from './StartGuide';
 
 const WORKSPACE_ICONS: Record<WorkspaceId, ReactNode> = {
   design3d: <Box {...ICON} />,
@@ -36,17 +37,18 @@ interface ToolButtonProps {
   /** Tooltip; for disabled controls it explains why. */
   tip: string;
   testId: string;
+  className?: string;
 }
 
 /**
  * Toolbar button that stays hoverable while disabled (`aria-disabled`), so
  * its tooltip can explain why the command is unavailable.
  */
-function ToolButton({ label, icon, onClick, disabled = false, tip, testId }: ToolButtonProps) {
+function ToolButton({ label, icon, onClick, disabled = false, tip, testId, className }: ToolButtonProps) {
   return (
     <button
       type="button"
-      className="nl-button nl-button--ghost nl-toolbutton"
+      className={`nl-button nl-button--ghost nl-toolbutton${className ? ` ${className}` : ''}`}
       aria-disabled={disabled}
       data-tip={tip}
       data-testid={testId}
@@ -67,6 +69,9 @@ export function Toolbar() {
   const workspace = useStore(uiStore, (state) => state.workspace);
   const simulation = useStore(simulationStore, (state) => state.status);
   const modules = useModules();
+  const simple = useSimpleView();
+  // The run button draws the eye once a new circuit is ready to be tried.
+  const runIsNext = useNextStep() === 'run';
 
   const simulationAvailable = simulation !== 'unavailable';
   const running = simulation === 'running';
@@ -120,30 +125,39 @@ export function Toolbar() {
       </div>
 
       <div className="nl-toolbar__group nl-toolbar__group--end" role="group" aria-label={t('toolbar.simulationControls')} data-testid="simulation-controls">
-        <ToolButton
-          label={paused ? t('toolbar.resume') : t('toolbar.start')}
-          icon={<Play {...ICON} />}
-          onClick={actions.startSimulation}
-          disabled={!simulationAvailable || running}
-          tip={simulationAvailable ? (paused ? t('toolbar.resume') : t('toolbar.start')) : unavailableTip}
-          testId="toolbar-sim-start"
-        />
-        <ToolButton
-          label={t('toolbar.pause')}
-          icon={<Pause {...ICON} />}
-          onClick={actions.pauseSimulation}
-          disabled={!running}
-          tip={simulationAvailable ? t('toolbar.pause') : unavailableTip}
-          testId="toolbar-sim-pause"
-        />
-        <ToolButton
-          label={t('toolbar.stop')}
-          icon={<Square {...ICON} />}
-          onClick={actions.stopSimulation}
-          disabled={!running && !paused}
-          tip={simulationAvailable ? t('toolbar.stop') : unavailableTip}
-          testId="toolbar-sim-stop"
-        />
+        {/* The simple view shows only the commands that can be given now; the detailed view keeps all three in place. */}
+        {(!simple || !running) && (
+          <ToolButton
+            label={paused ? t('toolbar.resume') : t('toolbar.start')}
+            icon={<Play {...ICON} fill="currentColor" />}
+            onClick={actions.startSimulation}
+            disabled={!simulationAvailable || running}
+            tip={simulationAvailable ? (paused ? t('toolbar.resume') : t('toolbar.runTip')) : unavailableTip}
+            testId="toolbar-sim-start"
+            className={`nl-toolbutton--run${runIsNext ? ' is-next' : ''}`}
+          />
+        )}
+        {(!simple || running) && (
+          <ToolButton
+            label={t('toolbar.pause')}
+            icon={<Pause {...ICON} />}
+            onClick={actions.pauseSimulation}
+            disabled={!running}
+            tip={simulationAvailable ? t('toolbar.pause') : unavailableTip}
+            testId="toolbar-sim-pause"
+          />
+        )}
+        {(!simple || running || paused) && (
+          <ToolButton
+            label={t('toolbar.stop')}
+            icon={<Square {...ICON} fill="currentColor" />}
+            onClick={actions.stopSimulation}
+            disabled={!running && !paused}
+            tip={simulationAvailable ? t('toolbar.stop') : unavailableTip}
+            testId="toolbar-sim-stop"
+            className="nl-toolbutton--stop"
+          />
+        )}
       </div>
     </div>
   );

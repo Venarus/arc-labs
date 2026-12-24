@@ -6,17 +6,19 @@ sanal ölçü aletleri, **PCB tasarımı**, **3D PCB** görünümü ve **üretim
 tek uygulamada.
 
 Bu klasör, beş bağımsız modülün (`ARC_LABS_PC01` … `PC05`) birleştirildiği bütünleşik
-üründür. Sürüm **0.13.0** (ön sürüm; bkz. [KNOWN_LIMITATIONS.md](KNOWN_LIMITATIONS.md)). Bu sürümde kütüphanedeki
+üründür. Sürüm **0.14.0** (ön sürüm; bkz. [KNOWN_LIMITATIONS.md](KNOWN_LIMITATIONS.md)). Bu sürümde kütüphanedeki
 **1.793 bileşenin hepsi simülasyonda çalışır**, kartlara **Arduino C++ programı uygulamanın içinde yazılır** ve ekranlar,
-göstergeler, LED’ler çalışan devrede yanar ([RELEASE_NOTES.md](RELEASE_NOTES.md)).
+göstergeler, LED’ler çalışan devrede yanar. Uygulama **sade bir görünümle** açılır; bütün uzman araçları tek tıkla açılan ayrıntılı
+görünümdedir ([RELEASE_NOTES.md](RELEASE_NOTES.md)).
 
 Geliştirmeyi devralıyorsanız: **[docs/DEVIR_NOTLARI.md](docs/DEVIR_NOTLARI.md)**.
 
-![Akıllı istasyon örneği: kod, seri port ve canlı ekranlar](docs/screenshots/urun-72-kod-sekmesi.png)
+![Sade görünüm: boş tezgâhta üç başlangıç ve sık kullanılan parçalar](docs/screenshots/urun-80-sade-bos-tezgah.png)
 
 | | |
 | --- | --- |
 | ![Karşılama ekranı](docs/screenshots/urun-20-karsilama-ornekler.png) | ![Ekranlar sekmesi](docs/screenshots/urun-71-akilli-istasyon.png) |
+| ![Akıllı istasyon örneği: kod, seri port ve canlı ekranlar](docs/screenshots/urun-72-kod-sekmesi.png) | ![Sade görünümde simülasyon](docs/screenshots/urun-83-sade-simulasyon.png) |
 | ![Şematik](docs/screenshots/urun-05-sematik.png) | ![3D PCB](docs/screenshots/urun-09-pcb-3d.png) |
 
 Bütün görüntüler çalışan uygulamadan, uçtan uca testler sırasında alınmıştır (`docs/screenshots`).
@@ -57,8 +59,8 @@ Hazır dosyalar GitHub’daki [Releases](https://github.com/Venarus/arc-labs/rel
 
 | Dosya | İçerik |
 | --- | --- |
-| `Arc-Labs-Setup-0.13.0-x64.exe` | Windows kurulum programı (kullanıcıya özel kurulum, yönetici hakkı gerektirmez; **imzasız**) |
-| `Arc-Labs-0.13.0-x64-portable.zip` | Taşınabilir sürüm: bir klasöre açıp `Arc Labs.exe` çalıştırılır |
+| `Arc-Labs-Setup-0.14.0-x64.exe` | Windows kurulum programı (kullanıcıya özel kurulum, yönetici hakkı gerektirmez; **imzasız**) |
+| `Arc-Labs-0.14.0-x64-portable.zip` | Taşınabilir sürüm: bir klasöre açıp `Arc Labs.exe` çalıştırılır |
 | `SHA256SUMS.txt` | Dağıtılan iki dosyanın özetleri |
 
 Kurulu uygulama Node.js, Blender ya da başka bir geliştirme aracı gerektirmez ve internete bağlanmaz.

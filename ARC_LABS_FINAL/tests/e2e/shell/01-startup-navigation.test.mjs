@@ -76,7 +76,7 @@ test('provides labelled toolbar controls and keeps simulation controls disabled'
     'toolbar-save': 'Kaydet',
     'toolbar-undo': 'Geri Al',
     'toolbar-redo': 'Yinele',
-    'toolbar-sim-start': 'Başlat',
+    'toolbar-sim-start': 'Çalıştır',
     'toolbar-sim-pause': 'Duraklat',
     'toolbar-sim-stop': 'Durdur',
   };
@@ -252,7 +252,7 @@ test('opens settings, switches the interface language and persists the choice', 
   await page.selectOption(byId('settings-language'), 'en');
   await page.waitForFunction(() => document.documentElement.lang === 'en');
   assert.deepEqual(await page.locator('.nl-menubar__button').allInnerTexts(), ['File', 'Edit', 'View', 'Tools', 'Help']);
-  assert.equal(await text(page, 'toolbar-sim-start'), 'Start');
+  assert.equal(await text(page, 'toolbar-sim-start'), 'Run');
   const stored = await page.evaluate(() => window.notreda.settings.get());
   assert.equal(stored.value.language, 'en');
   await page.selectOption(byId('settings-language'), 'tr');

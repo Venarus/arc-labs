@@ -1,7 +1,7 @@
 import { PanelLeft, PanelRight } from 'lucide-react';
 import { useEffect, useRef, type CSSProperties, type PointerEvent as ReactPointerEvent } from 'react';
 import { SETTINGS_LIMITS } from '@notreda/core/src/shared/settings';
-import { useStore, useT } from '../app/hooks';
+import { useSession, useSimpleView, useStore, useT } from '../app/hooks';
 import { log, registry, togglePanel, updateSettings } from '../app/services';
 import { panelOpen, reportDiagnostic, uiStore } from '../app/stores';
 import { EmptyState, IconButton } from '../ui/controls';
@@ -148,7 +148,10 @@ const reportRegionError = (region: string) => (error: Error) => {
 
 export function Workspace() {
   const { t } = useT();
+  const simple = useSimpleView();
   const workspace = useStore(uiStore, (state) => state.workspace);
+  const selection = useStore(uiStore, (state) => state.selection);
+  const selected = useSession((state) => selection !== null && state.document !== null && (selection.kind === 'component' ? state.document.components : selection.kind === 'wire' ? state.document.wires : state.document.nets).some((entry) => entry.id === selection.id));
   const leftOpen = useStore(uiStore, (state) => panelOpen(state, 'left'));
   const rightOpen = useStore(uiStore, (state) => panelOpen(state, 'right'));
   const leftWidth = useStore(uiStore, (state) => state.leftPanelWidth);
@@ -162,6 +165,12 @@ export function Workspace() {
   // The 3D laboratory stays mounted between "3D Tasarım" and "Simülasyon": the simulation
   // workspace shows the same scene above (or left of) the analysis and instrument panels.
   const showsLaboratory = workspace === 'design3d' || workspace === 'simulation';
+  // In the simple view the bench takes the whole width. The properties of what is selected float over it
+  // and go with the selection; the editors of the schematic and the board keep their panels.
+  const floatingProperties = simple && showsLaboratory;
+  // Every wire is selected once it is drawn: with the wire tool in hand the card would only be in the way.
+  const drawing = useStore(uiStore, (state) => state.tool === 'wire');
+  const inspecting = floatingProperties && rightOpen && selected && !drawing && !fullscreen;
   const center = (
     <div
       className={`nl-center${workspace === 'simulation' ? ` nl-center--split nl-center--${simulationLayout}` : ''}`}
@@ -179,6 +188,13 @@ export function Workspace() {
           >
             <Viewport3D />
           </ErrorBoundary>
+          {inspecting && (
+            <aside className="nl-inspector" data-testid="right-panel">
+              <ErrorBoundary onError={reportRegionError('properties')} fallback={(error) => <RegionFallback message={error.message} />}>
+                <PropertiesPanel floating />
+              </ErrorBoundary>
+            </aside>
+          )}
         </div>
       )}
       {workspace !== 'design3d' && (
@@ -222,12 +238,15 @@ export function Workspace() {
           <main className="nl-workspace__center" data-testid="workspace-center" data-workspace={workspace}>
             {center}
           </main>
-          <div className="nl-workspace__bottom">
-            {bottomOpen && <ResizeHandle target="bottom" />}
-            <BottomPanel />
-          </div>
+          {/* The simple view opens this panel from the status bar and shows nothing of it before. */}
+          {(!simple || bottomOpen) && (
+            <div className="nl-workspace__bottom">
+              {bottomOpen && <ResizeHandle target="bottom" />}
+              <BottomPanel />
+            </div>
+          )}
         </div>
-        {rightOpen ? (
+        {floatingProperties ? null : rightOpen ? (
           <aside className="nl-panel nl-panel--right" style={{ width: rightWidth }} data-testid="right-panel">
             <ResizeHandle target="right" />
             <ErrorBoundary onError={reportRegionError('properties')} fallback={(error) => <RegionFallback message={error.message} />}>

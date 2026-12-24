@@ -3,7 +3,9 @@
 Çevrimdışı çalışan, Türkçe arayüzlü elektronik laboratuvarı (Windows): 3D breadboard’da devre kurma, gerçek devre simülasyonu,
 Arduino programı yazma, şematik, PCB ve üretim dosyaları.
 
-![Akıllı istasyon örneği çalışırken: kod, seri port ve canlı ekranlar](ARC_LABS_FINAL/docs/screenshots/urun-72-kod-sekmesi.png)
+![Sade görünüm: boş tezgâhta üç başlangıç ve sık kullanılan parçalar](ARC_LABS_FINAL/docs/screenshots/urun-80-sade-bos-tezgah.png)
+
+![Bir devre çalışırken: kod, seri port ve canlı gösterge](ARC_LABS_FINAL/docs/screenshots/urun-83-sade-simulasyon.png)
 
 | Ne arıyorsunuz | Nerede |
 | --- | --- |

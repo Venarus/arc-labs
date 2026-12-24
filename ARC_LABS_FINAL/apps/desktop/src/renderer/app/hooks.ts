@@ -3,6 +3,7 @@ import type { SessionState } from '@notreda/core/src/core/project/projectSession
 import type { ModuleRecord } from '@notreda/core/src/integration/moduleTypes';
 import { LOCALE_TAGS, type Language } from '@notreda/core/src/locales/index';
 import { i18n, registry, session } from './services';
+import { settingsStore } from './stores';
 
 interface Subscribable<State> {
   getState(): State;
@@ -34,6 +35,11 @@ export function useStore<State, Selected>(
 /** Subscribes to the project session (document, dirty flag, undo/redo availability). */
 export function useSession<Selected>(selector: (state: SessionState) => Selected, isEqual?: (a: Selected, b: Selected) => boolean): Selected {
   return useStore(session, selector, isEqual);
+}
+
+/** True while the interface shows its simple form. */
+export function useSimpleView(): boolean {
+  return useStore(settingsStore, (state) => state.settings.ui.mode === 'simple');
 }
 
 export function useModules(): readonly ModuleRecord[] {

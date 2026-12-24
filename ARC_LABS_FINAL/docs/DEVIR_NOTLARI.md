@@ -30,6 +30,7 @@ derecenin üstüne kaydırın: OLED’deki sayı, LED halkası ve uyarı LED’i
 | Ne değiştireceksiniz | Nerede |
 | --- | --- |
 | Pencere, menü, paneller, karşılama ekranı | `apps/desktop/src/renderer/shell` |
+| Sade / Ayrıntılı görünüm: neyin nerede görüneceği | `useSimpleView()` kullanan bileşenler; başlangıç kartı ve sıradaki adım `shell/StartGuide.tsx`, kuralı `app/nextStep.ts`, sık kullanılan parçalar `app/quickParts.ts`, görünümü `styles/simple.css` |
 | Renkler, boşluklar, yazı boyutları | `apps/desktop/src/styles/tokens.css` (bütün arayüz buradaki belirteçleri kullanır) |
 | Simülasyon çalışma alanı: kod editörü, kontroller, ekranlar, ölçü aletleri | `apps/desktop/src/integration/simulation/workbench` |
 | Arayüz metinleri (Türkçe / İngilizce) | `packages/core/src/locales`, simülasyon için `workbench/strings.ts` |
@@ -65,8 +66,8 @@ ile elle de başlatılır (`.github/workflows/dogrula.yml`).
 
 ## 5. Yeni sürüm çıkarmak
 
-1. Sürüm numarasını yükseltin: `npm version 0.14.0 --no-git-tag-version` ve
-   `npm version 0.14.0 -w @notreda/desktop --no-git-tag-version`.
+1. Sürüm numarasını yükseltin: `npm version 0.15.0 --no-git-tag-version` ve
+   `npm version 0.15.0 -w @notreda/desktop --no-git-tag-version`.
 2. `npm run dist` → `release/` altında kurulum programı ve taşınabilir arşiv.
 3. `npm run verify:release` → paketleri kurmadan doğrular.
 4. GitHub’da bir Release açıp iki dosyayı ve `SHA256SUMS.txt`’yi ekleyin.
@@ -89,6 +90,8 @@ ile elle de başlatılır (`.github/workflows/dogrula.yml`).
 
 ## 7. Bilinmesi gerekenler
 
+- Uygulama sade görünümle açılır, uçtan uca testler ise ayrıntılı görünümle (`launchApp`’in `view` seçeneği). Yeni bir denetim eklerken
+  sade görünümde yeri olup olmadığına karar verin; oradakiler `29-simple-view.test.mjs` ile sınanır.
 - `assets/`, `apps/desktop/assets/`, `COMPONENT_SUPPORT_MATRIX.json` ve raporlar **üretilir**; elle düzenlenmez.
 - Bir model eklenince ya da çözücü değişince `packages/simulation/SIMULATION_MODEL_CATALOG.json` ve
   `packages/simulation/tests/examples` testlerinin karşılaştırdığı örnek çıktıları yenilenir

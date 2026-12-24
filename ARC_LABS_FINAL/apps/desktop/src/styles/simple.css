@@ -1,0 +1,397 @@
+/*
+ * The simple view of the interface and the controls that lead the eye: the run button, the start
+ * card, the next step, the pictures of the most used parts and the card of the selected part.
+ */
+
+/* The run button: the one control of the toolbar in the accent colour ------ */
+.nl-toolbutton--run:not([aria-disabled='true']) {
+  height: 32px;
+  padding: 0 16px;
+  background: linear-gradient(180deg, var(--nl-accent-strong), var(--nl-accent));
+  color: #17110a;
+  font-weight: 650;
+}
+
+.nl-toolbutton--run:not([aria-disabled='true']):hover {
+  background: linear-gradient(180deg, var(--nl-accent-strong), var(--nl-accent));
+  color: #17110a;
+  filter: brightness(1.09);
+}
+
+.nl-toolbutton--stop:not([aria-disabled='true']) {
+  height: 32px;
+  padding: 0 14px;
+  border-color: rgba(217, 105, 95, 0.55);
+  color: #f0a29b;
+}
+
+.nl-toolbutton--stop:not([aria-disabled='true']):hover {
+  background: rgba(217, 105, 95, 0.14);
+  color: #ffc9c4;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .nl-toolbutton--run.is-next {
+    animation: nl-beckon 1.8s ease-out infinite;
+  }
+}
+
+@keyframes nl-beckon {
+  0% {
+    box-shadow: 0 0 0 0 rgba(220, 180, 138, 0.5);
+  }
+
+  70%,
+  100% {
+    box-shadow: 0 0 0 9px rgba(220, 180, 138, 0);
+  }
+}
+
+/* Status bar --------------------------------------------------------------- */
+.nl-problems[data-level='none'] svg {
+  color: var(--nl-ok);
+}
+
+.nl-problems[data-level='warnings'] {
+  color: var(--nl-warn);
+}
+
+.nl-problems[data-level='errors'] {
+  color: #f0a29b;
+}
+
+.nl-viewmode {
+  display: inline-flex;
+  flex: none;
+  border: 1px solid var(--nl-line-2);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.nl-viewmode > button {
+  height: 18px;
+  padding: 0 9px;
+  color: var(--nl-fg-2);
+  font-size: var(--nl-text-caption);
+}
+
+.nl-viewmode > button:hover {
+  color: var(--nl-fg-0);
+}
+
+.nl-viewmode > button[aria-pressed='true'] {
+  background: var(--nl-accent-soft);
+  color: var(--nl-accent-strong);
+}
+
+/* Library: the most used parts as pictures ---------------------------------- */
+.nl-library__heading {
+  padding: 8px 12px 6px;
+  color: var(--nl-fg-2);
+  font-size: var(--nl-text-small);
+  font-weight: 600;
+}
+
+.nl-quickparts__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(76px, 1fr));
+  gap: 5px;
+  padding: 0 8px 8px;
+}
+
+.nl-quickpart {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  min-width: 0;
+  padding: 6px 1px;
+  border: 1px solid var(--nl-line-1);
+  border-radius: var(--nl-radius-large);
+  background: var(--nl-bg-2);
+  color: var(--nl-fg-1);
+  cursor: grab;
+  transition: background-color 90ms ease, border-color 90ms ease;
+}
+
+.nl-quickpart:hover:not(:disabled) {
+  border-color: var(--nl-accent);
+  background: var(--nl-bg-3);
+  color: var(--nl-fg-0);
+}
+
+.nl-quickpart:active:not(:disabled) {
+  cursor: grabbing;
+}
+
+.nl-quickpart:disabled {
+  cursor: default;
+  opacity: 0.5;
+}
+
+.nl-quickpart__picture {
+  display: grid;
+  width: 100%;
+  height: 46px;
+  place-items: center;
+}
+
+.nl-quickpart__picture > img {
+  max-width: 100%;
+  height: 46px;
+  object-fit: contain;
+}
+
+.nl-quickpart__name {
+  max-width: 100%;
+  letter-spacing: -0.01em;
+  overflow: hidden;
+  font-size: var(--nl-text-caption);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Tools of the bench with a word under each -------------------------------- */
+.nl-viewport--simple .nl-viewport__tools {
+  gap: 3px;
+  padding: 4px;
+}
+
+.nl-viewport--simple .nl-viewport__tools > span {
+  position: relative;
+}
+
+.nl-viewport--simple .nl-viewport__tools .nl-iconbutton {
+  align-items: flex-start;
+  width: 58px;
+  height: 46px;
+  padding-top: 7px;
+}
+
+.nl-viewport--simple .nl-viewport__tools small {
+  position: absolute;
+  right: 0;
+  bottom: 6px;
+  left: 0;
+  color: var(--nl-fg-2);
+  font-size: var(--nl-text-caption);
+  text-align: center;
+  pointer-events: none;
+}
+
+.nl-viewport--simple .nl-viewport__tools .nl-iconbutton.is-active + small {
+  color: var(--nl-accent-strong);
+}
+
+.nl-viewport--simple .nl-viewport__wirecolor {
+  left: 90px;
+}
+
+/* An empty bench ----------------------------------------------------------- */
+
+/* Only its buttons take the mouse: a part can be dropped on the bench through the card. */
+.nl-startcard {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 11;
+  width: min(560px, calc(100% - 180px));
+  padding: 20px 22px 16px;
+  border: 1px solid var(--nl-line-2);
+  border-radius: 12px;
+  background: rgba(17, 17, 19, 0.94);
+  box-shadow: var(--nl-shadow);
+  color: var(--nl-fg-2);
+  text-align: center;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.nl-startcard > strong {
+  color: var(--nl-fg-0);
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.nl-startcard > p {
+  margin-top: 4px;
+}
+
+.nl-startcard__choices {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin: 16px 0 12px;
+}
+
+.nl-startcard__choices > button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  padding: 14px 8px 12px;
+  border: 1px solid var(--nl-line-2);
+  border-radius: 9px;
+  background: var(--nl-bg-2);
+  color: var(--nl-fg-1);
+  pointer-events: auto;
+  transition: background-color 90ms ease, border-color 90ms ease;
+}
+
+.nl-startcard__choices > button > svg {
+  color: var(--nl-accent);
+}
+
+.nl-startcard__choices > button > b {
+  color: var(--nl-fg-0);
+  font-weight: 600;
+}
+
+.nl-startcard__choices > button > small {
+  color: var(--nl-fg-2);
+  font-size: var(--nl-text-small);
+  line-height: 1.35;
+}
+
+.nl-startcard__choices > button:hover:not(:disabled) {
+  border-color: var(--nl-accent);
+  background: var(--nl-bg-3);
+}
+
+.nl-startcard__choices > button:disabled {
+  opacity: 0.5;
+}
+
+.nl-startcard > .nl-startcard__mouse {
+  color: var(--nl-fg-3);
+  font-size: var(--nl-text-small);
+}
+
+/* A low bench (the simulation workspace) has room for the choices only. */
+@container nl-bench (max-height: 340px) {
+  .nl-startcard {
+    padding: 10px 12px;
+  }
+
+  .nl-startcard > p,
+  .nl-startcard__choices > button > small {
+    display: none;
+  }
+
+  .nl-startcard__choices {
+    margin: 8px 0 0;
+  }
+}
+
+/* What comes next ---------------------------------------------------------- */
+.nl-nextstep {
+  position: absolute;
+  bottom: 14px;
+  left: 50%;
+  z-index: 11;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  max-width: calc(100% - 24px);
+  padding: 6px 6px 6px 16px;
+  border: 1px solid rgba(199, 154, 107, 0.5);
+  border-radius: 20px;
+  background: rgba(23, 21, 19, 0.96);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+  color: var(--nl-fg-0);
+  transform: translateX(-50%);
+}
+
+.nl-nextstep .nl-button {
+  border-color: var(--nl-accent);
+  border-radius: 14px;
+  background: var(--nl-accent-soft);
+  color: var(--nl-accent-strong);
+}
+
+.nl-nextstep .nl-iconbutton {
+  border-radius: 50%;
+}
+
+/* The notice about missing connections says more; the hint waits until it is gone. */
+.nl-viewport:has(.nl-viewport__notice--unresolved) .nl-nextstep {
+  display: none;
+}
+
+.nl-viewport:has(.nl-screendock__card) .nl-nextstep {
+  left: 12px;
+  transform: none;
+}
+
+/* The selected part: a card over the bench ---------------------------------- */
+.nl-inspector {
+  position: absolute;
+  top: 58px;
+  right: 12px;
+  z-index: 12;
+  display: flex;
+  flex-direction: column;
+  width: min(292px, calc(100% - 24px));
+  max-height: calc(100% - 70px);
+  overflow: hidden;
+  border: 1px solid var(--nl-line-2);
+  border-radius: 10px;
+  background: rgba(17, 17, 19, 0.96);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.4);
+}
+
+.nl-inspector .nl-panel__header {
+  height: 42px;
+  padding-left: 12px;
+}
+
+.nl-inspector__title {
+  overflow: hidden;
+  color: var(--nl-fg-0);
+  font-size: 14px;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.nl-inspector .nl-panel__subtitle {
+  flex: 1 0 auto;
+  font-family: var(--nl-font-mono);
+}
+
+.nl-inspector__actions {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+  padding: 10px 12px;
+}
+
+.nl-inspector__actions .nl-button {
+  padding: 0 6px;
+}
+
+.nl-inspector__more {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+  height: 32px;
+  padding: 0 10px;
+  border-top: 1px solid var(--nl-line-1);
+  color: var(--nl-fg-2);
+}
+
+.nl-inspector__more:hover {
+  background: var(--nl-bg-2);
+  color: var(--nl-fg-0);
+}
+
+/* The screens of the circuit make room for the card. */
+.nl-center__cell:has(> .nl-inspector) .nl-screendock {
+  right: 316px;
+  max-width: min(420px, calc(100% - 328px));
+}
+
+.nl-center--side > .nl-center__cell:has(> .nl-inspector) .nl-screendock {
+  display: none;
+}

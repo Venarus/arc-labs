@@ -1,7 +1,7 @@
 # TEST_REPORT — Test Raporu
 
 > Bu dosya `npm run reports` komutuyla (`scripts/generate-reports.mjs`) **ölçüm ve test çıktılarından otomatik üretilir**; elle düzenlemeyin.
-> Sürüm: Arc Labs 0.13.0. Kaynak dosyalar: `tests/results/unit-integration-summary.json`, `tests/e2e/results/e2e-summary.json`, `tests/e2e/results/e2e-results.xml`, `release/release-verification.json`.
+> Sürüm: Arc Labs 0.14.0. Kaynak dosyalar: `tests/results/unit-integration-summary.json`, `tests/e2e/results/e2e-summary.json`, `tests/e2e/results/e2e-results.xml`, `release/release-verification.json`.
 
 ## 1. Özet
 
@@ -14,11 +14,11 @@
 | `@notreda/pcb-schematic` | PC 5 | 21 | 350 | 350 | 0 | 0 | 11,6 s |
 | `@notreda/desktop` | PC 1 (shell) + integration | 8 | 173 | 173 | 0 | 0 | 21,8 s |
 | `tests/ (cross-module)` | integration | 53 | 463 | 463 | 0 | 0 | 83,2 s |
-| Uçtan uca (gerçek uygulama) | entegrasyon | 28 | 152 | 152 | 0 | 0 | 572,1 s |
-| **Toplam** |  | **238** | **3.314** | **3.301** | **0** | **13** |  |
+| Uçtan uca (gerçek uygulama) | entegrasyon | 29 | 160 | 160 | 0 | 0 | 657,7 s |
+| **Toplam** |  | **239** | **3.322** | **3.309** | **0** | **13** |  |
 
 - Birim/entegrasyon/doğruluk testleri: 24.12.2026 11:12 (Node v26.13.0, vitest).
-- Uçtan uca testler: 24.12.2026 11:21; çıkış kodu 0.
+- Uçtan uca testler: 24.12.2026 13:11; çıkış kodu 0.
 - Başarısız test yoktur; 13 test koşulmamıştır: sınadığı özellik o kartta yoktur (analog girişi ya da PWM çıkışı olmayan mikrodenetleyiciler, `packages/simulation/tests/sketch/every-board.test.ts`) ya da karşılaştırma programı kurulu değildir.
 
 ## 2. Testler nasıl çalışır
@@ -848,238 +848,249 @@ Uçtan uca testler ekran dışı, odak almayan pencerelerde ve her test dosyası
 
 ### `tests/e2e/product/05-security-layout.test.mjs` — 9/9
 
-- ✔ the renderer is sandboxed, isolated and has no Node.js access _(4,0 s)_
+- ✔ the renderer is sandboxed, isolated and has no Node.js access _(16,0 s)_
 - ✔ a strict Content Security Policy is delivered and enforced _(0,1 s)_
 - ✔ no request can leave the computer and no window can be opened _(0,0 s)_
 - ✔ the application protocol serves only files of the application _(0,0 s)_
 - ✔ IPC payloads are validated and paths never come from the renderer _(0,0 s)_
 - ✔ blocked attempts are written to the local log; user data stays in the chosen folder _(0,3 s)_
-- ✔ the layout adapts to common desktop sizes and keeps the workspace dominant _(2,0 s)_
-- ✔ the product build starts without the test hook and behaves the same _(2,2 s)_
-- ✔ navigation away from the application is blocked _(1,6 s)_
+- ✔ the layout adapts to common desktop sizes and keeps the workspace dominant _(2,6 s)_
+- ✔ the product build starts without the test hook and behaves the same _(3,5 s)_
+- ✔ navigation away from the application is blocked _(4,6 s)_
 
 ### `tests/e2e/product/06-product-shell.test.mjs` — 6/6
 
-- ✔ starts in Turkish and activates the four modules of the product _(1,9 s)_
-- ✔ offers the five workspaces and every one of them is available _(0,7 s)_
-- ✔ lists the 1793 real components with search, categories and capability indicators _(2,5 s)_
-- ✔ files the parts of the expansion package under groups and says that their data is not verified _(1,1 s)_
-- ✔ changes graphics quality and language in the settings and keeps them _(0,8 s)_
-- ✔ shows the modules with their real versions and the application version _(1,2 s)_
+- ✔ starts in Turkish and activates the four modules of the product _(5,4 s)_
+- ✔ offers the five workspaces and every one of them is available _(1,2 s)_
+- ✔ lists the 1793 real components with search, categories and capability indicators _(4,1 s)_
+- ✔ files the parts of the expansion package under groups and says that their data is not verified _(1,8 s)_
+- ✔ changes graphics quality and language in the settings and keeps them _(1,1 s)_
+- ✔ shows the modules with their real versions and the application version _(1,5 s)_
 
 ### `tests/e2e/product/07-reference-workflow.test.mjs` — 11/11
 
-- ✔ 1–3: a new project gets real components from the library, placed with the mouse _(5,5 s)_
-- ✔ 4–5: jumper wires drawn with the wire tool complete the circuit; the nets are the expected ones _(2,7 s)_
-- ✔ 6–8: the simulation computes the circuit; the LED follows the computed current _(2,0 s)_
+- ✔ 1–3: a new project gets real components from the library, placed with the mouse _(6,5 s)_
+- ✔ 4–5: jumper wires drawn with the wire tool complete the circuit; the nets are the expected ones _(2,8 s)_
+- ✔ 6–8: the simulation computes the circuit; the LED follows the computed current _(2,1 s)_
 - ✔ 9–10: the schematic shows the same components, pins and nets, and edits them in the same project _(0,8 s)_
 - ✔ 10: the netlist of the schematic names the parts, values and nets of the project and is written to a file _(0,3 s)_
 - ✔ 10: the export menu writes the circuit as a SPICE netlist, as the simulation engine solves it _(0,2 s)_
-- ✔ 11–12: the parts are transferred to the board; breadboard and wires are not; footprints are assigned _(1,4 s)_
-- ✔ 13–14: the board is routed automatically and passes the design rule check _(0,6 s)_
-- ✔ 15: the 3D view of the board shows the routed board with the models of the component library _(1,3 s)_
-- ✔ 16: manufacturing files are generated, checked and written; open issues are stated _(0,3 s)_
-- ✔ 17–19: the project is saved, the application closed and started again; everything is restored _(4,6 s)_
+- ✔ 11–12: the parts are transferred to the board; breadboard and wires are not; footprints are assigned _(1,5 s)_
+- ✔ 13–14: the board is routed automatically and passes the design rule check _(0,8 s)_
+- ✔ 15: the 3D view of the board shows the routed board with the models of the component library _(1,4 s)_
+- ✔ 16: manufacturing files are generated, checked and written; open issues are stated _(0,4 s)_
+- ✔ 17–19: the project is saved, the application closed and started again; everything is restored _(5,6 s)_
 
 ### `tests/e2e/product/08-instruments-and-sync.test.mjs` — 5/5
 
-- ✔ an Arduino Uno with an LED on D13 is built on the bench _(8,5 s)_
-- ✔ the board runs an example program and the oscilloscope measures its square wave _(1,0 s)_
+- ✔ an Arduino Uno with an LED on D13 is built on the bench _(9,2 s)_
+- ✔ the board runs an example program and the oscilloscope measures its square wave _(1,2 s)_
 - ✔ the logic analyzer shows the same square wave for a channel on the net of D13 _(0,3 s)_
 - ✔ a component added in the schematic exists in the project and waits for its place on the bench _(1,6 s)_
-- ✔ a physical connection cannot be removed from the schematic; the user is told why _(0,3 s)_
+- ✔ a physical connection cannot be removed from the schematic; the user is told why _(0,4 s)_
 
 ### `tests/e2e/product/09-example-projects.test.mjs` — 6/6
 
-- ✔ the welcome screen offers the examples of the examples folder _(1,5 s)_
-- ✔ "Buton ile LED": the LED is dark until the button is pressed, then carries the analytic current; the board is routed _(4,0 s)_
-- ✔ "Gerilim Bölücü": the tap voltage is the divider ratio of the values in the file _(3,4 s)_
-- ✔ "Gerilim Bölücü": a DC sweep of the battery and an AC sweep with the battery as the input follow the divider ratio _(3,7 s)_
-- ✔ "RC Şarj Devresi": the capacitor voltage follows 9 V · (1 − e^(−t/τ)) _(3,2 s)_
-- ✔ "Arduino ile Yanıp Sönen LED": the program switches the LED every half second of simulated time _(5,9 s)_
+- ✔ the welcome screen offers the examples of the examples folder _(1,8 s)_
+- ✔ "Buton ile LED": the LED is dark until the button is pressed, then carries the analytic current; the board is routed _(5,4 s)_
+- ✔ "Gerilim Bölücü": the tap voltage is the divider ratio of the values in the file _(4,2 s)_
+- ✔ "Gerilim Bölücü": a DC sweep of the battery and an AC sweep with the battery as the input follow the divider ratio _(4,1 s)_
+- ✔ "RC Şarj Devresi": the capacitor voltage follows 9 V · (1 − e^(−t/τ)) _(3,7 s)_
+- ✔ "Arduino ile Yanıp Sönen LED": the program switches the LED every half second of simulated time _(6,0 s)_
 
 ### `tests/e2e/product/10-bench-editing.test.mjs` — 7/7
 
-- ✔ the example is the expected circuit _(3,8 s)_
-- ✔ a part is moved with the mouse: its position changes in the project, its wires stay attached _(1,1 s)_
-- ✔ the R key turns the selected part by a quarter turn _(0,1 s)_
+- ✔ the example is the expected circuit _(4,3 s)_
+- ✔ a part is moved with the mouse: its position changes in the project, its wires stay attached _(1,0 s)_
+- ✔ the R key turns the selected part by a quarter turn _(0,0 s)_
 - ✔ pulling the LED out of the breadboard opens the circuit; undo seats it again _(1,0 s)_
-- ✔ a wire is selected with a click and removed with Delete; undo brings the connection back _(0,0 s)_
-- ✔ a component is dragged out of the library and dropped onto the breadboard: it is seated where it is dropped _(0,7 s)_
+- ✔ a wire is selected with a click and removed with Delete; undo brings the connection back _(0,1 s)_
+- ✔ a component is dragged out of the library and dropped onto the breadboard: it is seated where it is dropped _(0,9 s)_
 - ✔ the keyboard edits the bench: arrow keys nudge the selected part by a grid step, Ctrl+D duplicates it _(0,1 s)_
 
 ### `tests/e2e/product/11-generator-ac-sweep.test.mjs` — 5/5
 
-- ✔ an RC low-pass is built on the breadboard, without a source of its own _(4,7 s)_
-- ✔ the function generator drives an AC sweep; the plot shows the corner frequency of the circuit _(0,7 s)_
-- ✔ at the corner frequency the oscilloscope shows the sine attenuated to 1/√2 _(0,5 s)_
-- ✔ the adjustable DC supply sets its voltage; a capacitor takes no direct current _(0,3 s)_
+- ✔ an RC low-pass is built on the breadboard, without a source of its own _(5,9 s)_
+- ✔ the function generator drives an AC sweep; the plot shows the corner frequency of the circuit _(0,8 s)_
+- ✔ at the corner frequency the oscilloscope shows the sine attenuated to 1/√2 _(0,7 s)_
+- ✔ the adjustable DC supply sets its voltage; a capacitor takes no direct current _(0,5 s)_
 - ✔ an AC sweep without an input is refused with a note that says what to connect _(0,1 s)_
 
 ### `tests/e2e/product/12-live-and-instruments.test.mjs` — 4/4
 
-- ✔ a live simulation follows the push button while it runs; it is paused, resumed and stopped _(5,3 s)_
-- ✔ computed voltages and currents are shown as labels in the 3D view on request, in Turkish number format _(4,2 s)_
-- ✔ the probes of the multimeter are taken from the selection of the 3D view _(3,4 s)_
-- ✔ a compiled program is loaded from a HEX file of the user and runs; a file that is no program is refused _(3,9 s)_
+- ✔ a live simulation follows the push button while it runs; it is paused, resumed and stopped _(6,6 s)_
+- ✔ computed voltages and currents are shown as labels in the 3D view on request, in Turkish number format _(5,7 s)_
+- ✔ the probes of the multimeter are taken from the selection of the 3D view _(5,3 s)_
+- ✔ a compiled program is loaded from a HEX file of the user and runs; a file that is no program is refused _(5,2 s)_
 
 ### `tests/e2e/product/13-expansion-parts.test.mjs` — 8/8
 
-- ✔ parts of the expansion package are put on the bench; an IC turns by itself to straddle the channel _(6,9 s)_
-- ✔ jumper wires connect leads in holes and the leads of the part that stands free _(4,4 s)_
-- ✔ the simulation takes the parts in with the models of their families and says what the circuit lacks _(0,4 s)_
-- ✔ the schematic draws the parts with the pin numbers of the parts _(0,7 s)_
-- ✔ the parts go to the board with their land patterns, are routed and pass the design rule check _(1,6 s)_
+- ✔ parts of the expansion package are put on the bench; an IC turns by itself to straddle the channel _(7,0 s)_
+- ✔ jumper wires connect leads in holes and the leads of the part that stands free _(4,5 s)_
+- ✔ the simulation takes the parts in with the models of their families and says what the circuit lacks _(0,5 s)_
+- ✔ the schematic draws the parts with the pin numbers of the parts _(0,8 s)_
+- ✔ the parts go to the board with their land patterns, are routed and pass the design rule check _(1,7 s)_
 - ✔ the 3D view of the board shows the models of the package on their pads _(1,3 s)_
 - ✔ the manufacturing export states that the generated land pattern is not verified _(0,2 s)_
-- ✔ the project is saved, the application closed and started again; the parts are all there _(2,6 s)_
+- ✔ the project is saved, the application closed and started again; the parts are all there _(2,7 s)_
 
 ### `tests/e2e/product/14-wire-terminals.test.mjs` — 1/1
 
-- ✔ the wires of the 9 V battery leave its studs through a snap connector and never run through the cell _(3,8 s)_
+- ✔ the wires of the 9 V battery leave its studs through a snap connector and never run through the cell _(4,4 s)_
 
 ### `tests/e2e/product/15-wire-obstacles.test.mjs` — 1/1
 
-- ✔ a motor jumper clears the unrelated meter on placement, rotation and removal without changing pins, waypoints, or nets _(4,2 s)_
+- ✔ a motor jumper clears the unrelated meter on placement, rotation and removal without changing pins, waypoints, or nets _(8,0 s)_
 
 ### `tests/e2e/product/16-scratch-to-board.test.mjs` — 6/6
 
-- ✔ a transistor switch is built on an empty bench from library parts and jumper wires _(11,5 s)_
-- ✔ the schematic of the circuit is drawn on its own: six symbols, every net wired _(0,4 s)_
-- ✔ one click each: recommended footprint, transfer, automatic placement _(0,7 s)_
-- ✔ the board is set to the size its parts need: offered after the placement, one click, one undo step _(0,5 s)_
+- ✔ a transistor switch is built on an empty bench from library parts and jumper wires _(11,1 s)_
+- ✔ the schematic of the circuit is drawn on its own: six symbols, every net wired _(0,3 s)_
+- ✔ one click each: recommended footprint, transfer, automatic placement _(0,5 s)_
+- ✔ the board is set to the size its parts need: offered after the placement, one click, one undo step _(0,3 s)_
 - ✔ the board routes completely, passes the design rule check and its production files are not blocked _(0,5 s)_
-- ✔ the project file brings the circuit and its board back after the application was closed _(3,4 s)_
+- ✔ the project file brings the circuit and its board back after the application was closed _(2,7 s)_
 
 ### `tests/e2e/product/17-workbench-layout.test.mjs` — 4/4
 
-- ✔ tabs that do not fit are announced by an arrow and brought in by it _(3,2 s)_
-- ✔ the result tables fit the panel and the analysis settings are not cut off _(0,5 s)_
+- ✔ tabs that do not fit are announced by an arrow and brought in by it _(3,1 s)_
+- ✔ the result tables fit the panel and the analysis settings are not cut off _(0,6 s)_
 - ✔ the line between the laboratory and the workbench is a handle _(0,2 s)_
-- ✔ a run that fails says why, in the workbench itself _(0,2 s)_
+- ✔ a run that fails says why, in the workbench itself _(0,3 s)_
 
 ### `tests/e2e/product/18-bench-extras.test.mjs` — 5/5
 
-- ✔ an empty bench says where to start, and stops saying it with the first part _(4,1 s)_
+- ✔ an empty bench says where to start, and stops saying it with the first part _(4,3 s)_
 - ✔ a seated resistor is duplicated into the next free holes of the board (Edit menu) _(0,6 s)_
 - ✔ the Edit menu turns the selected part, as the R key does _(0,6 s)_
 - ✔ a view that was turned by hand is not shown as a named view any more _(1,2 s)_
-- ✔ the shortcut list covers the bench and the editors _(0,4 s)_
+- ✔ the shortcut list covers the bench and the editors _(0,5 s)_
 
 ### `tests/e2e/product/19-interactive-instruments.test.mjs` — 6/6
 
-- ✔ the wire colour is chosen before drawing and changed afterwards _(6,0 s)_
+- ✔ the wire colour is chosen before drawing and changed afterwards _(6,5 s)_
 - ✔ the library offers the wire colours in its wires category _(0,2 s)_
-- ✔ the multimeter shows the simulated battery voltage on its own screen _(1,0 s)_
+- ✔ the multimeter shows the simulated battery voltage on its own screen _(1,1 s)_
 - ✔ the selector of the multimeter is turned on the model and the reading follows _(0,5 s)_
 - ✔ a push button on the bench is pressed by holding the mouse on its cap _(0,5 s)_
 - ✔ a connection of the schematic is made on the bench with one click, where there is room for a wire _(0,2 s)_
 
 ### `tests/e2e/product/20-older-projects-and-board-reset.test.mjs` — 2/2
 
-- ✔ a project of version 0.10.0 passed on the command line gets the definitions of today: its button is pressed on the model _(3,4 s)_
-- ✔ the reset button of the Arduino holds the program while it is pressed and starts it again when it is let go _(6,9 s)_
+- ✔ a project of version 0.10.0 passed on the command line gets the definitions of today: its button is pressed on the model _(4,0 s)_
+- ✔ the reset button of the Arduino holds the program while it is pressed and starts it again when it is let go _(7,1 s)_
 
 ### `tests/e2e/product/21-circuit-library.test.mjs` — 5/5
 
-- ✔ the welcome screen offers the library; the browser lists, searches and filters its circuits _(4,0 s)_
-- ✔ a circuit is opened as an unsaved copy and gives the documented values in the simulation _(3,7 s)_
-- ✔ the schematic of a library circuit is drawn from its nets and its board is made with the steps of the PCB workspace _(2,4 s)_
-- ✔ unsaved work is not thrown away when a circuit of the library is opened _(0,5 s)_
+- ✔ the welcome screen offers the library; the browser lists, searches and filters its circuits _(3,0 s)_
+- ✔ a circuit is opened as an unsaved copy and gives the documented values in the simulation _(3,2 s)_
+- ✔ the schematic of a library circuit is drawn from its nets and its board is made with the steps of the PCB workspace _(2,5 s)_
+- ✔ unsaved work is not thrown away when a circuit of the library is opened _(0,4 s)_
 - ✔ a circuit that is opened for the interactive simulation is operated on the bench _(1,7 s)_
 
 ### `tests/e2e/product/22-serial-and-export.test.mjs` — 2/2
 
-- ✔ the serial port shows what the board writes and sends what the user types _(3,6 s)_
+- ✔ the serial port shows what the board writes and sends what the user types _(4,0 s)_
 - ✔ the oscilloscope capture and the plotted series are saved as CSV _(0,6 s)_
 
 ### `tests/e2e/product/23-project-compare.test.mjs` — 2/2
 
-- ✔ the open project is compared with its saved version _(3,1 s)_
-- ✔ the open project is compared with a project file, which is read and not opened _(0,4 s)_
+- ✔ the open project is compared with its saved version _(3,3 s)_
+- ✔ the open project is compared with a project file, which is read and not opened _(0,5 s)_
 
 ### `tests/e2e/product/24-command-palette.test.mjs` — 7/7
 
-- ✔ Ctrl+K lists the commands that can run now; the keyboard moves through them and Escape closes _(3,0 s)_
-- ✔ a part is found by its reference and selected; the palette then offers the commands for it _(0,2 s)_
-- ✔ a deletion from the palette is one project command, and the palette undoes it _(0,6 s)_
-- ✔ the analysis type is changed from the palette and Ctrl+Z takes the change back _(0,4 s)_
-- ✔ layouts: a preset arranges the workspace, a layout is saved under a name and applied again _(1,0 s)_
+- ✔ Ctrl+K lists the commands that can run now; the keyboard moves through them and Escape closes _(3,3 s)_
+- ✔ a part is found by its reference and selected; the palette then offers the commands for it _(0,3 s)_
+- ✔ a deletion from the palette is one project command, and the palette undoes it _(0,7 s)_
+- ✔ the analysis type is changed from the palette and Ctrl+Z takes the change back _(0,5 s)_
+- ✔ layouts: a preset arranges the workspace, a layout is saved under a name and applied again _(1,2 s)_
 - ✔ the context menu of a part in the project explorer runs the commands of the palette _(0,4 s)_
-- ✔ recent commands and saved layouts are kept across a restart; without a project only file commands are offered _(2,7 s)_
+- ✔ recent commands and saved layouts are kept across a restart; without a project only file commands are offered _(3,2 s)_
 
 ### `tests/e2e/product/25-drawing-export.test.mjs` — 6/6
 
-- ✔ the schematic is exported as an SVG drawing that opens and draws again _(3,1 s)_
-- ✔ the schematic is exported as a black-and-white PDF: one A4 page, embedded fonts, vectors and text _(0,4 s)_
+- ✔ the schematic is exported as an SVG drawing that opens and draws again _(3,3 s)_
+- ✔ the schematic is exported as a black-and-white PDF: one A4 page, embedded fonts, vectors and text _(0,5 s)_
 - ✔ the board is exported 1:1 as a PDF with the chosen layers and the drill table of the board _(0,7 s)_
-- ✔ the board seen from below is exported as a mirrored black-and-white SVG at the true size _(0,3 s)_
-- ✔ the bottom copper is printed on a page of the size of the board, without a title block; a scale that does not fit is said in the dialog _(0,9 s)_
-- ✔ the palette offers the drawings; a drawing without layers is refused with a reason _(0,8 s)_
+- ✔ the board seen from below is exported as a mirrored black-and-white SVG at the true size _(0,4 s)_
+- ✔ the bottom copper is printed on a page of the size of the board, without a title block; a scale that does not fit is said in the dialog _(1,0 s)_
+- ✔ the palette offers the drawings; a drawing without layers is refused with a reason _(0,9 s)_
 
 ### `tests/e2e/product/26-simulation-history.test.mjs` — 2/2
 
-- ✔ runs are kept, compared, exported as CSV and there again after a restart _(5,6 s)_
-- ✔ a transient with hundreds of points is kept as a summary of a few kilobytes _(3,4 s)_
+- ✔ runs are kept, compared, exported as CSV and there again after a restart _(6,3 s)_
+- ✔ a transient with hundreds of points is kept as a summary of a few kilobytes _(3,9 s)_
 
 ### `tests/e2e/product/27-workspace-navigation.test.mjs` — 4/4
 
-- ✔ Ctrl+F goes to the filter of the project explorer, which finds parts, nets and connections _(4,2 s)_
+- ✔ Ctrl+F goes to the filter of the project explorer, which finds parts, nets and connections _(3,4 s)_
 - ✔ the arrow keys move through the rows of the project explorer _(0,1 s)_
-- ✔ Alt+← and Alt+→ go back and forward through the selections and skip what was deleted _(0,9 s)_
-- ✔ the context menu of a library part places it and keeps it among the favourites _(1,7 s)_
+- ✔ Alt+← and Alt+→ go back and forward through the selections and skip what was deleted _(0,8 s)_
+- ✔ the context menu of a library part places it and keeps it among the favourites _(2,0 s)_
 
 ### `tests/e2e/product/28-programs-and-screens.test.mjs` — 3/3
 
-- ✔ the parking sensor shows the distance that is set while it runs _(5,2 s)_
-- ✔ a mistake in the program is named with its line; the corrected program runs; a program is written from the wiring _(7,2 s)_
-- ✔ the smart station: display, ring, servo, warning light and buzzer follow the controls _(7,3 s)_
+- ✔ the parking sensor shows the distance that is set while it runs _(5,1 s)_
+- ✔ a mistake in the program is named with its line; the corrected program runs; a program is written from the wiring _(7,5 s)_
+- ✔ the smart station: display, ring, servo, warning light and buzzer follow the controls _(6,9 s)_
+
+### `tests/e2e/product/29-simple-view.test.mjs` — 8/8
+
+- ✔ a new user meets the simple view: three ways to begin, pictures of the usual parts, one run button _(3,0 s)_
+- ✔ a circuit is built and run with the controls of the simple view alone; one line names the next step _(5,6 s)_
+- ✔ the values of a part stand in a card over the bench that comes and goes with the selection _(0,4 s)_
+- ✔ the simulation workspace has five tabs at most and one menu for the instruments _(0,2 s)_
+- ✔ the messages open from the status bar _(0,1 s)_
+- ✔ the detailed view is one click away, keeps the project as it is, and is remembered _(3,1 s)_
+- ✔ a circuit with a board shows its code; nothing overlaps on small windows and in English _(5,0 s)_
+- ✔ the hints can be switched off for good _(0,1 s)_
 
 ### `tests/e2e/shell/01-startup-navigation.test.mjs` — 12/12
 
-- ✔ starts on the Turkish welcome screen _(0,8 s)_
+- ✔ starts on the Turkish welcome screen _(1,5 s)_
 - ✔ creates a new project and shows the engineering workspace _(0,4 s)_
-- ✔ offers the compact Turkish menu bar _(0,1 s)_
-- ✔ provides labelled toolbar controls and keeps simulation controls disabled _(0,0 s)_
-- ✔ navigates between the five workspaces and marks missing modules honestly _(0,2 s)_
+- ✔ offers the compact Turkish menu bar _(0,2 s)_
+- ✔ provides labelled toolbar controls and keeps simulation controls disabled _(0,1 s)_
+- ✔ navigates between the five workspaces and marks missing modules honestly _(0,3 s)_
 - ✔ shows the organized component library without inventing components _(0,1 s)_
-- ✔ collapses and restores every panel; diagnostics stay collapsed by default _(0,4 s)_
-- ✔ keeps the 3D workspace dominant and offers camera, selection and fullscreen controls _(0,4 s)_
+- ✔ collapses and restores every panel; diagnostics stay collapsed by default _(0,5 s)_
+- ✔ keeps the 3D workspace dominant and offers camera, selection and fullscreen controls _(0,5 s)_
 - ✔ reports real status information only _(0,0 s)_
 - ✔ opens settings, switches the interface language and persists the choice _(0,6 s)_
-- ✔ shows help, shortcuts, module manager and about with real version data _(1,2 s)_
+- ✔ shows help, shortcuts, module manager and about with real version data _(1,3 s)_
 - ✔ finishes without console errors _(0,0 s)_
 
 ### `tests/e2e/shell/02-project-lifecycle.test.mjs` — 10/10
 
-- ✔ opens a sample circuit and shows only properties relevant to the selection _(1,4 s)_
+- ✔ opens a sample circuit and shows only properties relevant to the selection _(1,2 s)_
 - ✔ edits parameters, position and names as undoable commands _(0,5 s)_
-- ✔ saves with "Farklı Kaydet" atomically and keeps a backup on the next save _(0,4 s)_
+- ✔ saves with "Farklı Kaydet" atomically and keeps a backup on the next save _(0,2 s)_
 - ✔ lists the saved project under recent projects and reloads it unchanged _(0,2 s)_
 - ✔ refuses corrupted or unsupported files without modifying them _(0,7 s)_
 - ✔ opens files with dangling references and lists every problem in Turkish _(0,2 s)_
-- ✔ asks before discarding unsaved changes - on close and on window close _(0,2 s)_
-- ✔ validates in a background worker, exports and imports _(0,9 s)_
-- ✔ opens a project passed on the command line and hands files over to the running instance _(2,8 s)_
+- ✔ asks before discarding unsaved changes - on close and on window close _(0,3 s)_
+- ✔ validates in a background worker, exports and imports _(0,4 s)_
+- ✔ opens a project passed on the command line and hands files over to the running instance _(2,2 s)_
 - ✔ finishes without console errors _(0,0 s)_
 
 ### `tests/e2e/shell/03-autosave-recovery.test.mjs` — 5/5
 
 - ✔ the autosave timer writes a recovery snapshot of unsaved work _(10,6 s)_
-- ✔ after an unclean exit the snapshot is offered and restores the work _(2,7 s)_
-- ✔ saving removes the snapshot _(0,0 s)_
+- ✔ after an unclean exit the snapshot is offered and restores the work _(2,8 s)_
+- ✔ saving removes the snapshot _(0,1 s)_
 - ✔ autosave can keep the saved project file up to date when enabled _(0,1 s)_
-- ✔ a discarded snapshot is deleted and not offered again _(4,3 s)_
+- ✔ a discarded snapshot is deleted and not offered again _(4,0 s)_
 
 ### `tests/e2e/shell/04-module-integration.test.mjs` — 8/8
 
-- ✔ a simulation module registered later enables the simulation controls _(0,8 s)_
-- ✔ the host hands a contract-conformant request to the module and shows only what it reports _(0,2 s)_
+- ✔ a simulation module registered later enables the simulation controls _(1,0 s)_
+- ✔ the host hands a contract-conformant request to the module and shows only what it reports _(0,3 s)_
 - ✔ a component library is validated against the contract before it reaches the interface _(0,3 s)_
 - ✔ a 3D engine takes over the viewport and receives the host controls _(1,2 s)_
-- ✔ schematic and PCB workspaces follow the declared capabilities _(0,6 s)_
+- ✔ schematic and PCB workspaces follow the declared capabilities _(0,7 s)_
 - ✔ a failing or incompatible module is isolated and reported _(0,1 s)_
-- ✔ deactivating a module withdraws its functions again _(0,0 s)_
+- ✔ deactivating a module withdraws its functions again _(0,1 s)_
 - ✔ finishes without unexpected console errors _(0,0 s)_
 
 ## 6. Referans iş akışı (görev tanımı §16) ve onu doğrulayan testler

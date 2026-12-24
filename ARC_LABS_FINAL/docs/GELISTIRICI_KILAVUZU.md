@@ -34,7 +34,7 @@ npm workspaces; paket kimlikleri korunmuştur.
 | `packages/components` | `@notreda/components` 1.2.0 | PC 3 | Çekirdek kütüphane (103 bileşen): GLB, küçük resim, metadata; modüller arası bağlama tablosu (`src/bindings`). Genişleme paketleri (`expansions/`, 1.690 bileşen) ve içe aktarma betiği (`scripts/import_expansion.py`) |
 | `packages/simulation` | `@notreda/simulation` 0.1.1 | PC 4 | Devre çözücü, modeller, AVR emülasyonu, ölçü aletleri, SPICE alt kümesi, iş parçacığı istemcisi |
 | `packages/pcb-schematic` | `@notreda/pcb-schematic` 0.3.0 | PC 5 | Şematik ve PCB düzenleyicileri, ERC/DRC, yönlendirici, 3D kart, üretim dışa aktarımı |
-| `apps/desktop` | `@notreda/desktop` 0.13.0 | PC 1 kabuğu + entegrasyon | Electron uygulaması: ana süreç, önyükleme, arayüz kabuğu, adaptörler, entegrasyon katmanı |
+| `apps/desktop` | `@notreda/desktop` 0.14.0 | PC 1 kabuğu + entegrasyon | Electron uygulaması: ana süreç, önyükleme, arayüz kabuğu, adaptörler, entegrasyon katmanı |
 
 Diğer klasörler:
 

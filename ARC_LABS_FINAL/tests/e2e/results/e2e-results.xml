@@ -1,163 +1,171 @@
 <?xml version="1.0" encoding="utf-8"?>
 <testsuites>
-	<testcase name="the renderer is sandboxed, isolated and has no Node.js access" time="4.037873" classname="test" file="tests\e2e\product\05-security-layout.test.mjs"/>
-	<testcase name="a strict Content Security Policy is delivered and enforced" time="0.146033" classname="test" file="tests\e2e\product\05-security-layout.test.mjs"/>
-	<testcase name="no request can leave the computer and no window can be opened" time="0.010847" classname="test" file="tests\e2e\product\05-security-layout.test.mjs"/>
-	<testcase name="the application protocol serves only files of the application" time="0.014797" classname="test" file="tests\e2e\product\05-security-layout.test.mjs"/>
-	<testcase name="IPC payloads are validated and paths never come from the renderer" time="0.020719" classname="test" file="tests\e2e\product\05-security-layout.test.mjs"/>
-	<testcase name="blocked attempts are written to the local log; user data stays in the chosen folder" time="0.323119" classname="test" file="tests\e2e\product\05-security-layout.test.mjs"/>
-	<testcase name="the layout adapts to common desktop sizes and keeps the workspace dominant" time="2.046437" classname="test" file="tests\e2e\product\05-security-layout.test.mjs"/>
-	<testcase name="the product build starts without the test hook and behaves the same" time="2.185338" classname="test" file="tests\e2e\product\05-security-layout.test.mjs"/>
-	<testcase name="navigation away from the application is blocked" time="1.559449" classname="test" file="tests\e2e\product\05-security-layout.test.mjs"/>
-	<testcase name="starts in Turkish and activates the four modules of the product" time="1.949340" classname="test" file="tests\e2e\product\06-product-shell.test.mjs"/>
-	<testcase name="offers the five workspaces and every one of them is available" time="0.718482" classname="test" file="tests\e2e\product\06-product-shell.test.mjs"/>
-	<testcase name="lists the 1793 real components with search, categories and capability indicators" time="2.459532" classname="test" file="tests\e2e\product\06-product-shell.test.mjs"/>
-	<testcase name="files the parts of the expansion package under groups and says that their data is not verified" time="1.100375" classname="test" file="tests\e2e\product\06-product-shell.test.mjs"/>
-	<testcase name="changes graphics quality and language in the settings and keeps them" time="0.760275" classname="test" file="tests\e2e\product\06-product-shell.test.mjs"/>
-	<testcase name="shows the modules with their real versions and the application version" time="1.189841" classname="test" file="tests\e2e\product\06-product-shell.test.mjs"/>
-	<testcase name="1–3: a new project gets real components from the library, placed with the mouse" time="5.452126" classname="test" file="tests\e2e\product\07-reference-workflow.test.mjs"/>
-	<testcase name="4–5: jumper wires drawn with the wire tool complete the circuit; the nets are the expected ones" time="2.650736" classname="test" file="tests\e2e\product\07-reference-workflow.test.mjs"/>
-	<testcase name="6–8: the simulation computes the circuit; the LED follows the computed current" time="2.030567" classname="test" file="tests\e2e\product\07-reference-workflow.test.mjs"/>
-	<testcase name="9–10: the schematic shows the same components, pins and nets, and edits them in the same project" time="0.823384" classname="test" file="tests\e2e\product\07-reference-workflow.test.mjs"/>
-	<testcase name="10: the netlist of the schematic names the parts, values and nets of the project and is written to a file" time="0.280885" classname="test" file="tests\e2e\product\07-reference-workflow.test.mjs"/>
-	<testcase name="10: the export menu writes the circuit as a SPICE netlist, as the simulation engine solves it" time="0.173587" classname="test" file="tests\e2e\product\07-reference-workflow.test.mjs"/>
-	<testcase name="11–12: the parts are transferred to the board; breadboard and wires are not; footprints are assigned" time="1.364580" classname="test" file="tests\e2e\product\07-reference-workflow.test.mjs"/>
-	<testcase name="13–14: the board is routed automatically and passes the design rule check" time="0.626934" classname="test" file="tests\e2e\product\07-reference-workflow.test.mjs"/>
-	<testcase name="15: the 3D view of the board shows the routed board with the models of the component library" time="1.346343" classname="test" file="tests\e2e\product\07-reference-workflow.test.mjs"/>
-	<testcase name="16: manufacturing files are generated, checked and written; open issues are stated" time="0.286728" classname="test" file="tests\e2e\product\07-reference-workflow.test.mjs"/>
-	<testcase name="17–19: the project is saved, the application closed and started again; everything is restored" time="4.570014" classname="test" file="tests\e2e\product\07-reference-workflow.test.mjs"/>
-	<testcase name="an Arduino Uno with an LED on D13 is built on the bench" time="8.534449" classname="test" file="tests\e2e\product\08-instruments-and-sync.test.mjs"/>
-	<testcase name="the board runs an example program and the oscilloscope measures its square wave" time="0.955505" classname="test" file="tests\e2e\product\08-instruments-and-sync.test.mjs"/>
-	<testcase name="the logic analyzer shows the same square wave for a channel on the net of D13" time="0.330697" classname="test" file="tests\e2e\product\08-instruments-and-sync.test.mjs"/>
-	<testcase name="a component added in the schematic exists in the project and waits for its place on the bench" time="1.599970" classname="test" file="tests\e2e\product\08-instruments-and-sync.test.mjs"/>
-	<testcase name="a physical connection cannot be removed from the schematic; the user is told why" time="0.320348" classname="test" file="tests\e2e\product\08-instruments-and-sync.test.mjs"/>
-	<testcase name="the welcome screen offers the examples of the examples folder" time="1.508293" classname="test" file="tests\e2e\product\09-example-projects.test.mjs"/>
-	<testcase name="&quot;Buton ile LED&quot;: the LED is dark until the button is pressed, then carries the analytic current; the board is routed" time="4.010273" classname="test" file="tests\e2e\product\09-example-projects.test.mjs"/>
-	<testcase name="&quot;Gerilim Bölücü&quot;: the tap voltage is the divider ratio of the values in the file" time="3.360518" classname="test" file="tests\e2e\product\09-example-projects.test.mjs"/>
-	<testcase name="&quot;Gerilim Bölücü&quot;: a DC sweep of the battery and an AC sweep with the battery as the input follow the divider ratio" time="3.693065" classname="test" file="tests\e2e\product\09-example-projects.test.mjs"/>
-	<testcase name="&quot;RC Şarj Devresi&quot;: the capacitor voltage follows 9 V · (1 − e^(−t/τ))" time="3.193738" classname="test" file="tests\e2e\product\09-example-projects.test.mjs"/>
-	<testcase name="&quot;Arduino ile Yanıp Sönen LED&quot;: the program switches the LED every half second of simulated time" time="5.945637" classname="test" file="tests\e2e\product\09-example-projects.test.mjs"/>
-	<testcase name="the example is the expected circuit" time="3.753275" classname="test" file="tests\e2e\product\10-bench-editing.test.mjs"/>
-	<testcase name="a part is moved with the mouse: its position changes in the project, its wires stay attached" time="1.056578" classname="test" file="tests\e2e\product\10-bench-editing.test.mjs"/>
-	<testcase name="the R key turns the selected part by a quarter turn" time="0.086324" classname="test" file="tests\e2e\product\10-bench-editing.test.mjs"/>
-	<testcase name="pulling the LED out of the breadboard opens the circuit; undo seats it again" time="0.956337" classname="test" file="tests\e2e\product\10-bench-editing.test.mjs"/>
-	<testcase name="a wire is selected with a click and removed with Delete; undo brings the connection back" time="0.039614" classname="test" file="tests\e2e\product\10-bench-editing.test.mjs"/>
-	<testcase name="a component is dragged out of the library and dropped onto the breadboard: it is seated where it is dropped" time="0.716755" classname="test" file="tests\e2e\product\10-bench-editing.test.mjs"/>
-	<testcase name="the keyboard edits the bench: arrow keys nudge the selected part by a grid step, Ctrl+D duplicates it" time="0.080829" classname="test" file="tests\e2e\product\10-bench-editing.test.mjs"/>
-	<testcase name="an RC low-pass is built on the breadboard, without a source of its own" time="4.696055" classname="test" file="tests\e2e\product\11-generator-ac-sweep.test.mjs"/>
-	<testcase name="the function generator drives an AC sweep; the plot shows the corner frequency of the circuit" time="0.706648" classname="test" file="tests\e2e\product\11-generator-ac-sweep.test.mjs"/>
-	<testcase name="at the corner frequency the oscilloscope shows the sine attenuated to 1/√2" time="0.452178" classname="test" file="tests\e2e\product\11-generator-ac-sweep.test.mjs"/>
-	<testcase name="the adjustable DC supply sets its voltage; a capacitor takes no direct current" time="0.295951" classname="test" file="tests\e2e\product\11-generator-ac-sweep.test.mjs"/>
-	<testcase name="an AC sweep without an input is refused with a note that says what to connect" time="0.069239" classname="test" file="tests\e2e\product\11-generator-ac-sweep.test.mjs"/>
-	<testcase name="a live simulation follows the push button while it runs; it is paused, resumed and stopped" time="5.304112" classname="test" file="tests\e2e\product\12-live-and-instruments.test.mjs"/>
-	<testcase name="computed voltages and currents are shown as labels in the 3D view on request, in Turkish number format" time="4.222369" classname="test" file="tests\e2e\product\12-live-and-instruments.test.mjs"/>
-	<testcase name="the probes of the multimeter are taken from the selection of the 3D view" time="3.359772" classname="test" file="tests\e2e\product\12-live-and-instruments.test.mjs"/>
-	<testcase name="a compiled program is loaded from a HEX file of the user and runs; a file that is no program is refused" time="3.942547" classname="test" file="tests\e2e\product\12-live-and-instruments.test.mjs"/>
-	<testcase name="parts of the expansion package are put on the bench; an IC turns by itself to straddle the channel" time="6.853935" classname="test" file="tests\e2e\product\13-expansion-parts.test.mjs"/>
-	<testcase name="jumper wires connect leads in holes and the leads of the part that stands free" time="4.397241" classname="test" file="tests\e2e\product\13-expansion-parts.test.mjs"/>
-	<testcase name="the simulation takes the parts in with the models of their families and says what the circuit lacks" time="0.444952" classname="test" file="tests\e2e\product\13-expansion-parts.test.mjs"/>
-	<testcase name="the schematic draws the parts with the pin numbers of the parts" time="0.702186" classname="test" file="tests\e2e\product\13-expansion-parts.test.mjs"/>
-	<testcase name="the parts go to the board with their land patterns, are routed and pass the design rule check" time="1.625326" classname="test" file="tests\e2e\product\13-expansion-parts.test.mjs"/>
-	<testcase name="the 3D view of the board shows the models of the package on their pads" time="1.278236" classname="test" file="tests\e2e\product\13-expansion-parts.test.mjs"/>
-	<testcase name="the manufacturing export states that the generated land pattern is not verified" time="0.171654" classname="test" file="tests\e2e\product\13-expansion-parts.test.mjs"/>
-	<testcase name="the project is saved, the application closed and started again; the parts are all there" time="2.625611" classname="test" file="tests\e2e\product\13-expansion-parts.test.mjs"/>
-	<testcase name="the wires of the 9 V battery leave its studs through a snap connector and never run through the cell" time="3.808205" classname="test" file="tests\e2e\product\14-wire-terminals.test.mjs"/>
-	<testcase name="a motor jumper clears the unrelated meter on placement, rotation and removal without changing pins, waypoints, or nets" time="4.181041" classname="test" file="tests\e2e\product\15-wire-obstacles.test.mjs"/>
-	<testcase name="a transistor switch is built on an empty bench from library parts and jumper wires" time="11.455406" classname="test" file="tests\e2e\product\16-scratch-to-board.test.mjs"/>
-	<testcase name="the schematic of the circuit is drawn on its own: six symbols, every net wired" time="0.358591" classname="test" file="tests\e2e\product\16-scratch-to-board.test.mjs"/>
-	<testcase name="one click each: recommended footprint, transfer, automatic placement" time="0.710479" classname="test" file="tests\e2e\product\16-scratch-to-board.test.mjs"/>
-	<testcase name="the board is set to the size its parts need: offered after the placement, one click, one undo step" time="0.483871" classname="test" file="tests\e2e\product\16-scratch-to-board.test.mjs"/>
-	<testcase name="the board routes completely, passes the design rule check and its production files are not blocked" time="0.539357" classname="test" file="tests\e2e\product\16-scratch-to-board.test.mjs"/>
-	<testcase name="the project file brings the circuit and its board back after the application was closed" time="3.409099" classname="test" file="tests\e2e\product\16-scratch-to-board.test.mjs"/>
-	<testcase name="tabs that do not fit are announced by an arrow and brought in by it" time="3.178966" classname="test" file="tests\e2e\product\17-workbench-layout.test.mjs"/>
-	<testcase name="the result tables fit the panel and the analysis settings are not cut off" time="0.490111" classname="test" file="tests\e2e\product\17-workbench-layout.test.mjs"/>
-	<testcase name="the line between the laboratory and the workbench is a handle" time="0.231230" classname="test" file="tests\e2e\product\17-workbench-layout.test.mjs"/>
-	<testcase name="a run that fails says why, in the workbench itself" time="0.214078" classname="test" file="tests\e2e\product\17-workbench-layout.test.mjs"/>
-	<testcase name="an empty bench says where to start, and stops saying it with the first part" time="4.071779" classname="test" file="tests\e2e\product\18-bench-extras.test.mjs"/>
-	<testcase name="a seated resistor is duplicated into the next free holes of the board (Edit menu)" time="0.601697" classname="test" file="tests\e2e\product\18-bench-extras.test.mjs"/>
-	<testcase name="the Edit menu turns the selected part, as the R key does" time="0.582255" classname="test" file="tests\e2e\product\18-bench-extras.test.mjs"/>
-	<testcase name="a view that was turned by hand is not shown as a named view any more" time="1.186937" classname="test" file="tests\e2e\product\18-bench-extras.test.mjs"/>
-	<testcase name="the shortcut list covers the bench and the editors" time="0.434051" classname="test" file="tests\e2e\product\18-bench-extras.test.mjs"/>
-	<testcase name="the wire colour is chosen before drawing and changed afterwards" time="6.044244" classname="test" file="tests\e2e\product\19-interactive-instruments.test.mjs"/>
-	<testcase name="the library offers the wire colours in its wires category" time="0.160906" classname="test" file="tests\e2e\product\19-interactive-instruments.test.mjs"/>
-	<testcase name="the multimeter shows the simulated battery voltage on its own screen" time="1.032400" classname="test" file="tests\e2e\product\19-interactive-instruments.test.mjs"/>
-	<testcase name="the selector of the multimeter is turned on the model and the reading follows" time="0.494422" classname="test" file="tests\e2e\product\19-interactive-instruments.test.mjs"/>
-	<testcase name="a push button on the bench is pressed by holding the mouse on its cap" time="0.522280" classname="test" file="tests\e2e\product\19-interactive-instruments.test.mjs"/>
-	<testcase name="a connection of the schematic is made on the bench with one click, where there is room for a wire" time="0.170574" classname="test" file="tests\e2e\product\19-interactive-instruments.test.mjs"/>
-	<testcase name="a project of version 0.10.0 passed on the command line gets the definitions of today: its button is pressed on the model" time="3.424181" classname="test" file="tests\e2e\product\20-older-projects-and-board-reset.test.mjs"/>
-	<testcase name="the reset button of the Arduino holds the program while it is pressed and starts it again when it is let go" time="6.937278" classname="test" file="tests\e2e\product\20-older-projects-and-board-reset.test.mjs"/>
-	<testcase name="the welcome screen offers the library; the browser lists, searches and filters its circuits" time="3.960970" classname="test" file="tests\e2e\product\21-circuit-library.test.mjs"/>
-	<testcase name="a circuit is opened as an unsaved copy and gives the documented values in the simulation" time="3.728979" classname="test" file="tests\e2e\product\21-circuit-library.test.mjs"/>
-	<testcase name="the schematic of a library circuit is drawn from its nets and its board is made with the steps of the PCB workspace" time="2.397516" classname="test" file="tests\e2e\product\21-circuit-library.test.mjs"/>
-	<testcase name="unsaved work is not thrown away when a circuit of the library is opened" time="0.528606" classname="test" file="tests\e2e\product\21-circuit-library.test.mjs"/>
-	<testcase name="a circuit that is opened for the interactive simulation is operated on the bench" time="1.683629" classname="test" file="tests\e2e\product\21-circuit-library.test.mjs"/>
-	<testcase name="the serial port shows what the board writes and sends what the user types" time="3.588262" classname="test" file="tests\e2e\product\22-serial-and-export.test.mjs"/>
-	<testcase name="the oscilloscope capture and the plotted series are saved as CSV" time="0.553325" classname="test" file="tests\e2e\product\22-serial-and-export.test.mjs"/>
-	<testcase name="the open project is compared with its saved version" time="3.145603" classname="test" file="tests\e2e\product\23-project-compare.test.mjs"/>
-	<testcase name="the open project is compared with a project file, which is read and not opened" time="0.429434" classname="test" file="tests\e2e\product\23-project-compare.test.mjs"/>
-	<testcase name="Ctrl+K lists the commands that can run now; the keyboard moves through them and Escape closes" time="3.008336" classname="test" file="tests\e2e\product\24-command-palette.test.mjs"/>
-	<testcase name="a part is found by its reference and selected; the palette then offers the commands for it" time="0.243954" classname="test" file="tests\e2e\product\24-command-palette.test.mjs"/>
-	<testcase name="a deletion from the palette is one project command, and the palette undoes it" time="0.592014" classname="test" file="tests\e2e\product\24-command-palette.test.mjs"/>
-	<testcase name="the analysis type is changed from the palette and Ctrl+Z takes the change back" time="0.433559" classname="test" file="tests\e2e\product\24-command-palette.test.mjs"/>
-	<testcase name="layouts: a preset arranges the workspace, a layout is saved under a name and applied again" time="1.039459" classname="test" file="tests\e2e\product\24-command-palette.test.mjs"/>
-	<testcase name="the context menu of a part in the project explorer runs the commands of the palette" time="0.402896" classname="test" file="tests\e2e\product\24-command-palette.test.mjs"/>
-	<testcase name="recent commands and saved layouts are kept across a restart; without a project only file commands are offered" time="2.739709" classname="test" file="tests\e2e\product\24-command-palette.test.mjs"/>
-	<testcase name="the schematic is exported as an SVG drawing that opens and draws again" time="3.065118" classname="test" file="tests\e2e\product\25-drawing-export.test.mjs"/>
-	<testcase name="the schematic is exported as a black-and-white PDF: one A4 page, embedded fonts, vectors and text" time="0.406254" classname="test" file="tests\e2e\product\25-drawing-export.test.mjs"/>
-	<testcase name="the board is exported 1:1 as a PDF with the chosen layers and the drill table of the board" time="0.714869" classname="test" file="tests\e2e\product\25-drawing-export.test.mjs"/>
-	<testcase name="the board seen from below is exported as a mirrored black-and-white SVG at the true size" time="0.328077" classname="test" file="tests\e2e\product\25-drawing-export.test.mjs"/>
-	<testcase name="the bottom copper is printed on a page of the size of the board, without a title block; a scale that does not fit is said in the dialog" time="0.877275" classname="test" file="tests\e2e\product\25-drawing-export.test.mjs"/>
-	<testcase name="the palette offers the drawings; a drawing without layers is refused with a reason" time="0.846841" classname="test" file="tests\e2e\product\25-drawing-export.test.mjs"/>
-	<testcase name="runs are kept, compared, exported as CSV and there again after a restart" time="5.588708" classname="test" file="tests\e2e\product\26-simulation-history.test.mjs"/>
-	<testcase name="a transient with hundreds of points is kept as a summary of a few kilobytes" time="3.425462" classname="test" file="tests\e2e\product\26-simulation-history.test.mjs"/>
-	<testcase name="Ctrl+F goes to the filter of the project explorer, which finds parts, nets and connections" time="4.216912" classname="test" file="tests\e2e\product\27-workspace-navigation.test.mjs"/>
-	<testcase name="the arrow keys move through the rows of the project explorer" time="0.113529" classname="test" file="tests\e2e\product\27-workspace-navigation.test.mjs"/>
-	<testcase name="Alt+← and Alt+→ go back and forward through the selections and skip what was deleted" time="0.876217" classname="test" file="tests\e2e\product\27-workspace-navigation.test.mjs"/>
-	<testcase name="the context menu of a library part places it and keeps it among the favourites" time="1.732326" classname="test" file="tests\e2e\product\27-workspace-navigation.test.mjs"/>
-	<testcase name="the parking sensor shows the distance that is set while it runs" time="5.187952" classname="test" file="tests\e2e\product\28-programs-and-screens.test.mjs"/>
-	<testcase name="a mistake in the program is named with its line; the corrected program runs; a program is written from the wiring" time="7.182497" classname="test" file="tests\e2e\product\28-programs-and-screens.test.mjs"/>
-	<testcase name="the smart station: display, ring, servo, warning light and buzzer follow the controls" time="7.349256" classname="test" file="tests\e2e\product\28-programs-and-screens.test.mjs"/>
-	<testcase name="starts on the Turkish welcome screen" time="0.828803" classname="test" file="tests\e2e\shell\01-startup-navigation.test.mjs"/>
-	<testcase name="creates a new project and shows the engineering workspace" time="0.368884" classname="test" file="tests\e2e\shell\01-startup-navigation.test.mjs"/>
-	<testcase name="offers the compact Turkish menu bar" time="0.149840" classname="test" file="tests\e2e\shell\01-startup-navigation.test.mjs"/>
-	<testcase name="provides labelled toolbar controls and keeps simulation controls disabled" time="0.034493" classname="test" file="tests\e2e\shell\01-startup-navigation.test.mjs"/>
-	<testcase name="navigates between the five workspaces and marks missing modules honestly" time="0.249960" classname="test" file="tests\e2e\shell\01-startup-navigation.test.mjs"/>
-	<testcase name="shows the organized component library without inventing components" time="0.058971" classname="test" file="tests\e2e\shell\01-startup-navigation.test.mjs"/>
-	<testcase name="collapses and restores every panel; diagnostics stay collapsed by default" time="0.386597" classname="test" file="tests\e2e\shell\01-startup-navigation.test.mjs"/>
-	<testcase name="keeps the 3D workspace dominant and offers camera, selection and fullscreen controls" time="0.364523" classname="test" file="tests\e2e\shell\01-startup-navigation.test.mjs"/>
-	<testcase name="reports real status information only" time="0.015415" classname="test" file="tests\e2e\shell\01-startup-navigation.test.mjs"/>
-	<testcase name="opens settings, switches the interface language and persists the choice" time="0.590944" classname="test" file="tests\e2e\shell\01-startup-navigation.test.mjs"/>
-	<testcase name="shows help, shortcuts, module manager and about with real version data" time="1.216156" classname="test" file="tests\e2e\shell\01-startup-navigation.test.mjs"/>
-	<testcase name="finishes without console errors" time="0.000348" classname="test" file="tests\e2e\shell\01-startup-navigation.test.mjs"/>
-	<testcase name="opens a sample circuit and shows only properties relevant to the selection" time="1.369460" classname="test" file="tests\e2e\shell\02-project-lifecycle.test.mjs"/>
-	<testcase name="edits parameters, position and names as undoable commands" time="0.534886" classname="test" file="tests\e2e\shell\02-project-lifecycle.test.mjs"/>
-	<testcase name="saves with &quot;Farklı Kaydet&quot; atomically and keeps a backup on the next save" time="0.386618" classname="test" file="tests\e2e\shell\02-project-lifecycle.test.mjs"/>
-	<testcase name="lists the saved project under recent projects and reloads it unchanged" time="0.190558" classname="test" file="tests\e2e\shell\02-project-lifecycle.test.mjs"/>
-	<testcase name="refuses corrupted or unsupported files without modifying them" time="0.739521" classname="test" file="tests\e2e\shell\02-project-lifecycle.test.mjs"/>
-	<testcase name="opens files with dangling references and lists every problem in Turkish" time="0.183925" classname="test" file="tests\e2e\shell\02-project-lifecycle.test.mjs"/>
-	<testcase name="asks before discarding unsaved changes - on close and on window close" time="0.232506" classname="test" file="tests\e2e\shell\02-project-lifecycle.test.mjs"/>
-	<testcase name="validates in a background worker, exports and imports" time="0.896208" classname="test" file="tests\e2e\shell\02-project-lifecycle.test.mjs"/>
-	<testcase name="opens a project passed on the command line and hands files over to the running instance" time="2.812395" classname="test" file="tests\e2e\shell\02-project-lifecycle.test.mjs"/>
-	<testcase name="finishes without console errors" time="0.000331" classname="test" file="tests\e2e\shell\02-project-lifecycle.test.mjs"/>
-	<testcase name="the autosave timer writes a recovery snapshot of unsaved work" time="10.596103" classname="test" file="tests\e2e\shell\03-autosave-recovery.test.mjs"/>
-	<testcase name="after an unclean exit the snapshot is offered and restores the work" time="2.720502" classname="test" file="tests\e2e\shell\03-autosave-recovery.test.mjs"/>
-	<testcase name="saving removes the snapshot" time="0.044226" classname="test" file="tests\e2e\shell\03-autosave-recovery.test.mjs"/>
-	<testcase name="autosave can keep the saved project file up to date when enabled" time="0.092290" classname="test" file="tests\e2e\shell\03-autosave-recovery.test.mjs"/>
-	<testcase name="a discarded snapshot is deleted and not offered again" time="4.324922" classname="test" file="tests\e2e\shell\03-autosave-recovery.test.mjs"/>
-	<testcase name="a simulation module registered later enables the simulation controls" time="0.838825" classname="test" file="tests\e2e\shell\04-module-integration.test.mjs"/>
-	<testcase name="the host hands a contract-conformant request to the module and shows only what it reports" time="0.245251" classname="test" file="tests\e2e\shell\04-module-integration.test.mjs"/>
-	<testcase name="a component library is validated against the contract before it reaches the interface" time="0.266521" classname="test" file="tests\e2e\shell\04-module-integration.test.mjs"/>
-	<testcase name="a 3D engine takes over the viewport and receives the host controls" time="1.151045" classname="test" file="tests\e2e\shell\04-module-integration.test.mjs"/>
-	<testcase name="schematic and PCB workspaces follow the declared capabilities" time="0.567597" classname="test" file="tests\e2e\shell\04-module-integration.test.mjs"/>
-	<testcase name="a failing or incompatible module is isolated and reported" time="0.115662" classname="test" file="tests\e2e\shell\04-module-integration.test.mjs"/>
-	<testcase name="deactivating a module withdraws its functions again" time="0.046850" classname="test" file="tests\e2e\shell\04-module-integration.test.mjs"/>
-	<testcase name="finishes without unexpected console errors" time="0.000295" classname="test" file="tests\e2e\shell\04-module-integration.test.mjs"/>
-	<!-- tests 152 -->
+	<testcase name="the renderer is sandboxed, isolated and has no Node.js access" time="15.954552" classname="test" file="tests\e2e\product\05-security-layout.test.mjs"/>
+	<testcase name="a strict Content Security Policy is delivered and enforced" time="0.143003" classname="test" file="tests\e2e\product\05-security-layout.test.mjs"/>
+	<testcase name="no request can leave the computer and no window can be opened" time="0.017468" classname="test" file="tests\e2e\product\05-security-layout.test.mjs"/>
+	<testcase name="the application protocol serves only files of the application" time="0.023753" classname="test" file="tests\e2e\product\05-security-layout.test.mjs"/>
+	<testcase name="IPC payloads are validated and paths never come from the renderer" time="0.025437" classname="test" file="tests\e2e\product\05-security-layout.test.mjs"/>
+	<testcase name="blocked attempts are written to the local log; user data stays in the chosen folder" time="0.322650" classname="test" file="tests\e2e\product\05-security-layout.test.mjs"/>
+	<testcase name="the layout adapts to common desktop sizes and keeps the workspace dominant" time="2.619655" classname="test" file="tests\e2e\product\05-security-layout.test.mjs"/>
+	<testcase name="the product build starts without the test hook and behaves the same" time="3.531791" classname="test" file="tests\e2e\product\05-security-layout.test.mjs"/>
+	<testcase name="navigation away from the application is blocked" time="4.634736" classname="test" file="tests\e2e\product\05-security-layout.test.mjs"/>
+	<testcase name="starts in Turkish and activates the four modules of the product" time="5.430289" classname="test" file="tests\e2e\product\06-product-shell.test.mjs"/>
+	<testcase name="offers the five workspaces and every one of them is available" time="1.150694" classname="test" file="tests\e2e\product\06-product-shell.test.mjs"/>
+	<testcase name="lists the 1793 real components with search, categories and capability indicators" time="4.086810" classname="test" file="tests\e2e\product\06-product-shell.test.mjs"/>
+	<testcase name="files the parts of the expansion package under groups and says that their data is not verified" time="1.791771" classname="test" file="tests\e2e\product\06-product-shell.test.mjs"/>
+	<testcase name="changes graphics quality and language in the settings and keeps them" time="1.088175" classname="test" file="tests\e2e\product\06-product-shell.test.mjs"/>
+	<testcase name="shows the modules with their real versions and the application version" time="1.459207" classname="test" file="tests\e2e\product\06-product-shell.test.mjs"/>
+	<testcase name="1–3: a new project gets real components from the library, placed with the mouse" time="6.530250" classname="test" file="tests\e2e\product\07-reference-workflow.test.mjs"/>
+	<testcase name="4–5: jumper wires drawn with the wire tool complete the circuit; the nets are the expected ones" time="2.765332" classname="test" file="tests\e2e\product\07-reference-workflow.test.mjs"/>
+	<testcase name="6–8: the simulation computes the circuit; the LED follows the computed current" time="2.103567" classname="test" file="tests\e2e\product\07-reference-workflow.test.mjs"/>
+	<testcase name="9–10: the schematic shows the same components, pins and nets, and edits them in the same project" time="0.780235" classname="test" file="tests\e2e\product\07-reference-workflow.test.mjs"/>
+	<testcase name="10: the netlist of the schematic names the parts, values and nets of the project and is written to a file" time="0.260681" classname="test" file="tests\e2e\product\07-reference-workflow.test.mjs"/>
+	<testcase name="10: the export menu writes the circuit as a SPICE netlist, as the simulation engine solves it" time="0.158354" classname="test" file="tests\e2e\product\07-reference-workflow.test.mjs"/>
+	<testcase name="11–12: the parts are transferred to the board; breadboard and wires are not; footprints are assigned" time="1.458334" classname="test" file="tests\e2e\product\07-reference-workflow.test.mjs"/>
+	<testcase name="13–14: the board is routed automatically and passes the design rule check" time="0.802364" classname="test" file="tests\e2e\product\07-reference-workflow.test.mjs"/>
+	<testcase name="15: the 3D view of the board shows the routed board with the models of the component library" time="1.439836" classname="test" file="tests\e2e\product\07-reference-workflow.test.mjs"/>
+	<testcase name="16: manufacturing files are generated, checked and written; open issues are stated" time="0.389571" classname="test" file="tests\e2e\product\07-reference-workflow.test.mjs"/>
+	<testcase name="17–19: the project is saved, the application closed and started again; everything is restored" time="5.601683" classname="test" file="tests\e2e\product\07-reference-workflow.test.mjs"/>
+	<testcase name="an Arduino Uno with an LED on D13 is built on the bench" time="9.174383" classname="test" file="tests\e2e\product\08-instruments-and-sync.test.mjs"/>
+	<testcase name="the board runs an example program and the oscilloscope measures its square wave" time="1.191220" classname="test" file="tests\e2e\product\08-instruments-and-sync.test.mjs"/>
+	<testcase name="the logic analyzer shows the same square wave for a channel on the net of D13" time="0.327197" classname="test" file="tests\e2e\product\08-instruments-and-sync.test.mjs"/>
+	<testcase name="a component added in the schematic exists in the project and waits for its place on the bench" time="1.607527" classname="test" file="tests\e2e\product\08-instruments-and-sync.test.mjs"/>
+	<testcase name="a physical connection cannot be removed from the schematic; the user is told why" time="0.350619" classname="test" file="tests\e2e\product\08-instruments-and-sync.test.mjs"/>
+	<testcase name="the welcome screen offers the examples of the examples folder" time="1.785821" classname="test" file="tests\e2e\product\09-example-projects.test.mjs"/>
+	<testcase name="&quot;Buton ile LED&quot;: the LED is dark until the button is pressed, then carries the analytic current; the board is routed" time="5.375153" classname="test" file="tests\e2e\product\09-example-projects.test.mjs"/>
+	<testcase name="&quot;Gerilim Bölücü&quot;: the tap voltage is the divider ratio of the values in the file" time="4.235472" classname="test" file="tests\e2e\product\09-example-projects.test.mjs"/>
+	<testcase name="&quot;Gerilim Bölücü&quot;: a DC sweep of the battery and an AC sweep with the battery as the input follow the divider ratio" time="4.125879" classname="test" file="tests\e2e\product\09-example-projects.test.mjs"/>
+	<testcase name="&quot;RC Şarj Devresi&quot;: the capacitor voltage follows 9 V · (1 − e^(−t/τ))" time="3.650585" classname="test" file="tests\e2e\product\09-example-projects.test.mjs"/>
+	<testcase name="&quot;Arduino ile Yanıp Sönen LED&quot;: the program switches the LED every half second of simulated time" time="5.995081" classname="test" file="tests\e2e\product\09-example-projects.test.mjs"/>
+	<testcase name="the example is the expected circuit" time="4.272597" classname="test" file="tests\e2e\product\10-bench-editing.test.mjs"/>
+	<testcase name="a part is moved with the mouse: its position changes in the project, its wires stay attached" time="1.022000" classname="test" file="tests\e2e\product\10-bench-editing.test.mjs"/>
+	<testcase name="the R key turns the selected part by a quarter turn" time="0.048962" classname="test" file="tests\e2e\product\10-bench-editing.test.mjs"/>
+	<testcase name="pulling the LED out of the breadboard opens the circuit; undo seats it again" time="0.989995" classname="test" file="tests\e2e\product\10-bench-editing.test.mjs"/>
+	<testcase name="a wire is selected with a click and removed with Delete; undo brings the connection back" time="0.056958" classname="test" file="tests\e2e\product\10-bench-editing.test.mjs"/>
+	<testcase name="a component is dragged out of the library and dropped onto the breadboard: it is seated where it is dropped" time="0.896208" classname="test" file="tests\e2e\product\10-bench-editing.test.mjs"/>
+	<testcase name="the keyboard edits the bench: arrow keys nudge the selected part by a grid step, Ctrl+D duplicates it" time="0.111362" classname="test" file="tests\e2e\product\10-bench-editing.test.mjs"/>
+	<testcase name="an RC low-pass is built on the breadboard, without a source of its own" time="5.948546" classname="test" file="tests\e2e\product\11-generator-ac-sweep.test.mjs"/>
+	<testcase name="the function generator drives an AC sweep; the plot shows the corner frequency of the circuit" time="0.800368" classname="test" file="tests\e2e\product\11-generator-ac-sweep.test.mjs"/>
+	<testcase name="at the corner frequency the oscilloscope shows the sine attenuated to 1/√2" time="0.670825" classname="test" file="tests\e2e\product\11-generator-ac-sweep.test.mjs"/>
+	<testcase name="the adjustable DC supply sets its voltage; a capacitor takes no direct current" time="0.544476" classname="test" file="tests\e2e\product\11-generator-ac-sweep.test.mjs"/>
+	<testcase name="an AC sweep without an input is refused with a note that says what to connect" time="0.127283" classname="test" file="tests\e2e\product\11-generator-ac-sweep.test.mjs"/>
+	<testcase name="a live simulation follows the push button while it runs; it is paused, resumed and stopped" time="6.614648" classname="test" file="tests\e2e\product\12-live-and-instruments.test.mjs"/>
+	<testcase name="computed voltages and currents are shown as labels in the 3D view on request, in Turkish number format" time="5.655399" classname="test" file="tests\e2e\product\12-live-and-instruments.test.mjs"/>
+	<testcase name="the probes of the multimeter are taken from the selection of the 3D view" time="5.315820" classname="test" file="tests\e2e\product\12-live-and-instruments.test.mjs"/>
+	<testcase name="a compiled program is loaded from a HEX file of the user and runs; a file that is no program is refused" time="5.215720" classname="test" file="tests\e2e\product\12-live-and-instruments.test.mjs"/>
+	<testcase name="parts of the expansion package are put on the bench; an IC turns by itself to straddle the channel" time="7.040184" classname="test" file="tests\e2e\product\13-expansion-parts.test.mjs"/>
+	<testcase name="jumper wires connect leads in holes and the leads of the part that stands free" time="4.494194" classname="test" file="tests\e2e\product\13-expansion-parts.test.mjs"/>
+	<testcase name="the simulation takes the parts in with the models of their families and says what the circuit lacks" time="0.473931" classname="test" file="tests\e2e\product\13-expansion-parts.test.mjs"/>
+	<testcase name="the schematic draws the parts with the pin numbers of the parts" time="0.770050" classname="test" file="tests\e2e\product\13-expansion-parts.test.mjs"/>
+	<testcase name="the parts go to the board with their land patterns, are routed and pass the design rule check" time="1.654975" classname="test" file="tests\e2e\product\13-expansion-parts.test.mjs"/>
+	<testcase name="the 3D view of the board shows the models of the package on their pads" time="1.314902" classname="test" file="tests\e2e\product\13-expansion-parts.test.mjs"/>
+	<testcase name="the manufacturing export states that the generated land pattern is not verified" time="0.173541" classname="test" file="tests\e2e\product\13-expansion-parts.test.mjs"/>
+	<testcase name="the project is saved, the application closed and started again; the parts are all there" time="2.716767" classname="test" file="tests\e2e\product\13-expansion-parts.test.mjs"/>
+	<testcase name="the wires of the 9 V battery leave its studs through a snap connector and never run through the cell" time="4.376685" classname="test" file="tests\e2e\product\14-wire-terminals.test.mjs"/>
+	<testcase name="a motor jumper clears the unrelated meter on placement, rotation and removal without changing pins, waypoints, or nets" time="8.039705" classname="test" file="tests\e2e\product\15-wire-obstacles.test.mjs"/>
+	<testcase name="a transistor switch is built on an empty bench from library parts and jumper wires" time="11.082577" classname="test" file="tests\e2e\product\16-scratch-to-board.test.mjs"/>
+	<testcase name="the schematic of the circuit is drawn on its own: six symbols, every net wired" time="0.254150" classname="test" file="tests\e2e\product\16-scratch-to-board.test.mjs"/>
+	<testcase name="one click each: recommended footprint, transfer, automatic placement" time="0.505716" classname="test" file="tests\e2e\product\16-scratch-to-board.test.mjs"/>
+	<testcase name="the board is set to the size its parts need: offered after the placement, one click, one undo step" time="0.302441" classname="test" file="tests\e2e\product\16-scratch-to-board.test.mjs"/>
+	<testcase name="the board routes completely, passes the design rule check and its production files are not blocked" time="0.458583" classname="test" file="tests\e2e\product\16-scratch-to-board.test.mjs"/>
+	<testcase name="the project file brings the circuit and its board back after the application was closed" time="2.724545" classname="test" file="tests\e2e\product\16-scratch-to-board.test.mjs"/>
+	<testcase name="tabs that do not fit are announced by an arrow and brought in by it" time="3.121921" classname="test" file="tests\e2e\product\17-workbench-layout.test.mjs"/>
+	<testcase name="the result tables fit the panel and the analysis settings are not cut off" time="0.639044" classname="test" file="tests\e2e\product\17-workbench-layout.test.mjs"/>
+	<testcase name="the line between the laboratory and the workbench is a handle" time="0.227524" classname="test" file="tests\e2e\product\17-workbench-layout.test.mjs"/>
+	<testcase name="a run that fails says why, in the workbench itself" time="0.250215" classname="test" file="tests\e2e\product\17-workbench-layout.test.mjs"/>
+	<testcase name="an empty bench says where to start, and stops saying it with the first part" time="4.271903" classname="test" file="tests\e2e\product\18-bench-extras.test.mjs"/>
+	<testcase name="a seated resistor is duplicated into the next free holes of the board (Edit menu)" time="0.637768" classname="test" file="tests\e2e\product\18-bench-extras.test.mjs"/>
+	<testcase name="the Edit menu turns the selected part, as the R key does" time="0.614669" classname="test" file="tests\e2e\product\18-bench-extras.test.mjs"/>
+	<testcase name="a view that was turned by hand is not shown as a named view any more" time="1.189624" classname="test" file="tests\e2e\product\18-bench-extras.test.mjs"/>
+	<testcase name="the shortcut list covers the bench and the editors" time="0.525930" classname="test" file="tests\e2e\product\18-bench-extras.test.mjs"/>
+	<testcase name="the wire colour is chosen before drawing and changed afterwards" time="6.512403" classname="test" file="tests\e2e\product\19-interactive-instruments.test.mjs"/>
+	<testcase name="the library offers the wire colours in its wires category" time="0.196833" classname="test" file="tests\e2e\product\19-interactive-instruments.test.mjs"/>
+	<testcase name="the multimeter shows the simulated battery voltage on its own screen" time="1.074068" classname="test" file="tests\e2e\product\19-interactive-instruments.test.mjs"/>
+	<testcase name="the selector of the multimeter is turned on the model and the reading follows" time="0.543128" classname="test" file="tests\e2e\product\19-interactive-instruments.test.mjs"/>
+	<testcase name="a push button on the bench is pressed by holding the mouse on its cap" time="0.516328" classname="test" file="tests\e2e\product\19-interactive-instruments.test.mjs"/>
+	<testcase name="a connection of the schematic is made on the bench with one click, where there is room for a wire" time="0.192105" classname="test" file="tests\e2e\product\19-interactive-instruments.test.mjs"/>
+	<testcase name="a project of version 0.10.0 passed on the command line gets the definitions of today: its button is pressed on the model" time="4.026133" classname="test" file="tests\e2e\product\20-older-projects-and-board-reset.test.mjs"/>
+	<testcase name="the reset button of the Arduino holds the program while it is pressed and starts it again when it is let go" time="7.117590" classname="test" file="tests\e2e\product\20-older-projects-and-board-reset.test.mjs"/>
+	<testcase name="the welcome screen offers the library; the browser lists, searches and filters its circuits" time="3.024753" classname="test" file="tests\e2e\product\21-circuit-library.test.mjs"/>
+	<testcase name="a circuit is opened as an unsaved copy and gives the documented values in the simulation" time="3.167046" classname="test" file="tests\e2e\product\21-circuit-library.test.mjs"/>
+	<testcase name="the schematic of a library circuit is drawn from its nets and its board is made with the steps of the PCB workspace" time="2.502362" classname="test" file="tests\e2e\product\21-circuit-library.test.mjs"/>
+	<testcase name="unsaved work is not thrown away when a circuit of the library is opened" time="0.407936" classname="test" file="tests\e2e\product\21-circuit-library.test.mjs"/>
+	<testcase name="a circuit that is opened for the interactive simulation is operated on the bench" time="1.659818" classname="test" file="tests\e2e\product\21-circuit-library.test.mjs"/>
+	<testcase name="the serial port shows what the board writes and sends what the user types" time="4.048397" classname="test" file="tests\e2e\product\22-serial-and-export.test.mjs"/>
+	<testcase name="the oscilloscope capture and the plotted series are saved as CSV" time="0.596755" classname="test" file="tests\e2e\product\22-serial-and-export.test.mjs"/>
+	<testcase name="the open project is compared with its saved version" time="3.303459" classname="test" file="tests\e2e\product\23-project-compare.test.mjs"/>
+	<testcase name="the open project is compared with a project file, which is read and not opened" time="0.492557" classname="test" file="tests\e2e\product\23-project-compare.test.mjs"/>
+	<testcase name="Ctrl+K lists the commands that can run now; the keyboard moves through them and Escape closes" time="3.329679" classname="test" file="tests\e2e\product\24-command-palette.test.mjs"/>
+	<testcase name="a part is found by its reference and selected; the palette then offers the commands for it" time="0.296965" classname="test" file="tests\e2e\product\24-command-palette.test.mjs"/>
+	<testcase name="a deletion from the palette is one project command, and the palette undoes it" time="0.702000" classname="test" file="tests\e2e\product\24-command-palette.test.mjs"/>
+	<testcase name="the analysis type is changed from the palette and Ctrl+Z takes the change back" time="0.477808" classname="test" file="tests\e2e\product\24-command-palette.test.mjs"/>
+	<testcase name="layouts: a preset arranges the workspace, a layout is saved under a name and applied again" time="1.155022" classname="test" file="tests\e2e\product\24-command-palette.test.mjs"/>
+	<testcase name="the context menu of a part in the project explorer runs the commands of the palette" time="0.356604" classname="test" file="tests\e2e\product\24-command-palette.test.mjs"/>
+	<testcase name="recent commands and saved layouts are kept across a restart; without a project only file commands are offered" time="3.197124" classname="test" file="tests\e2e\product\24-command-palette.test.mjs"/>
+	<testcase name="the schematic is exported as an SVG drawing that opens and draws again" time="3.307446" classname="test" file="tests\e2e\product\25-drawing-export.test.mjs"/>
+	<testcase name="the schematic is exported as a black-and-white PDF: one A4 page, embedded fonts, vectors and text" time="0.534450" classname="test" file="tests\e2e\product\25-drawing-export.test.mjs"/>
+	<testcase name="the board is exported 1:1 as a PDF with the chosen layers and the drill table of the board" time="0.721210" classname="test" file="tests\e2e\product\25-drawing-export.test.mjs"/>
+	<testcase name="the board seen from below is exported as a mirrored black-and-white SVG at the true size" time="0.357956" classname="test" file="tests\e2e\product\25-drawing-export.test.mjs"/>
+	<testcase name="the bottom copper is printed on a page of the size of the board, without a title block; a scale that does not fit is said in the dialog" time="0.987204" classname="test" file="tests\e2e\product\25-drawing-export.test.mjs"/>
+	<testcase name="the palette offers the drawings; a drawing without layers is refused with a reason" time="0.870769" classname="test" file="tests\e2e\product\25-drawing-export.test.mjs"/>
+	<testcase name="runs are kept, compared, exported as CSV and there again after a restart" time="6.302521" classname="test" file="tests\e2e\product\26-simulation-history.test.mjs"/>
+	<testcase name="a transient with hundreds of points is kept as a summary of a few kilobytes" time="3.925010" classname="test" file="tests\e2e\product\26-simulation-history.test.mjs"/>
+	<testcase name="Ctrl+F goes to the filter of the project explorer, which finds parts, nets and connections" time="3.363985" classname="test" file="tests\e2e\product\27-workspace-navigation.test.mjs"/>
+	<testcase name="the arrow keys move through the rows of the project explorer" time="0.060959" classname="test" file="tests\e2e\product\27-workspace-navigation.test.mjs"/>
+	<testcase name="Alt+← and Alt+→ go back and forward through the selections and skip what was deleted" time="0.848179" classname="test" file="tests\e2e\product\27-workspace-navigation.test.mjs"/>
+	<testcase name="the context menu of a library part places it and keeps it among the favourites" time="2.020587" classname="test" file="tests\e2e\product\27-workspace-navigation.test.mjs"/>
+	<testcase name="the parking sensor shows the distance that is set while it runs" time="5.121017" classname="test" file="tests\e2e\product\28-programs-and-screens.test.mjs"/>
+	<testcase name="a mistake in the program is named with its line; the corrected program runs; a program is written from the wiring" time="7.535155" classname="test" file="tests\e2e\product\28-programs-and-screens.test.mjs"/>
+	<testcase name="the smart station: display, ring, servo, warning light and buzzer follow the controls" time="6.909021" classname="test" file="tests\e2e\product\28-programs-and-screens.test.mjs"/>
+	<testcase name="a new user meets the simple view: three ways to begin, pictures of the usual parts, one run button" time="3.003241" classname="test" file="tests\e2e\product\29-simple-view.test.mjs"/>
+	<testcase name="a circuit is built and run with the controls of the simple view alone; one line names the next step" time="5.562882" classname="test" file="tests\e2e\product\29-simple-view.test.mjs"/>
+	<testcase name="the values of a part stand in a card over the bench that comes and goes with the selection" time="0.423325" classname="test" file="tests\e2e\product\29-simple-view.test.mjs"/>
+	<testcase name="the simulation workspace has five tabs at most and one menu for the instruments" time="0.223710" classname="test" file="tests\e2e\product\29-simple-view.test.mjs"/>
+	<testcase name="the messages open from the status bar" time="0.069458" classname="test" file="tests\e2e\product\29-simple-view.test.mjs"/>
+	<testcase name="the detailed view is one click away, keeps the project as it is, and is remembered" time="3.054841" classname="test" file="tests\e2e\product\29-simple-view.test.mjs"/>
+	<testcase name="a circuit with a board shows its code; nothing overlaps on small windows and in English" time="4.988232" classname="test" file="tests\e2e\product\29-simple-view.test.mjs"/>
+	<testcase name="the hints can be switched off for good" time="0.124249" classname="test" file="tests\e2e\product\29-simple-view.test.mjs"/>
+	<testcase name="starts on the Turkish welcome screen" time="1.471905" classname="test" file="tests\e2e\shell\01-startup-navigation.test.mjs"/>
+	<testcase name="creates a new project and shows the engineering workspace" time="0.449141" classname="test" file="tests\e2e\shell\01-startup-navigation.test.mjs"/>
+	<testcase name="offers the compact Turkish menu bar" time="0.191213" classname="test" file="tests\e2e\shell\01-startup-navigation.test.mjs"/>
+	<testcase name="provides labelled toolbar controls and keeps simulation controls disabled" time="0.061378" classname="test" file="tests\e2e\shell\01-startup-navigation.test.mjs"/>
+	<testcase name="navigates between the five workspaces and marks missing modules honestly" time="0.279999" classname="test" file="tests\e2e\shell\01-startup-navigation.test.mjs"/>
+	<testcase name="shows the organized component library without inventing components" time="0.066516" classname="test" file="tests\e2e\shell\01-startup-navigation.test.mjs"/>
+	<testcase name="collapses and restores every panel; diagnostics stay collapsed by default" time="0.499154" classname="test" file="tests\e2e\shell\01-startup-navigation.test.mjs"/>
+	<testcase name="keeps the 3D workspace dominant and offers camera, selection and fullscreen controls" time="0.523707" classname="test" file="tests\e2e\shell\01-startup-navigation.test.mjs"/>
+	<testcase name="reports real status information only" time="0.018247" classname="test" file="tests\e2e\shell\01-startup-navigation.test.mjs"/>
+	<testcase name="opens settings, switches the interface language and persists the choice" time="0.636585" classname="test" file="tests\e2e\shell\01-startup-navigation.test.mjs"/>
+	<testcase name="shows help, shortcuts, module manager and about with real version data" time="1.257537" classname="test" file="tests\e2e\shell\01-startup-navigation.test.mjs"/>
+	<testcase name="finishes without console errors" time="0.000180" classname="test" file="tests\e2e\shell\01-startup-navigation.test.mjs"/>
+	<testcase name="opens a sample circuit and shows only properties relevant to the selection" time="1.185333" classname="test" file="tests\e2e\shell\02-project-lifecycle.test.mjs"/>
+	<testcase name="edits parameters, position and names as undoable commands" time="0.460534" classname="test" file="tests\e2e\shell\02-project-lifecycle.test.mjs"/>
+	<testcase name="saves with &quot;Farklı Kaydet&quot; atomically and keeps a backup on the next save" time="0.240802" classname="test" file="tests\e2e\shell\02-project-lifecycle.test.mjs"/>
+	<testcase name="lists the saved project under recent projects and reloads it unchanged" time="0.196264" classname="test" file="tests\e2e\shell\02-project-lifecycle.test.mjs"/>
+	<testcase name="refuses corrupted or unsupported files without modifying them" time="0.687324" classname="test" file="tests\e2e\shell\02-project-lifecycle.test.mjs"/>
+	<testcase name="opens files with dangling references and lists every problem in Turkish" time="0.172543" classname="test" file="tests\e2e\shell\02-project-lifecycle.test.mjs"/>
+	<testcase name="asks before discarding unsaved changes - on close and on window close" time="0.250151" classname="test" file="tests\e2e\shell\02-project-lifecycle.test.mjs"/>
+	<testcase name="validates in a background worker, exports and imports" time="0.379742" classname="test" file="tests\e2e\shell\02-project-lifecycle.test.mjs"/>
+	<testcase name="opens a project passed on the command line and hands files over to the running instance" time="2.165404" classname="test" file="tests\e2e\shell\02-project-lifecycle.test.mjs"/>
+	<testcase name="finishes without console errors" time="0.000356" classname="test" file="tests\e2e\shell\02-project-lifecycle.test.mjs"/>
+	<testcase name="the autosave timer writes a recovery snapshot of unsaved work" time="10.648771" classname="test" file="tests\e2e\shell\03-autosave-recovery.test.mjs"/>
+	<testcase name="after an unclean exit the snapshot is offered and restores the work" time="2.803811" classname="test" file="tests\e2e\shell\03-autosave-recovery.test.mjs"/>
+	<testcase name="saving removes the snapshot" time="0.057958" classname="test" file="tests\e2e\shell\03-autosave-recovery.test.mjs"/>
+	<testcase name="autosave can keep the saved project file up to date when enabled" time="0.085178" classname="test" file="tests\e2e\shell\03-autosave-recovery.test.mjs"/>
+	<testcase name="a discarded snapshot is deleted and not offered again" time="4.024107" classname="test" file="tests\e2e\shell\03-autosave-recovery.test.mjs"/>
+	<testcase name="a simulation module registered later enables the simulation controls" time="0.956962" classname="test" file="tests\e2e\shell\04-module-integration.test.mjs"/>
+	<testcase name="the host hands a contract-conformant request to the module and shows only what it reports" time="0.278446" classname="test" file="tests\e2e\shell\04-module-integration.test.mjs"/>
+	<testcase name="a component library is validated against the contract before it reaches the interface" time="0.334577" classname="test" file="tests\e2e\shell\04-module-integration.test.mjs"/>
+	<testcase name="a 3D engine takes over the viewport and receives the host controls" time="1.166864" classname="test" file="tests\e2e\shell\04-module-integration.test.mjs"/>
+	<testcase name="schematic and PCB workspaces follow the declared capabilities" time="0.657279" classname="test" file="tests\e2e\shell\04-module-integration.test.mjs"/>
+	<testcase name="a failing or incompatible module is isolated and reported" time="0.133724" classname="test" file="tests\e2e\shell\04-module-integration.test.mjs"/>
+	<testcase name="deactivating a module withdraws its functions again" time="0.053094" classname="test" file="tests\e2e\shell\04-module-integration.test.mjs"/>
+	<testcase name="finishes without unexpected console errors" time="0.000449" classname="test" file="tests\e2e\shell\04-module-integration.test.mjs"/>
+	<!-- tests 160 -->
 	<!-- suites 0 -->
-	<!-- pass 152 -->
+	<!-- pass 160 -->
 	<!-- fail 0 -->
 	<!-- cancelled 0 -->
 	<!-- skipped 0 -->
 	<!-- todo 0 -->
-	<!-- duration_ms 571857.4766 -->
+	<!-- duration_ms 657400.2619 -->
 </testsuites>

@@ -1,6 +1,7 @@
 /** Texts of the simulation workspace. Turkish is the language of the product; English follows the application setting. */
 const tr = {
   analysis: 'Analiz',
+  instruments: 'Ölçü aletleri',
   analysisType: 'Analiz türü',
   'analysis.dc-operating-point': 'DC çalışma noktası',
   'analysis.transient': 'Geçici durum (zaman)',
@@ -320,6 +321,7 @@ export type StringKey = keyof typeof tr;
 
 const en: Record<StringKey, string> = {
   analysis: 'Analysis',
+  instruments: 'Instruments',
   analysisType: 'Analysis type',
   'analysis.dc-operating-point': 'DC operating point',
   'analysis.transient': 'Transient (time)',

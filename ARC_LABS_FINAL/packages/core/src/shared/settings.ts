@@ -12,6 +12,13 @@ export type PowerPreference = (typeof POWER_PREFERENCES)[number];
 export const GRAPHICS_QUALITIES = ['low', 'medium', 'high'] as const;
 export type GraphicsQuality = (typeof GRAPHICS_QUALITIES)[number];
 
+/**
+ * How much of the interface is shown. `simple` keeps what a circuit is built with and folds the
+ * expert controls away; `full` shows everything. No function is missing in either of them.
+ */
+export const VIEW_MODES = ['simple', 'full'] as const;
+export type ViewMode = (typeof VIEW_MODES)[number];
+
 export interface AppSettings {
   settingsVersion: 1;
   language: Language;
@@ -31,6 +38,9 @@ export interface AppSettings {
     rightPanelWidth: number;
     bottomPanelHeight: number;
     showPerformance: boolean;
+    mode: ViewMode;
+    /** The simple view points at the next step of a new circuit. */
+    hints: boolean;
   };
   viewport: {
     gridVisible: boolean;
@@ -92,6 +102,8 @@ export const DEFAULT_SETTINGS: AppSettings = {
     rightPanelWidth: 296,
     bottomPanelHeight: 220,
     showPerformance: true,
+    mode: 'simple',
+    hints: true,
   },
   viewport: { gridVisible: true, powerPreference: 'default', quality: 'medium' },
   performance: { hardwareAcceleration: true },
@@ -169,6 +181,8 @@ export function sanitizeSettings(input: unknown): AppSettings {
       rightPanelWidth: asNumber(ui.rightPanelWidth, defaults.ui.rightPanelWidth, SETTINGS_LIMITS.rightPanelWidth),
       bottomPanelHeight: asNumber(ui.bottomPanelHeight, defaults.ui.bottomPanelHeight, SETTINGS_LIMITS.bottomPanelHeight),
       showPerformance: asBoolean(ui.showPerformance, defaults.ui.showPerformance),
+      mode: VIEW_MODES.find((entry) => entry === ui.mode) ?? defaults.ui.mode,
+      hints: asBoolean(ui.hints, defaults.ui.hints),
     },
     viewport: {
       gridVisible: asBoolean(viewport.gridVisible, defaults.viewport.gridVisible),

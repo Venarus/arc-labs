@@ -216,6 +216,36 @@
   margin-left: auto;
 }
 
+/* The simple view: one line with the state of the run, the labels of the 3D view and how the circuit is computed. */
+.nl-sim-sidebar[data-view='simple'] {
+  align-items: center;
+  padding: 4px 12px;
+}
+
+.nl-sim-sidebar[data-view='simple'] .nl-sim-analysis {
+  order: 3;
+  flex-basis: 100%;
+  padding-bottom: 6px;
+}
+
+.nl-sim-more {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 26px;
+  padding: 0 9px;
+  border: 1px solid var(--nl-line-2);
+  border-radius: var(--nl-radius);
+  color: var(--nl-fg-2);
+}
+
+.nl-sim-more:hover,
+.nl-sim-more[aria-expanded='true'] {
+  border-color: var(--nl-line-3);
+  background: var(--nl-bg-3);
+  color: var(--nl-fg-0);
+}
+
 .nl-sim-display .nl-switchrow {
   gap: 7px;
   padding: 0;

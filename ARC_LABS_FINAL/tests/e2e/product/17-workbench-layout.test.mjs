@@ -96,15 +96,15 @@ test('the line between the laboratory and the workbench is a handle', async () =
   const handle = page.locator(byId('center-split'));
   const before = (await laboratory.boundingBox()).height;
   const box = await handle.boundingBox();
-  // Dragged down by 90 px, the laboratory is 90 px taller.
+  // Dragged down by 60 px, the laboratory is 60 px taller (the workbench is still above its smallest height).
   await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
   await page.mouse.down();
-  await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2 + 90, { steps: 6 });
+  await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2 + 60, { steps: 6 });
   await page.mouse.up();
   const enlarged = (await laboratory.boundingBox()).height;
-  assert.ok(Math.abs(enlarged - before - 90) <= 4, `laboratory ${before} -> ${enlarged}`);
+  assert.ok(Math.abs(enlarged - before - 60) <= 4, `laboratory ${before} -> ${enlarged}`);
   // The workbench keeps a usable height however far the handle is pushed.
-  await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2 + 90);
+  await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2 + 60);
   await page.mouse.down();
   await page.mouse.move(box.x + box.width / 2, 2000, { steps: 4 });
   await page.mouse.up();

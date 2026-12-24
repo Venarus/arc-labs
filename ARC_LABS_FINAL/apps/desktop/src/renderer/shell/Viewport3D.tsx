@@ -5,7 +5,7 @@ import { CAPABILITIES } from '@notreda/core/src/integration/capabilities';
 import type { Engine3DViewport, ViewOrientation, ViewportTool } from '@notreda/core/src/integration/moduleApis';
 import type { TranslationKey } from '@notreda/core/src/locales/index';
 import { actions, dispatchSafely } from '../app/actions';
-import { useModules, useSession, useStore, useT } from '../app/hooks';
+import { useModules, useSession, useSimpleView, useStore, useT } from '../app/hooks';
 import { dispatchEdit, registry, resolveDefinition, setDragPlacementHandler, setOrientation, setPlacementHandler, setSelection, viewportBus } from '../app/services';
 import { libraryStore, settingsStore, simulationStore, uiStore } from '../app/stores';
 import { unplacedComponents, unresolvedConnections } from '../../integration/eda/unresolved';
@@ -18,6 +18,7 @@ import { WireColorPalette } from '../ui/WireColorPalette';
 import { AUTOMATIC_WIRE_COLOR } from '../ui/wireColors';
 import { ComponentDisplays } from './componentDisplays';
 import { ReferenceGrid, type GridMarker } from './ReferenceGrid';
+import { NextStepHint, StartCard } from './StartGuide';
 import { hasCapability } from './Toolbar';
 import { useMountedView } from './useMountedView';
 
@@ -36,6 +37,21 @@ const VIEW_BUTTONS: { id: ViewOrientation; label: TranslationKey }[] = [
   { id: 'front', label: 'viewport.viewFront' },
   { id: 'right', label: 'viewport.viewRight' },
 ];
+
+/** What the simple view keeps: parts are moved by dragging them, and the mouse turns and pans the view with every tool. */
+const SIMPLE_TOOLS: readonly ViewportTool[] = ['select', 'wire', 'rotate'];
+/** One word under each tool of the simple view. */
+const TOOL_CAPTIONS: Record<ViewportTool, TranslationKey> = {
+  select: 'viewport.toolSelect',
+  move: 'viewport.toolMove',
+  rotate: 'viewport.toolRotate',
+  wire: 'viewport.toolWireShort',
+  pan: 'viewport.toolPan',
+  orbit: 'viewport.toolOrbit',
+};
+const SIMPLE_VIEWS: readonly ViewOrientation[] = ['isometric', 'top'];
+
+const simpleRank = (tool: ViewportTool): number => (SIMPLE_TOOLS.includes(tool) ? SIMPLE_TOOLS.indexOf(tool) : SIMPLE_TOOLS.length);
 
 /** Calls into the engine view; a throwing engine is recorded as a module fault. */
 function guarded(operation: string, run: () => void): void {
@@ -144,6 +160,7 @@ function UnresolvedNotice() {
  */
 export function Viewport3D() {
   const { t, locale } = useT();
+  const simple = useSimpleView();
   const modules = useModules();
   const engineAvailable = hasCapability(modules, CAPABILITIES.engine3dViewport);
   const tool = useStore(uiStore, (state) => state.tool);
@@ -333,8 +350,12 @@ export function Viewport3D() {
     turning.current = null;
   };
 
+  // A tool or a view that was chosen with the keyboard or the menu shows its button also in the simple view.
+  const tools = simple ? [...TOOLS].sort((a, b) => simpleRank(a.id) - simpleRank(b.id)).filter((entry) => SIMPLE_TOOLS.includes(entry.id) || entry.id === tool) : TOOLS;
+  const views = simple ? VIEW_BUTTONS.filter((entry) => SIMPLE_VIEWS.includes(entry.id) || entry.id === orientation) : VIEW_BUTTONS;
+
   return (
-    <div className="nl-viewport" data-testid="viewport" data-engine={engineAvailable ? mounted.status : 'unavailable'} data-orientation={orientation ?? 'free'}>
+    <div className={`nl-viewport${simple ? ' nl-viewport--simple' : ''}`} data-testid="viewport" data-engine={engineAvailable ? mounted.status : 'unavailable'} data-orientation={orientation ?? 'free'}>
       <div className="nl-viewport__surface" onPointerDownCapture={onPointerDownCapture} onPointerMoveCapture={onPointerMoveCapture} onPointerUpCapture={onPointerUpCapture} onPointerCancelCapture={onPointerUpCapture}>
         <div className="nl-viewport__engine" ref={mounted.containerRef} />
         {!engineAvailable && (
@@ -351,10 +372,10 @@ export function Viewport3D() {
       </div>
 
       <div className="nl-viewport__tools" role="toolbar" aria-label={t('viewport.tools')} aria-orientation="vertical">
-        {TOOLS.map((entry, index) => {
+        {tools.map((entry, index) => {
           const usable = engineAvailable || entry.id === 'select';
           return (
-            <span key={entry.id} className={index === 4 ? 'nl-viewport__toolgap' : undefined}>
+            <span key={entry.id} className={!simple && index === 4 ? 'nl-viewport__toolgap' : undefined}>
               <IconButton
                 label={t(entry.label)}
                 hint={usable ? undefined : t('viewport.requiresEngine')}
@@ -364,6 +385,7 @@ export function Viewport3D() {
                 data-testid={`tool-${entry.id}`}
                 onClick={usable ? () => uiStore.setState({ tool: entry.id }) : undefined}
               />
+              {simple && <small aria-hidden="true">{t(TOOL_CAPTIONS[entry.id])}</small>}
             </span>
           );
         })}
@@ -378,7 +400,7 @@ export function Viewport3D() {
 
       <div className="nl-viewport__camera" role="toolbar" aria-label={t('viewport.camera')}>
         <div className="nl-segmented nl-segmented--compact" role="group" aria-label={t('viewport.orientation')}>
-          {VIEW_BUTTONS.map((entry) => (
+          {views.map((entry) => (
             <button
               key={entry.id}
               type="button"
@@ -396,7 +418,7 @@ export function Viewport3D() {
         <IconButton label={t('viewport.zoomIn')} icon={<ZoomIn {...ICON} />} data-testid="view-zoom-in" onClick={actions.zoomIn} />
         <IconButton label={t('viewport.zoomToFit')} icon={<Scan {...ICON} />} data-testid="view-zoom-fit" onClick={actions.zoomToFit} />
         <span className="nl-viewport__divider" />
-        <IconButton label={t('viewport.toggleGrid')} icon={<Grid3x3 {...ICON} />} active={gridVisible} data-testid="view-grid" onClick={actions.toggleGrid} />
+        {!simple && <IconButton label={t('viewport.toggleGrid')} icon={<Grid3x3 {...ICON} />} active={gridVisible} data-testid="view-grid" onClick={actions.toggleGrid} />}
         <IconButton
           label={fullscreen ? t('viewport.exitFullscreen') : t('viewport.enterFullscreen')}
           hint="F11"
@@ -422,7 +444,9 @@ export function Viewport3D() {
       {engineAvailable && mounted.status === 'ready' && <ScreenDock project={document_} result={computed} />}
 
       {/* An empty bench says how a circuit is started; the note goes with the first part. */}
-      {engineAvailable && mounted.status === 'ready' && components !== null && components.length === 0 && (
+      {simple && engineAvailable && mounted.status === 'ready' && components?.length === 0 && <StartCard />}
+      {engineAvailable && mounted.status === 'ready' && <NextStepHint />}
+      {!simple && engineAvailable && mounted.status === 'ready' && components !== null && components.length === 0 && (
         <div className="nl-viewport__notice nl-viewport__notice--start" data-testid="bench-empty-hint" role="note">
           <strong>{t('viewport.emptyTitle')}</strong>
           <ol>

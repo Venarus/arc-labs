@@ -17,13 +17,14 @@ import type { ComponentDefinition, Id, PinReference } from '@notreda/shared';
 import { CONTRACT_VERSION, type ModuleId } from '@notreda/shared';
 import type { LogLevel, NotredaBridge } from '@notreda/core/src/shared/ipc';
 import type { ErrorInfo } from '@notreda/core/src/shared/result';
-import { DEFAULT_SETTINGS, mergeSettings, type AppSettings, type SettingsPatch } from '@notreda/core/src/shared/settings';
+import { DEFAULT_SETTINGS, mergeSettings, type AppSettings, type SettingsPatch, type ViewMode } from '@notreda/core/src/shared/settings';
 import { withPlacementResolved } from '../../integration/eda/unresolved';
 import { emptyTrail, step, visit, type Trail } from './selectionTrail';
 import {
   appInfoStore,
   catalogStore,
   isEditorWorkspace,
+  isSimpleView,
   libraryStore,
   reportDiagnostic,
   settingsStore,
@@ -293,10 +294,17 @@ export function togglePanel(panel: 'left' | 'right' | 'bottom'): void {
   } else if (panel === 'left') {
     uiStore.setState({ leftPanelOpen: !state.leftPanelOpen });
     void updateSettings({ ui: { leftPanelOpen: !state.leftPanelOpen } });
+  } else if (isSimpleView()) {
+    uiStore.setState({ inspectorOpen: !state.inspectorOpen });
   } else {
     uiStore.setState({ rightPanelOpen: !state.rightPanelOpen });
     void updateSettings({ ui: { rightPanelOpen: !state.rightPanelOpen } });
   }
+}
+
+/** Changes between the simple and the detailed form of the interface. */
+export function setViewMode(mode: ViewMode): void {
+  if (settingsStore.getState().settings.ui.mode !== mode) void updateSettings({ ui: { mode } });
 }
 
 export function setGridVisible(visible: boolean): void {

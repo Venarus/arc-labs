@@ -5,7 +5,7 @@
  */
 import assert from 'node:assert/strict';
 import { spawn } from 'node:child_process';
-import { mkdirSync, mkdtempSync, readFileSync, rmSync } from 'node:fs';
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import os from 'node:os';
 import path from 'node:path';
@@ -50,13 +50,18 @@ export function removeDir(directory) {
 
 /**
  * Launches the application.
- * @param {{ userDataDir: string, build?: 'dist' | 'dist-e2e', size?: { width: number, height: number }, env?: Record<string, string>, args?: string[], screen?: 'welcome' | 'workspace', shellOnly?: boolean }} options
+ * @param {{ userDataDir: string, build?: 'dist' | 'dist-e2e', size?: { width: number, height: number }, env?: Record<string, string>, args?: string[], screen?: 'welcome' | 'workspace', shellOnly?: boolean, view?: 'full' | 'simple' }} options
+ *
+ * A new user sees the simple view. The tests check every control, so a new data folder starts in the
+ * detailed view unless `view: 'simple'` is asked for (29-simple-view covers that one).
  *
  * `shellOnly` starts the application without the adapters of the four modules (test builds
  * only). The tests of the shell and of the module contract use it: they check what the
  * application does while a module is missing, and they register test doubles themselves.
  */
-export async function launchApp({ userDataDir, build = 'dist-e2e', size, env = {}, args = [], screen = 'welcome', shellOnly = false }) {
+export async function launchApp({ userDataDir, build = 'dist-e2e', size, env = {}, args = [], screen = 'welcome', shellOnly = false, view = 'full' }) {
+  const settingsFile = path.join(userDataDir, 'settings.json');
+  if (view === 'full' && !existsSync(settingsFile)) writeFileSync(settingsFile, JSON.stringify({ settingsVersion: 1, ui: { mode: 'full' } }));
   const environment = { ...process.env, NOTREDA_USER_DATA_DIR: userDataDir, NOTREDA_E2E_OFFSCREEN: '1', ...(shellOnly ? SHELL_ONLY_ENVIRONMENT : {}), ...env };
   if (!shellOnly) for (const name of Object.keys(SHELL_ONLY_ENVIRONMENT)) delete environment[name];
   delete environment.ELECTRON_RUN_AS_NODE;

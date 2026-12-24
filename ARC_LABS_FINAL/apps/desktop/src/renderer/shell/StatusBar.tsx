@@ -1,9 +1,12 @@
+import { CircleAlert, CircleCheck, TriangleAlert } from 'lucide-react';
 import { useEffect } from 'react';
 import { formatBytes } from '@notreda/core/src/core/units/si';
 import { actions } from '../app/actions';
-import { useModules, useSession, useStore, useT } from '../app/hooks';
+import { useModules, useSession, useSimpleView, useStore, useT } from '../app/hooks';
 import { bridge } from '../app/services';
-import { fileStore, metricsStore, settingsStore, simulationStore, uiStore, type SimulationStatus } from '../app/stores';
+import { currentProblems, diagnosticsStore, fileStore, metricsStore, settingsStore, simulationStore, uiStore, type SimulationStatus } from '../app/stores';
+import { ICON_SMALL } from '../ui/icons';
+import { ViewModeSwitch } from './ViewModeSwitch';
 
 const METRICS_INTERVAL_MS = 5000;
 
@@ -48,6 +51,29 @@ function useAppMetrics(enabled: boolean): void {
   }, [enabled]);
 }
 
+/** Whether something needs attention, in one word. It opens the list of messages below the workspace and closes it again. */
+function ProblemIndicator() {
+  const { t } = useT();
+  const errors = useStore(diagnosticsStore, (state) => currentProblems(state, 'error'));
+  const warnings = useStore(diagnosticsStore, (state) => currentProblems(state, 'warning'));
+  const open = useStore(uiStore, (state) => state.bottomPanelOpen);
+  const level = errors > 0 ? 'errors' : warnings > 0 ? 'warnings' : 'none';
+  return (
+    <button
+      type="button"
+      className="nl-statusbar__item nl-statusbar__button nl-problems"
+      aria-expanded={open}
+      data-level={level}
+      data-tip={t('status.problemsHint')}
+      data-testid="status-problems"
+      onClick={() => uiStore.setState(open ? { bottomPanelOpen: false } : { bottomPanelOpen: true, bottomTab: level === 'none' ? 'messages' : level })}
+    >
+      {level === 'errors' ? <CircleAlert {...ICON_SMALL} /> : level === 'warnings' ? <TriangleAlert {...ICON_SMALL} /> : <CircleCheck {...ICON_SMALL} />}
+      {level === 'none' ? t('status.noProblems') : level === 'errors' ? t('status.errorCount', { count: errors }) : t('status.warningCount', { count: warnings })}
+    </button>
+  );
+}
+
 export function StatusBar() {
   const { t, locale } = useT();
   const name = useSession((state) => state.document?.name ?? null);
@@ -59,7 +85,8 @@ export function StatusBar() {
   const appMetrics = useStore(metricsStore, (state) => state.app);
   const viewStats = useStore(metricsStore, (state) => state.view);
   const modules = useModules();
-  useAppMetrics(showPerformance);
+  const simple = useSimpleView();
+  useAppMetrics(showPerformance && !simple);
 
   const time = (iso: string): string => new Intl.DateTimeFormat(locale, { hour: '2-digit', minute: '2-digit' }).format(new Date(iso));
   let saveText: string;
@@ -105,6 +132,10 @@ export function StatusBar() {
         </span>
       )}
       <span className="nl-statusbar__spacer" />
+      {simple ? (
+        <ProblemIndicator />
+      ) : (
+        <>
       <span className="nl-statusbar__item" data-testid="status-workspace">
         {t('status.workspace')}: {t(`workspaces.${workspace}`)}
       </span>
@@ -134,6 +165,9 @@ export function StatusBar() {
           </span>
         </>
       )}
+        </>
+      )}
+      <ViewModeSwitch />
     </footer>
   );
 }

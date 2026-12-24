@@ -9,10 +9,11 @@
 @import './welcome.css';
 @import './dialogs.css';
 @import './circuits.css';
+@import './simple.css';
 
 /* Narrow windows: toolbar commands keep their icons and tooltips, labels are dropped. */
 @media (max-width: 1260px) {
-  .nl-toolbutton .nl-button__label {
+  .nl-toolbutton:not(.nl-toolbutton--run) .nl-button__label {
     display: none;
   }
 

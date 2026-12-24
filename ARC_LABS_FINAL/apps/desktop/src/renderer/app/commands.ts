@@ -28,11 +28,12 @@ import {
   setOrientation,
   setSelection,
   setWorkspace,
+  setViewMode,
   showSimulationPanel,
   toggleFavorite,
   updateSettings,
 } from './services';
-import { isEditorWorkspace, libraryStore, panelOpen, settingsStore, SIMULATION_PANELS, simulationStore, uiStore, WORKSPACES, type SimulationStatus, type WorkspaceId } from './stores';
+import { isEditorWorkspace, isSimpleView, libraryStore, panelOpen, settingsStore, SIMULATION_PANELS, simulationStore, uiStore, WORKSPACES, type SimulationStatus, type WorkspaceId } from './stores';
 
 export interface AppCommandContext {
   screen: 'welcome' | 'workspace';
@@ -116,7 +117,7 @@ export function applyLayout(layout: LayoutSpec): void {
   uiStore.setState({
     workspace: layout.workspace,
     bottomPanelOpen: layout.bottomPanelOpen,
-    ...(editor ? { editorLeftPanelOpen: layout.leftPanelOpen, editorRightPanelOpen: layout.rightPanelOpen } : { leftPanelOpen: layout.leftPanelOpen, rightPanelOpen: layout.rightPanelOpen }),
+    ...(editor ? { editorLeftPanelOpen: layout.leftPanelOpen, editorRightPanelOpen: layout.rightPanelOpen } : { leftPanelOpen: layout.leftPanelOpen, rightPanelOpen: layout.rightPanelOpen, inspectorOpen: layout.rightPanelOpen }),
     ...widths,
   });
   if (!editor) void updateSettings({ ui: { leftPanelOpen: layout.leftPanelOpen, rightPanelOpen: layout.rightPanelOpen, ...widths } });
@@ -222,6 +223,9 @@ commandCatalogue.register('view', (context) => {
     command('view.panel-right', 'view', 'toggleRight', actions.toggleRightPanel, { shortcut: 'Ctrl+Alt+B', keywords: ['özellik', 'inspector'] }),
     command('view.panel-bottom', 'view', 'toggleBottom', actions.toggleBottomPanel, { shortcut: 'Ctrl+J', keywords: ['mesaj', 'hata', 'messages'] }),
     command('view.fullscreen', 'view', 'fullscreen', actions.toggleFullscreen, { shortcut: 'F11' }),
+    isSimpleView()
+      ? command('view.mode-full', 'view', 'viewFull', () => setViewMode('full'), { keywords: ['uzman', 'expert', 'ayrıntı', 'detailed', 'mod'] })
+      : command('view.mode-simple', 'view', 'viewSimple', () => setViewMode('simple'), { keywords: ['basit', 'kolay', 'sade', 'easy', 'mod'] }),
     command('view.search', 'view', 'focusSearch', actions.focusSearch, { shortcut: 'Ctrl+F', keywords: ['ara', 'bul', 'find', 'search', 'filtre', 'filter', 'gezgin', 'explorer'] }),
   ];
   if (context.laboratory) {

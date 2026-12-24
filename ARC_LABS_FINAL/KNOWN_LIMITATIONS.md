@@ -1,27 +1,29 @@
 # KNOWN_LIMITATIONS — Bilinen Sınırlamalar
 
-Bütünleşik ürünün (Arc Labs 0.13.0) bilinen eksikleri ve sınırları. Buradaki her madde
+Bütünleşik ürünün (Arc Labs 0.14.0) bilinen eksikleri ve sınırları. Buradaki her madde
 bilinçli olarak belgelenmiştir; hiçbiri gizlenmemiş ya da sahte bir işlevle örtülmemiştir.
 Özelliklerin doğrulama durumu: `FEATURE_SUPPORT_MATRIX.md`.
 
 ## 1. Sürüm ve dağıtım
 
-- **Sürüm 0.13.0 bir ön sürümdür.** Temel iş akışı uçtan uca doğrulanmıştır; aşağıdaki sınırlar
+- **Sürüm 0.14.0 bir ön sürümdür.** Temel iş akışı uçtan uca doğrulanmıştır; aşağıdaki sınırlar
   nedeniyle ürün “1.0” olarak adlandırılmamıştır.
 - **Kurulum dosyası imzasızdır.** Kod imzalama sertifikası yoktur; Windows SmartScreen uyarı gösterebilir.
 - **Kurulum programı çalıştırılarak denenmedi.** İçeriği açılmış ve doğrulanmış uygulamayla dosya
   dosya karşılaştırılmıştır; kısayolların, kaldırma kaydının ve `.arclabs` dosya ilişkilendirmesinin
   kurulumdan sonraki davranışı elle doğrulanmalıdır. Taşınabilir arşiv ise açılıp çalıştırılarak denenmiştir.
 - **Ürün lisansı seçilmemiştir** (`UNLICENSED`); karar proje sahibinindir.
-- **Modül paketlerinin sürüm numaraları 0.11.0’dan beri yükseltilmedi.** Uygulama 0.13.0’dır; Modül
+- **Modül paketlerinin sürüm numaraları 0.11.0’dan beri yükseltilmedi.** Uygulama 0.14.0’dır; Modül
   Yöneticisi’nde görünen modül numaraları (`@notreda/core` 0.2.1, `engine3d` 0.4.0, `components`
   1.2.0, `simulation` 0.1.1, `pcb-schematic` 0.3.0) 0.10.0 ile aynıdır, oysa beşi de değişmiştir.
   Numara, şematik/PCB modülünün yüzden fazla kayıtlı örnek çıktısına ve üretim dosyalarının
   başlığına yazılır; hepsinin yeniden üretilmesi gerektiği için dokunulmadı. Bir
   derlemeyi uygulama sürümü ve `release/SHA256SUMS.txt` tanımlar.
-- Yalnızca Windows x64 için paketlenmiştir. 0.13.0’ın bütün testleri (birim, entegrasyon, uçtan uca)
-  **Windows 11 Pro** üzerinde çalıştırılmıştır; 0.13.0 Windows 10 üzerinde **denenmemiştir**
+- Yalnızca Windows x64 için paketlenmiştir. 0.14.0’ın bütün testleri (birim, entegrasyon, uçtan uca)
+  **Windows 11 Pro** üzerinde çalıştırılmıştır; 0.14.0 Windows 10 üzerinde **denenmemiştir**
   (0.11.x Windows 10 Pro 22H2’de denenmişti).
+- **Sade görünüm** tezgâhı, kütüphaneyi, özellikleri ve simülasyon alanını sadeleştirir; Şematik ve PCB düzenleyicileri iki görünümde
+  aynıdır. Gerçek kullanıcılarla bir kullanılabilirlik denemesi yapılmadı; seçimler ekran incelemesine ve testlere dayanır.
 - **Önceki sürümle kaydedilmiş projeler.** Proje dosyası, kullandığı her bileşenin tanımının bir
   kopyasını taşır ve uygulama bu kopyayı kütüphaneye tercih eder. 0.11.0 bir projeyi açarken kopyayı
   kütüphanedeki güncel tanımla yeniler — yalnızca devreyi değiştiremeyeceği durumda: bacaklar ve iç

@@ -124,6 +124,26 @@ export default function SettingsDialog() {
         </Field>
 
         <h3>{t('settings.appearance')}</h3>
+        <Field label={t('status.viewMode')}>
+          <Select
+            value={settings.ui.mode}
+            options={[
+              { value: 'simple', label: t('status.viewSimpleLong') },
+              { value: 'full', label: t('status.viewFullLong') },
+            ]}
+            ariaLabel={t('status.viewMode')}
+            testId="settings-view-mode"
+            onChange={(mode) => void updateSettings({ ui: { mode } })}
+          />
+        </Field>
+        <p className="nl-dialog__text nl-dialog__text--hint">{t('settings.viewModeHint')}</p>
+        <Switch
+          checked={settings.ui.hints}
+          label={t('settings.hints')}
+          hint={t('settings.hintsHint')}
+          testId="settings-hints"
+          onChange={(hints) => void updateSettings({ ui: { hints } })}
+        />
         <Switch
           checked={settings.viewport.gridVisible}
           label={t('settings.showGrid')}
