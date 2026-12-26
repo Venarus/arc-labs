@@ -1,25 +1,29 @@
 # TEST_REPORT — Test Raporu
 
 > Bu dosya `npm run reports` komutuyla (`scripts/generate-reports.mjs`) **ölçüm ve test çıktılarından otomatik üretilir**; elle düzenlemeyin.
-> Sürüm: Arc Labs 0.14.0. Kaynak dosyalar: `tests/results/unit-integration-summary.json`, `tests/e2e/results/e2e-summary.json`, `tests/e2e/results/e2e-results.xml`, `release/release-verification.json`.
+> Sürüm: Arc Labs 0.15.0. Kaynak dosyalar: `tests/results/unit-integration-summary.json`, `tests/e2e/results/e2e-summary.json`, `tests/e2e/results/e2e-results.xml`, `release/release-verification.json`.
 
 ## 1. Özet
 
 | Test grubu | Kaynak | Dosya | Test | Geçen | Başarısız | Atlanan | Süre |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| `@notreda/core` | PC 1 | 11 | 146 | 146 | 0 | 0 | 17,5 s |
-| `@notreda/engine3d` | PC 2 | 39 | 507 | 507 | 0 | 0 | 10,2 s |
-| `@notreda/components` | PC 3 | 10 | 86 | 86 | 0 | 0 | 7,8 s |
-| `@notreda/simulation` | PC 4 | 68 | 1.437 | 1.424 | 0 | 13 | 66,1 s |
-| `@notreda/pcb-schematic` | PC 5 | 21 | 350 | 350 | 0 | 0 | 11,6 s |
-| `@notreda/desktop` | PC 1 (shell) + integration | 8 | 173 | 173 | 0 | 0 | 21,8 s |
-| `tests/ (cross-module)` | integration | 53 | 463 | 463 | 0 | 0 | 83,2 s |
-| Uçtan uca (gerçek uygulama) | entegrasyon | 29 | 160 | 160 | 0 | 0 | 657,7 s |
-| **Toplam** |  | **239** | **3.322** | **3.309** | **0** | **13** |  |
+| `@notreda/core` | PC 1 | 12 | 151 | 151 | 0 | 0 | 8,0 s |
+| `@notreda/engine3d` | PC 2 | 41 | 514 | 514 | 0 | 0 | 10,2 s |
+| `@notreda/components` | PC 3 | 10 | 87 | 87 | 0 | 0 | 10,3 s |
+| `@notreda/simulation` | PC 4 | 76 | 1.516 | 1.503 | 0 | 13 | 67,8 s |
+| `@notreda/pcb-schematic` | PC 5 | 22 | 353 | 353 | 0 | 0 | 20,8 s |
+| `@notreda/desktop` | PC 1 (shell) + integration | 21 | 280 | 280 | 0 | 0 | 32,2 s |
+| `tests/ (cross-module)` | integration | 69 | 658 | 657 | 1 | 0 | 75,5 s |
+| Uçtan uca (gerçek uygulama) | entegrasyon | 43 | 224 | 224 | 0 | 0 | 919,3 s |
+| **Toplam** |  | **294** | **3.783** | **3.769** | **1** | **13** |  |
 
-- Birim/entegrasyon/doğruluk testleri: 24.12.2026 11:12 (Node v26.13.0, vitest).
-- Uçtan uca testler: 24.12.2026 13:11; çıkış kodu 0.
-- Başarısız test yoktur; 13 test koşulmamıştır: sınadığı özellik o kartta yoktur (analog girişi ya da PWM çıkışı olmayan mikrodenetleyiciler, `packages/simulation/tests/sketch/every-board.test.ts`) ya da karşılaştırma programı kurulu değildir.
+- Birim/entegrasyon/doğruluk testleri: 26.12.2026 14:56 (Node v26.13.0, vitest).
+- Uçtan uca testler: 26.12.2026 14:52; çıkış kodu 0.
+- **1 test başarısızdır** (aşağıda); 13 test koşulmamıştır: sınadığı özellik o kartta yoktur (analog girişi ya da PWM çıkışı olmayan mikrodenetleyiciler, `packages/simulation/tests/sketch/every-board.test.ts`) ya da karşılaştırma programı kurulu değildir.
+
+### Başarısız testler
+
+- `tests/ (cross-module)` — tests/integration/robot-track.test.ts: robot track the line follower drives a lap: program, driver, motors, wheels and sensors in one loop
 
 ## 2. Testler nasıl çalışır
 
@@ -32,6 +36,66 @@
 Uçtan uca testler ekran dışı, odak almayan pencerelerde ve her test dosyası için boş bir kullanıcı profiliyle çalışır; kullanıcının kendi profiline dokunulmaz.
 
 ## 3. Modüller arası testler (`tests/`)
+
+### `tests/accuracy/datasheet.test.ts` — 57/57
+
+- ✔ parts of the library in the test circuits of their data sheets 1N4148: iletim gerilimi, I_F = 10 mA
+- ✔ parts of the library in the test circuits of their data sheets 1N4007: iletim gerilimi, I_F = 1 A
+- ✔ parts of the library in the test circuits of their data sheets 1N5819: iletim gerilimi, I_F = 0,1 A
+- ✔ parts of the library in the test circuits of their data sheets 1N5819: iletim gerilimi, I_F = 1 A
+- ✔ parts of the library in the test circuits of their data sheets 1N5819: iletim gerilimi, I_F = 3 A
+- ✔ parts of the library in the test circuits of their data sheets 1N5822: iletim gerilimi, I_F = 3 A
+- ✔ parts of the library in the test circuits of their data sheets 1N4733A: Zener gerilimi, I_Z = 49 mA
+- ✔ parts of the library in the test circuits of their data sheets DB107: bir diyodun gerilimi, I_F = 1 A
+- ✔ parts of the library in the test circuits of their data sheets LED 5 mm, kırmızı: iletim gerilimi, I_F = 10 mA
+- ✔ parts of the library in the test circuits of their data sheets RGB LED 5 mm, kırmızı: iletim gerilimi, I_F = 20 mA
+- ✔ parts of the library in the test circuits of their data sheets RGB LED 5 mm, mavi: iletim gerilimi, I_F = 20 mA
+- ✔ parts of the library in the test circuits of their data sheets Yedi parçalı gösterge: bir parçanın gerilimi, I_F = 10 mA
+- ✔ parts of the library in the test circuits of their data sheets 2N3904: akım kazancı h_FE, I_C = 0,1 mA, V_CE = 1 V
+- ✔ parts of the library in the test circuits of their data sheets 2N3904: akım kazancı h_FE, I_C = 1 mA, V_CE = 1 V
+- ✔ parts of the library in the test circuits of their data sheets 2N3904: akım kazancı h_FE, I_C = 10 mA, V_CE = 1 V
+- ✔ parts of the library in the test circuits of their data sheets 2N3904: akım kazancı h_FE, I_C = 50 mA, V_CE = 1 V
+- ✔ parts of the library in the test circuits of their data sheets 2N3904: akım kazancı h_FE, I_C = 100 mA, V_CE = 1 V
+- ✔ parts of the library in the test circuits of their data sheets 2N3904: V_CE(sat), I_C = 10 mA, I_B = 1 mA
+- ✔ parts of the library in the test circuits of their data sheets 2N3904: V_BE(sat), I_C = 10 mA, I_B = 1 mA
+- ✔ parts of the library in the test circuits of their data sheets 2N3906: akım kazancı h_FE, I_C = 1 mA, V_CE = 1 V
+- ✔ parts of the library in the test circuits of their data sheets 2N3906: akım kazancı h_FE, I_C = 10 mA, V_CE = 1 V
+- ✔ parts of the library in the test circuits of their data sheets 2N3906: akım kazancı h_FE, I_C = 50 mA, V_CE = 1 V
+- ✔ parts of the library in the test circuits of their data sheets 2N3906: akım kazancı h_FE, I_C = 100 mA, V_CE = 1 V
+- ✔ parts of the library in the test circuits of their data sheets 2N3906: V_CE(sat), I_C = 10 mA, I_B = 1 mA
+- ✔ parts of the library in the test circuits of their data sheets 2N5457: I_DSS, V_DS = 15 V, V_GS = 0
+- ✔ parts of the library in the test circuits of their data sheets IRLZ44N: eşik gerilimi V_GS(th), V_DS = V_GS, I_D ≈ 250 µA
+- ✔ parts of the library in the test circuits of their data sheets IRLZ44N: kanal direnci R_DS(on), V_GS = 10 V, I_D = 5 A
+- ✔ parts of the library in the test circuits of their data sheets IRLZ44N: kanal direnci R_DS(on), V_GS = 5 V, I_D = 5 A
+- ✔ parts of the library in the test circuits of their data sheets IRLZ44N: kanal direnci R_DS(on), V_GS = 4 V, I_D = 5 A
+- ✔ parts of the library in the test circuits of their data sheets IRF9540N: eşik gerilimi V_GS(th), büyüklüğü, V_DS = V_GS, I_D ≈ 250 µA
+- ✔ parts of the library in the test circuits of their data sheets IRF9540N: kanal direnci R_DS(on), V_GS = −10 V, I_D = −5 A
+- ✔ parts of the library in the test circuits of their data sheets LM358: en yüksek çıkış: beslemeden fark, V_S = 5 V, R_L = 10 kΩ
+- ✔ parts of the library in the test circuits of their data sheets LM358: en düşük çıkış, V_S = 5 V, R_L = 10 kΩ
+- ✔ parts of the library in the test circuits of their data sheets LM393: alçak çıkış gerilimi, I_OL = 4 mA
+- ✔ parts of the library in the test circuits of their data sheets NE555: boştaki akım, V_CC = 5 V, çıkış alçak
+- ✔ parts of the library in the test circuits of their data sheets NE555: yüksek çıkış gerilimi, V_CC = 15 V, 100 mA verirken
+- ✔ parts of the library in the test circuits of their data sheets NE555: yüksek çıkış gerilimi, V_CC = 5 V, 100 mA verirken
+- ✔ parts of the library in the test circuits of their data sheets NE555: alçak çıkış gerilimi, V_CC = 15 V, 10 mA çekerken
+- ✔ parts of the library in the test circuits of their data sheets ULN2003A: V_CE(sat), I_C = 100 mA, V_I = 5 V
+- ✔ parts of the library in the test circuits of their data sheets ULN2003A: V_CE(sat), I_C = 200 mA, V_I = 5 V
+- ✔ parts of the library in the test circuits of their data sheets ULN2003A: V_CE(sat), I_C = 350 mA, V_I = 5 V
+- ✔ parts of the library in the test circuits of their data sheets CD4511B: yüksek çıkış gerilimi, V_DD = 5 V, boşta
+- ✔ parts of the library in the test circuits of their data sheets CD4511B: yüksek çıkış gerilimi, V_DD = 5 V, 10 mA verirken
+- ✔ parts of the library in the test circuits of their data sheets CD4511B: yüksek çıkış gerilimi, V_DD = 5 V, 25 mA verirken
+- ✔ parts of the library in the test circuits of their data sheets PC817: LED gerilimi, I_F = 20 mA
+- ✔ parts of the library in the test circuits of their data sheets PC817: akım aktarma oranı, I_F = 5 mA, V_CE = 5 V
+- ✔ parts of the library in the test circuits of their data sheets BPW34: ışık akımı, E_A = 1000 lx, V_R = 5 V
+- ✔ parts of the library in the test circuits of their data sheets GL5528: direnç, 10 lx
+- ✔ parts of the library in the test circuits of their data sheets NTC 10 kΩ (B = 3977): direnç, 25 °C
+- ✔ parts of the library in the test circuits of their data sheets Röle SRD-05VDC-SL-C: bobin akımı, 5 V
+- ✔ parts of the library in the test circuits of their data sheets 28BYJ-48: bir sargının akımı, 5 V, dururken
+- ✔ parts of the library in the test circuits of their data sheets L7805: çıkış gerilimi, V_I = 10 V, I_O = 500 mA
+- ✔ parts of the library in the test circuits of their data sheets LM317: dayanak gerilimi, V_I − V_O ≈ 5 V, 10 mA
+- ✔ parts of the library in the test circuits of their data sheets LM35: çıkış, 25 °C, V_S = 5 V
+- ✔ parts of the library in the test circuits of their data sheets LM35: çıkış, 100 °C, V_S = 5 V
+- ✔ parts of the library in the test circuits of their data sheets TMP36: çıkış, 25 °C, V_S = 3 V
+- ✔ the table of the documentation shows what was measured
 
 ### `tests/accuracy/digital-mcu.test.ts` — 10/10
 
@@ -92,6 +156,37 @@ Uçtan uca testler ekran dışı, odak almayan pencerelerde ve her test dosyası
 - ✔ DC sweep sweeps the laboratory supply and gives the divider voltage for every step
 - ✔ logic analyzer records the square wave an Arduino program puts on D13
 
+### `tests/integration/advisor.test.ts` — 8/8
+
+- ✔ circuits that are right the example projects have no error
+- ✔ circuits that are right no circuit of the library is accused of an error it does not have
+- ✔ mistakes of beginners finds a reversed LED and turns it round in one step
+- ✔ mistakes of beginners finds an LED without a resistor and puts one into the wire
+- ✔ mistakes of beginners finds a short circuit, a bridged part, an open lead and a missing source
+- ✔ mistakes of beginners finds a module without supply and names the pin to connect
+- ✔ mistakes of beginners speaks both languages and points out program pins without a part
+- ✔ mistakes of beginners leaves the resistor nets of a working circuit alone
+
+### `tests/integration/assembly-guide.test.ts` — 6/6
+
+- ✔ assembly guide knows the colours of resistors and wires
+- ✔ assembly guide says where every leg goes and which way round
+- ✔ assembly guide holds every part and every wire of every circuit once
+- ✔ assembly guide makes pages the printer accepts
+- ✔ assembly guide lists every material, also when the first page is full
+- ✔ assembly guide breaks lines at words
+
+### `tests/integration/assistant-model.test.ts` — 8/8
+
+- ✔ the kit names only parts that exist and are simulated
+- ✔ the kit is told to the model with pins and values
+- ✔ the answer of a model is found between words and code fences
+- ✔ the answer of a model becomes a circuit that can be built
+- ✔ the answer of a model is refused with a reason for every fault
+- ✔ the answer of a model may say that it cannot
+- ✔ a question is sent back once with what was wrong
+- ✔ a question is given up after the second wrong answer
+
 ### `tests/integration/bench-circuits.test.ts` — 22/22
 
 - ✔ battery and multimeter shows the battery voltage when the probes are across the terminals
@@ -123,6 +218,20 @@ Uçtan uca testler ekran dışı, odak almayan pencerelerde ve her test dosyası
 - ✔ a connection of the schematic made on the bench attaches the wire to the pin itself where the pin is free, and makes nothing where there is no room
 - ✔ unresolved connections of the schematic lists a logical connection until its two ends are joined physically, and simulates it either way
 
+### `tests/integration/board-link.test.ts` — 11/11
+
+- ✔ the program of the digital twin is what the fixture was compiled from
+- ✔ the program of the digital twin tells pins and leaves what the program prints as it was
+- ✔ the program of the digital twin finds the rate of the serial line and opens one when the program does not
+- ✔ the program of the digital twin passes bytes on that only look like a report
+- ✔ the simulated board does what the real one tells
+- ✔ the simulated board sets its sensors to what the voltages say
+- ✔ the simulated board chooses the pins that are wired, and tells which are read as a voltage
+- ✔ uploading a compiled program writes every page, reads it back and lets the program begin
+- ✔ uploading a compiled program says when nobody answers, when a page is wrong and when it does not fit
+- ✔ uploading MicroPython writes main.py byte for byte and restarts the board
+- ✔ uploading MicroPython says when the board does not run MicroPython
+
 ### `tests/integration/circuit-library.test.ts` — 5/5
 
 - ✔ the stored circuit library is a valid index: every circuit has its texts, its materials, its checked results and its project file
@@ -130,6 +239,37 @@ Uçtan uca testler ekran dışı, odak almayan pencerelerde ve her test dosyası
 - ✔ the stored circuit library is exactly what the recipes give: every circuit is rebuilt, simulated and compared with its hand calculation
 - ✔ every circuit of the library in the application opens like a project file, draws a clean schematic and reaches a routed board without a finding
 - ✔ every circuit of the library in the application routes every board completely after it was cut to the size of its parts
+
+### `tests/integration/circuit-translations.test.ts` — 7/7
+
+- ✔ English texts of the circuit library cover every category and every circuit, and no circuit that does not exist
+- ✔ English texts of the circuit library say as much as the Turkish texts
+- ✔ English texts of the circuit library have a label for every measured quantity
+- ✔ English texts of the circuit library leave no Turkish and no decimal comma in formulas, results and tolerances
+- ✔ English texts of the circuit library keep the numbers of the formulas and of the results
+- ✔ English texts of the circuit library name every part of the lists of materials
+- ✔ English texts of the circuit library write values the English way
+
+### `tests/integration/circuit-trials.test.ts` — 7/7
+
+- ✔ tolerance varies what is known to vary, by the tolerance that is written on it
+- ✔ tolerance finds a sound circuit reliable and one at its limit not
+- ✔ tolerance counts into bars
+- ✔ battery life is the capacity over the current that falls with the voltage
+- ✔ battery life ends with the shelf life when next to nothing is drawn
+- ✔ fault finding breaks parts and wires in ways that can be measured
+- ✔ fault finding accepts the broken part or wire and nothing else
+
+### `tests/integration/describe-circuit.test.ts` — 8/8
+
+- ✔ what a sentence says in Turkish
+- ✔ what a sentence says in English
+- ✔ the circuits of the sentences all example sentences become circuits whose programs are correct, in both languages
+- ✔ the circuits of the sentences the lamp comes on in the dark
+- ✔ the circuits of the sentences the park sensor beeps below its distance
+- ✔ the circuits of the sentences the fan runs above 30 °C
+- ✔ the circuits of the sentences the servo follows the potentiometer, a button switches over, the light stays on for a while
+- ✔ the circuits of the sentences the displays show the value
 
 ### `tests/integration/device-bindings.test.ts` — 3/3
 
@@ -373,6 +513,13 @@ Uçtan uca testler ekran dışı, odak almayan pencerelerde ve her test dosyası
 - ✔ controls and screens of the library models lights of the expansion package declares the body of every simulated LED as the material that shines, in the colour of its light
 - ✔ controls and screens of the library models lights of the expansion package lights the body with the brightness and the colour the simulation reports, and puts it out again
 
+### `tests/integration/kicad-export.test.ts` — 4/4
+
+- ✔ KiCad files are a project with sheet, board and libraries, the same every time
+- ✔ KiCad files draw every part on the grid of KiCad, with its reference and value
+- ✔ KiCad files carry footprints, tracks and nets of the board
+- ✔ KiCad files say what they do not hold
+
 ### `tests/integration/live-simulation.test.ts` — 5/5
 
 - ✔ live simulation runs with the default settings: the limits of batch runs do not end it
@@ -388,6 +535,28 @@ Uçtan uca testler ekran dışı, odak almayan pencerelerde ve her test dosyası
 - ✔ projects of version 0.10.0 are not needed for the examples of the product: those are built with the library of today
 - ✔ projects of version 0.10.0 get the controls and the colours of the 3D models of today
 - ✔ projects of version 0.10.0 compute the same circuit before and after: "Buton ile LED" with the button pressed
+
+### `tests/integration/own-part.test.ts` — 19/19
+
+- ✔ the form begins with a part that works: analog-sensor
+- ✔ the form begins with a part that works: digital-sensor
+- ✔ the form begins with a part that works: relay
+- ✔ the form begins with a part that works: lamp
+- ✔ the form begins with a part that works: gate
+- ✔ the form says what is missing, and where
+- ✔ the form reads formulas in Turkish, English and with signs
+- ✔ the form takes a file apart without trusting it
+- ✔ the part is valid for a project: analog-sensor
+- ✔ the part is valid for a project: digital-sensor
+- ✔ the part is valid for a project: relay
+- ✔ the part is valid for a project: lamp
+- ✔ the part is valid for a project: gate
+- ✔ the part stands on the grid of a breadboard, with its body as a GLB file
+- ✔ the part has a hole for every pin, where the model has it
+- ✔ the simulation an analog sensor follows its value
+- ✔ the simulation a majority gate votes
+- ✔ the simulation keeps the JSON of the rules within what the model reads
+- ✔ the library of the user counts revisions, finds land patterns and keeps an imported part apart
 
 ### `tests/integration/pcb-auto-flow.test.ts` — 8/8
 
@@ -416,6 +585,33 @@ Uçtan uca testler ekran dışı, odak almayan pencerelerde ve her test dosyası
 - ✔ project comparison on a real circuit moving a part leaves the circuit the same; a document compared with itself is identical
 - ✔ project comparison on a real circuit the saved report has a heading, the verdict and marked lines
 
+### `tests/integration/puzzles.test.ts` — 24/24
+
+- ✔ motoru-dondur is solved by the circuit it was made from, with the parts it says
+- ✔ motoru-dondur is not solved as it is given
+- ✔ ledi-koru is solved by the circuit it was made from, with the parts it says
+- ✔ ledi-koru is not solved as it is given
+- ✔ uc-volt is solved by the circuit it was made from, with the parts it says
+- ✔ uc-volt is not solved as it is given
+- ✔ iki-anahtar-ve is solved by the circuit it was made from, with the parts it says
+- ✔ iki-anahtar-ve is not solved as it is given
+- ✔ iki-anahtar-veya is solved by the circuit it was made from, with the parts it says
+- ✔ iki-anahtar-veya is not solved as it is given
+- ✔ gerilimi-bol is solved by the circuit it was made from, with the parts it says
+- ✔ gerilimi-bol is not solved as it is given
+- ✔ mavi-de-yansin is solved by the circuit it was made from, with the parts it says
+- ✔ mavi-de-yansin is not solved as it is given
+- ✔ merdiven-lambasi is solved by the circuit it was made from, with the parts it says
+- ✔ merdiven-lambasi is not solved as it is given
+- ✔ ters-pil is solved by the circuit it was made from, with the parts it says
+- ✔ ters-pil is not solved as it is given
+- ✔ sabit-bes-volt is solved by the circuit it was made from, with the parts it says
+- ✔ sabit-bes-volt is not solved as it is given
+- ✔ gece-lambasi is solved by the circuit it was made from, with the parts it says
+- ✔ gece-lambasi is not solved as it is given
+- ✔ sees a part beyond its limits
+- ✔ gives fewer stars for more parts, never none
+
 ### `tests/integration/reference-circuit.test.ts` — 5/5
 
 - ✔ reference circuit: battery, breadboard, resistor, LED, push button turns breadboard strips and contacts into the expected nets
@@ -423,6 +619,16 @@ Uçtan uca testler ekran dışı, odak almayan pencerelerde ve her test dosyası
 - ✔ reference circuit: battery, breadboard, resistor, LED, push button lights the LED with the analytically expected current when the button is pressed
 - ✔ reference circuit: battery, breadboard, resistor, LED, push button dims the LED when the resistor is larger (the brightness follows the computed current)
 - ✔ reference circuit: battery, breadboard, resistor, LED, push button undoes and redoes a connection together with its net
+
+### `tests/integration/robot-track.test.ts` — 6/7
+
+- ✘ robot track the line follower drives a lap: program, driver, motors, wheels and sensors in one loop
+- ✔ robot track the obstacle avoider turns before the walls
+- ✔ robot track finds the parts of a car in the order of their designators
+- ✔ robot track drives as the wheels turn
+- ✔ robot track stops at a wall, counts it once and can turn away
+- ✔ robot track the sensors see the tape and the walls
+- ✔ robot track a closed line counts laps only when it is driven all around
 
 ### `tests/integration/robustness.test.ts` — 15/15
 
@@ -503,6 +709,18 @@ Uçtan uca testler ekran dışı, odak almayan pencerelerde ve her test dosyası
 - ✔ round surfaces of library models changes nothing but the direction of normals
 - ✔ round surfaces of library models keeps the creases that belong to a part
 
+### `tests/integration/share-code.test.ts` — 9/9
+
+- ✔ a shared circuit akilli-istasyon.arclabs arrives as it was sent
+- ✔ a shared circuit arduino-blink.arclabs arrives as it was sent
+- ✔ a shared circuit gerilim-bolucu.arclabs arrives as it was sent
+- ✔ a shared circuit led-buton.arclabs arrives as it was sent
+- ✔ a shared circuit park-sensoru.arclabs arrives as it was sent
+- ✔ a shared circuit rc-sarj.arclabs arrives as it was sent
+- ✔ a shared circuit takes parts of the user along
+- ✔ a shared circuit is found in links, messages and broken lines
+- ✔ a shared circuit refuses what is not a circuit
+
 ### `tests/integration/simulation-bindings.test.ts` — 5/5
 
 - ✔ simulation bindings of the component library binds 95 components to models that exist in the engine
@@ -534,6 +752,15 @@ Uçtan uca testler ekran dışı, odak almayan pencerelerde ve her test dosyası
 - ✔ SPICE netlist of the project names a board or a chip once, not every element it is made of
 - ✔ SPICE netlist of the project is accepted by ngspice, which computes the voltages of the project from it
 
+### `tests/integration/spice-import.test.ts` — 6/6
+
+- ✔ SPICE netlists reads values with the multipliers of SPICE
+- ✔ SPICE netlists puts a divider on a breadboard and computes it
+- ✔ SPICE netlists opens subcircuits and names what it cannot place
+- ✔ SPICE netlists takes the generator, the transistor and the transient analysis over
+- ✔ SPICE netlists refuses a file that is no netlist
+- ✔ SPICE netlists lays a circuit too large for a breadboard out on the bench
+
 ### `tests/integration/sweep-requests.test.ts` — 5/5
 
 - ✔ AC sweep takes a battery of the circuit as its input and reports the frequency response without a single error
@@ -541,6 +768,26 @@ Uçtan uca testler ekran dışı, odak almayan pencerelerde ve her test dosyası
 - ✔ AC sweep accepts batteries and the function generator as the input, not the current-limited laboratory supply
 - ✔ DC sweep chosen in the project is what runs although the host can only ask for an operating point
 - ✔ DC sweep of a virtual source is refused with a note while the source is not connected, and runs once it is
+
+### `tests/integration/virtual-environment.test.ts` — 10/10
+
+- ✔ virtual environment finds every sensor of the library that reacts to its surroundings
+- ✔ virtual environment light falls with the square of the distance, and a hand over the sensor makes it dark
+- ✔ virtual environment an ultrasonic sensor measures to the front of what stands before it, whichever way it looks
+- ✔ virtual environment warmth is felt close to the mug only, and a contactless thermometer sees it from a distance
+- ✔ virtual environment a magnet switches a reed contact when it is near, and its pole counts for a Hall sensor
+- ✔ virtual environment a PIR sensor sees a warm body that moves, a radar module anything that moves
+- ✔ virtual environment a flame is seen and warms, and the room sets humidity
+- ✔ virtual environment never leaves the range of a sensor and gives the same values again
+- ✔ virtual environment is read back as it was stored and survives nonsense
+- ✔ virtual environment puts new things beside each other, and knows its geometry
+
+### `tests/integration/wifi-circuits.test.ts` — 4/4
+
+- ✔ circuits of the virtual network their programs are correct in both languages
+- ✔ circuits of the virtual network the lamp is switched from the web page of the board, in real time
+- ✔ circuits of the virtual network the station sends what the DHT22 measures
+- ✔ circuits of the virtual network a message on the topic switches the lamp, the board answers
 
 ### `tests/integration/wire-colors.test.ts` — 6/6
 
@@ -657,11 +904,11 @@ Uçtan uca testler ekran dışı, odak almayan pencerelerde ve her test dosyası
 
 ## 4. Paket testleri (dosya başına)
 
-### `@notreda/core` — 146/146
+### `@notreda/core` — 151/151
 
 | Dosya | Test | Geçen |
 | --- | ---: | ---: |
-| `tests/unit/commands.session.test.ts` | 15 | 15 |
+| `tests/unit/commands.session.test.ts` | 16 | 16 |
 | `tests/unit/compare.test.ts` | 8 | 8 |
 | `tests/unit/connectivity.test.ts` | 13 | 13 |
 | `tests/unit/contract.schemas.test.ts` | 25 | 25 |
@@ -672,8 +919,9 @@ Uçtan uca testler ekran dışı, odak almayan pencerelerde ve her test dosyası
 | `tests/unit/settings.workspace.test.ts` | 4 | 4 |
 | `tests/unit/simulation.history.test.ts` | 9 | 9 |
 | `tests/unit/units.i18n.test.ts` | 13 | 13 |
+| `tests/unit/wire.currents.test.ts` | 4 | 4 |
 
-### `@notreda/engine3d` — 507/507
+### `@notreda/engine3d` — 514/514
 
 | Dosya | Test | Geçen |
 | --- | ---: | ---: |
@@ -700,7 +948,7 @@ Uçtan uca testler ekran dışı, odak almayan pencerelerde ve her test dosyası
 | `tests/engine/controls.test.ts` | 18 | 18 |
 | `tests/engine/engine.test.ts` | 20 | 20 |
 | `tests/engine/hosting.test.ts` | 12 | 12 |
-| `tests/engine/interaction.test.ts` | 25 | 25 |
+| `tests/engine/interaction.test.ts` | 27 | 27 |
 | `tests/engine/simulation.test.ts` | 11 | 11 |
 | `tests/integration/projectDocument.test.ts` | 15 | 15 |
 | `tests/integration/reducer.test.ts` | 12 | 12 |
@@ -708,8 +956,10 @@ Uçtan uca testler ekran dışı, odak almayan pencerelerde ve her test dosyası
 | `tests/interaction/placement.test.ts` | 18 | 18 |
 | `tests/locales/i18n.test.ts` | 7 | 7 |
 | `tests/performance/scaling.test.ts` | 7 | 7 |
+| `tests/rendering/EffectsLayer.test.ts` | 3 | 3 |
 | `tests/rendering/frameStatistics.test.ts` | 7 | 7 |
 | `tests/rendering/overlayLayer.test.ts` | 4 | 4 |
+| `tests/rendering/PropsLayer.test.ts` | 2 | 2 |
 | `tests/rendering/shadowInvalidation.test.ts` | 2 | 2 |
 | `tests/shared/math.test.ts` | 12 | 12 |
 | `tests/shared/version.test.ts` | 5 | 5 |
@@ -717,7 +967,7 @@ Uçtan uca testler ekran dışı, odak almayan pencerelerde ve her test dosyası
 | `tests/wires/separation.test.ts` | 8 | 8 |
 | `tests/wires/wire.test.ts` | 27 | 27 |
 
-### `@notreda/components` — 86/86
+### `@notreda/components` — 87/87
 
 | Dosya | Test | Geçen |
 | --- | ---: | ---: |
@@ -727,12 +977,12 @@ Uçtan uca testler ekran dışı, odak almayan pencerelerde ve her test dosyası
 | `tests/catalog.test.ts` | 15 | 15 |
 | `tests/devices.test.ts` | 9 | 9 |
 | `tests/expansion.test.ts` | 9 | 9 |
-| `tests/families.test.ts` | 22 | 22 |
+| `tests/families.test.ts` | 23 | 23 |
 | `tests/helpers.test.ts` | 13 | 13 |
 | `tests/library.version.test.ts` | 1 | 1 |
 | `tests/schema.test.ts` | 4 | 4 |
 
-### `@notreda/simulation` — 1424/1437
+### `@notreda/simulation` — 1503/1516
 
 | Dosya | Test | Geçen |
 | --- | ---: | ---: |
@@ -745,13 +995,15 @@ Uçtan uca testler ekran dışı, odak almayan pencerelerde ve her test dosyası
 | `tests/digital/logic-family.test.ts` | 69 | 69 |
 | `tests/digital/sequential.test.ts` | 17 | 17 |
 | `tests/engine/api.test.ts` | 39 | 39 |
+| `tests/engine/coarse.test.ts` | 1 | 1 |
 | `tests/engine/contracts.test.ts` | 23 | 23 |
 | `tests/engine/loose-nodes.test.ts` | 14 | 14 |
 | `tests/engine/worker.test.ts` | 8 | 8 |
 | `tests/examples/examples.test.ts` | 21 | 21 |
 | `tests/instruments/instruments.test.ts` | 24 | 24 |
+| `tests/instruments/protocols.test.ts` | 6 | 6 |
 | `tests/instruments/signal-window.test.ts` | 2 | 2 |
-| `tests/math/linear-algebra.test.ts` | 18 | 18 |
+| `tests/math/linear-algebra.test.ts` | 19 | 19 |
 | `tests/mcu/adc-timing.test.ts` | 2 | 2 |
 | `tests/mcu/graphics-libraries.test.ts` | 11 | 11 |
 | `tests/mcu/libraries.test.ts` | 12 | 12 |
@@ -771,7 +1023,7 @@ Uçtan uca testler ekran dışı, odak almayan pencerelerde ve her test dosyası
 | `tests/models/display-drivers.test.ts` | 10 | 10 |
 | `tests/models/drivers.test.ts` | 18 | 18 |
 | `tests/models/extended.test.ts` | 44 | 44 |
-| `tests/models/families.test.ts` | 34 | 34 |
+| `tests/models/families.test.ts` | 35 | 35 |
 | `tests/models/gate-drivers.test.ts` | 9 | 9 |
 | `tests/models/graphic-displays.test.ts` | 23 | 23 |
 | `tests/models/ics.test.ts` | 18 | 18 |
@@ -783,6 +1035,7 @@ Uçtan uca testler ekran dışı, odak almayan pencerelerde ve her test dosyası
 | `tests/models/negative-regulators.test.ts` | 6 | 6 |
 | `tests/models/opto.test.ts` | 11 | 11 |
 | `tests/models/outputs.test.ts` | 31 | 31 |
+| `tests/models/own-part.test.ts` | 18 | 18 |
 | `tests/models/peripherals.test.ts` | 6 | 6 |
 | `tests/models/port-expanders.test.ts` | 7 | 7 |
 | `tests/models/power-converters.test.ts` | 9 | 9 |
@@ -794,18 +1047,23 @@ Uçtan uca testler ekran dışı, odak almayan pencerelerde ve her test dosyası
 | `tests/models/timers-and-pots.test.ts` | 17 | 17 |
 | `tests/models/variants.test.ts` | 13 | 13 |
 | `tests/models/wireless.test.ts` | 10 | 10 |
+| `tests/python/hardware.test.ts` | 18 | 18 |
+| `tests/python/language.test.ts` | 16 | 16 |
 | `tests/shared/units.test.ts` | 35 | 35 |
 | `tests/sketch/boards.test.ts` | 19 | 19 |
+| `tests/sketch/debugger.test.ts` | 7 | 7 |
 | `tests/sketch/editor.test.ts` | 4 | 4 |
 | `tests/sketch/every-board.test.ts` | 132 | 119 |
 | `tests/sketch/language.test.ts` | 25 | 25 |
+| `tests/sketch/memory.test.ts` | 3 | 3 |
 | `tests/sketch/module-libraries.test.ts` | 27 | 27 |
+| `tests/sketch/network.test.ts` | 8 | 8 |
 | `tests/spice/ngspice-reference.test.ts` | 11 | 11 |
 | `tests/spice/spice.test.ts` | 24 | 24 |
 | `tests/transient/ringing.test.ts` | 1 | 1 |
 | `tests/transient/transient.test.ts` | 26 | 26 |
 
-### `@notreda/pcb-schematic` — 350/350
+### `@notreda/pcb-schematic` — 353/353
 
 | Dosya | Test | Geçen |
 | --- | ---: | ---: |
@@ -819,6 +1077,7 @@ Uçtan uca testler ekran dışı, odak almayan pencerelerde ve her test dosyası
 | `tests/integration-examples.test.ts` | 6 | 6 |
 | `tests/libraries.test.ts` | 29 | 29 |
 | `tests/libraryPayload.test.ts` | 2 | 2 |
+| `tests/live.test.ts` | 3 | 3 |
 | `tests/module.test.ts` | 23 | 23 |
 | `tests/netlist-erc.test.ts` | 24 | 24 |
 | `tests/pcb.test.ts` | 39 | 39 |
@@ -831,266 +1090,385 @@ Uçtan uca testler ekran dışı, odak almayan pencerelerde ve her test dosyası
 | `tests/validation.test.ts` | 20 | 20 |
 | `tests/viewer3d.test.ts` | 16 | 16 |
 
-### `@notreda/desktop` — 173/173
+### `@notreda/desktop` — 280/280
 
 | Dosya | Test | Geçen |
 | --- | ---: | ---: |
 | `tests/unit/appPaths.test.ts` | 4 | 4 |
+| `tests/unit/arduino-tools.test.ts` | 8 | 8 |
+| `tests/unit/assistant.test.ts` | 12 | 12 |
+| `tests/unit/blocks.test.ts` | 11 | 11 |
+| `tests/unit/collab.test.ts` | 19 | 19 |
+| `tests/unit/enclosure.test.ts` | 5 | 5 |
+| `tests/unit/gallery.test.ts` | 6 | 6 |
 | `tests/unit/legacyProfile.test.ts` | 3 | 3 |
+| `tests/unit/lessons.test.ts` | 6 | 6 |
+| `tests/unit/live-tools.test.ts` | 9 | 9 |
 | `tests/unit/main.services.test.ts` | 28 | 28 |
+| `tests/unit/network.test.ts` | 9 | 9 |
 | `tests/unit/screens.test.ts` | 13 | 13 |
 | `tests/unit/security.settings.test.ts` | 10 | 10 |
+| `tests/unit/simple-view.test.ts` | 5 | 5 |
 | `tests/unit/sketch-examples.test.ts` | 46 | 46 |
+| `tests/unit/sketch-pins.test.ts` | 3 | 3 |
 | `tests/unit/slider-scale.test.ts` | 19 | 19 |
+| `tests/unit/sound.test.ts` | 2 | 2 |
 | `tests/unit/starter-sketch.test.ts` | 50 | 50 |
+| `tests/unit/strain.test.ts` | 12 | 12 |
 
 ## 5. Uçtan uca testler (`tests/e2e`)
 
 ### `tests/e2e/product/05-security-layout.test.mjs` — 9/9
 
-- ✔ the renderer is sandboxed, isolated and has no Node.js access _(16,0 s)_
-- ✔ a strict Content Security Policy is delivered and enforced _(0,1 s)_
-- ✔ no request can leave the computer and no window can be opened _(0,0 s)_
+- ✔ the renderer is sandboxed, isolated and has no Node.js access _(4,0 s)_
+- ✔ a strict Content Security Policy is delivered and enforced _(0,2 s)_
+- ✔ no request can leave the computer and no window can be opened _(0,1 s)_
 - ✔ the application protocol serves only files of the application _(0,0 s)_
 - ✔ IPC payloads are validated and paths never come from the renderer _(0,0 s)_
 - ✔ blocked attempts are written to the local log; user data stays in the chosen folder _(0,3 s)_
-- ✔ the layout adapts to common desktop sizes and keeps the workspace dominant _(2,6 s)_
-- ✔ the product build starts without the test hook and behaves the same _(3,5 s)_
-- ✔ navigation away from the application is blocked _(4,6 s)_
+- ✔ the layout adapts to common desktop sizes and keeps the workspace dominant _(2,1 s)_
+- ✔ the product build starts without the test hook and behaves the same _(2,5 s)_
+- ✔ navigation away from the application is blocked _(1,8 s)_
 
 ### `tests/e2e/product/06-product-shell.test.mjs` — 6/6
 
-- ✔ starts in Turkish and activates the four modules of the product _(5,4 s)_
-- ✔ offers the five workspaces and every one of them is available _(1,2 s)_
-- ✔ lists the 1793 real components with search, categories and capability indicators _(4,1 s)_
-- ✔ files the parts of the expansion package under groups and says that their data is not verified _(1,8 s)_
-- ✔ changes graphics quality and language in the settings and keeps them _(1,1 s)_
-- ✔ shows the modules with their real versions and the application version _(1,5 s)_
+- ✔ starts in Turkish and activates the four modules of the product _(2,5 s)_
+- ✔ offers the five workspaces and every one of them is available _(0,8 s)_
+- ✔ lists the 1793 real components with search, categories and capability indicators _(2,9 s)_
+- ✔ files the parts of the expansion package under groups and says that their data is not verified _(1,4 s)_
+- ✔ changes graphics quality and language in the settings and keeps them _(0,8 s)_
+- ✔ shows the modules with their real versions and the application version _(1,2 s)_
 
 ### `tests/e2e/product/07-reference-workflow.test.mjs` — 11/11
 
-- ✔ 1–3: a new project gets real components from the library, placed with the mouse _(6,5 s)_
-- ✔ 4–5: jumper wires drawn with the wire tool complete the circuit; the nets are the expected ones _(2,8 s)_
-- ✔ 6–8: the simulation computes the circuit; the LED follows the computed current _(2,1 s)_
-- ✔ 9–10: the schematic shows the same components, pins and nets, and edits them in the same project _(0,8 s)_
-- ✔ 10: the netlist of the schematic names the parts, values and nets of the project and is written to a file _(0,3 s)_
+- ✔ 1–3: a new project gets real components from the library, placed with the mouse _(5,9 s)_
+- ✔ 4–5: jumper wires drawn with the wire tool complete the circuit; the nets are the expected ones _(2,6 s)_
+- ✔ 6–8: the simulation computes the circuit; the LED follows the computed current _(2,3 s)_
+- ✔ 9–10: the schematic shows the same components, pins and nets, and edits them in the same project _(0,9 s)_
+- ✔ 10: the netlist of the schematic names the parts, values and nets of the project and is written to a file _(0,2 s)_
 - ✔ 10: the export menu writes the circuit as a SPICE netlist, as the simulation engine solves it _(0,2 s)_
-- ✔ 11–12: the parts are transferred to the board; breadboard and wires are not; footprints are assigned _(1,5 s)_
-- ✔ 13–14: the board is routed automatically and passes the design rule check _(0,8 s)_
-- ✔ 15: the 3D view of the board shows the routed board with the models of the component library _(1,4 s)_
-- ✔ 16: manufacturing files are generated, checked and written; open issues are stated _(0,4 s)_
-- ✔ 17–19: the project is saved, the application closed and started again; everything is restored _(5,6 s)_
+- ✔ 11–12: the parts are transferred to the board; breadboard and wires are not; footprints are assigned _(1,3 s)_
+- ✔ 13–14: the board is routed automatically and passes the design rule check _(0,6 s)_
+- ✔ 15: the 3D view of the board shows the routed board with the models of the component library _(1,3 s)_
+- ✔ 16: manufacturing files are generated, checked and written; open issues are stated _(0,3 s)_
+- ✔ 17–19: the project is saved, the application closed and started again; everything is restored _(4,5 s)_
 
 ### `tests/e2e/product/08-instruments-and-sync.test.mjs` — 5/5
 
-- ✔ an Arduino Uno with an LED on D13 is built on the bench _(9,2 s)_
-- ✔ the board runs an example program and the oscilloscope measures its square wave _(1,2 s)_
-- ✔ the logic analyzer shows the same square wave for a channel on the net of D13 _(0,3 s)_
+- ✔ an Arduino Uno with an LED on D13 is built on the bench _(9,5 s)_
+- ✔ the board runs an example program and the oscilloscope measures its square wave _(1,3 s)_
+- ✔ the logic analyzer shows the same square wave for a channel on the net of D13 _(0,5 s)_
 - ✔ a component added in the schematic exists in the project and waits for its place on the bench _(1,6 s)_
 - ✔ a physical connection cannot be removed from the schematic; the user is told why _(0,4 s)_
 
 ### `tests/e2e/product/09-example-projects.test.mjs` — 6/6
 
-- ✔ the welcome screen offers the examples of the examples folder _(1,8 s)_
-- ✔ "Buton ile LED": the LED is dark until the button is pressed, then carries the analytic current; the board is routed _(5,4 s)_
-- ✔ "Gerilim Bölücü": the tap voltage is the divider ratio of the values in the file _(4,2 s)_
-- ✔ "Gerilim Bölücü": a DC sweep of the battery and an AC sweep with the battery as the input follow the divider ratio _(4,1 s)_
-- ✔ "RC Şarj Devresi": the capacitor voltage follows 9 V · (1 − e^(−t/τ)) _(3,7 s)_
-- ✔ "Arduino ile Yanıp Sönen LED": the program switches the LED every half second of simulated time _(6,0 s)_
+- ✔ the welcome screen offers the examples of the examples folder _(1,7 s)_
+- ✔ "Buton ile LED": the LED is dark until the button is pressed, then carries the analytic current; the board is routed _(4,2 s)_
+- ✔ "Gerilim Bölücü": the tap voltage is the divider ratio of the values in the file _(3,4 s)_
+- ✔ "Gerilim Bölücü": a DC sweep of the battery and an AC sweep with the battery as the input follow the divider ratio _(3,3 s)_
+- ✔ "RC Şarj Devresi": the capacitor voltage follows 9 V · (1 − e^(−t/τ)) _(3,2 s)_
+- ✔ "Arduino ile Yanıp Sönen LED": the program switches the LED every half second of simulated time _(5,4 s)_
 
 ### `tests/e2e/product/10-bench-editing.test.mjs` — 7/7
 
-- ✔ the example is the expected circuit _(4,3 s)_
-- ✔ a part is moved with the mouse: its position changes in the project, its wires stay attached _(1,0 s)_
+- ✔ the example is the expected circuit _(4,0 s)_
+- ✔ a part is moved with the mouse: its position changes in the project, its wires stay attached _(0,9 s)_
 - ✔ the R key turns the selected part by a quarter turn _(0,0 s)_
-- ✔ pulling the LED out of the breadboard opens the circuit; undo seats it again _(1,0 s)_
-- ✔ a wire is selected with a click and removed with Delete; undo brings the connection back _(0,1 s)_
-- ✔ a component is dragged out of the library and dropped onto the breadboard: it is seated where it is dropped _(0,9 s)_
+- ✔ pulling the LED out of the breadboard opens the circuit; undo seats it again _(0,9 s)_
+- ✔ a wire is selected with a click and removed with Delete; undo brings the connection back _(0,0 s)_
+- ✔ a component is dragged out of the library and dropped onto the breadboard: it is seated where it is dropped _(0,8 s)_
 - ✔ the keyboard edits the bench: arrow keys nudge the selected part by a grid step, Ctrl+D duplicates it _(0,1 s)_
 
 ### `tests/e2e/product/11-generator-ac-sweep.test.mjs` — 5/5
 
-- ✔ an RC low-pass is built on the breadboard, without a source of its own _(5,9 s)_
-- ✔ the function generator drives an AC sweep; the plot shows the corner frequency of the circuit _(0,8 s)_
-- ✔ at the corner frequency the oscilloscope shows the sine attenuated to 1/√2 _(0,7 s)_
-- ✔ the adjustable DC supply sets its voltage; a capacitor takes no direct current _(0,5 s)_
+- ✔ an RC low-pass is built on the breadboard, without a source of its own _(5,1 s)_
+- ✔ the function generator drives an AC sweep; the plot shows the corner frequency of the circuit _(0,7 s)_
+- ✔ at the corner frequency the oscilloscope shows the sine attenuated to 1/√2 _(0,5 s)_
+- ✔ the adjustable DC supply sets its voltage; a capacitor takes no direct current _(0,4 s)_
 - ✔ an AC sweep without an input is refused with a note that says what to connect _(0,1 s)_
 
 ### `tests/e2e/product/12-live-and-instruments.test.mjs` — 4/4
 
-- ✔ a live simulation follows the push button while it runs; it is paused, resumed and stopped _(6,6 s)_
-- ✔ computed voltages and currents are shown as labels in the 3D view on request, in Turkish number format _(5,7 s)_
-- ✔ the probes of the multimeter are taken from the selection of the 3D view _(5,3 s)_
-- ✔ a compiled program is loaded from a HEX file of the user and runs; a file that is no program is refused _(5,2 s)_
+- ✔ a live simulation follows the push button while it runs; it is paused, resumed and stopped _(6,2 s)_
+- ✔ computed voltages and currents are shown as labels in the 3D view on request, in Turkish number format _(5,5 s)_
+- ✔ the probes of the multimeter are taken from the selection of the 3D view _(4,8 s)_
+- ✔ a compiled program is loaded from a HEX file of the user and runs; a file that is no program is refused _(4,4 s)_
 
 ### `tests/e2e/product/13-expansion-parts.test.mjs` — 8/8
 
-- ✔ parts of the expansion package are put on the bench; an IC turns by itself to straddle the channel _(7,0 s)_
-- ✔ jumper wires connect leads in holes and the leads of the part that stands free _(4,5 s)_
+- ✔ parts of the expansion package are put on the bench; an IC turns by itself to straddle the channel _(6,8 s)_
+- ✔ jumper wires connect leads in holes and the leads of the part that stands free _(4,4 s)_
 - ✔ the simulation takes the parts in with the models of their families and says what the circuit lacks _(0,5 s)_
 - ✔ the schematic draws the parts with the pin numbers of the parts _(0,8 s)_
-- ✔ the parts go to the board with their land patterns, are routed and pass the design rule check _(1,7 s)_
+- ✔ the parts go to the board with their land patterns, are routed and pass the design rule check _(1,6 s)_
 - ✔ the 3D view of the board shows the models of the package on their pads _(1,3 s)_
 - ✔ the manufacturing export states that the generated land pattern is not verified _(0,2 s)_
-- ✔ the project is saved, the application closed and started again; the parts are all there _(2,7 s)_
+- ✔ the project is saved, the application closed and started again; the parts are all there _(2,8 s)_
 
 ### `tests/e2e/product/14-wire-terminals.test.mjs` — 1/1
 
-- ✔ the wires of the 9 V battery leave its studs through a snap connector and never run through the cell _(4,4 s)_
+- ✔ the wires of the 9 V battery leave its studs through a snap connector and never run through the cell _(4,0 s)_
 
 ### `tests/e2e/product/15-wire-obstacles.test.mjs` — 1/1
 
-- ✔ a motor jumper clears the unrelated meter on placement, rotation and removal without changing pins, waypoints, or nets _(8,0 s)_
+- ✔ a motor jumper clears the unrelated meter on placement, rotation and removal without changing pins, waypoints, or nets _(4,0 s)_
 
 ### `tests/e2e/product/16-scratch-to-board.test.mjs` — 6/6
 
-- ✔ a transistor switch is built on an empty bench from library parts and jumper wires _(11,1 s)_
+- ✔ a transistor switch is built on an empty bench from library parts and jumper wires _(10,3 s)_
 - ✔ the schematic of the circuit is drawn on its own: six symbols, every net wired _(0,3 s)_
-- ✔ one click each: recommended footprint, transfer, automatic placement _(0,5 s)_
+- ✔ one click each: recommended footprint, transfer, automatic placement _(0,4 s)_
 - ✔ the board is set to the size its parts need: offered after the placement, one click, one undo step _(0,3 s)_
 - ✔ the board routes completely, passes the design rule check and its production files are not blocked _(0,5 s)_
-- ✔ the project file brings the circuit and its board back after the application was closed _(2,7 s)_
+- ✔ the project file brings the circuit and its board back after the application was closed _(2,5 s)_
 
 ### `tests/e2e/product/17-workbench-layout.test.mjs` — 4/4
 
-- ✔ tabs that do not fit are announced by an arrow and brought in by it _(3,1 s)_
-- ✔ the result tables fit the panel and the analysis settings are not cut off _(0,6 s)_
+- ✔ tabs that do not fit are announced by an arrow and brought in by it _(2,6 s)_
+- ✔ the result tables fit the panel and the analysis settings are not cut off _(0,4 s)_
 - ✔ the line between the laboratory and the workbench is a handle _(0,2 s)_
-- ✔ a run that fails says why, in the workbench itself _(0,3 s)_
+- ✔ a run that fails says why, in the workbench itself _(0,2 s)_
 
 ### `tests/e2e/product/18-bench-extras.test.mjs` — 5/5
 
-- ✔ an empty bench says where to start, and stops saying it with the first part _(4,3 s)_
+- ✔ an empty bench says where to start, and stops saying it with the first part _(3,7 s)_
 - ✔ a seated resistor is duplicated into the next free holes of the board (Edit menu) _(0,6 s)_
 - ✔ the Edit menu turns the selected part, as the R key does _(0,6 s)_
 - ✔ a view that was turned by hand is not shown as a named view any more _(1,2 s)_
-- ✔ the shortcut list covers the bench and the editors _(0,5 s)_
+- ✔ the shortcut list covers the bench and the editors _(0,4 s)_
 
 ### `tests/e2e/product/19-interactive-instruments.test.mjs` — 6/6
 
-- ✔ the wire colour is chosen before drawing and changed afterwards _(6,5 s)_
+- ✔ the wire colour is chosen before drawing and changed afterwards _(5,8 s)_
 - ✔ the library offers the wire colours in its wires category _(0,2 s)_
 - ✔ the multimeter shows the simulated battery voltage on its own screen _(1,1 s)_
 - ✔ the selector of the multimeter is turned on the model and the reading follows _(0,5 s)_
 - ✔ a push button on the bench is pressed by holding the mouse on its cap _(0,5 s)_
-- ✔ a connection of the schematic is made on the bench with one click, where there is room for a wire _(0,2 s)_
+- ✔ a connection of the schematic is made on the bench with one click, where there is room for a wire _(0,1 s)_
 
 ### `tests/e2e/product/20-older-projects-and-board-reset.test.mjs` — 2/2
 
 - ✔ a project of version 0.10.0 passed on the command line gets the definitions of today: its button is pressed on the model _(4,0 s)_
 - ✔ the reset button of the Arduino holds the program while it is pressed and starts it again when it is let go _(7,1 s)_
 
-### `tests/e2e/product/21-circuit-library.test.mjs` — 5/5
+### `tests/e2e/product/21-circuit-library.test.mjs` — 6/6
 
-- ✔ the welcome screen offers the library; the browser lists, searches and filters its circuits _(3,0 s)_
-- ✔ a circuit is opened as an unsaved copy and gives the documented values in the simulation _(3,2 s)_
-- ✔ the schematic of a library circuit is drawn from its nets and its board is made with the steps of the PCB workspace _(2,5 s)_
+- ✔ the welcome screen offers the library; the browser lists, searches and filters its circuits _(3,7 s)_
+- ✔ a circuit is opened as an unsaved copy and gives the documented values in the simulation _(3,3 s)_
+- ✔ the schematic of a library circuit is drawn from its nets and its board is made with the steps of the PCB workspace _(2,4 s)_
 - ✔ unsaved work is not thrown away when a circuit of the library is opened _(0,4 s)_
 - ✔ a circuit that is opened for the interactive simulation is operated on the bench _(1,7 s)_
+- ✔ with the interface in English the library is in English _(0,9 s)_
 
 ### `tests/e2e/product/22-serial-and-export.test.mjs` — 2/2
 
-- ✔ the serial port shows what the board writes and sends what the user types _(4,0 s)_
+- ✔ the serial port shows what the board writes and sends what the user types _(4,4 s)_
 - ✔ the oscilloscope capture and the plotted series are saved as CSV _(0,6 s)_
 
 ### `tests/e2e/product/23-project-compare.test.mjs` — 2/2
 
-- ✔ the open project is compared with its saved version _(3,3 s)_
-- ✔ the open project is compared with a project file, which is read and not opened _(0,5 s)_
+- ✔ the open project is compared with its saved version _(3,7 s)_
+- ✔ the open project is compared with a project file, which is read and not opened _(0,6 s)_
 
 ### `tests/e2e/product/24-command-palette.test.mjs` — 7/7
 
-- ✔ Ctrl+K lists the commands that can run now; the keyboard moves through them and Escape closes _(3,3 s)_
-- ✔ a part is found by its reference and selected; the palette then offers the commands for it _(0,3 s)_
-- ✔ a deletion from the palette is one project command, and the palette undoes it _(0,7 s)_
+- ✔ Ctrl+K lists the commands that can run now; the keyboard moves through them and Escape closes _(4,7 s)_
+- ✔ a part is found by its reference and selected; the palette then offers the commands for it _(0,4 s)_
+- ✔ a deletion from the palette is one project command, and the palette undoes it _(0,8 s)_
 - ✔ the analysis type is changed from the palette and Ctrl+Z takes the change back _(0,5 s)_
-- ✔ layouts: a preset arranges the workspace, a layout is saved under a name and applied again _(1,2 s)_
-- ✔ the context menu of a part in the project explorer runs the commands of the palette _(0,4 s)_
-- ✔ recent commands and saved layouts are kept across a restart; without a project only file commands are offered _(3,2 s)_
+- ✔ layouts: a preset arranges the workspace, a layout is saved under a name and applied again _(1,3 s)_
+- ✔ the context menu of a part in the project explorer runs the commands of the palette _(0,6 s)_
+- ✔ recent commands and saved layouts are kept across a restart; without a project only file commands are offered _(4,5 s)_
 
 ### `tests/e2e/product/25-drawing-export.test.mjs` — 6/6
 
-- ✔ the schematic is exported as an SVG drawing that opens and draws again _(3,3 s)_
-- ✔ the schematic is exported as a black-and-white PDF: one A4 page, embedded fonts, vectors and text _(0,5 s)_
-- ✔ the board is exported 1:1 as a PDF with the chosen layers and the drill table of the board _(0,7 s)_
+- ✔ the schematic is exported as an SVG drawing that opens and draws again _(8,4 s)_
+- ✔ the schematic is exported as a black-and-white PDF: one A4 page, embedded fonts, vectors and text _(1,8 s)_
+- ✔ the board is exported 1:1 as a PDF with the chosen layers and the drill table of the board _(0,8 s)_
 - ✔ the board seen from below is exported as a mirrored black-and-white SVG at the true size _(0,4 s)_
-- ✔ the bottom copper is printed on a page of the size of the board, without a title block; a scale that does not fit is said in the dialog _(1,0 s)_
+- ✔ the bottom copper is printed on a page of the size of the board, without a title block; a scale that does not fit is said in the dialog _(0,9 s)_
 - ✔ the palette offers the drawings; a drawing without layers is refused with a reason _(0,9 s)_
 
 ### `tests/e2e/product/26-simulation-history.test.mjs` — 2/2
 
-- ✔ runs are kept, compared, exported as CSV and there again after a restart _(6,3 s)_
+- ✔ runs are kept, compared, exported as CSV and there again after a restart _(7,4 s)_
 - ✔ a transient with hundreds of points is kept as a summary of a few kilobytes _(3,9 s)_
 
 ### `tests/e2e/product/27-workspace-navigation.test.mjs` — 4/4
 
-- ✔ Ctrl+F goes to the filter of the project explorer, which finds parts, nets and connections _(3,4 s)_
+- ✔ Ctrl+F goes to the filter of the project explorer, which finds parts, nets and connections _(3,3 s)_
 - ✔ the arrow keys move through the rows of the project explorer _(0,1 s)_
-- ✔ Alt+← and Alt+→ go back and forward through the selections and skip what was deleted _(0,8 s)_
-- ✔ the context menu of a library part places it and keeps it among the favourites _(2,0 s)_
+- ✔ Alt+← and Alt+→ go back and forward through the selections and skip what was deleted _(0,7 s)_
+- ✔ the context menu of a library part places it and keeps it among the favourites _(1,8 s)_
 
 ### `tests/e2e/product/28-programs-and-screens.test.mjs` — 3/3
 
-- ✔ the parking sensor shows the distance that is set while it runs _(5,1 s)_
-- ✔ a mistake in the program is named with its line; the corrected program runs; a program is written from the wiring _(7,5 s)_
-- ✔ the smart station: display, ring, servo, warning light and buzzer follow the controls _(6,9 s)_
+- ✔ the parking sensor shows the distance that is set while it runs _(4,9 s)_
+- ✔ a mistake in the program is named with its line; the corrected program runs; a program is written from the wiring _(7,6 s)_
+- ✔ the smart station: display, ring, servo, warning light and buzzer follow the controls _(6,3 s)_
 
 ### `tests/e2e/product/29-simple-view.test.mjs` — 8/8
 
-- ✔ a new user meets the simple view: three ways to begin, pictures of the usual parts, one run button _(3,0 s)_
-- ✔ a circuit is built and run with the controls of the simple view alone; one line names the next step _(5,6 s)_
+- ✔ a new user meets the simple view: three ways to begin, pictures of the usual parts, one run button _(2,1 s)_
+- ✔ a circuit is built and run with the controls of the simple view alone; one line names the next step _(5,2 s)_
 - ✔ the values of a part stand in a card over the bench that comes and goes with the selection _(0,4 s)_
 - ✔ the simulation workspace has five tabs at most and one menu for the instruments _(0,2 s)_
 - ✔ the messages open from the status bar _(0,1 s)_
-- ✔ the detailed view is one click away, keeps the project as it is, and is remembered _(3,1 s)_
+- ✔ the detailed view is one click away, keeps the project as it is, and is remembered _(2,6 s)_
 - ✔ a circuit with a board shows its code; nothing overlaps on small windows and in English _(5,0 s)_
 - ✔ the hints can be switched off for good _(0,1 s)_
 
+### `tests/e2e/product/30-live-circuit.test.mjs` — 5/5
+
+- ✔ The simple sheet: parts are picked with P, placed and wired _(2,1 s)_
+- ✔ The circuit runs on the sheet: levels, probe and paper _(2,9 s)_
+- ✔ The simple board editor: placing, tracks, check, 3D board in layers _(1,0 s)_
+- ✔ Currents and heat on the bench; an overloaded LED burns and is replaced _(1,9 s)_
+- ✔ "What is wrong with my circuit?" finds a short circuit and takes the wire out _(0,2 s)_
+
+### `tests/e2e/product/31-debug-and-learn.test.mjs` — 6/6
+
+- ✔ The debugger stops at a line, shows variables and steps _(4,3 s)_
+- ✔ The serial plotter draws what the program prints _(2,0 s)_
+- ✔ The time line goes back to earlier moments _(0,2 s)_
+- ✔ A lesson checks the run, the measured value and the change by itself _(0,5 s)_
+- ✔ A puzzle is unsolved as given and solved with the missing part _(0,3 s)_
+- ✔ Homework goes to the learner and back, and the points are computed anew _(0,9 s)_
+
+### `tests/e2e/product/32-make-and-exchange.test.mjs` — 6/6
+
+- ✔ The assembly guide goes through every step and is saved as a PDF _(4,0 s)_
+- ✔ The shopping list adds up the prices of the user and is saved as a table _(0,4 s)_
+- ✔ The enclosure fits the board and is saved as STL _(0,3 s)_
+- ✔ The design is exported as a KiCad project _(0,2 s)_
+- ✔ Tolerance, battery life and fault finding work on the open circuit _(0,8 s)_
+- ✔ A SPICE netlist opens as a circuit on the bench and runs _(0,3 s)_
+
+### `tests/e2e/product/33-virtual-world.test.mjs` — 4/4
+
+- ✔ A sensor measures the obstacle on the bench, and the program reacts while it is dragged _(4,5 s)_
+- ✔ The surroundings set the value in the Controls panel; the room gets dark; everything can be taken away _(2,2 s)_
+- ✔ The running circuit is filmed _(6,4 s)_
+- ✔ The line follower is built and drives on the track _(1,2 s)_
+
+### `tests/e2e/product/34-other-boards.test.mjs` — 3/3
+
+- ✔ ESP32: placed, wired, programmed and running _(8,8 s)_
+- ✔ Pico: placed, wired, programmed and running _(5,7 s)_
+- ✔ Mega: placed, wired, programmed and running _(5,7 s)_
+
+### `tests/e2e/product/35-first-start-and-menu.test.mjs` — 2/2
+
+- ✔ the first project begins with the tour, and only the first _(5,0 s)_
+- ✔ a right click opens the menu of what is under the pointer _(0,7 s)_
+
+### `tests/e2e/product/36-virtual-network.test.mjs` — 6/6
+
+- ✔ the lamp is switched on the web page of the ESP32 _(5,0 s)_
+- ✔ the page lives apart from the application _(0,0 s)_
+- ✔ an address the program does not know, and a router that is switched off _(0,4 s)_
+- ✔ measurements arrive at the cloud and are drawn _(5,5 s)_
+- ✔ a message over MQTT switches the lamp _(2,4 s)_
+- ✔ a site of the user is saved with the project _(0,1 s)_
+
+### `tests/e2e/product/37-blocks.test.mjs` — 6/6
+
+- ✔ a ready circuit begins with blocks for its parts _(2,8 s)_
+- ✔ blocks are dragged into the program and into gaps _(0,5 s)_
+- ✔ typing into a gap is one step to undo, throwing away another _(0,3 s)_
+- ✔ an empty test says what is missing _(0,1 s)_
+- ✔ the board runs the blocks and writes on the serial monitor; a change is loaded _(1,1 s)_
+- ✔ code changed by hand is kept until the user decides for the blocks _(0,3 s)_
+
+### `tests/e2e/product/38-micropython.test.mjs` — 3/3
+
+- ✔ the example is Python and runs on the Pico _(7,9 s)_
+- ✔ the debugger halts the Python program and shows its variables _(0,3 s)_
+- ✔ mistakes: one in the text, one while it runs _(2,0 s)_
+
+### `tests/e2e/product/39-assistant.test.mjs` — 6/6
+
+- ✔ the start page builds a circuit from one line _(2,5 s)_
+- ✔ a sentence becomes a circuit that runs, without the internet _(0,5 s)_
+- ✔ the explainer names the lines of the program and the parts at its pins _(0,6 s)_
+- ✔ the photo tool says what it needs, and the model is asked only once it is switched on _(0,5 s)_
+- ✔ a wrong answer goes back once, the corrected circuit is built from the photo _(0,4 s)_
+- ✔ the key and the address stay in the profile of the user, and nothing is asked when switched off _(0,1 s)_
+
+### `tests/e2e/product/40-real-board.test.mjs` — 6/6
+
+- ✔ an Arduino program is compiled by the tools of Arduino and uploaded _(3,5 s)_
+- ✔ a mistake is shown with its line, a missing library is fetched when the user wants it _(1,3 s)_
+- ✔ a compiled file goes to the Uno without any tools, page by page _(0,3 s)_
+- ✔ the serial monitor shows what the real board writes and answers it _(0,0 s)_
+- ✔ a MicroPython program is written into main.py _(0,3 s)_
+- ✔ the model on the bench follows the real board _(1,1 s)_
+
+### `tests/e2e/product/41-own-part.test.mjs` — 3/3
+
+- ✔ the form says what is missing and saves the part _(3,8 s)_
+- ✔ it works in a circuit: an Arduino reads its voltage, also when the value changes _(3,3 s)_
+- ✔ it has a symbol and holes on the PCB, and is still there after a restart _(6,4 s)_
+
+### `tests/e2e/product/42-sharing.test.mjs` — 4/4
+
+- ✔ a link holds the whole circuit and opens it again _(3,6 s)_
+- ✔ a link of the application opens in the window that is there _(0,3 s)_
+- ✔ circuits of the gallery are listed and opened as copies _(0,3 s)_
+- ✔ two windows build on one bench _(5,3 s)_
+
+### `tests/e2e/product/43-web-version.test.mjs` — 3/3
+
+- ✔ an Arduino circuit runs in the browser _(5,3 s)_
+- ✔ a project is saved as a file, and its link opens it again _(0,9 s)_
+- ✔ unsaved work is offered again after the page was closed _(3,2 s)_
+
 ### `tests/e2e/shell/01-startup-navigation.test.mjs` — 12/12
 
-- ✔ starts on the Turkish welcome screen _(1,5 s)_
-- ✔ creates a new project and shows the engineering workspace _(0,4 s)_
-- ✔ offers the compact Turkish menu bar _(0,2 s)_
-- ✔ provides labelled toolbar controls and keeps simulation controls disabled _(0,1 s)_
-- ✔ navigates between the five workspaces and marks missing modules honestly _(0,3 s)_
+- ✔ starts on the Turkish welcome screen _(1,0 s)_
+- ✔ creates a new project and shows the engineering workspace _(0,3 s)_
+- ✔ offers the compact Turkish menu bar _(0,1 s)_
+- ✔ provides labelled toolbar controls and keeps simulation controls disabled _(0,0 s)_
+- ✔ navigates between the five workspaces and marks missing modules honestly _(0,2 s)_
 - ✔ shows the organized component library without inventing components _(0,1 s)_
-- ✔ collapses and restores every panel; diagnostics stay collapsed by default _(0,5 s)_
-- ✔ keeps the 3D workspace dominant and offers camera, selection and fullscreen controls _(0,5 s)_
+- ✔ collapses and restores every panel; diagnostics stay collapsed by default _(0,4 s)_
+- ✔ keeps the 3D workspace dominant and offers camera, selection and fullscreen controls _(0,4 s)_
 - ✔ reports real status information only _(0,0 s)_
 - ✔ opens settings, switches the interface language and persists the choice _(0,6 s)_
-- ✔ shows help, shortcuts, module manager and about with real version data _(1,3 s)_
+- ✔ shows help, shortcuts, module manager and about with real version data _(1,2 s)_
 - ✔ finishes without console errors _(0,0 s)_
 
 ### `tests/e2e/shell/02-project-lifecycle.test.mjs` — 10/10
 
 - ✔ opens a sample circuit and shows only properties relevant to the selection _(1,2 s)_
 - ✔ edits parameters, position and names as undoable commands _(0,5 s)_
-- ✔ saves with "Farklı Kaydet" atomically and keeps a backup on the next save _(0,2 s)_
+- ✔ saves with "Farklı Kaydet" atomically and keeps a backup on the next save _(0,3 s)_
 - ✔ lists the saved project under recent projects and reloads it unchanged _(0,2 s)_
 - ✔ refuses corrupted or unsupported files without modifying them _(0,7 s)_
 - ✔ opens files with dangling references and lists every problem in Turkish _(0,2 s)_
 - ✔ asks before discarding unsaved changes - on close and on window close _(0,3 s)_
-- ✔ validates in a background worker, exports and imports _(0,4 s)_
-- ✔ opens a project passed on the command line and hands files over to the running instance _(2,2 s)_
+- ✔ validates in a background worker, exports and imports _(0,3 s)_
+- ✔ opens a project passed on the command line and hands files over to the running instance _(2,1 s)_
 - ✔ finishes without console errors _(0,0 s)_
 
 ### `tests/e2e/shell/03-autosave-recovery.test.mjs` — 5/5
 
-- ✔ the autosave timer writes a recovery snapshot of unsaved work _(10,6 s)_
-- ✔ after an unclean exit the snapshot is offered and restores the work _(2,8 s)_
-- ✔ saving removes the snapshot _(0,1 s)_
+- ✔ the autosave timer writes a recovery snapshot of unsaved work _(10,7 s)_
+- ✔ after an unclean exit the snapshot is offered and restores the work _(2,6 s)_
+- ✔ saving removes the snapshot _(0,0 s)_
 - ✔ autosave can keep the saved project file up to date when enabled _(0,1 s)_
-- ✔ a discarded snapshot is deleted and not offered again _(4,0 s)_
+- ✔ a discarded snapshot is deleted and not offered again _(4,1 s)_
 
 ### `tests/e2e/shell/04-module-integration.test.mjs` — 8/8
 
-- ✔ a simulation module registered later enables the simulation controls _(1,0 s)_
+- ✔ a simulation module registered later enables the simulation controls _(2,8 s)_
 - ✔ the host hands a contract-conformant request to the module and shows only what it reports _(0,3 s)_
 - ✔ a component library is validated against the contract before it reaches the interface _(0,3 s)_
-- ✔ a 3D engine takes over the viewport and receives the host controls _(1,2 s)_
-- ✔ schematic and PCB workspaces follow the declared capabilities _(0,7 s)_
+- ✔ a 3D engine takes over the viewport and receives the host controls _(1,1 s)_
+- ✔ schematic and PCB workspaces follow the declared capabilities _(0,6 s)_
 - ✔ a failing or incompatible module is isolated and reported _(0,1 s)_
-- ✔ deactivating a module withdraws its functions again _(0,1 s)_
+- ✔ deactivating a module withdraws its functions again _(0,0 s)_
 - ✔ finishes without unexpected console errors _(0,0 s)_
 
 ## 6. Referans iş akışı (görev tanımı §16) ve onu doğrulayan testler
@@ -1148,21 +1526,21 @@ Dosya: `tests/e2e/product/07-reference-workflow.test.mjs` (gerçek uygulama, ger
 
 ## 8. Paketlenmiş uygulamanın doğrulanması
 
-Kaynak: `release/release-verification.json` (24.12.2026 11:36); komut: `npm run verify:release`.
+Kaynak: `release/release-verification.json` (26.12.2026 14:36); komut: `npm run verify:release`.
 
 | Denetim | Sonuç |
 | --- | --- |
 | the packaged application starts and works (release/package-verification.json) | ✔ |
-| the archive holds the 4174 files of the application | ✔ |
+| the archive holds the 4175 files of the application | ✔ |
 | the application starts from the extracted archive (release/portable-verification.json) | ✔ |
-| the installer installs the 4174 files of the verified application, byte sizes equal | ✔ |
+| the installer installs the 4175 files of the verified application, byte sizes equal | ✔ |
 | the executable inside the installer is identical to the verified one (SHA-256) | ✔ |
 | the application code inside the installer is identical to the verified one (SHA-256) | ✔ |
 
 | Dosya | Boyut | SHA-256 |
 | --- | ---: | --- |
-| `release/Arc-Labs-Setup-0.13.0-x64.exe` | 139,6 MB | `c57f654d2a6783c0ba449fcd254e567e46521f2dbe938a45af3893c034745125` |
-| `release/Arc-Labs-0.13.0-x64-portable.zip` | 171,2 MB | `556e525b97ac0f74663d833f2e748e94574faad6ba543778a0a1eab62f2ad60c` |
+| `release/Arc-Labs-Setup-0.15.0-x64.exe` | 140,0 MB | `b2c4a8a4f3dd5ffb318e97e8bd913696687ff539cb01cda2d89e74e75cd39cbc` |
+| `release/Arc-Labs-0.15.0-x64-portable.zip` | 171,7 MB | `1a1b28b03a1402c923ffc1ead95bdc24155021dbb18b118cd025495779b98d81` |
 
 - Kurulum programı **çalıştırılmamıştır**: kurulum, bu betiği çalıştıran kullanıcının profiline kısayol, kaldırma kaydı ve `.arclabs` dosya ilişkilendirmesi eklerdi. Bunun yerine kurulum dosyasının içeriği açılmış ve doğrulanmış uygulamayla dosya dosya karşılaştırılmıştır.
 - Paketlenmiş yürütülebilir dosyada hata ayıklama arayüzü kapalıdır (Electron sigortaları); bu yüzden paket, uygulamanın kendi günlüğünden doğrulanır (`scripts/verify-package.mjs`).

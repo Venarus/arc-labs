@@ -1,7 +1,7 @@
 # ACCURACY_REPORT — Sayısal Doğruluk Raporu
 
 > Bu dosya `npm run reports` komutuyla (`scripts/generate-reports.mjs`) **ölçüm ve test çıktılarından otomatik üretilir**; elle düzenlemeyin.
-> Sürüm: Arc Labs 0.14.0. Kaynak dosyalar: `tests/accuracy/results/*.json`.
+> Sürüm: Arc Labs 0.15.0. Kaynak dosyalar: `tests/accuracy/results/*.json`.
 
 ## 1. Yöntem
 
@@ -9,28 +9,28 @@
 - Beklenen değer motordan **bağımsız** bir yoldan hesaplanır: kapalı biçimli formül (Ohm/Kirchhoff, RC üstel eğrisi, birinci derece süzgeç), Shockley denkleminin ikiye bölme yöntemiyle çözümü, parçanın doğruluk tablosu ya da programın işlemci çevrimi sayımı.
 - Her satır testin gerçekten ölçtüğü değerdir; tolerans, testin o büyüklük için **zorunlu kıldığı** sınırdır (aşılırsa test başarısız olur). “Mutlak” işaretli satırlarda hata ve tolerans birim cinsindendir, diğerlerinde görelidir.
 - Pil modeli iç dirençlidir (9 V pil: 1,7 Ω); beklenen değerler bunu içerir. Sıcaklık: 25 °C (model parametrelerinin anma sıcaklığı).
-- Bu rapor **entegre ürünün** doğruluğunu gösterir. Simülasyon motorunun kendi doğrulaması (ngspice karşılaştırmaları dahil 1.424 test) `packages/simulation` altındadır.
+- Bu rapor **entegre ürünün** doğruluğunu gösterir. Simülasyon motorunun kendi doğrulaması (ngspice karşılaştırmaları dahil 1.503 test) `packages/simulation` altındadır.
 - **Genişleme paketi aileleri:** paketin simülasyon modeli bağlanan her parçası (aile modeli), ailesinin referans devresine kendi tanımı, bacak eşlemesi ve parametreleriyle konur ve aynı yoldan çözülür. Tabloda her aile ve büyüklük için **hatası en büyük parça** yazılır; “Parça” ve “Karşılaştırma” sütunları o satırın kaç parçayı ve kaç ölçümü temsil ettiğini gösterir. Bu doğrulama modelin ve bağlamanın (bacak, parametre) doğruluğunu gösterir; parçaya verilen **değerlerin** (kazanç, iletim direnci, çıkış gerilimi …) üretici belgeleriyle karşılaştırıldığını göstermez (paket verisi doğrulanmamıştır).
 
 ## 2. Özet
 
 | Grup | Karşılaştırma | Tolerans içinde | En büyük göreli hata | En büyük mutlak hata | Kayıt zamanı |
 | --- | ---: | ---: | ---: | ---: | --- |
-| Tezgah devreleri: ölçü aletleri, etkileşimli parçalar ve temel devreler | 34 | 34 | 0,0059 | 0,095 ° | 24.12.2026 13:12 |
-| Önceki sürümle kaydedilmiş projeler: tanımlar yenilendikten sonra devre | 1 | 1 | 6,1·10^-4 | — | 24.12.2026 13:12 |
-| Serial example programs on the emulated Arduino Uno R3 | 2 | 2 | 0 | 0 LSB | 24.12.2026 13:12 |
-| Doğrusal devreler: gerilim bölücü, seri/paralel dirençler, RC şarj | 22 | 22 | 1,6·10^-6 | 1,1·10^-18 A; 4,5·10^-11 V | 24.12.2026 13:12 |
-| Doğrusal olmayan DC devreler: diyot, LED, transistörlü anahtar | 23 | 23 | 0,0052 | 1,4·10^-6 A | 24.12.2026 13:12 |
-| Sayısal lojik ve mikrodenetleyici emülasyonu | 14 | 14 | 3,1·10^-6 | 0,32 V | 24.12.2026 13:12 |
-| Sanal ölçü aletleri: multimetre, fonksiyon üreteci, ayarlı DC kaynak | 17 | 17 | 3,8·10^-5 | 4,5·10^-15 dB; 1,8·10^-15 ° | 24.12.2026 13:12 |
-| DC taraması ve lojik analizör | 25 | 25 | 1,1·10^-16 | 1,6·10^-13 V; 0 count | 24.12.2026 13:12 |
-| Genişleme paketi – simülasyon: pasif parçaların aile devreleri (bütün parçalar) | 19 | 19 | 4,8·10^-6 | 0 V | 24.12.2026 13:12 |
-| Genişleme paketi – simülasyon: yarı iletkenlerin aile devreleri (bütün parçalar) | 36 | 36 | 0,0014 | 2,5·10^-11 A | 24.12.2026 13:12 |
-| Genişleme paketi – simülasyon: analog tümdevrelerin ve elektromekanik parçaların aile devreleri (bütün parçalar) | 76 | 76 | 0,002 | 1,0·10^-10 V; 0,095 ° | 24.12.2026 13:12 |
-| Genişleme paketi – simülasyon: lojik tümdevrelerin aile devreleri (bütün parçalar) | 79 | 79 | — | 0 çıkış | 24.12.2026 13:12 |
-| PCB üzerinde 3D modeller: model pinleri ile ayak izi pedlerinin çakışması (çekirdek kütüphane) | 67 | 67 | — | 0,29 mm; 1 count | 24.12.2026 13:12 |
-| Genişleme paketi – PCB üzerinde 3D modeller: model pinleri ile pedlerin çakışması | 2 | 2 | — | 0,27 mm; 0 count | 24.12.2026 13:12 |
-| Genişleme paketi – 3D çalışma alanı: modellerin motorun varlık denetiminden geçmesi, breadboard’a oturma | 2 | 2 | — | 0 count | 24.12.2026 13:12 |
+| Tezgah devreleri: ölçü aletleri, etkileşimli parçalar ve temel devreler | 34 | 34 | 0,0059 | 0,095 ° | 26.12.2026 14:55 |
+| Önceki sürümle kaydedilmiş projeler: tanımlar yenilendikten sonra devre | 1 | 1 | 6,1·10^-4 | — | 26.12.2026 14:55 |
+| Serial example programs on the emulated Arduino Uno R3 | 2 | 2 | 0 | 0 LSB | 26.12.2026 14:55 |
+| Doğrusal devreler: gerilim bölücü, seri/paralel dirençler, RC şarj | 22 | 22 | 1,6·10^-6 | 1,1·10^-18 A; 4,5·10^-11 V | 26.12.2026 14:55 |
+| Doğrusal olmayan DC devreler: diyot, LED, transistörlü anahtar | 23 | 23 | 0,0052 | 1,4·10^-6 A | 26.12.2026 14:55 |
+| Sayısal lojik ve mikrodenetleyici emülasyonu | 14 | 14 | 3,1·10^-6 | 0,32 V | 26.12.2026 14:55 |
+| Sanal ölçü aletleri: multimetre, fonksiyon üreteci, ayarlı DC kaynak | 17 | 17 | 3,8·10^-5 | 4,5·10^-15 dB; 1,8·10^-15 ° | 26.12.2026 14:55 |
+| DC taraması ve lojik analizör | 25 | 25 | 1,1·10^-16 | 1,6·10^-13 V; 0 count | 26.12.2026 14:55 |
+| Genişleme paketi – simülasyon: pasif parçaların aile devreleri (bütün parçalar) | 19 | 19 | 4,8·10^-6 | 0 V | 26.12.2026 14:55 |
+| Genişleme paketi – simülasyon: yarı iletkenlerin aile devreleri (bütün parçalar) | 36 | 36 | 0,0014 | 2,5·10^-11 A | 26.12.2026 14:55 |
+| Genişleme paketi – simülasyon: analog tümdevrelerin ve elektromekanik parçaların aile devreleri (bütün parçalar) | 76 | 76 | 0,002 | 1,0·10^-10 V; 0,095 ° | 26.12.2026 14:55 |
+| Genişleme paketi – simülasyon: lojik tümdevrelerin aile devreleri (bütün parçalar) | 79 | 79 | — | 0 çıkış | 26.12.2026 14:55 |
+| PCB üzerinde 3D modeller: model pinleri ile ayak izi pedlerinin çakışması (çekirdek kütüphane) | 67 | 67 | — | 0,29 mm; 1 count | 26.12.2026 14:55 |
+| Genişleme paketi – PCB üzerinde 3D modeller: model pinleri ile pedlerin çakışması | 2 | 2 | — | 0,27 mm; 0 count | 26.12.2026 14:55 |
+| Genişleme paketi – 3D çalışma alanı: modellerin motorun varlık denetiminden geçmesi, breadboard’a oturma | 2 | 2 | — | 0 count | 26.12.2026 14:55 |
 
 Toplam 419 karşılaştırmanın 419 tanesi toleransın içindedir.
 
@@ -296,12 +296,12 @@ Bu grupta 265 parça kendi aile devresinde çözülmüştür. Her satır, o aile
 | İşlemsel yükselteç (dörtlü): tek beslemede evirmeyen yükselteç | 31 | 31 | Çıkış gerilimi (kazanç 3) (en büyük hata: ntc.ana.lm2902.dip-14) | 4,5 V | 4,50004 V | 9,9·10^-6 | 5,0·10^-4 | V_giriş·(1 + R_f/R_g) |
 | İşlemsel yükselteç (dörtlü): tek beslemede evirmeyen yükselteç | 31 | 31 | Çıkış gerilimi (kazanç 4) (en büyük hata: ntc.ana.lm348.dip-14) | 6 V | 6 V | 1,0·10^-7 | 5,0·10^-4 | V_giriş·(1 + R_f/R_g) |
 | İşlemsel yükselteç (dörtlü): tek beslemede evirmeyen yükselteç | 31 | 31 | Çıkış gerilimi (kazanç 5) (en büyük hata: ntc.ana.lm2902.dip-14) | 7,5 V | 7,49992 V | 1,0·10^-5 | 5,0·10^-4 | V_giriş·(1 + R_f/R_g) |
-| Karşılaştırıcı (tek): açık toplayıcı çıkış, 10 kΩ çekme direnci | 1 | 1 | Çıkış yüksek (transistör kesimde) (en büyük hata: ntc.ana.lmv331.sot-23-5) | 5 V | 5 V | 1,2·10^-8 | 1,0·10^-4 | V+ (çekme direncinden akım akmaz) |
-| Karşılaştırıcı (tek): açık toplayıcı çıkış, 10 kΩ çekme direnci | 1 | 1 | Çıkış alçak (transistör doymada) (en büyük hata: ntc.ana.lmv331.sot-23-5) | 0,0298211 V | 0,0298306 V | 3,2·10^-4 | 0,02 | V+·R_doyma/(R_çekme + R_doyma), R_doyma = 60 Ω |
-| Karşılaştırıcı (çift): açık toplayıcı çıkış, 10 kΩ çekme direnci | 5 | 10 | Çıkış yüksek (transistör kesimde) (en büyük hata: ntc.ana.lm2903.dip-8) | 5 V | 5 V | 1,2·10^-8 | 1,0·10^-4 | V+ (çekme direncinden akım akmaz) |
-| Karşılaştırıcı (çift): açık toplayıcı çıkış, 10 kΩ çekme direnci | 5 | 10 | Çıkış alçak (transistör doymada) (en büyük hata: ntc.ana.lm2903.dip-8) | 0,0298211 V | 0,0298306 V | 3,2·10^-4 | 0,02 | V+·R_doyma/(R_çekme + R_doyma), R_doyma = 60 Ω |
-| Karşılaştırıcı (dörtlü): açık toplayıcı çıkış, 10 kΩ çekme direnci | 4 | 16 | Çıkış yüksek (transistör kesimde) (en büyük hata: ntc.ana.lm2901.dip-14) | 5 V | 5 V | 1,2·10^-8 | 1,0·10^-4 | V+ (çekme direncinden akım akmaz) |
-| Karşılaştırıcı (dörtlü): açık toplayıcı çıkış, 10 kΩ çekme direnci | 4 | 16 | Çıkış alçak (transistör doymada) (en büyük hata: ntc.ana.lm2901.dip-14) | 0,0298211 V | 0,0298306 V | 3,2·10^-4 | 0,02 | V+·R_doyma/(R_çekme + R_doyma), R_doyma = 60 Ω |
+| Karşılaştırıcı (tek): açık toplayıcı çıkış, 10 kΩ çekme direnci | 1 | 1 | Çıkış yüksek (transistör kesimde) (en büyük hata: ntc.ana.lmv331.sot-23-5) | 5 V | 5 V | 1,4·10^-8 | 1,0·10^-4 | V+ (çekme direncinden akım akmaz) |
+| Karşılaştırıcı (tek): açık toplayıcı çıkış, 10 kΩ çekme direnci | 1 | 1 | Çıkış alçak (transistör doymada) (en büyük hata: ntc.ana.lmv331.sot-23-5) | 0,0164457 V | 0,016451 V | 3,2·10^-4 | 0,02 | V+·R_doyma/(R_çekme + R_doyma), R_doyma = 33 Ω |
+| Karşılaştırıcı (çift): açık toplayıcı çıkış, 10 kΩ çekme direnci | 5 | 10 | Çıkış yüksek (transistör kesimde) (en büyük hata: ntc.ana.lm2903.dip-8) | 5 V | 5 V | 1,4·10^-8 | 1,0·10^-4 | V+ (çekme direncinden akım akmaz) |
+| Karşılaştırıcı (çift): açık toplayıcı çıkış, 10 kΩ çekme direnci | 5 | 10 | Çıkış alçak (transistör doymada) (en büyük hata: ntc.ana.lm2903.dip-8) | 0,0164457 V | 0,016451 V | 3,2·10^-4 | 0,02 | V+·R_doyma/(R_çekme + R_doyma), R_doyma = 33 Ω |
+| Karşılaştırıcı (dörtlü): açık toplayıcı çıkış, 10 kΩ çekme direnci | 4 | 16 | Çıkış yüksek (transistör kesimde) (en büyük hata: ntc.ana.lm2901.dip-14) | 5 V | 5 V | 1,4·10^-8 | 1,0·10^-4 | V+ (çekme direncinden akım akmaz) |
+| Karşılaştırıcı (dörtlü): açık toplayıcı çıkış, 10 kΩ çekme direnci | 4 | 16 | Çıkış alçak (transistör doymada) (en büyük hata: ntc.ana.lm2901.dip-14) | 0,0164457 V | 0,016451 V | 3,2·10^-4 | 0,02 | V+·R_doyma/(R_çekme + R_doyma), R_doyma = 33 Ω |
 | 555 zamanlayıcı: kararsız (astable) çalışma | 9 | 9 | Periyot (en büyük hata: ntc.ana.icm7555.dip-8) | 1,47150·10^-4 s | 1,47303·10^-4 s | 0,001 | 0,01 | ln2·(R_A + R_B)·C + (R_B + R_A‖R_d)·C·ln((2V/3 − V_d)/(V/3 − V_d)) |
 | 555 zamanlayıcı: kararsız (astable) çalışma | 9 | 9 | Yüksek süre (en büyük hata: ntc.ana.lm555.dip-8) | 7,62462·10^-5 s | 7,63959·10^-5 s | 0,002 | 0,02 | ln2·(R_A + R_B)·C |
 | 556 çift zamanlayıcı: iki kararsız devre | 3 | 3 | Periyot (zamanlayıcı 1) (en büyük hata: ntc.ana.lm556.dip-14) | 1,47150·10^-4 s | 1,47301·10^-4 s | 0,001 | 0,01 | ln2·(R_A + R_B)·C + (R_B + R_A‖R_d)·C·ln((2V/3 − V_d)/(V/3 − V_d)) |
@@ -349,8 +349,8 @@ Bu grupta 265 parça kendi aile devresinde çözülmüştür. Her satır, o aile
 | Analog çoklayıcı (çift 4 kanal): seçilen kanal 10 kΩ yüke bağlanır | 4 | 8 | Ortak uç gerilimi (engelleme girişi etkin) (en büyük hata: ntc.dig.74hc4052.dip-16) | 4,99998·10^-6 V | 4,99998·10^-6 V | 0 V (mutlak) | 1,0·10^-5 V | bütün kanallar açık: V·R_alt/(R_açık + R_alt) |
 | Analog çoklayıcı (üçlü 2 kanal): seçilen kanal 10 kΩ yüke bağlanır | 4 | 24 | Ortak uç gerilimi (seçili kanal) (en büyük hata: ntc.dig.74hc4053.dip-16) | 4,96524 V | 4,96524 V | 0 | 1,0·10^-4 | V·R_alt/(R_kapalı + R_alt) |
 | Analog çoklayıcı (üçlü 2 kanal): seçilen kanal 10 kΩ yüke bağlanır | 4 | 12 | Ortak uç gerilimi (engelleme girişi etkin) (en büyük hata: ntc.dig.74hc4053.dip-16) | 4,99999·10^-6 V | 4,99999·10^-6 V | 8,5·10^-22 V (mutlak) | 1,0·10^-5 V | bütün kanallar açık: V·R_alt/(R_açık + R_alt) |
-| DC motor / fan: 6 V, 1 Ω seri dirençle kararlı durum | 16 | 16 | Akım (en büyük hata: ntc.dmr.25ga-370) | 0,0902256 A | 0,0902256 A | 7,1·10^-15 | 1,0·10^-6 | V/(R_seri + R + k_t·k_e/B) |
-| DC motor / fan: 6 V, 1 Ω seri dirençle kararlı durum | 16 | 16 | Açısal hız (en büyük hata: ntc.dmr.25ga-370) | 992,481 rad/s | 992,481 rad/s | 2,3·10^-16 | 1,0·10^-6 | k_t·I/B |
+| DC motor / fan: 6 V, 1 Ω seri dirençle kararlı durum | 16 | 16 | Akım (en büyük hata: ntc.dmr.25ga-370) | 0,0902256 A | 0,0902256 A | 6,6·10^-15 | 1,0·10^-6 | (V − k_e·ω)/(R_seri + R) |
+| DC motor / fan: 6 V, 1 Ω seri dirençle kararlı durum | 16 | 16 | Açısal hız (en büyük hata: ntc.dmr.25ga-370) | 992,481 rad/s | 992,481 rad/s | 3,4·10^-16 | 1,0·10^-6 | (k_t·V/R − T_s)/(k_t·k_e/R + B) |
 | Servo motor: 400 Hz kare dalga (1,25 ms darbe) | 6 | 6 | Kol açısı (en büyük hata: ntc.dmr.ds3218) | -18,9474 ° | -18,8528 ° | 0,095 ° (mutlak) | 0,5 ° | açı_min + (t_darbe − t_min)/(t_max − t_min)·(açı_max − açı_min) |
 | Osilatör modülü: 5 V beslemede çıkış frekansı | 6 | 6 | Periyot (varsayılan frekans) (en büyük hata: ntc.pas.osc-dip14) | 1,00000·10^-6 s | 1,00000·10^-6 s | 0 | 0,002 | 1/f |
 | Osilatör modülü: 5 V beslemede çıkış frekansı | 6 | 6 | Periyot (50 kHz seçildi) (en büyük hata: ntc.pas.osc-dip14) | 2,00000·10^-5 s | 2,00000·10^-5 s | 1,7·10^-16 | 0,002 | 1/f |

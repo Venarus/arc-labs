@@ -1,7 +1,7 @@
 # PERFORMANCE_REPORT — Performans Raporu
 
 > Bu dosya `npm run reports` komutuyla (`scripts/generate-reports.mjs`) **ölçüm ve test çıktılarından otomatik üretilir**; elle düzenlemeyin.
-> Sürüm: Arc Labs 0.14.0. Kaynak dosyalar: `benchmarks/results/app-benchmarks.json`, `benchmarks/results/baseline/*.json`, `benchmarks/results/instrument-displays.json`, `tests/results/live-simulation-speed.json`, `packages/simulation/reports/benchmarks.json`, `packages/pcb-schematic/benchmarks/results/engine-benchmarks.json`.
+> Sürüm: Arc Labs 0.15.0. Kaynak dosyalar: `benchmarks/results/app-benchmarks.json`, `benchmarks/results/baseline/*.json`, `benchmarks/results/instrument-displays.json`, `tests/results/live-simulation-speed.json`, `packages/simulation/reports/benchmarks.json`, `packages/pcb-schematic/benchmarks/results/engine-benchmarks.json`.
 
 Bu rapordaki her değer **ölçülmüştür**; hedef ya da tahmin içermez. Her bölüm kendi ölçümünün yapıldığı bilgisayarı ve zamanı söyler. Ölçümü yinelemek için: `npm run bench` (son çalıştırma 6,9 dk sürdü), `node scripts/bench-instruments.mjs`, `npm run bench -w @notreda/simulation`, `npm run bench -w @notreda/pcb-schematic`.
 
@@ -19,7 +19,7 @@ Bu rapordaki her değer **ölçülmüştür**; hedef ya da tahmin içermez. Her 
 | Profil | Her başlatmada boş veri klasörü |
 | Arka plan | Bilgisayar ölçüm sırasında olağan masaüstü kullanımındaydı (başka uygulamalar açık); değerler “sessiz makine” ölçümü değildir |
 
-## 1a. Önceki sürümle karşılaştırma: 0.11.1 → 0.14.0
+## 1a. Önceki sürümle karşılaştırma: 0.11.1 → 0.15.0
 
 Önceki sürümün kayıtlı ölçümleri başka bir bilgisayardandır (Intel(R) Core(TM) 7 240H, 23,6 GB RAM); iki sürüm bu sayılardan **karşılaştırılamaz**.
 
@@ -265,7 +265,7 @@ Uygulamada yönlendirme, bakır dolgusu ve DRC modülün iş parçacığında ç
 ## 10. Canlı simülasyon hızı
 
 Canlı (etkileşimli) kipte simülasyon gerçek zamanı izler (hız çarpanı 1). Hızlı çözülen devreler gerçek zamanın önüne geçmez; motorun yetişemediği devreler gerçek zamanın gerisinde kalır ve arayüz geçen devre zamanını gösterir.
-Hız sınırı kaldırıldığında ulaşılan en yüksek hız `tests/integration/live-simulation.test.ts` içinde her çalıştırmada ölçülür ve kaydedilir. Son ölçüm (24.12.2026 13:12; 12th Gen Intel(R) Core(TM) i5-12400F (12 mantıksal çekirdek)): Arduino Uno (ATmega328P, 16 MHz, blink-1hz) + 220 Ω + LED devresinde 2,05 s devre zamanı 2,24 s’de çözüldü, yani gerçek zamanın **0,92 katı**. Ölçüm, öteki entegrasyon testleri koşut süreçlerde çalışırken alınır: sakin bir bilgisayar için alt sınırdır. Daha yavaş bilgisayarlarda mikrodenetleyicili devreler gerçek zamandan yavaş çalışır.
+Hız sınırı kaldırıldığında ulaşılan en yüksek hız `tests/integration/live-simulation.test.ts` içinde her çalıştırmada ölçülür ve kaydedilir. Son ölçüm (26.12.2026 14:55; 12th Gen Intel(R) Core(TM) i5-12400F (12 mantıksal çekirdek)): Arduino Uno (ATmega328P, 16 MHz, blink-1hz) + 220 Ω + LED devresinde 2,03 s devre zamanı 1,97 s’de çözüldü, yani gerçek zamanın **1,03 katı**. Ölçüm, öteki entegrasyon testleri koşut süreçlerde çalışırken alınır: sakin bir bilgisayar için alt sınırdır. Daha yavaş bilgisayarlarda mikrodenetleyicili devreler gerçek zamandan yavaş çalışır.
 
 ## 11. Uygulanan performans önlemleri
 
