@@ -20,8 +20,8 @@ yinelenir; birim testleri `apps/desktop/tests/unit/security.settings.test.ts` i�
 | Uygulama protokolü | `notreda://app/` yalnızca derleme klasörünü ve `module-assets` içindeki, izin verilen türdeki var olan dosyaları sunar | e2e/05: klasörden çıkma denemeleri 404/405/415 |
 | Gezinme | `will-navigate` / `will-redirect` uygulama dışına izin vermez | e2e/05 |
 | Yeni pencere / webview | `setWindowOpenHandler → deny`; `will-attach-webview` engelli | e2e/05 |
-| İzinler | Bütün izin istekleri reddedilir | e2e/05 |
-| Ağ koruması | `webRequest.onBeforeRequest`: uygulama dışı her istek iptal edilir (ana süreç kaynaklı olanlar dahil) | e2e/05: `net.fetch` → `ERR_BLOCKED_BY_CLIENT` |
+| İzinler | Bütün izin istekleri reddedilir; tek istisna, kullanıcının listeden kendi seçtiği seri porttur (gerçek karta yükleme) | e2e/05, e2e/40 |
+| Ağ koruması | `webRequest.onBeforeRequest`: arayüzün uygulama dışına giden her isteği iptal edilir. Ağı kullanan dört iş (§4) yalnızca ana süreçteki kendi hizmetlerinden ve kullanıcının tıklamasıyla yapılır | e2e/05: `net.fetch` → `ERR_BLOCKED_BY_CLIENT` |
 | Arka plan ağı | `disable-background-networking`, `disable-component-update`; yazım denetimi kapalı | kaynak |
 | Uygulama menüsü | `Menu.setApplicationMenu(null)`: varsayılan kısayollarla yeniden yükleme / geliştirici araçları yok | e2e/05 |
 | Geliştirici araçları | Paketlenmiş üründe kapalı | kaynak |
@@ -33,11 +33,12 @@ yinelenir; birim testleri `apps/desktop/tests/unit/security.settings.test.ts` i�
 ```
 default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self';
 img-src 'self' data: blob:; font-src 'self'; connect-src 'self' blob: data:;
-worker-src 'self' blob:; media-src 'self' blob:; object-src 'none'; frame-src 'none';
+worker-src 'self' blob:; media-src 'self' blob:; object-src 'none'; frame-src arcweb:;
 base-uri 'none'; form-action 'none'; frame-ancestors 'none'
 ```
 
-`'wasm-unsafe-eval'` yalnızca WebAssembly derlemesine izin verir; JavaScript `eval` yasaktır.
+`arcweb:` benzetilen kartın kendi web sayfasıdır: korumalı bir çerçevede açılır, yanıtları simülasyondan gelir ve dışarıya istek
+gönderemez (e2e/36). `'wasm-unsafe-eval'` yalnızca WebAssembly derlemesine izin verir; JavaScript `eval` yasaktır.
 Geliştirme kipinde (Vite sunucusu) politika, anında yenileme için `'unsafe-inline'` ve yerel
 WebSocket içerir; bu gevşetme üretim derlemesinde yoktur.
 
@@ -75,8 +76,20 @@ WebSocket içerir; bu gevşetme üretim derlemesinde yoktur.
 ## 4. Gizlilik
 
 - Telemetri, kullanım analizi, çökme raporu gönderimi, reklam ya da otomatik güncelleme yoktur.
-- Uygulama çalışırken hiçbir ağ bağlantısı kurmaz; kuramaz da (§1, ağ koruması). İnternet
-  gerektiren hiçbir özelliği yoktur; yazı tipleri ve bütün varlıklar pakettedir.
+- **Uygulama kendiliğinden hiçbir ağ bağlantısı kurmaz.** Yazı tipleri ve bütün varlıklar pakettedir. Kullanıcı istediğinde ağı
+  kullanan işler (0.15.0) ve gönderilen veri:
+
+  | İş | Nereye | Ne gider |
+  | --- | --- | --- |
+  | Topluluk galerisini getirmek | `api.github.com` | Yalnızca liste isteği. Devre göndermek tarayıcıda GitHub’ın formunu açar; gönderen kullanıcıdır |
+  | Dil modeli (kapalı gelir) | Kullanıcının seçtiği adres: kendi bilgisayarı, Anthropic, OpenAI ya da uyumlu bir hizmet | Yazılan istek, seçilen kod ya da fotoğraf ve kütüphane özeti. Anahtar işletim sisteminin korumasıyla şifreli saklanır, arayüze geri verilmez |
+  | Arduino kitaplığı / kart paketi kurmak | Kurulu `arduino-cli`’nin kaynakları | İndirme, kullanıcı onaylayınca Arduino’nun kendi aracıyla yapılır |
+  | Birlikte çalışmak | Yalnızca yerel ağdaki bilgisayar (TCP 47610) | Proje; oturum kodundan türetilen anahtarla şifreli (scrypt, AES-256-GCM) |
+
+  Mağaza aramaları ve GitHub sayfaları uygulamada değil, kullanıcının tarayıcısında açılır.
+- **Paylaşım bağlantısı devrenin ve programın tamamını taşır.** İçerik adresin `#` sonrasındadır; tarayıcı bu bölümü sunucuya
+  göndermez. Bağlantıyı alan herkes içeriği görür. Alınan bağlantı, açılan her dosyayla aynı doğrulamadan geçer.
+- **Tarayıcı sürümü** GitHub Pages’te durur; sayfayı açan kişinin IP adresini GitHub görür. Projeler tarayıcıda kalır.
 - Günlükler yereldir (`%APPDATA%\Arc Labs\logs`); ev dizini `~` olarak maskelenir. Günlükte
   uygulama ve modül sürümleri, açılan dosyanın adı ve boyutu, 3D görünümü çizen grafik
   bağdaştırıcının adı bulunur; proje içeriği yazılmaz.
@@ -84,8 +97,7 @@ WebSocket içerir; bu gevşetme üretim derlemesinde yoktur.
 - Uygulama yalnızca kendi veri klasörüne ve kullanıcının seçtiği dosyalara yazar. Veri klasörü
   yönlendirildiğinde (`NOTREDA_USER_DATA_DIR`: testler, taşınabilir kullanım) standart profil
   klasörü oluşturulmaz (e2e/05; `verify:package`).
-- Depoda ve pakette kimlik bilgisi, API anahtarı ya da belirteç yoktur; uygulama hiçbir hizmete
-  bağlanmadığı için böyle bir veriye gereksinimi de yoktur.
+- Depoda ve pakette kimlik bilgisi, API anahtarı ya da belirteç yoktur.
 
 ## 5. Bağımlılıklar ve lisanslar
 
@@ -100,7 +112,7 @@ sürümünü değiştirmemiştir. Bilinen güvenlik açıkları için çevrimiç
 ## 6. Bilinen sınırlar
 
 - **Kod imzası yok.** Kurulum dosyası ve yürütülebilir dosya imzalanmamıştır (yetkili sertifika
-  yoktur); Windows SmartScreen uyarı gösterebilir. Dağıtılan dosyaların SHA-256 özetleri
+  yoktur); Windows SmartScreen uyarı gösterebilir. İmzalama adımları: `docs/IMZALAMA.md`. Dağıtılan dosyaların SHA-256 özetleri
   `release/SHA256SUMS.txt` dosyasındadır.
 - **Modüller arayüz süreci içinde çalışır.** Hataları yalıtılır, ancak kötü niyetli bir modüle
   karşı süreç düzeyinde korumalı alan yoktur; modüller güvenilen ürün bileşenleridir.

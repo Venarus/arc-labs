@@ -948,7 +948,7 @@ export const tr = {
     powerDefault: 'Varsayılan',
     powerHigh: 'Yüksek performans',
     powerLow: 'Düşük güç tüketimi',
-    privacyText: 'Arc Labs tümüyle çevrimdışı çalışır. Telemetri, kullanım istatistiği veya kişisel veri toplanmaz ve uygulama ağ bağlantısı kurmaz. Ayarlar, günlükler ve kurtarma kopyaları yalnızca bu bilgisayarda saklanır.',
+    privacyText: 'Arc Labs çevrimdışı çalışır. Telemetri, kullanım istatistiği ya da kişisel veri toplamaz. Ağı yalnızca siz isteyince kullanır: topluluk galerisi, Arduino kitaplığı ve kart paketi indirme, aynı ağdakilerle birlikte çalışma ve açtıysanız dil modeli. Paylaştığınız bağlantı devrenin tamamını taşır. Ayarlar, günlükler ve kurtarma kopyaları yalnızca bu bilgisayarda saklanır.',
     dataFolder: 'Uygulama verileri',
     reset: 'Varsayılanlara Sıfırla',
   },
@@ -984,7 +984,7 @@ export const tr = {
     modulesTitle: 'Modüller',
     modulesText: '3D motoru, bileşen kütüphanesi, simülasyon motoru ve şematik/PCB düzenleyicileri ayrı modüllerdir. Yüklü olmayan bir modüle bağlı işlevler arayüzde açıkça “kullanılamıyor” olarak gösterilir. Güncel durum için Araçlar › Modül Yöneticisi’ni açın.',
     privacyTitle: 'Gizlilik',
-    privacyText: 'Uygulama çevrimdışı çalışır; telemetri göndermez ve kişisel veri toplamaz.',
+    privacyText: 'Uygulama çevrimdışı çalışır; telemetri göndermez, kişisel veri toplamaz ve ağı yalnızca siz isteyince kullanır.',
     shortcutsTitle: 'Klavye kısayolları',
   },
   shortcuts: {

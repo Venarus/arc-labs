@@ -34,7 +34,7 @@ npm workspaces; paket kimlikleri korunmuştur.
 | `packages/components` | `@notreda/components` 1.2.0 | PC 3 | Çekirdek kütüphane (103 bileşen): GLB, küçük resim, metadata; modüller arası bağlama tablosu (`src/bindings`). Genişleme paketleri (`expansions/`, 1.690 bileşen) ve içe aktarma betiği (`scripts/import_expansion.py`) |
 | `packages/simulation` | `@notreda/simulation` 0.1.1 | PC 4 | Devre çözücü, modeller, AVR emülasyonu, ölçü aletleri, SPICE alt kümesi, iş parçacığı istemcisi |
 | `packages/pcb-schematic` | `@notreda/pcb-schematic` 0.3.0 | PC 5 | Şematik ve PCB düzenleyicileri, ERC/DRC, yönlendirici, 3D kart, üretim dışa aktarımı |
-| `apps/desktop` | `@notreda/desktop` 0.14.0 | PC 1 kabuğu + entegrasyon | Electron uygulaması: ana süreç, önyükleme, arayüz kabuğu, adaptörler, entegrasyon katmanı |
+| `apps/desktop` | `@notreda/desktop` 0.15.0 | PC 1 kabuğu + entegrasyon | Electron uygulaması: ana süreç, önyükleme, arayüz kabuğu, adaptörler, entegrasyon katmanı |
 
 Diğer klasörler:
 
@@ -61,6 +61,8 @@ birbirini içe aktarmaz; aralarındaki her şey uygulamanın entegrasyon katman�
 | `renderer/app/` | Uygulama durumu ve denetleyiciler: proje, simülasyon, servisler, depolar |
 | `renderer/shell/` | Kabuk: başlık çubuğu ve menüler, araç çubuğu, sol/sağ/alt paneller, 3D görünüm kabı, karşılama ekranı, kütüphanedeki 3D önizleme (`ModelPreview.tsx`) |
 | `renderer/dialogs/` | Ayarlar, yardım, modül yöneticisi, hakkında |
+| `renderer/tools/` | Araçlar düğmesinin arkasındaki her şey: liste `registry.tsx`, kartlar alt klasörlerde (bkz. “Araç eklemek”) |
+| `web/` | Tarayıcı sürümünün köprüsü: aynı arayüz, Electron’un yerini tarayıcının dosya ve depolama işlevleri alır |
 | `adapters/` | Modül başına bir dosya (`*.adapter.ts`): **tek kayıt sınırı** |
 | `integration/` | Modüller arası çeviri katmanı (aşağıda) |
 | `styles/` | Tasarım belirteçleri ve kabuk stilleri |
@@ -125,7 +127,9 @@ bağlantı hiçbir yerde koordinatlardan çıkarılmaz. Modüle özgü veri `ext
 | `npm run assets:sync` | Paketlerdeki varlıkları `assets/` altına toplar; `assets:check` farkı bildirir |
 | `npm run typecheck` | Bütün çalışma alanları + `tests/` |
 | `npm run test` | Paket testleri + modüller arası testler |
-| `npm run test:e2e` | Uçtan uca testler (uygulamayı iki kez derler: ürün ve test derlemesi) |
+| `npm run build:web` | Tarayıcı sürümü → `apps/desktop/dist-web` (GitHub Pages bunu yayımlar) |
+| `npm run verify:kicad` | Örnek devreleri KiCad projesi olarak yazar ve kurulu KiCad’in kendi aracıyla denetler |
+| `npm run test:e2e` | Uçtan uca testler (uygulamayı üç kez derler: ürün, test ve tarayıcı derlemesi) |
 | `npm run verify` | `build` + `typecheck` + `test` + `test:e2e` |
 | `npm run test:collect` | Birim/entegrasyon sonuçlarını `tests/results/unit-integration-summary.json` dosyasına toplar |
 | `npm run bench` | Uygulama ölçümleri → `benchmarks/results/app-benchmarks.json` (≈ 6 dk; bölümler ayrı da çalıştırılabilir: `node scripts/run-benchmarks.mjs startup`; `startup`, `library`, `workspaces`, `circuits`, `scenes`, `simulation`). Ölçü aleti ekranları: `node scripts/bench-instruments.mjs` |
@@ -350,7 +354,21 @@ node scripts/build-examples.mjs <kimlik>   # examples/<kimlik>.arclabs, previews
 npm run assets:sync
 ```
 
+### Araç eklemek
+
+1. Hesabı arayüzsüz bir dosyaya yazın (`apps/desktop/src/integration/...`): testler onu doğrudan çağırır.
+2. Kartı `renderer/tools/<grup>/` altında `BenchCard` ile yazın. Metinler `useTexts` ile Türkçesi ve İngilizcesi yan yana durur.
+3. `renderer/tools/registry.tsx` içine bir satır ekleyin. Araç o anda düğmede, Araçlar menüsünde ve komut paletinde görünür.
+   `anytime`: açık proje istemez. `desktopOnly`: tarayıcı sürümünde gösterilmez.
+4. `tests/e2e/product` altında aracı kullanan bir test yazın (`toolbar-tools` → `tool-entry-<id>` → `card-<id>`).
+
+Ağa çıkan bir iş arayüzden yapılamaz (`main/security.ts` keser): ana süreçte kendi hizmeti olmalı, yalnızca kullanıcı
+tıklayınca çalışmalı ve `SECURITY_REPORT.md` §4’teki tabloya yazılmalıdır.
+
 ### Devre kütüphanesine devre eklemek
+
+Her devrenin İngilizcesi `education/translations/en.json` içindedir; eksik ya da sayıları farklı bir metin
+`tests/integration/circuit-translations.test.ts` ile yakalanır.
 
 Bir devre, `education/src/catalog/<konu>.ts` içinde bir **tariftir**: parçalar (kütüphane kimliği,
 referans, parametreler), breadboard’daki yerleri, bağlantılar, Türkçe metinler ve **el hesabıyla
@@ -403,8 +421,10 @@ npm run verify:release   # release/ altındaki dosyaları doğrular
 - `verify:release` bunu `win-unpacked` ve açılmış taşınabilir arşiv için yapar; kurulum
   programının içeriğini açıp doğrulanmış uygulamayla dosya dosya karşılaştırır; `SHA256SUMS.txt`
   yazar. Kurulum programı **çalıştırılmaz** (kullanıcının profilini değiştirirdi).
-- İmzalama yapılandırılmamıştır. İmzalı bir sürüm için `electron-builder.yml` içine sertifika
-  bilgisi eklenmelidir; sertifika depoya konmaz.
+- Yayımlanan kurulum programı GitHub’ın temiz Windows makinelerinde gerçekten kurulur, güncellenir ve kaldırılır:
+  `.github/workflows/kurulum.yml`, `scripts/verify-installer.mjs`.
+- İmza ortam değişkenleriyle verilir (`WIN_CSC_LINK`, `WIN_CSC_KEY_PASSWORD`); sertifika depoya konmaz. Seçenekler ve
+  adımlar: [IMZALAMA.md](IMZALAMA.md).
 - **İlk paketlemede araç indirme.** electron-builder, NSIS ve 7-Zip araçlarını ilk kullanımda kendi
   GitHub sürümlerinden indirir (`%LOCALAPPDATA%\electron-builder\Cache`; sonraki paketlemeler
   çevrimdışı çalışır) ve her arşivin SHA-512 özetini kendisi doğrular. TLS trafiğini denetleyen bir
@@ -475,3 +495,13 @@ Bir sürüm için sıra: `circuits:check` → `build` → `typecheck` → `test:
   olduğu gibi paketler ve `circuits:check` tariflerle uyumunu denetler. Simülasyon motorunda,
   bileşen tanımlarında ya da sürüm numarasında yapılan bir değişiklikten sonra `npm run circuits`
   yeniden çalıştırılmalıdır.
+
+## 12. Topluluk galerisi ve tarayıcı sürümü
+
+- **Galeri** deponun konularıdır (*Issues*). Uygulama `galeri` etiketli açık konuları okur; gönderi formu
+  `.github/ISSUE_TEMPLATE/devre.yml` konuyu `galeri-onerisi` etiketiyle açar. Onaylamak: bağlantıdaki devreyi açıp bakın, metnini okuyun,
+  `galeri` etiketini verin. Listeden çıkarmak: etiketi kaldırın ya da konuyu kapatın.
+- **Tarayıcı sürümü** `main` dalında sürüm numarası değişince `.github/workflows/pages.yml` ile yayımlanır; *Actions › Tarayıcı sürümü ›
+  Run workflow* ile elle de başlatılır. Kapatmak: *Settings › Pages*.
+- Paylaşım bağlantılarının adresi `core/project/shareCode.ts` içindedir. Depo başka bir hesaba taşınırsa bu adres, galerinin deposu
+  (`integration/gallery/gallery.ts`) ve gönderi formu değiştirilmelidir. Biçim sürüm numarası taşır; eski bağlantılar açılmaya devam etmelidir.

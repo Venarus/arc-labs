@@ -11,8 +11,11 @@ import { assert, byId, closeApp, commitField, createUserDataDir, hook, launchApp
 const userDataDir = createUserDataDir();
 const recoveryDir = path.join(userDataDir, 'recovery');
 const projectFile = path.join(userDataDir, 'kurtarilan.arclabs');
-// The shortest autosave interval the application accepts.
-fs.writeFileSync(path.join(userDataDir, 'settings.json'), JSON.stringify({ settingsVersion: 1, autosave: { enabled: true, intervalSeconds: 10, saveToProjectFile: false } }));
+// The shortest autosave interval the application accepts; the detailed view, whose project list the test works with.
+fs.writeFileSync(
+  path.join(userDataDir, 'settings.json'),
+  JSON.stringify({ settingsVersion: 1, autosave: { enabled: true, intervalSeconds: 10, saveToProjectFile: false }, ui: { mode: 'full' }, learning: { tourSeen: true } }),
+);
 
 let app;
 let page;

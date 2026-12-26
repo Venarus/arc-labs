@@ -32,6 +32,9 @@ derecenin üstüne kaydırın: OLED’deki sayı, LED halkası ve uyarı LED’i
 | Pencere, menü, paneller, karşılama ekranı | `apps/desktop/src/renderer/shell` |
 | Sade / Ayrıntılı görünüm: neyin nerede görüneceği | `useSimpleView()` kullanan bileşenler; başlangıç kartı ve sıradaki adım `shell/StartGuide.tsx`, kuralı `app/nextStep.ts`, sık kullanılan parçalar `app/quickParts.ts`, görünümü `styles/simple.css` |
 | Renkler, boşluklar, yazı boyutları | `apps/desktop/src/styles/tokens.css` (bütün arayüz buradaki belirteçleri kullanır) |
+| **Araçlar** (dersler, paylaşma, karta yükleme …) | Liste `apps/desktop/src/renderer/tools/registry.tsx`; kartlar yanındaki klasörlerde, hesapları `apps/desktop/src/integration` altında |
+| Tarayıcı sürümü | `apps/desktop/src/web`, `vite.web.config.ts`, `npm run build:web` |
+| Devre kütüphanesinin İngilizce metinleri | `education/translations/en.json` |
 | Simülasyon çalışma alanı: kod editörü, kontroller, ekranlar, ölçü aletleri | `apps/desktop/src/integration/simulation/workbench` |
 | Arayüz metinleri (Türkçe / İngilizce) | `packages/core/src/locales`, simülasyon için `workbench/strings.ts` |
 | Devre çözücü ve parça modelleri | `packages/simulation/src` (`models/library` parçalar, `solver` çözücü) |
@@ -51,7 +54,7 @@ Adım adım tarifler (model, parça, kart, Arduino kitaplığı, örnek proje, d
 npm run typecheck                                          # ≈ 10 s
 npx vitest run --root packages/simulation <dosya adı>      # yalnız ilgili testler
 npm run test                                               # paket + modüller arası testler, ≈ 5 dk
-npm run test:e2e                                           # gerçek uygulama, ≈ 11 dk (bilgisayarı kullanmaya devam edebilirsiniz)
+npm run test:e2e                                           # gerçek uygulama, ≈ 15–20 dk (bilgisayarı kullanmaya devam edebilirsiniz)
 ```
 
 - `packages/` altında bir şey değiştiyse uygulamada görmek için `npm run build:packages`, sonra `npm start`.
@@ -62,31 +65,33 @@ npm run test:e2e                                           # gerçek uygulama, �
   [RELEASE_NOTES.md](../RELEASE_NOTES.md)’a yazın.
 
 Bir pull request açıldığında derleme, tip denetimi ve testler GitHub’da kendiliğinden çalışır; **Actions › Doğrula › Run workflow**
-ile elle de başlatılır (`.github/workflows/dogrula.yml`).
+ile elle de başlatılır (`.github/workflows/dogrula.yml`). Diğer iki iş akışı: **Tarayıcı sürümü** (`pages.yml`, sürüm numarası değişince
+<https://venarus.github.io/arc-labs/> adresini günceller) ve **Kurulum denemesi** (`kurulum.yml`, yayımlanan kurulum programını temiz
+Windows makinelerinde kurar ve kaldırır).
 
 ## 5. Yeni sürüm çıkarmak
 
-1. Sürüm numarasını yükseltin: `npm version 0.15.0 --no-git-tag-version` ve
-   `npm version 0.15.0 -w @notreda/desktop --no-git-tag-version`.
+1. Sürüm numarasını yükseltin: `npm version 0.16.0 --no-git-tag-version` ve
+   `npm version 0.16.0 -w @notreda/desktop --no-git-tag-version`; ardından `npm run circuits` ve `npm run assets:sync`.
 2. `npm run dist` → `release/` altında kurulum programı ve taşınabilir arşiv.
 3. `npm run verify:release` → paketleri kurmadan doğrular.
-4. GitHub’da bir Release açıp iki dosyayı ve `SHA256SUMS.txt`’yi ekleyin.
+4. GitHub’da bir Release açıp iki dosyayı ve `SHA256SUMS.txt`’yi ekleyin. **Kurulum denemesi** kendiliğinden çalışır; sonucuna bakın.
 
 ## 6. Sıradaki işler (önem sırasıyla)
 
-1. **Lisans seçin.** Depoda lisans yok (`UNLICENSED`): herkese açık olsa bile başkaları kodu kullanamaz. Üçüncü taraf lisansları
-   `LICENSE_NOTICES.md` içindedir.
-2. **Parça verilerini doğrulayın.** 1.690 genişleme parçasının değerleri paketten gelir ve veri sayfasıyla karşılaştırılmamıştır.
-   En çok kullanılanlardan başlayın; kayıt yeri `inventory/component-reviews.json`, durum `npm run inventory`.
-3. **Kod imzalama sertifikası.** Kurulum dosyası imzasız olduğu için Windows SmartScreen uyarı verir.
-4. **Kod sekmesi:** değişken izleme ve adım adım çalıştırma; HEX üretmek isterseniz `arduino-cli` bağlantısı (kullanıcının
-   bilgisayarındaki kurulumla).
-5. **Pico için gerçek emülasyon:** `rp2040js` (MIT), Uno’daki `avr8js` gibi bağlanabilir.
-6. **Kütüphane devrelerini Kod sekmesine taşıyın:** 14 Arduino devresi hâlâ hazır HEX kullanıyor; düzenlenebilir program daha
-   öğretici olur.
-7. **Performans:** ekranlı ve çok kablolu devrelerde canlı hız `npm run bench` ile ölçülür; en pahalı iş, sık değişen veri
-   hatlarının dalga biçimidir.
-8. **Denenmemiş ortamlar:** Windows 10, düşük donanım, %125–%200 ekran ölçeği.
+1. **Lisans seçin.** Depoda lisans yok (`UNLICENSED`): herkese açık olsa bile başkaları kodu kullanamaz. Topluluk galerisine katkı ve
+   ücretsiz kod imzası (SignPath Foundation) da OSI onaylı bir lisans ister. Üçüncü taraf lisansları `LICENSE_NOTICES.md` içindedir.
+2. **Gerçek kartla deneyin.** Karta yükleme ve dijital ikiz yalnızca taklit bir kartla sınandı. Önemsiz bir Uno, bir ESP32 ve bir Pico ile
+   *Araçlar › Karta yükle* ve *Dijital ikiz*i deneyin; protokoller `integration/board` altındadır.
+3. **İki bilgisayarla birlikte çalışmayı deneyin** (*Araçlar › Birlikte çalış*): güvenlik duvarı sorusu ve kablosuz ağ gecikmesi yalnızca böyle görülür.
+4. **Kod imzalama.** Adımlar ve ücretsiz seçenek: [IMZALAMA.md](IMZALAMA.md).
+5. **Galeriyi doldurun ve gözetin.** Gönderiler `galeri-onerisi` etiketiyle gelir; devreyi açıp baktıktan sonra `galeri` etiketini vermek
+   onu listeye alır, etiketi kaldırmak çıkarır.
+6. **Kalan parça değerleri.** En çok kullanılanlar veri sayfasıyla karşılaştırıldı ([PARCA_DOGRULAMA.md](PARCA_DOGRULAMA.md)); genişleme
+   paketinin geri kalanı doğrulanmamıştır. Aynı test dosyasına ölçüm ekleyerek sürdürün.
+7. **Dil modeli ve fotoğraf** gerçek bir modelle ölçülmedi: birkaç gerçek breadboard fotoğrafıyla başarısını sayın.
+8. **Pico için gerçek emülasyon:** `rp2040js` (MIT), Uno’daki `avr8js` gibi bağlanabilir.
+9. **Denenmemiş ortamlar:** Windows 10, düşük donanım, %125–%200 ekran ölçeği, Firefox ve Safari.
 
 ## 7. Bilinmesi gerekenler
 

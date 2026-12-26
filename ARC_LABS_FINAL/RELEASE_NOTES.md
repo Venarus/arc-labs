@@ -1,5 +1,64 @@
 # RELEASE_NOTES — Sürüm Notları
 
+## 0.15.0 — 26 Aralık 2026
+
+Bu sürümün konusu **öğrenmek, denemek ve gerçeğe dönüştürmektir**. Yeniliklerin çoğu sağ üstteki **Araçlar** düğmesindedir; kullanımı
+[kılavuzun 17. bölümünde](docs/KULLANIM_KILAVUZU.md#17-araçlar), sınırları [KNOWN_LIMITATIONS.md §9](KNOWN_LIMITATIONS.md#9-0150ın-araçları)’dadır.
+
+### Şematik ve PCB sadeleşti
+
+- **Şematik** Proteus’un düzeninde: açık renkli sayfa, solda araçlar, sayfanın küçük resmi, **Parça Seç** ve devredeki parçalar. Devre
+  şemanın üzerinde canlı çalışır; butona şemada basılır, hatlar düzeylerine göre renklenir, gerilim ve akım probu konur.
+- **PCB** dört adım gösterir: Parçaları diz → Yolları çiz → Denetle → 3D gör. 3D PCB’de kart katmanlarına ayrılır.
+
+### Çalışan devre
+
+- Kablolarda akımın yönü ve hızı, ısınan parçaların rengi, buzzer’ın gerçek sesi.
+- Sınırını aşan parça **yanar**, duman çıkarır ve nedenini söyler.
+- **Geri sar:** son anlara dönüp o andaki her değeri okuma.
+- Protokol çözücü (I²C, SPI, UART), seri çizici.
+- PWM kullanan devrelerin canlı hızı birkaç katına çıktı.
+
+### Kod
+
+- **Hata ayıklama:** satırda durdurma, adım adım ilerleme, değişkenler ve eğrileri.
+- **Bloklarla kodlama**, **MicroPython** (ESP32, ESP8266, Pico, Pico W), **sanal WiFi** (web sayfası, HTTP, MQTT).
+- Kütüphanedeki 14 Arduino devresinin programı artık düzenlenebilir.
+- Programın ve değişkenlerin gerçek kartta kaplayacağı yerin tahmini.
+
+### Öğrenme
+
+- 226 devreyle sıralı **dersler**, **bulmacalar**, kendiliğinden puanlanan **ödev**, **arıza bulma**.
+- **Devremde ne yanlış?**: sık hataları 3D’de gösterir, tek tıkla düzeltir. **Tolerans denemesi**, **pil ömrü**.
+- Devre kütüphanesi ve dersler İngilizce de okunur.
+
+### Yardımcı
+
+- **Yazıdan devre** (internetsiz), **kod açıklayıcı**, **kendi parçanı ekle**.
+- İsteğe bağlı dil modeli (kapalı gelir) ve onunla **fotoğraftan devre** denemesi.
+
+### Sanal dünya
+
+- **Sanal ortam:** lamba, mum, engel, el ve mıknatıs fareyle taşınır; algılayıcılar tepki verir. **Robot pisti:** çizgi izleme ve labirent.
+
+### Gerçeğe dönüştürme
+
+- **Karta yükle** (Arduino, MicroPython, HEX) ve **dijital ikiz**. Fiziksel kartta henüz denenmedi.
+- **Montaj kılavuzu** (PDF), **alışveriş listesi**, **kutu tasarımı** (STL), **KiCad projesi**, **kısa video**, SPICE dosyası açma.
+
+### Paylaşma
+
+- **Bağlantıyla paylaşma**, **tarayıcı sürümü** (<https://venarus.github.io/arc-labs/>), **topluluk galerisi**, aynı ağda **birlikte çalışma**.
+
+### Güvenilirlik
+
+- En çok kullanılan parçaların değerleri üretici belgeleriyle karşılaştırıldı; sapanlar düzeltildi
+  ([docs/PARCA_DOGRULAMA.md](docs/PARCA_DOGRULAMA.md)).
+- ESP32, Pico ve Mega uygulamanın içinde baştan sona denendi.
+- Kurulum programı temiz Windows makinelerinde kurulup, güncellenip kaldırılarak denendi. Dosyalar hâlâ **imzasızdır**
+  ([docs/IMZALAMA.md](docs/IMZALAMA.md)).
+- 3D’de sağ tık menüsü ve ilk açılışta kısa tur; Ekranlar sekmesi toparlandı.
+
 ## 0.14.0 — 24 Aralık 2026
 
 Bu sürümün konusu **arayüzdür**: uygulama artık sade bir görünümle açılır. Hiçbir işlev kaldırılmadı; uzman denetimleri tek tıkla açılan

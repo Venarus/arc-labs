@@ -62,7 +62,8 @@ test('The simple sheet: parts are picked with P, placed and wired', { timeout: 1
   await page.keyboard.press('Escape');
   assert.equal(await page.locator(`${byId('parts-list')} li`).count() > 0, true, 'the parts list holds what was picked');
   assert.equal(await project((document) => document.components[0].definitionId), 'battery-9v');
-  assert.equal(await page.locator(byId('sheet-overview')).count(), 1, 'the overview of the sheet is there');
+  // The overview is drawn with the first part, after the list.
+  await page.waitForSelector(byId('sheet-overview'));
 });
 
 test('The circuit runs on the sheet: levels, probe and paper', { timeout: 120_000 }, async () => {

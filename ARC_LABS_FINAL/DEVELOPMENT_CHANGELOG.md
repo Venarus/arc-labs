@@ -1,8 +1,66 @@
 # DEVELOPMENT_CHANGELOG — Engineering development programme
 
-Development after Arc Labs 0.12.0. Increments 1 to 4 are released together as version **0.13.0**, increment 5 as **0.14.0** (24 December 2026).
+Development after Arc Labs 0.12.0. Increments 1 to 4 are released together as version **0.13.0**, increment 5 as **0.14.0** (24 December 2026),
+increment 6 as **0.15.0** (26 December 2026).
 Audit and plan: [DEVELOPMENT_AUDIT.md](DEVELOPMENT_AUDIT.md).
 Component status: [inventory/INVENTORY_SUMMARY.md](inventory/INVENTORY_SUMMARY.md).
+
+## Increment 6 — tools, live bench, real boards, sharing (version 0.15.0, 26 December 2026)
+
+### Tools framework (`apps/desktop/src/renderer/tools`)
+- `registry.tsx` is the one table of all tools; the tools button, the menu and the command palette list it. A tool is a card beside the bench
+  (`BenchCard.tsx`) or a function. `anytime` works on the start page, `desktopOnly` is left out of the browser version. Texts stand next to
+  their translation (`say.ts`, `useTexts`).
+- What a tool computes lies in `apps/desktop/src/integration/*` without interface code, so node tests can import it.
+
+### Schematic and PCB
+- The simple view of both editors is a surface of its own over the same document (`packages/pcb-schematic/src/ui`): sheet, picker and parts list
+  after Proteus, probes stored in the project, the running circuit on the sheet (`integration/eda/liveSchematic.ts`), four steps for the board.
+- `export/kicad`: schematic, board, symbol library and footprints as a KiCad 7+ project; checked with KiCad itself (`npm run verify:kicad`).
+
+### Running circuit
+- `benchEffects`, `strain`, `damage`, `recorder` (current arrows, temperature estimate, burnt parts, time line), `debugging` + `DebugPanel`
+  (breakpoints in the sketch VM), `serialPlot`, `ProtocolPanel`, `MemoryGauge`, `advisor` (findings with an edit that was tried on a copy),
+  `tolerance`, `batteryLife`, `faults` (runs in a worker of their own: `headless.ts`).
+- Live PWM several times faster; real PWM frequencies of the AVR boards.
+
+### Programs
+- MicroPython interpreter with `machine`, `network` and the usual drivers; blocks (`integration/blocks`); virtual network
+  (`integration/network`, scheme `arcweb`, answered by the simulation); all Arduino circuits of the library carry source.
+
+### Real boards (`integration/board`, `main/services/{arduinoTools,serialPorts}.ts`)
+- `arduino-cli` of an installed Arduino IDE compiles; STK500 for HEX files, raw REPL for MicroPython; the digital twin wraps the program of the
+  user and reports its pins. Protocols are written against `link.ts` and tested with an imitated board. **Not tried on a physical board.**
+
+### Assistant (`integration/assistant`, `main/services/assistant.ts`)
+- Rules turn a sentence into parts, nets and a program. A language model is optional, off by default, and never edits the project: its answer is
+  a small JSON form that is checked against the library and the compiler.
+
+### Own parts (`integration/ownParts`)
+- A form becomes a definition, a GLB body, a land pattern and a binding to the model `own-part`.
+
+### Sharing (`core/project/shareCode.ts`, `integration/{gallery,collab}`, `src/web`)
+- The whole project is in the link after `#`. The browser version is the same renderer over `src/web/bridge.ts` (`npm run build:web`, published by
+  `.github/workflows/pages.yml`). The gallery reads issues with the label `galeri`. Working together sends value-level changes over an
+  encrypted TCP line; `ProjectSession.merge` keeps undo to one's own steps.
+
+### Data sheets (`tests/accuracy/datasheet.test.ts`, `docs/PARCA_DOGRULAMA.md`)
+- 56 measurements of library parts in the circuits of their data sheets. Corrected: NE555 supply current and output, CD4511, ULN2003A, LM393,
+  LM358, LM324, LM741, 74HC14, delays of the CD4000 and 74HC parts, IRF9540N, BT136.
+
+### English circuit library (`education/translations/en.json`)
+- Titles, texts, labels, formulas and values of all 226 circuits; `tests/integration/circuit-translations.test.ts` fails when a text is missing, has
+  other numbers or still has Turkish in it.
+
+### Installer (`scripts/verify-installer.mjs`, `.github/workflows/kurulum.yml`)
+- Installs, starts, updates and removes the published setup program on clean Windows Server 2025 and 2022 machines. The signing chain was run with
+  a throw-away certificate; the released files are unsigned (`docs/IMZALAMA.md`).
+
+### Tests
+- End-to-end tests 30 to 43; unit and integration tests next to every part above.
+
+### Limits of this increment
+- `KNOWN_LIMITATIONS.md` §9.
 
 ## Increment 5 — a simple view of the interface (version 0.14.0, 24 December 2026)
 

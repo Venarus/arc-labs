@@ -1,7 +1,7 @@
 # Arc Labs
 
-Çevrimdışı çalışan, Türkçe arayüzlü elektronik laboratuvarı (Windows): 3D breadboard’da devre kurma, gerçek devre simülasyonu,
-Arduino programı yazma, şematik, PCB ve üretim dosyaları.
+Çevrimdışı çalışan, Türkçe ve İngilizce arayüzlü elektronik laboratuvarı (Windows): 3D breadboard’da devre kurma, gerçek devre
+simülasyonu, Arduino ve MicroPython programı yazma, dersler, şematik, PCB ve üretim dosyaları.
 
 ![Sade görünüm: boş tezgâhta üç başlangıç ve sık kullanılan parçalar](ARC_LABS_FINAL/docs/screenshots/urun-80-sade-bos-tezgah.png)
 
@@ -9,6 +9,7 @@ Arduino programı yazma, şematik, PCB ve üretim dosyaları.
 
 | Ne arıyorsunuz | Nerede |
 | --- | --- |
+| **Kurmadan denemek** (tarayıcıda) | <https://venarus.github.io/arc-labs/> |
 | Hazır program (kurulum ya da taşınabilir) | [Releases](https://github.com/Venarus/arc-labs/releases) |
 | Uygulamanın tanıtımı ve kaynaktan derleme | [ARC_LABS_FINAL/README.md](ARC_LABS_FINAL/README.md) |
 | **Geliştirmeyi devralmak** | [ARC_LABS_FINAL/docs/DEVIR_NOTLARI.md](ARC_LABS_FINAL/docs/DEVIR_NOTLARI.md) |

@@ -949,7 +949,7 @@ export const en: MessageShape<Messages> = {
     powerDefault: 'Default',
     powerHigh: 'High performance',
     powerLow: 'Low power',
-    privacyText: 'Arc Labs works entirely offline. No telemetry, usage statistics or personal data are collected, and the application opens no network connections. Settings, logs and recovery copies are stored only on this computer.',
+    privacyText: 'Arc Labs works offline; no telemetry, usage statistics or personal data are collected. It uses the network only when you ask for it: the community gallery, downloading Arduino libraries and board packages, working together with people on the same network, and the language model if you switched it on. A link you share carries the whole circuit. Settings, logs and recovery copies are stored only on this computer.',
     dataFolder: 'Application data',
     reset: 'Reset to Defaults',
   },
@@ -985,7 +985,7 @@ export const en: MessageShape<Messages> = {
     modulesTitle: 'Modules',
     modulesText: 'The 3D engine, component library, simulation engine and schematic/PCB editors are separate modules. Functions that depend on a missing module are clearly marked as unavailable. Open Tools › Module Manager for the current state.',
     privacyTitle: 'Privacy',
-    privacyText: 'The application works offline; it sends no telemetry and collects no personal data.',
+    privacyText: 'The application works offline; it sends no telemetry, collects no personal data and uses the network only when you ask for it.',
     shortcutsTitle: 'Keyboard shortcuts',
   },
   shortcuts: {

@@ -300,11 +300,11 @@ test('recent commands and saved layouts are kept across a restart; without a pro
   ({ app, page, consoleErrors } = await launchApp({ userDataDir, size: { width: 1440, height: 900 } }));
   await waitForModules(page);
 
-  // The welcome screen: no project, so nothing that needs one.
+  // The welcome screen: no project, so nothing that needs one. Circuits of others can be opened from here.
   await openPalette();
   const welcome = (await listed()).map((entry) => entry.id);
   assert.ok(welcome.includes('file.open') && welcome.includes('file.new') && welcome.includes('help.about'), welcome.join(', '));
-  for (const id of welcome) assert.match(id, /^(file\.(new|open|circuits)|app\.(settings|exit)|help\.[a-z]+)$/, id);
+  for (const id of welcome) assert.match(id, /^(file\.(new|open|circuits)|app\.(settings|exit)|help\.[a-z]+|tools\.(share|gallery|collab))$/, id);
   await page.fill(input, 'R1');
   await page.waitForFunction((selector) => document.querySelector(selector)?.dataset.count === '0', list);
   await closePalette();

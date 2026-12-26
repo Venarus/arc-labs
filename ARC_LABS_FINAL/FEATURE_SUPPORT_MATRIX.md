@@ -50,7 +50,7 @@ Kaynak: `education/library/index.json` (226 devre, 14 konu), `education/README.m
 | Her devre karta aktarılır, otomatik yerleşir, kart sığdırılır, tam yönlenir, kural denetimi bulgusuz | ☑ | int/circuit-library (226 devre; sığdırılmış kartlarla da); e2e/21 (bir devre arayüzden) |
 | Depodaki kütüphane tariflerden üretilenle bayt bayt aynı; uygulamaya kopyası aynı | ☑ | int/circuit-library; `npm run circuits:check` (paketlemeden önce çalışır) |
 | Binlerce devre | ✖ | Kütüphane 226 özgün devredir; değer değiştirilmiş kopyalar sayılmamıştır |
-| Türkçe dışında dil | ✖ | Devre metinleri yalnızca Türkçedir |
+| İngilizce metinler, sonuçlar ve formüller (226 devre) | ✅ | e2e/21; int/circuit-translations. Programların açıklama satırları Türkçedir |
 
 ## 2. 3D Tasarım çalışma alanı
 
@@ -270,3 +270,34 @@ Bütün okumalar simüle edilen devre durumundan hesaplanır; alet ayarları ve 
 | Güvenlik sıkılaştırması (bkz. `SECURITY_REPORT.md`) | ✅ | e2e/05 |
 | Windows kurulum programı ve taşınabilir arşiv | ◐ | Üretildi ve içerikleri doğrulandı (`verify:release`: paketlenmiş uygulama ve açılmış arşiv çalıştırıldı, 1.793 tanım); kurulum programı çalıştırılarak denenmedi; imzasız |
 | Otomatik güncelleme, telemetri | ✖ | Bilinçli olarak yok |
+
+## 11. Araçlar (0.15.0)
+
+Sınırlar: `KNOWN_LIMITATIONS.md` §9.
+
+| Özellik | Durum | Kanıt / açıklama |
+| --- | --- | --- |
+| Sade şematik: parça seçici, parça listesi, küçük resim, şemada canlı çalışma, problar | ✅ | e2e/30 |
+| Sade PCB: dört adım; 3D PCB’de katmanlara ayırma | ✅ | e2e/30 |
+| Akım okları, ısı renkleri, yanan parça ve nedeni | ✅ | e2e/30; sıcaklık bir tahmindir (`tests/unit/strain`) |
+| Geri sarma, hata ayıklama, seri çizici | ✅ | e2e/31 |
+| Protokol çözücü (I²C, SPI, UART), bellek göstergesi | ☑ | paket/simulation `instruments/protocols`, `tests/unit/live-tools`; bellek göstergesi tahmindir |
+| Dersler, bulmacalar, ödev | ✅ | e2e/31 |
+| Devremde ne yanlış? | ✅ | e2e/30; int/advisor |
+| Tolerans denemesi, pil ömrü, arıza bulma | ✅ | e2e/32; int/circuit-trials |
+| Montaj kılavuzu (PDF), alışveriş listesi, kutu (STL), KiCad projesi, SPICE içe aktarma | ✅ | e2e/32; KiCad çıktısı ayrıca KiCad 10 ile (`npm run verify:kicad`). Kutu basılmadı |
+| Sanal ortam, robot pisti, kısa video | ✅ | e2e/33 |
+| Buzzer ve hoparlör sesi | ☑ | `tests/unit/sound` |
+| ESP32, Pico ve Mega uygulamada baştan sona | ✅ | e2e/34 |
+| İlk açılış turu, 3D’de sağ tık menüsü | ✅ | e2e/35 |
+| Sanal WiFi: web sayfası, HTTP, MQTT | ✅ | e2e/36; gerçek ağa çıkmaz |
+| Bloklarla kodlama | ✅ | e2e/37; her blok her kartta derlenir |
+| MicroPython (ESP32, ESP8266, Pico, Pico W) | ✅ | e2e/38 |
+| Yazıdan devre, kod açıklayıcı | ✅ | e2e/39 |
+| Dil modeli, fotoğraftan devre | ⚗ | e2e/39 taklit bir sunucuyla; gerçek bir hizmetle ve gerçek fotoğraflarla ölçülmedi |
+| Gerçek karta yükleme, seri monitör, dijital ikiz | ⚗ | e2e/40 taklit bir kartla; derleme gerçek `arduino-cli` ile. Fiziksel kartta denenmedi |
+| Kendi parçanı ekle | ✅ | e2e/41 |
+| Bağlantıyla paylaşma, topluluk galerisi, birlikte çalışma | ✅ | e2e/42; birlikte çalışma aynı bilgisayarda iki pencereyle |
+| Tarayıcı sürümü | ✅ | e2e/43; Chrome’da elle de denendi |
+| Kurulum, güncelleme, kaldırma | ✅ | `kurulum.yml` (Windows Server 2025 ve 2022) |
+| Kod imzası | ✖ | Sertifika yok; zincir hazır (`docs/IMZALAMA.md`) |

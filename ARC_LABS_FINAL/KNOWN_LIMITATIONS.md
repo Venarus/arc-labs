@@ -1,29 +1,30 @@
 # KNOWN_LIMITATIONS — Bilinen Sınırlamalar
 
-Bütünleşik ürünün (Arc Labs 0.14.0) bilinen eksikleri ve sınırları. Buradaki her madde
+Bütünleşik ürünün (Arc Labs 0.15.0) bilinen eksikleri ve sınırları. Buradaki her madde
 bilinçli olarak belgelenmiştir; hiçbiri gizlenmemiş ya da sahte bir işlevle örtülmemiştir.
 Özelliklerin doğrulama durumu: `FEATURE_SUPPORT_MATRIX.md`.
 
 ## 1. Sürüm ve dağıtım
 
-- **Sürüm 0.14.0 bir ön sürümdür.** Temel iş akışı uçtan uca doğrulanmıştır; aşağıdaki sınırlar
+- **Sürüm 0.15.0 bir ön sürümdür.** Temel iş akışı uçtan uca doğrulanmıştır; aşağıdaki sınırlar
   nedeniyle ürün “1.0” olarak adlandırılmamıştır.
-- **Kurulum dosyası imzasızdır.** Kod imzalama sertifikası yoktur; Windows SmartScreen uyarı gösterebilir.
-- **Kurulum programı çalıştırılarak denenmedi.** İçeriği açılmış ve doğrulanmış uygulamayla dosya
-  dosya karşılaştırılmıştır; kısayolların, kaldırma kaydının ve `.arclabs` dosya ilişkilendirmesinin
-  kurulumdan sonraki davranışı elle doğrulanmalıdır. Taşınabilir arşiv ise açılıp çalıştırılarak denenmiştir.
+- **Kurulum dosyası imzasızdır.** Kod imzalama sertifikası yoktur; Windows SmartScreen uyarı gösterir. İmza
+  zinciri geçici bir deneme sertifikasıyla çalıştırılmıştır; seçenekler ve adımlar: `docs/IMZALAMA.md`.
+- **Kurulum programı temiz sunucu Windows’larında denendi** (Windows Server 2025 ve 2022, GitHub Actions,
+  `scripts/verify-installer.mjs`): sorusuz kurulum, kısayol, `.arclabs` ilişkilendirmesi, eski sürümün üzerine
+  güncelleme ve kaldırma. Windows 10 ve 11’in masaüstü sürümlerinde ve kurulum sihirbazının sayfalarıyla denenmedi.
 - **Ürün lisansı seçilmemiştir** (`UNLICENSED`); karar proje sahibinindir.
-- **Modül paketlerinin sürüm numaraları 0.11.0’dan beri yükseltilmedi.** Uygulama 0.14.0’dır; Modül
+- **Modül paketlerinin sürüm numaraları 0.11.0’dan beri yükseltilmedi.** Uygulama 0.15.0’dır; Modül
   Yöneticisi’nde görünen modül numaraları (`@notreda/core` 0.2.1, `engine3d` 0.4.0, `components`
   1.2.0, `simulation` 0.1.1, `pcb-schematic` 0.3.0) 0.10.0 ile aynıdır, oysa beşi de değişmiştir.
   Numara, şematik/PCB modülünün yüzden fazla kayıtlı örnek çıktısına ve üretim dosyalarının
   başlığına yazılır; hepsinin yeniden üretilmesi gerektiği için dokunulmadı. Bir
   derlemeyi uygulama sürümü ve `release/SHA256SUMS.txt` tanımlar.
-- Yalnızca Windows x64 için paketlenmiştir. 0.14.0’ın bütün testleri (birim, entegrasyon, uçtan uca)
-  **Windows 11 Pro** üzerinde çalıştırılmıştır; 0.14.0 Windows 10 üzerinde **denenmemiştir**
+- Yalnızca Windows x64 için paketlenmiştir. 0.15.0’ın bütün testleri (birim, entegrasyon, uçtan uca)
+  **Windows 11 Pro** üzerinde çalıştırılmıştır; 0.15.0 Windows 10 üzerinde **denenmemiştir**
   (0.11.x Windows 10 Pro 22H2’de denenmişti).
-- **Sade görünüm** tezgâhı, kütüphaneyi, özellikleri ve simülasyon alanını sadeleştirir; Şematik ve PCB düzenleyicileri iki görünümde
-  aynıdır. Gerçek kullanıcılarla bir kullanılabilirlik denemesi yapılmadı; seçimler ekran incelemesine ve testlere dayanır.
+- **Sade görünüm** için gerçek kullanıcılarla bir kullanılabilirlik denemesi yapılmadı; seçimler ekran incelemesine ve testlere
+  dayanır. Şematik’in sade görünümü Proteus’un düzeninden esinlenir; Proteus dosyaları açılmaz.
 - **Önceki sürümle kaydedilmiş projeler.** Proje dosyası, kullandığı her bileşenin tanımının bir
   kopyasını taşır ve uygulama bu kopyayı kütüphaneye tercih eder. 0.11.0 bir projeyi açarken kopyayı
   kütüphanedeki güncel tanımla yeniler — yalnızca devreyi değiştiremeyeceği durumda: bacaklar ve iç
@@ -47,7 +48,10 @@ kütüphaneye 0.11.0’da üç tezgâh ölçü aleti eklendi (multimetre, osilos
 maddelerin çoğu **genişleme paketinin bileşenleri** içindir. Sayıların kaynağı: `COMPONENT_SUPPORT_MATRIX.json`,
 `packages/components/expansions/notreda-component-0.1.0/PACKAGE.json` ve `tests/integration/expansion-*.test.ts`.
 
-- **Teknik veriler doğrulanmamıştır.** Kaynak paket 1.690 bileşenin tamamının bacak adlarını,
+- **En çok kullanılan parçaların değerleri veri sayfasıyla karşılaştırıldı** (0.15.0): karşılaştırılan değerler, düzeltilenler ve
+  belgede bulunamayanlar `docs/PARCA_DOGRULAMA.md` tablosundadır ve `tests/accuracy/datasheet.test.ts` ile ölçülür. Aşağıdaki
+  madde bunların dışındaki parçalar içindir.
+- **Genişleme paketinin geri kalanında teknik veriler doğrulanmamıştır.** Kaynak paket 1.690 bileşenin tamamının bacak adlarını,
   anma değerlerini ve ölçülerini “inceleme bekliyor” (`pending_review`) olarak işaretler; veriler
   yapay zekâ desteğiyle derlenmiş, üretici belgeleriyle tek tek karşılaştırılmamıştır. İçe aktarma
   bu işareti kaldırmaz: uygulama her parçanın ayrıntı kartında bir bildirim gösterir, ŞEMA ve PCB
@@ -143,8 +147,8 @@ Kaynak: `education/library/index.json`, `education/README.md`, `education/SOURCE
   breadboard yerleşimi, bağlantılar, Türkçe açıklama ve el hesabıyla bulunan beklenen değerler.
   Yalnızca değeri değiştirilmiş kopyalar ayrı devre sayılmamıştır. Sayıyı artırmak yeni tarif yazmayı
   gerektirir (`education/README.md`); otomatik çoğaltma yapılmamıştır.
-- **Metinler yalnızca Türkçedir.** Arayüz İngilizceye alındığında devre başlıkları, açıklamaları ve
-  “Deneyin” adımları Türkçe kalır.
+- **İngilizce metinler çeviridir** (0.15.0): başlık, açıklama, “Deneyin” adımları, sonuçlar ve formüller. Açılan devrenin
+  içindeki Arduino programlarının açıklama satırları Türkçe kalır; çevirileri ana dili İngilizce olan biri gözden geçirmedi.
 - **Doğrulanan, kütüphanedeki değerlerdir.** 993 beklenen değer kütüphane üretilirken ve testlerde
   simülasyonla karşılaştırılır (devrenin açıldığı analizle, açıldığı parametrelerle). Kullanıcı bir
   değeri değiştirdiğinde tablodaki “beklenen” sütunu yeniden hesaplanmaz: tablo, devrenin teslim
@@ -156,13 +160,9 @@ Kaynak: `education/library/index.json`, `education/README.md`, `education/SOURCE
   motor ve ölçü aleti gibi karta lehimlenmeyen parçalar bağlantı elemanıyla temsil edilir (§5).
   Ölçü aletleri (multimetre, osiloskop, fonksiyon üreteci) karta aktarılmaz. Kartlar üretim için
   gözden geçirilmiş tasarımlar değildir.
-- **Kütüphanedeki Arduino devreleri hazır makine koduyla çalışır** (14 örnek program, AVR çevirici
-  kaynağıyla). Kendi programınızı **Kod** sekmesinde yazabilir ya da derlenmiş bir HEX dosyası
-  yükleyebilirsiniz (§3).
 - Kütüphane hiçbir kurumun öğretim programının resmî karşılığı değildir ve herhangi bir kurum
   tarafından onaylanmamıştır; kapsam için bakılan kaynaklar `education/SOURCES.md` dosyasındadır.
-- Kütüphane uygulamayla birlikte gelir ve salt okunurdur: kullanıcı kendi devresini kütüphaneye
-  ekleyemez, devreler arasında “sonraki / önceki” gezinme ve ilerleme kaydı yoktur.
+- Kütüphane uygulamayla birlikte gelir ve salt okunurdur; kullanıcıların devreleri için topluluk galerisi vardır (§9).
 
 ## 3. Simülasyon
 
@@ -191,10 +191,10 @@ Kaynak: `education/library/index.json`, `education/README.md`, `education/SOURCE
   geçer, ancak arayüzden uçtan uca sınanmadı.
 
 - **Kod sekmesindeki Arduino programı yorumlanır, derlenmez.** Uygulamanın kendi Arduino C++ yorumlayıcısı
-  programı çalıştırır; makine kodu üretilmez, programdan HEX dosyası çıkmaz. `delay()`, `millis()`, PWM,
+  programı çalıştırır; makine kodu üretilmez. Gerçek karta yüklerken program Arduino’nun kendi derleyicisiyle derlenir (§9). `delay()`, `millis()`, PWM,
   kesme ve veri yolu zamanları doğrudur; komutların süresi işlemci ailesinin ortalamasıdır, bu yüzden çevrim
   sayan kod (elle yazılmış bit zamanlaması) gerçek karttakinden farklı süre tutabilir. Program belleği ve SRAM
-  sınırı denetlenmez.
+  için editörün altındaki gösterge bir **tahmindir** (derleyici çalıştırılmaz); sınırı aşan program yine de benzetilir.
   - Desteklenmeyen dil özellikleri satır numarasıyla bildirilir: şablon **tanımı**, `std::`, `ISR(...)`
     vektörleri, gömülü assembler, `goto`, `try/catch`, bit alanları, dış değişken yakalayan lambda, çoklu kalıtım,
     donanım yazmaçlarının çoğu.
@@ -277,8 +277,9 @@ Kaynak: `education/library/index.json`, `education/README.md`, `education/SOURCE
   (motorun çözdüğü ilkel elemanlar ve model parametreleri). SPICE karşılığı olmayan davranışsal
   modeller (işlemsel yükselteç makrosu, NE555, lojik entegreler, mikrodenetleyici kartları, sanal
   laboratuvar kaynağı…) dosyaya yazılmaz; hangilerinin yazılmadığı dosyada ve tanılama panelinde
-  bildirilir. Canlı analiz `.op` olarak yazılır. **SPICE dosyası içe aktarılamaz** (motorun içe
-  aktarıcısı arayüze bağlı değildir). Dışa aktarılan dosya yalnızca ngspice 45 (WebAssembly
+  bildirilir. Canlı analiz `.op` olarak yazılır. **SPICE dosyası içe aktarılır** (0.15.0): direnç, kondansatör, bobin, gerilim
+  kaynağı, diyot, BJT ve MOSFET en yakın kütüphane parçasına çevrilir (model kartının değerleri değil, parçanınki kullanılır); alt
+  devreler açılır; davranışsal kaynaklar, iletim hatları ve bağımlı kaynaklar kurulmaz, adıyla bildirilir. Dışa aktarılan dosya yalnızca ngspice 45 (WebAssembly
   derlemesi, geliştirme bağımlılığı) ile ve referans devre için denenmiştir; LTspice gibi başka
   programlarda denenmemiştir.
 - Şematik çalışma alanındaki Netlist bölümünün “SPICE metni (deneysel)” biçimi okunabilir bir
@@ -480,9 +481,8 @@ Kaynak: `COMPONENT_SUPPORT_MATRIX.json` (`interaction` alanı), `tests/integrati
 - **Çoğalt (Ctrl+D):** breadboard’a takılı bir parçanın kopyası aynı kartın sıradaki boş deliklerine
   oturur (2,54 mm adımlarla, önce X sonra Z boyunca aranır). Kart 90°’nin katı olmayan bir açıyla
   duruyorsa ya da boş delik kalmamışsa kopya, eskisi gibi, parçanın yanına serbest konur.
-- Parçaya sağ tıkla açılan bir bağlam menüsü yoktur (sağ tuş görünümü döndürür); çoğaltma, döndürme
-  ve silme Düzenle menüsünde ve klavye kısayollarındadır. 3D Tasarım’da görünüm sağ tuşla, 3D PCB
-  görüntüleyicisinde sol tuşla döndürülür; her iki alanda da ipucu satırı bunu yazar.
+- 3D Tasarım’da kısa sağ tık menü açar, sağ tuşla sürüklemek görünümü döndürür; 3D PCB görüntüleyicisinde görünüm sol
+  tuşla döner. Her iki alanda da ipucu satırı bunu yazar.
 - Bir LED’in iki bacağı aynı breadboard şeridine takılabilir (gerçek kartta olduğu gibi); uygulama
   bunu engellemez ve ayrıca uyarmaz, simülasyon LED’in yanmadığını gösterir.
 - **Jumper rotası gövde hacimlerine göre çizilir; kablo fiziği değildir.** Çarpışma için modele ait
@@ -530,8 +530,7 @@ Kaynak: `COMPONENT_SUPPORT_MATRIX.json` (`interaction` alanı), `tests/integrati
 - **Arama komut adlarında yazım hatasını yalnızca tek bir sözcüğün içinde bağışlar**; eş anlamlılar elle yazılmış
   anahtar sözcüklerle sınırlıdır. Kütüphane parçaları yalnızca arama yazıldığında ve 3D tezgâh görünürken (3D Tasarım
   ya da Simülasyon çalışma alanında) sunulur; şematik ve PCB çalışma alanlarında paletten parça eklenemez.
-- **Sağ tık menüsü proje gezgininde ve kütüphane listesinde vardır**; 3D görünümde, şematik ve PCB düzenleyicilerinde
-  yoktur (3D görünümde sağ tuş görünümü döndürür).
+- **Sağ tık menüsü** 3D tezgâhta, proje gezgininde ve kütüphane listesinde vardır; PCB düzenleyicisinde yoktur.
 - **Yerleşim, panellerin durumudur**: hangi çalışma alanı, hangi panellerin açık olduğu ve genişlikleri. Paneller
   yerinden koparılamaz, başka kenara taşınamaz, ikinci pencereye alınamaz. En çok sekiz yerleşim kaydedilir (dokuzuncu
   en eskisinin yerini alır); yerleşimler projeyle değil kullanıcı ayarlarıyla saklanır.
@@ -582,3 +581,54 @@ Kaynak: `COMPONENT_SUPPORT_MATRIX.json` (`interaction` alanı), `tests/integrati
   kendi indirdiği (SHA-512 ile doğruladığı) araç arşivleri için çalışır. `npm audit`’in önerdiği
   “düzeltme” electron-builder’ı 25.1.0’a **düşürmektir**; uygulanmadı. electron-builder bu
   bağımlılıkları güncellediğinde sürüm yükseltilmelidir.
+
+## 9. 0.15.0’ın araçları
+
+**Yardımcı**
+
+- **Yazıdan devre** uygulamanın içindeki kurallarla çalışır: ölçülebilenler ışık, sıcaklık, nem, mesafe, hareket, toprak nemi, gaz, ses,
+  alev, su, buton ve ayar düğmesi; yapılabilenler LED, LED şeridi, buzzer, servo, motor, röle ve ekrana yazmaktır. Tanımadığı bir isteği uydurmaz, söyler. Daha serbest istekler için dil modeli gerekir.
+- **Dil modeli kapalı gelir** ve uygulamayla birlikte dağıtılmaz. Yanıtı kütüphane ve derleyiciyle denetlenir; bu, devrenin istediğiniz
+  işi doğru yaptığını kanıtlamaz. **Gerçek bir dil modeli hizmetiyle denenmedi**: bağlantı, testlerde taklit bir sunucuyla sınandı.
+- **Fotoğraftan devre bir denemedir.** Başarısı kullanılan modele bağlıdır, gerçek fotoğraflarla ölçülmemiştir.
+- **Kendi parçanız** kurallarla tarif edilen davranıştır: iletişim protokolü (I²C, SPI) ve zamanlama yazılamaz; gövdesi ayrıntılı
+  bir model değil, ölçülerinizdeki bir kutudur; lehim deseni ölçülerinizden üretilir ve doğrulanmış sayılmaz.
+
+**Canlı görünüm**
+
+- **Isı ve yanma tahmindir:** 25 °C durgun havada, gövde yüzeyinden ve bacaklardan ısı kaybıyla hesaplanır; soğutucu, hava akımı ve
+  komşu parçanın ısısı hesaba katılmaz. Yanan parça projeye yazılmaz; devre yeniden başlatılınca parçalar yenidir.
+- **Geri sarma** gösterilmiş anları tutar, simülasyonu geriye doğru yeniden hesaplamaz. Uzun çalışmada eski anlar silinir.
+- **Bellek göstergesi, pil ömrü ve tolerans denemesi** tahmindir; pil ömrü oda sıcaklığında tipik boşalma eğrisiyle hesaplanır.
+
+**Sanal dünya**
+
+- Sanal ortam ve robot pisti **öğretici modellerdir**: ışık uzaklığın karesiyle azalır, sıcaklık basit bir yayılmayla hesaplanır;
+  gölge, yansıma ve hava akımı yoktur. Aracın kütlesi ve yerin kayması modellenmez.
+
+**Gerçek karta yükleme ve dijital ikiz**
+
+- **Fiziksel bir kartta denenmedi.** Derleme gerçek `arduino-cli` ile, protokoller taklit bir kartla sınandı. İlk denemenizi
+  önemsiz bir kartla yapın.
+- Arduino programı için Arduino IDE (ya da `arduino-cli`) kurulu olmalıdır. Uygulamanın içindeki kitaplıklar benzetim içindir;
+  gerçek kart için aynı adlı Arduino kitaplığı gerekir ve adı tam eşleşmeyen işlevler derlenmeyebilir.
+- Dijital ikiz bacak düzeylerini izler: ekranların içeriği, I²C ve SPI trafiği yansıtılmaz. Hızlı değişen bacaklar örneklenir.
+
+**Üretim**
+
+- Montaj kılavuzu yalnızca breadboard üzerindeki devreler için ayrıntılıdır. Alışveriş listesindeki **fiyatları siz yazarsınız**;
+  uygulama mağazalardan fiyat çekmez.
+- Kutu, kartın ve üzerindeki parçaların ölçülerinden üretilir; **basılıp denenmedi**. Vida dişi ve geçme tırnak yoktur.
+- KiCad projesi sekiz devrede KiCad 10’un kendi komut satırı aracıyla açılıp parça ve ağ olarak karşılaştırıldı; semboller ve ayak izleri projeyle birlikte gelen kendi kitaplığındadır.
+
+**Paylaşma**
+
+- **Bağlantı devrenin tamamını taşır**: açan herkes devreyi ve programı görür, geri alınamaz. Büyük projelerin bağlantısı bazı
+  mesajlaşma uygulamalarının sınırını aşar; o zaman dosya gönderin.
+- **Topluluk galerisi** projenin GitHub sayfasındaki konulardır: göndermek GitHub hesabı ister, listeye girmesi depo sahibinin
+  onayına bağlıdır. Galeri boş başlar.
+- **Birlikte çalışma** yalnızca aynı yerel ağdadır (TCP 47610; Windows güvenlik duvarı ilk seferde sorar). Simülasyonu herkes
+  kendi bilgisayarında çalıştırır. Aynı değeri aynı anda değiştirirseniz sonuncusu geçerlidir. Oturum bitince herkeste birer kopya
+  kalır. İki ayrı bilgisayarla denenmedi; aynı bilgisayarda iki pencereyle sınandı.
+- **Tarayıcı sürümünde** Arduino derleme, dil modeli, fotoğraftan devre, birlikte çalışma ve kartın sanal web sayfası yoktur.
+  Chrome’da denendi; Firefox ve Safari’de denenmedi. İlk açılışta yaklaşık 100 MB’lık dosyanın gerekli kısımları indirilir.

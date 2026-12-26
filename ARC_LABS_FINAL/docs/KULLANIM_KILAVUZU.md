@@ -1,6 +1,6 @@
 # Arc Labs — Kullanım Kılavuzu
 
-Sürüm 0.14.0 (ön sürüm). Bu kılavuz, uygulamayı ilk kez açan birinin bir devreyi tezgâhta kurup
+Sürüm 0.15.0 (ön sürüm). Bu kılavuz, uygulamayı ilk kez açan birinin bir devreyi tezgâhta kurup
 simüle etmesini, şemasını görmesini, kartını çizmesini ve üretim dosyalarını almasını anlatır.
 Buradaki bütün ekran görüntüleri çalışan uygulamadan, otomatik uçtan uca testler sırasında
 alınmıştır.
@@ -27,18 +27,26 @@ alınmıştır.
 14. [Klavye ve fare](#14-klavye-ve-fare)
 15. [Sık karşılaşılan durumlar](#15-sık-karşılaşılan-durumlar)
 16. [Komut paleti, yerleşimler, geçmiş ve çizim çıktısı](#16-komut-paleti-yerleşimler-geçmiş-ve-çizim-çıktısı)
+17. [Araçlar](#17-araçlar)
 
 ## 1. Kurulum ve başlatma
 
 | Yol | Ne yapılır |
 | --- | --- |
-| Kurulum programı | `Arc-Labs-Setup-0.14.0-x64.exe` çalıştırılır. Kurulum kullanıcıya özeldir, yönetici hakkı istemez; Başlat menüsüne kısayol ekler ve `.arclabs` dosyalarını uygulamayla ilişkilendirir. Dosya **imzasız** olduğundan Windows SmartScreen “bilinmeyen yayıncı” uyarısı gösterebilir |
-| Taşınabilir sürüm | `Arc-Labs-0.14.0-x64-portable.zip` bir klasöre açılır, `Arc Labs.exe` çalıştırılır. Kurulum gerekmez |
+| Kurulum programı | `Arc-Labs-Setup-0.15.0-x64.exe` çalıştırılır. Kurulum kullanıcıya özeldir, yönetici hakkı istemez; Başlat menüsüne kısayol ekler ve `.arclabs` dosyalarını uygulamayla ilişkilendirir. Dosya **imzasız** olduğundan Windows SmartScreen “bilinmeyen yayıncı” uyarısı gösterebilir |
+| Taşınabilir sürüm | `Arc-Labs-0.15.0-x64-portable.zip` bir klasöre açılır, `Arc Labs.exe` çalıştırılır. Kurulum gerekmez |
 | Kaynaktan | `npm ci`, `npm run build`, `npm start` (bkz. [GELISTIRICI_KILAVUZU.md](GELISTIRICI_KILAVUZU.md)) |
 
-Gereksinim: Windows 10 ya da 11, 64 bit (0.14.0 Windows 11 üzerinde denenmiştir; 0.11.x Windows 10 22H2’de denenmişti). Node.js, Blender ya da
-başka bir program gerekmez. Uygulama internete bağlanmaz; telemetri yoktur. Ayarlar, günlükler ve
-kurtarma kopyaları yalnızca bu bilgisayarda tutulur (konumu: Ayarlar › Gizlilik › “Uygulama verileri”).
+Gereksinim: Windows 10 ya da 11, 64 bit (0.15.0 Windows 11 üzerinde denenmiştir; 0.11.x Windows 10 22H2’de denenmişti). Node.js, Blender ya da
+başka bir program gerekmez; yazdığınız Arduino programını **gerçek bir karta** yüklemek için Arduino IDE’nin kurulu olması
+gerekir (§17). Kurmadan denemek için [tarayıcı sürümü](https://venarus.github.io/arc-labs/) vardır.
+
+**İnternet.** Uygulama kendiliğinden hiçbir yere bağlanmaz; telemetri yoktur. İnterneti ya da ağı yalnızca siz bir düğmeye
+basınca kullanan bölümler şunlardır: topluluk galerisi (GitHub), alışveriş listesindeki mağaza aramaları (tarayıcınızda
+açılır), Arduino kitaplığı ve kart paketi kurma (Arduino’nun aracı indirir), birlikte çalışma (yalnızca yerel ağınız) ve açıp
+ayarladıysanız dil modeli. Paylaşım bağlantısı devrenin tamamını taşır: göndermediğiniz sürece kimseye gitmez, ama
+gönderdiğiniz kişi devrenin ve programın tümünü görür. Ayarlar, günlükler ve kurtarma kopyaları yalnızca bu bilgisayarda
+tutulur (konumu: Ayarlar › Gizlilik › “Uygulama verileri”).
 
 ## 2. Karşılama ekranı ve projeler
 
@@ -101,7 +109,8 @@ götürülebilir (§10).
 | --- | --- |
 | ![Osiloskopta](screenshots/urun-50-kutuphane-devresi-osiloskop.png) | ![Şeması](screenshots/urun-51-kutuphane-devresi-sematik.png) |
 
-Kütüphanedeki devreler bu uygulama için yazılmıştır; metinleri yalnızca Türkçedir. Beklenen değerler
+Kütüphanedeki devreler bu uygulama için yazılmıştır; arayüz İngilizceye alındığında metinleri, sonuçları ve
+formülleri de İngilizce görünür. Devreleri sırayla çalışmak için **Araçlar › Dersler**i kullanın (§17). Beklenen değerler
 uygulamadaki parça modelleriyle hesaplanır (pilin iç direnci, LED’in ileri gerilimi …): gerçek bir
 breadboard’da ölçeceğiniz değer, parçaların toleransı kadar farklı olur.
 
@@ -140,6 +149,21 @@ görünümü değiştirir; seçiminiz hatırlanır. İki görünüm aynı projey
 | **Ölçü aletleri** | Simülasyon alanında tek menü: multimetre, osiloskop, fonksiyon üreteci, güç kaynağı, lojik analizör |
 | **Analiz** | Analiz türü ve ayarları bu düğmenin arkasındadır. Sade görünümde oluşturulan proje canlı çalışır |
 | **Sorun yok / uyarı / hata** | Durum çubuğundaki düğme mesajları açar ve kapatır |
+| **Araçlar** | Sağ üstte: dersler, hata bulma, bloklar, paylaşma, gerçek karta yükleme … Hepsi §17’de |
+| **Akım · Gerilim · Isı · Ses** | Devre çalışırken tezgâhın sol altında: kablolarda akan akımı, gerilimleri, ısınan parçaları gösterir, buzzer’ı bilgisayardan duyurur |
+| **Geri sar** | Canlı çalışırken son anlara döner; o andaki her değer okunur |
+
+**Şematik ve PCB de sadedir.** Sade görünümde Şematik, Proteus’taki gibi açık renkli bir çizim sayfasıdır: solda araçlar,
+sayfanın küçük resmi, **Parça Seç** düğmesi (P) ve devredeki parçalar. Altta **Çalıştır** vardır; devre şemanın üzerinde
+canlı çalışır, butona şemada basılır, hatların düzeyi renkle görünür ve **Prob** ile istediğiniz noktanın gerilimi ya da
+akımı sayfada yazar. Çizim sayfası alt köşedeki düğmeyle koyu renge de alınır.
+
+![Sade görünümde çalışan şema](screenshots/urun-85-sade-sematik.png)
+
+PCB, dört adımlık bir yol gösterir: **Parçaları diz → Yolları çiz → Denetle → 3D gör**. Her adımın düğmesi işi yapar ve biten
+adım işaretlenir. 3D PCB’de **Katmanları ayır** kaydırıcısı kartı katman katman açar.
+
+![Sade görünümde kart](screenshots/urun-86-sade-pcb.png)
 
 ![Sade görünümde simülasyon](screenshots/urun-83-sade-simulasyon.png)
 
@@ -448,7 +472,8 @@ Bütün okumalar simüle edilen devre durumundan hesaplanır; hiçbir değer ür
 ## 8. Arduino programı çalıştırmak
 
 Kütüphanedeki bütün kartlar ve mikrodenetleyiciler programla çalışır: Arduino Uno, Nano, Mega, Leonardo, Micro, ESP32,
-ESP8266, STM32, Raspberry Pi Pico, ATtiny, PIC, 8051 …
+ESP8266, STM32, Raspberry Pi Pico, ATtiny, PIC, 8051 … ESP32, ESP8266, Pico ve Pico W’de program **MicroPython** ile de yazılabilir;
+kod yazmak istemeyenler için **Bloklarla kodlama** vardır (§17).
 
 ![Kod sekmesi, seri monitör ve çalışan ekranlar](screenshots/urun-72-kod-sekmesi.png)
 
@@ -463,8 +488,22 @@ ESP8266, STM32, Raspberry Pi Pico, ATtiny, PIC, 8051 …
    **Karta yükle** onu yeniden başlatır.
 
 Dil Arduino C++’tır: sınıflar, `String`, diziler, işaretçiler, kesmeler, `millis()`, `tone()`, `analogWrite()` … Yaygın
-kitaplıklar hazırdır; `#include <` yazınca listelenir. Olmayan bir kitaplık için aynı işi gören varsa adı söylenir. WiFi ve
-Bluetooth benzetilmez. Sınırların tamamı: [KNOWN_LIMITATIONS.md §3](../KNOWN_LIMITATIONS.md#3-simülasyon).
+kitaplıklar hazırdır; `#include <` yazınca listelenir. Olmayan bir kitaplık için aynı işi gören varsa adı söylenir. ESP32,
+ESP8266 ve Pico W’nin WiFi’si uygulamanın içindeki **sanal ağda** çalışır (§17); Bluetooth benzetilmez.
+
+**Hata ayıklama.** Editörde satır numarasına tıklayın: program o satırda durur. **Hata ayıkla** sekmesinde *Devam et*,
+*Sonraki satır*, *Adım at* (işlevin içine girer) ve *İşlevden çık* düğmeleri, değişkenlerin o anki değerleri ve istediğiniz
+kadarının (en çok altı) zaman içindeki eğrisi vardır. Duran yalnızca işlemcidir; devre çalışmayı sürdürür.
+
+**Seri çizici.** Program `Serial.print` ile sayı yazıyorsa Seri Port sekmesindeki eğri düğmesi değerleri canlı çizer. Kurallar
+Arduino IDE’deki gibidir: satır başına bir nokta, değerler arasında virgül ya da boşluk, ad vermek için `sicaklik:21.5`.
+
+![Seri değerlerin canlı eğrisi](screenshots/urun-89-seri-cizici.png)
+
+**Protokol çözücü.** Lojik analizörün altındadır: kaydedilen I²C, SPI ve UART hatlarını okunur metne çevirir: hangi
+adrese ne yazıldığı ve ne okunduğu.
+
+**Bellek göstergesi.** Editörün altındaki iki çubuk, programın ve değişkenlerin gerçek kartta kaplayacağı yeri **tahmin eder**. Sınırların tamamı: [KNOWN_LIMITATIONS.md §3](../KNOWN_LIMITATIONS.md#3-simülasyon).
 
 **Derlenmiş program (HEX).** Uno ve Nano, Arduino IDE’nin ürettiği Intel HEX dosyasını da çalıştırır; bunlarda gerçek
 ATmega328P işlemcisi komut komut benzetilir. **Kod › Derlenmiş yazılım (HEX)** bölümünden bir örnek seçin ya da dosyanızı
@@ -639,10 +678,11 @@ Gerber görüntüleyicide inceleyin ve üreticinizin kurallarıyla karşılaşt�
 | Malzeme listesi (CSV) | Devredeki bileşenler |
 | PCB üretim paketi | Yukarıdaki ZIP |
 | PCB malzeme listesi (BOM), PCB yerleşim dosyası | Karttaki bileşenler |
+| KiCad projesi (.zip) | Şema ve kart, KiCad 7 ve sonrasının açtığı bir proje olarak |
 | SPICE netlist (.cir) | Devrenin simülasyon motorunda çözülen hâli: elemanlar, `.model` kartları ve seçili analiz. SPICE karşılığı olmayan parçalar (işlemsel yükselteç makrosu, NE555, lojik entegreler, mikrodenetleyici kartları) yazılmaz ve adlarıyla bildirilir |
 
 **Dosya › İçe Aktar** bir proje verisini (JSON ya da `.arclabs`) yeni bir kopya olarak açar.
-SPICE dosyası içe aktarılamaz.
+**SPICE netlist (.cir)** de seçilebilir: tanınan elemanlar parça olarak tezgâha kurulur, tanınmayanlar satırıyla bildirilir.
 
 ## 13. Ayarlar
 
@@ -654,7 +694,7 @@ Dosya › Ayarlar (Ctrl+,):
 | Proje ve Kayıt | Otomatik kaydetme ve aralığı, kayıtlı dosyanın da güncellenmesi, kaydederken `.bak` yedeği, geri alma adımı sınırı |
 | Görünüm | Çalışma alanında ızgara, durum çubuğunda performans ölçümleri (FPS, bellek, CPU) |
 | Performans | **Görüntü kalitesi** (Düşük / Orta / Yüksek), donanım hızlandırma (yeniden başlatma gerektirir), 3D görünüm için GPU tercihi |
-| Gizlilik | Uygulama verilerinin klasörü; uygulama ağ bağlantısı kurmaz |
+| Gizlilik | Uygulama verilerinin klasörü; internete ne zaman ve ne için bağlanıldığı |
 
 Görüntü kalitesi yalnızca 3D görünümlerin gölge, kenar yumuşatma ve çözünürlük düzeyini
 değiştirir; proje verisini ve simülasyon sonuçlarını etkilemez. Yavaş bir bilgisayarda “Düşük”
@@ -712,7 +752,7 @@ Aynı liste uygulamada Yardım › Klavye Kısayolları penceresindedir (Genel, 
 | --- | --- |
 | LED yanmıyor | Simülasyonu çalıştırdınız mı? Buton açıksa akım akmaz (Kontroller sekmesi). Sonuçlar › Tanılama bölümünde “bağlanmamış bacak” uyarısı var mı? LED’in yönü: uzun bacak anottur |
 | Program çalışmıyor | Kod sekmesinde editörün altına bakın: yanlışın satırı ve açıklaması yazar. Programı değiştirdikten sonra **Karta yükle** gerekir; kartta HEX varsa program yerine o çalışır. LED beklediğiniz bacakta mı? **Bacaklar** listesi neyin nereye bağlı olduğunu gösterir |
-| “Kitaplık benzetimde yok” | İleti, aynı işi gören bir kitaplık varsa adını söyler; `#include <` yazınca hazır olanlar listelenir. WiFi ve Bluetooth yoktur: o bölümleri çıkarın |
+| “Kitaplık benzetimde yok” | İleti, aynı işi gören bir kitaplık varsa adını söyler; `#include <` yazınca hazır olanlar listelenir. Bluetooth yoktur: o bölümü çıkarın. WiFi, ESP32 / ESP8266 / Pico W’de sanal ağda çalışır |
 | “… ucu boşta” notu | Bacak hiçbir yere bağlı değildir; devrenin gerisi yine de çözülür. Gerekli bir uçsa (besleme, toprak) kablosunu çekin |
 | Algılayıcı hep aynı değeri veriyor | Sıcaklık, uzaklık, ışık gibi değerleri **Kontroller** sekmesinden siz verirsiniz |
 | Nereden başlayacağımı bilmiyorum | **Devre Kütüphanesi**ni açın (Ctrl+L), “Başlangıç” düzeyini seçin ve bir devre açın: kurulu ve çalışır gelir, açıklaması ne ölçeceğinizi söyler |
@@ -816,3 +856,97 @@ Geçmiş proje dosyasına yazılmaz (uygulama verileri klasöründe tutulur) ve 
   başka sürümün farklarını listeler; karşılaştırılan dosya açılmaz.
 
 ![Seri Port sekmesi](screenshots/urun-30-seri-port.png)
+
+## 17. Araçlar
+
+Sağ üstteki **Araçlar** düğmesi (aynı liste Araçlar menüsünde ve Ctrl+K’da) devreyi çizmek ve çalıştırmak dışındaki her şeyi
+toplar. Her araç tezgâhın yanında bir kart olarak açılır; devreniz görünür kalır.
+
+![Araçlar](screenshots/urun-87-araclar.png)
+
+### Yardımcı
+
+- **Yazıdan devre.** “Karanlıkta yanan lamba yap” ya da “20 cm’den yakına gelince öten park sensörü” yazın: önce ne
+  anlaşıldığı, parçalar ve program gösterilir; **Tezgâha kur** devreyi kurar. Bu iş uygulamanın içindeki kurallarla,
+  internetsiz yapılır. Aynı kutu başlangıç ekranında da vardır.
+- **Kod açıklayıcı.** Seçtiğiniz satırı üç düzeyde anlatır: günlük sözlerle, programcı diliyle, yongada ne olduğuyla.
+- **Fotoğraftan devre.** Breadboard fotoğrafından parçaları ve bağlantıları okumayı dener. Dil modeli ister ve sonuç bir
+  taslaktır: her bağlantıyı gerçek devreyle karşılaştırın.
+- **Kendi parçanı ekle.** Biçim, bacaklar, çalışırken değişen değerler ve sade cümlelerle kurallar (“çıkış, basınçla orantılı
+  0–5 V verir”). Parça kütüphanede, tezgâhta, şemada, kartta ve simülasyonda çalışır; projeyle birlikte taşınır.
+
+![Kendi parçanı ekle](screenshots/urun-91-kendi-parcan.png)
+
+**Dil modeli isteğe bağlıdır ve kapalı gelir.** Kartın altındaki *Dil modeli* bölümünden açılır: kendi bilgisayarınızda çalışan
+bir model (Ollama gibi) ya da bir hizmetin anahtarı. Anahtar Windows’un korumasıyla şifreli saklanır; yazdığınız istek ve
+fotoğraf yalnızca siz gönderince o hizmete gider, ücreti sizin hesabınızadır. Modelin yanıtı doğrudan kullanılmaz: parçalar
+kütüphanede, program derleyicide denetlenir.
+
+### Öğren
+
+- **Dersler.** 226 devre öğrenme sırasına dizilidir. Her derste devreyi çalıştırır, bir değeri ölçer ve “şimdi şunu dene”
+  görevini yaparsınız; uygulama kendisi denetler ve ilerlemenizi hatırlar. **Sonraki ders** ve **önceki ders** düğmeleri vardır.
+- **Bulmacalar.** Eksik devreyi en az parçayla tamamlayın; çalışıp çalışmadığı hesaplanır, yani her doğru çözüm geçerlidir.
+- **Ödev.** Öğretmen ödevi dosya olarak hazırlar (`.arcodev`), öğrenci çözüp teslim dosyası verir (`.arcteslim`); öğretmen
+  dosyaları açınca puanlar kendiliğinden, yeniden hesaplanarak çıkar. Hesap ve sunucu gerekmez.
+
+![Ders](screenshots/urun-94-ders.png)
+
+### Devreyi sına
+
+- **Devremde ne yanlış?** Ters LED, eksik direnç, unutulan toprak, kısa devre gibi sık hataları bulur, parçayı 3D’de gösterir
+  ve mümkünse tek tıkla düzeltir (Ctrl+Z ile geri alınır).
+- **Tolerans denemesi.** Devreyi gerçek parçalar gibi sapan yüzlerce değerle hesaplar; kaçının beklediğiniz gibi çalıştığını söyler.
+- **Pil ömrü.** Devrenin pille yaklaşık kaç saat çalışacağını, pil boşaldıkça değişen gerilimle hesaplar.
+- **Arıza bulma.** Devreye gizli bir arıza koyar (kopuk kablo, bozuk parça); ölçerek bulursunuz.
+
+**Yanan parça.** Sınırını belirgin aşan bir parça kararır, duman çıkarır ve çalışmaz olur; üstteki satır nedenini ve ne yapılacağını
+söyler, **Yenisini tak** onu değiştirir.
+
+![Sınırı aşan parça](screenshots/urun-93-yanan-parca.png)
+
+### Kod
+
+- **Bloklarla kodlama.** Blokları sürükleyip birleştirin; karşılığı olan Arduino kodu altında satır satır yazılır.
+- **Sanal ağ.** ESP32, ESP8266 ve Pico W’nin web sayfasını uygulamanın içinde açar; gönderilen HTTP ve MQTT verilerini gösterir.
+  Gerçek ağa hiçbir istek çıkmaz. Üç hazır devre vardır.
+
+| | |
+| --- | --- |
+| ![Bloklar](screenshots/urun-88-bloklar.png) | ![Sanal ağ](screenshots/urun-95-sanal-ag.png) |
+
+### Sanal dünya
+
+- **Sanal ortam.** Lamba, mum, bardak, engel, el ve mıknatısı fareyle taşıyın; ışık, sıcaklık, uzaklık ve manyetik alan
+  algılayıcıları yerlerine göre tepki verir.
+- **Robot pisti.** Tezgâhtaki iki motorlu devre bir aracı çizgi üzerinde ya da labirentte sürer; aracın algılayıcılarının gördüğü
+  devreye geri gelir. İki hazır araç vardır.
+
+| | |
+| --- | --- |
+| ![Sanal ortam](screenshots/urun-92-sanal-ortam.png) | ![Robot pisti](screenshots/urun-90-robot-pisti.png) |
+
+### Gerçeğe taşı
+
+- **Karta yükle.** USB ile takılı kartı seçin; programınız derlenip karta yazılır, seri monitör gerçek kartı gösterir. Arduino
+  programı için bilgisayarda **Arduino IDE** kurulu olmalıdır (uygulama onun araçlarını kullanır; eksik kart paketi ya da
+  kitaplık, siz onaylayınca indirilir). MicroPython programları ve Uno / Nano için hazır HEX dosyaları başka programa gerek
+  duymadan yüklenir. **Yükleme, karttaki eski programın yerine geçer.**
+- **Dijital ikiz.** Programınız gerçek kartta çalışır ve bacaklarının durumunu bildirir; 3D modeldeki kart onu canlı izler.
+- **Montaj kılavuzu.** Devreyi gerçek parçalarla kurmanın adımları, her adımın çizimiyle; yazdırılabilir PDF.
+- **Alışveriş listesi.** Parçalar ve adetleri. Fiyatları siz yazarsınız; düğmeler parçayı mağazaların kendi aramasında açar.
+- **Kutu tasarımı.** Karta uygun kutu ve kapak, 3D yazıcı için STL.
+- **KiCad’e aktar.** Şema ve kart, KiCad projesi olarak.
+- **Tanıtım videosu.** Çalışan devrenin çevresinde dönen kısa film (WebM).
+
+### Paylaş
+
+- **Bağlantıyla paylaş.** Devrenin tamamını taşıyan bir bağlantı kopyalar. Karşı taraf onu tarayıcıda ya da Arc Labs’ta açar;
+  sunucuya bir şey yüklenmez.
+- **Topluluk galerisi.** Başkalarının devrelerini açar. Kendinizinkini göndermek için GitHub hesabı gerekir; gönderilen devre
+  onaylanınca listede görünür.
+- **Birlikte çalış.** Aynı yerel ağdaki bilgisayarlar aynı tezgâhı canlı düzenler. Biri oturum açar ve sekiz harflik kodu
+  söyler; bağlantı bu kodla şifrelenir. Geri al yalnızca kendi yaptıklarınızı geri alır.
+
+**Tarayıcı sürümü:** <https://venarus.github.io/arc-labs/>. Kurulum istemez; Chrome ya da Edge önerilir. Arduino programını gerçek
+karta derlemek, dil modeli, fotoğraftan devre ve birlikte çalışma yalnızca kurulan uygulamadadır.
